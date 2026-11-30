@@ -4,6 +4,10 @@
 
 This project investigates whether a uniform deterministic polynomial-time algorithm for an NP-complete satisfiability problem can be constructed through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation.
 
+## Quantitative hierarchy squeeze (30 November 2026)
+
+[Revised alternation-trading manuscript and reproducibility instructions](documents/alternation_squeeze_2026-11-30/README.md) develops a conditional P ≠ NP criterion using quantified SAT time-space exclusions, cumulative memory, and a proposed quantitative hierarchy-collapse compiler. The illustrative positive epsilon at ten blocks is conditional; the unrestricted compiler is **open**. Source edition only; binary PDF upload pending. P versus NP remains open.
+
 ## Current E/B model manuscript (27 November 2026)
 
 **Signed Four-Port Equality–Balance Networks:** formal model, NP-completeness reduction, canonical contraction and cooperative certificate framework. The universal aggregate-contraction theorem and P versus NP remain open.
