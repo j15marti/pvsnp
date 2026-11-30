@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tabularx,hyperref,xcolor,tikz,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Research conjecture}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\QSAT}{\mathsf{QSAT}}
+\newcommand{\eps}{\varepsilon}
+\title{Amortized Semantic Elimination in Quantified Boolean Systems\\\large Affine-image quotients, nonlinear exceptions, and a conditional hierarchy squeeze}
+\author{Jeremy Martinez\\\small Research manuscript prepared with AI assistance}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We formulate exact quantifier elimination for predicates of the form $Mx\in D$ over $\F$, with an explicitly represented finite target set $D$. Existential elimination projects $D$ onto a quotient; universal elimination retains precisely the complete fibers before projecting. Neither operation increases the cardinality of the target set. This yields a decision algorithm polynomial in the matrix dimensions and $|D|$, independently of the number of quantifier blocks. In particular, an affine backbone with arbitrary nonlinear constraints supported on $b$ supplied linear observations is decidable in $2^b\poly(N)$ time even when those observations involve variables at interleaved quantifier levels. We give a finite differential audit and an explicit obstruction to universal small target-set representations. We then derive a charged amortization criterion and quantify its hypothetical intersection with established deterministic hierarchy time--space exclusions. The unrestricted representation-acquisition and space theorem remains open; no separation of P and NP is claimed.
+\end{abstract}
+\noindent\textbf{Status:} proved scoped algebraic results; conditional separation criterion; independent mathematical review and unrestricted compiler outstanding.
+
+\section{Motivation and computational conventions}
+The preceding project manuscript \cite{project} seeks an all-input deterministic compiler for quantified satisfiability whose simultaneous resources contradict a published hierarchy lower bound. This paper replaces repeated whole-instance compilation by an exact residual algebra. The underlying principle is to charge construction, transformation, comparison, recovery and storage, not merely the length of a compressed description.
+
+Let $N$ denote the original encoded input length, including the prefix, constraints, and any supplied auxiliary representation. We use binary arithmetic, fixed uniform algorithms, and polynomially addressable memory. A dense matrix may cost more than its sparse source encoding; any such expansion is charged. All asymptotic polynomial factors below have fixed exponents independent of quantifier depth. The separation criterion uses the particular random-access model and locally computable reductions of \cite{diehl}; a coarse polynomial simulation alone does not preserve its numerical exponents.
+
+\section{Local elimination and a common affine-image algebra}
+For a Boolean factor $f(x,y)$, write $f_j(x)=f(x,j)$ for $j\in\{0,1\}$. Then, over the integers,
+\[
+\exists y\,f=f_0+f_1-f_0f_1,\qquad \forall y\,f=f_0f_1.
+\]
+If $f=A(x)B(x,y)$ with Boolean factors, both operations commute with multiplication by $A$, which is independent of $y$. The local identity does not itself bound the size of the remaining factor. We therefore introduce a closed representation class.
+
+\begin{theorem}[Affine-image quotient elimination]\label{thm:quotient}
+Let $M$ be an $r\times n$ binary matrix and let $D\subseteq\F^r$ be a finite set of $K$ distinct vectors, given explicitly. For any prefix of existential and universal quantifiers on the columns of $M$, the predicate $Mx\in D$ can be evaluated in time polynomial in $n,r,K$, with no additional exponential dependence on quantifier depth. Every intermediate target set has cardinality at most $K$.
+\end{theorem}
+\begin{proof}
+Eliminate the innermost variable $y$, and write $Mx=Bx'+vy$ where $v$ is its column and $x'$ denotes the remaining variables. If $v=0$, both quantifiers have no effect on the predicate. Otherwise let $\pi:\F^r\to\F^{r-1}$ be a surjective linear map with kernel $\langle v\rangle$. Such a map is obtained by Gaussian elimination. For each quotient value $u$, define
+\[
+ c(u)=|D\cap\pi^{-1}(u)|\in\{0,1,2\}.
+\]
+Existential elimination accepts exactly when $c(\pi Bx')\geq1$; universal elimination accepts exactly when $c(\pi Bx')=2$. Hence replace $(M,D)$ by $(\pi B,D')$, where
+\[
+ D'_{\exists}=\{u:c(u)>0\},\qquad D'_{\forall}=\{u:c(u)=2\}.
+\]
+These are exact identities for every assignment of the remaining variables. Existential projection cannot increase $K$; a nonzero universal column reduces $K$ to at most $K/2$. Iterating in reverse prefix order preserves all dependencies. At the end the predicate is true exactly when $0$ belongs to the final target set. A zero-column step and an empty target set are handled directly. Each step needs only column reduction, target-vector reduction, sorting and fiber counting. There are at most $n$ steps, giving the claimed polynomial bound.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=stealth]
+\node[draw,rounded corners,fill=blue!5,minimum width=3cm,minimum height=1cm] (a) at (0,0) {$Bx'+vy\in D$};
+\node[draw,rounded corners,fill=blue!5,minimum width=3cm,minimum height=1cm] (b) at (5,0) {Quotient by $\langle v\rangle$};
+\node[draw,rounded corners,fill=green!7,minimum width=3.2cm,minimum height=0.8cm] (c) at (10,0.65) {$\exists$: nonempty fibers};
+\node[draw,rounded corners,fill=green!7,minimum width=3.2cm,minimum height=0.8cm] (d) at (10,-0.65) {$\forall$: complete fibers};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (b)--(d);
+\end{tikzpicture}
+\end{center}
+\noindent\textit{Figure 1.} Both quantifiers act on the same representation; universal elimination tests completeness, not mere reachability.
+
+\paragraph{Block form.} For a block $y$ with column matrix $C$, use $V=\operatorname{im} C$ and a quotient with kernel $V$. Existential elimination retains nonempty fibers and universal elimination retains fibers with exactly $2^{\dim V}$ distinct points. This remains valid even if $C$ has dependent columns: quantification over all $y$ is equivalent to quantification over all shifts in $V$. The one-column algorithm is sufficient for the stated complexity.
+
+\paragraph{Explicit cost.} Retain vectors in their original $r$ coordinates with pivot coordinates set to zero. For one nonzero column $v$, choose a set bit as pivot, and XOR $v$ into every vector with that bit set. Sort reduced target vectors lexicographically and count duplicates. A conservative bound is $O(nr(n+K\log(2K)))$ elementary bit work, up to polylogarithmic indexing factors, and $O(r(n+K)+n)$ live data bits up to indexing overhead. For $K=0$ return false immediately. Deterministic sorting suffices; hashing is unnecessary for the theorem. This is an upper bound on a particular algorithm, not a compulsory lower bound or a sublinear-space claim.
+
+\section{Nonlinear exceptions in arbitrary quantifier positions}
+\begin{corollary}[Supplied observation-support backdoor]\label{cor:backdoor}
+Consider any prenex quantified Boolean system with matrix
+\[
+ Ax=c\ \land\ G(Lx),
+\]
+where $A,L$ are supplied binary matrices, $L$ has $b$ rows, and $G$ is a supplied polynomially evaluable Boolean predicate on $b$ bits. Its truth can be determined in $2^b\poly(N)$ time, with no restriction on the positions of variables in the prefix.
+\end{corollary}
+\begin{proof}
+Stack $A$ and $L$ to form $M$. Enumerate the $2^b$ possible observation values $u$ and retain $D=\{(c,u):G(u)=1\}$. This is exactly the original matrix predicate. Apply Theorem~\ref{thm:quotient}. If $L$ has rank $b'<b$, enumerate only its $2^{b'}$ possible image values by using an acquired column-space basis. Every subsequent quantifier elimination is performed in the original reverse prefix order, regardless of whether an observation depends on an existential or a universal variable.
+\end{proof}
+For coordinate observations, this includes affine constraints plus arbitrary factors on a supplied set of $b$ variables. In the syntactic clause-covering setting, all variables in the exceptional clauses belong to that set. The $O^*(2^b)$ bound for affine clause-covering backdoors is also established by Eriksson et al. \cite[Theorem 4.4]{cc}; their paper gives a different pivot/kernel argument. General assignment backdoors should not be confused with clause-covering backdoors: a separate study shows that unrestricted QBF can remain PSPACE-hard for constant-size assignment backdoors \cite{backdoors}. We make no priority claim for the syntactic tractability bound. Our formulation emphasizes exact quotient closure, monotone support cardinality and arbitrary supplied linear observations.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+Input type & Admission criterion & Charged time upper bound \\\midrule
+Pure affine & $K\leq1$ & $\poly(N)$ \\
+Affine + nonlinear observations & $b$ supplied observations & $2^b\poly(N)$ \\
+Logarithmic observation rank & $b'=O(\log N)$ & Fixed polynomial \\
+General affine-image relation & Explicit target list of size $K$ & $\poly(n,r,K)$ \\
+Unrestricted QBF & No representation promise & Not covered \\\bottomrule
+\end{tabularx}
+\caption{Exact decision guarantees. None assumes P = NP.}
+\end{table}
+
+\section{Finite validation and a representation obstruction}
+The accompanying \texttt{audit.py} implements the one-column rule with exact Python integers and compares it with exhaustive recursive quantification. The seed is 20261130; 200 systems were generated for each $n=1,\ldots,10$, with ambient dimension sampled from 1 through 7, independently sampled binary columns, random target subsets including empty sets, and random quantifier polarities. All 2,000 comparisons agreed (963 true and 1,037 false). Two additional order-sensitive controls use $x\oplus y=0$: $\forall x\exists y$ is true and $\exists x\forall y$ is false. The Python implementation uses a hash table for convenience; deterministic sorting gives the theoretical worst-case bound. Finite tests do not replace the proof or establish unrestricted tractability.
+
+\begin{theorem}[Direct target-list obstruction]\label{thm:barrier}
+For every $n\geq3$, there is a Boolean function with a linear number of CNF literal occurrences for which every exact representation $f(x)=[Mx\in D]$ on the original $n$ coordinates requires $\operatorname{rank} M=n$ and $|D|\geq2^{n-1}$. The same holds for its complement.
+\end{theorem}
+\begin{proof}
+Let $f(x)=x_1\oplus\bigvee_{j=2}^n x_j$. This is balanced and is represented by the clause $(x_1\lor x_2\lor\cdots\lor x_n)$ and the binary clauses $(\neg x_1\lor\neg x_j)$ for $j\geq2$. If a vector $a$ belongs to $\ker M$, then $f(x)=f(x+a)$ for all $x$. No nonzero $a$ has this property: for a nonzero shift of the last $n-1$ bits, the OR derivative is 1 at the zero vector and 0 at a vector distinct from both zero and the shift. It cannot equal the constant $a_1$. A shift of the first bit alone also changes $f$. Thus $M$ is injective. The $2^{n-1}$ accepting assignments have distinct images in $D$. The complement has the same translation periods and the same number of accepting assignments.
+\end{proof}
+This obstruction concerns a single explicit affine-image representation on the original coordinates. It does not constrain arbitrary factorizations, auxiliary-variable reductions, decision DAGs, or the cost of deciding a closed formula. In fact, the example is easy to evaluate. It refutes universal small target-list acquisition, not the possibility of a universal solver. It motivates a heterogeneous portfolio of exact representations.
+
+\section{Amortized semantic contraction and charged acquisition}
+For a residual representation $F_i$, let $W_i$ be the actual cost of constructing the next representation, including discovery and verification. Let $\Phi_i\geq0$ be a rigorously bounded potential, which may account for size, recovery obligations, and certificates. If
+\begin{equation}\label{eq:potential}
+ W_i+\Phi_{i+1}-\Phi_i\leq N^a,\qquad \Phi_0\leq N^c,
+\end{equation}
+for at most $N$ steps, then telescoping gives $\sum_iW_i\leq N^{a+1}+N^c$. The total time is therefore $O(N^{\max(a+1,c)})$, provided final decision and reconstruction costs are included. For a fixed number of quantifier blocks, the corresponding sum over block stages is bounded by their maximum exponent. This is an elementary accounting lemma, not proof that the potential exists.
+
+The affine-image theorem supplies a genuine monotone component, $|D_i|\leq |D_0|$. A nonzero universal pivot halves it. This can pay for target-list work in admitted instances but cannot pay for acquiring an exponentially large initial $D_0$, as Theorem~\ref{thm:barrier} shows. Nor does a small potential imply low peak writable space.
+
+Under P = NP, polynomially bounded explicit circuit representations can be verified for semantic equivalence and searched using polynomial-hierarchy predicates. This qualitative observation does not guarantee favorable acquisition exponents, bounded intermediate representation size, or a small-space implementation. A descriptor of a computation may have short length while its recovery requires replaying the entire computation. Any proposed WRAPPER, entropy-recovery or algebraic contraction must charge that recovery explicitly.
+
+\section{Conditional separation by hierarchy-weighted resources}
+We use the deterministic speedup and diagonalization framework of Diehl and van Melkebeek \cite{diehl}: in the matched locally reducible random-access model, simultaneous caps $T=N^{\tau+o(1)}$ and $S=N^{s+o(1)}$ for the appropriate full $k$-block complete quantified problem are excluded when $\tau+(k-1)s<k$, with strict slack. The corresponding alternating simulation exponent is $(\tau+(k-1)s)/k$. This paper uses the established deterministic bound rather than relying on the proposed hybrid cumulative-memory extension in \cite{project}. The quantified matrix syntax and reduction must match the complete problem; a restricted affine class is not a substitute.
+
+\begin{theorem}[Conditional amortized compiler criterion]\label{thm:squeeze}
+Suppose P = NP implies, for some arbitrarily large fixed hierarchy levels $k$, a uniform exact all-input compiler for the full $\QSAT_k$ with total time $N^{A+o(1)}$ and peak auxiliary space $N^{s+o(1)}$, where $A$ is a constant independent of $k$ and $s<1$ is a fixed constant. Then P $\ne$ NP.
+\end{theorem}
+\begin{proof}
+Assume P = NP. Select a fixed admitted $k>(A-s)/(1-s)$. The hypothesized resource caps give $A+(k-1)s<k$. Apply the published deterministic exclusion in its matched model. The resulting contradiction proves the conditional implication.
+\end{proof}
+The sufficient margin is
+\[
+ \eps_k=1-s-\frac{A-s}{k}.
+\]
+For additive time growth $\tau_k=p+(k-1)\delta$ and fixed space exponent $s$, the margin becomes $1-\delta-s-(p-\delta-s)/k$. Thus $\delta+s<1$ suffices at sufficiently large fixed levels. For the earlier shrinking-space example $s_k=v/k$, it is
+\[
+ \eps_k=1-\delta-\frac{p-\delta+v}{k}+\frac{v}{k^2}.
+\]
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$k$ & $A=5,\ s=0.25$ & $p=6.75,\ \delta=0.25,\ v=0.51$ & Interpretation \\\midrule
+5 & $-0.2000$ & $-0.6316$ & Neither crosses \\
+6 & $-0.0417$ & $-0.4042$ & Neither crosses \\
+7 & $0.0714$ & $-0.2410$ & First model crosses \\
+9 & $0.2222$ & $-0.0226$ & First model crosses \\
+10 & $0.2750$ & $0.0541$ & Both cross \\
+20 & $0.5125$ & $0.4008$ & Both cross \\
+50 & $0.6550$ & $0.6100$ & Both cross \\
+100 & $0.7025$ & $0.6800$ & Both cross \\\bottomrule
+\end{tabular}
+\caption{Illustrative conditional exponent margins, not measured solver performance.}
+\end{table}
+
+\begin{center}
+\begin{tikzpicture}[x=0.115cm,y=3.2cm,font=\small]
+\fill[green!7] (2,0) rectangle (100,0.8);
+\draw[gray!35] (2,0.25)--(100,0.25);\draw[gray!35] (2,0.5)--(100,0.5);\draw[gray!35] (2,0.75)--(100,0.75);
+\draw[->] (2,-0.7)--(2,0.83) node[above] {$\eps$};
+\draw[->] (2,-0.7)--(102,-0.7) node[right] {$k$};
+\foreach \x in {10,20,40,60,80,100}{\draw (\x,-0.7)--(\x,-0.73) node[below] {\x};}
+\foreach \y in {-0.5,0,0.25,0.5,0.75}{\draw (2,\y)--(1,\y) node[left] {\y};}
+\draw[gray] (2,0)--(100,0);
+\draw[blue!75!black,thick,domain=4:100,samples=150] plot (\x,{0.75-4.75/\x});
+\draw[orange!85!black,thick,dashed,domain=5:100,samples=150] plot (\x,{0.75-7.01/\x+0.51/(\x*\x)});
+\node[blue!75!black,anchor=west] at (35,0.34) {Constant exponent model};
+\node[orange!85!black,anchor=west] at (35,0.18) {Prior additive model};
+\end{tikzpicture}
+\end{center}
+\noindent\textit{Figure 2.} Positive margins occur only under the assumed all-input resource envelopes. A positive plotted value is not evidence that those envelopes hold.
+
+\section{Remaining obligations and research program}
+\begin{conjecture}[Charged semantic portfolio compiler]
+Assuming P = NP, derive an exact uniform compiler on the unrestricted complete quantified problem for which representation discovery, semantic contraction, verification, virtual input recovery and live storage satisfy a strict instance-independent hierarchy-weighted resource margin at some fixed level.
+\end{conjecture}
+The conjecture is deliberately separation-strength. It must not be assumed as a consequence of qualitative collapse. Necessary subproblems include: preserving quantifier dependencies during cross-representation reductions; controlling aggregate acquisition even when every simple representation declines; recovering virtual input bits and compressed checkpoints without hidden storage; and proving the numerical simulation in the same model as the lower bound. Restricted counting, online entropy recovery, and fixed-layout transport bounds do not directly imply the necessary unrestricted decision lower bound. A black-box oracle procedure with an unconditional recursively shrinking workload may itself imply an efficient algorithm without any collapse assumption, so a genuine use of P = NP must be identified. Relativization also requires care \cite{bgs}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Result & Status \\\midrule
+Existential and universal quotient rules & Exact, proved \\
+Interleaved nonlinear observation support & Exact, proved; related clause-covering result in prior literature \\
+2,000 finite comparisons & Executed; no discrepancies \\
+Explicit target-list barrier & Exact, proved \\
+Amortized accounting inequality & Conditional on a proved potential bound \\
+Numerical hierarchy crossing & Conditional on matched simultaneous resource caps \\
+Unrestricted compiler & Open \\
+P versus NP & Open \\\bottomrule
+\end{tabularx}
+\caption{Proof-status ledger.}
+\end{table}
+\paragraph{Reproducibility.} Compile with \texttt{latexmk -pdf manuscript.tex}; run \texttt{python3 audit.py} with assertions enabled. Figures are generated directly in LaTeX. No physical CPU traces or proof-assistant verification are claimed.
+\begin{thebibliography}{9}
+\bibitem{diehl} S. Diehl and D. van Melkebeek. Time-Space Lower Bounds for the Polynomial-Time Hierarchy on Randomized Machines. \emph{SIAM Journal on Computing}, 36(3):563--594, 2006. \href{https://doi.org/10.1137/050642228}{doi:10.1137/050642228}.
+\bibitem{cc} L. Eriksson, V. Lagerkvist, S. Ordyniak, G. Osipov, F. Panolan, and M. Rychlicki. Clausal Deletion Backdoors for QBF: a Parameterized Complexity Approach. Preprint, May 2026. \href{https://arxiv.org/abs/2605.12073}{arXiv:2605.12073}, Theorem 4.4.
+\bibitem{backdoors} L. Eriksson et al. Backdoors for Quantified Boolean Formulas. Preprint, April 2026. \href{https://arxiv.org/abs/2604.15927}{arXiv:2604.15927}.
+\bibitem{project} J. Martinez. Quantitative Polynomial-Hierarchy Collapse, Cumulative Memory, and Alternation Trading. Conditional project manuscript, 30 November 2026. \href{https://github.com/j15marti/pvsnp/tree/main/documents/alternation_squeeze_2026-11-30}{Repository source}.
+\bibitem{bgs} T. Baker, J. Gill, and R. Solovay. Relativizations of the P=?NP Question. \emph{SIAM Journal on Computing}, 4(4):431--442, 1975. \href{https://doi.org/10.1137/0204037}{doi:10.1137/0204037}.
+\end{thebibliography}
+\end{document}
