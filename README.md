@@ -4,6 +4,10 @@
 
 This project investigates whether a uniform deterministic polynomial-time algorithm for an NP-complete satisfiability problem can be constructed through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation.
 
+## Amortized semantic elimination and affine-image quotients (30 November 2026)
+
+[New research manuscript and reproducibility materials](documents/semantic_elimination_2026-11-30/README.md) presents an exact quotient calculus for existential and universal quantification over affine-image predicates, a tractable class with nonlinear observations at arbitrary quantifier positions, and an explicit target-list representation obstruction. The audit matched exhaustive evaluation on 2,000 random systems and two order-sensitive controls. The charged semantic portfolio compiler and hierarchy squeeze remain **conditional**; no P versus NP resolution is claimed.
+
 ## Quantitative hierarchy squeeze (30 November 2026)
 
 [Revised alternation-trading manuscript and reproducibility instructions](documents/alternation_squeeze_2026-11-30/README.md) develops a conditional P ≠ NP criterion using quantified SAT time-space exclusions, cumulative memory, and a proposed quantitative hierarchy-collapse compiler. The illustrative positive epsilon at ten blocks is conditional; the unrestricted compiler is **open**. Source edition only; binary PDF upload pending. P versus NP remains open.
