@@ -1,0 +1,397 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,array,graphicx,xcolor,hyperref,microtype,fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\definecolor{navy}{HTML}{153A55}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy} Quantitative hierarchy collapse}\fancyhead[R]{\small Research manuscript}\fancyfoot[C]{\thepage}\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{conjecture}[theorem]{Conjecture}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Pclass}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\QSAT}{\mathsf{QSAT}}\newcommand{\DTISP}{\mathsf{DTISP}}\newcommand{\STIME}{\Sigma\mathsf{TIME}}\newcommand{\PTIME}{\Pi\mathsf{TIME}}\newcommand{\tilO}{\widetilde O}
+\newcommand{\fig}[3]{\begin{figure}[htbp]\centering\includegraphics[width=.88\linewidth]{#1}\caption{#2}\label{#3}\end{figure}}
+\title{\color{navy} Quantitative Polynomial-Hierarchy Collapse,\\ Cumulative Memory, and Alternation Trading\\[5pt]\large An optimized conditional separation framework (revised)}
+\author{P versus NP research project\\\small Author attribution to be confirmed before submission}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate whether a quantitative collapse of the polynomial hierarchy could contradict known resource lower bounds. We formalize a deterministic cumulative-memory checkpoint simulation under a faithful random-access configuration model, optimize its checkpoint exponents by linear programming, and analyze an explicit family of additional alternation-trading schedules. The resulting conditional separation criterion requires a uniform quantitative upper bound, not merely the qualitative implication $\Pclass=\NP\Rightarrow\mathsf{PH}=\Pclass$. An entropy-deficit recovery lemma supplies a separate, online storage--probe tradeoff and clarifies the distinction between retained information and the work required to derive it. Numerical examples identify a crossing at ten quantifier blocks under specified hypothetical parameters. We further derive a restricted small-interface compiler with marginal exponent below one, identify its universal coverage obstruction, and tabulate exact positive epsilon ranges. The unrestricted compiler establishing those parameters is unproved. No unconditional separation of $\Pclass$ and $\NP$, and no priority claim for the checkpoint variant, is made.
+\end{abstract}
+\noindent\textbf{Keywords:} quantified satisfiability; alternation trading; time--space tradeoffs; cumulative memory; cell probes; computational information recovery.
+
+\section{Scope and proof status}
+The starting point is the deterministic simulation and diagonalization framework of Diehl and van Melkebeek \cite{diehl2006}, together with the systematic treatment of alternation trading by Williams \cite{williams2013} and its proof-system limitations \cite{buss2015}. The goal is to strengthen the resource squeeze without conflating a restricted-model lower bound with an unrestricted separation.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.36\linewidth}X@{}}\toprule
+Statement & Status in this manuscript\\\midrule
+$\Pclass=\NP\Rightarrow\mathsf{PH}=\Pclass$ & Standard theorem; the usual collapse proof supplies no uniform exponent bound.\\
+Deterministic $k$-block checkpoint speedup & Published theorem, restated in the compatible random-access model.\\
+Adaptive cumulative-memory checkpointing & Analytical derivation under explicit serialization and simulation hypotheses; not independently reviewed.\\
+Exponent optimization & Closed-form solution, cross-checked by 2,375 linear programs.\\
+Extra-block alternation schedules & Derived for a specified schedule family, not a search over all proof systems.\\
+Online entropy recovery & Elementary Fourier proof; no transfer to unrestricted static decision.\\
+Quantitative collapse compiler & Open. No unconditional separation.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Model and accounting}
+Fix a uniform deterministic random-access machine with a read-only binary input of encoded length $N$. Time is measured in charged elementary transitions, with logarithmic-width words or a simulation of such words with polylogarithmic overhead. For each fixed machine assume a polynomial clock and polynomially bounded addresses. The writable configuration includes all input-dependent storage, control, registers, address information, and any cache that can affect future behavior. Read-only source storage is excluded. No advice, external scratch space, or input-dependent timing channel is free.
+
+\begin{definition}[Resources]
+For a run of length $T$, let $s_t\geq 1$ denote its charged configuration size, $S=\max_t s_t$, and $C=\sum_{t=0}^{T}s_t$. Let $P$ count word probes, $L$ elementary logical work, and $I$ transferred bits. Write
+\[
+T\leq N^{\tau+o(1)},\quad S\leq N^{\sigma+o(1)},\quad C\leq N^{\mu+o(1)}.
+\]
+The exponents are simultaneous all-input bounds for one fixed machine, not separate per-instance optima.
+\end{definition}
+
+We impose the following explicit implementation contract for the new checkpoint lemma. A configuration has a canonical, self-delimiting representation of length $\tilO(s_t)$, including addresses, the program counter, and all retained state. A segment of $q$ steps can be initialized from such a representation, simulated, and compared with a supplied endpoint in $\tilO(q+s_{\rm in}+s_{\rm out})$ time and $\tilO(S)$ writable space when its execution is capped at $S$. A malformed representation, excess space use, or timeout is rejected. A sparse dictionary of nondefault memory cells with logarithmic-width addresses and canonical endpoint comparison realizes this contract for the corresponding occupied-cell model, with polylogarithmic overhead. If the implementation instead charges all allocated addresses, the serialization must include that allocation state. The theorem does not cover arbitrary unit-cost operations on unbounded integers or a free external store.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule
+Resource & Accounting relation & Scope\\\midrule
+Time / probes & $P=O(T)$ & Serial RAM; no parallel free access.\\
+Logical work & $T=\tilO(P+L)$ & Only if all control and simulation costs are included.\\
+Information traffic & $I=wP$ & Full transfers of $w=\Theta(\log N)$ bits.\\
+Cumulative memory & $T\lesssim C\leq (T+1)S$ & Charged control at all steps.\\
+Peak memory & $S^2=O(C\,\mathrm{polylog}(N))$ & If initially small and live storage grows by at most polylogarithmically many bits per step.\\
+Normalized energy & $E_{\rm op}=\tilO(T)$ and $T=\tilO(E_{\rm op})$ & Positive bounded charges for all elementary activity, not heat in joules.\\
+Cumulative entropy & $\sum_t H(M_t)\leq \mathbb E C$ & Fixed-width or faithfully prefix-free encoded states, fixed clock.\\\bottomrule
+\end{tabularx}
+\caption{Compatible elementary accounting identities and their restrictions.}
+\end{table}
+The peak-growth relation follows by summing the preceding ramp of at least $S/(2g)$ steps each using at least $S/2$ bits, where $g$ bounds the increase per step. It is not a law of arbitrary allocation models. Cumulative memory is studied in more general sequential settings in \cite{beame2023}. We do not import task-specific lower bounds from that work.
+
+\section{Published alternation-trading foundation}
+Write $\Sigma_k\mathsf{TIME}[t]$ and $\Pi_k\mathsf{TIME}[t]$ for alternating random-access time classes with at most $k$ blocks, starting existentially and universally respectively. Let $\QSAT_k$ denote the compatible complete quantified-formula problem, with unrestricted appropriate final matrix syntax (one must not force CNF at an even terminal universal block). The cited reduction maps alternating linear-time computations to instances of length $N\,\mathrm{polylog}(N)$ with each output bit computable in polylogarithmic time and logarithmic space. It is used virtually, not materialized.
+
+\begin{theorem}[Published deterministic speedup and diagonalization, \cite{diehl2006}]
+For fixed $k\geq2$, $1\leq S\leq T$, the deterministic time--space simulation obeys
+\[
+\DTISP[T,S]\subseteq \Pi_k\mathsf{TIME}[\tilO((TS^{k-1})^{1/k})].
+\]
+The corresponding existential-first inclusion follows by complementation. Also, for the time functions used here,
+\[
+\Sigma_k\mathsf{TIME}[t]\not\subseteq\Pi_k\mathsf{TIME}[o(t)].
+\]
+\end{theorem}
+The source is Equations (3)--(4), Lemma 5 and Theorem 7 of \cite{diehl2006}. The speedup guesses checkpoints, selects an interval of a deterministic computation, and repeats this refinement using complementation to merge adjacent blocks. For the deterministic setting this avoids the extra space exponent appearing in the earlier randomized-machine conservative bound.
+\begin{corollary}[Deterministic exclusion]
+For each fixed $k\geq2$, $\QSAT_k$ has no deterministic algorithm with simultaneous time and space caps $N^{\tau+o(1)}$, $N^{\sigma+o(1)}$ satisfying
+\begin{equation}\label{eq:classic}
+\tau+(k-1)\sigma<k.
+\end{equation}
+Here and below, strict margins absorb polylogarithmic overhead; caps may be taken with $0\leq\sigma\leq\tau$ and $\tau\geq1$.
+\end{corollary}
+\begin{proof}
+Virtually reduce any language in $\Sigma_k\mathsf{TIME}[n]$ to $\QSAT_k$, invoke the assumed machine, and apply the speedup. The resulting alternating time is $n^{(\tau+(k-1)\sigma)/k+o(1)}=o(n)$, contradicting diagonalization. No physical tape-movement lower bound is used.
+\end{proof}
+\fig{space.pdf}{Deterministic time--space exclusion boundaries from (\ref{eq:classic}). Each line concerns a different problem. A point on or above a line is not proved feasible.}{fig:space}
+
+\section{Adaptive cumulative-memory checkpoint simulation}
+\begin{lemma}[Low-memory checkpoint selection]\label{lem:windows}
+For a run of $t$ transitions with cumulative memory at most $C$, and integer $1\leq q\leq T$, there is an ordered list of at most $\lfloor t/q\rfloor$ internal checkpoint configurations, at most one per complete $q$-step window, with total size at most $C/q$. Including the initial configuration and a terminal segment, gaps have length at most $2q+O(1)$.
+\end{lemma}
+\begin{proof}
+Partition the configuration indices after the initial state into disjoint complete windows of $q$ consecutive indices and one incomplete window. In each complete window take a minimum-size configuration. Its size is at most the average of that window. Summing over disjoint windows gives the bound. The last incomplete window is handled without storing a terminal configuration: simulate to the claimed halt time and test acceptance. Two consecutive minima in adjacent windows are separated by at most $2q$ steps. The initial configuration is fixed apart from the read-only input and logarithmic control information.
+\end{proof}
+
+\begin{theorem}[Hybrid checkpoint speedup, scoped]\label{thm:hybrid}
+Under the serialization, capped-segment simulation, and polynomial-clock contract in Section 2, suppose a fixed deterministic machine has all-input caps $T,S,C$ with $1\leq S\leq T$ and $T\lesssim C\leq TS$, up to routine endpoint constants. For $k=2$ it admits an existential-first or universal-first alternating simulation in $\tilO(\sqrt C)$ time. For every fixed $k\geq3$ it admits such a $k$-block simulation in
+\begin{equation}\label{eq:hybrid}
+\tilO\left((CS^{k-2})^{1/k}+S\right)
+\end{equation}
+time. These are bounds on an alternating verifier, not deterministic checkpoint-discovery algorithms.
+\end{theorem}
+\begin{proof}
+First guess the halt time, the checkpoint times and their serialized configurations. The complete guessed list, with a directory of offsets and lengths for random access, has length $\tilO(C/q+1)$: the number of time and directory records is at most $T/q$, and the charged control convention gives $T=O(C)$. Enforce this size cap before any universal selection. Validate ordering, window membership and segment lengths. If there are no internal checkpoints, directly verify the entire short run.
+
+Universally select an interval, then test its deterministic transition relation. For the first interval start in the actual initial configuration. For each internal interval start from the supplied configuration and compare the resulting configuration with the next supplied one. For the final interval test acceptance at the claimed halt time. Invalid encodings, early or late halting and budget violations are rejected. The unique deterministic execution ensures that simultaneous correctness of every segment is equivalent to acceptance. No cumulative-memory promise on the guessed, invalid run is needed for soundness.
+
+For $k=2$, the initialization and comparison costs of a selected segment are bounded by the entire guessed-list budget. Consequently the branch time is $\tilO(C/q+q)$, yielding the square-root bound with $q\asymp\sqrt C$ (or direct simulation if the clock is shorter).
+
+For $k\geq3$, use the published $(k-1)$-block universal-first speedup on the deterministic segment verifier. It merges with the interval-selection block. Initialization, comparison and capped simulation cost $\tilO(q+S)$ time and $\tilO(S)$ space. The original input and checkpoint list are accessed virtually. This gives
+\[
+\tilO\left( C/q + (qS^{k-2})^{1/(k-1)}+S\right).
+\]
+The choice $q\asymp C^{(k-1)/k}S^{-(k-2)/k}$ balances the first two terms. If that choice is smaller than $S$, use $q\asymp S$; the displayed bound then remains valid because $C\lesssim S^2$. If it exceeds $T$, direct simulation suffices: the proposed balanced expression is then at least $T$ (for $S\leq T$ and $C\leq TS$ this case is in fact avoidable asymptotically). Rounding alters only constants. Complement the verifier of rejection to obtain the opposite initial quantifier.
+\end{proof}
+
+\begin{corollary}[Cumulative-memory exclusion, scoped]\label{cor:cm}
+For every fixed $k\geq2$, in the same model with the locally computable reduction contract, a deterministic $\QSAT_k$ solver cannot satisfy simultaneous caps
+\begin{equation}\label{eq:cm}
+\mu+(k-2)\sigma<k,\qquad \sigma<1.
+\end{equation}
+For $k=2$, the separate space condition can be dropped.
+\end{corollary}
+\begin{proof}
+The virtual reduction multiplies cumulative memory by at most polylogarithmic factors, provided each original step is simulated in polylogarithmic time with only additive polylogarithmic workspace and faithful retention accounting. Charge the original state during each of those extra steps. Theorem~\ref{thm:hybrid} then supplies a $\Pi_k$ simulation in $o(n)$ time under the strict conditions, contradicting the published diagonalization lemma.
+\end{proof}
+\begin{remark}
+This is a model-scoped analytical extension of checkpoint trading, not a claim of novelty or an independently certified theorem. In particular, a peak-space convention permitting free large writes or arbitrary memory restoration is not covered. We do not claim the stronger pure-CM $k$th-root simulation. An inner interval can contain a high-memory spike, and the total CM cap alone does not bound all its checkpoint sizes by $C^{1/k}$.
+\end{remark}
+
+\section{Optimization of alternation-trading schedules}
+\subsection{Linear program for hybrid checkpointing}
+Let $q=N^a$ be the outer interval size, and use branching factor $B=N^b$ at each of the remaining $k-2$ refinement levels. For $k\geq3$, the branch exponent $z$ satisfies
+\begin{align}
+\text{minimize}\quad &z\nonumber\\
+\text{subject to}\quad &z\geq \mu-a,\quad z\geq b+\sigma,\quad
+z\geq a-(k-2)b,\quad z\geq\sigma,\label{eq:lp}\\
+&0\leq a\leq\tau,\quad b\geq0,\quad (k-2)b\leq a.\nonumber
+\end{align}
+The three principal inequalities represent outer checkpoint volume, inner checkpoint volume, and terminal segment simulation. They are not assumed physical lower bounds; they upper-bound the cost of this verifier construction. For $k=2$, minimize $z$ subject to $z\geq\mu-a$, $z\geq a$, $0\leq a\leq\tau$.
+\begin{theorem}[Optimal exponent for the specified schedule]\label{thm:lp}
+If $\max(\tau,2\sigma)\leq\mu\leq\tau+\sigma$ and $0\leq\sigma\leq\tau$, the optimum is
+\[
+z_* = \frac{\mu+(k-2)\sigma}{k},\quad
+a_* = \mu-z_*,\quad b_* = z_*-\sigma\quad(k\geq3).
+\]
+For $k=2$, $z_*=a_*=\mu/2$.
+\end{theorem}
+\begin{proof}
+From the first inequality, $a\geq\mu-z$. From the next two, $b\leq z-\sigma$ and $a\leq z+(k-2)b\leq(k-1)z-(k-2)\sigma$. Combining gives $kz\geq\mu+(k-2)\sigma$. The displayed choices attain all three inequalities with equality. The remaining constraints follow from $\mu\geq2\sigma$, $\mu\leq\tau+\sigma$, and $\sigma\leq\tau$. The two-block result follows by adding its two inequalities and setting them equal.
+\end{proof}
+The closed form is verified by a numerical LP over 2,375 parameter combinations: $k=2,\ldots,20$, five time values, five space values, and five cumulative-residency values, all within the stated envelope. The accompanying Python script and CSV permit reproduction. This checks algebra and numerical optimization only, not the existence of a SAT algorithm.
+
+\subsection{Trading additional alternations against a hypothetical SAT slowdown}
+Under the additional assumption that SAT has a uniform time bound $n^{p+o(1)}$, the locally computable Cook--Levin reduction gives nondeterministic-to-deterministic slowdown with exponent $p$, and thus a nondeterministic-to-conondeterministic simulation of the same exponent. When the trailing subcomputation takes time $t^z$ with input length $O(t^z\mathrm{polylog}(t))$, it can be replaced by the opposite quantifier polarity in time $t^{pz+o(1)}$. Adjacent identical quantifiers merge. The input-length condition is important: for diagonalization at time $t(n)=n^A$, take $A$ sufficiently large (a fixed constant) that the initial $t^z$ is at least $n$, then every subsequent slowdown remains large enough. Polynomial padding and virtual reductions transfer the source bounds at scale $t$; there is no free reading of a larger query.
+
+Consider a hypothetical $\QSAT_k$ solver and a $j=k+r$-block speedup, for fixed $r\geq0$ and $j\geq2$. Eliminate the last $r$ blocks by repeated SAT slowdowns. The remaining $\Pi_k$ time exponent is bounded by
+\begin{equation}\label{eq:trade}
+F_k(r)=p^r\left(\sigma+\frac{\mu-2\sigma}{k+r}\right).
+\end{equation}
+This is the hybrid form when $\mu\geq2\sigma$; the classical analogue replaces $\mu$ with $\tau+\sigma$. In particular, $F_k(r)<1$ would contradict alternating time diagonalization. This derivation applies to this specific sequence of speedups and slowdowns, not every alternation-trading proof.
+\begin{lemma}[No improvement by extra terminal blocks in the large-$p$ regime]\label{lem:noextra}
+For $k\geq2$, $\mu\geq2\sigma\geq0$, and $p\geq1+1/k$, the minimum of (\ref{eq:trade}) over integers $r\geq0$ is attained at $r=0$.
+\end{lemma}
+\begin{proof}
+If $z_k=0$ all values are zero. Otherwise, $z_{k+r}/z_k\geq k/(k+r)$ by nonnegativity of $\sigma$ and $\mu-2\sigma$. Bernoulli's inequality yields $p^r\geq(1+1/k)^r\geq1+r/k$. Hence $F_k(r)\geq F_k(0)$.
+\end{proof}
+This is a useful negative result: granting extra alternations does not overcome an arbitrarily large hypothetical SAT exponent through this schedule. More complex schedules may use different rules; the classical proof-system limit in \cite{buss2015} is also a warning against claiming universal success from numerical searches over known rules.
+
+\subsection{Classical SAT baseline}
+For $k=1$, assume SAT runs in time $n^{p+o(1)}$ and subpolynomial space. First transfer to nondeterministic time $t$, use the classical two-block speedup, then trade away the innermost existential block. The resulting conondeterministic time exponent is $p^2/2$. The strict inequality $p<\sqrt2$ gives the standard contradiction, as in Section 3.3 of \cite{diehl2006}. Allowing $j\geq2$ initial blocks and $j-1$ such slowdowns gives $p^j/j$. The largest threshold within this one-shot schedule is $\max_{j\geq2} j^{1/j}=3^{1/3}$. This is weaker than the established $2\cos(\pi/7)$ threshold from richer alternation trading \cite{williams2013,buss2015}; it is presented as an auditable baseline, not a new record.
+\fig{trading.pdf}{Classical two-block speedup followed by one slowdown, compared with the known limit of the classical subpolynomial-space proof system. The curve is a derivation, not an observed runtime.}{fig:trading}
+
+\section{Conditional separation and numerical squeeze}
+\begin{conjecture}[Quantitative hierarchy collapse]\label{conj:compiler}
+If $\Pclass=\NP$, there exist a fixed $p<\infty$, a fixed $\delta<1$, and simultaneous uniform deterministic algorithms for arbitrarily large fixed $k$ with
+\[
+\tau_k\leq p+(k-1)\delta,\qquad
+\sigma_k\leq v/k
+\]
+for some fixed $0<v\leq1$, in the model of Section 3. All preprocessing, local reductions, descriptor acquisition and verification costs are included. ``Arbitrarily large fixed'' means that $k$ is fixed independently of $N$ for each algorithm.
+\end{conjecture}
+\begin{theorem}[Conditional separation]\label{thm:conditional}
+Conjecture~\ref{conj:compiler} implies $\Pclass\ne\NP$. More generally, the following implication suffices: if $\Pclass=\NP$, then for some $\epsilon>0$ and some fixed $k\geq2$ a uniform deterministic $\QSAT_k$ algorithm satisfies $TS^{k-1}=O(N^{(1-\epsilon)k})$ as simultaneous resource caps.
+\end{theorem}
+\begin{proof}
+Assume $\Pclass=\NP$ and invoke the conjecture. The ratio
+\[
+\frac{p+(k-1)\delta+(k-1)v/k}{k}\longrightarrow\delta<1.
+\]
+Choose a sufficiently large fixed $k$ from the promised levels. Its caps satisfy (\ref{eq:classic}) with strict margin, a contradiction. The general implication contradicts the same published inequality directly. The proof does not use the proposed cumulative-memory theorem and therefore does not depend on the latter's independent review.
+\end{proof}
+A weaker asymptotic sufficient hypothesis is $\liminf_{k\to\infty}(\tau_k/k+\sigma_k)<1$. Conversely, any simultaneous deterministic bounds with $\tau_k=p+(k-1)\delta$ imply $\liminf\sigma_k\geq1-\delta$ by (\ref{eq:classic}); this does not prove the conjecture. Qualitative polynomial hierarchy collapse allows a different polynomial exponent at every level and gives no such quantitative guarantee.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$k$ & $\tau$ upper & $\sigma$ cap & $\mu$ upper & Time floor & CM floor & $z_*$\\\midrule
+2 & 7.000 & 0.2550 & 7.2550 & 1.7450 & 2.0000 & 3.6275\\
+3 & 7.250 & 0.1700 & 7.4200 & 2.6600 & 2.8300 & 2.5300\\
+5 & 7.750 & 0.1020 & 7.8520 & 4.5920 & 4.6940 & 1.6316\\
+7 & 8.250 & 0.0729 & 8.3229 & 6.5629 & 6.6357 & 1.2410\\
+8 & 8.500 & 0.0638 & 8.5638 & 7.5537 & 7.6175 & 1.1183\\
+9 & 8.750 & 0.0567 & 8.8067 & 8.5467 & 8.6033 & 1.0226\\
+10 & 9.000 & 0.0510 & 9.0510 & 9.5410 & 9.5920 & 0.9459\\
+11 & 9.250 & 0.0464 & 9.2964 & 10.5364 & 10.5827 & 0.8831\\
+12 & 9.500 & 0.0425 & 9.5425 & 11.5325 & 11.5750 & 0.8306\\
+15 & 10.250 & 0.0340 & 10.2840 & 14.5240 & 14.5580 & 0.7151\\
+20 & 11.500 & 0.0255 & 11.5255 & 19.5155 & 19.5410 & 0.5992\\
+30 & 14.000 & 0.0170 & 14.0170 & 29.5070 & 29.5240 & 0.4831\\
+\bottomrule\end{tabular}
+\caption{Illustrative compiler parameters $p=6.75$, $\delta=0.25$, $v=0.51$. CM upper is the full-residency product cap. The time floor is published-derived; the CM floor is model-scoped. These are not measurements or inferred true SAT exponents.}
+\end{table}
+\fig{hierarchy.pdf}{Unified resource envelope across fixed hierarchy levels. Time and normalized charged energy share an exponent; writable RAM and auxiliary space share an exponent. Static probe floor is a separate input-access bound. CM floor is the scoped checkpoint result. The first hypothetical strict crossing is at $k=10$.}{fig:hierarchy}
+\fig{optimized.pdf}{Optimized alternating exponent for full residency, compared with a hypothetical average-space exponent of zero. A value below one yields a conditional diagonalization contradiction.}{fig:optimized}
+At $k=10$, the hypothetical time and space caps are $\tau=9$, $\sigma=0.051$. The published weighted exponent is $9.459$ and the optimized alternating exponent is $0.9459$. The weighted margin is $0.541$ and the alternating margin is $0.0541$. At $k=9$ the full-residency weighted exponent is $9.20333$, which does not cross. If CM equals its product bound, the hybrid rule provides no extra gain: $\mu+(k-2)\sigma=\tau+(k-1)\sigma$. If instead average occupied space has exponent $\bar\sigma$ on a common execution or a justified simultaneous cap, $\mu=\tau+\bar\sigma$ and the hybrid rule gains $\sigma-\bar\sigma$. One cannot subtract independent worst-case maxima to infer actual average residency.
+
+\section{Attempted derivation of a marginal exponent below one}\label{sec:marginal}
+The central question is whether $\Pclass=\NP$ alone entails a quantitative upper bound with marginal hierarchy exponent $\delta<1$. We give a restricted positive theorem, a costed compiler criterion, and two barriers to extending the proof. The unrestricted implication is not established.
+
+\subsection{What the ordinary collapse actually supplies}
+Assume that SAT admits a uniform deterministic time bound $N^{p+o(1)}$. With the standard quasilinear local computation-to-SAT encoding used in Section 3, a computation of time $t$ with one additional existential choice block can be collapsed into a deterministic computation of time $t^{p+o(1)}$; a universal block is handled by complementing. The time budget must cover the relevant explicit input and the guessed bits. For fixed $k$, repeated application gives the conservative bound $N^{p^k+o(1)}$ for $\QSAT_k$ (take $p\geq1$ and absorb encoding overhead into the vanishing exponent). This argument gives no shrinking auxiliary-space cap. In particular, its marginal exponent at level $k$ is $p^{k-1}(p-1)$, not a constant less than one. Taking the infimum of known upper bounds does not turn this upper-bound recurrence into a lower bound on all possible compilers.
+
+\begin{lemma}[Effective-width quantifier elimination]\label{lem:width}
+Suppose a quantified formula of encoded length $N$ has $k$ alternating blocks and all but the innermost block have lengths $b_1,\ldots,b_{k-1}$. Write $B=\sum_i b_i$. Assume a uniform SAT solver with time $N^{p+o(1)}$ and auxiliary space $N^{s+o(1)}$ in the matched model. Then the formula can be evaluated deterministically with time
+\[
+T_k\leq 2^B N^{p+o(1)}
+\]
+and space $S_k\leq N^{s+o(1)}+\tilO(B+k)$, provided the source has a locally computable read-only encoding and the pinned leaf formula can be accessed virtually with polylogarithmic overhead. The same result holds for a sound, uniformly acquired decision-preserving transformation producing such a formula of length $N^{1+o(1)}$, with its acquisition and verification resources added to these bounds.
+\end{lemma}
+\begin{proof}
+Traverse the outer quantifier tree depth first, applying OR at existential nodes and AND at universal nodes. There are at most $2^B$ leaves. Each leaf fixes the outer variables and is a SAT instance or its universal dual. On a read of a literal identifier the virtual input procedure checks whether it is fixed and returns the corresponding substituted value, or an unchanged identifier. Equivalently, append a virtual list of unit pins and use an appropriate circuit or formula encoding. A read-only indexed input and a balanced search structure for the $B$ fixed values suffice with polylogarithmic overhead for fixed $k$. The traversal stores the current outer assignment and branch-control state, and reuses the SAT solver's memory between leaves. The resulting time and space bounds follow; short-circuiting can only reduce work. No oracle is used without paying for its execution.
+\end{proof}
+\begin{corollary}[A proved restricted additive slope]
+If $b_i\leq d\log_2 N+O(1)$ for every outer block, for a fixed $0\leq d<1$, the lemma gives
+\[
+\tau_k\leq p+(k-1)d,\qquad \sigma_k\leq s+o(1).
+\]
+Thus a marginal exponent below one is achievable for this restricted class. If $s+d<1$, these caps have the numerical form needed for a hierarchy contradiction at sufficiently large fixed $k$.
+\end{corollary}
+The restricted class is not the unrestricted complete problem $\QSAT_k$. For example, a block containing $\Theta(N/\log N)$ variables may require exponentially many explicit branches. Splitting it into short blocks of the same quantifier polarity does not reduce the total $B$, and these blocks do not count as new alternations. A proof of the desired compiler must instead achieve a semantic compression of the effective interfaces, with acquisition, coverage, and space charged. The lemma is a mechanism and a quantitative target, not a separation proof.
+
+\subsection{Generalized local-query budget and exact conditions}
+Let an alleged compiler for $\QSAT_k$ acquire a decision-preserving representation in time $N^{r_k+o(1)}$ and invoke at most $N^{a_k+o(1)}$ SAT queries, each of encoded length at most $N^{b_k+o(1)}$. Include all encoding, combination and virtual input overhead in the respective caps; in particular, suppose each query's execution costs at most $N^{pb_k+o(1)}$ and the total simultaneous writable space is at most $N^{s_k+o(1)}$. Then its time exponent is at most
+\[
+\max(r_k,a_k+pb_k),
+\]
+so a sufficient separation condition under the assumption $\Pclass=\NP$ is
+\begin{equation}\label{eq:localbudget}
+\max(r_k,a_k+pb_k)+(k-1)s_k<k.
+\end{equation}
+This permits even full-size queries ($b_k=1$), if the number of calls and all other overheads are sufficiently limited. A materialized query of length $N^{b_k}$ uses that much writable space; one must charge it or prove the virtual access contract. A polynomial bound on discovery alone is insufficient: its exponent $r_k$ must meet (\ref{eq:localbudget}). The same equation applies to adaptive queries, since it uses a worst-case bound on the total executed calls.
+
+\begin{theorem}[Marginal slope criterion, conditional]\label{thm:slope}
+Suppose $\Pclass=\NP$ entails, for an unbounded set of fixed levels $k$, uniform compilers satisfying the above hypotheses with
+\[
+\limsup_{k\to\infty}\frac{\max(r_k,a_k+pb_k)}{k}\leq d,
+\qquad \limsup_{k\to\infty}s_k\leq s,
+\qquad d+s<1,
+\]
+where limits are along the promised levels. Then $\Pclass\ne\NP$.
+\end{theorem}
+\begin{proof}
+Choose a sufficiently large fixed level so that the sum of the two normalized resource bounds is strictly below one. Equation (\ref{eq:localbudget}) follows, with a fixed positive slack absorbing polylogarithmic costs. The published deterministic exclusion (\ref{eq:classic}) contradicts the claimed compiler. Thus the assumption and compiler implication cannot coexist.
+\end{proof}
+This criterion relaxes the original requirement $s_k\leq v/k$. The proof still needs the compiler implication itself. In particular, $d<1$ without compatible space control is not sufficient.
+
+\subsection{Why strategy minimization does not close the gap}
+Under $\Pclass=\NP$, the minimum equivalent circuit problem for explicitly encoded Boolean circuits (with a polynomially bounded candidate size) can be decided in polynomial time: the predicate has the form $\exists D\,\forall x\,[D(x)=C(x)]$, hence belongs to $\Sigma_2^P$, which collapses to $\Pclass$. Search-to-decision reconstructs a circuit in polynomial time. Similarly, at any fixed hierarchy level, individual winning moves on a given history can be found bitwise using the collapsed hierarchy, and these polynomial-time response algorithms give polynomial-size strategy circuits. This does not mean that an entire exponential response table can be output in polynomial time. These conclusions do not bound the minimum circuit size by a sublinear power of the original input, or the exponent of the search procedure independently of hierarchy depth. Constructing the full computation circuit before minimizing it already spends at least its explicit representation length. Implicit compilation requires an additional theorem.
+
+A second safeguard is relativization. Baker, Gill, and Solovay exhibit an oracle relative to which $\Pclass=\NP$ \cite{baker1975}. Thus a complete separation argument cannot consist entirely of rules valid under arbitrary matched oracle augmentation. This does not rule out a nonrelativizing compiler or show that any individual conditional lemma is false; it requires locating the step where explicit ordinary computation is essential. In particular, one cannot assume that a locally computable ordinary Cook--Levin encoding also encodes arbitrary oracle answers for free.
+
+\begin{table}[htbp]\small\centering
+\begin{tabularx}{\linewidth}{@{}p{.30\linewidth}X p{.23\linewidth}@{}}\toprule
+Attempt & Quantitative consequence & Status\\\midrule
+Ordinary hierarchy collapse & $p_k\leq p^k$ with exponent slack & Conditional standard upper bound\\
+Small outer interfaces & $p_k\leq p+(k-1)d$ for $d<1$ & Proved restricted theorem\\
+Batched local SAT calls & $p_k\leq\max(r_k,a_k+pb_k)$ & Conditional cost lemma\\
+Minimum circuit / strategy synthesis & Some polynomial acquisition bound & No uniform exponent guarantee\\
+Universal effective-interface discovery & Would need (\ref{eq:localbudget}) or equivalent & Open, separation-strength\\\bottomrule
+\end{tabularx}
+\caption{Results of the attempt to derive $\delta<1$. No unrestricted quantitative collapse is inferred.}
+\end{table}
+
+\section{Exact epsilon ranges and sensitivity analysis}\label{sec:epsilon}
+Define the conditional margin for simultaneous time and space caps by
+\begin{equation}\label{eq:epsilon}
+\epsilon_T(k)=1-\frac{\tau_k+(k-1)\sigma_k}{k}.
+\end{equation}
+If this number is positive, every $0<\epsilon<\epsilon_T(k)$ is a sufficient strict target, allowing exponent slack. Equality at the upper endpoint is valid for exact exponent caps with no additional growth, not automatically for $o(1)$ overheads. With the illustrative compiler $\tau_k=p+(k-1)\delta$ and $\sigma_k=v/k$,
+\[
+\boxed{\epsilon_T(k)=1-\delta-\frac{p-\delta+v}{k}+\frac{v}{k^2}.}
+\]
+Positive margin is equivalent to
+\[
+\delta<\delta_{\max}(k):=\frac{k-p}{k-1}-\frac vk.
+\]
+For arbitrary fixed $p$ and bounded $v$, the limit is $1-\delta$; every fixed $\epsilon$ strictly between zero and this limit is eventually attained if the hypothetical compiler exists. A sufficient depth is $k>(p-\delta+v)/(1-\delta-\epsilon)$ when the denominator is positive. The exact formula can yield earlier crossings.
+
+\begin{table}[htbp]\small\centering
+\begin{tabular}{@{}rrrr@{}}\toprule
+$k$ & $\epsilon_T$ & Strict upper limit on $\delta$ & $\epsilon_{CM}$ at zero average-space exponent\\\midrule
+5 & $-0.631600$ & $-0.539500$ & $-0.611200$\\
+8 & $-0.118281$ & $0.114821$ & $-0.110312$\\
+9 & $-0.022593$ & $0.224583$ & $-0.016296$\\
+10 & $0.054100$ & $0.310111$ & $0.059200$\\
+11 & $0.116942$ & $0.378636$ & $0.121157$\\
+12 & $0.169375$ & $0.434773$ & $0.172917$\\
+15 & $0.284933$ & $0.555286$ & $0.287200$\\
+20 & $0.400775$ & $0.671868$ & $0.402050$\\
+50 & $0.610004$ & $0.872453$ & $0.610208$\\
+100 & $0.679951$ & $0.936819$ & $0.680002$\\\bottomrule
+\end{tabular}
+\caption{Exact formulas evaluated for the hypothetical parameters $p=6.75$, $\delta=0.25$, $v=0.51$. The last column uses the separately scoped hybrid CM rule and a hypothetical zero average-space exponent. Values are rounded.}
+\end{table}
+\fig{epsilon.pdf}{Conditional margin and allowable marginal exponent as functions of fixed hierarchy depth. Positive margins are incompatible with the established resource exclusion only if the plotted upper bounds can actually be proved.}{fig:epsilon}
+\fig{epsilon_region.pdf}{Sensitivity at ten blocks. The black curve is the zero-margin boundary; the point is the illustrative choice, not an observed algorithm.}{fig:epsregion}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}rr@{}}\toprule
+Desired $\epsilon$ & First fixed level with $\epsilon_T(k)>\epsilon$\\\midrule
+0.01 & 10\\
+0.05 & 10\\
+0.10 & 11\\
+0.25 & 14\\
+0.50 & 28\\
+0.70 & 141\\\bottomrule
+\end{tabular}
+\caption{Exact strict crossings computed by rational arithmetic, rather than the more conservative sufficient-depth formula.}
+\end{table}
+For $k=10$, the range is $0<\epsilon<0.0541$ with slack, so $0.05$ is an illustrative target. With average-space exponent $\bar\sigma$ defined by a justified simultaneous CM cap $\mu\leq\tau+\bar\sigma$, the hybrid margin is
+\[
+\epsilon_{CM}=1-\frac{\mu+(k-2)\sigma}{k}
+\geq\epsilon_T+\frac{\sigma-\bar\sigma}{k}.
+\]
+At ten blocks the illustrative values for $\bar\sigma/\sigma=1,0.75,0.5,0.25,0$ are respectively $0.054100$, $0.055375$, $0.056650$, $0.057925$, $0.059200$. This is a sensitivity calculation, not a proof of achievable residency. The numerical files \texttt{epsilon.py} and \texttt{epsilon\_ranges.csv} reproduce the figures and margins for levels 2 through 200.
+
+\paragraph{Conclusion of the attempted proof.} The restricted effective-width theorem proves a slope below one for an explicit class; the full compiler criterion isolates the missing quantitative step. None establishes that $\Pclass=\NP$ forces the necessary slope and simultaneous space bound for unrestricted quantified SAT. Thus the positive numerical margins are conditional and the unconditional separation remains open.
+
+\section{Entropy deficit and compulsory recovery}
+A deterministic state and its future output are functions of the original source. Therefore an $n$-bit source has at most $n$ bits of Shannon entropy in its entire execution trace. A one-bit decision may still be computationally expensive. The proper distinction is between information already encoded, information retained, and the cost of deriving an answer.
+
+A static cell-probe model with unlimited free computation and retention can read the entire $N$-bit input in $\lceil N/w\rceil$ probes and solve any computable decision problem for free. For a matching exponent-level lower bound, encode $g$ independent constant-size gadgets, each selected by one private bit to be either satisfiable or unsatisfiable. Their conjunction is satisfiable precisely when every block is satisfiable. On the all-satisfiable input every deterministic exact solver must inspect a distinguishing bit in each block, since switching an uninspected block changes the answer. With a fixed indexed layout, $N=\Theta(g\log g)$ and a logarithmic-width probe intersects at most $O(\log N)$ block-specific bits. Hence some run requires $\Omega(N/\log^2 N)$ probes. Vacuous additional quantifiers preserve the decision; the fixed layout must preserve the independent block choices. Thus the static probe floor in Figure~\ref{fig:hierarchy} has exponent one, rather than $k$. No superpolynomial static probe lower bound follows from hierarchy depth alone. Online interfaces can force repeated transfers; dynamic partial sums provide established examples \cite{patrascu2006}.
+
+\begin{lemma}[Adaptive parity recovery with a sketch]\label{lem:parity}
+Let $X,q$ be independent uniform $n$-bit strings. Partition $X$ into $K=n/w$ cells of $w$ bits. A deterministic algorithm first retains a summary $M(X)$ of at most $s$ fixed bits, then sees $q$ and probes at most $P$ distinct cells adaptively. Let $Y=q^\top X\bmod2$ and $V$ be the complete probe transcript. Then
+\[
+H(Y\mid q,M,V)\geq \max\left\{0,1-2^{s-n}\sum_{j=0}^{P}\binom Kj2^{wj}\right\}.
+\]
+Consequently, exact answers for all sources and queries require $s+\log_2\sum_{j=0}^{P}\binom Kj2^{wj}\geq n$.
+\end{lemma}
+\begin{proof}
+For each summary, probed subset $U$, and observed contents $v$, let $A$ be the resulting nonempty fiber of possible sources. For fixed $q$, a deterministic adaptive transcript defines such a fiber; any ordering or early termination is determined by the observed answers and $q$. Set $\beta_A(q)=|A|^{-1}\sum_{x\in A}(-1)^{q^\top x}$. Fourier orthogonality gives $\mathbb E_q\beta_A(q)^2=1/|A|$. For fixed $q$, each actual leaf has probability $|A|/2^n$. Summing its contribution to expected squared bias, then enlarging the sum to every possible nonempty fiber, bounds that expectation by the number of possible fibers divided by $2^n$. There are at most $2^s\sum_{j\leq P}\binom Kj2^{wj}$ such fibers (duplicates only enlarge the bound). Binary entropy satisfies $h_2((1+\beta)/2)\geq1-\beta^2$, yielding the inequality. The necessary condition follows when the entropy vanishes.
+\end{proof}
+\fig{entropy.pdf}{Online parity query: for bit probes and retained fraction $s/n$, exact recovery requires asymptotically $s/n+h_2(P/n)+P/n\geq1$ for $P/n\leq1/2$. The graph is a sufficient exclusion, not the optimal achievable boundary.}{fig:entropy}
+For nonlinear compatibility queries $G_X(q)$ the same proof works if every fiber $A$ satisfies $\mathbb E_q\beta_A(q)^2\leq\kappa/|A|$ with $\beta_A(q)=|A|^{-1}\sum_{X\in A}(-1)^{G_X(q)}$. This is a precise spectral property to test on constraint-generated functions. For a sequence of independent future queries, the parity lemma yields $\Omega(Jn/w)$ total expected probes when retained state is uniformly $o(n)$, by truncation at a small constant fraction of cells and conditioning on the preceding query values. The input is still uniform conditional on previous query \emph{values} (not on their answers); the summary may depend on the source and previous queries. An adaptive query sequence depending on answers requires a new argument. Online requirements and separately counted query length cannot be silently imposed on a static solver.
+
+\section{Cross-representation research and the missing bridge}
+The original project compares balanced 3-SAT (two positive and two negative occurrences), exact-one SAT, ordinary $k$-SAT, T5 tournament constraints (ordered and strict symmetric relations are distinct), signed E/B occupancy networks, and counting problems. They provide useful mechanisms for constructing computational descriptors. None establishes a universal contraction. Decision reductions must be charged in original encoded length; counting reductions must also preserve multiplicities or provide an exact correction. A communication or probe lower bound transfers only when the reduction preserves the declared access interface.
+\begin{table}[htbp]\small\centering
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}p{.31\linewidth}X@{}}\toprule
+Representation & Potential checkpoint mechanism & Unresolved requirement\\\midrule
+Balanced 3-SAT & Sparse syndrome and phase hulls & Acquire anchors and exclude empty cells globally.\\
+Exact-one SAT & Rational and modular linear elimination & Boolean compatibility after affine projection.\\
+Strict T5 & Symmetry and regional masks & Uniformly acquire sufficient masks.\\
+E/B & Equality quotient, matching, flow & Resolve residual mixed occupancy.\\
+\#SAT & Capped counts and generating functions & No unrestricted count-to-decision lower-bound transfer.\\
+WRAPPER / prime descriptors & Shared DAGs, algebraic signatures & Charge bit lengths, construction and decoding.\\
+Entropy recovery & Retention vs. probing & Make the obligation compulsory for static decision.\\\bottomrule
+\end{tabularx}
+\caption{Candidate mechanisms for the conditional upper envelope, not verified universal algorithms.}
+\end{table}
+
+One candidate is to replace a complete configuration by a descriptor $d_t$ decoded by a fixed uniform procedure in time $R$. If all selected descriptors have total length at most $\tilO(C_D/q)$ and exact segment verification, including reconstruction and endpoint comparison, costs $\tilO(q+R)$, the two-block proof gives $\tilO(\sqrt{C_D}+R)$. This requires a sound, fully specified decoding contract for arbitrary guessed descriptors. Small Kolmogorov description length alone is not enough: the original input, algorithm and timestamp already describe a deterministic state, but replay can take the full original runtime. Likewise, a quantified formula may be true for a simple reason without executing any of its potential response queries. For example, $\forall q\exists z\,[z=q^\top X\bmod2]$ is always true despite the online recovery lower bound.
+
+\section{Proof audit and next obligations}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.33\linewidth}X@{}}\toprule
+Obligation & Acceptance criterion\\\midrule
+Quantitative upper envelope & Derive the required resource product solely from the assumption $\Pclass=\NP$, without presupposing small space or a fixed exponent across levels.\\
+Compressed checkpoint rule & Specify exact local decoding, valid update logs, endpoint consistency, address costs and behavior on invalid guesses.\\
+Universal strategy aggregation & Prove coverage and acquisition, including UNSAT; do not mandate enumeration of all challenges.\\
+Pure-CM speedup & Either prove a stronger sound recursive rule or give a counterexample to the proposed rule; high-memory spikes remain unresolved.\\
+Nonrelativization & Identify a proof step not valid for arbitrary oracles, since collapsing oracles exist \cite{baker1975}.\\
+Independent review & Recheck the new scoped simulation and reduction accounting; reproduce the numerical optimizer.\\\bottomrule
+\end{tabularx}
+\end{center}
+The separation criterion itself is logically valid, but is separation-strength: its missing quantitative implication cannot be inferred from a numerical crossing. Indeed, proving the implication would prove $\Pclass\ne\NP$; conversely, if $\Pclass\ne\NP$, the implication is vacuously true. It is therefore not a weaker established premise or evidence of closeness to a resolution. The classical bounds already suffice for the conditional contradiction, and the new CM analysis is valuable independently as a scoped resource refinement. No unconditional P versus NP proof is asserted.
+
+\paragraph{Reproducibility.} The source package includes this \LaTeX{} file, BibTeX database, vector figures, Python script and CSV of optimized exponents. Run \texttt{python optimize.py} (NumPy, SciPy and Matplotlib), then \texttt{latexmk -pdf manuscript.tex} (or run pdfLaTeX, BibTeX8, and pdfLaTeX twice). The additional script \texttt{epsilon.py} reproduces the epsilon tables and figures. All numerical illustrations are analytic or LP-generated; no SAT solver benchmarks, physical energy measurements or proof-assistant verification were performed.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
