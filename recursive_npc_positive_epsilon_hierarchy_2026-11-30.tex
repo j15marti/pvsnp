@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Open implication}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\QSAT}{\mathsf{QSAT}}
+\newcommand{\polylog}{\operatorname{polylog}}
+\title{Recursive NP-Complete Kernels and Quantitative Hierarchy Collapse\\
+\large A charged contraction criterion and the positive-epsilon separation attempt}
+\author{P versus NP research notes}
+\date{November 30, 2026 (Pacific Time)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We develop two distinct proof routes. First, a polynomially acquired hereditary reduction of an NP-complete language into smaller instances with decreasing aggregate power potential implies $\PP=\NP$. Second, under $\PP=\NP$, a hypothetical hierarchy-lowering compiler with sufficiently small simultaneous time and space exponents would contradict the deterministic time-space lower bounds of Fortnow, Lipton, van Melkebeek and Viglas (FLMV). We derive exact contraction thresholds, heterogeneous query bounds, and a weak contraction recurrence with charged virtual access. An algebraic compression theorem for Boolean-constrained ternary affine systems provides a candidate structural mechanism. Static tape entropy bounds and their limitations are proved separately. The universal compiler existence implication remains open. This manuscript is a proof attempt, not a resolution of P versus NP.
+\end{abstract}
+\tableofcontents
+
+\section{Models and proof status}
+All lengths are encoded bit lengths, not just variable counts. An algorithm is uniform and exact on every valid instance; its local work, preprocessing, query acquisition, recursion, combination, retained state and virtual access are charged. No ETH, SETH or other unproved complexity assumption is used as a premise. The separation route temporarily assumes $\PP=\NP$; the constructive route does not.
+For a fixed $k$, let $Q_k$ denote a standard resource-preserving complete quantified Boolean decision problem for $\Sigma_k^P$, with the matrix convention appropriate to the last quantifier. Use the random-access machine of FLMV for quantitative hierarchy claims. Input is read-only; all writable workspace including query storage is charged. Separate sequential-tape arguments below do not automatically transfer to random-access input. Each limit in input length is taken for a fixed $k$ before considering large $k$. No uniform solver for unbounded-alternation QBF is inferred.
+Write time and space caps as $N^{t+o(1)}$ and $N^{s+o(1)}$. These are simultaneous upper bounds, not necessarily optimal or tight. Cumulative memory is the sum of live configuration storage sizes over time, under an explicitly specified storage convention.
+
+\section{Established hierarchy exclusion}
+\begin{theorem}[FLMV and resource-preserving QSAT reduction]\label{thm:flmv}
+For each fixed integer $k\ge2$, a simultaneous deterministic resource cap for $Q_k$ in the matched random-access model must satisfy
+\[
+ t+(k-1)s\ge k.
+\]
+\end{theorem}
+\begin{proof}
+The checkpoint simulation of a deterministic computation with bounds $T,S$ uses $k$ alternating blocks and time $O((TS^{k-1})^{1/k})$ in the relevant regime $T\ge S$. This follows by optimizing $O((k-1)bS+T/b^{k-1})$ over the checkpoint branching parameter $b$. FLMV Theorem 7.11 and its proof use complementary alternating-time diagonalization to rule out a sublinear simulation of the entire linear-time $k$-block class \cite{flmv}. Theorem 7 of Diehl and van Melkebeek supplies the time- and space-preserving transfer from $Q_k$ up to polylogarithmic overhead \cite{dvm}. A strict exponent gap absorbs these overheads. If $t+(k-1)s<k$, the transfer and simulation yield $\Sigma_k\mathrm{TIME}(n)\subseteq\Pi_k\mathrm{TIME}(o(n))$, contrary to diagonalization. The trivial regime $S>T$ can be handled by tightening occupied space to time up to model overhead; a forbidden profile already requires sublinear space for ordinary $t\ge1$.
+\end{proof}
+The same deterministic exclusion applies to the complementary complete $\Pi_k^P$ problem by flipping the final answer. A deterministic oracle class $\Delta_{k+1}^P=P^{\Sigma_k^P}$ inherits this restriction for a suitably resource-preserving complete task. Ordinary polynomial completeness does not suffice for exponent transfer.
+
+Define $Z_k=(t_k+(k-1)s_k)/k$. A strict gap $Z_k<1$ is forbidden; equality alone is not excluded by this argument. With $s=1-\eta$, the required time exponent is
+\[
+ t\ge 1+(k-1)\eta.
+\]
+For a fixed $t=p$ and $\eta>0$, the first excluded integer level is $\max(2,\lfloor 1+(p-1)/\eta\rfloor+1)$. For $\eta=10^{-5}$ and $p=20$ this is $1{,}900{,}002$. A hierarchy-dependent saving also suffices if $p$ is uniformly bounded and $(k-1)\eta_k$ is unbounded.
+
+\section{Constructive route: hereditary NPC recursion}
+\begin{theorem}[Weighted potential]\label{thm:potential}
+Let $A$ be NP-complete. Suppose an exact uniform algorithm on an instance of encoded length $N$ either decides it locally or produces a finite set of strictly smaller instances of $A$, with lengths $M_i\ge1$, and combines their answers in local time $O(N^a)$, including generation. Suppose fixed $C>0$, $a\ge0$ satisfy
+\[
+ \sum_i M_i^C\le N^C-1
+\]
+on every nonterminal instance. Then $\PP=\NP$.
+\end{theorem}
+\begin{proof}
+By induction the total time is at most $K N^{C+a}$ for a sufficiently large constant $K$: indeed $\sum_i M_i^{C+a}\le N^a\sum_i M_i^C\le N^{C+a}-N^a$. The saved term covers the local cost. Bounded-size base cases are decidable by a finite table. The recursion is well founded.
+\end{proof}
+In particular, with at most $O(N^q)$ children of size $O(N^\beta)$, $0<\beta<1$, choose any $C>q/(1-\beta)$ and absorb constants by a fixed base-case threshold. The sharper time exponent is at most $\max(a,q/(1-\beta))+\delta$ for every fixed $\delta>0$, by direct induction on the recurrence. With $B$ constant children of size at most $N/c$, $c>1$, the usual divide-and-conquer bound is $O(N^{\max(a,\log_c B)}\log N)$. Thus fixed positive power contraction is sufficient but not necessary.
+For variable savings $M_i\le N^{1-\epsilon(N)}$ and at most $N^{q(N)}$ children, the condition $q(N)\le C\epsilon(N)$ gives nonincrease of the power potential. If sizes strictly decrease, there are at most $N$ levels, each with total potential at most $N^C$; local cost then totals $O(N^{C+a+1})$. This remains polynomial even if $\epsilon(N)\to0$. Constants must be incorporated into the budget rather than dropped.
+\begin{theorem}[Cross-representation cycle]
+Suppose exact uniform reductions $A\to B$ and $B\to A$ produce polynomially many children of size $O(N^\beta)$ and $O(M^\delta)$ respectively, with polynomial local costs. If $\beta\delta<1$ and both apply to all generated instances, then $\PP=\NP$ for NP-complete $A$.
+\end{theorem}
+\begin{proof}
+Compose the reductions to obtain a hereditary power-size self-reduction of $A$. For invocation exponents $q_A,q_B$ the composed count exponent is $q_A+\beta q_B$; the local cost exponent is bounded by $\max(a_A,q_A+\beta a_B)$ with polylogarithmic or constant overhead absorbed in slack. Apply Theorem \ref{thm:potential}.
+\end{proof}
+A fixed finite cycle of representations generalizes the size exponent to the product of all edge exponents. Applicability and exact composition are substantive obligations; a negative logarithmic cycle of advertised bounds alone is not a proof.
+
+\section{An exact algebraic compression mechanism}
+Let $Ax=\mathbf1$ over $\mathbb F_3$ with $x\in\{0,1\}^n$. For monotone exact-one clauses of size three this is exactly the original predicate: an integer clause sum in $\{0,1,2,3\}$ is congruent to one modulo three precisely when it equals one.
+Gaussian elimination either reports inconsistency or gives $x_i=f_i(z)$ with $r$ original free coordinates $z\in\{0,1\}^r$ and affine ternary $f_i$. Each dependent coordinate must avoid residue two.
+\begin{theorem}[Quadratic row-span compression]\label{thm:quad}
+The Boolean solution set is preserved by retaining at most $1+r+\binom r2$ original affine membership constraints. The retained encoding uses $O(r^3)$ ternary coefficients, and a bounded-fan-in Circuit-SAT encoding has $O(r^3\log(r+2))$ bits under a standard gate-list convention.
+\end{theorem}
+\begin{proof}
+For Boolean $z$, membership of $f_i(z)$ in $\{0,1\}$ is equivalent to $P_i(z)=f_i(z)(f_i(z)-1)=0$ in $\mathbb F_3$. Reduce all $z_j^2$ to $z_j$. The resulting coefficient vectors lie in the space spanned by $1,z_j,z_jz_\ell$ for $j<\ell$. Select independent original rows spanning the row space by elimination. Vanishing of the selected polynomials implies vanishing of every row, and conversely. Retain the original affine expressions, not the expanded polynomials. Each has $O(r+1)$ coefficients; computing each modular sum uses $O(r+1)$ Boolean gates, and a conjunction of membership tests adds linear overhead.
+\end{proof}
+If only $e$ distinct pair monomials occur and every retained affine expression has support at most $w$, a sparse encoding uses $O((1+r+e)(1+w)\log(N+2))$ bits. For fixed parameterization, assigning each original row its additive encoded cost and greedily adding independent rows in increasing cost order gives a minimum-weight spanning subset by the linear matroid basis theorem. Shared circuit gates may make actual costs nonadditive; the additive optimum need not optimize shared circuit size.
+If $r=N^{\alpha+o(1)}$, the dense circuit exponent is at most $3\alpha$. A return reduction of exponent $\delta$ closes the cycle if $3\alpha\delta<1$. The sparse version instead requires $\delta(\max(\alpha,e_0)+w_0)<1$ for growth exponents $e_0,w_0$. No universal dimension or support bound has been proved. Exact regional decomposition may replace a single large kernel by several smaller kernels; every compatibility branch must be included in Theorem \ref{thm:potential}.
+Pointwise row-span redundancy removal preserves quantified truth when the variable domain and quantifier prefix are unchanged. Arbitrary Gaussian elimination of quantified variables does not preserve causal strategy dependencies. Ordinary NP kernel compression does not by itself lower a quantifier level.
+
+\section{Separation route: charged hierarchy-lowering compilers}
+Assume $\PP=\NP$. Every fixed $\Sigma_k^P,\Pi_k^P,\Delta_k^P$ then equals $\PP$, but the polynomial exponents can depend on $k$. Counting and unbounded alternation are not known to collapse from this assumption.
+Consider an exact controller for $Q_{k+1}$ making serial adaptive calls to $Q_k$. Suppose its local time and retained space caps are $N^{a_k+o(1)}$ and $N^{b_k+o(1)}$, including all generation and combination. It makes at most $N^{q_k+o(1)}$ calls of explicit encoded size $N^{\beta_k+o(1)}$. All simulation overhead must fit these exponents. Then
+\begin{align}
+ t_{k+1}&\le\max(a_k,q_k+\beta_k t_k),\\
+ s_{k+1}&\le\max(b_k,\beta_k,\beta_k s_k).
+\end{align}
+These are upper-envelope recurrences, not assertions that optimal exponents satisfy equality.
+For heterogeneous calls define $J_k(v)=\limsup_{N\to\infty}\log_N\max(1,\max_x\sum_i M_i(x)^v)$, taking the worst case over input and its actual correct oracle transcript. Replace $q_k+\beta_k t_k$ by $J_k(t_k)$ when uniform subpolynomial overheads are controlled. If virtual rather than explicit input is used, a decoder costing $N^{\gamma_k+o(1)}$ per request adds $\gamma_k$ to the corresponding time exponent. All nested decoder calls must be charged, and the total provider workspace replaces the explicit query storage term. A descriptor of length $N^\beta$ for a longer query is not itself a query of length $N^\beta$.
+
+\begin{theorem}[Fixed contraction exclusion]\label{thm:fixed}
+Suppose under $\PP=\NP$ the preceding exact controllers exist for every consecutive level from a fixed base level, with constants $a,q,b,\beta$ independent of $k$, $0<\beta<1$, and $h=\max(b,\beta)<1$. Then $\PP\ne\NP$.
+\end{theorem}
+\begin{proof}
+Under the assumption the base complete problem has a finite polynomial time and space profile. Iterate the upper envelopes, which converge to
+\[
+ t_*=\max(a,q/(1-\beta)),\qquad s_*=h.
+\]
+For sufficiently large fixed $k$, $t_k+(k-1)s_k<k$, contradicting Theorem \ref{thm:flmv}. The finite-level construction is valid even if machine descriptions and hidden constants depend on the fixed level. No claim about unbounded QBF is needed.
+\end{proof}
+The theorem is a conditional separation criterion. The compiler implication from $\PP=\NP$ is not established. Indeed any unconditional complete controller with these caps is impossible once there is a finite polynomial base profile.
+
+\begin{theorem}[Weak virtual contraction]\label{thm:weak}
+Suppose under $\PP=\NP$ exact hierarchy-lowering controllers have $\beta_k=1-\alpha/k$ for fixed $\alpha>0$ and all sufficiently large consecutive fixed $k$, complete workspace caps $s_k\le s<1$, fixed local time exponent $a$, invocation exponent $q$ and fully charged virtual access exponent $\gamma$. If
+\[
+ (q+\gamma)/(1+\alpha)+s<1,
+\]
+then $\PP\ne\NP$.
+\end{theorem}
+\begin{proof}
+For $k>\alpha$, the time envelope satisfies $t_{k+1}\le\max(a,q+\gamma+(1-\alpha/k)t_k)$. Put $D=(q+\gamma)/(1+\alpha)$. The linear sequence $Dk$ solves the affine part exactly. For any $D'>D$, $D'k$ is a supersolution above the fixed floor for sufficiently large $k$; adding a fixed nonnegative constant accommodates the starting value since the multiplier is at most one. Thus $\limsup t_k/k\le D$. The normalized FLMV potential has limsup at most $D+s<1$, a contradiction.
+\end{proof}
+The space cap is critical: if a query of length $N^{1-\alpha/k}$ is materialized, its storage exponent tends to one. Virtual generation must include time for parent access, metadata, recomputation, and retained state. For intermittent transitions an affine upper recurrence $t_{k+1}\le d_k+\beta_k t_k$, with $d_k$ covering the local floor, expands into
+\[
+ t_k\le t_1\prod_{i<k}\beta_i+
+ \sum_{j<k}d_j\prod_{j<i<k}\beta_i.
+\]
+If this bound divided by $k$, plus the actual space upper exponent weighted by $(k-1)/k$, is strictly below one at any fixed level, the proposed controller is excluded.
+
+\section{Finite hierarchy calculations through level 1000}
+For the illustrative constants $a=9.3,q=5.7,b=0.70,\beta=0.57$, the fixed envelope has $t_*=5.7/0.43=13.25581395\ldots$, $s_*=0.70$. The following are limiting-envelope calculations, not measured resource bounds.
+\[
+\begin{array}{rcc}
+\toprule
+k& Z_k &1-Z_k\\
+\midrule
+10&1.955581&-0.955581\\
+42&0.998948&0.001052\\
+100&0.825558&0.174442\\
+500&0.725112&0.274888\\
+1000&0.712556&0.287444\\
+\bottomrule
+\end{array}
+\]
+The first excluded limiting level is 42. The finite-depth recurrence can cross later for a large starting exponent; no finite level bound uniform over arbitrary initial exponents follows merely from convergence.
+With $\epsilon_T=1-\beta$, $\epsilon_S=1-h$, the limiting exclusion is
+\[
+ \max(a,q/\epsilon_T)<1+(k-1)\epsilon_S.
+\]
+If the query storage determines $h=\beta$ and the invocation term dominates, the critical size saving is
+\[
+ \epsilon_T>\frac{\sqrt{1+4(k-1)q}-1}{2(k-1)}.
+\]
+At $k=1000,q=5.7$ this is approximately $0.07504$. A fixed arbitrarily small positive contraction is enough at some sufficiently large fixed level under the remaining compiler assumptions, but $\epsilon=0$ is not covered by the geometric recurrence. It can still support polynomial constructive recursion if aggregate branching satisfies Theorem \ref{thm:potential}.
+
+\section{Entropy and cumulative-memory accounting}
+Consider a deterministic machine with one sequential read-only input head, finite alphabet, and a fixed number of work tapes. For separated equality input $u\#0^L\#v$ with $|u|=|v|=m$, choose accepting pairs $(u,u)$ uniformly. For each fixed boundary in the padding, simulate the machine by two parties, each holding its side, exchanging complete work configurations when the input head crosses. Distinct accepting diagonal pairs must have distinct communication transcripts: otherwise the rectangle property forces acceptance of a crossed unequal pair. Hence the expected self-delimiting transcript length is $\Omega(m)$ (up to an additive constant). Summing over the $L$ boundaries gives $\Omega(mL)$ expected serialized bits. Each step crosses at most one such boundary. With polynomial time, configuration serialization takes $O(S_{\rm live}+\log N)$ bits under a contiguous occupied-workspace convention. Therefore some accepting execution satisfies
+\[
+ CM+O(T\log N)=\Omega(mL),\qquad
+ T(S+\log N)=\Omega(mL).
+\]
+For $L=\Theta(m)$, and encodings of length $\widetilde O(m)$ retaining the two blocks and padding, this yields exponent floors $t+s\ge2$, $\mu\ge2$ with at least one unit of charged memory per step. Equality embeds into suitable SAT encodings via opposing unit constraints for unequal bits and tautological padding; for QSAT one must choose the quantifier and matrix polarity conventions that preserve the reduction. These floors are not claimed for arbitrary native encodings or multiple independently positioned input heads.
+For a strict single read-write tape with the input initially on that tape, crossing sequences transmit finite-control states, yielding a quadratic time floor on the separated equality family by the standard cut-and-paste argument. This is a distinct model; counting the initial input as workspace prevents a sublinear total-space cap.
+The static entropy argument has a ceiling: for any explicit $N$-bit input, unrestricted two-party deterministic communication across any fixed cut is at most $N+O(1)$ bits, by transmitting the entire side. Summing these static cut lower bounds over $O(N)$ input boundaries cannot prove more than a quadratic floor. Derived deterministic objects also satisfy $H(f(X))\le H(X)\le N$ under an input distribution. Larger explicit tables do not create independent Shannon information. Stronger transfer lower bounds would require computational restrictions or mandatory repeated transfers proved separately.
+For serial explicit kernel processing, with local CM exponent $c_k$ and retained exponent $h_k=\max(b_k,\beta_k)$, a safe cumulative upper envelope is
+\[
+ \mu_{k+1}\le\max(c_k,q_k+\beta_k\mu_k,q_k+\beta_k t_k+h_k).
+\]
+This charges the parent state while each child executes. The universal inequality $CM\le TS$ follows from the definition. If storage grows from a constant initial value by at most a constant number of cells per step, peak $S$ forces $CM=\Omega(S^2)$, but not in arbitrary jump-allocation models.
+A proposed stronger checkpoint condition $\mu+(k-2)s\ge k$ is not used as a theorem in this manuscript. It requires a separately verified alternating simulation using variable-size checkpoint serialization and replay. The established FLMV condition alone suffices for Theorems \ref{thm:fixed} and \ref{thm:weak}.
+
+\section{The acquisition-cost obstruction}
+\begin{proposition}
+Assuming $\PP=\NP$, every NP-complete decision language admits a polynomial-time constant-size equivalent-instance map.
+\end{proposition}
+\begin{proof}
+Run the polynomial decider and output a fixed yes-instance or fixed no-instance accordingly.
+\end{proof}
+This does not improve the solver exponent: the compiler has already paid the solving cost. Similarly, $\QSAT_k$ has a constant-size decision kernel under collapse for every fixed $k$, with acquisition degree potentially depending on $k$. Neither positive size saving alone nor polynomial acquisition alone implies the hierarchy resource caps.
+A genuine speedup needs a compiler with local exponent $a<p$ and invocation contribution $q+\beta p<p$, equivalently $1-\beta>q/p$, for a hypothetical solver exponent $p$. For an infimal optimal exponent, use strict slack and approximating algorithms; do not assume the infimum is attained. A fixed positive savings cannot be inferred from ordinary self-reduction: assigning a variable or deleting a constant fraction of variables can still leave encoded length $\Theta(N)$.
+Nested existential certificates of polynomial total length remain NP; recursion depth is not hierarchy depth. Deterministic NP-oracle calls lie in $\Delta_2^P$ at a single outer polynomial stage. To reach $\Sigma_k^P$ one needs genuine alternating semantics or an authenticated complete reduction. In particular, ordinary NPC recursion cannot invoke the level-$k$ lower bound just because it has $k$ levels.
+
+\section{Precise open obligations}
+\begin{conjecture}[Constructive closure target]
+There is an exact cooperative compiler for a fixed NP-complete language, with polynomial acquisition and hereditary children, satisfying the weighted potential inequality of Theorem \ref{thm:potential} for a fixed finite $C$.
+\end{conjecture}
+\begin{conjecture}[Conditional separation target]
+From $\PP=\NP$ one can derive exact hierarchy-lowering controllers satisfying either Theorem \ref{thm:fixed} or Theorem \ref{thm:weak}, or their intermittent aggregate generalization with a strict FLMV gap.
+\end{conjecture}
+Either implication would settle the corresponding direction. They are distinct targets: an unconditional compiler satisfying mutually contradictory resource requirements would be impossible, not a proof of both outcomes. The algebraic compression theorem establishes a valid local mechanism, not universal closure. A useful next test is a minimum-weight quadratic basis after exact regional decomposition, measuring encoded child lengths including return reductions and the sum of their power potentials, rather than counting removed equations alone. For the hierarchy route, require an explicit strategy-preserving reduction with verified virtual access and matched-model time-space bounds before applying FLMV.
+No new experimental results are asserted in this manuscript. Numerical entries are evaluations of stated hypothetical recurrences. Neither open implication is proved here.
+
+\begin{thebibliography}{9}
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek, A. Viglas. Time-Space Lower Bounds for Satisfiability. \emph{Journal of the ACM} 52 (2005), 835--865. Theorem 2.1 and Section 7.2, especially Theorem 7.11 and its proof. \url{https://lance.fortnow.com/papers/files/tst.pdf}. The available preprint's theorem statement appears to contain a reversed inclusion symbol; its proof and Corollary 7.12 make the intended exclusion clear.
+\bibitem{dvm} S. Diehl, D. van Melkebeek. Time-Space Lower Bounds for the Polynomial-Time Hierarchy on Randomized Machines. \emph{SIAM Journal on Computing} 36 (2006), 563--594. Theorem 7 (resource-preserving reduction). \url{https://doi.org/10.1137/050642228}.
+\bibitem{ab} S. Arora, B. Barak. \emph{Computational Complexity: A Modern Approach}. Cambridge University Press, 2009.
+\end{thebibliography}
+\end{document}
