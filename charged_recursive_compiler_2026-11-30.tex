@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Pclass}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\CM}{\mathrm{CM}}
+\title{Charged Recursive Compilers and Cooperative Exact Kernels\\
+A Conditional Proof Spine for the P versus NP Problem}
+\author{P versus NP Research Program\\Prepared with AI assistance}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We develop two distinct routes to the P versus NP problem. The constructive route uses planar cubic monotone exact-one satisfiability, binary and ternary affine kernels, tetrahedral charge conservation, and exact regional syndrome composition. The separation route uses fully charged, strategy-preserving compilers for complete quantified satisfiability problems and published alternating time--space lower bounds. We derive a simultaneous time, writable-space and cumulative-memory recurrence with explicit retained-state costs, and solve its limiting envelope. A hereditary power-size reduction with sufficient quantitative bounds would either give a polynomial algorithm for the native source or contradict an established hierarchy exclusion at a fixed level. The required universal compiler is not proved. The manuscript is a conditional proof attempt, not a resolution of P versus NP.
+\end{abstract}
+\tableofcontents
+\section{Scope, model and logical separation}
+The original length $N$ is the number of bits in an ordinary explicit encoding. It is never replaced by the number of free coordinates, the logarithm of an implicit table, or the length of a program generating a larger instance. All discovery, unsuccessful probes, decoding, exact arithmetic, verification and reconstruction are charged. We use bounded-word deterministic random-access computation with read-only indexed input and count all writable storage, including external memory and retained compiler outputs. Transfer of published lower bounds requires the precise machine and bit-local reduction hypotheses of the cited results.
+
+The structural source is planar cubic monotone 1-in-3-SAT, which is NP-complete \cite{moore}. The separation source is unrestricted complete $k$-block quantified satisfiability, denoted $\mathrm{QSAT}_k$, with the appropriate matrix polarity and fixed $k$. We do not assume that an ordinary satisfiability reduction preserves strategies. No ETH, SETH, or other unproved complexity conjecture is used. The assumption $\Pclass=\NP$ is introduced only in explicitly marked contradiction arguments.
+
+\section{Exact native kernels}
+Let $A$ be the $n$ by $n$ incidence matrix of a native instance. Every row and column has three ones. The problem is $Ax=\mathbf1$ over the integers with $x\in\{0,1\}^n$. If $3\nmid n$, reject by counting incidences.
+\begin{theorem}[Binary minimum-weight equivalence]
+For $K_2=\ker_{\F_2} A$, put $r_2=\dim K_2$. The affine parity system is consistent and
+\[
+F\text{ is satisfiable}\iff
+\min_{Ax=\mathbf1\;(\bmod 2)} |x|=n/3.
+\]
+Moreover $r_2\le \lfloor 2n/3\rfloor$.
+\end{theorem}
+\begin{proof}
+The all-one vector satisfies parity. Every parity-feasible clause contains one or three selected variables. If $D$ clauses contain three, incidence counting gives $3|x|=n+2D$. Equality at $n/3$ is equivalent to $D=0$. A row basis must cover all nonzero columns and each basis row covers at most three; its rank is at least $n/3$.
+\end{proof}
+\begin{theorem}[Ternary Boolean kernel]
+The native problem is equivalent to $Ax=\mathbf1$ over $\F_3$ with every coordinate Boolean. If the affine system is consistent, choose free original coordinates $z\in\{0,1\}^{r_3}$, where $r_3=n-\operatorname{rank}_{\F_3}A$. Every dependent coordinate has the form $x_i=c_i+a_i^\top z$. Its only additional requirement is $c_i+a_i^\top z\ne2$ in $\F_3$.
+\end{theorem}
+\begin{proof}
+A Boolean triple has integer sum between zero and three. The only such sum congruent to one modulo three is one. Gaussian elimination selects original free coordinates and reconstructs all others. Reject an inconsistent affine system.
+\end{proof}
+The simultaneous modulo-two and modulo-three conditions are equivalently modulo six, but the Boolean membership constraints are indispensable.
+
+\begin{theorem}[Guarded ternary 2-CNF terminal]
+For the acquired ternary parametrization let $S_i=\operatorname{supp}(a_i)$. If $G$ meets every triple contained in any $S_i$, then exact decision and witness recovery take $2^{|G|}N^{O(1)}$ time. A guard set of at most three times the minimum size for this fixed parametrization is polynomially acquirable.
+\end{theorem}
+\begin{proof}
+Condition on the Boolean guards. Each remaining expression involves at most two variables. Exclude each assignment producing residue two by a clause of length at most two. Solve the resulting 2-CNF. For acquisition, greedily take disjoint support triples until none remains outside their union. Their union hits every support triple, and every hitting set meets every selected disjoint triple.
+\end{proof}
+An invertible exchange of a free coordinate with a dependent original coordinate having a nonzero coefficient preserves the Boolean interpretation. The potential
+\[
+\Phi=\sum_i\max(0,|S_i|-2)
+\]
+and total support as a secondary objective permit polynomially many strictly improving exchanges. This does not prove that positive local minima can always be escaped.
+
+\begin{lemma}[Binary blocking terminal]
+In an affine binary kernel representation, a forbidden rank-two affine cell becomes either an affine equation, a tautology or a contradiction after conditioning on any nonzero observation direction in its observation plane. A subspace $B$ meeting every rank-two plane nontrivially therefore gives an exact $2^{\dim B}N^{O(1)}$ terminal.
+\end{lemma}
+\begin{proof}
+Within each branch, the two defining observations of the forbidden cell have at most one remaining independent direction. Excluding the cell reduces to an affine condition or a constant test. Gaussian elimination decides the conjunction. Greedily adding planes disjoint from the accumulated span gives a blocking space of dimension $2t$ from $t$ direct-sum planes. Any blocking space has dimension at least $t$, yielding a factor-two approximation.
+\end{proof}
+
+\section{Regional conservation and exact interfaces}
+For a variable subset $C$, let $A_C$ denote its columns, $V_C=\operatorname{im}A_C$, $r_C=|C|-\dim V_C$ and $I_C=V_C\cap V_{\bar C}$. Write $w_C=\dim I_C$.
+\begin{theorem}[Shared dependency conservation]
+For a disjoint binary split $C=L\dot\cup R$, with $d_C=\dim(V_L\cap V_R)$,
+\[
+r_C=r_L+r_R+d_C,\qquad
+w_C=r-r_C-r_{\bar C}.
+\]
+For a tree with singleton leaves, $\sum_C d_C=r$ over internal nodes.
+\end{theorem}
+\begin{proof}
+Apply the dimension formula to $V_C=V_L+V_R$ and telescope. Every original column is nonzero.
+\end{proof}
+Fix a global parity solution $x_0$. Define the exact cost table
+\[
+L_C(s)=\min\{|x_C|:A_C(x_C+x_{0,C})=s\},\quad s\in I_C,
+\]
+with infeasible entries infinite. All arithmetic in the syndrome condition is binary.
+\begin{theorem}[Exact syndrome composition]
+For each $s\in I_C$,
+\[
+L_C(s)=\min_{a+b=s}\bigl(L_L(a)+L_R(b)\bigr).
+\]
+There are exactly $2^{d_C}$ algebraically compatible pairs before feasibility testing.
+\end{theorem}
+\begin{proof}
+One particular pair $(a_0,b_0)$ exists because $s\in V_L+V_R$. All pairs are $(a_0+t,b_0+t)$ for $t\in V_L\cap V_R$. Since $s\in V_{\bar C}$, each component belongs to its respective child interface. Disjoint assignments combine exactly and their weights add.
+\end{proof}
+Consequently a full table join has at most $2^{w_C+d_C}$ candidate pairs. At the root, evaluate $L_{\rm root}(0)=n/3$. The following explicit bounds, with polynomial overhead, allow depth-first or materialized execution:
+\[
+Q_C=\min\{2^{r_C},2^{d_C}(1+Q_L+Q_R)\},
+\]
+\[
+M_C=\min\{2^{w_C+r_C},M_L+M_R+2^{w_C+d_C}\}.
+\]
+At leaves use direct enumeration. A polynomially acquired tree with $\max_C(w_C+d_C)=O(\log N)$ suffices for polynomial time; so does a logarithmic maximum root-to-leaf sum of $d_C$ for depth-first execution.
+
+For a crossing ternary clause, the binary syndrome equals the kernel observation of the minority variable on the cut, since all three homogeneous observations sum to zero. Thus $w_C$ is precisely the rank of the minority-coordinate projections of the global kernel. This is computable without solving the nonlinear problem. Ordinary planar separators \cite{lipton} give a universal $2^{O(\sqrt n)}N^{O(1)}$ time bound via the planar primal graph, obtained by replacing each clause star by a triangle. This is not a logarithmic-width theorem or a polynomial kernel-size theorem.
+
+\section{Tetrahedral charges and symbolic terminals}
+Use capped E4 equality at each variable and a B4 weight-two mask with fourth port pinned to one at each clause. All port identities, signs, and exact boundary relations are retained. For a region with $c$ clauses, $w$ selected variable vertices, and incoming and outgoing selected seam counts $i,o$,
+\[
+3w+i-o=c.
+\]
+In oriented boundary coordinates (outgoing bits complemented) the boundary weight is $d_++c-3w$, where $d_+$ counts outgoing ports. This is a necessary invariant, not a substitute for the attainable relation.
+
+For two regions joined by exchanging a pair of incidence edges, if each clause count is divisible by three, the single incoming and outgoing bits must agree. With exact pinned counts $Z_A(b),Z_B(b)$, the joined count is $\sum_{b=0}^1 Z_A(b)Z_B(b)$. Independent nonlinear cores can therefore be absorbed through a one-bit seam even when the total affine dimension is large.
+
+For an acquired partition into exact regions with at most four ports, each signature admits at most two distinct weights in one residue class modulo three. A weight-zero or weight-four sector is a singleton, and every nonempty weight-one or weight-three sector is a matroid base family. A weight-two sector may fail basis exchange.
+\begin{theorem}[Charge-conditioned compatibility]
+Suppose exact regional signatures and witness lifts are polynomially acquired. Let $q$ regions have two charge sectors with weight difference three, let $e$ count nonmatroidal weight-two regions, and write $\ell_i$ for the minimum weight of region $i$. For $m$ internal seams, the global number of high sectors must be
+\[
+K=(m-\sum_i\ell_i)/3.
+\]
+If $K$ is not an integer in $[0,q]$, reject. Otherwise exact decision takes at most
+\[
+\binom qK\,6^e N^{O(1)}
+\]
+time for a closed network with complementary seam copies.
+\end{theorem}
+\begin{proof}
+Each seam contributes exactly one to total oriented boundary weight. Enumerate the required high sectors and each exceptional word. Every remaining regional family is a matroid base family. On the ground set of seam half-edges, the direct sum of regional matroids and the partition matroid selecting at most one half-edge per seam admit a common independent set of size $m$ exactly when the required compatible bases exist. The sum of regional ranks is $m$ by the charge condition. Matroid intersection solves this in polynomial time \cite{edmonds}. Recover exact local witnesses. Every feasible assignment appears in a branch.
+\end{proof}
+If certified affine switch constraints have rank $R$, replace the binomial factor by $\min\{\binom qK,2^{q-R}\}$. Fixed local obstructions distributed through narrow seams do not imply global exponential work. In particular, duplicating many independent six-variable prism blocks with equations $x_{j-1}+x_j+x_{j+1}=1$ (indices modulo six) gives linear kernel dimension and exponentially many solutions, but constant work per block.
+
+Vector-valued port labels cancel at equal signed seams up to the specified offset; accumulated target syndromes must instead be retained exactly once. For feasible integral flow $f_0$, residual-cycle label changes span the affine hull of attainable syndromes: feasible differences decompose into residual cycles, and each unit residual cycle is feasible separately. If a collection of residual cycles with disjoint original arc supports spans that direction space, all subset augmentations are feasible and the hull is attained exactly. Without the disjointness or a replacement compatibility proof, hull membership is not sufficient (three parallel unit arcs with one selected and labels $01,10,11$ omit $00$ despite full affine hull).
+
+\section{Planar ternary dual and causal limits}
+Orient incidence edges from variables to clauses. Let $y=1+x$ on each edge. A nowhere-zero $\F_3$ flow with divergence zero at variable vertices and minus one at clause vertices is equivalent to native satisfaction: the three nonzero outgoing values at a variable must agree, and the clause sum must be one modulo three. For a connected planar graph with total charge zero, acquire a particular flow $y^0$ allowing zeros. Every other flow with these divergences has the form
+\[
+y_e=y_e^0+p_{L(e)}-p_{R(e)}
+\]
+for face potentials over $\F_3$, modulo simultaneous translation. Thus exact feasibility is a system of shifted inequalities. Loops in the dual are constant tests; parallel edges are retained. Two distinct prohibited differences force the third difference, allowing affine union-find contraction; three prohibit all possibilities.
+
+If every potential has a list of at most two values, forbid each incompatible pair by a binary clause and solve by 2-SAT. Conditioning on a dominating set of $d$ faces in a connected dual reduces every remaining list to at most two, with at most $3^{d-1}$ branches after fixing translation. A balanced triangle has two possible relative configurations, so two fixed vertices determine the third on a feasible branch. A seed whose closure under this rule dominates the dual suffices for the same guarded terminal. No universal logarithmic seed bound follows.
+
+For quantified formulas, a ternary elimination is admissible only when an eliminated existential coordinate is uniquely reconstructed using earlier variables (or when a separately proved blockwise causal equivalence applies). The remaining guards must form a prefix segment to use a simple recursive quantifier evaluation. Under these hypotheses, after conditioning on $g$ Boolean guards, a resulting quantified 2-CNF can be solved in polynomial time \cite{apt}. The bound is $2^gN^{O(1)}$, with original OR/AND quantifier semantics on the prefix. The terminal's time bound does not alone give sublinear workspace. Eliminating a universal coordinate as if it were existential is unsound.
+
+\section{Constructive cooperative closure criterion}
+\begin{theorem}[Hereditary power-size recurrence]
+Suppose every instance of a fixed NP-complete language admits a uniform exact reduction into at most $C N^q$ same-language children of encoded size at most $N^\beta$, $0<\beta<1$, with complete nonrecursive processing cost $C N^a$ and constant-size exact terminals. Then the language is decidable in
+\[
+N^{\max(a,q/(1-\beta))+o(1)}
+\]
+time.
+\end{theorem}
+\begin{proof}
+At depth $j$ the exponent of aggregate local work is at most $q(1-\beta^j)/(1-\beta)+a\beta^j$, bounded by the stated maximum. Depth is $O(\log\log N)$ and accumulated constant factors are polylogarithmic. Exact semantics follow by induction.
+\end{proof}
+The native cooperative portfolio includes affine elimination, blocking, mixed-field basis exchanges, syndrome DP, matching, tetrahedral charge conditions, spectral/moment terminals and exact regional contraction. For every certified operation, charge its acquisition and application, not only its final representation size. A finite portfolio can be clocked and dovetailed, but a polynomial budget requires universal success coverage. A proof of failure of one or all fixed implementations does not establish $\Pclass\ne\NP$.
+
+\section{Uniform compiler recurrence and common resource envelope}
+Fix a complete quantified problem at level $k$. Assume a correct oracle reduction on all instances, preserving quantified semantics, producing at most $N^{q+o(1)}$ children of length at most $N^{\beta+o(1)}$, with fixed $\beta\in(0,1)$. All child generation, access, combination, and bookkeeping cost $N^{a+o(1)}$ time, $N^{b+o(1)}$ peak writable bits and $N^{c+o(1)}$ cumulative memory during non-child operations. Children are evaluated serially, retaining at most $N^{h+o(1)}$ parent state including the current explicit child, where $h=\max(b,\beta)$. The oracle calls must be to the same complete problem or to a domain supporting the same iteration. These are hypotheses, not consequences of planarity.
+
+Define $\CM=\sum_t\max(1,S(t))$ in charged bits. For a child solver with simultaneous caps $(\tau,\sigma,\mu)$, the new caps are
+\begin{align}
+\tau'&=\max(a,q+\beta\tau),\\
+\sigma'&=\max(h,\beta\sigma),\\
+\mu'&=\max(c,q+\beta\mu,q+\beta\tau+h).
+\end{align}
+The last term charges the retained parent and child input across all child operations. Serial execution and releasing obsolete state are essential. For bounded-word operations, probes and transferred bits are bounded above by time up to polylogarithmic factors. An independent energy lower bound requires a specified physical model; normalized unit operation energy is merely proportional to time.
+\begin{theorem}[Limiting envelope]
+Repeated finite applications of the above transformation converge in upper-bound exponents to
+\[
+\tau_*=\max\{a,q/(1-\beta)\},\qquad
+\sigma_*=h,\qquad
+\mu_*=\max\{c,q/(1-\beta),q+\beta\tau_*+h\}.
+\]
+\end{theorem}
+\begin{proof}
+The first two scalar maximum maps are contractions with Lipschitz constant $\beta$. For the third map, the difference from the stated fixed point is bounded by $\beta$ times the maximum of the previous memory and time differences. Thus the joint map is a contraction in the maximum norm. Polylogarithmic and $o(1)$ overheads are absorbed for any fixed finite number of applications.
+\end{proof}
+If the controller instead emits an implicit representation, its access cost must be charged. In general, a downstream algorithm on length $M\le N^{\lambda+o(1)}$ with time $M^t$, space $M^s$, and at most $M^u$ requests, using a provider with setup $N^a$, per-request cost $N^\gamma$ and retained/temporary space $N^b$, has complete caps
+\[
+\tau=\max(a,\lambda t,\lambda u+\gamma),\qquad
+\sigma=\max(b,\lambda s).
+\]
+A verified aggregate request cost can replace $\lambda u+\gamma$. No retained data are free.
+
+\section{Hierarchy forbidden regions}
+In the matched random-access model, published checkpoint speedups and alternating diagonalization \cite{diehl,williams} exclude a simultaneous deterministic profile for full $\mathrm{QSAT}_k$ with
+\[
+\tau+(k-1)\sigma<k.
+\]
+The transfer uses the bit-local, quasilinear complete-problem reduction, not an arbitrary polynomial reduction. The bound is strict.
+\begin{theorem}[Conditional separation by compiler contraction]
+Assume $\Pclass=\NP$. If for some fixed $k\ge2$ the exact uniform compiler of Section 6 exists with
+\[
+\max(a,q/(1-\beta))+(k-1)\max(b,\beta)<k,
+\]
+then a contradiction follows. In particular, if its existence and the inequality follow from $\Pclass=\NP$ alone, then $\Pclass\ne\NP$.
+\end{theorem}
+\begin{proof}
+Under collapse, each fixed level of PH is in P \cite{arora}, supplying a finite starting resource profile (space at most time in the charged model). Apply the transformation a fixed finite number of times. Convergence to a point strictly inside the forbidden region yields a simultaneous forbidden upper bound, contrary to the published lower bound.
+\end{proof}
+The assumption of a compiler with this inequality is the missing separation-strength premise. In fact, if the reduction is unconditional and hereditary down to constant size, direct recursion would already produce the forbidden algorithm, ruling out those particular bounds independently of collapse.
+
+For illustration only, take $k=97$, $\beta=1/2$, $q=2$, $a=4$, $b=0.71$, $c=a+b$. The limiting profile is $(4,0.71,4.71)$, and the weighted time--space exponent is $72.16<97$. More generally at these $k,\beta,b$, strict crossing requires $a<28.84$ and $q<14.42$. With $N$ regional calls per guard assignment, this permits a guard budget strictly below $13.42\log_2 N$. These are algebraic targets, not measured or proved compiler caps.
+
+If $h<1$ and $a,q,\beta,b$ are bounded independently of the fixed hierarchy level, then sufficiently large fixed $k$ yields a crossing. For level-dependent limiting caps, $\tau_{*,k}\le A+Bk$, $\sigma_{*,k}\le s<1$ suffice when $B+s<1$ and $k>(A-s)/(1-B-s)$. Ordinary collapse does not supply this uniform growth control.
+
+\subsection{Inductive strengthening}
+For a finite collection of simultaneous deterministic profiles $(t_i,s_i)$ at base level $k$, use
+\[
+f_j=\min_i\frac{t_i+(j-1)s_i}{j},\qquad
+A_k=1,\quad b_j=A_jf_j,\quad A_{j+1}=A_jb_j.
+\]
+Here the profiles must transfer to alternating linear time in the matched model. The standard complementation and alternation-removal induction \cite{williams} gives a contradiction if any finite $b_j<1$: the simulation at stage $j$ is a reduction to base-level alternating time at scale $N^{A_j+o(1)}$, then a checkpoint speedup using an intact profile yields complementary time $N^{b_j+o(1)}$. If $b_j\ge1$, merge the next alternation and compose the scale factors. One must not combine the time of one profile with the space of another.
+
+For positive nonincreasing $f_j$ from a finite collection with $t_i\ge s_i\ge0$ and $t_i>0$, a strict crossing occurs precisely when
+\[
+G=\sum_{\ell=0}^\infty 2^{-\ell-1}\log f_{k+\ell}<0.
+\]
+Indeed $2^{-m}\log b_{k+m}$ decreases to this sum by expanding the recurrence. For the illustrative profiles $(5.44,0.50)$ and $(9.02,0.10)$ at level nine, the minimum selects the first at nine and the second at ten and eleven, giving
+\[
+b_{11}=(236/225)^2(124/125)(501/550)<1.
+\]
+Neither profile is derived from the native structural solver.
+
+\subsection{Scoped cumulative-memory extension}
+Under a faithful configuration serialization contract, each configuration costs $\widetilde O(S(t))$ bits and a segment of $q_0$ operations can be restored, replayed and compared in $\widetilde O(q_0+S_{\rm in}+S_{\rm out})$ time. Choose minimum-space checkpoints in successive windows of length $q_0$. Their total serialized size is $\widetilde O(\CM/q_0+S)$, including endpoints. An alternating machine guesses the bounded checkpoint list and universally selects a segment; apply the ordinary $(k-1)$-block checkpoint speedup to the segment checker with merging polarity. The cost for $k\ge3$ is
+\[
+\widetilde O\left(\CM/q_0+(q_0 S^{k-2})^{1/(k-1)}+S\right).
+\]
+For $q_0\ge S$, balancing gives $\widetilde O((\CM S^{k-2})^{1/k}+S)$; when the balancing window falls outside the available range, use an endpoint window or direct replay. For $k=2$, bounded-growth storage and faithful replay give a square-root cumulative-memory bound. This extension requires efficient serialization and restoration in the matched model, with all metadata and invalid checkpoint rejection charged. Subject to that contract and a resource-preserving transfer, the proposed exclusion for $k\ge3$ is $\mu+(k-2)\sigma<k$ and $\sigma<1$. Independent review is required; the principal separation theorem does not rely on this extension.
+For actual tight worst-case exponents under bounded memory growth, $\max(\tau,2\sigma)\le\mu\le\tau+\sigma$ (up to subpolynomial factors). The lower bound on $\mu$ from peak space uses initially small writable memory and at most polylogarithmically many newly stored bits per operation. A materialized $K$-bit table requires $\widetilde\Omega(K^2)$ cumulative memory under that assumption. This is a representation-specific lower bound, not a static SAT lower bound.
+
+\section{Free compilation: a distinct circuit lane}
+For each fixed $d$, there exists a language $H_d$ in the second level of PH requiring more than $n^d$ gates on infinitely many input lengths \cite{kannan,cai}. Under $\Pclass=\NP$, fix an NP-complete language $L$ having circuit size $O(M^p)$ for some finite $p$. Suppose an exact acyclic oracle circuit for $H_d$ has controller size $n^{g_d+o(1)}$, at most $n^{u_d+o(1)}$ calls to $L$ and maximum query arity $n^{b_d+o(1)}$. Oracle substitution gives the ordinary size exponent at most $\max(g_d,u_d+pb_d)$. Thus if $g_d<d$ then necessarily $p\ge(d-u_d)/b_d$ for $b_d>0$. A compiler family with this ratio unbounded would contradict the fixed $p$. Acquisition can be free only in this nonuniform lane, and a single circuit must work on every input of a given length. Every decoder and query wire is charged.
+
+A naive explicit-table compiler cannot achieve the desired ratio: agreement of an arbitrary $B=n^{d+o(1)}$-bit table with a constant-zero circuit depends on every table bit. With bounded fan-in ordinary gates $G$ and oracle arities $M_i$, $2G+\sum_i M_i+1\ge B$. If $g_d<d$, this forces $u_d+b_d\ge d$, hence $u_d+pb_d\ge d$ for $p\ge1$. The obstruction is to this arbitrary-table mechanism, not to all source-relative succinct compilers.
+
+\section{Barriers, next lemma and proof status}
+Under $\Pclass=\NP$, every true fixed-level quantified formula has a polynomial-size causal winning-strategy circuit, constructible in polynomial time for that fixed level: decide residual games under legal histories and choose the first existential bit preserving truth; circuitize the bounded replay for each output using preceding universal bits only. The polynomial degree can depend on $k$, and this result does not supply sublinear workspace or a power-size reduction. An existential description with universal verification is a valid strategy certificate only within a proved size cap; checking the certificate may itself be computationally expensive.
+
+A generic transformation of every polynomial-time computation to one common finite time exponent is impossible by deterministic time hierarchy \cite{arora}. The needed compiler must use source-specific semantics. The square-root-space simulation of multitape time \cite{space} does not preserve the simultaneous polynomial-time guarantee required here.
+
+\begin{conjecture}[Outstanding constructive coverage]
+Every reachable native residual admits polynomially discoverable exact terminal work or a certified productive reduction satisfying a uniform polynomial aggregate budget. In particular, a hereditary power-size reduction as in Section 5 would suffice.
+\end{conjecture}
+\begin{conjecture}[Outstanding separation transfer]
+The assumption $\Pclass=\NP$ entails a uniform causal full-QSAT compiler satisfying the strict limiting resource inequality of Section 7 at some fixed level, with all costs and child lengths charged.
+\end{conjecture}
+The two conjectures are separate targets, not jointly assumed premises. A proof of the first resolves the problem constructively; a proof of the second resolves it by contradiction.
+
+\begin{center}
+\begin{tabular}{p{0.60\linewidth}p{0.30\linewidth}}
+\toprule
+Result & Status\\\midrule
+Native binary/ternary equivalences, blocking, guarded 2-CNF & Proved\\
+Exact regional syndrome gluing and conservation & Proved\\
+Tetrahedral charge-conditioned matroid terminal & Proved under acquisition hypotheses\\
+Causal quantified terminal & Proved under causal hypotheses\\
+Hereditary polynomial recurrence & Proved conditionally\\
+Common resource fixed point and hierarchy separation implication & Proved conditionally\\
+Published time--space exclusion & Established in matched model\\
+CM extension & Scoped; needs independent review\\
+Universal native closure or causal compiler transfer & Open\\
+P versus NP & Open\\\bottomrule
+\end{tabular}
+\end{center}
+No new numerical benchmark is claimed in this consolidation. The research priority is a source-specific power-size reduction that preserves exact compatibility and quantifier causality, or an explicit obstruction to that reduction. The arithmetic of the forbidden region does not prove the required compiler exists.
+
+\begin{thebibliography}{99}
+\bibitem{moore} C. Moore and J. M. Robson, Hard tiling problems with simple tiles, Discrete Comput. Geom. 26 (2001), 573--590. \url{https://arxiv.org/abs/math/0003039}.
+\bibitem{lipton} R. J. Lipton and R. E. Tarjan, A separator theorem for planar graphs, SIAM J. Appl. Math. 36 (1979), 177--189.
+\bibitem{edmonds} J. Edmonds, Matroid intersection, Annals of Discrete Mathematics 4 (1979), 39--49.
+\bibitem{apt} B. Aspvall, M. F. Plass and R. E. Tarjan, A linear-time algorithm for testing the truth of certain quantified Boolean formulas, Information Processing Letters 8 (1979), 121--123.
+\bibitem{diehl} S. Diehl and D. van Melkebeek, Time-space lower bounds for the polynomial-time hierarchy on randomized machines, SIAM J. Comput. 36 (2006), 563--594. \url{https://doi.org/10.1137/050642228}.
+\bibitem{williams} R. Williams, Inductive time-space lower bounds for SAT and related problems, Computational Complexity 15 (2006), 433--470. \url{https://people.csail.mit.edu/rrw/sat-journal-final.pdf}.
+\bibitem{arora} S. Arora and B. Barak, Computational Complexity: A Modern Approach, Cambridge University Press, 2009.
+\bibitem{kannan} R. Kannan, Circuit-size lower bounds and non-reducibility to sparse sets, Information and Control 55 (1982), 40--56.
+\bibitem{cai} J.-Y. Cai and O. Watanabe, On proving circuit lower bounds against the polynomial-time hierarchy, SIAM J. Comput. 33 (2004), 984--1009.
+\bibitem{space} R. R. Williams, Simulating time with square-root space, STOC 2025. \url{https://arxiv.org/abs/2502.17779}.
+\end{thebibliography}
+\end{document}
