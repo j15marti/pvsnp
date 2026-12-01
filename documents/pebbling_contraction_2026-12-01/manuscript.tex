@@ -1,0 +1,695 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,tabularx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor,hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,
+urlcolor=blue!45!black,pdftitle={Polynomial-Hierarchy Collapse and Cumulative-Cost Pebbling},
+pdfauthor={P versus NP Research Project}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\crefname{hypothesis}{hypothesis}{hypotheses}
+\Crefname{hypothesis}{Hypothesis}{Hypotheses}
+\newcommand{\Pclass}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\EXP}{\mathsf{EXP}}
+\newcommand{\PSPACE}{\mathsf{PSPACE}}
+\newcommand{\DTIME}{\mathsf{DTIME}}
+\newcommand{\DTISP}{\mathsf{DTISP}}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\CC}{\operatorname{CC}}
+\newcommand{\mcc}{\operatorname{minCC}}
+\newcommand{\CM}{\operatorname{CM}}
+\newcommand{\pa}{\operatorname{parents}}
+\newcommand{\sinks}{\operatorname{sinks}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\len}[1]{\lvert #1\rvert}
+\newcommand{\pair}[1]{\langle #1\rangle}
+\newcommand{\Opt}{\texttt{OPTIMAL}}
+\title{Polynomial-Hierarchy Collapse and\\Cumulative-Cost Pebbling\\[5pt]
+\large Formal conditional separation criteria and a proof audit}
+\author{P versus NP Research Project\\
+\small Prepared for Jeremy Martinez with AI assistance}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We formalize an attempted contradiction from $\Pclass=\NP$, collapse of the
+polynomial hierarchy, semantic encoding, and minimum cumulative-cost
+parallel black pebbling. We prove that the class equality supplies exact
+pebbling optimization and search in bounded fixed-level hierarchy relations.
+Polynomial-time discovery of one unit of improvement on every nonoptimal
+bounded pebbling is itself equivalent to $\Pclass=\NP$.
+Neither result implies a smaller time exponent for the procedure.
+Two additional hypotheses would yield a separation: one fixed
+polynomial-hierarchy verifier covering all tagged polynomial-time
+computations with a common length bound, or an iterable transformation
+taking simultaneous SAT time and space into a published excluded region.
+We prove these implications, audit the uniform clocked problem by
+EXP-completeness, and give counterexamples to proposed intermediate
+inferences. \textbf{The uniform certification and quantitative contraction
+hypotheses are unproved. This manuscript does not establish
+$\Pclass\ne\NP$ or $\Pclass=\NP$.}
+\end{abstract}
+
+\section{Scope and the logical issue}
+The proposed proof assumes $\Pclass=\NP$, uses $\PH=\Pclass$,
+and seeks an encoding whose execution violates a lower bound. The issue
+is whether the required quantitative transformation follows from the
+class equality. We separate that obligation from proved consequences.
+
+All encodings are ordinary explicit binary encodings. A graph lists its
+vertices and edges; its bit length $N$ is at least its number $n$ of
+vertices. Circuits use a fixed finite fan-in-two Boolean basis.
+Input ports are explicit, so their number is bounded by the circuit
+encoding length. Every matrix predicate rejects malformed candidates
+or an incorrect input interface before evaluating a circuit.
+A generator for a larger object is a different input from that object.
+Construction, writing, reading, and access are charged. Input storage is
+read-only unless stated otherwise.
+
+Qualitative statements use standard Turing-machine complexity classes.
+The SAT time--space exclusion in \cref{sec:flmv} uses the random-access
+Turing-machine model of Fortnow, Lipton, van Melkebeek, and Viglas
+\cite{flmv2005}. Polynomial equivalence of machine models does not
+preserve numerical resource exponents; unit-cost operations on unbounded
+integers are not assumed.
+
+The distinction is between class equality, efficient bounded semantic
+search, and achievement of a prescribed resource contraction.
+The first implies the second below. The third needs an additional theorem.
+No novelty or independent peer-review claim is made for these elementary
+consequences.
+
+\section{What hierarchy collapse gives}
+\begin{proposition}[Fixed-level collapse]\label[proposition]{prop:collapse}
+If $\Pclass=\NP$, then $\Sigma_k^P=\Pi_k^P=\Pclass$ for
+every fixed nonnegative integer $k$, and $\PH=\Pclass$.
+\end{proposition}
+\begin{proof}
+Use $\Sigma_0^P=\Pclass$ and $\Sigma_{k+1}^P=\NP^{\Sigma_k^P}$.
+If $\Sigma_k^P=\Pclass$, simulating a polynomial-time oracle gives
+$\NP^{\Sigma_k^P}=\NP^{\Pclass}=\NP=\Pclass$.
+Complementation gives the $\Pi_k^P$ equality. Taking the union
+over fixed $k$ proves the result, using the standard hierarchy
+definitions \cite{stockmeyer1976}.
+\end{proof}
+
+\begin{lemma}[Bounded search]\label[lemma]{lem:search}
+Let $R(z,y)$ be one fixed relation in a fixed level of $\PH$ and
+$p$ one fixed polynomial. If $\Pclass=\NP$, a polynomial-time
+algorithm finds $y\in\bits^{p(\len z)}$ satisfying $R(z,y)$,
+or correctly reports that no such string exists.
+\end{lemma}
+\begin{proof}
+For a prefix $u$, the predicate
+\[
+\operatorname{Extend}(z,u)\iff
+\exists v\in\bits^{p(\len z)-\len u}\ R(z,uv)
+\]
+is in a fixed level of $\PH$, hence in $\Pclass$.
+Set this predicate to false when $\len u>p(\len z)$.
+Test the empty prefix. If feasible, append $0$ when that extension
+is feasible and otherwise append $1$. Feasibility persists until the
+witness is complete. There are polynomially many polynomial-length
+queries. A length field and padding handle witnesses of length at most
+$p(\len z)$.
+\end{proof}
+
+The procedure can report infeasibility. Collapse does not make an
+infeasible threshold feasible. Classes such as $\Sigma_2^P$
+classify decision languages; an output function can be implemented
+through the corresponding bounded search.
+
+\subsection{A \texorpdfstring{$\Sigma_2^P$}{Sigma-2-P} encoder}
+For an explicit circuit $C$ on $m$ inputs and polynomially bounded
+candidate circuit $D$, the predicate
+\begin{equation}\label{eq:equivalent}
+\exists D\ \forall a\in\bits^m:
+\operatorname{ValidSize}(D,s)\land D(a)=C(a)
+\end{equation}
+is in $\Sigma_2^P$. The first conjunct checks syntax, the input
+interface, and the declared size bound. For ordinary circuit minimization,
+thresholds at least the size of $C$ are feasible using $C$ itself.
+A binary threshold must not hide an exponentially long candidate.
+
+Under $\Pclass=\NP$, search finds such a $D$ when it exists.
+This does not establish an equivalent description of length
+$\len C^\theta$ with $\theta<1$.
+
+\subsection{A \texorpdfstring{$\Sigma_3^P$}{Sigma-3-P} projection compiler}
+For explicit $C(a,b)$ the requirement
+$D(a)=1\iff\exists b\ C(a,b)=1$ has the expression
+\begin{equation}\label{eq:projection}
+\exists D\ \forall(a,b')\ \exists b:
+\begin{aligned}[t]
+&\operatorname{ValidSize}(D,s)\\[-2pt]
+{}\land{}&(\neg D(a)\lor C(a,b))\\[-2pt]
+{}\land{}&(\neg C(a,b')\lor D(a)).
+\end{aligned}
+\end{equation}
+If $D(a)=1$, the second line requires a witness $b$; if $D(a)=0$,
+the third excludes every witness $b'$. With fixed polynomial bounds
+on all strings this is precisely the desired $\Sigma_3^P$ relation.
+
+Under $\Pclass=\NP$ the language
+$\{\pair{C,a}:\exists b\ C(a,b)=1\}$ has a polynomial-time
+algorithm. Unrolling it with $C$ fixed yields a polynomial-size circuit
+in $a$; a direct polynomial-overhead tableau construction suffices.
+Thus some polynomial-size projection exists and bounded search finds
+one with a large enough bound. Neither its size exponent nor the
+compiler's time exponent is forced below a prescribed source exponent.
+
+Negation of a fixed-level predicate exchanges $\Sigma_k^P$ and
+$\Pi_k^P$, both of which collapse under the assumption. A number of
+alternating blocks growing with the input is a different problem from
+a fixed hierarchy level.
+
+\section{The native pebbling problem}
+\begin{definition}[Parallel black pebbling]
+For a finite DAG $G=(V,E)$, a legal pebbling consists of
+$P_0,\ldots,P_t\subseteq V$ such that
+\[
+P_0=\varnothing,\qquad
+\pa(P_i\setminus P_{i-1})\subseteq P_{i-1},\qquad
+\sinks(G)\subseteq\bigcup_{i=1}^tP_i.
+\]
+Define
+\[
+\CC(P)=\sum_{i=1}^t\len{P_i},\qquad
+\mcc(G)=\min_{P\text{ legal for }G}\CC(P).
+\]
+\end{definition}
+The threshold language $\mathsf{minCC}_2$ asks whether
+$\mcc(G)\le K$ for an explicit DAG of indegree at most two.
+It is NP-complete even for a single sink
+\cite[Theorem 2 and Section 2.1]{blocki2018}.
+A parallel round may introduce many eligible pebbles.
+
+\begin{lemma}[Polynomial certificate bound]\label[lemma]{lem:pebblecert}
+For $n\ge1$ vertices put $Q(n)=n(n+1)/2$. Then
+$n\le\mcc(G)\le Q(n)$, and an optimum can be encoded as a
+$Q(n)$-by-$n$ binary matrix.
+\end{lemma}
+\begin{proof}
+Every vertex has a path to a sink. Tracing legal placements backwards
+from each visited sink shows that every ancestor has been pebbled.
+All vertices must therefore be visited, giving the lower bound.
+For a topological order $v_1,\ldots,v_n$, the sets
+$P_i=\{v_1,\ldots,v_i\}$ give a legal pebbling of cost $Q(n)$.
+
+Empty positive-time rounds can be removed. If $P_i=\varnothing$,
+all vertices in $P_{i+1}$ are sources. After the splice from
+$P_{i-1}$ to $P_{i+1}$, newly introduced vertices remain sources,
+so legality is preserved. Trailing empty rounds can also be deleted.
+An optimum of cost at most $Q(n)$ consequently has at most $Q(n)$
+nonempty rounds. Encode each by $n$ occupancy bits and pad with
+empty suffix rows.
+\end{proof}
+
+\begin{theorem}[Optimization under the assumption]\label{thm:opt}
+If $\Pclass=\NP$, both $\mcc(G)$ and an explicit optimal
+parallel black pebbling are computable in polynomial time in the
+explicit graph length.
+\end{theorem}
+\begin{proof}
+Legality, sink visits, and cost of the polynomial matrix are
+polynomially verifiable. Threshold decision is in $\NP$ and hence
+in $\Pclass$ under the assumption. Binary search on $[n,Q(n)]$
+finds $K^\ast=\mcc(G)$. The predicate that a matrix prefix
+extends to a legal pebbling of cost at most $K^\ast$ is in $\NP$.
+\Cref{lem:search} reconstructs an optimum. Its polynomial exponent
+may exceed the exponent of threshold decision.
+\end{proof}
+
+For an optimizer $A$ the quantities
+\[
+\mcc(G),\quad T_A(G,K),\quad S_A(G,K),\quad \CM_A(G,K)
+\]
+are distinct. The first measures execution on the graph; the others
+measure a machine computing a property of it. No theorem here forces
+that machine to execute a pebbling of the input graph. A directed
+path has $\mcc(G)=n$ by moving one pebble forward each round,
+so its optimum follows directly from the promised shape and $n$.
+Even a correctly transferred polynomial lower bound would not exclude
+a solver with a larger polynomial exponent.
+
+\section{What the smallest positive contraction contains}
+\begin{theorem}[One-unit improvement equivalence]\label{thm:improve}
+The following statements are equivalent.
+
+\noindent\textup{(i)} $\Pclass=\NP$.
+
+\noindent\textup{(ii)} One total deterministic polynomial-time procedure
+$\operatorname{Improve}$ takes any single-sink indegree-two DAG and
+legal matrix pebbling $P$ of cost at most $Q(n)$, returns $\Opt$
+if and only if $P$ is optimal, and otherwise returns a legal matrix
+$P'$ with $\CC(P')<\CC(P)$. Matrices use the bounded
+representation of \cref{lem:pebblecert}.
+\end{theorem}
+\begin{proof}
+Assume (i). Use \cref{thm:opt} to find $P^\ast$. Return $\Opt$
+when its cost equals $\CC(P)$ and $P^\ast$ otherwise.
+Malformed inputs can be rejected separately.
+
+Conversely start with the topological-prefix schedule of cost $Q(n)$.
+Every nonterminal call decreases an integer cost by at least one,
+and cost remains at least $n$. At most $Q(n)-n$ improvements
+and one terminal call suffice. Every call has polynomial input length.
+This computes the optimum and decides the NP-complete threshold
+language in polynomial time, so $\Pclass=\NP$.
+\end{proof}
+The optimality flag is a correctness-guaranteed algorithmic output;
+an unconditionally short certificate of optimality is not assumed.
+This is an equivalence, not a contradiction.
+
+\begin{proposition}[Fixed-point obstruction]\label[proposition]{prop:fixedpoint}
+For $\delta>0$, no operation takes every legal pebbling of a fixed
+finite DAG to a legal pebbling whose cost is smaller by at least $\delta$.
+\end{proposition}
+\begin{proof}
+Apply the proposed operation to a pebbling attaining $\mcc(G)$.
+It would produce a legal pebbling below the minimum.
+\end{proof}
+
+\begin{proposition}[Length contraction need not save time]\label[proposition]{prop:answer}
+If $\Pclass=\NP$, $\mathsf{minCC}_2$ has a polynomial-time
+answer-preserving reduction to two fixed instances.
+\end{proposition}
+\begin{proof}
+A two-vertex directed path $H$ has optimum two. Decide an input
+instance, then return $(H,2)$ for yes and $(H,1)$ for no.
+\end{proof}
+The output has constant length, but generation spends the original
+decision algorithm's time. No time-exponent decrease follows.
+SAT admits the analogous solve-then-output construction.
+
+\section{Uniform certification and the time hierarchy}\label{sec:uniform}
+\begin{hypothesis}[A common tagged certification language]\label[hypothesis]{hyp:tag}
+There is one language $U\in\Sigma_k^P$, for fixed $k$, such
+that every $L\in\Pclass$ has a fixed finite tag $e_L$ satisfying
+\[
+x\in L\iff\pair{e_L,x}\in U.
+\]
+The pairing has length $O(\len x+\len{e_L})$ and is constructible
+in linear time.
+\end{hypothesis}
+
+\begin{theorem}[Uniform certification criterion]\label{thm:tag}
+\Cref{hyp:tag} implies $\Pclass\ne\NP$.
+\end{theorem}
+\begin{proof}
+Suppose $\Pclass=\NP$. By \cref{prop:collapse}, $U$ has one
+decider taking time $O(m^d)$ for a fixed $d$.
+For each fixed $L$, hardwire $e_L$ and run that decider on
+$\pair{e_L,x}$. The tag contributes only a constant to input length.
+Every language in $\Pclass$ is then in $\DTIME(n^D)$ for
+the same $D=\max\{d,1\}$. The deterministic time hierarchy
+supplies a polynomial-time language outside that class
+\cite{hartmanis1965}, a contradiction.
+\end{proof}
+
+Ordinary completeness under polynomial-time reductions does not give
+\cref{hyp:tag}: reduction degrees may depend on the source language.
+The quantifiers
+\[
+\forall L\in\Pclass\ \exists d_L\ \exists A_L:
+T_{A_L}(n)=O(n^{d_L})
+\]
+do not give a common degree $\exists D\ \forall L\in\Pclass$.
+
+\subsection{The local-certificate obligation}
+A proposed relation
+\begin{equation}\label{eq:local}
+z\in U\iff
+\exists E\in\bits^{p(m)}
+\ \forall q\in\bits^{p(m)}
+\ \exists w\in\bits^{p(m)}:
+V(z,E,q,w)=1,\qquad m=\len z,
+\end{equation}
+is in $\Sigma_3^P$ if $p$ is one fixed polynomial and $V$
+has one fixed polynomial-time bound. Padding permits different
+fixed polynomials for the three blocks.
+
+To invoke \cref{thm:tag}, this $U$ must also be sound and complete
+for all the claimed tagged computations. Class membership follows
+from the formula's syntax. Semantic completeness is a separate,
+unproved assertion. Bounds $n^{h(r)}$ for computations of time
+$n^r$ do not give a common polynomial bound when $r$ is part
+of the input.
+
+\begin{lemma}[Local consistency is insufficient]\label[lemma]{lem:consistency}
+Satisfiability of every one-constraint or two-constraint subproblem
+does not imply satisfiability of their conjunction.
+\end{lemma}
+\begin{proof}
+Any two of the Boolean constraints $x\ne y$, $y\ne z$,
+and $z\ne x$ can be satisfied. All three cannot: the first
+two imply $x=z$.
+\end{proof}
+
+A fresh witness $w_q$ after every query $q$ therefore does not
+by itself define one globally consistent history. A sound system
+must prove that connection. This example does not rule out
+a properly constructed $\exists E\forall q\exists w$ system.
+
+\subsection{A uniform clock reveals the additional strength}
+For deterministic $M$ and unary $r\ge1$, define
+\begin{equation}\label{eq:uclock}
+U_{\rm clock}=
+\{\pair{M,x,1^r}:M\text{ accepts }x
+\text{ within }(\len x+2)^r\text{ steps}\}.
+\end{equation}
+Malformed inputs are rejected.
+
+\begin{proposition}\label[proposition]{prop:exp}
+$U_{\rm clock}$ is EXP-complete under polynomial-time many-one
+reductions.
+\end{proposition}
+\begin{proof}
+For total input length $m$, both $\len x$ and $r$ are at
+most $m$. The clock is at most $2^{O(m\log m)}$, and
+universal simulation with polynomial overhead remains in $\EXP$.
+
+For $L\in\EXP$, fix a decider $M$ taking time at most
+$2^{(n+2)^k}$ for a fixed integer $k$. Increase $k$ to
+absorb constants and finitely many short inputs.
+Map $x$ to $\pair{M,x,1^{(n+2)^k}}$. The output length
+is polynomial and its clock is at least $2^{(n+2)^k}$,
+so the reduction is correct.
+\end{proof}
+
+\begin{corollary}[Strength of a uniform clock certificate]\label[corollary]{cor:clock}
+If \eqref{eq:local} is sound and complete for $U_{\rm clock}$
+with globally fixed polynomial bounds, then
+\[
+\Sigma_3^P=\PH=\PSPACE=\EXP,\qquad \Pclass\ne\NP.
+\]
+\end{corollary}
+\begin{proof}
+EXP-completeness and closure under polynomial reductions give
+$\EXP\subseteq\Sigma_3^P$. Combine this with
+$\Sigma_3^P\subseteq\PH\subseteq\PSPACE\subseteq\EXP$.
+If $\Pclass=\NP$, the collapse would imply
+$\Pclass=\EXP$, contrary to the deterministic time hierarchy.
+\end{proof}
+
+For separately fixed $M,r$, direct simulation is polynomial-time.
+This does not give common polynomial bounds for the union with
+variable $r$. The corollary measures the strength of the proposed
+completeness hypothesis; it does not prove it.
+
+\section{Construction, composition, and output costs}
+\begin{lemma}[Composition with explicit outputs]\label[lemma]{lem:compose}
+An encoder taking time $E(n)$ and writing an instance of length
+at most $L(n)$, followed by an $O(L(n)^c)$-time solver,
+has time $O(E(n)+L(n)^c)$ when decoding is included in $E$.
+On a sequential bit machine its actual output length is at most
+$O(E(n))$.
+\end{lemma}
+\begin{proof}
+Charge both stages; each written output bit requires a step.
+For bounded-word machines, the writing bound changes by at most
+the word-size factor.
+\end{proof}
+
+If an intervening compiler takes time $O(L(n)^f)$ and writes
+at most $L(n)^\rho$ bits, the bound is
+\begin{equation}\label{eq:composition}
+O\!\left(E(n)+L(n)^f+L(n)^{\rho c}\right).
+\end{equation}
+Implementing either stage by PH collapse leaves unknown fixed
+degrees in this expression.
+
+\begin{proposition}[The uniform explicit-encoder obstruction]\label[proposition]{prop:encoder}
+Suppose every $L\in\Pclass$ reduces to $\mathsf{minCC}_2$
+by an encoder $E_L$ with one common time bound $O(n^\lambda)$,
+allowing constants depending on $L$.
+Then $\Pclass=\NP$ is impossible.
+\end{proposition}
+\begin{proof}
+Under the equality, fix a $\mathsf{minCC}_2$ decider with
+exponent $c\ge1$. Each encoder writes at most $O(n^\lambda)$
+bits, so composition gives every $L\in\Pclass$ a common
+degree $\max\{\lambda,\lambda c\}$, contradicting the time hierarchy.
+\end{proof}
+
+A separate size promise $n^{a+\theta r}$ does not evade the
+output-writing bound when construction has degree independent of $r$.
+A succinct representation instead requires charged access and analysis
+of its own decision problem; the explicit minCC classification
+does not automatically apply.
+
+\begin{theorem}[Quantitative time-hierarchy criterion]\label{thm:quant}
+Fix $a,\theta\ge0$ and $c\ge1$. Suppose $\mathsf{minCC}_2$
+has an $O(N^c)$-time decider. Suppose also that, for every sufficiently
+large integer $r$, every language in $\DTIME(n^r)$ reduces
+to it in time $n^{a+\theta r+o(1)}$ with an explicit output
+of at most that length. If $c\theta<1$, these hypotheses are
+inconsistent.
+\end{theorem}
+\begin{proof}
+Composition gives
+\[
+\DTIME(n^r)\subseteq
+\DTIME\!\left(n^{ca+c\theta r+o(1)}\right).
+\]
+Choose an integer $r\ge2$ so large that $b=ca+c\theta r<r$,
+and choose rational $b'$ with $\max\{b,1\}<b'<r$.
+Absorb $o(1)$ to obtain
+$\DTIME(n^r)\subseteq\DTIME(n^{b'})$,
+contradicting the deterministic time hierarchy.
+\end{proof}
+
+The reduction hypothesis is not supplied by NP-completeness.
+Under $\Pclass=\NP$ some $c$ exists, but there is no small
+prescribed upper bound on it. A fixed $\theta>0$ does not
+guarantee $c\theta<1$.
+
+\section{A fully specified time--space squeeze}\label{sec:flmv}
+For $c>1$ put
+\[
+\beta(c)=\frac12\left(\frac{c+2}{c^2}-c\right).
+\]
+The FLMV result gives this sufficient excluded region with strict margins:
+\begin{equation}\label{eq:flmv}
+0<d<\beta(c)\quad\Longrightarrow\quad
+\SAT\notin\DTISP(n^{c+o(1)},n^{d+o(1)}).
+\end{equation}
+In the cited author's version, Corollary 5.8 gives the
+nondeterministic-linear-time bound. Theorem 3.1 and Corollary 3.2
+transfer it to SAT with polylogarithmic overhead \cite{flmv2005}.
+To obtain \eqref{eq:flmv}, choose slightly larger $c_1>c$,
+$d_1>d$ satisfying $d_1<\beta(c_1)$, then absorb the
+$o(1)$ terms and reduction overhead in the slack.
+
+\begin{hypothesis}[An iterable charged SAT transformation]\label[hypothesis]{hyp:contract}
+Every correct polynomial-time SAT decider with simultaneous bounds
+$n^{t+o(1)}$ time and $n^{s+o(1)}$ writable space can be
+replaced by a correct decider in the same model with bounds
+$n^{t'+o(1)}$, $n^{s'+o(1)}$, where
+\begin{equation}\label{eq:recurrence}
+t'=\max\!\left\{\frac{11}{10},\frac35+\frac t2\right\},
+\qquad s'=\max\!\left\{\frac12,\frac s2\right\}.
+\end{equation}
+Each output decider is again eligible for transformation.
+All work and writable storage on its input, including discovery,
+failed searches, encoding, retained parent states, materialization,
+access, verification, and reconstruction, obey these bounds.
+\end{hypothesis}
+
+\begin{theorem}[Finite-entry separation criterion]\label{thm:squeeze}
+\Cref{hyp:contract} implies $\Pclass\ne\NP$.
+\end{theorem}
+\begin{proof}
+Assume $\Pclass=\NP$. Choose one polynomial-time SAT decider
+and loose finite exponents $t_0\ge6/5$, $s_0\ge1/2$
+for its time and space. Repeated transformation gives
+\[
+t_j=\frac65+\left(t_0-\frac65\right)2^{-j},
+\qquad s_j=\max\!\left\{\frac12,s_0\,2^{-j}\right\}.
+\]
+The first equality follows because its affine branch is always
+at least $6/5>11/10$; the second follows by induction.
+The limiting pair is $(6/5,1/2)$ and
+\[
+\beta(6/5)=\frac{23}{45},\qquad
+\frac{23}{45}-\frac12=\frac1{90}>0.
+\]
+By continuity, an open rectangle around this pair satisfies
+\eqref{eq:flmv}. Some finite iterate lies strictly within it,
+contradicting that bound. Only finitely many transformations are
+used; the final program and constants are fixed independently
+of the input.
+\end{proof}
+
+This proves the conditional squeeze, not \cref{hyp:contract}.
+The supplied resource-contraction note \cite{projectContraction}
+distinguishes the iterable all-input claim from a one-level
+construction on supplied layouts. The charged-access note
+\cite{projectCharged} likewise separates restricted exact projection
+from universal affordable acquisition.
+
+\subsection{The numerical map needs its own proof}
+If an operation produces at most $n^{\alpha+o(1)}$ children of
+length at most $n^{\theta+o(1)}$, with all nonrecursive work
+bounded by $n^{\lambda+o(1)}$, substituting an $n^t$-time
+solver gives
+\[
+t'\le\max\{\lambda,\alpha+\theta t\}.
+\]
+The time part of \eqref{eq:recurrence} uses
+$\lambda=11/10$, $\alpha=3/5$, $\theta=1/2$.
+Its space part needs a separate simultaneous analysis. The output
+algorithm must remain correct and eligible at every iteration.
+
+A supplied small-separator layout does not establish universal
+existence, affordable discovery, or closure for all children.
+Optimizing a fixed graph does not change its actual minimum cost.
+
+\section{Other resource measures and their scope}
+\subsection{Cumulative memory}
+For a sequential machine let $S_i$ be occupied writable memory
+after step $i$, and define
+\[
+\CM_A(x)=\sum_{i=1}^{T_A(x)}\max\{1,S_i\}.
+\]
+Writing $S_{\max}=\max_iS_i$ gives
+\[
+T_A(x)\le\CM_A(x)\le T_A(x)\max\{1,S_{\max}\}.
+\]
+If memory is initially empty and each step increases occupancy by
+at most a constant $b$, then
+$\CM_A(x)=\Omega(S_{\max}^2/b)$.
+In the $\lfloor S_{\max}/(2b)\rfloor$ steps immediately before
+a peak, occupancy must be at least $S_{\max}/2$.
+This is a sequential-model consequence. A parallel pebbling round
+need not satisfy the bounded-increase premise.
+
+These inequalities exclude some advertised simultaneous bounds.
+They do not force an arbitrary polynomial solver into
+\eqref{eq:flmv}. All resource bounds must apply to one computation
+and include its representation costs.
+
+\subsection{Entropy, descriptions, and energy}
+For fixed deterministic $A$ and step $i$, the state $C_i$
+is a function of input $X$; extend halted runs by an absorbing
+state. Hence $H(C_i\mid X,A,i)=0$ and $H(C_i)\le H(X)$.
+These identities do not bound the work needed to obtain the state.
+A short program can run for a long time and use large workspace.
+A one-bit decision need not enumerate all possible witnesses.
+
+If $f$ is a balanced nonconstant Boolean predicate and
+$X$ is a uniformly random planted full witness, then
+$Y=f(X)$ satisfies $I(X;Y)=H(Y)=1$, not zero.
+Independence from individual coordinates is a different assertion
+and does not establish a universal runtime lower bound.
+
+Physical energy is not part of the definition of $\Pclass$.
+Equating every logical operation with irreversible erasure is
+unjustified; reversible computation obstructs that identification
+\cite{bennett1973}. An energy proof needs a specified physical
+model and a proved connection to the computation in question.
+
+\section{Proof-audit controls}
+\subsection{Functional preservation versus decision preservation}
+\begin{proposition}[No universal subpower functional description]
+\label[proposition]{prop:counting}
+Fix $0<\theta<1$ and a fixed interpretation of standalone
+binary descriptions of Boolean functions. No map gives every
+explicit circuit $C$ an equivalent standalone description
+of length at most $\len C^\theta$, even with unlimited
+computation.
+\end{proposition}
+\begin{proof}
+Every Boolean function on $m$ inputs has a truth-table DNF
+and a circuit description of length at most
+$N_m=O(m^2 2^m)$. There are $2^{2^m}$ such functions,
+but at most $2^{\lfloor N_m^\theta\rfloor+1}$ descriptions
+of length at most $N_m^\theta$.
+Since $N_m^\theta=o(2^m)$, the descriptions cannot
+represent all the functions.
+\end{proof}
+This concerns all circuits and full functional equivalence.
+It does not rule out restricted-family compression or preservation
+of a single decision answer. A pointer to a retained source
+is not a standalone representation; the target and access
+remain part of the computation.
+
+\subsection{Restricted lower bounds need a transfer theorem}
+For graph charges $c_v\in\bits$, Tseitin constraints are
+\[
+\bigoplus_{e\ni v}x_e=c_v\qquad(v\in V).
+\]
+They are linear equations over $\mathbb F_2$, with a uniform
+polynomial-time decision and witness algorithm. On a connected
+graph they are feasible exactly when $\bigoplus_vc_v=0$:
+set non-tree edges to zero, eliminate spanning-tree leaves,
+and satisfy the root by total parity.
+
+Thus graph width or a lower bound in a specified proof or circuit
+formalism cannot alone lower-bound every witness algorithm.
+An upper bound $N^{O(d)}$ for a degree-$d$ proof-system
+computation is also not an $N^{\Omega(d)}$ lower bound on
+arbitrary computation. A quantitative transfer from the restricted
+formalism to every solver requires its own theorem.
+
+\section{Remaining formal obligations}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}
+>{\raggedright\arraybackslash}p{0.27\textwidth}
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\toprule
+Statement & Consequence & Status\\
+\midrule
+$\Pclass=\NP$ &
+Fixed PH collapse, bounded semantic search, exact minCC optimization &
+Proved consequences\\[4pt]
+One-unit polynomial improvement on all nonoptimal bounded schedules &
+$\Pclass=\NP$; the converse also holds &
+Proved equivalence\\[4pt]
+Common tagged language in a fixed PH level &
+$\Pclass\ne\NP$ by the deterministic time hierarchy &
+Implication proved; premise open\\[4pt]
+Uniform $\Sigma_3^P$ clock certificate &
+$\Sigma_3^P=\PH=\PSPACE=\EXP$ and $\Pclass\ne\NP$ &
+Implication proved; premise open\\[4pt]
+Fully charged iterable map \eqref{eq:recurrence} &
+$\Pclass\ne\NP$; assuming equality gives finite entry into the FLMV excluded region &
+Implication proved; premise open\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Completing the proposed separation requires proving
+\cref{hyp:tag}, \cref{hyp:contract}, or another independent
+bridge forcing a prohibited bound. The certificate route needs
+global soundness and completeness with fixed polynomial bounds
+in the actual input length. The resource route needs existence
+and affordable acquisition for every input, simultaneous charged
+execution bounds, and preservation through each required iteration.
+
+The supplied material does not establish these bridges.
+The gap is mathematical, rather than a missing numerical
+calculation. The conditional proofs above are complete implications
+with stated hypotheses, not an unconditional complexity-class
+separation.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

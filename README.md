@@ -1,8 +1,16 @@
 # P versus NP: Exact Forest and Algebraic Interfaces
 
-**Research status (26 November 2026): conditional constructive theorem; P versus NP remains open.**
+**Research status (1 December 2026): constructive and separation criteria remain conditional; P versus NP remains open.**
 
 This project investigates whether a uniform deterministic polynomial-time algorithm for an NP-complete satisfiability problem can be constructed through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation.
+
+## Polynomial-hierarchy collapse and cumulative-cost pebbling (1 December 2026)
+
+[Formal manuscript and build instructions](documents/pebbling_contraction_2026-12-01/README.md) · [Compiled PDF](documents/pebbling_contraction_2026-12-01/manuscript.pdf) · [LaTeX source](documents/pebbling_contraction_2026-12-01/manuscript.tex) · [Bibliography](documents/pebbling_contraction_2026-12-01/references.bib)
+
+This proof audit makes the proposed P = NP contradiction precise. It proves that P = NP gives exact cumulative-cost pebbling optimization and bounded semantic search, and that efficiently finding even one unit of improvement on every nonoptimal bounded schedule is equivalent to P = NP. It supplies complete conditional proofs of a uniform-certification criterion and a finite time-space squeeze, with the source encoding, quantifier bounds, output costs, and machine model stated explicitly.
+
+**The universal certification and quantitative contraction premises remain unproved.** A polynomial optimizer does not itself imply a smaller resource exponent or a violation of the graph's minimum pebbling cost. The manuscript therefore does not claim an unconditional resolution of P versus NP.
 
 ## Amortized semantic elimination and affine-image quotients (30 November 2026)
 
