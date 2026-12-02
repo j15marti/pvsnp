@@ -4,6 +4,12 @@
 
 This project investigates whether a uniform deterministic polynomial-time algorithm for an NP-complete satisfiability problem can be constructed through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation.
 
+## Overlapping conditional kernels and active CLOCKs (1 December 2026)
+
+[LaTeX manuscript](documents/overlapping_kernel_clock_2026-12-01/Overlapping_Kernel_CLOCK_Proof.tex) develops a single-missing-kernel diagonalization using time-bounded Kolmogorov complexity, complementary quantified CLOCKs, and charged time, space, cumulative memory and communication. The canonical hard string has a known zero prefix, while its residual blocks cannot be compressed below their defining clock. Under P = NP, bounded optimization and canonical completion are polynomial-time searchable in the explicit padded input, but the localized replay deadline is not established. The finite decoder experiment is a restricted-model consistency check only.
+
+**Hypothesis 5.2 (localized completion bridge) remains open.** The manuscript is a conditional separation framework, not an unconditional resolution. Build the source with `pdflatex` twice; the PDF is not uploaded in this source-only release.
+
 ## Polynomial-hierarchy collapse and cumulative-cost pebbling (1 December 2026)
 
 [Formal manuscript and build instructions](documents/pebbling_contraction_2026-12-01/README.md) · [Compiled PDF](documents/pebbling_contraction_2026-12-01/manuscript.pdf) · [LaTeX source](documents/pebbling_contraction_2026-12-01/manuscript.tex) · [Bibliography](documents/pebbling_contraction_2026-12-01/references.bib)
