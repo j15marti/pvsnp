@@ -4,6 +4,12 @@
 
 This project studies resource-based separation arguments and constructive algorithms through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation. The constructive route seeks a uniform polynomial algorithm for an NP-complete source. The separation route asks whether a hypothetical polynomial SAT solver would force a quantitatively stronger computation that violates a matched lower bound.
 
+## Frontier innovation repair (2 December 2026)
+
+[Scoped formal LaTeX note](documents/frontier_innovation_repair_2026-12-02_175750Z/manuscript.tex) · [Pinned proof report](https://github.com/j15marti/pnp/commit/389935b7a8c105eae62464124f227217b0abe66d) · [Registry entry](https://github.com/j15marti/pnp/commit/2af4309f2fa27f800ef556cd0b7255ac949a42f2)
+
+**FIR-1: proved with scope; conditional compiler, independent review pending.** For an arbitrary sequence of ordinary baseline circuits, the exact residual error set after eliminating a whole quantifier block is contained in the projection of prior errors union the new baseline innovation set. This gives an additive cumulative repair budget. Under a single fixed hypothetical SAT exponent, exact sparse residual errors can be discovered with paid two-block queries, without recursively compounding the SAT exponent with the number of original blocks. A common bound on acquisition, baseline size and repair volume remains unproved. The matched hard-family support obstruction does not imply a per-input runtime lower bound. 262,144 exhaustive projection checks and 3,945 seeded repair steps had zero discrepancies. Source only; no compiled PDF or unrestricted forbidden-region crossing claimed. P versus NP remains open.
+
 ## Approximate batch packing and quantified certificate hardness (2 December 2026, 08:59 Pacific)
 
 [Formal LaTeX research note (source only)](documents/approximate_batch_packing_2026-12-02_085921/manuscript.tex) · [Pinned proof report](https://github.com/j15marti/pnp/commit/4669acb8790b313d061f7100e79f1848f5eaa971) · [Reproducible Python checker](https://github.com/j15marti/pnp/blob/448dc2528e30a9f665941c954c298bab1c5f9d20/research/agents/nonrelativizing/2026-12-02_085921_abp_check.py)
