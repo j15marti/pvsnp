@@ -4,6 +4,15 @@
 
 This project studies resource-based separation arguments and constructive algorithms through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation. The constructive route seeks a uniform polynomial algorithm for an NP-complete source. The separation route asks whether a hypothetical polynomial SAT solver would force a quantitatively stronger computation that violates a matched lower bound.
 
+## Approximate batch packing and quantified certificate hardness (2 December 2026, 08:59 Pacific)
+
+[Formal LaTeX research note (source only)](documents/approximate_batch_packing_2026-12-02_085921/manuscript.tex) · [Pinned proof report](https://github.com/j15marti/pnp/commit/4669acb8790b313d061f7100e79f1848f5eaa971) · [Reproducible Python checker](https://github.com/j15marti/pnp/blob/448dc2528e30a9f665941c954c298bab1c5f9d20/research/agents/nonrelativizing/2026-12-02_085921_abp_check.py)
+
+**ABP-1 (proved with scope, independent review pending).** For a separately constructed fixed-depth PH canonical family with circuit-hardness exponent h, a quantified relation accepting distinct q-address batches with at most floor(q/4) incorrect labels on every accepted batch has acceptance probability at most binom(q,b)(U/M)^b, capped at one, where b=q-ceil(3q/4)+1, M=2^m, and U=min(M,O((s+1)(m+1)+q)) for s ordinary matrix gates. For logarithmic batches and inverse-polynomial acceptance, the complete representation must have leading exponent at least h. This extends exact sound batch projection to a globally bounded error contract; it is not an average-error theorem. The seeded checker tested 1,680 relations, 3,626 greedy prefixes and 517,904 table comparisons with zero discrepancies. Run it with Python 3 (standard library only). Build the TeX source using two pdflatex passes; no compiled PDF is claimed for this scoped note.
+
+The marked contradiction route still needs a common-exponent decision contraction derived from actual ordinary SAT code, with globally bounded error and inverse-polynomial batch coverage. This implication is open. No unrestricted FLMV or QSAT forbidden-region entry and no P versus NP resolution are claimed.
+
+
 ## General research approach: four kernels and a charged clock (2 December 2026)
 
 **Start here:** [Overview and build instructions](documents/four_kernel_framework_2026-12-02/README.md) · [Compiled paper](documents/four_kernel_framework_2026-12-02/manuscript.pdf) · [LaTeX source](documents/four_kernel_framework_2026-12-02/manuscript.tex) · [Bibliography](documents/four_kernel_framework_2026-12-02/references.bib) · [Source and claim audit](documents/four_kernel_framework_2026-12-02/SOURCE_AUDIT.md)
