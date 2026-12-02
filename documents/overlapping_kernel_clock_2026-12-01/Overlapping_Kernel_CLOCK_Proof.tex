@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Open hypothesis}
+\newcommand{\Pclass}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\CM}{\mathrm{CM}}
+\title{Overlapping Conditional Kernels and Active CLOCKs\\\large A bounded-description resource squeeze for $\Pclass$ versus $\NP$}
+\author{Mathematical research note: conditional separation framework}
+\date{December 1, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We formalize a single-missing-kernel diagonalization using time-bounded Kolmogorov complexity, complementary quantified CLOCKs, and explicit resource accounting. A canonical bounded-clock hard string has a predictable zero prefix, but every contiguous block of its residual suffix is conditionally incompressible, even given the rest of the suffix, within the original replay budget. Under $\Pclass=\NP$, exact bounded compression and canonical completion are polynomial-time searchable in their explicit padded input sizes. We prove that a localized completion procedure, with a sufficiently short description and a strictly smaller fully charged clock, would contradict the hard-string construction. The localization upper bound is open; this document is not an unconditional proof of $\Pclass\ne\NP$. A finite decoder experiment is reported separately from the mathematical results.
+\end{abstract}
+\section{Computational model and objective}
+Fix a universal deterministic machine $U$ with a finite binary program encoding, one completed output per halting program, and an efficient wrapper convention. For concreteness we assume that a fixed replay algorithm on a compatible sequential machine can be encoded with logarithmic parameter overhead and simulated in $O((R+N)\operatorname{polylog}(R+N))$ time when its running time is $R$ and its output has $N$ bits. Alternatively, all replay deadlines below may be imposed directly on $U$, eliminating simulation assumptions. Write
+\[
+K_U^T(x\mid a)=\min\{|p|:U(p,a)=x,\ T_U(p,a)\le T\},
+\]
+with minimum $+\infty$ if no program qualifies. The auxiliary string $a$ is free only in this conditional definition; when it is not externally available to a full reconstruction, its description is charged. Write $K_U^T(x)$ for empty auxiliary input. For fixed $b\ge3$ and length $N$, put $q=\lfloor N/2\rfloor$ and $T=N^b$.
+
+The target is a program of length strictly less than $q$ producing a string certified to have $K_U^T\ge q$, within the very same clock $T$. No conjecture such as ETH, SETH, or cryptographic hardness is assumed. The assumption $\Pclass=\NP$ is introduced only in explicitly conditional statements.
+\section{Canonical hard string and exact residual obstruction}
+\begin{definition}[Canonical bounded-clock hard string]
+Let
+\[
+Y_b(N)=\min_{\mathrm{lex}}\{y\in\{0,1\}^N:K_U^{N^b}(y)\ge q\}.
+\]
+\end{definition}
+\begin{lemma}[Existence and zero prefix]\label{lem:prefix}
+For every $N\ge2$, the string exists and has the form
+\[
+Y_b(N)=0^{N-q}z_b(N),\qquad |z_b(N)|=q.
+\]
+\end{lemma}
+\begin{proof}
+There are $2^q-1$ binary programs shorter than $q$. Each produces at most one completed output. Among the first $2^q$ strings in lexicographic order, at least one is not produced by these programs within $N^b$ steps. This initial segment consists exactly of strings $0^{N-q}z$ with $|z|=q$. The lexicographically first qualifying string therefore belongs to it.
+\end{proof}
+\begin{corollary}[Near-tight description length]
+For sufficiently large $N$, under the wrapper convention,
+\[
+q\le K_U^{N^b}(Y_b(N))\le q+O(\log N).
+\]
+\end{corollary}
+\begin{proof}
+The lower bound is definitional. Encode $N$ and the suffix literally, print the zero prefix, then copy the suffix. This takes $N\operatorname{polylog}N$ steps and $q+O(\log N)$ bits.
+\end{proof}
+\begin{definition}[Missing kernel]
+Choose a contiguous interval $[i,i+h)$ of the suffix, using zero-based indices. Let $Z$ be the $h$ missing bits and $A$ the concatenation of the other $q-h$ bits in their original order. The parameters $N,i,h$ determine how to insert $Z$ into $A$.
+\end{definition}
+\begin{theorem}[Single-kernel exclusion]\label{thm:single}
+For any fixed $\varepsilon>0$ with $b-\varepsilon>1$, every missing kernel satisfies
+\[
+K_U^{\lfloor N^{b-\varepsilon}\rfloor}(Z\mid A)\ge h-O(\log N),
+\]
+for sufficiently large $N$, under the efficient wrapper convention. The constant is independent of the interval. More generally, the same length bound holds for any conditional decoder whose full wrapped replay fits within $N^b$.
+\end{theorem}
+\begin{proof}
+Suppose a conditional program $p$ saves more than the logarithmic wrapper overhead. Encode $N,i,h$, store $A$ literally, and include $p$ with suitable delimitation. When $|p|<h$, this costs at most $q-h+|p|+O(\log N)$ bits. Decode $Z$, insert it at $i$, and prepend the zeros. The full replay takes $O((N+N^{b-\varepsilon})\operatorname{polylog}N)<N^b$ for sufficiently large $N$. If $|p|<h-C\log N$ for a sufficiently large constant $C$, the resulting program is shorter than $q$. This contradicts the definition of $Y_b(N)$. Programs of length at least $h$ cannot violate the claimed lower bound.
+\end{proof}
+The exclusion is unconditional. It applies to forward, backward, bidirectional, or overlapping reconstruction, since the entire complementary suffix is permitted as auxiliary input. The result does not require all kernels, or even a positive fraction, to compress.
+\section{Complementary active CLOCKs}
+For supplied strings $A,Z$ and unary time budget $1^t$, define the positive bounded feasibility predicate
+\[
+C_+(A,Z,\ell,1^t,s,m)\iff\exists p:\quad
+\begin{cases}
+|p|\le\ell,\\ U(p,A)=Z\text{ within }t,\\ S_{\max}\le s,\quad \CM\le m.
+\end{cases}
+\]
+Here $\CM=\sum_{j=1}^{T}\max(1,S_j)$; all counters have conventional binary encodings. Bound the guessed description by an explicit polynomial in input length, for example by supplying $1^\ell$. The negative CLOCK is $C_-=\neg C_+$. These are NP and coNP predicates respectively, with bounded simulation and charged counter updates. Under $\Pclass=\NP$, both are in P. They need not run concurrently, nor are they independent sources of information: either answer determines the other.
+
+A universal consistency requirement may instead give a predicate $\exists p\,\forall w\,V(A,p,w)$ with polynomially bounded quantifiers and verifier; its complement is $\forall p\,\exists w\,\neg V(A,p,w)$. These are $\Sigma_2^P$ and $\Pi_2^P$. Higher fixed levels are handled analogously. No level increase alone gives a smaller running-time exponent.
+\begin{proposition}[Optimal bounded acquisition]\label{prop:opt}
+Assuming $\Pclass=\NP$, exact bounded conditional description optimization and witness recovery are polynomial-time computable in the explicitly encoded input and unary resource bounds. This extends to any fixed-level PH feasibility predicate with polynomially bounded certificates.
+\end{proposition}
+\begin{proof}
+Binary search over the permitted description length using monotonicity of feasibility. After finding the optimum, use prefix-extension queries to recover a witness of that length (or explicitly encode its length and recover it). Prefix extension preserves a fixed PH level, possibly adding a block. All such decisions are in P under collapse; the number and size of queries are polynomial in the explicit input. The output is a shortest feasible description, or a report that no feasible description exists.
+\end{proof}
+The proposition assumes the target is supplied or identified by a separate verification predicate. A CLOCK that finds a description for a supplied target does not thereby reconstruct an unknown target. Acquisition and replay are different costs. If acquisition is performed during replay, it must be charged in the clock. If acquisition is external, all retained nonuniform information needed by replay must be included in the description.
+\section{Canonical completion under PH collapse}
+\begin{lemma}[Short conditional completion at a relaxed clock]\label{lem:completion}
+Assuming $\Pclass=\NP$, the missing block $Z$ is uniformly reconstructible from $A,N,i,h,b$ in polynomial time in the explicit global time budget $N^b$. For fixed $b$, its conditional description has length $O_b(\log N)$, with a possibly larger polynomial decoding clock.
+\end{lemma}
+\begin{proof}
+For any candidate block prefix $v$, ask whether there exists a completion $w$ of length $h$ extending $v$ such that every program shorter than $q$ fails to output $0^{N-q}A[w]$ within $N^b$. This is a $\Sigma_2^P$ predicate relative to an input containing unary padding $1^{N^b}$, with bounded quantifiers and polynomial simulation. It is one uniform language, with the clock provided as input. Under collapse it has a fixed polynomial-time decider. Recover the first qualifying completion by at most $h+1$ prefix queries. The actual $Z$ is the lexicographically first such completion because a smaller one would give a smaller globally qualifying string. Encode the parameters and fixed recovery algorithm in $O_b(\log N)$ bits. This proves the claim, not the original deadline.
+\end{proof}
+\paragraph{Exponent accounting.} If a common padded decider has exponent $a$ including polynomial model-conversion costs, the direct construction can take $O(h(N^b+N)^a)$ time, plus setup. Its exponent can be as large as $ab+\alpha$ for $h=N^{\alpha+o(1)}$. This is not a time bound polynomial only in $h$. Under collapse the entire canonical string also has $Kt(Y_b(N))=O_b(\log N)$, where $Kt(x)=\min_p(|p|+\lceil\log_2T_U(p)\rceil)$. It must not be treated as a Levin-random string with $Kt\ge N/2$.
+\section{The minimum conditional separation criterion}
+\begin{theorem}[Single missing-kernel separation]\label{thm:sep}
+Suppose $\Pclass=\NP$ implies the following property for some fixed $b\ge3$: at infinitely many lengths $N$, there exists a contiguous missing kernel of $Y_b(N)$ and a replay representation of length $\ell$ (including all externally supplied information not regenerated during replay), with
+\[
+\ell\le h-\omega(\log N),\qquad R\le N^{b-\varepsilon}
+\]
+for some fixed $\varepsilon>0$ with $b-\varepsilon>1$. Here $R$ includes all computation required to decode the kernel from the complement and the cost of accessing that complement. Then $\Pclass\ne\NP$.
+\end{theorem}
+\begin{proof}
+Assume equality. Invoke the hypothesized property. Encode the complement and the replay representation together with the parameters and fixed decoding instructions. The resulting length is $q-h+\ell+O(\log N)<q$. Its replay on $U$ finishes within $N^b$ for sufficiently large qualifying $N$, by the wrapper convention. The output is $Y_b(N)$, contradicting its defining lower bound. Hence equality cannot hold if the property is derived from it.
+\end{proof}
+This criterion imposes no independent bound on acquisition time, peak workspace, cumulative memory, number of CLOCK rounds, or the fraction of kernels compressed. A saving of $\log^2 N$ bits in a single sufficiently large block suffices. The truly minimal finite-length condition is that the fully encoded program be shorter than $q$ and finish within exactly $N^b$ steps. The asymptotic slack avoids relying on unknown constants.
+\begin{hypothesis}[Localized completion bridge]\label{hyp:bridge}
+Under $\Pclass=\NP$, construct a fixed-level bounded-query completion procedure for one missing kernel $h=N^{\alpha+o(1)}$, with $0<\alpha<1$, whose query sizes are $h^{O(1)}\operatorname{polylog}N$ and whose setup, access to the complement, witness recovery, and replay costs jointly satisfy Theorem~\ref{thm:sep}. The local polynomial degrees must be controlled when choosing $\alpha$. Any retained interface is included in $\ell$.
+\end{hypothesis}
+For example, suppose the local completion queries are bounded by $h^v\operatorname{polylog}N$, with fixed degree $v$, at most $h^u\operatorname{polylog}N$ queries, and setup and data access taking $N^{d_0+o(1)}$ time. A fixed collapse exponent $a$ gives a sufficient replay upper exponent
+\[
+\tau=\max\{1,d_0,\alpha(u+av)\}.
+\]
+If $d_0<b$ and the constants $u,v,a$ are independent of the choice of sufficiently small $\alpha$, then $\tau<b$ is attainable. With a logarithmic description and $h\gg\log N$, both boundaries would be crossed. The difficulty is proving the localized query and setup bounds, not selecting numerical exponents. The complement has length $\Theta(N)$ and cannot simply be supplied as an uncharged short oracle query.
+\section{Multiple overlapping kernels and communication}
+For a sequence of windows, distinguish duplicate coordinates from genuinely new information. Partition the suffix into blocks of length $h$ (a final shorter remainder is allowed). If each block is encoded conditional on the earlier decoded data, and the full replay fits within $N^b$, then
+\[
+\sum_j \ell_j+O(M\log N)\ge q,
+\]
+where $M$ is the block count and all common data are charged separately if present. This follows by concatenating the descriptions and replaying them. For $h=N^\alpha$, the delimiter overhead is $o(N)$. If a fraction $f$ of blocks saves $\delta h$ bits and the others are stored literally, the total length is at most $q-f\delta q+o(N)$. Any fixed $f\delta>0$ would therefore contradict the defining bound, if replay fits the clock. The single-block theorem is stronger and simpler.
+
+If a CLOCK transmits $I$ bits of nonregenerated information, the single-block constraint becomes $\ell_{\rm code}+I\ge h-O(\log N)$ for a replay within the deadline. Communication may be substituted for computation, but not for free. The receipt of a valid certificate does not imply that its contents can be independently reconstructed at the same cost as verification.
+\section{Time, space and cumulative-memory ledger}
+On a sequential charged bit-memory model, with initially constant occupied workspace and at most constant growth per step,
+\[
+T\le\CM,\quad S_{\max}^2=O(\CM),\quad \CM\le T\max(1,S_{\max}).
+\]
+The middle bound follows by charging the ramp of occupied memory before a peak is reached. These statements can fail in models allowing free bulk allocation or excluding large preloaded state; the convention must be specified. If time and peak-space upper exponents are $c,d$, then $\CM\le N^{c+d+o(1)}$. A CM upper bound below $N^b$ suffices to bound time below that clock on this model, but is not necessary for Theorem~\ref{thm:sep}.
+
+For comparison, Fortnow and van Melkebeek's SAT time-space exclusion \cite{fvm} includes $c<\varphi$ and $d<((c+2)/c^2-c)/2$. Substituting a CM cap $N^m$ using $c=m,d=m/2$ gives the sufficient exclusion $2m^3-m-2<0$, whose positive root is approximately $1.165373$. Transfer requires compatibility with the theorem's random-access model, read-only input, and charged workspace. Diehl and van Melkebeek \cite{dvm} provide higher-level QSAT time-space exclusions for fixed $k$ and $c<k$ with sufficiently small space. Neither result applies to arbitrary $\Sigma_k$ CLOCK predicates merely by membership. The clock proof here requires no reduction from QSAT and uses the direct diagonal exclusion instead.
+\section{Finite decoder experiment}\label{sec:test}
+The accompanying Python experiment uses an explicitly finite decoder language: literal storage, repetition, alternating bits, copying a contiguous context substring, complementing it, and XOR of two such substrings. Descriptions include a three-bit opcode and fixed-width operands. A clock counts the stipulated abstract bit-operation costs, not universal-machine steps. The positive CLOCK enumerates feasible decoders and chooses a shortest one; the negative CLOCK checks the absence of a shorter feasible decoder in this language.
+
+The existing CSV contains 360 observations, from 30 contexts per category, a 32-bit total length, a 12-bit missing block and budgets of 12, 24, and 48 abstract steps. A hard target is selected separately for each context and clock as the first block whose optimum is at least 12 bits. The following counts are computed from the CSV. A positive saving means a description strictly shorter than the raw 12-bit block.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Category & 12 steps & 24 steps & 48 steps & Total positive\\\midrule
+Structured &0/30&30/30&30/30&60/90\\
+Random &0/30&0/30&0/30&0/90\\
+Hash-generated &0/30&0/30&1/30&1/90\\
+Finite-model hard &0/30&0/30&0/30&0/90\\\bottomrule
+\end{tabular}
+\end{center}
+The structured optimum averages eight bits at clocks 24 and 48. The literal representation costs 15 bits including opcode. Hard targets are hard by the very finite enumeration defining them; the zero successes are a consistency check, not evidence that an unrestricted universal machine has no faster description. Hash-generated samples are not certified Levin-random. The test does not implement PH collapse, certify unrestricted complexity lower bounds, or demonstrate localization of canonical completion. Its clock excludes search/acquisition time by design; it is a replay experiment only.
+\section{Relationship to prior techniques and proof status}
+Time-bounded Kolmogorov chain rules under PH collapse \cite{kk} permit polynomially relaxed clocks and do not guarantee decoding at a clock determined only by the missing block length. Ren--Williams reconstruction \cite{rw} supplies a fast reconstruction alternative in a specific range-avoidance win-win; the successful range-avoidance branch may take polynomial time in the original computation time. Neither cited result directly supplies Hypothesis~\ref{hyp:bridge}. Exact MCSP or bounded-program optimization supplies the optimum, not a strict improvement over it. Independent clocks cannot evade the original machine's deadline without charging their computation or transmitted information.
+
+\noindent\textbf{Established:} canonical existence and zero prefix; single-block exclusion; exact bounded optimization under collapse; short conditional completion at a relaxed clock; conditional separation; resource accounting and finite-model test.\par
+\noindent\textbf{Open:} derive the localized replay upper bound from $\Pclass=\NP$ without assuming the very compression whose existence is prohibited by the single-kernel theorem.\par
+\noindent\textbf{Conclusion:} Theorem~\ref{thm:sep} is a complete conditional implication. An unconditional resolution of $\Pclass$ versus $\NP$ is not established. The active CLOCK and overlapping-kernel construction narrow the missing obligation to one short, fast reconstruction on an independently certified hard family.
+\begin{thebibliography}{9}
+\bibitem{kk} V. Kabanets and A. Kolokolova, Kolmogorov's Approach to P vs. NP: Chain Rules for Time-Bounded Kolmogorov Complexity, ECCC TR25-089, revised 2026. \url{https://eccc.weizmann.ac.il/report/2025/089/}.
+\bibitem{ks} O. Korten and R. Santhanam, How to Construct Random Strings, CCC 2025. \url{https://doi.org/10.4230/LIPIcs.CCC.2025.35}.
+\bibitem{rw} H. Ren and R. Williams, Near-Maximum Circuit Lower Bounds for Exponential Time with Merlin-Arthur Queries, July 2026, Theorem 4.1. \url{https://arxiv.org/abs/2607.09963}.
+\bibitem{fvm} L. Fortnow and D. van Melkebeek, Time-Space Tradeoffs for Nondeterministic Computation, ECCC TR00-028, 2000. \url{https://eccc.weizmann.ac.il/report/2000/028/}.
+\bibitem{dvm} S. Diehl and D. van Melkebeek, Time-Space Lower Bounds for the Polynomial-Time Hierarchy on Randomized Machines, SIAM J. Comput. 36 (2006). \url{https://doi.org/10.1137/050642228}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek and A. Viglas, Time-Space Lower Bounds for Satisfiability, JACM 52 (2005), 835--865. \url{https://doi.org/10.1145/1101821.1101822}.
+\end{thebibliography}
+\end{document}
