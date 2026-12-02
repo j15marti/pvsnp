@@ -50,6 +50,10 @@ The graph uses the hypothetical slice k=10, lambda=0.8, and mu <= tau+0.1. At (t
 
 The generic estimate CM <= T S gives only mu <= tau+sigma, which reproduces the original weighted inequality and adds no region. The orange area requires an independently established tighter CM cap. No solver achieving the illustrated caps is supplied. Unshaded points are not asserted to be attainable.
 
+### Supplementary fixed-saving slice (PR #1)
+
+The [alternate transparent PNG](figures/additional_forbidden_region.png), [vector PDF](figures/additional_forbidden_region.pdf), and [reproducible Python generator](figures/render_additional_forbidden_region.py) illustrate the same scoped exclusion under a different assumed cap, `mu <= tau+sigma-0.5`, with `k=10`, `lambda=0.8`, and `sigma<1`. On this slice the additional band is `10 <= tau+9 sigma < 10.5`. Both illustrations share the same hypothetical point; neither establishes achievable resource caps. To regenerate this supplementary figure, run `python3 figures/render_additional_forbidden_region.py`.
+
 ## Separate proof targets
 
 ![Circuit-hardness and PH-depth doubling targets with distinct open hypotheses](figures/contradiction_targets.png)
