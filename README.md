@@ -16,7 +16,13 @@ This paper explains the project's general approach through four communicating mo
 
 [Download the transparent PNG](documents/four_kernel_framework_2026-12-02/figures/four_kernels_clock.png) · [Reproduce the figure](documents/four_kernel_framework_2026-12-02/figures/render_four_kernels_clock.py)
 
-The manuscript develops exact interface contracts, a guarded affine terminal, aggregate progress and timed-witness criteria, and the fixed-SAT-exponent hierarchy squeeze. It distinguishes the **constructive route**, which needs universal affordable progress, from the **separation route**, which needs a compiler producing simultaneous bounds with `tau_k + (k-1) sigma_k < k`. It also covers shared-circuit accounting, bounded-description clocks, and proof barriers. The PNG is included directly by the LaTeX source through a relative path.
+The manuscript develops exact interface contracts, a guarded affine terminal, aggregate progress and timed-witness criteria, and the fixed-SAT-exponent hierarchy squeeze. It distinguishes the **constructive route**, which needs universal affordable progress, from the **separation route**, which needs a compiler producing simultaneous bounds that cross a matched resource exclusion. It also covers shared-circuit accounting, bounded-description clocks, and proof barriers. The PNG is included directly by the LaTeX source through a relative path.
+
+**Additional forbidden area included:** The revised paper retains `tau_k + (k-1) sigma_k < k` and adds the cumulative-memory region `sigma_k < 1` and `mu_k + (k-2) sigma_k < k`, with faithful configuration and replay assumptions and a complete scoped proof. Its rejection-certificate extension excludes complete false-instance coverage when `max(lambda_k, sigma_k, [mu_k+(k-2)sigma_k]/k) < 1`. Here `mu_k` bounds cumulative memory and `lambda_k` bounds the full certificate length on the same accepting run.
+
+[See the additional forbidden-region figure](documents/four_kernel_framework_2026-12-02/figures/additional_forbidden_region.png) · [Vector PDF](documents/four_kernel_framework_2026-12-02/figures/additional_forbidden_region.pdf) · [Reproduce it](documents/four_kernel_framework_2026-12-02/figures/render_additional_forbidden_region.py)
+
+The figure shows the extra band under an explicitly assumed cumulative-memory saving. At the hypothetical point `k=10`, `tau=5`, `sigma=0.6`, `mu=5.1`, and `lambda=0.8`, the time-space score is `1.04` while the cumulative-memory score is `0.99`. The additional exclusion is a model-scoped checkpoint derivation; the simultaneous resource caps and complete coverage required for a separation have not been obtained from `P=NP`.
 
 **The universal progress theorem and the quantitative separation compiler remain open.** The paper presents established ingredients, scoped algorithms, and complete conditional implications; it does not claim a resolution of P versus NP.
 
