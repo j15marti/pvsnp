@@ -6,25 +6,37 @@ This project studies resource-based separation arguments and constructive algori
 
 ## General research approach: four kernels and a charged clock (2 December 2026)
 
-**Start here:** [Research overview and build instructions](documents/four_kernel_framework_2026-12-02/README.md) · [Compiled paper](documents/four_kernel_framework_2026-12-02/manuscript.pdf) · [LaTeX source](documents/four_kernel_framework_2026-12-02/manuscript.tex) · [Bibliography](documents/four_kernel_framework_2026-12-02/references.bib)
+**Start here:** [Overview and build instructions](documents/four_kernel_framework_2026-12-02/README.md) · [Compiled paper](documents/four_kernel_framework_2026-12-02/manuscript.pdf) · [LaTeX source](documents/four_kernel_framework_2026-12-02/manuscript.tex) · [Bibliography](documents/four_kernel_framework_2026-12-02/references.bib) · [Source and claim audit](documents/four_kernel_framework_2026-12-02/SOURCE_AUDIT.md)
 
 **Jeremy Martinez, _Four Communicating Kernels and a Charged Clock: A Research Framework for Constructive Algorithms and Resource-Based Approaches to P versus NP_.**
 
-This paper explains the project's general approach through four communicating modules: **Delta** extracts structure, **Sigma** proposes contractions, **Theta** compiles shared computations, and **Pi** verifies semantics and coverage. These are workflow roles, not complexity-class assignments. The central clock counts kernel handoffs while separately charging discovery, verification, communication, execution, retained memory, and reconstruction.
+The updated paper describes a fully connected network: **Delta** extracts structure, **Sigma** proposes contractions, **Theta** compiles shared computations, and **Pi** verifies semantics and coverage. An explicit ordinary Boolean structural kernel **G** processes the source and certificates to propose transformations that must pass verification. These labels denote workflow roles. The central CLOCK counts handoffs separately from elementary execution costs.
 
-![Four communicating kernels and their central charged clock](documents/four_kernel_framework_2026-12-02/figures/four_kernels_clock.png)
+![Four fully connected kernels, central CLOCK, and explicit structural kernel G](documents/four_kernel_framework_2026-12-02/figures/charged_network.png)
 
-[Download the transparent PNG](documents/four_kernel_framework_2026-12-02/figures/four_kernels_clock.png) · [Reproduce the figure](documents/four_kernel_framework_2026-12-02/figures/render_four_kernels_clock.py)
+Every bound uses the original encoded input length `N`. Discovery, failed attempts, query construction and sizes, routing, communication, decoding, bit operations, retained memory, time, peak space, cumulative memory, and Boolean gates are charged. Shared DAGs preserve legal chronological dependencies. Separate algorithms' best time and space bounds cannot be combined into a simultaneous guarantee.
 
-The manuscript develops exact interface contracts, a guarded affine terminal, aggregate progress and timed-witness criteria, and the fixed-SAT-exponent hierarchy squeeze. It distinguishes the **constructive route**, which needs universal affordable progress, from the **separation route**, which needs a compiler producing simultaneous bounds that cross a matched resource exclusion. It also covers shared-circuit accounting, bounded-description clocks, and proof barriers. The PNG is included directly by the LaTeX source through a relative path.
+### The additional forbidden region
 
-**Additional forbidden area included:** The revised paper retains `tau_k + (k-1) sigma_k < k` and adds the cumulative-memory region `sigma_k < 1` and `mu_k + (k-2) sigma_k < k`, with faithful configuration and replay assumptions and a complete scoped proof. Its rejection-certificate extension excludes complete false-instance coverage when `max(lambda_k, sigma_k, [mu_k+(k-2)sigma_k]/k) < 1`. Here `mu_k` bounds cumulative memory and `lambda_k` bounds the full certificate length on the same accepting run.
+Alongside the published-derived higher-QSAT exclusion `tau + (k-1) sigma < k`, the revision states the scoped cumulative-memory/rejection-certificate exclusion:
 
-[See the additional forbidden-region figure](documents/four_kernel_framework_2026-12-02/figures/additional_forbidden_region.png) · [Vector PDF](documents/four_kernel_framework_2026-12-02/figures/additional_forbidden_region.pdf) · [Reproduce it](documents/four_kernel_framework_2026-12-02/figures/render_additional_forbidden_region.py)
+$$
+\max\left\{\lambda,\sigma,\frac{\mu+(k-2)\sigma}{k}\right\}<1.
+$$
 
-The figure shows the extra band under an explicitly assumed cumulative-memory saving. At the hypothetical point `k=10`, `tau=5`, `sigma=0.6`, `mu=5.1`, and `lambda=0.8`, the time-space score is `1.04` while the cumulative-memory score is `0.99`. The additional exclusion is a model-scoped checkpoint derivation; the simultaneous resource caps and complete coverage required for a separation have not been obtained from `P=NP`.
+Here `lambda` measures rejection-certificate length, `sigma` same-run peak space, and `mu` same-run cumulative memory. The extension requires sound rejection, complete coverage of false instances, faithful configuration serialization, and capped deterministic replay in the stated model. It is not an unconditional resource bound on arbitrary algorithms.
 
-**The universal progress theorem and the quantitative separation compiler remain open.** The paper presents established ingredients, scoped algorithms, and complete conditional implications; it does not claim a resolution of P versus NP.
+![Standard time-space exclusion and the additional scoped cumulative-memory region](documents/four_kernel_framework_2026-12-02/figures/forbidden_regions.png)
+
+At the **hypothetical** profile `k=10`, `tau=5`, `sigma=0.6`, `mu=5.1`, and `lambda=0.8`, the normalized time-space score is exactly `26/25`, while the cumulative-memory score is `99/100`. This illustrates additional exclusion under the stated hypotheses. No QSAT solver with these caps has been established. Substituting only the generic inequality `CM <= T S` supplies no extra region; an improvement needs a stronger bound on the actual memory profile.
+
+### Distinct contraction targets
+
+The marked contradiction argument fixes **one arbitrary finite SAT exponent p** before selecting hierarchy depth `k` or circuit-hardness parameter `h`. Qualitative PH collapse supplies neither a common exponent nor sublinear workspace. The circuit lane uses the known lower bound `b(h) >= h` and seeks a common additive contraction `b(2h) <= b(h) + C(p)` for every fixed dyadic `h`. Iteration, rather than an assumed equality `b(h)=h`, supplies its conditional contradiction. The resource lane separately requires simultaneous caps meeting a matched exclusion.
+
+**The nonrelativizing structural bridge, universal acquisition/progress, and required compiler bounds remain open. Actual unrestricted forbidden-region entry: none.** Restricted representation obstructions and finite checks are identified separately from unrestricted claims.
+
+The TeX document includes all three new transparent PNGs by relative path: [charged network](documents/four_kernel_framework_2026-12-02/figures/charged_network.png), [forbidden regions](documents/four_kernel_framework_2026-12-02/figures/forbidden_regions.png), and [contradiction targets](documents/four_kernel_framework_2026-12-02/figures/contradiction_targets.png). Reproduce them with the [network/targets generator](documents/four_kernel_framework_2026-12-02/figures/render_research_figures.py) and [forbidden-region generator](documents/four_kernel_framework_2026-12-02/figures/render_forbidden_regions.py).
 
 ## Overlapping conditional kernels and active CLOCKs (1 December 2026)
 

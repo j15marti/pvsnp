@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "Finite arithmetic and deterministic snapshot/replay controls only; no SAT/QSAT resource measurement.",
+  "exact_resource_checks": 3122,
+  "exhaustive_checkpoint_profiles_and_windows": 73809,
+  "integer_budget_checks": 1500,
+  "replay_comparisons": 1458,
+  "candidate_checkpoint_banks": 4374,
+  "illustrative_caps": {
+    "k": 10,
+    "tau": "5",
+    "sigma": "3/5",
+    "mu": "51/10",
+    "lambda": "4/5",
+    "time_space_score": "26/25",
+    "rca_score": "99/100"
+  },
+  "discrepancies": 0
+}

@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,tabularx,array,graphicx,xcolor,microtype}
-\usepackage{fancyhdr,hyperref}
+\usepackage{fancyhdr,hyperref,pdflscape}
 \definecolor{navy}{HTML}{17384B}
 \definecolor{teal}{HTML}{147A78}
 \hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
@@ -45,7 +45,7 @@
 \large A Research Framework for Constructive Algorithms and\\
 Resource-Based Approaches to P versus NP}
 \author{Jeremy Martinez\\\small Research manuscript prepared with AI assistance}
-\date{2 December 2026}
+\date{2 December 2026\\\small Revised approach, cumulative-memory region, and strategy audit}
 
 \begin{document}
 \maketitle
@@ -63,10 +63,12 @@ assumes $\Pclass=\NP$, fixes one arbitrary polynomial SAT exponent, and seeks a
 quantitative compiler whose simultaneous time and space bounds contradict a
 published lower bound at a fixed level of the polynomial hierarchy. We give exact
 interface contracts, elementary aggregate-work criteria, a concrete affine
-terminal, and conditional hierarchy and bounded-description criteria. We include
-the additional cumulative-memory forbidden region and its rejection-certificate
-extension, with a complete model-scoped checkpoint argument and a figure showing
-the extra excluded band when a sharper residency bound is available. We also
+terminal, and conditional hierarchy and bounded-description criteria. The revised
+account includes an explicit Boolean structural kernel $G$, a scoped
+cumulative-memory and rejection-certificate exclusion, and a circuit-hardness
+doubling criterion that does not assume an exact hardness exponent. We distinguish
+decision certificates from complete winning strategies and charge their shared
+DAGs, discovery, and decoding. We also
 explain why communication, recursion, succinct descriptions, qualitative hierarchy
 collapse, and a small number of clock ticks do not supply the missing resource
 bounds. The universal progress and quantitative compiler theorems remain open.
@@ -88,9 +90,8 @@ The framework therefore treats semantic correctness, discovery, coverage, and
 resource accounting as separate obligations.
 
 This paper consolidates the project's exact-interface and charged-recursion work,
-its quantitative hierarchy-collapse manuscript, its overlapping-kernel clock
-construction, and its rejection-certificate checkpoint refinement
-\cite{projectstructural,projecthierarchy,projectclock,projectrca}. Its principal
+its quantitative hierarchy-collapse manuscript, and its overlapping-kernel clock
+construction \cite{projectstructural,projecthierarchy,projectclock}. Its principal
 contribution is a common specification for these approaches. The elementary
 propositions below make their dependencies explicit; they are not asserted to be
 new complexity-theoretic lower bounds. Table~\ref{tab:directions} records the two
@@ -125,6 +126,26 @@ of a program that generates an instance are different quantities. Any change of
 scale requires an explicit relation to $N$. Polynomial exponents are fixed before
 the input length tends to infinity.
 
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.16\linewidth}Y@{}}
+\toprule
+Symbol & Meaning retained throughout the paper\\
+\midrule
+$N$ & Original encoded input length for the theorem being applied\\
+$N_g$ & Length of a compiled quantified game; its relation to $N$ must be charged\\
+$k$ & Fixed polynomial-hierarchy depth, counted in quantifier blocks\\
+$h$ & Circuit-hardness parameter for the selected language family\\
+$p$ & One arbitrary fixed SAT running-time exponent, inside marked assumptions\\
+$G$ & Explicit ordinary Boolean structural component; not a free oracle\\
+$g_{\rm circ}$ & Ordinary Boolean circuit gate count, distinct from $G$\\
+$\tau,\sigma,\mu,\lambda$ & Time, peak-space, cumulative-memory, and certificate-length exponents\\
+\bottomrule
+\end{tabularx}
+\caption{Independent parameters. In particular, increasing hardness $h$ need not increase PH depth $k$.}
+\label{tab:parameters}
+\end{table}
+
 \section{The four-kernel architecture}
 \label{sec:architecture}
 
@@ -144,7 +165,7 @@ Kernel & Main responsibility & Examples of admissible output\\
 $\Delta_k$ & Extract structure & Constraint incidence, affine dependencies, boundary variables, source maps, and residual invariants\\
 $\Sigma_k$ & Propose progress & Candidate exact contractions, guarded exits, decompositions, witnesses, or a report of no discovered move\\
 $\Theta_k$ & Compile and share & Explicit Boolean or query circuits, common subexpressions, dependency DAGs, execution schedules, and cost estimates\\
-$\Pi_k$ & Check authorization & Semantic certificates, coverage conditions, legal variable dependencies, reconstruction maps, and resource-certificate checks\\
+$\Pi_k$ & Verify semantics & Semantic certificates, coverage conditions, legal variable dependencies, reconstruction maps, and resource-certificate checks\\
 \bottomrule
 \end{tabularx}
 \caption{A module may invoke several mathematical methods. Its role does not grant an oracle or an uncharged operation.}
@@ -153,12 +174,15 @@ $\Pi_k$ & Check authorization & Semantic certificates, coverage conditions, lega
 
 \begin{figure}[p]
 \centering
-\includegraphics[width=\linewidth]{figures/four_kernels_clock.png}
+\includegraphics[width=.98\linewidth]{figures/charged_network.png}
 \caption{Four communicating kernels with a central charged clock. The six solid
 bidirectional links form the complete kernel communication graph. Dashed spokes
 send accounting updates to $\clock$. Every handoff increments $H$, while actual
 computation updates $T$, $S_{\max}$, cumulative memory $\CM$, and transferred bits
-$B$. The diagram describes an execution discipline; its topology alone establishes
+$B$, and compiled gate count $g_{\rm circ}$. The explicit structural component $G$
+works on ordinary Boolean source descriptions and submits candidate contractions
+for verification. Its intake, failed work, output, and replay are charged to the
+same clock. The diagram describes an execution discipline; its topology alone establishes
 no running-time upper or lower bound.}
 \label{fig:architecture}
 \end{figure}
@@ -170,14 +194,23 @@ shared. The verification kernel checks the exact replacement contract before the
 new state becomes available to other modules. A failed verification is recorded
 as failed work. The process can revisit any module and need not follow this order.
 
-\begin{samepage}
-The earlier symbol $G$ for a growth or exponent-contraction mechanism is treated
-here as a property to be achieved by these interactions, rather than as a fifth
-kernel. Likewise, a recursive controller, a linear chain of kernel groups, and a
-cyclic controller are alternative schedules for the same underlying operations.
-Their usefulness must be measured through the represented states and the charged
-execution, not through their drawings.\par
-\end{samepage}
+\subsection{An explicit structural component $G$}
+
+The structural kernel $G$ is an ordinary computable component with an explicit
+interface. It receives the source encoding, authenticated residual and guard,
+shared DAGs, and the actual program or circuit descriptions available to the
+controller. It may return a candidate truth-preserving replacement, a certificate
+of its semantic scope, reconstruction data when required, and a cost claim.
+The verification role must check the contract before the replacement is used.
+There is no promise that every call succeeds or that its successful outputs have
+the sizes required for separation.
+
+This makes $G$ a concrete location for a future source-dependent contraction
+theorem. It is neither an oracle for equivalence nor a fifth uncharged computation.
+The four named roles remain fully connected, and all of $G$'s work is part of
+their common execution. A recursive controller, a linear chain of four-kernel
+groups, and a cyclic controller are alternative schedules. Their usefulness must
+be measured through the represented states and charged execution.
 
 \subsection{Specialization and scheduling}
 
@@ -274,6 +307,88 @@ Canonicalization, collision handling where applicable, equivalence checks,
 dependency maintenance, and later replay are charged. Shared DAGs can remove
 duplicate computation; they do not remove the cost of identifying that duplication.
 
+\subsection{What a symbolic strategy DAG does and does not compress}
+
+The strategy track studies causal policies represented by shared ordinary Boolean
+DAGs \cite{projectspd,projectcpg}. An indexed policy circuit $E(i,t,P)$ describes
+the move of candidate $i$ at chronological position $t$ after history $P$. An
+$\ell$-bit index can describe $2^\ell$ candidates without an explicit list. A
+second supplied circuit $D(i)$ may describe a complete proposed play against each
+candidate. This compresses indexing only if the decoder is itself inexpensive.
+
+\begin{proposition}[Symbolic causal compatibility]
+\label{prop:symbolic}
+The plays $D(i)$ arise from one common deterministic causal adversary defeating
+every $E_i$ if and only if each play follows $E_i$, each has losing payoff for its
+candidate, and the first differing move of any two different decoded plays belongs
+to the candidate player.
+\end{proposition}
+\begin{proof}
+A common adversary cannot make different moves after identical histories, proving
+necessity. Conversely, on every adversary prefix occurring in the decoded plays,
+assign the specified next bit. The first-difference condition makes that assignment
+unique. Extend the policy arbitrarily outside these prefixes. Induction on the
+chronological moves proves that its play against $E_i$ is exactly $D(i)$.
+\end{proof}
+
+For supplied circuits, a violation can be expressed by an ordinary Boolean circuit
+with symbolic indices $i,j$. The circuit tests payoff, candidate compliance, and
+first-difference consistency. Its unsatisfiability certifies the three conditions.
+A conservative encoded size is $\tilO(X)$ for
+\[
+ X=1+N_g+|D|+m(|E|+m+\ell+1),
+\]
+where $m$ is the number of moves and $|D|,|E|$ are explicit circuit-description
+lengths. All wire identifiers and decoding gates are included. The size need not
+contain $2^\ell$, but no bound on $|D|$ follows from a short index. This is one
+explicit SAT question, not a free SAT answer or a discovery theorem.
+
+\begin{proposition}[Truth and winning-policy representations]
+\label{prop:forcedlabel}
+Let $f(x)=\exists u\,\forall v\,C(x,u,v)$ for an ordinary Boolean circuit $C$.
+The closed game
+\begin{gather*}
+ \forall x\;\exists(b,u_1)\;\forall(v_1,u_0)\;\exists v_0:\\[-2pt]
+ [b\land C(x,u_1,v_1)]\lor[\neg b\land\neg C(x,u_0,v_0)]
+\end{gather*}
+is true, but every globally winning existential strategy must output $b=f(x)$.
+\end{proposition}
+\begin{proof}
+Choosing $b=1$ permits a winning continuation exactly when
+$\exists u_1\forall v_1 C(x,u_1,v_1)$ holds. Choosing $b=0$ permits a winning
+continuation exactly when $\forall u_0\exists v_0\neg C(x,u_0,v_0)$ holds.
+These are complementary statements. The first existential block must therefore
+choose the correct label before seeing the later universal moves.
+\end{proof}
+
+The conclusion concerns a globally winning strategy, not one successful play
+against a particular opponent. Projecting its first output computes $f$.
+Meanwhile, the decision answer on this syntactically constructed promise family
+is always TRUE. This is not a lower bound for arbitrary quantified-game decision.
+
+Local checkpoint guards can also implicitly encode actions. Let
+$0=t_0<\cdots<t_r=m$ be checkpoints with supplied Boolean guards satisfying
+$H_0(\varnothing)=1$. Whenever $H_i(P)=1$, require that the exact local quantified
+game from $P$ to the next checkpoint has payoff $H_{i+1}$ and value one;
+require also that $H_r(P)=1$ implies terminal payoff one. Backward induction and
+the root condition prove a globally winning continuation. If each checkpoint
+window contains at most $L$ Boolean moves, unrolling
+its local game tree extracts a fixed-position move using
+$O(2^L(s+1))$ gates, where $s$ is the total guard gate count. Applied at the forced
+label, a designated function with circuit lower exponent at least $h$ gives the
+necessary exponent condition
+\begin{equation}
+ s\leq N^{c_{\rm guard}+o(1)},\quad L\leq\eta\log_2N
+ \quad\Longrightarrow\quad c_{\rm guard}+\eta\geq h.
+ \label{eq:guardtradeoff}
+\end{equation}
+This is a scoped representation exclusion. Here $N=|x|$ is the external hard
+function's original input length; $N_g$ and the source construction may have
+hardness-dependent exponents. It is not a superpolynomial lower bound in $N_g$,
+nor an exclusion of global decision certificates that do not recover actions.
+The coefficient $\eta$ is unrelated to the rejection-certificate exponent
+$\lambda$ used below.
+
 \section{The clock and the resource ledger}
 \label{sec:clock}
 
@@ -331,6 +446,25 @@ online or representation-limited tasks, but a transfer to unrestricted static SA
 must be established separately. Keeping several resource columns is useful for
 detecting hidden costs; adding columns does not itself strengthen a lower bound.
 
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}Y@{}}
+\toprule
+Item & Mandatory charge or compatibility condition\\
+\midrule
+Source and discovery & Original $N$, compiled $N_g$, all preprocessing, rejected proposals, failed branches, and source construction\\
+SAT queries & Query bits, writing or virtual generation, each actual solver execution, witness recovery, and decoding\\
+Shared DAGs & Acquisition, equality checks, gate and wire identifiers, dependency maintenance, fanout, and evaluation\\
+Routing & Message bits, address arithmetic, queue storage, reference dereferences, and repeated communication\\
+Peak space & Simultaneously live controller, solver, query, cache, certificate, and reconstruction state\\
+Cumulative memory & Retained state charged at every operation, including while a called solver runs\\
+Circuit conclusion & Ordinary deterministic gates and a stated simulation overhead; alternating proof branches are not ordinary circuits\\
+\bottomrule
+\end{tabularx}
+\caption{A single implementation must satisfy every claimed cap. Separately optimal time, space, and CM executions cannot be combined into one resource point.}
+\label{tab:fullledger}
+\end{table}
+
 \section{The constructive route: exact structure and paid progress}
 \label{sec:constructive}
 
@@ -362,13 +496,13 @@ passes its parity test.
 \label{prop:terminal}
 After a consistent ternary elimination, choose free original coordinates
 $z\in\{0,1\}^r$ and write each dependent coordinate as
-$x_i=c_i+a_i^\top z$ in $\F_3$. Let $G$ be a supplied set of free coordinates such
-that every support $\operatorname{supp}(a_i)\setminus G$ has size at most two.
+$x_i=c_i+a_i^\top z$ in $\F_3$. Let $J$ be a supplied set of free coordinates such
+that every support $\operatorname{supp}(a_i)\setminus J$ has size at most two.
 Then exact decision and witness reconstruction take
-$2^{|G|}N^{O(1)}$ time, including the affine and Boolean checks.
+$2^{|J|}N^{O(1)}$ time, including the affine and Boolean checks.
 \end{proposition}
 \begin{proof}
-Enumerate assignments to $G$. Each remaining Boolean-membership constraint
+Enumerate assignments to $J$. Each remaining Boolean-membership constraint
 forbids the residue $2$ in an expression involving at most two free Boolean
 variables. List its at most four assignments and forbid each invalid one by a
 clause of length at most two. Constant and one-variable cases give contradictions,
@@ -435,6 +569,35 @@ where $w_j$ is the actual charged work of step $j$. Telescoping then bounds tota
 work directly by the initial credit. A decrease along only one selected branch
 does not pay for other branches already explored. Cache reuse also requires
 charging lookups, dependencies, and replay even when a job's computation is shared.
+
+\begin{proposition}[Bounded-horizon geometric progress]
+\label{prop:geometric}
+Suppose a nonnegative integer potential starts at
+$\Phi_0\leq2^{N^d}$, and zero potential certifies completion. On every reachable
+unfinished state, a fixed uniform procedure completes a batch within charged time
+$O(N^a)$ and either finishes or guarantees
+\[
+ \Phi_{j+1}\leq(1-N^{-c})\Phi_j,
+\]
+for fixed $a,d\geq0$ and $c>0$. Each batch includes its bounded horizon of kernel
+handoffs and all discovery, failed paths, certificate checks, and decoding.
+Then at most $O(N^{c+d})$ batches are needed and their total time is
+$O(N^{a+c+d})$.
+\end{proposition}
+\begin{proof}
+For $N\geq2$, iteration and $1-u\leq e^{-u}$ give
+$\Phi_j\leq\exp(N^d\log2-jN^{-c})$. Taking
+$j>N^{c+d}\log2$ makes this integer smaller than one, hence zero.
+Multiply by the charged cost per batch.
+\end{proof}
+
+This is a sufficient progress criterion, not an asserted property of $G$.
+Decreasing an initially exponential potential by only one can require exponential
+work. For the fixed-exponent separation program, $a,c,d$ must also obey the
+required common bound across the relevant $h$ or $k$. The time estimate alone
+does not supply a useful peak-space or CM cap; these must come from the same
+implementation. Any computation used to evaluate or certify the potential is
+included in the batch cost.
 
 \begin{proposition}[Satisfiable-input witness criterion]
 \label{prop:witness}
@@ -521,6 +684,10 @@ violates a valid exclusion theorem. Disagreement between separately limited
 modules, or a kernel's inability to act within one local budget, is not such a
 theorem about all deterministic algorithms.
 
+\noindent\textbf{End of the marked equality assumption.} Subsequent published and
+scoped exclusions do not assume $\Pclass=\NP$. Each use of the fixed decider in a
+separation criterion is explicitly conditional.
+
 \section{Published exclusions and a precise conditional squeeze}
 \label{sec:squeeze}
 
@@ -591,9 +758,11 @@ All preparation, acquisition, verification, communication, execution, and
 reconstruction are included. Then $\Pclass\ne\NP$.
 \end{criterion}
 \begin{proof}
-Assume equality and apply the hypothesized compiler implication. Its solver
+\textbf{Marked contradiction argument.} Assume $\Pclass=\NP$, retain the one fixed
+SAT decider and arbitrary exponent $p$, and apply the hypothesized compiler implication. Its solver
 satisfies the forbidden strict inequality of Theorem~\ref{thm:exclusion}, a
 contradiction. Thus equality is impossible if the compiler implication is proved.
+\textbf{End marked argument.}
 \end{proof}
 
 The proof of this conditional criterion is complete. The compiler implication is
@@ -634,270 +803,234 @@ where $C_p$ is finite and independent of $k$. Then the compiler hypothesis impli
 $\Pclass\ne\NP$.
 \end{corollary}
 \begin{proof}
+\textbf{Marked contradiction argument.} Assume $\Pclass=\NP$ with the same fixed
+decider and arbitrary $p$, and suppose the compiler hypothesis holds.
 Iteration gives $\tau_k\leq\tau_2+C_p\log_2(k/2)$. Therefore
 $[\tau_k+(k-1)s]/k\to s<1$ along the dyadic levels. Choose one sufficiently large
 fixed $k$, after the decider and constants have been fixed. Criterion~\ref{crit:hierarchy}
-applies as $N$ grows for that one language.
+applies as $N$ grows for that one language. \textbf{End marked argument.}
 \end{proof}
 
-The recurrence formalizes the desired exponent contraction. Its acquisition costs
-and its common sublinear-space cap are both open. Proving only the time recurrence
-would not suffice for this squeeze. The additional cumulative-memory region in
-Section~\ref{sec:cm-region} supplies a second quantitative target when complete
-configuration and replay accounting are available. Criterion~\ref{crit:hierarchy}
-continues to use the published time--space foundation on its own.
+This recurrence doubles PH depth $k$, not circuit hardness $h$. Its acquisition
+costs and its common sublinear-space cap are both open. Proving only the time
+recurrence would not suffice for this squeeze. The criterion above depends only
+on the published time--space foundation. The following separate section gives the
+additional cumulative-memory region with its explicit implementation contract.
 
 \section{The additional cumulative-memory forbidden region}
-\label{sec:cm-region}
+\label{sec:cmregion}
 
-Peak space charges the largest retained state throughout a time--space product.
-Cumulative memory instead sums the actual retained state over the execution.
-A computation with a short-lived memory peak can therefore admit a smaller
-cumulative-memory cap than the generic product of its time and peak-space caps.
-The adaptive checkpoint argument from the hierarchy manuscript
-\cite{projecthierarchy}, extended to rejection certificates in the RCA-1 report
-\cite{projectrca}, makes this distinction quantitative. We give the scoped
-derivation here, using the published checkpoint simulation and diagonalization
-as its foundation \cite{diehl2006}.
+The earlier hierarchy manuscript and the RCA-1 research note study a refinement
+based on the memory actually retained along a computation
+\cite{projecthierarchy,projectrca}. The derivation below was reconstructed during
+this revision. It is a scoped checkpoint argument built on the published
+alternating simulation, not a published FLMV cumulative-memory theorem. Its
+application requires the following stronger implementation contract.
 
-\subsection{Configuration and replay contract}
+\subsection{Serialization and replay contract}
 
-Fix the random-access model and the appropriate $\QSAT_k$ encoding used in
-Theorem~\ref{thm:exclusion}. A charged configuration of size $s$ must have a
-faithful, canonical, self-delimiting encoding of length $\tilO(s)$. It includes
-all retained writable state, control, addresses, caches, messages, and pending
-work. The original source input is read-only. Clock values and address magnitudes
-on capped executions are polynomially bounded in $N$, so their binary encodings
-have $O(\log N)$ bits. Elementary operations use bounded words or bits, with
-polylogarithmic simulation overhead charged.
+The input $x$ is read-only and has encoded length $N$. A complete live configuration
+has a canonical serialization of length $\tilO(s_t)$, including control, addresses,
+retained caches, and every stored object that can influence future execution.
+Addresses and the capped clock have polynomial magnitude. The initial state is
+computable with polylogarithmic overhead. A deterministic segment of at most $q$
+steps, initialized from a serialized endpoint and capped at space $s$, can be
+replayed and compared with its claimed endpoint in $\tilO(q+s)$ time and
+$\tilO(s)$ writable space. Malformed states, excessive space, and time overruns
+are rejected. Compression or recovery hidden in a state representation must fit
+these bounds.
 
-From encoded endpoints, a deterministic segment of at most $q$ steps, capped at
-space $s$, must be initializable, replayable, and comparable in
-$\tilO(q+s)$ time and $\tilO(s)$ writable space. This requirement applies to
-arbitrary supplied configurations. Malformed encodings, excess space, an early
-halt in an internal segment, and a timeout are rejected by the total segment
-checker. The initial configuration is available in polylogarithmic time. These
-conditions are an explicit implementation contract; a free large write or an
-uncharged external store does not satisfy it.
-
-For convenience put $C=s_0+\CM$, including the initially charged configuration.
-Here $s_0$ is polylogarithmic, so this convention has the same exponent as the
-ledger in Section~\ref{sec:clock}. Write simultaneous bounds as
-\begin{equation}
- T\leq N^{\tau+o(1)},\qquad
- S\leq N^{\sigma+o(1)},\qquad
- C\leq N^{\mu+o(1)}.
- \label{eq:cm-caps}
-\end{equation}
-The symbols describe one execution or the same designated family of executions.
-Combining the smallest time from one route with the smallest memory from another
-would not establish these simultaneous bounds.
-
-\subsection{Rejection-certificate absorption}
-
-A rejection verifier $V(x,y)$ is a fixed uniform ordinary deterministic machine
-that accepts only when the well-formed $\QSAT_k$ instance $x$ is false. Its binary
-certificate $y$ may encode a route, choices, or evidence. It must be sound for
-every $y$, including fabricated certificates. The verifier can be partial on
-unsuccessful certificates because each replay below is explicitly capped. The
-certificate is an immutable, bit-addressable auxiliary input to the deterministic replay, but
-its entire length is charged when the alternating verifier guesses it. Copies
-and all other derived writable information count in $S$ and $C$.
-
-\begin{theorem}[Scoped rejection-certificate cumulative-memory exclusion]
-\label{thm:rca}
-Let $k\geq2$ be fixed and impose the configuration and replay contract above.
-For a fixed sound rejection verifier, it is impossible that every sufficiently
-large false well-formed $\QSAT_k$ instance has an accepting certificate and run
-simultaneously satisfying
+This contract can be instantiated for an appropriately implemented occupied-state
+model. It is not automatic for an arbitrary heap statistic, graph pebbling cost,
+unbounded-word RAM, or free external store. The original tape-space convention in
+FLMV and this serialized-live-state quantity must not be identified without a
+faithful simulation. For this section put
 \[
- |y|\leq N^{\lambda+o(1)},\qquad
- S\leq N^{\sigma+o(1)},\qquad
- C\leq N^{\mu+o(1)},
+ C=\sum_{t=0}^{T}s_t=\CM+s_0.
 \]
-with uniform asymptotic bounds and fixed exponents for which
-\begin{equation}
- \boxed{\quad
- z_{\mathrm{CM}}=
- \max\!\left\{\lambda,\sigma,
-       \frac{\mu+(k-2)\sigma}{k}\right\}<1.
- \quad}
- \label{eq:rca-forbidden}
-\end{equation}
-Thus infinitely many false inputs lack a certificate and accepting run meeting
-any such fixed simultaneous caps.
-\end{theorem}
+The initial endpoint contributes only the stated charged initialization overhead.
+
+\begin{lemma}[Small total checkpoint volume]
+\label{lem:cmwindows}
+For any execution and positive integer $q$, choose a smallest configuration in each
+complete $q$-element window of internal time indices. The selected configurations
+have total size at most $C/q$. Including the implicit initial state and the final
+halt time, successive gaps have length at most $2q$. The time and offset directory
+costs only an additional polylogarithmic factor.
+\end{lemma}
 \begin{proof}
-Suppose such coverage holds. Choose a fixed rational $\zeta$ strictly between
-$z_{\mathrm{CM}}$ and $1$, and let $W=\lceil N^\zeta\rceil$. For sufficiently
-large $N$, a successful certificate and its run satisfy
-\[
- |y|\leq W,\qquad S\leq W,\qquad CS^{k-2}\leq W^k.
-\]
-Since every charged configuration has size at least one, the halt time is at most
-$C\leq W^k$. First existentially guess $y$, an integer space cap $s\leq W$,
-the halt time, and a checkpoint list with a directory of offsets and lengths.
-For a genuine successful run take $s=S$ and set
-\[
- q=\left\lfloor\frac{W^{k-1}}{s^{k-2}}\right\rfloor.
-\]
-Then $q\geq W\geq s$, and $qs^{k-2}\leq W^{k-1}$. Partition the internal
-configuration indices into full windows of $q$ consecutive positions and a final
-incomplete window. In each full window choose a configuration with smallest
-charged size. The sum of their sizes is at most $C/q\leq2W$; faithful
-serialization, timestamps, and the directory therefore use $\tilO(W)$ bits.
-The number of records is also bounded by $C/q$ because each configuration has
-size at least one. Consecutive selected times have gaps at most $2q$, including
-the initial and terminal segments. The initial state is implicit and the last
-segment checks acceptance at the claimed halt time.
-
-The alternating verifier guesses only a $\tilO(W)$-size list. It checks format,
-time ordering, lengths, and gap bounds, and universally selects a segment for
-exact capped replay. For $k=2$, $q=W$ and replay costs $\tilO(W)$ directly.
-For $k\geq3$, apply the published $(k-1)$-block universal-first speedup to the
-total deterministic segment predicate. Its first universal block merges with
-the interval selector, and its branch time is
-\[
- \tilO\!\left(((q+s)s^{k-2})^{1/(k-1)}\right)
- =\tilO(W).
-\]
-Including the initial existential guess gives at most $k$ blocks. In particular,
-the same $y$ is fixed before every universal segment choice.
-
-Every genuine accepting run within the caps supplies a valid list, giving
-completeness. For any guessed list, successful checking of all segments connects
-the actual initial configuration to a genuine accepting computation of $V(x,y)$.
-This gives soundness even when other guesses exceed the intended cumulative
-budget: the verifier need not check minimality of the selected states or compute
-the cumulative memory of a fabricated run. The budget establishes the existence
-of a short genuine list; exact segment replay checks all lists.
-
-Consequently falsity on well-formed instances has a $\Sigma_k$ simulation in
-$N^{\zeta+o(1)}$ time, and truth has the dual $\Pi_k$ simulation. Finitely many
-exceptional instances can be hardwired. The bit-local near-linear reduction in
-the proof of Diehl and van Melkebeek's Theorem~7 \cite{diehl2006} produces
-well-formed instances, and supplies their bits on demand with polylogarithmic
-overhead. It preserves the $k$ blocks and gives
-\[
- \Sigma_k\TIME[n]\subseteq\Pi_k\TIME[n^{\zeta+o(1)}],
-\]
-contradicting their alternating diagonalization. No full syntax scan of the
-quantified input is required: correctness on the well-formed reduction outputs
-is sufficient for this contradiction.
+A minimum in a window is at most its average. Sum over disjoint windows to obtain
+the volume bound. Two minima in adjacent windows are separated by less than $2q$;
+the first and final gaps obey the same bound, including an incomplete last window.
+Since every state has size at least one, the number of selected records is at most
+their total size. Polynomial clocks give logarithmic-size time and offset fields.
 \end{proof}
 
-The proof supplies an alternating verifier. It does not find the favorable
-certificate or its checkpoints by a deterministic search. Any such search would
-have to charge discovery and failed attempts. The rejection polarity is also
-essential: applying these existential guesses to certificates of truth produces
-a $\Sigma_k$ simulation of truth, which does not yield the displayed
-opposite-polarity diagonalization.
+Selecting these checkpoints is an existence argument within an alternating
+verification. It does not supply a deterministic algorithm for cheaply discovering
+them from an unexecuted computation.
 
-\begin{corollary}[Additional deterministic forbidden region]
-\label{cor:cm-region}
-Under the same contract, a complete deterministic $\QSAT_k$ solver cannot have
-simultaneous caps \eqref{eq:cm-caps} satisfying
+\begin{theorem}[Rejection-certificate exclusion under the replay contract]
+\label{thm:rca}
+Fix $k\geq2$. Let $R(x,y)$ be one fixed uniform deterministic partial verifier
+that accepts only false well-formed $\QSAT_k$ instances, for every certificate
+$y$. Suppose every sufficiently large false instance admits a certificate whose
+\emph{same accepting run} satisfies
+\[
+ |y|\leq N^{\lambda+o(1)},\qquad
+ S\leq N^{\sigma+o(1)},\qquad C\leq N^{\mu+o(1)}.
+\]
+Assume the serialization and replay contract and the charged bit-local reduction
+used in Theorem~\ref{thm:exclusion}. Then these bounds cannot satisfy
 \begin{equation}
- \boxed{\qquad \sigma<1,\qquad \mu+(k-2)\sigma<k.\qquad}
- \label{eq:cm-forbidden}
+ z_{\rm RCA}:=
+ \max\left\{\lambda,\sigma,\frac{\mu+(k-2)\sigma}{k}\right\}<1.
+ \label{eq:rca}
+\end{equation}
+The certificate is read bitwise; its complete length is charged to the outer
+alternating verifier. No input-dependent advice or external storage is free.
+\end{theorem}
+\begin{proof}
+Assume the caps and strict inequality. Choose a fixed rational $z'$ with
+$z_{\rm RCA}<z'<1$ and let $U=\lceil N^{z'}\rceil$. For a genuine successful run,
+all sufficiently large inputs satisfy
+\[
+ |y|\leq U,\quad S\leq U,\quad CS^{k-2}\leq U^k.
+\]
+An existential-first verifier guesses one $y$, an integer space cap
+$1\leq s\leq U$, the halt time
+$t\leq U^k$, and a bank of ordered checkpoint states. On a genuine path choose
+$s=S$ and
+\[
+ q=\left\lfloor\frac{U^{k-1}}{s^{k-2}}\right\rfloor\geq U.
+\]
+Lemma~\ref{lem:cmwindows} and integer rounding give a bank of total volume
+$C/q\leq2U$, before polylogarithmic directory costs, with gaps at most $2q$.
+The verifier enforces the bank-size, format, ordering, gap, and cap conditions.
+It need not verify that the chosen snapshots are minima or separately certify $C$.
+
+A universal choice selects one interval. Its deterministic replay is totalized
+by the space and time caps. The first interval starts at the actual initial state;
+the last must halt accepting at $t$; every intermediate endpoint must match.
+For $k=2$, direct replay costs $\tilO(U)$ because $q=U$ and $s\leq U$.
+For $k\geq3$, apply the published universal-first $(k-1)$-block speedup to the
+deterministic interval predicate and merge its first universal block with the
+interval selector. Its branch time is at most
+\[
+ \tilO\left(((q+s)s^{k-2})^{1/(k-1)}\right)=\tilO(U).
+\]
+The one certificate and bank were chosen before this universal selector.
+Connected exact endpoints reconstruct a unique accepting run, so arbitrary
+incorrect guesses cannot create false acceptance.
+
+Falsity therefore has a $\Sigma_k\TIME[N^{z'+o(1)}]$ verifier and truth has a
+$\Pi_k\TIME[N^{z'+o(1)}]$ verifier. The bit-local near-linear reduction preserves
+this exponent with charged polylogarithmic overhead. Finite exceptional inputs
+can be hardwired. This would put every $\Sigma_k\TIME[n]$ language in
+$\Pi_k\TIME[o(n)]$, contradicting the published alternating diagonalization.
+\end{proof}
+
+\begin{corollary}[Deterministic cumulative-memory exclusion, scoped]
+\label{cor:cmregion}
+A deterministic all-input $\QSAT_k$ decider meeting the contract cannot have
+simultaneous caps satisfying
+\begin{equation}
+ z_{\rm CM}:=\max\left\{\sigma,
+ \frac{\mu+(k-2)\sigma}{k}\right\}<1.
+ \label{eq:cmregion}
 \end{equation}
 \end{corollary}
 \begin{proof}
-Run the solver and accept in the rejection verifier exactly when its answer is
-false. Use the empty certificate, with length exponent $\lambda=0$, and apply
-Theorem~\ref{thm:rca}. The same-run resource caps are inherited.
+Use the decider's rejecting execution as an accepting falsity verifier with an
+empty certificate in Theorem~\ref{thm:rca}.
 \end{proof}
 
-\subsection{Where the additional area appears}
+The certificate version requires soundness for all $y$ and coverage of every
+sufficiently large false input. It does not require deterministic discovery of the
+successful certificate for the lower-bound argument. A proposed deterministic
+network still has to charge discovery, failed routes, and verification when it
+executes them. The opposite certificate polarity cannot be substituted: a
+$\Sigma_k$ verifier for truth alone does not supply the opposite-polarity speedup
+used in the contradiction.
 
-The generic relation $C\leq(T+1)S$ permits the exponent cap
-$\mu\leq\tau+\sigma$. Substituting this cap in \eqref{eq:cm-forbidden}
-recovers $\tau+(k-1)\sigma<k$, with the displayed peak condition. For the
-usual $0\leq\sigma\leq\tau$ envelope that peak condition already follows
-from the old strict crossing. An additional region appears when one proves a
-sharper cumulative-memory cap for the same execution. Specifically, if
-\begin{equation}
- C\leq N^{\tau+\sigma-\delta+o(1)},\qquad \delta>0,
- \label{eq:cm-saving}
-\end{equation}
-then the cumulative-memory exclusion applies whenever
-\begin{equation}
- \sigma<1,\qquad \tau+(k-1)\sigma<k+\delta.
- \label{eq:shifted-region}
-\end{equation}
-The extra band relative to the time--space test is therefore
-\begin{equation}
- k\leq\tau+(k-1)\sigma<k+\delta,\qquad\sigma<1,
- \label{eq:extra-band}
-\end{equation}
-conditional on the actual saving in \eqref{eq:cm-saving}. For rejection
-certificates the additional requirement is $\lambda<1$. A peak-space cap by
-itself does not establish a positive $\delta$.
+\subsection{What enlarges the graph}
 
-\begin{table}[htbp]
-\centering\small
-\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}p{.34\linewidth}Y@{}}
-\toprule
-Resource test & Strict excluded condition & Required setting\\
-\midrule
-Time and peak space & $\tau+(k-1)\sigma<k$ & Published-derived exclusion in the matched model\\
-Cumulative memory & $\sigma<1$, $\mu+(k-2)\sigma<k$ & Same-run caps and the faithful replay contract\\
-Rejection certificate & $\max\{\lambda,\sigma,[\mu+(k-2)\sigma]/k\}<1$ & Sound verifier, short certificate, and coverage of all sufficiently large false inputs\\
-Extra time--space band & $k\leq\tau+(k-1)\sigma<k+\delta$ & A separate bound $C\leq N^{\tau+\sigma-\delta+o(1)}$, with $\sigma<1$\\
-\bottomrule
-\end{tabularx}
-\caption{The additional area depends on cumulative memory measured on the same
-run. The checkpoint extension is derived above under explicit assumptions.}
-\label{tab:cm-regions}
-\end{table}
+The generic product bound $C\lesssim TS$ gives only
+$\mu\leq\tau+\sigma$. Substituting this available upper bound into the new weighted
+expression yields
+\begin{equation}
+ (\tau+\sigma)+(k-2)\sigma=\tau+(k-1)\sigma.
+ \label{eq:nofreecm}
+\end{equation}
+Thus the generic product estimate creates no additional exclusion. A genuine
+improvement requires an independently proved tighter same-run CM cap, such as
+$C\leq N^{\tau+\omega+o(1)}$ with $\omega<\sigma$. This cap is not obtained by
+subtracting unrelated worst-case time and memory exponents. The weighted
+improvement is exactly $\sigma-\omega$, or $(\sigma-\omega)/k$ after normalization,
+until the separate certificate or peak-space term dominates.
 
-For a strict-improvement example take
+Figure~\ref{fig:regions} fixes $k=10$, $\lambda=0.8$, and the hypothetical cap
+$\mu=\tau+0.1$. The two strict boundaries are
 \[
- k=10,\qquad\lambda=0.8,\qquad\sigma=0.6,\qquad
- \tau=5,\qquad\mu=5.1.
+ \tau+9\sigma=10,\qquad \tau+8\sigma=9.9,
 \]
-The time--space score is $(5+9\cdot0.6)/10=1.04$, whereas
+with $\sigma<1$ also required for the second. At
+$(\tau,\sigma,\mu,\lambda)=(5,0.6,5.1,0.8)$, exact arithmetic gives
 \begin{equation}
- z_{\mathrm{CM}}=
- \max\{0.8,0.6,(5.1+8\cdot0.6)/10\}=0.99<1.
- \label{eq:cm-example}
+ z_{TS}=\frac{5+9(0.6)}{10}=1.04,\qquad
+ z_{\rm RCA}=\max\{0.8,0.6,0.99\}=0.99.
+ \label{eq:cmexample}
 \end{equation}
-Here $\delta=5+0.6-5.1=0.5$. Figure~\ref{fig:cm-region} shows the additional
-band in this fixed slice. These are hypothetical resource caps, not measured
-solver performance or a consequence of $\Pclass=\NP$. A universal solver or
-sound complete rejection verifier with those caps would be excluded by the
-scoped theorem.
+This point is inside the scoped additional region and outside the classical
+time--space region. It is a hypothetical profile, not a known solver or a
+consequence of $\Pclass=\NP$. No actual unrestricted crossing is established.
 
-\begin{figure}[htbp]
+\begin{landscape}
+\begin{figure}[p]
 \centering
-\includegraphics[width=\linewidth]{figures/additional_forbidden_region.png}
-\caption{Additional cumulative-memory area for fixed $k=10$ and the separately
-assumed saving $C\leq N^{\tau+\sigma-0.5+o(1)}$. The lower region satisfies the
-original time--space exclusion. The shaded band between the two lines is
-additionally excluded by the scoped cumulative-memory theorem. The plotted range
-has $\sigma<1$; the rejection-certificate version also assumes $\lambda=0.8<1$.
-The marked point has time--space score $1.04$ and cumulative-memory score $0.99$.
-The upper cumulative-memory boundary is excluded only on its strict lower side.
-Unshaded points are not asserted feasible.}
-\label{fig:cm-region}
+\includegraphics[width=.98\linewidth]{figures/forbidden_regions.png}
+\caption{The additional forbidden area on a fixed resource-cap slice. Blue uses
+the published-derived time--space exclusion. Orange uses the separately proved
+scoped CM/rejection criterion, requiring faithful configuration serialization,
+capped replay, and complete sound rejection coverage. The certificate cap and the
+relation $\mu\leq\tau+0.1$ are explicit hypotheses. Dashed boundary lines are not
+included. Unshaded points are not thereby proved attainable.}
+\label{fig:regions}
 \end{figure}
+\end{landscape}
 
-\subsection{The remaining separation bridge}
+\subsection{Combining exclusions and the missing compiler}
 
-Theorem~\ref{thm:rca} and Corollary~\ref{cor:cm-region} do not assume
-$\Pclass=\NP$. A separation argument would additionally have to derive their
-forbidden simultaneous caps and complete coverage from a hypothetical SAT
-decider with one arbitrary fixed exponent. For example, suppose that assumption
-provided, at every fixed level, sound complete rejection verifiers with common
-$\lambda<1$, $\sigma<1$, and finite $\mu$ independent of the level. Choosing one
-fixed integer
+Different forbidden regions can be combined only after a common source, model,
+encoding scale, certificate polarity, and actual execution have been supplied.
+Formally, a useful combined region consists of resource points satisfying both
+the domain hypotheses of at least one exclusion and that exclusion's strict
+inequality. One cannot superimpose a guard-size lower bound, a pebbling obstruction,
+and a SAT time--space inequality as if they applied to one unrestricted machine.
+
+\begin{criterion}[Common rejection-resource target]
+\label{crit:rcacompiler}
+Suppose the one fixed hypothetical SAT implementation entails, at arbitrarily
+large fixed levels $k$, sound complete rejection verifiers meeting
+Theorem~\ref{thm:rca}, with common constants
+$\lambda(p)<1$, $\sigma(p)<1$, and finite $\mu(p)$ independent of $k$.
+Then that compiler implication yields $\Pclass\ne\NP$.
+\end{criterion}
+\begin{proof}
+\textbf{Marked contradiction argument.} Assume $\Pclass=\NP$ and retain the same
+fixed ordinary SAT decider and arbitrary exponent $p$. If the compiler implication
+is true, choose a fixed $k\geq2$ satisfying
 \[
- k\geq2,\qquad k>\frac{\mu-2\sigma}{1-\sigma}
+ k>\frac{\mu(p)-2\sigma(p)}{1-\sigma(p)}.
 \]
-would give the strict crossing in \eqref{eq:rca-forbidden}. The implication
-supplying these common bounds remains open. The additional forbidden region
-enlarges the quantitative target; it does not establish that the four-kernel
-compiler reaches it or that its decisive step escapes relativization.
+The same-run resource caps then satisfy \eqref{eq:rca}, contradicting
+Theorem~\ref{thm:rca}. The choice of $k$ precedes the input-length limit.
+\textbf{End marked argument.}
+\end{proof}
+
+The first open implication is deriving these common caps and full false-input
+coverage from the actual SAT program. Neither checkpoint selection, qualitative
+PH collapse, nor $C\leq TS$ establishes it.
 
 \section{Circuit and bounded-description diagnostics}
 \label{sec:diagnostics}
@@ -909,15 +1042,79 @@ Circuit size, the cost of constructing the circuit, and the cost of evaluating o
 querying it are separate entries in the ledger. A small nonuniform circuit family
 does not by itself provide an input-uniform construction.
 
-Kannan proves that for every fixed nonnegative integer $d$ there is a language
-$L_d\in\Sigma_2^P\cap\Pi_2^P$ outside $\SIZE(O(n^d))$ \cite{kannan1982}.
-Under equality each particular $L_d$ would be in $\Pclass$, with a polynomial
-degree allowed to depend on $d$. These facts are consistent: a lower bound against
-degree $d$ need not exceed that language's upper-bound degree. A circuit squeeze
-must establish an upper bound that defeats the matching lower bound with the
-quantifiers in the correct order. It cannot turn
-``for each degree there is a hard language'' into ``one fixed language defeats all
-degrees'' without further proof.
+Kannan's theorem supplies a fixed-degree circuit lower bound in the second PH
+level for every prescribed degree \cite{kannan1982}. Cai and Watanabe give a
+specified family: for each fixed positive integer $h$ there is a language
+$L_h\in\Sigma_2^P$ with no size-$N^h$ circuit family \cite{caiwatanabe2004}.
+The evaluator's polynomial exponent is allowed to depend on $h$. The paper's
+published abstract gives the safe bound $O(N^{h^2+h})$ for its alternating
+evaluation. This is not a deterministic common exponent, and it is not a theorem
+asserting exact circuit exponent $h$.
+
+Let $C_h(N)$ be the minimum ordinary Boolean gate count computing the length-$N$
+slice of this prescribed language, and define
+\begin{equation}
+ b(h)=\limsup_{N\to\infty}
+ \frac{\log\max\{2,C_h(N)\}}{\log N}.
+ \label{eq:bh}
+\end{equation}
+The infinitely-often lower bound implies $b(h)\geq h$. Under a marked equality
+assumption, each particular $L_h$ would be in $\Pclass$, hence each $b(h)$ would
+be finite. These statements are compatible because the upper exponent can depend
+on $h$. They do not turn ``for every degree there is a hard language'' into
+``one language defeats every polynomial degree.''
+
+\begin{criterion}[Hardness doubling with a common additive cost]
+\label{crit:hardnessdoubling}
+Suppose the actual fixed hypothetical SAT implementation entails, for a prescribed
+hard family as above, one finite constant $C_p\geq0$ such that
+\begin{equation}
+ b(2h)\leq b(h)+C_p
+ \label{eq:hardnessdoubling}
+\end{equation}
+for every fixed dyadic $h=2^rh_0$, starting at one fixed positive integer $h_0$.
+Then this
+contraction implication yields $\Pclass\ne\NP$.
+\end{criterion}
+\begin{proof}
+\textbf{Marked contradiction argument.} Assume $\Pclass=\NP$ and retain the same
+one ordinary SAT decider and arbitrary finite exponent $p$. Each fixed $L_h$ has
+finite $b(h)$. If the contraction implication holds, iteration gives
+\[
+ 2^rh_0\leq b(2^rh_0)\leq b(h_0)+rC_p.
+\]
+The left side grows exponentially in $r$ and the right side linearly. Choose one
+sufficiently large fixed $r$ after $p,C_p,h_0,b(h_0)$ are fixed, and before taking
+the input-length limit. This is impossible. \textbf{End marked argument.}
+\end{proof}
+
+The criterion needs neither $b(h)=h$ nor a favorable value of $p$. A single
+doubling inequality at one hardness value would not suffice without an additional
+upper bound there. A fixed uniform procedure acting on explicit source descriptions
+is the intended way to establish the recurrence. Source generation, queries, wire
+addresses, discovery, failed paths, and decoding must be charged in original $N$.
+An arbitrary polynomial-size reduction whose exponent grows with $h$ can consume
+the entire proposed saving. Nonuniform circuit existence may be used in a circuit
+comparison, but does not silently provide a uniform algorithm for finding those
+circuits.
+
+The hardness recurrence \eqref{eq:hardnessdoubling} and the PH-depth recurrence
+in Corollary~\ref{cor:doubling} are different targets. The former compares languages
+with different circuit lower bounds at fixed PH depth. The latter changes $k$ and
+requires compatible space or cumulative-memory control. Figure~\ref{fig:targets}
+keeps their open compiler premises separate.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=.98\linewidth]{figures/contradiction_targets.png}
+\caption{Two conditional separation routes using one arbitrary fixed SAT
+implementation. Dashed boxes identify the unproved quantitative bridges.
+Hardness $h$ and PH depth $k$ are independent. The circuit route uses $b(h)\geq h$
+and a recurrence valid at every fixed dyadic hardness; no exact equality $b(h)=h$
+is assumed. The resource route needs a matched simultaneous profile and, for the
+CM extension, the replay and coverage hypotheses.}
+\label{fig:targets}
+\end{figure}
 
 Williams's ACC result provides a methodological example of a connection between
 structure-sensitive satisfiability algorithms and circuit lower bounds. Its
@@ -946,11 +1143,11 @@ and $Y_b(N)=0^{N-q}z$ for a suffix $z$ of length $q$.
 
 \begin{proposition}[Missing-block replay obstruction]
 \label{prop:missing}
-Let $Z$ be a contiguous block of $h$ bits in $z$ and let $A$ be the remaining
-$q-h$ suffix bits. A reconstruction from $A$ with a description of length $\ell$
+Let $Z$ be a contiguous block of $r$ bits in $z$ and let $A$ be the remaining
+$q-r$ suffix bits. A reconstruction from $A$ with a description of length $\ell$
 cannot simultaneously satisfy
 \[
- \ell\leq h-\omega(\log N),\qquad
+ \ell\leq r-\omega(\log N),\qquad
  R\leq N^{b-\eta}
 \]
 at infinitely many lengths, for fixed $\eta>0$ with $b-\eta>1$, when all replay,
@@ -958,19 +1155,21 @@ access, and wrapper costs fit the stipulated efficient simulation.
 \end{proposition}
 \begin{proof}
 Store $A$, the reconstruction description, and the block position and lengths.
-The total description length is $q-h+\ell+O(\log N)<q$ for sufficiently large
+The total description length is $q-r+\ell+O(\log N)<q$ for sufficiently large
 qualifying lengths. Reconstruct the missing block and prepend the zero prefix.
 The full simulation costs $O((R+N)\operatorname{polylog}N)<N^b$, contradicting
 the definition of $Y_b(N)$.
 \end{proof}
 
-Under equality, a canonical completion can be searched using a fixed-level
+\noindent\textbf{Marked conditional observation.} Under $\Pclass=\NP$, using the
+same fixed SAT implementation and arbitrary $p$, a canonical completion can be searched using a fixed-level
 quantified predicate with unary padding for the budget $N^b$. One asks for a
 completion such that every shorter program fails to produce the resulting string
 within that budget, and recovers the lexicographically first completion by prefix
 queries. The collapse gives polynomial time in the padded input length. That time
 can be a larger power of $N$ than $N^b$. Thus the missing bridge is a sufficiently
 localized, fully charged reconstruction within the original deadline.
+\textbf{End marked observation.}
 
 External acquisition does not avoid this accounting. Input-dependent information
 retained for replay belongs in the description; information regenerated during
@@ -991,6 +1190,13 @@ of a source instance, its computation, and its exact shared representations. A
 candidate decisive lemma should say which structural feature it exploits and why
 arbitrary oracle gates would break its proof or its resource guarantee. Merely
 renaming a black-box oracle as a kernel does not supply that distinction.
+
+The indispensable nonrelativizing step is therefore still open: derive from the
+actual ordinary SAT program either the common hardness contraction in
+Criterion~\ref{crit:hardnessdoubling}, or a complete compiler meeting one of the
+resource criteria. The causal-compatibility proof and checkpoint selection are
+compatible with matched oracle computations. Using ordinary Boolean notation for
+their implementation does not by itself break relativization.
 
 Aaronson and Wigderson's algebrization framework shows that access to low-degree
 extensions of oracle functions captures many techniques beyond ordinary
@@ -1025,8 +1231,8 @@ independent witness checks are useful experimental tools. Finite performance
 estimates do not establish a worst-case polynomial exponent. Likewise, a failure
 family for one proof system or interface representation is a scoped obstruction
 until a transfer to every allowed algorithm has been proved. This paper reports
-analytical criteria and a reproducible architecture figure, not new solver
-benchmark measurements.
+analytical criteria, exact finite checkpoint controls, and reproducible figures,
+not new solver benchmark measurements.
 
 \begin{table}[htbp]
 \centering\small
@@ -1035,16 +1241,17 @@ benchmark measurements.
 Statement & Status\\
 \midrule
 Contextual exact replacement and elementary resource ledger & Proved here from explicit contracts\\
+Symbolic compatibility and forced-label distinction & Reconstructed scoped strategy results\\
 Guarded ternary affine terminal & Exact scoped algorithm; no universal small-guard claim\\
-Aggregate progress and timed witness criteria & Proved conditional implications\\
+Aggregate, geometric, and timed witness criteria & Proved conditional implications\\
 Qualitative fixed-level hierarchy collapse under equality & Standard consequence; no common resource exponent\\
 Matched QSAT time--space exclusion & Published foundation with stated reduction and model\\
-Additional CM and rejection-certificate exclusion & Derived here under faithful serialization, capped replay, and matched local reduction\\
-Extra excluded band with a positive CM saving & Exact consequence of simultaneous caps; the plotted example is hypothetical\\
-Quantitative compiler and doubling criteria & Proved implications with open compiler hypotheses\\
+Additional CM/rejection exclusion & Reconstructed internal lemma under serialization, replay, and coverage contracts\\
+Hardness and PH-depth doubling criteria & Separate proved implications; both compiler hypotheses open\\
 Missing-block replay obstruction & Counting and replay argument with a fixed clock\\
 Universal affordable progress & Open\\
 Nonrelativizing quantitative contraction with sufficient space control & Open\\
+Actual unrestricted forbidden-region entry & None established\\
 Resolution of P versus NP & Not established\\
 \bottomrule
 \end{tabularx}
@@ -1055,11 +1262,13 @@ Resolution of P versus NP & Not established\\
 For the constructive route, the next theorem must cover every relevant residual
 while paying for finding and verifying a successful move. For the separation
 route, it must convert the hypothetical SAT decider into an explicitly described
-complete solver satisfying \eqref{eq:forbidden} or \eqref{eq:cm-forbidden}, or a
-sound complete rejection verifier satisfying \eqref{eq:rca-forbidden}.
-Corollary~\ref{cor:doubling} gives one concrete target:
-sublinear growth of the time exponent with hierarchy level, together with a
-common space exponent strictly below one.
+complete solver whose actual simultaneous resource bounds satisfy
+\eqref{eq:forbidden}, or a sound complete rejection construction satisfying
+\eqref{eq:rca} in its stated model. An alternative is the circuit-hardness
+contraction of Criterion~\ref{crit:hardnessdoubling}. None of these implications
+is supplied by the architecture alone. The first open step is obtaining one such
+uniform, source-dependent quantitative guarantee from the fixed SAT decider,
+with all required costs and quantifier order preserved.
 
 The four-kernel architecture supplies a place to test these claims with a common
 semantics and a common cost ledger. The decisive mathematical task remains proving
@@ -1070,17 +1279,28 @@ on which it relies.
 \section{Reproducible source package}
 
 The source package contains \texttt{manuscript.tex}, a BibTeX database, the compiled
-PDF, and two figures: \texttt{figures/four\_kernels\_clock.png} and
-\texttt{figures/additional\_forbidden\_region.png}. Both use relative
-\verb|\includegraphics| paths, so the directory can be copied intact into a TeX
-project. Their Python generators use Matplotlib and write RGBA PNGs with
-transparent backgrounds. The committed PNGs are sufficient for compiling the
-paper; Python is needed only to regenerate the artwork. The forbidden-region
-generator also emits a vector PDF and checks the illustrated scores by exact
-rational arithmetic.
+PDF, three new PNG figures and their complete Python generators, an exact finite
+audit script and its JSON output, and a source-review record. The manuscript loads
+\texttt{charged\_network.png}, \texttt{forbidden\_regions.png}, and
+\texttt{contradiction\_targets.png} from the relative \texttt{figures/} directory.
+Every new PNG is RGBA with a genuine alpha channel. The committed images are
+sufficient for compilation; Python, Matplotlib, NumPy, and Pillow are needed only
+to regenerate them. Earlier artwork remains available as historical material.
+
+The standard-library-only \texttt{audit\_framework.py} checks 3,122 exact resource
+identities and example comparisons, 73,809 finite checkpoint-profile/window
+combinations, and 1,500 integer-rounding budgets. It also compares 1,458 exact
+endpoint-replay predicates against direct execution across 4,374 candidate banks.
+All checks pass. These counts describe the supplied finite controls, not a proof
+of a SAT or QSAT complexity bound. Equation~\eqref{eq:cmexample} is checked with
+exact rational values $26/25$ and $99/100$.
 
 Build from this directory using the accompanying Makefile or the documented
 \texttt{pdflatex}, \texttt{bibtex}, \texttt{pdflatex}, \texttt{pdflatex} sequence.
+The \texttt{make figures} and \texttt{make audit} targets reproduce the new artwork
+and finite controls. \texttt{SOURCE\_AUDIT.md} records pinned project dependencies,
+primary-source checks, and the distinction between internal reconstruction and
+external mathematical peer review.
 The surrounding README links the research overview, bibliography, figure, and
 related earlier manuscripts. The package contains the reproducible presentation
 of the framework; it does not contain an implementation of either open universal
