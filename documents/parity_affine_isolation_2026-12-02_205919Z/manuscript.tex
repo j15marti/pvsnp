@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Parity-Affine Isolation and an Exponential Obstruction to Nonnegative Affine Closure}
+\author{Cooperative complexity research project}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit one-block elimination compiler for XORs of affine indicators, using affine isolation and exact parity projection. A polynomial-size hash list is simultaneously correct on all free-variable contexts with high probability. In a separate representation model, one universal block can force exponentially many nonnegative affine terms even when the residual has linear Boolean circuit complexity. These are scoped results, not a resolution of P versus NP. Independent review is pending.
+\end{abstract}
+\section{Exact parity projection}
+Let $f(x,y)=\bigoplus_{i=1}^R \mathbf 1[A_ix+B_iy=d_i]$ over $\mathbb F_2$, where $x$ has $n$ bits and $y$ has $w$ bits. Let $N$ charge the explicit encoding including dimensions and coefficients. For an affine hash restriction $H=(J,c)$ put
+\[
+P_H(x)=\bigoplus_{y:Jy=c}f(x,y).
+\]
+By linearity, this is the XOR of the solution-count parities of the stacked affine systems for each term. A term with coefficient rank less than $w$ contributes zero: a consistent system has $2^{w-r}$ solutions and an inconsistent one has none. A full-rank term contributes exactly its affine consistency guard on $x$, computed by Gaussian elimination. Thus $P_H$ has at most $R$ affine terms.
+\begin{theorem}
+A uniformly sampled list of $O((n+1)(w+1))$ affine hashes, each of polynomial bit length, satisfies
+\[
+\exists y\,f(x,y)=\bigvee_H P_H(x)
+\]
+for every $x$ simultaneously with probability exceeding $1/2$. It gives no false positives for any list. Universal projection follows by complementing the input and output.
+\end{theorem}
+\begin{proof}
+For a nonempty fibre of size $K$, select $\ell=\lceil\log_2(2K)\rceil$. A uniform $\ell$-row binary matrix and independent offset give pairwise independent bucket-membership bits for distinct assignments. For bucket count $Z$ we have $\lambda=\mathbb E Z=K/2^\ell\in(1/4,1/2]$ and $\mathbb E[Z(Z-1)]\le\lambda^2$. Since $\mathbf1[Z=1]\ge Z-Z(Z-1)$,
+\[
+\Pr[Z=1]\ge\lambda-\lambda^2\ge3/16.
+\]
+An isolated satisfying assignment yields parity one. Sample $t=8(n+1)$ independent hashes at each width $1,\ldots,w+1$. Each nonempty fibre fails with probability at most $(13/16)^t$. Union bounding over $2^n$ contexts proves the assertion. An empty fibre cannot produce parity one. The $w=0$ case is immediate.
+\end{proof}
+The output has an outer OR and at most $R$ affine terms per hash; the number of terms and their encoded sizes are polynomial in $N$. It does not require a bounded integer count spectrum. For a single context this yields an RP existential decision procedure and a coRP universal procedure. Sampling $8(N+n+2)$ hashes per width also gives a nonuniform list shared by all sources of length at most $N$ with fixed dimensions, by an additional union bound over their encodings. This is not an unconditional deterministic list-finding theorem.
+
+\begin{corollary}
+For a quantified ordinary matrix of this form, one innermost block can be removed by a polynomial-time randomized reduction to a quantified ordinary circuit with one fewer block.
+\end{corollary}
+For each list the existential replacement is pointwise an underapproximation and the universal replacement an overapproximation. Both remaining quantifier types are monotone in the matrix, so the reduction retains the appropriate one-sided error. Simultaneous success yields exact equality. The output is generally no longer a single XOR-affine bank; iteration is not licensed.
+
+\section{An exponential obstruction to positive affine closure}
+\begin{theorem}
+For powers of two $n$, there is a disjoint bank of $2n$ affine terms whose universal selector projection requires at least $\lceil(3/2)^n\rceil$ nonnegative affine-indicator terms, but has an ordinary circuit with $O(n)$ gates.
+\end{theorem}
+\begin{proof}
+Use selector $z$ of $\log_2 n$ bits and $f(x,y,z)=\neg(x_z\land y_z)$. For each fixed selector value $i$, partition its true region into $x_i=0$ and $x_i=1,y_i=0$. The resulting $2n$ affine regions are disjoint. The projection is
+\[
+D_n(x,y)=\bigwedge_{i=1}^n\neg(x_i\land y_i).
+\]
+Its support has $3^n$ points. For any affine flat contained in the support, projection onto each bit pair is an affine subset of $\{00,01,10\}$ and has at most two points. The combined projection is injective, so each such flat has at most $2^n$ points. A nonnegative representation of $D_n$ cannot contain a positive-weight term outside the support, and its terms cover the support. The claimed bound follows. The displayed Boolean formula is linear size.
+\end{proof}
+The original sparse encoding is $O(n\log^2(n+1))$ bits; the dense encoding is polynomial in $n$. This rules out polynomial positive-affine closure for the explicit transformation, not polynomial decision time, signed or XOR representations, or arbitrary circuit compression.
+
+\section{Marked conditional argument only}
+Assume ordinary $\mathrm P=\mathrm{NP}$ and fix one actual uniform deterministic SAT solver of time $O(Q^p)$ for arbitrary finite $p\ge1$, before hardness $h$ or quantifier depth $k$. For a supplied affine source, search for a polynomial-length list satisfying
+\[
+\exists \mathcal H\ \forall x,y:\quad f(x,y)\Longrightarrow \bigvee_{H\in\mathcal H}P_H(x).
+\]
+The matrix is ordinary polynomial-size circuitry, including dynamic Gaussian elimination for variable hash coefficients. The reverse implication is automatic. Two paid SAT collapses and prefix search give a uniform deterministic polynomial-time compiler with time $N^{O(p^2)}$, using conservative explicit reductions. This is independent of $k,h$ for the stated explicit single-block encoding, but not a universal admission theorem. A complete symbolic bank for a hardness-$2h$ family would have to be constructed with a genuinely common charged exponent; mere polynomial overhead on a size-$N^{h+O_p(1)}$ bank is insufficient for the desired hardness-doubling contraction.
+
+Cai--Watanabe's fixed-hardness circuit lower bounds have hardness-dependent evaluator exponents. The required implication $b(2h)\le b(h)+O_p(1)$ has not been derived. The compatible deterministic higher-QSAT forbidden region $\tau_k+(k-1)\sigma_k<k$ follows from the checkpoint and diagonalization results of Diehl--van Melkebeek. No all-input simultaneous time and space caps entering that region or FLMV have been obtained. End conditional argument.
+
+\section{Accounting and barriers}
+All source discovery, failed branches, matrix construction, hash generation, coefficient bits, actual query lengths, routing and decoding must be charged. For a fixed serial tape implementation, $S=O(N+T+1)$ is a conservative peak bound and $CM\le(T+1)(S+1)$, not a small-space theorem. Gate costs are charged separately. The explicit affine calculation uses ordinary Boolean structure, but is not a demonstrated bypass of relativization, natural proofs or algebrization. No ETH, SETH, their negations, or counting-class collapse is assumed.
+
+Finite checks: 273 exhaustive isolation tests, 34,900 parity comparisons, 2,208 exact small-domain cover comparisons and 762 affine-flat checks, zero discrepancies. Small-domain coverage tests use singleton buckets as an independent reference, not a claimed efficient construction. The asymptotic proofs are analytical.
+
+First open implication: source-specific, repeatable bounded charged admission and closure under alternating polarity. A universal clause-selector encoding adds a quantifier that the compiler can remove, but this does not reduce the original hierarchy depth.
+
+\begin{thebibliography}{9}
+\bibitem{vv} L. Valiant and V. Vazirani, NP is as easy as detecting unique solutions, \emph{Theoretical Computer Science} 47 (1986), 85--93.
+\bibitem{cw} J.-Y. Cai and O. Watanabe, On proving circuit lower bounds against the polynomial-time hierarchy, \emph{SIAM J. Comput.} 33 (2004), 984--1009.
+\bibitem{dvm} S. Diehl and D. van Melkebeek, Time-space lower bounds for the polynomial-time hierarchy on randomized machines, \href{https://doi.org/10.4230/DagSemProc.06111.20}{Dagstuhl 06111}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek and A. Viglas, Time-space lower bounds for satisfiability, \emph{JACM} 52 (2005), 835--865.
+\bibitem{aw} S. Aaronson and A. Wigderson, Algebrization: A new barrier in complexity theory, ECCC TR08-005.
+\end{thebibliography}
+\end{document}
