@@ -4,6 +4,12 @@
 
 This project studies resource-based separation arguments and constructive algorithms through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation. The constructive route seeks a uniform polynomial algorithm for an NP-complete source. The separation route asks whether a hypothetical polynomial SAT solver would force a quantitatively stronger computation that violates a matched lower bound.
 
+## Signed affine witness normalization (2 December 2026, 21:54 UTC)
+
+[Scoped LaTeX proof](documents/affine_witness_norm_2026-12-02_215448Z/manuscript.tex) · [Research report](https://github.com/j15marti/pnp/commit/3e9640fdc5414bef2e1ca7124774937c00a1a50a) · [Registry entry](https://github.com/j15marti/pnp/commit/8b551ac15e76da20cd4f0961fcb26904c85fe886)
+
+**AWN-1 (proved with scope, independent review pending).** Exact squared-norm verification using affine intersection counts certifies global quantifier elimination with signed supported witness mass, without enumerating free inputs or requiring bounded fibre spectra. The m-bit comparator requires Omega(2^m) explicitly encoded reciprocal-denominator bits for scalar normalization despite a two-term supported witness bank. Under one marked hypothetical fixed SAT exponent, bounded certificate admission is searchable through one ordinary NP verification level, not recursively increasing with original PH depth. Universal polynomial certificate admission at arbitrary depth would imply PSPACE=NP. Common-exponent source admission remains open; no actual unrestricted forbidden-region entry, nonrelativizing/nonalgebrizing proof or P versus NP resolution. 99,569 exact finite checks, zero discrepancies. Source-only LaTeX.
+
 ## Parity-affine isolation (2 December 2026, 20:59 UTC)
 
 [Scoped LaTeX note](documents/parity_affine_isolation_2026-12-02_205919Z/manuscript.tex) · [Pinned research report](https://github.com/j15marti/pnp/commit/46c546ebb1d72ab99f153b34118b4636e9081b28) · [Registry entry](https://github.com/j15marti/pnp/commit/ee57a33305b53ccc3f419a2cb0001509456087fc)
