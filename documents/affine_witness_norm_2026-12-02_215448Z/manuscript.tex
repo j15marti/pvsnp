@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\F}{\mathbb F_2}
+\title{Signed Affine Witness Normalization and Exact Gram Verification}
+\author{Research note for the four-kernel framework}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a polynomial-bit verifier for supplied signed affine witness certificates of exact quantifier elimination. The verifier requires neither bounded fibre-count spectra nor enumeration of free assignments. A comparator family exhibits an exponential lower bound on explicit rational reciprocal coefficients, yet has a two-term supported witness certificate. Universal polynomial-size admission of this certificate language at unbounded quantifier depth would imply $\mathrm{PSPACE}=\mathrm{NP}$. No separation or collapse is claimed.
+\end{abstract}
+\section{Explicit representation and verification}
+A rational affine bank on $d$ Boolean ports has the form
+\[
+R(z)=D^{-1}\sum_{i=1}^{r}a_i\ind[A_i z=b_i],
+\qquad D>0,\quad a_i\in\mathbb Z,
+\]
+with equations over $\F$. All ports, rows, indices and coefficients are explicitly encoded. Let $N$ be the original encoded length, $B$ the entire certificate length and $K=N+B+1$.
+\begin{theorem}[Exact Gram verification]
+An identity between affine banks, or between constant-degree expressions in such banks, can be checked in time polynomial in the complete encoded length. Additive projection over any Boolean block preserves the affine bank form.
+\end{theorem}
+\begin{proof}
+For $S_i=\{z:A_i z=b_i\}$,
+\[
+D^2\sum_zR(z)^2=\sum_{i,j}a_ia_j|S_i\cap S_j|.
+\]
+The intersection size is zero for an inconsistent system and $2^{d-\operatorname{rank}}$ otherwise. Hence the exact integer on the right vanishes if and only if the function vanishes identically. Products concatenate equations and multiply weights. Projection sums each affine indicator over the eliminated variables by Gaussian elimination, producing a projected affine indicator weighted by $2^{w-\operatorname{rank}(A_y)}$, where $w$ is the block width. Denominators may be cleared exactly. The identity test enumerates only products of constantly many listed terms, not all assignments. All intermediate integer bit lengths are polynomial in $K$; for quadratic expressions there are $O(K^4)$ pair intersections after expansion, and numerator sums and common denominator products have $O(K+\log K)$ bits. Standard bit arithmetic and Gaussian elimination therefore suffice.
+\end{proof}
+\begin{theorem}[Supported witness normalization]
+Let $F(x,y)$ be Boolean and explicitly represented. Suppose two rational affine banks $G(x)$ and $W(x,y)$ satisfy
+\[
+G^2-G=0,\qquad (1-F)W=0,\qquad
+\sum_y W=G,\qquad (1-G)F=0.
+\]
+Then $G(x)=\exists y\,F(x,y)$. All four identities are polynomial-bit verifiable. No sign restriction on $W$ is needed.
+\end{theorem}
+\begin{proof}
+Booleanity gives $G\in\{0,1\}$. When $G=0$, the last identity forces $F=0$ on its fibre. When $G=1$, the mass identity forces some $W(x,y)\ne0$, and the support identity forces $F(x,y)=1$. The previous theorem checks all identities. Conversely a pointwise Boolean witness graph choosing one satisfying assignment in each nonempty fibre is a valid certificate, though it need not be compact. For universal elimination apply the theorem to $1-F$ and $1-G$.
+\end{proof}
+A complete chain is verified from the innermost block outward, preserving the quantifier order. The original matrix is Boolean by construction or by checking $F^2-F=0$. For a closed quantified formula the final constant is checked. The time bound remains a fixed polynomial in $K$, even if the number of explicit blocks is variable.
+\section{Exponential reciprocal-bit obstruction}
+\begin{proposition}
+For two $m$-bit unsigned integers let $F(x,y)=[y<x]$, and $C(x)=\sum_yF(x,y)=x$. Any explicit rational affine bank $U$ satisfying $C(x)U(x)=[x\ne0]$ has total denominator bit length $\Omega(2^m)$. In contrast, the supported witness method needs only two terms in each of $G,W$.
+\end{proposition}
+\begin{proof}
+The most significant differing bit partitions $F$ into $m$ disjoint affine regions, of total dense encoding $O(m^3)$. For $M=2^m-1$, $U(j)=1/j$ for all $1\le j\le M$. The common denominator (or product of separately encoded denominators) is divisible by $L=\operatorname{lcm}(1,\ldots,M)$. For any prime $\ell$, each summand in the valuation
+\[
+v_\ell {M\choose j}=\sum_{i\ge1}
+\left(\left\lfloor\frac M{\ell^i}\right\rfloor-
+\left\lfloor\frac j{\ell^i}\right\rfloor-
+\left\lfloor\frac{M-j}{\ell^i}\right\rfloor\right)
+\]
+is zero or one, and vanishes for $\ell^i>M$. Thus every binomial coefficient divides $L$. Consequently $L\ge2^M/(M+1)$ and the denominator needs at least $M-\log_2(M+1)$ bits. This concerns explicitly stored constant denominators, not variable-denominator arithmetic circuits. Now take
+\[
+G=1-\ind[x=0],\qquad
+W=\ind[y=0]-\ind[x=0,y=0].
+\]
+These integer banks satisfy all four identities directly.
+\end{proof}
+\section{Admission and the hierarchy}
+\begin{proposition}
+Unbounded-depth quantified Boolean decision over supplied disjoint affine banks is PSPACE-complete. If every true instance has a polynomial-size chain of supported witness certificates, then $\mathrm{PSPACE}=\mathrm{NP}$.
+\end{proposition}
+\begin{proof}
+Start with prenex quantified 3-CNF. Pad its nonempty clause list to a power of two by repetition, and append a universal binary selector for the clause. Partition satisfaction of the selected clause into at most three disjoint affine cells by its first true literal. Distinct selector values are disjoint. The resulting polynomial-size bank with the appended universal block has precisely the original truth value. PSPACE membership follows by recursive quantified evaluation. Polynomial-size chains for all true instances give NP membership by the exact verifier.
+\end{proof}
+\section{Marked conditional argument}
+\textbf{Assume temporarily $\mathrm P=\mathrm{NP}$}, and fix one ordinary uniform deterministic SAT algorithm with arbitrary finite time exponent $p\ge1$, before selecting hardness $h$ or PH depth $k$. For any explicit polynomial certificate budget $B$, a standard ordinary Cook--Levin encoding of the deterministic verifier has size at most $K^a$ for some sufficiently large fixed $a$, independent of $h,k$. One paid SAT call tests admission, and at most $B+1$ calls recover a padded certificate by prefix search. With all extra work $A$ charged, the time bound is $A+O((B+1)K^{ap})$. Space and cumulative memory for this same serial implementation satisfy $S=O(N+T+1)$ and $CM\le(T+1)(S+1)$. No sublinear workspace guarantee follows.
+
+A Boolean final bank of explicit common-denominator encoded length $L$ has ordinary bounded-fan-in circuit size $\widetilde O(L)$: compute its affine indicators, add positive and negative selected integers separately in balanced variable-width addition trees, and compare the sums. At each tree level the sum of widths is at most the original aggregate widths plus the number of internal nodes. Separate-denominator rescaling, if used, must be charged.
+
+If a globally valid symbolic certificate chain, including its source, for a matched parent hard family of circuit hardness at least $2h$ had $K\le N^{h+C(p)+o(1)}$, its final bank would give $b(2h)\le h+C(p)$, contradicting that lower bound for fixed $h>C(p)$. Fixed-exponent circuit lower bounds in the polynomial hierarchy are known \cite{cw}; they do not imply the required common source/admission bound. Nor does the fixed SAT exponent yield the assumed certificate budget. Universal polynomial admission for arbitrary depth would imply $\mathrm P=\mathrm{PSPACE}$ within this assumption, not a known contradiction.
+\textbf{End temporary assumption.}
+
+\section{Scope and audit}
+The reciprocal-bit result is not a general Boolean circuit or decision-time lower bound. The Gram verifier exploits explicit ordinary affine structure, but no formal nonrelativizing or nonalgebrizing separation follows. The restricted lower bound is not useful against all small circuits and supplies no natural-proofs bypass. FLMV \cite{flmv} and the deterministic checkpoint exclusion $\tau_k+(k-1)\sigma_k<k$ from \cite{dvm} require actual simultaneous compatible caps. None have been derived here. No ETH, SETH, counting-class collapse or cryptographic assumption is used. The first open implication is common-size source admission or a repeatable charged alternative representation escape derived from ordinary SAT code. No actual unrestricted forbidden-region entry. P versus NP remains open.
+
+\paragraph{Reproducibility.} The linked \href{https://github.com/j15marti/pnp/blob/3e0a6be7937ce2a00d599c74012fda154385112f/research/agents/nonrelativizing/2026-12-02_215448Z_SYNTHESIS_AFFINE_WITNESS_NORM_check.js}{Node.js checker} uses exact BigInt arithmetic: 1000 norm checks, 8109 projection checks, 3072 candidate witness checks, 87380 comparator controls and 8 LCM checks; zero discrepancies. Finite checks are not the asymptotic proof. Independent review pending.
+\begin{thebibliography}{9}
+\bibitem{cw} J.-Y. Cai and O. Watanabe, On proving circuit lower bounds against the polynomial-time hierarchy, SIAM J. Comput. 33 (2004), 984--1009. \url{https://doi.org/10.1137/S0097539703422716}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek and A. Viglas, Time-space lower bounds for satisfiability, J. ACM (2005). \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{dvm} S. Diehl and D. van Melkebeek, Time-space lower bounds for the polynomial-time hierarchy on randomized machines, 2006. \url{https://doi.org/10.4230/DagSemProc.06111.20}.
+\end{thebibliography}
+\end{document}
