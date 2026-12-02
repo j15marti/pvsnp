@@ -4,6 +4,12 @@
 
 This project studies resource-based separation arguments and constructive algorithms through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation. The constructive route seeks a uniform polynomial algorithm for an NP-complete source. The separation route asks whether a hypothetical polynomial SAT solver would force a quantitatively stronger computation that violates a matched lower bound.
 
+## Stratified ranked feedback contraction (2 December 2026, 18:54 UTC)
+
+[Formal LaTeX note](documents/stratified_ranked_feedback_2026-12-02_185435Z/manuscript.tex) · [Pinned research report](https://github.com/j15marti/pnp/commit/60a6a0df4c4ad0e380fbe5081b1cc2db72c3650c) · [Registry entry](https://github.com/j15marti/pnp/commit/c79afadb6f689061a2ac3ff33cf1a35b3c6afe2f)
+
+**SRF-1 (proved with scope; independent review pending).** Explicit NP/coNP local predicates with positive same-stratum dependencies and arbitrary earlier-stratum signs admit a two-block exact certificate for stratified least-fixed-point semantics. Rank-founded support for true bits and full-context checks for false bits avoid an unrolling multiplier in the matrix size. For a single monotone NP stratum, one SAT query suffices for a monotone output, or logarithmically many for an arbitrary output. The self-loop x=x falsifies ordinary fixed-point-only verification. 4,090 finite networks and 865,440 bit/rank comparisons had zero discrepancies. The common-exponent symbolic network acquisition and semantic stratification implications remain open; no unrestricted lower-bound crossing or P versus NP resolution is claimed. LaTeX source only, no compiled PDF claimed.
+
 ## Frontier innovation repair (2 December 2026)
 
 [Scoped formal LaTeX note](documents/frontier_innovation_repair_2026-12-02_175750Z/manuscript.tex) · [Pinned proof report](https://github.com/j15marti/pnp/commit/389935b7a8c105eae62464124f227217b0abe66d) · [Registry entry](https://github.com/j15marti/pnp/commit/2af4309f2fa27f800ef556cd0b7255ac949a42f2)
