@@ -1,0 +1,832 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,graphicx,xcolor,microtype}
+\usepackage{fancyhdr,hyperref}
+\definecolor{navy}{HTML}{17384B}
+\definecolor{teal}{HTML}{147A78}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+  pdftitle={Four Communicating Kernels and a Charged Clock},
+  pdfauthor={Jeremy Martinez}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy} Four communicating kernels and a charged clock}
+\fancyhead[R]{\small Research framework}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{criterion}[theorem]{Conditional criterion}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openproblem}[theorem]{Open problem}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Pclass}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\QSAT}{\mathsf{QSAT}}
+\newcommand{\DTISP}{\mathsf{DTISP}}
+\newcommand{\TIME}{\mathsf{TIME}}
+\newcommand{\SIZE}{\mathsf{SIZE}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\tilO}{\widetilde{O}}
+\newcommand{\clock}{\mathsf{CLOCK}}
+
+\title{\color{navy}Four Communicating Kernels and a Charged Clock\\[4pt]
+\large A Research Framework for Constructive Algorithms and\\
+Resource-Based Approaches to P versus NP}
+\author{Jeremy Martinez\\\small Research manuscript prepared with AI assistance}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe a research program organized around four cooperating computational
+kernels and a central clock. The kernels extract structure, propose exact
+contractions, compile shared computations, and verify semantics. They communicate
+through authenticated residuals and certificates, while the clock records both
+handoffs and the complete cost of discovering, transmitting, checking, and executing
+their results. The framework supports two logically distinct routes. An
+unconditional constructive route seeks a uniform, polynomially bounded progress
+procedure for an NP-complete satisfiability problem. A separation route temporarily
+assumes $\Pclass=\NP$, fixes one arbitrary polynomial SAT exponent, and seeks a
+quantitative compiler whose simultaneous time and space bounds contradict a
+published lower bound at a fixed level of the polynomial hierarchy. We give exact
+interface contracts, elementary aggregate-work criteria, a concrete affine
+terminal, and conditional hierarchy and bounded-description criteria. We also
+explain why communication, recursion, succinct descriptions, qualitative hierarchy
+collapse, and a small number of clock ticks do not supply the missing resource
+bounds. The universal progress and quantitative compiler theorems remain open.
+This is a synthesis and research framework, not a resolution of P versus NP.
+\end{abstract}
+
+\noindent\textbf{Keywords:} satisfiability; exact interfaces; cooperative algorithms;
+polynomial hierarchy; time--space tradeoffs; cumulative memory; circuit compilation.
+
+\section{Purpose, scope, and the two proof directions}
+\label{sec:scope}
+
+The central question in this program is whether structural information discovered
+in different representations can be combined with a uniform bound on the total
+work required. A local reduction can be exact without being efficiently
+discoverable. A representation can be small without being cheap to construct.
+A collection of useful solver methods can fail to cover some residual instances.
+The framework therefore treats semantic correctness, discovery, coverage, and
+resource accounting as separate obligations.
+
+This paper consolidates the project's exact-interface and charged-recursion work,
+its quantitative hierarchy-collapse manuscript, and its overlapping-kernel clock
+construction \cite{projectstructural,projecthierarchy,projectclock}. Its principal
+contribution is a common specification for these approaches. The elementary
+propositions below make their dependencies explicit; they are not asserted to be
+new complexity-theoretic lower bounds. Table~\ref{tab:directions} records the two
+possible endpoints.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.19\linewidth}YY@{}}
+\toprule
+ & Constructive route & Separation route\\
+\midrule
+Starting point & An explicit NP-complete source and exact transformations & A temporary assumption $\Pclass=\NP$ and a chosen SAT decider\\
+Desired theorem & Every required unfinished instance admits affordable, discoverable progress & Collapse supplies a quantitatively stronger compiler with simultaneous resource caps\\
+Terminal implication & A verified uniform polynomial algorithm gives $\Pclass=\NP$ & A strict crossing of a matched lower bound gives $\Pclass\ne\NP$\\
+Unproved bridge & Universal acquisition and aggregate progress & Acquisition-inclusive contraction and the required space bound\\
+\bottomrule
+\end{tabularx}
+\caption{The routes share tools and accounting rules, but their hypotheses and conclusions must remain distinct.}
+\label{tab:directions}
+\end{table}
+
+The structural route is unconditional. It does not assume ETH, SETH, a
+cryptographic hardness conjecture, or the desired separation. The equality
+$\Pclass=\NP$ is assumed only inside explicitly marked conditional arguments.
+Neither an obstruction to one terminal nor a finite collection of successful
+instances decides the general question. Conversely, a useful constructive escape
+is valuable even when it defeats a proposed lower-bound mechanism.
+
+The original input length $N$ always means the bit length of an explicit source
+encoding. A residual's dimension, the number of unfixed variables, and the length
+of a program that generates an instance are different quantities. Any change of
+scale requires an explicit relation to $N$. Polynomial exponents are fixed before
+the input length tends to infinity.
+
+\section{The four-kernel architecture}
+\label{sec:architecture}
+
+Figure~\ref{fig:architecture} depicts a fixed collection of four modules with direct
+communication between every pair. The subscript $k$ denotes a fixed quantified level when such a
+level is part of the task; it can be suppressed for ordinary SAT. The symbols
+$\Delta_k,\Sigma_k,\Theta_k,\Pi_k$ name workflow roles. In particular,
+$\Sigma_k$ and $\Pi_k$ here are not the complexity classes
+$\Sigma_k^P$ and $\Pi_k^P$.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.15\linewidth}p{.24\linewidth}Y@{}}
+\toprule
+Kernel & Main responsibility & Examples of admissible output\\
+\midrule
+$\Delta_k$ & Extract structure & Constraint incidence, affine dependencies, boundary variables, source maps, and residual invariants\\
+$\Sigma_k$ & Propose progress & Candidate exact contractions, guarded exits, decompositions, witnesses, or a report of no discovered move\\
+$\Theta_k$ & Compile and share & Explicit Boolean or query circuits, common subexpressions, dependency DAGs, execution schedules, and cost estimates\\
+$\Pi_k$ & Check authorization & Semantic certificates, coverage conditions, legal variable dependencies, reconstruction maps, and resource-certificate checks\\
+\bottomrule
+\end{tabularx}
+\caption{A module may invoke several mathematical methods. Its role does not grant an oracle or an uncharged operation.}
+\label{tab:kernels}
+\end{table}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{figures/four_kernels_clock.png}
+\caption{Four communicating kernels with a central charged clock. The six solid
+bidirectional links form the complete kernel communication graph. Dashed spokes
+send accounting updates to $\clock$. Every handoff increments $H$, while actual
+computation updates $T$, $S_{\max}$, cumulative memory $\CM$, and transferred bits
+$B$. The diagram describes an execution discipline; its topology alone establishes
+no running-time upper or lower bound.}
+\label{fig:architecture}
+\end{figure}
+
+An example interaction begins when $\Delta_k$ identifies a low-dimensional
+interface. The proposal kernel suggests replacing an interior by that interface.
+The compiler determines whether previously verified subcomputations can be
+shared. The verification kernel checks the exact replacement contract before the
+new state becomes available to other modules. A failed verification is recorded
+as failed work. The process can revisit any module and need not follow this order.
+
+\begin{samepage}
+The earlier symbol $G$ for a growth or exponent-contraction mechanism is treated
+here as a property to be achieved by these interactions, rather than as a fifth
+kernel. Likewise, a recursive controller, a linear chain of kernel groups, and a
+cyclic controller are alternative schedules for the same underlying operations.
+Their usefulness must be measured through the represented states and the charged
+execution, not through their drawings.\par
+\end{samepage}
+
+\subsection{Specialization and scheduling}
+
+One module may be better suited to a residual under a prescribed time, space, or
+representation budget. This is resource-specific specialization. It does not
+establish that a problem is intrinsically solvable by only that module. Under
+$\Pclass=\NP$, the familiar fixed polynomial-hierarchy levels collapse as language
+classes, even though concrete algorithms and exponents can differ.
+
+A fixed number of ordinary computable modules can be simulated by one ordinary
+machine. Its finite control selects a module, executes its next operation, and
+maintains the shared state. A complete communication graph permits convenient
+reuse; it does not add an oracle. Recursive calls require stack or equivalent
+state, and repeated traversals of a cycle consume time. A recursive call depth is
+not a quantifier-alternation depth.
+
+For portfolio experiments, a serial round-robin schedule supplies a clear
+reference execution. Separate asynchronous implementations may also be studied,
+but processor work, communication, and wall-clock time must then be distinguished.
+The lower-bound comparisons in this paper use a single deterministic sequential
+execution in the specified random-access model.
+
+\section{Exact residuals and certificate contracts}
+\label{sec:semantics}
+
+\begin{definition}[Authenticated residual]
+A residual records the source input, an active guard, its boundary variables,
+its represented constraint relation, the map to original variables, reconstruction
+data, and the dependencies justifying earlier transformations. The global state
+also contains pending jobs, all live module states, cached results, and certificates.
+\end{definition}
+
+For an ordinary satisfiability component with boundary assignment $y$ and private
+assignment $z$, define its exact interface by
+\begin{equation}
+ I_R(y)\quad\Longleftrightarrow\quad \exists z\;F_R(y,z).
+ \label{eq:interface}
+\end{equation}
+An interface replacement must preserve this relation on every boundary assignment
+allowed by the guard. Preserving only the satisfiability of the isolated component
+is insufficient: two individually satisfiable components can impose incompatible
+values on their shared boundary.
+
+\begin{proposition}[Contextual replacement]
+\label{prop:context}
+Suppose two components have the same boundary relation under a guard, and a
+procedure reconstructs an original interior witness from every admitted boundary
+assignment and replacement witness. Replacing one component by the other preserves
+satisfiability in every surrounding context that interacts with the component only
+through that boundary. Successful replacement witnesses can be lifted to source
+witnesses.
+\end{proposition}
+\begin{proof}
+For any boundary assignment $y$, the surrounding constraints admit $y$ independently
+of how the component's private variables are represented. Equality of the two
+interfaces preserves exactly those $y$ extendible into the component. Combining
+this equality with the surrounding constraints proves equivalence. The stated
+reconstruction procedure supplies the private original variables.
+\end{proof}
+
+An exact branching certificate similarly establishes a union of lifted child
+relations that equals the parent relation. An exact decomposition establishes the
+appropriate join followed by projection. Coverage is essential: finding one safe
+branch does not permit discarding other possible source witnesses unless a
+separate completeness argument justifies that choice.
+
+The role of $\Pi_k$ is to check certificates in a specified sound proof system or
+to perform an explicitly charged exact check. We do not assume that arbitrary
+semantic equivalence has an efficiently discoverable short proof. A verifier can
+reject a proposed contraction or return an unresolved status. Verification
+soundness, certificate completeness, and efficient certificate acquisition are
+three different properties.
+
+\subsection{Quantifier order and legal dependencies}
+
+For a quantified formula, a winning existential choice can depend only on the
+universal choices preceding it. An ordinary existential projection does not
+automatically preserve those dependencies. For example,
+\[
+ \forall u\;\exists v\;(v=u)\quad\text{is true},\qquad
+ \exists v\;\forall u\;(v=u)\quad\text{is false}.
+\]
+A compiler may preserve the matrix pointwise with its prefix unchanged, or it may
+supply a proof that its transformed prefix and reconstruction preserve legal
+strategies. A reduction suitable for SAT decision alone cannot be imported as a
+strategy-preserving quantified reduction without that additional argument.
+
+\subsection{Sharing and identity}
+
+A cache entry is reusable only within its proved scope. The scope includes the
+guard, boundary semantics, original-variable map, and dependency provenance.
+Matching a short hash is a lookup aid, not a mathematical equivalence proof.
+Canonicalization, collision handling where applicable, equivalence checks,
+dependency maintenance, and later replay are charged. Shared DAGs can remove
+duplicate computation; they do not remove the cost of identifying that duplication.
+
+\section{The clock and the resource ledger}
+\label{sec:clock}
+
+The central clock has two distinct duties. Its handoff counter $H$ advances once
+whenever responsibility is transferred between kernels. Its resource ledger is
+updated by the actual elementary operations, including operations executed
+between transfers. With $s_t\geq1$ the number of live charged workspace bits at
+operation $t$, define
+\begin{equation}
+ T=\text{total elementary operations},\quad
+ S_{\max}=\max_{1\leq t\leq T}s_t,\quad
+ \CM=\sum_{t=1}^{T}s_t.
+ \label{eq:ledger}
+\end{equation}
+Let $B$ count bits actually copied or transmitted between modules. Sending a
+reference charges its address and later dereferences; it does not count the entire
+referenced object as transmitted unless those bits are actually moved.
+
+The source is a read-only input when that convention is permitted by the imported
+lower bound. All input-dependent derived storage is writable state, including
+message queues, circuit descriptions, retained interfaces, certificates, recursion
+stacks, and caches. A table built during preprocessing does not become free input
+merely because it is later read without modification.
+
+If activation $j$ costs $a_j$ operations and its surrounding dispatch and
+communication cost $d_j$, a schematic complete accounting is
+\begin{equation}
+ T=T_{\mathrm{init}}+\sum_j(a_j+d_j)+T_{\mathrm{reconstruct}}.
+ \label{eq:work}
+\end{equation}
+Thus $H=1$ can accompany exponentially much work. A polynomial bound on $H$ gives a
+polynomial time bound only with a polynomial bound on the charged work between
+handoffs and on initialization and final reconstruction.
+
+\begin{proposition}[Elementary resource relations]
+For the execution convention in \eqref{eq:ledger},
+\[
+ T\leq\CM\leq T S_{\max}.
+\]
+If each elementary step transfers at most $O(\log N)$ bits, then
+$B=O(T\log N)$. For simultaneous caps $T\leq N^{\tau+o(1)}$ and
+$S_{\max}\leq N^{\sigma+o(1)}$, the same execution satisfies
+$\CM\leq N^{\tau+\sigma+o(1)}$.
+\end{proposition}
+\begin{proof}
+Each term in the cumulative sum lies between $1$ and $S_{\max}$. Summing the
+per-step transfer cap proves the communication claim. Multiplication gives the
+exponent relation.
+\end{proof}
+
+Peak-space growth inequalities require additional allocation assumptions. A
+physical energy bound requires a physical model. Neither is silently substituted
+for \eqref{eq:ledger}. Entropy and cell-probe arguments can also describe particular
+online or representation-limited tasks, but a transfer to unrestricted static SAT
+must be established separately. Keeping several resource columns is useful for
+detecting hidden costs; adding columns does not itself strengthen a lower bound.
+
+\section{The constructive route: exact structure and paid progress}
+\label{sec:constructive}
+
+\subsection{A concrete structural source}
+
+Planar cubic monotone 1-in-3-SAT is an NP-complete source supported by the reduction
+of Moore and Robson \cite{moore2001}. Every clause requires exactly one true variable,
+every variable occurs in three clauses, and the incidence graph is planar. For an
+instance with $n$ variables, cubic incidence gives $n$ clauses. If $A$ is its
+$n\times n$ zero-one incidence matrix, the native problem is
+\begin{equation}
+ Ax=\mathbf{1}\quad\text{over the integers},\qquad x\in\{0,1\}^n.
+ \label{eq:native}
+\end{equation}
+Every satisfying assignment has $3|x|=n$, so $3\nmid n$ gives an immediate
+rejection. Here $n$ counts variables; $N$ still denotes the full encoded length.
+Residuals obtained by pinning or contraction need not remain cubic or planar in
+the same representation. Their source maps must retain the original semantics.
+
+Equation~\eqref{eq:native} is equivalent to
+$Ax=\mathbf{1}$ over $\F_3$ together with Boolean membership of every coordinate:
+a sum of three Boolean values lies in $\{0,1,2,3\}$, and only $1$ is congruent to
+$1$ modulo three. Gaussian elimination therefore gives a useful affine
+parametrization, but the Boolean membership tests remain essential. A parity
+relaxation over $\F_2$ alone is weaker because a clause with three true variables
+passes its parity test.
+
+\begin{proposition}[Guarded affine terminal]
+\label{prop:terminal}
+After a consistent ternary elimination, choose free original coordinates
+$z\in\{0,1\}^r$ and write each dependent coordinate as
+$x_i=c_i+a_i^\top z$ in $\F_3$. Let $G$ be a supplied set of free coordinates such
+that every support $\operatorname{supp}(a_i)\setminus G$ has size at most two.
+Then exact decision and witness reconstruction take
+$2^{|G|}N^{O(1)}$ time, including the affine and Boolean checks.
+\end{proposition}
+\begin{proof}
+Enumerate assignments to $G$. Each remaining Boolean-membership constraint
+forbids the residue $2$ in an expression involving at most two free Boolean
+variables. List its at most four assignments and forbid each invalid one by a
+clause of length at most two. Constant and one-variable cases give contradictions,
+tautologies, or unit clauses. The conjunction is a 2-CNF instance. Solve it,
+reconstruct dependent coordinates by the affine equations, and verify
+\eqref{eq:native}. Every original solution appears in one enumerated guard branch,
+and every accepted branch reconstructs a solution.
+\end{proof}
+
+This terminal illustrates the four roles concretely. The extraction kernel
+computes the parametrization; the proposal kernel searches for guards; the compiler
+shares recurring two-variable constraints; and the verifier checks the translation
+and reconstructed assignment. Its efficiency is conditional on the acquired guard
+size. The proposition does not say that every instance has a logarithmic guard,
+or that a favorable coordinate system is cheaply discoverable.
+
+Other project terminals use forests, matching, exact affine interfaces, and
+regional composition \cite{projectstructural}. These are complementary mechanisms.
+A complete solver needs a theorem about their collective coverage, including the
+cost of switching representations and discovering useful interfaces.
+
+\subsection{Small exponential cores and total cost}
+
+An exponential local computation is compatible with a global polynomial bound.
+For example, $2^r N^a\leq N^{a+c}$ when $r\leq c\log_2 N$. By contrast,
+$r=(\log_2 N)^2$ gives $2^r=N^{\log_2 N}$, and $r=N^\alpha$ for a fixed
+$\alpha>0$ gives a superpolynomial enumeration. These observations concern the
+stated enumeration procedure; they are not lower bounds on all ways of solving
+the residual.
+
+The number of calls also matters. If at most $N^b$ distinct jobs are executed and
+each costs at most $N^a$, their work is at most $N^{a+b}$ before additional overhead.
+Neither logarithmic recursion depth nor small individual tables bounds the number
+of explored branches. Every failed probe and repeated acquisition belongs in the
+same sum.
+
+\begin{theorem}[Aggregate progress criterion]
+\label{thm:progress}
+Let a fixed uniform deterministic procedure maintain the authenticated global
+state of Section~\ref{sec:semantics}. Suppose initialization is polynomial and
+every reachable global state has nonnegative integer credit, initially at most
+$N^b$. Suppose every unfinished state executes a complete macro-step costing at
+most $C N^a$ and decreasing that
+global credit by at least one. The macro-step cost includes discovery, failed
+proposals, verification, communication, and all executed child work assigned to
+that step. Suppose zero-credit states are terminal, terminal answers are exact,
+and terminal evaluation and reconstruction are polynomial. Then the procedure decides its source language
+in polynomial time. If that language is NP-complete, $\Pclass=\NP$.
+\end{theorem}
+\begin{proof}
+There are at most $N^b$ nonterminal macro-steps. Their total charged work is at most
+$C N^{a+b}$. Add initialization, terminal evaluation, and reconstruction. Exact terminal semantics give
+correctness on every input, and NP-completeness gives the final class equality.
+\end{proof}
+
+Credit must be global. In a recursive implementation, a sufficient allocation rule
+is that the sum of credits assigned to newly executed child jobs be at most the
+parent's credit minus one, with local overhead charged separately. A finer
+amortized rule is
+\[
+ w_j+\Phi(R_{j+1})\leq\Phi(R_j),
+\]
+where $w_j$ is the actual charged work of step $j$. Telescoping then bounds total
+work directly by the initial credit. A decrease along only one selected branch
+does not pay for other branches already explored. Cache reuse also requires
+charging lookups, dependencies, and replay even when a job's computation is shared.
+
+\begin{proposition}[Satisfiable-input witness criterion]
+\label{prop:witness}
+For a fixed NP-complete satisfiability source, suppose a fixed uniform deterministic
+search procedure produces a valid source witness on every satisfiable source
+input within a fixed polynomial clock $q(N)$ that includes checking every proposed
+witness against the original formula. Then the source language, and hence SAT,
+has a polynomial-time decision algorithm, regardless of what the search would do
+after the clock on unsatisfiable inputs.
+\end{proposition}
+\begin{proof}
+Run the search for the stated clock and accept exactly when a verified witness is
+found. Satisfiable inputs are accepted by the hypothesis. Unsatisfiable inputs
+cannot have a valid witness and are rejected by the deadline.
+\end{proof}
+
+With four fixed tracks, fair serial simulation preserves a common polynomial
+witness bound up to polynomial overhead. The successful track may vary with the
+input. However, the common bound must hold for every satisfiable input and must
+include the costs of the actual cooperative execution. Until that universal
+statement is proved, a terminal that declines its structural promise, or a
+portfolio that times out, supplies an unresolved result rather than an UNSAT
+certificate.
+
+\begin{openproblem}[Universal affordable progress]
+Derive the hypotheses of Theorem~\ref{thm:progress}, or the universal witness bound
+of Proposition~\ref{prop:witness}, from explicit properties of the source and the
+four-kernel procedure. In particular, prove coverage and affordable acquisition
+for residuals on which every currently admitted terminal stalls.
+\end{openproblem}
+
+\section{The separation route: what equality would and would not supply}
+\label{sec:collapse}
+
+Assume $\Pclass=\NP$ for this section's conditional analysis. Select one correct
+uniform deterministic SAT decider $A$ and a finite constant $p\geq1$ with running
+time bounded by $N^{p+o(1)}$. The exponent is arbitrary: the assumption does not
+allow us to choose a favorable small value. Constants in a proposed compiler may
+depend on this fixed decider and on $p$, but not on the growing input length.
+
+The standard hierarchy-collapse induction gives every fixed level of $\PH$ in
+$\Pclass$ \cite{stockmeyer1976}. For chosen complete quantified languages, the
+quantifier pattern is
+\begin{equation}
+ \forall k\ \exists M_k,\tau_k<\infty:
+ \quad M_k\text{ decides }\QSAT_k\text{ in }N^{\tau_k+o(1)}\text{ time}.
+ \label{eq:qualitative}
+\end{equation}
+It does not give a common exponent independent of $k$, and it does not give
+sublinear writable space. Each $M_k$ is uniform in its ordinary inputs. The level
+$k$ is fixed before $N$ varies. Allowing $k$ to grow with $N$ would require a
+different analysis and cannot be justified by the fixed-level collapse alone.
+
+\subsection{A query ledger}
+
+Suppose an explicitly described compiler makes at most $N^{q+o(1)}$ calls to $A$,
+each on a fully represented query of at most $N^{u+o(1)}$ bits. Suppose all other
+work, including query production and witness recovery, is at most $N^{a+o(1)}$.
+Then a valid upper-bound calculation is
+\begin{equation}
+ T\leq N^{\max\{a,q+up\}+o(1)}.
+ \label{eq:queryledger}
+\end{equation}
+This is a sufficient accounting formula, not a lower bound. Repeated elimination
+of quantified blocks can increase $u$, $q$, or $a$. Reusing the same SAT decider
+does not keep the total exponent equal to $p$.
+
+A short circuit that generates a long query is not a short explicit SAT query.
+The compiler must either charge expansion, or prove that the target algorithm
+works with that succinct input and analyze generator evaluation, addressing, and
+nested calls. Similarly, finding a minimal description or an optimal schedule
+does not prove that its optimum lies below a desired threshold. Compact output
+does not establish inexpensive acquisition: a decision algorithm could first
+solve the entire input and then output a constant true or false instance.
+
+\subsection{Why an adversarial arrangement does not itself contradict collapse}
+
+Assigning different quantifier polarities to modules, passing problems around a
+cycle, or asking each module to check the others can define a useful quantified
+problem. If the resulting number of quantifier blocks is fixed, qualitative
+collapse still places that problem in $\Pclass$ under the temporary assumption.
+The contradiction must come from an additional quantitative upper bound that
+violates a valid exclusion theorem. Disagreement between separately limited
+modules, or a kernel's inability to act within one local budget, is not such a
+theorem about all deterministic algorithms.
+
+\section{Published exclusions and a precise conditional squeeze}
+\label{sec:squeeze}
+
+Fortnow, Lipton, van Melkebeek, and Viglas show that for every fixed
+$c<\varphi=(1+\sqrt5)/2$ there is a positive $d$ excluding a deterministic SAT
+algorithm with simultaneous time $N^c$ and space $N^d$ in their random-access
+model \cite{flmv2005}. Williams establishes the corresponding subpolynomial-space
+time exclusion for each fixed $c<2\cos(\pi/7)\approx1.80194$
+\cite{williams2008}. These are established time--space bounds. They do not exclude
+every polynomial time exponent or unrestricted polynomial workspace.
+
+For the hierarchy route, use $\QSAT_k$ as in Diehl and van Melkebeek: a complete
+existential-first quantified Boolean formula problem with at most $k$ blocks and
+an appropriate general Boolean matrix \cite{diehl2006}. Forcing a CNF matrix at
+every terminal quantifier polarity can change the complete problem. The
+deterministic checkpoint simulation in their equation (4), together with their
+efficient completeness reduction and alternating diagonalization, supplies the
+following foundation.
+
+\begin{theorem}[Published-derived fixed-level exclusion]
+\label{thm:exclusion}
+In the compatible random-access model, let $k\geq2$ be fixed. For suitable
+constructible bounds with $T\geq S\geq\log N$, deterministic computation admits
+the alternating simulation
+\begin{equation}
+ \DTISP[T,S]\subseteq
+ \Pi_k\TIME\!\left[\tilO\bigl((TS^{k-1})^{1/k}\bigr)\right].
+ \label{eq:speedup}
+\end{equation}
+Consequently, $\Sigma_k\TIME[N]$ cannot be contained in a simultaneous
+deterministic time--space class with exponents $\tau,\sigma$ satisfying
+\begin{equation}
+ \tau+(k-1)\sigma<k.
+ \label{eq:forbidden}
+\end{equation}
+The same exclusion applies to their complete $\QSAT_k$ problem through the
+locally computable near-linear reduction, with polylogarithmic overhead absorbed
+by the strict margin.
+\end{theorem}
+\begin{proof}[Explanation of the implication]
+Equation~\eqref{eq:speedup} and the alternating diagonalization theorem are the
+published ingredients. A hypothetical deterministic simulation with the stated
+caps would give a $\Pi_k$ simulation in time
+$N^{(\tau+(k-1)\sigma)/k+o(1)}=o(N)$, contradicting that diagonalization.
+Their Theorem 7 gives a source reduction with near-linear output length and computes individual output
+bits using polylogarithmic time and logarithmic space. Evaluating it on demand
+preserves the needed resource exponents. For exponent zero in the space cap,
+arbitrarily small positive slack handles logarithmic overhead.
+\end{proof}
+
+The near-linear reduction is material to the argument. Mere membership in
+$\Sigma_k^P$, or an arbitrary polynomial NP-completeness reduction from a native
+problem, does not preserve the numerical threshold. Materializing an entire
+derived instance can also destroy the advertised sublinear-space bound.
+
+\begin{criterion}[Quantitative collapse compiler]
+\label{crit:hierarchy}
+Suppose one can prove the following implication: from $\Pclass=\NP$ and a chosen
+SAT decider with its arbitrary fixed polynomial exponent, the four-kernel
+construction yields, for some fixed $k\geq2$, a correct all-input deterministic
+$\QSAT_k$ solver in the model of Theorem~\ref{thm:exclusion}, with simultaneous caps
+\[
+ T\leq N^{\tau_k+o(1)},\qquad
+ S_{\max}\leq N^{\sigma_k+o(1)},\qquad
+ \varepsilon_k=1-\frac{\tau_k+(k-1)\sigma_k}{k}>0.
+\]
+All preparation, acquisition, verification, communication, execution, and
+reconstruction are included. Then $\Pclass\ne\NP$.
+\end{criterion}
+\begin{proof}
+Assume equality and apply the hypothesized compiler implication. Its solver
+satisfies the forbidden strict inequality of Theorem~\ref{thm:exclusion}, a
+contradiction. Thus equality is impossible if the compiler implication is proved.
+\end{proof}
+
+The proof of this conditional criterion is complete. The compiler implication is
+not proved. The lower bound identifies which upper bounds would be contradictory;
+it does not produce those upper bounds.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.27\linewidth}p{.25\linewidth}Y@{}}
+\toprule
+Assumed caps & Weighted exponent & Consequence of the criterion\\
+\midrule
+$\tau_k=p,\ \sigma_k=p$ & $kp$ & No crossing for $p\geq1$\\
+$\tau_k=p,\ \sigma_k=1$ & $p+k-1$ & No crossing for $p\geq1$\\
+$\tau_k=p,\ \sigma_k=s<1$ & $p+(k-1)s$ & Crossing when $k>(p-s)/(1-s)$\\
+$\tau_k=ak+b,\ \sigma_k=s<1$ & $(a+s)k+b-s$ & Eventually crosses if $a+s<1$\\
+\bottomrule
+\end{tabularx}
+\caption{Analytical implications of specified upper bounds. None of the favorable compiler caps is inferred from qualitative hierarchy collapse.}
+\label{tab:caps}
+\end{table}
+
+For illustration only, $\tau_{10}=6$ and $\sigma_{10}=1/4$ would give
+$\varepsilon_{10}=1-(6+9/4)/10=0.175$. This is arithmetic on hypothetical
+parameters, not a measured solver or a derived consequence of equality. The
+positive margin is useful only after the complete machine and its simultaneous
+bounds have been established.
+
+\begin{corollary}[A conditional doubling target]
+\label{cor:doubling}
+Fix the hypothetical SAT decider. Suppose a fully charged compiler under that
+assumption supplies correct $\QSAT_k$ algorithms at all dyadic fixed levels
+$k=2,4,8,\ldots$, with
+\[
+ \tau_{2k}\leq\tau_k+C_p,\qquad \sigma_k\leq s<1,
+\]
+where $C_p$ is finite and independent of $k$. Then the compiler hypothesis implies
+$\Pclass\ne\NP$.
+\end{corollary}
+\begin{proof}
+Iteration gives $\tau_k\leq\tau_2+C_p\log_2(k/2)$. Therefore
+$[\tau_k+(k-1)s]/k\to s<1$ along the dyadic levels. Choose one sufficiently large
+fixed $k$, after the decider and constants have been fixed. Criterion~\ref{crit:hierarchy}
+applies as $N$ grows for that one language.
+\end{proof}
+
+The recurrence formalizes the desired exponent contraction. Its acquisition costs
+and its common sublinear-space cap are both open. Proving only the time recurrence
+would not suffice for this squeeze. A cumulative-memory improvement could be
+useful if supported by a compatible additional theorem, but the criterion here
+uses the published time--space foundation and does not depend on the project's
+unreviewed cumulative-memory checkpoint extension.
+
+\section{Circuit and bounded-description diagnostics}
+\label{sec:diagnostics}
+
+\subsection{Shared circuits and the order of quantifiers}
+
+The compiler kernel can express repeated computation as a shared Boolean circuit.
+Circuit size, the cost of constructing the circuit, and the cost of evaluating or
+querying it are separate entries in the ledger. A small nonuniform circuit family
+does not by itself provide an input-uniform construction.
+
+Kannan proves that for every fixed nonnegative integer $d$ there is a language
+$L_d\in\Sigma_2^P\cap\Pi_2^P$ outside $\SIZE(O(n^d))$ \cite{kannan1982}.
+Under equality each particular $L_d$ would be in $\Pclass$, with a polynomial
+degree allowed to depend on $d$. These facts are consistent: a lower bound against
+degree $d$ need not exceed that language's upper-bound degree. A circuit squeeze
+must establish an upper bound that defeats the matching lower bound with the
+quantifiers in the correct order. It cannot turn
+``for each degree there is a hard language'' into ``one fixed language defeats all
+degrees'' without further proof.
+
+Williams's ACC result provides a methodological example of a connection between
+structure-sensitive satisfiability algorithms and circuit lower bounds. Its
+established conclusion is that NEXP lacks polynomial-size nonuniform ACC circuits
+\cite{williams2014}. Transferring that mechanism to the present program requires
+its own representation and simulation theorem. It is not an unrestricted circuit
+lower bound for NP.
+
+\subsection{A clock-sensitive missing-block test}
+
+The earlier overlapping-kernel manuscript \cite{projectclock} studies a different
+meaning of ``kernel'': a missing block of a string, rather than one of the four
+modules. The following test explains why compressed descriptions and replay time
+must be considered together.
+
+Fix a universal deterministic machine $U$, with a conventional efficient wrapper,
+and let $K_U^t(y)$ be the minimum length of a program that prints $y$ within $t$
+steps, with value $+\infty$ if no program qualifies. For
+fixed $b\geq3$ and $q=\lfloor N/2\rfloor$, define
+\[
+ Y_b(N)=\min_{\mathrm{lex}}\{y\in\{0,1\}^N:K_U^{N^b}(y)\geq q\}.
+\]
+There are at most $2^q-1$ programs shorter than $q$, each producing at most one
+completed output. Hence a qualifying string exists among the first $2^q$ strings,
+and $Y_b(N)=0^{N-q}z$ for a suffix $z$ of length $q$.
+
+\begin{proposition}[Missing-block replay obstruction]
+\label{prop:missing}
+Let $Z$ be a contiguous block of $h$ bits in $z$ and let $A$ be the remaining
+$q-h$ suffix bits. A reconstruction from $A$ with a description of length $\ell$
+cannot simultaneously satisfy
+\[
+ \ell\leq h-\omega(\log N),\qquad
+ R\leq N^{b-\eta}
+\]
+at infinitely many lengths, for fixed $\eta>0$ with $b-\eta>1$, when all replay,
+access, and wrapper costs fit the stipulated efficient simulation.
+\end{proposition}
+\begin{proof}
+Store $A$, the reconstruction description, and the block position and lengths.
+The total description length is $q-h+\ell+O(\log N)<q$ for sufficiently large
+qualifying lengths. Reconstruct the missing block and prepend the zero prefix.
+The full simulation costs $O((R+N)\operatorname{polylog}N)<N^b$, contradicting
+the definition of $Y_b(N)$.
+\end{proof}
+
+Under equality, a canonical completion can be searched using a fixed-level
+quantified predicate with unary padding for the budget $N^b$. One asks for a
+completion such that every shorter program fails to produce the resulting string
+within that budget, and recovers the lexicographically first completion by prefix
+queries. The collapse gives polynomial time in the padded input length. That time
+can be a larger power of $N$ than $N^b$. Thus the missing bridge is a sufficiently
+localized, fully charged reconstruction within the original deadline.
+
+External acquisition does not avoid this accounting. Input-dependent information
+retained for replay belongs in the description; information regenerated during
+replay costs time. This obstruction is a precise diagnostic for an alleged
+compression mechanism. No universal short and fast completion theorem is asserted.
+
+\section{Nonrelativizing development and proof-barrier checks}
+\label{sec:barriers}
+
+Baker, Gill, and Solovay construct oracle worlds with equality and with separation
+\cite{bgs1975}. Consequently, an argument valid unchanged relative to every common
+oracle cannot settle the unrelativized question. Kernel communication, counters,
+and generic scheduling all have straightforward oracle analogues. Their presence
+alone does not identify a nonrelativizing step.
+
+The intended source of additional information is the explicit Boolean structure
+of a source instance, its computation, and its exact shared representations. A
+candidate decisive lemma should say which structural feature it exploits and why
+arbitrary oracle gates would break its proof or its resource guarantee. Merely
+renaming a black-box oracle as a kernel does not supply that distinction.
+
+Aaronson and Wigderson's algebrization framework shows that access to low-degree
+extensions of oracle functions captures many techniques beyond ordinary
+relativization \cite{aaronson2009}. Affine elimination or arithmetization is
+therefore not, by itself, evidence that the decisive step escapes the relevant
+barrier. The program has not established such an escape.
+
+Razborov and Rudich analyze natural circuit lower-bound properties and establish
+barrier statements under a hardness assumption \cite{razborov1997}. That assumption
+is not adopted here. When a proposed measure is used to argue circuit hardness,
+its constructivity, largeness, and usefulness must instead be identified so that
+the theorem's actual scope is clear. A solver-specific contraction can be a useful
+direction, but its name is not a barrier-bypass proof.
+
+Finally, Buss and Williams show the limits of a defined alternation-trading proof
+system in the subpolynomial-space regime \cite{buss2015}. This constrains what can
+be achieved by rearranging those rules. It does not rule out every future
+resource argument. A proposed new compiler or simulation must supply a proved
+new premise, rather than silently assuming an improvement over the analyzed rules.
+
+\section{Research protocol and the next theorem}
+\label{sec:protocol}
+
+Each proposed move should be recorded with its original encoded size, residual and
+guard, exact semantic assertion, reconstruction procedure, certificate scope,
+discovery cost, checking cost, and resulting retained state. A benchmark result
+can then be replayed and compared across representations without losing the
+original source or treating a supplied answer as free information.
+
+Paired satisfiable and unsatisfiable controls, growing hostile families, and
+independent witness checks are useful experimental tools. Finite performance
+estimates do not establish a worst-case polynomial exponent. Likewise, a failure
+family for one proof system or interface representation is a scoped obstruction
+until a transfer to every allowed algorithm has been proved. This paper reports
+analytical criteria and a reproducible architecture figure, not new solver
+benchmark measurements.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.56\linewidth}Y@{}}
+\toprule
+Statement & Status\\
+\midrule
+Contextual exact replacement and elementary resource ledger & Proved here from explicit contracts\\
+Guarded ternary affine terminal & Exact scoped algorithm; no universal small-guard claim\\
+Aggregate progress and timed witness criteria & Proved conditional implications\\
+Qualitative fixed-level hierarchy collapse under equality & Standard consequence; no common resource exponent\\
+Matched QSAT time--space exclusion & Published foundation with stated reduction and model\\
+Quantitative compiler and doubling criteria & Proved implications with open compiler hypotheses\\
+Missing-block replay obstruction & Counting and replay argument with a fixed clock\\
+Universal affordable progress & Open\\
+Nonrelativizing quantitative contraction with sufficient space control & Open\\
+Resolution of P versus NP & Not established\\
+\bottomrule
+\end{tabularx}
+\caption{Status of the ingredients assembled in this research framework.}
+\label{tab:status}
+\end{table}
+
+For the constructive route, the next theorem must cover every relevant residual
+while paying for finding and verifying a successful move. For the separation
+route, it must convert the hypothetical SAT decider into an explicitly described
+complete solver whose actual simultaneous resource bounds satisfy
+\eqref{eq:forbidden}. Corollary~\ref{cor:doubling} gives one concrete target:
+sublinear growth of the time exponent with hierarchy level, together with a
+common space exponent strictly below one.
+
+The four-kernel architecture supplies a place to test these claims with a common
+semantics and a common cost ledger. The decisive mathematical task remains proving
+one of the universal bridges, including the work needed to discover the structure
+on which it relies.
+
+\appendix
+\section{Reproducible source package}
+
+The source package contains \texttt{manuscript.tex}, a BibTeX database, the compiled
+PDF, and \texttt{figures/four\_kernels\_clock.png}. The figure is included by a
+relative \verb|\includegraphics| path, so the directory can be copied intact into
+a TeX project. Its Python generator uses Matplotlib and writes an RGBA PNG with a
+transparent background. The committed PNG is sufficient for compiling the paper;
+Python is needed only to regenerate the artwork.
+
+Build from this directory using the accompanying Makefile or the documented
+\texttt{pdflatex}, \texttt{bibtex}, \texttt{pdflatex}, \texttt{pdflatex} sequence.
+The surrounding README links the research overview, bibliography, figure, and
+related earlier manuscripts. The package contains the reproducible presentation
+of the framework; it does not contain an implementation of either open universal
+compiler theorem.
+
+\begingroup
+\raggedright
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
+\end{document}

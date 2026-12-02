@@ -1,8 +1,24 @@
-# P versus NP: Exact Forest and Algebraic Interfaces
+# P versus NP: Exact Interfaces and Charged Computation
 
-**Research status (1 December 2026): constructive and separation criteria remain conditional; P versus NP remains open.**
+**Research status (2 December 2026): constructive and separation criteria remain conditional; P versus NP remains open.**
 
-This project investigates whether a uniform deterministic polynomial-time algorithm for an NP-complete satisfiability problem can be constructed through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation.
+This project studies resource-based separation arguments and constructive algorithms through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation. The constructive route seeks a uniform polynomial algorithm for an NP-complete source. The separation route asks whether a hypothetical polynomial SAT solver would force a quantitatively stronger computation that violates a matched lower bound.
+
+## General research approach: four kernels and a charged clock (2 December 2026)
+
+**Start here:** [Research overview and build instructions](documents/four_kernel_framework_2026-12-02/README.md) · [Compiled paper](documents/four_kernel_framework_2026-12-02/manuscript.pdf) · [LaTeX source](documents/four_kernel_framework_2026-12-02/manuscript.tex) · [Bibliography](documents/four_kernel_framework_2026-12-02/references.bib)
+
+**Jeremy Martinez, _Four Communicating Kernels and a Charged Clock: A Research Framework for Constructive Algorithms and Resource-Based Approaches to P versus NP_.**
+
+This paper explains the project's general approach through four communicating modules: **Delta** extracts structure, **Sigma** proposes contractions, **Theta** compiles shared computations, and **Pi** verifies semantics and coverage. These are workflow roles, not complexity-class assignments. The central clock counts kernel handoffs while separately charging discovery, verification, communication, execution, retained memory, and reconstruction.
+
+![Four communicating kernels and their central charged clock](documents/four_kernel_framework_2026-12-02/figures/four_kernels_clock.png)
+
+[Download the transparent PNG](documents/four_kernel_framework_2026-12-02/figures/four_kernels_clock.png) · [Reproduce the figure](documents/four_kernel_framework_2026-12-02/figures/render_four_kernels_clock.py)
+
+The manuscript develops exact interface contracts, a guarded affine terminal, aggregate progress and timed-witness criteria, and the fixed-SAT-exponent hierarchy squeeze. It distinguishes the **constructive route**, which needs universal affordable progress, from the **separation route**, which needs a compiler producing simultaneous bounds with `tau_k + (k-1) sigma_k < k`. It also covers shared-circuit accounting, bounded-description clocks, and proof barriers. The PNG is included directly by the LaTeX source through a relative path.
+
+**The universal progress theorem and the quantitative separation compiler remain open.** The paper presents established ingredients, scoped algorithms, and complete conditional implications; it does not claim a resolution of P versus NP.
 
 ## Overlapping conditional kernels and active CLOCKs (1 December 2026)
 
