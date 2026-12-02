@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Approximate Batch Packing and Quantified Certificate Hardness\\A scoped research note}
+\author{P versus NP research project}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish an unconditional packing bound for quantified Boolean relations that are accurate on every accepted batch, while allowing up to one-quarter of its labels to be wrong. The bound is matched to a canonical fixed-depth polynomial-hierarchy family. It supplies a conditional separation criterion, not a proof of either direction of P versus NP. Independent review is pending.
+\end{abstract}
+
+\section{Model}
+Fix a positive integer \(r\) bounding the number of alternating quantifier blocks, with either starting polarity permitted. Let \(m\ge2\), \(M=2^m\), and \(1\le q\le\min(m^2,M)\). The batch domain consists of ordered distinct addresses \(X=(x_1,\dots,x_q)\) from \(\{0,1\}^m\), sampled uniformly without replacement. The relation \(R(X,Y)\) has a \(q\)-bit label vector \(Y\) and an ordinary fan-in-two matrix with \(s\) gates. All quantified variables, indexing, routing and verifier circuitry must be charged. For a truth table \(f\), assume every accepted pair satisfies \(d_H(Y,f(X))\le e=\lfloor q/4\rfloor\); it also suffices to impose this condition on the lexicographically first accepted label for each accepted tuple. Let \(\beta\) be the fraction of tuples for which any label vector is accepted.
+
+\begin{theorem}
+For each fixed \(r\) there is a canonical sequence \(f_m\) such that, for every such accurate relation and every allowed \(q,s\), its accepted tuples meet a set of at most
+\[
+U=O_r((s+1)(m+1)+q)
+\]
+addresses in at least \(b=q-a+1\) positions, where \(a=\lceil 3q/4\rceil\). In particular,
+\[
+ \beta\le \min\left(1,\binom qb \min(1,U/M)^b\right).
+\]
+\end{theorem}
+\begin{proof}
+Fix \(R\), independently of \(f\). Greedily select the lexicographically first accepted pair \((X,Y)\) with at least \(a\) coordinates outside the set \(V\) of previously selected addresses, and add all its addresses to \(V\). Termination implies that every accepted tuple has at least \(b\) coordinates in \(V\).
+
+For uniform random \(f\), each selected batch with \(t\ge a\) fresh addresses has independent fair labels at those addresses, even conditioned on all previously exposed values. Its conditional probability of having at most \(e\) total errors is at most
+\[
+2^{-t(1-H_2(e/t))}\le 2^{-a/20},
+\]
+where \(H_2\) is binary entropy and \(e/t\le1/3\). Thus the probability that \(J\) selected pairs exist and all are accurate is at most \(2^{-Ja/20}\).
+
+At dyadic budget \(g_j=2^j\), \(0\le j\le m\), there are at most \(2^{D_j}\) quantified relation descriptions, where
+\(D_j=C_r(g_j+1)(m+1)\) for sufficiently large fixed integer \(C_r\).
+Indeed at most \(2g_j+1\) quantified input variables are referenced after removing unused variables, and the free input width is at most \(m^2(m+1)\); count gate types, references, quantifier ownership, and output gates. Choose
+\[
+J_j=\left\lceil 20(D_j+4m+10)/a\right\rceil .
+\]
+A union bound over descriptions, \(j\), and \(q\) shows that the probability of any \(J_j\) passing greedy steps is at most \((m+1)m^2 2^{-4m-10}<1\). Select the lexicographically first table with no such violation. A globally accurate relation must terminate before \(J_j\) selections. Hence \(|V|\le qJ_j=O_r((g_j+1)(m+1)+q)\). Choose the least budget covering \(s\); \(s>M\) is trivial.
+
+For any \(b\) specified positions in a uniform ordered distinct tuple, the probability that all belong to \(V\) is at most \((|V|/M)^b\), by the falling-factorial ratio. Union bounding over position choices proves the stated bound.
+\end{proof}
+
+\section{Uniformity and circuit exponent}
+Given the explicit candidate table of length \(M\) and relation description, the lexicographically first eligible pair can be found by prefix search using a \(\Sigma_{r+1}^P\) oracle. The existential tuple and label selection may add one block. There are at most \(M\) greedy selections; the replay and error checks take polynomial time in explicit \(M\) with that oracle. Guessing a violating relation and dyadic budget therefore lies in \(\Sigma_{r+2}^P\); validity lies in \(\Pi_{r+2}^P\), prefix extendibility in \(\Sigma_{r+3}^P\), and the canonical bit in \(\Delta_{r+4}^P\).
+
+For each fixed integer \(h\ge1\), put \(m=\lfloor h\log_2 N\rfloor\) for original padded input length \(N\), use the first \(m\) bits as the address, and reject nonzero padding. Handle finitely many small lengths separately. Then \(F_{h,r}\in\Delta_{r+4}^P\) and \(M=N^{h+o(1)}\). Taking \(q=1\), one of the two correct one-label relations derived from an exact \(r\)-block circuit and its complement covers at least half the addresses. The theorem gives a gate lower bound \(\Omega_r(M/(m+1))\). A truth-table decision tree with the padding check gives \(O(M+N)\). Hence the matched circuit exponent is \(b_r(h)=h\). This is a separately constructed family, not a strengthened claim about a previously chosen table.
+
+\begin{corollary}
+If the complete encoded matrix has size \(K=N^{c+o(1)}\), a fixed batch size \(q\) and \(\beta\ge N^{-d+o(1)}\) require \(h\le c+d/b\). For \(q=\lceil\log_2 N\rceil\) and fixed \(d\), they require \(K=\Omega(M/\log M)\), hence \(c\ge h\).
+\end{corollary}
+\begin{proof}
+Use \(\binom qb\le2^q\) and the theorem. In the logarithmic case \(b\ge q/4\), so \(\beta^{1/b}\) is bounded away from zero and \(2^{q/b}\le16\). Taking \(b\)-th roots forces \(K m/M\) bounded away from zero; the additive polylogarithmic terms are negligible.
+\end{proof}
+
+\section{Marked contradiction argument}
+Assume ordinary \(P=NP\) and fix one uniform ordinary deterministic SAT implementation of arbitrary finite time exponent \(p\ge1\) before choosing \(h,k,r\), where \(k\) denotes PH depth and is distinct from hardness \(h\). If the structural kernel of the four-kernel network supplies a globally quarter-accurate relation for \(F_{2h,r}\) with \(K\le N^{h+A(p)+o(1)}\), fixed \(r\) independent of \(h\), logarithmic batch size, and acceptance probability at least \(N^{-d(p)+o(1)}\) for finite constants \(A(p),d(p)\) independent of \(h\), the corollary forces \(2h\le h+A(p)\). Choose fixed \(h>A(p)\) for a contradiction.
+
+The implication from the actual SAT implementation to those simultaneous matrix and accuracy caps is \emph{open}. Qualitative collapse does not supply them. Explicit table generation has length \(N^{2h+o(1)}\). This ends the marked assumption.
+
+\section{Scope and resource ledger}
+With the same serial fixed-\(p\) SAT execution, conditional time is \(O(N+A+\sum_i(1+Q_i)^p)\), with all non-SAT work, unsuccessful attempts, discovery, verification, communication, routing, sampling, decoding and bit operations in \(A\), and full encoded query lengths \(Q_i\). Peak writable space is at most \(O(N+T+1)\); cumulative memory is at most \((T+1)(S+1)\). Conservative ordinary fixed-tape circuit simulation is \(O((N+T+1)^3)\). Quantified representation size is not an ordinary time bound, nor is greedy set acquisition guaranteed cheap in padded \(N\).
+
+The theorem does not cover merely average correctness, arbitrary existential choice of a correct vector among incorrect alternatives, or iid samples with repetitions without accounting for the collision probability. For iid samples the distinct-event contribution is bounded as above and the collision term is at most \(q(q-1)/(2M)\).
+
+Cai--Watanabe \cite{CW} supplies context for fixed-exponent PH circuit lower bounds. The time-space bounds of FLMV \cite{FLMV} and Diehl--van Melkebeek \cite{DvM} concern matched all-input simultaneous resource profiles; the latter checkpoint bound excludes \(\tau_k+(k-1)\sigma_k<k\) for \(k\ge2\). No such actual profile is supplied here. Direct product results \cite{DP} use different correctness and reconstruction hypotheses. Counting is not an established natural-proofs or algebrization bypass \cite{RR,AW}. No ETH, SETH, or exact counting assumption is used. Actual unrestricted forbidden-region entry: none. P versus NP remains open.
+
+\section{Reproducibility}
+The seeded finite checker tested 1,680 relations, 3,626 greedy prefixes, and 517,904 truth-table checks with zero discrepancies. Finite tests are not asymptotic proof. The full research report and checker are pinned at
+\href{https://github.com/j15marti/pnp/commit/4669acb8790b313d061f7100e79f1848f5eaa971}{proof commit}
+and \href{https://github.com/j15marti/pnp/commit/448dc2528e30a9f665941c954c298bab1c5f9d20}{checker commit}. This is a source-only scoped note, with independent reconstruction pending.
+
+\begin{thebibliography}{9}
+\bibitem{CW} J.-Y. Cai and O. Watanabe. On proving circuit lower bounds against the polynomial-time hierarchy. \emph{SIAM J. Comput.}, doi:10.1137/S0097539703422716.
+\bibitem{FLMV} L. Fortnow, R. Lipton, D. van Melkebeek, A. Viglas. Time-space lower bounds for satisfiability. \emph{JACM}, doi:10.1145/1101821.1101822.
+\bibitem{DvM} S. Diehl and D. van Melkebeek. Time-space lower bounds for the polynomial-time hierarchy on randomized machines. doi:10.4230/DagSemProc.06111.20.
+\bibitem{DP} R. Impagliazzo, R. Jaiswal, V. Kabanets, A. Wigderson. Uniform direct product theorems. doi:10.1137/080734030.
+\bibitem{RR} A. Razborov and S. Rudich. Natural proofs. ECCC TR94-010.
+\bibitem{AW} S. Aaronson and A. Wigderson. Algebrization. ECCC TR08-005.
+\end{thebibliography}
+\end{document}
