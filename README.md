@@ -194,3 +194,7 @@ The manuscript reports targeted finite audits, including 13,056 line-graph ident
 The research priorities are exact contextual compatibility, polynomial acquisition of algebraic interfaces, shared-hub and forest contractions, and a universal progress or obstruction theorem. Arithmetic complexity and formal polynomial identity techniques are useful analogies, but formal polynomial computation and Boolean decision computation are distinct; an arithmetic separation alone does not settle P versus NP.
 
 See the manuscript for the detailed theorem hypotheses, counterexamples, proofs, citations and audit limitations. Mathematical criticism and independent verification are welcome.
+
+
+### 2026-12-02 23:01 UTC — SCF-1
+[Signed Causal-Flow Certificates for Quantified Boolean Games](documents/signed_causal_flow_2026-12-02_230130Z/manuscript.tex) (LaTeX source; independently reviewed proof not yet available; no PDF claimed). A signed affine bank with root normalization, conditional universal-prefix balance and clause support certifies a winning QBF strategy; exact Gram verification is polynomial in the explicit certificate size. Compact admission remains open; the restricted counting bound does not imply unrestricted separation. P versus NP remains open. [Pinned research report](https://github.com/j15marti/pnp/blob/fb081a58ca8f7e4e04658bc6419e07e0bb3f44e6/research/agents/nonrelativizing/2026-12-02_230130Z_SYNTHESIS_SIGNED_CAUSAL_FLOW.md).
