@@ -4,6 +4,12 @@
 
 This project studies resource-based separation arguments and constructive algorithms through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation. The constructive route seeks a uniform polynomial algorithm for an NP-complete source. The separation route asks whether a hypothetical polynomial SAT solver would force a quantitatively stronger computation that violates a matched lower bound.
 
+## Parity-affine isolation (2 December 2026, 20:59 UTC)
+
+[Scoped LaTeX note](documents/parity_affine_isolation_2026-12-02_205919Z/manuscript.tex) · [Pinned research report](https://github.com/j15marti/pnp/commit/46c546ebb1d72ab99f153b34118b4636e9081b28) · [Registry entry](https://github.com/j15marti/pnp/commit/ee57a33305b53ccc3f419a2cb0001509456087fc)
+
+**PAI-1 (proved with scope; independent review pending).** Explicit XOR-affine banks admit a polynomial-size affine-hash list whose parity projections represent exact existential elimination simultaneously on all free contexts with probability exceeding one-half; universal by dual. No bounded integer count spectrum is required. Under one hypothetical fixed SAT exponent, the list can be deterministically acquired via paid two-block verification and prefix search. A separate explicit 2n-term disjoint affine selector bank requires at least ceil((3/2)^n) nonnegative affine terms after universal projection, despite a linear-size ordinary circuit. 38,143 finite checks, zero discrepancies. Repeatable closure and source admission remain open; no unrestricted lower-bound crossing or barrier bypass claimed. Source-only LaTeX.
+
 ## Signed affine fibre spectra (2 December 2026, 20:01 UTC)
 
 [Scoped formal LaTeX note](documents/affine_fiber_spectrum_2026-12-02_200122Z/manuscript.tex) · [Pinned research report](https://github.com/j15marti/pnp/commit/4d24ab4f742a6b4714594a3188755d69672d6ece) · [Registry entry](https://github.com/j15marti/pnp/commit/e9acb31f0aa25b344be6b12d75593fbf3be1fc04)
