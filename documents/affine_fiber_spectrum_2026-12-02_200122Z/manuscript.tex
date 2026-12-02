@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Signed Affine Fibre Spectra and Exact Quantifier-Block Contraction}
+\author{Nonrelativizing Proof Synthesis Research Lane}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a scoped exact compiler for quantified Boolean matrices represented by signed rational sums of affine-subspace indicators. Fibre counting preserves the affine representation, and a bounded count spectrum permits Boolean normalization with explicit size bounds. Under a single hypothetical fixed SAT exponent, completeness of a bounded spectrum can be audited and discovered by paid SAT calls. Compact affine input representations do not imply bounded spectra or universal tractability. This note proves neither P=NP nor P$\ne$NP; independent review is pending.
+\end{abstract}
+\section{Exact projection}
+Let $N$ be the original encoded input length, $n$ its explicit variable dimension, $k$ the quantifier depth, and $h$ a separate circuit-hardness parameter. Let $x$ denote retained variables and $y$ a block of $w$ eliminated variables. Suppose the supplied Boolean matrix is exactly
+\[
+f(x,y)=D^{-1}\sum_{i=1}^R a_i {\bf1}[A_i x+B_i y=d_i],
+\]
+where $a_i\in\mathbb Z$, $D\in\mathbb Z_{>0}$ and the equations are over $\mathbb F_2$.
+\begin{theorem}
+Gaussian elimination of the $y$ columns gives projected affine equations $P_i x=q_i$ and ranks $r_i=\operatorname{rank} B_i$ such that
+\[
+C(x)=\sum_y f(x,y)=D^{-1}\sum_i a_i2^{w-r_i}{\bf1}[P_i x=q_i].
+\]
+If the positive spectrum of $C$ is contained in distinct positive integers $c_1,\ldots,c_t$, then
+\[
+\exists_y f(x,y)=1-\prod_{j=1}^t(1-C(x)/c_j).
+\]
+The universal case follows by complementing before and after existential elimination.
+\end{theorem}
+\begin{proof}
+For each term, consistency of its fibre is exactly the projected system. If consistent, it is a coset of the kernel of $B_i$ and has $2^{w-r_i}$ points. Summation is linear even for signed weights. Since $f$ is Boolean, $C$ is a nonnegative integer. The product is one at zero and zero at every positive spectrum value. Intersections of affine sets are affine (possibly empty), so expanding the product gives another signed affine representation.
+\end{proof}
+For $t=1$, use simple scaling $C/c_1$; the universal dual is $1-(2^w-C)/c_1$ with $c_1$ the positive spectrum of the complement count. It adds at most one constant term. An empty positive spectrum can use the singleton cap $\{1\}$. With $t\ge2$, a conservative bound on terms after expansion, including complements, is $(R_{\rm current}+2)^t+2$.
+\begin{theorem}
+For a fixed constant $d\ge1$, if the product of the successive relevant spectrum caps satisfies $\prod_{j=1}^k t_j\le d$, and all spectra and the correct initial bank are supplied, the exact residual compiler is uniform polynomial time in $N$ (including those supplied encodings). The number of terms is $O_d((R+k+2)^d)$.
+\end{theorem}
+\begin{proof}
+There are at most $\lfloor\log_2 d\rfloor$ multiplicative expansion steps; all other steps add at most one term. The recurrence above yields the stated term bound by induction, absorbing constants depending only on $d$. Row reduction bounds each term by $n+1$ equations. A common denominator after a step can be taken as the old denominator raised to $t_j$ times the product of the selected $c_i$. Each count value has at most $n+1$ bits. Numerator lengths satisfy the same multiplicative-in-$t_j$ bound with polynomial additive overhead from shifts, signs and constants. Because $k,n\le N$ and the degree product is fixed, bit lengths stay polynomial. Explicit expansion, elimination, exact arithmetic and evaluation therefore take polynomial bit time.
+\end{proof}
+\section{Conditional spectrum acquisition}
+\textbf{Begin marked assumption.} Assume ordinary P=NP and fix one deterministic uniform ordinary SAT algorithm of time $O(Q^p)$ for arbitrary finite $p\ge1$, before selecting $h,k,d$. Verify any supplied initial bank against the actual matrix using an ordinary arithmetic circuit miter. At a boundary, the exact count circuit is obtained by the theorem. Given a partial list of positive counts, ask SAT whether
+\[
+\exists x:\quad C(x)>0\ \land\ \bigwedge_{j=1}^t C(x)\ne c_j.
+\]
+Cross multiplication makes all arithmetic exact. On a positive answer use prefix SAT queries to obtain $x$ and compute its count. On a negative answer the list is complete. Stop if the degree-product budget would be exceeded. At most $d+1$ discovery rounds per block, with at most $n+1$ decision/prefix queries each, suffice. There is no enumeration of the eliminated cube. If $A$ denotes all initial representation acquisition, failed proposals, communication, routing and decoding, and $U$ all explicit ordinary construction and bit work, charge the same run
+\[
+T\le A+U+\sum_i O((1+Q_i)^p),\qquad
+S\le O(N+T+1),\qquad CM\le(T+1)(S+1).
+\]
+The gate bound is quasilinear in $N+T$ for compatible multitape simulation (or conservatively polynomial). No free SAT answer or initial bank acquisition is implied. No sublinear space claim. \textbf{End marked assumption.}
+\section{Scope falsifiers}
+\begin{proposition}
+There exist polynomial-size disjoint affine banks with exponentially many distinct positive fibre counts, even though their existential projections have small ordinary circuits.
+\end{proposition}
+\begin{proof}
+For two $m$-bit unsigned integers, $f(x,y)=[y<x]$ is the disjoint union of $m$ affine patches indexed by the most significant differing bit. In patch $j$, higher bits agree, $x_j=1$ and $y_j=0$. Thus $C(x)=x$ and the positive spectrum has size $2^m-1$, while the existential projection is $[x\ne0]$.
+\end{proof}
+\begin{proposition}
+The two-block problem $\forall x\exists y f(x,y)$ is coNP-complete even for a supplied disjoint affine bank of subcubes, without a spectrum cap.
+\end{proposition}
+\begin{proof}
+For an arbitrary DNF $D(x)=\bigvee_{i=1}^q T_i(x)$ let $y$ be a binary selector of $\lceil\log_2 q\rceil$ bits and let $f=\sum_i {\bf1}[y=i\land T_i(x)]$, using a valid distinct code for each term. The patches are disjoint; invalid codes yield zero. Then $\forall x\exists y f$ iff $D$ is a tautology. Membership in coNP follows since a falsifying $x$ is checked by scanning the terms (or, for affine banks, testing the projected systems). No P versus NP inference follows.
+\end{proof}
+Also, if independent violation bits give scalar $V=\sum_{i=1}^{\ell}v_i$, any real univariate polynomial satisfying $P(0)=1$ and $P(j)=0$ for $1\le j\le\ell$ has degree at least $\ell$ by the root bound. This is a restricted scalar normalization obstruction, not a circuit lower bound: ordinary comparison to zero is cheap.
+\section{Proof dependency and barriers}
+Under the separately marked hypothesis of a fixed polynomial SAT solver, a common charged initial-bank and spectrum-product admission bound independent of $h$ would give a common ordinary evaluator exponent for the padded canonical hard families, contradicting their arbitrarily large fixed circuit exponents. The requisite source-dependent admission implication is open. In particular, small explicit affine banks do not themselves give bounded spectrum. Kannan-type lower bounds (Cai--Watanabe, \href{https://doi.org/10.1137/S0097539703422716}{DOI}) do not put a common time exponent on all their hard languages. FLMV (\href{https://doi.org/10.1145/1101821.1101822}{DOI}) and Diehl--van Melkebeek (equations 3--4, Lemma 5 and Theorem 7, \href{https://doi.org/10.4230/DagSemProc.06111.20}{DOI}) exclude compatible simultaneous resource profiles; we have no all-input deterministic caps entering those regions. In particular, for $k\ge2$ the latter checkpoint argument excludes $\tau_k+(k-1)\sigma_k<k$ in its compatible model. Actual unrestricted forbidden-region entry: none. Explicit affine manipulations are not a proof of nonrelativization or nonalgebrization; no natural-proofs bypass or cryptographic hypothesis is claimed. The knowledge compilation viewpoint of Darwiche--Marquis (\href{https://doi.org/10.1613/jair.989}{DOI}) is relevant to the admission versus transformation distinction.
+\section{Verification}
+Exact finite checks: 7564 affine fibre identities, 3688 exact sums, 3688 interpolation checks, 3688 explicit contraction evaluations, 124 selector comparisons, 510 comparator checks, zero discrepancies. These verify finite algebraic cases, not asymptotic performance. \href{https://github.com/j15marti/pnp/commit/4d24ab4f742a6b4714594a3188755d69672d6ece}{Pinned research report}. P versus NP remains open.
+\end{document}
