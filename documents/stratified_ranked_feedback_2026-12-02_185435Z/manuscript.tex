@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Stratified Ranked Feedback Contraction\\A Scoped Two-Block Certificate Theorem}
+\author{P versus NP Research Project}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Proved within the stated network model; independent review pending. The source-dependent admission theorem and P versus NP remain open. No novelty-priority claim.
+
+\section{Model}
+An explicit network has $H$ Boolean sites, $E$ parent occurrences, and an ordered partition into strata. Every local function is either
+$A_i(x,z)=\exists w\,V_i(x,z,w)$ or
+$A_i(x,z)=\forall w\,V_i(x,z,w)$,
+where $V_i$ is an explicit ordinary Boolean circuit. Parents are in the same or an earlier stratum. Assume semantic monotonicity in all same-stratum parent coordinates for every admitted input and earlier context. Other dependencies can have arbitrary signs. The semantics is least-fixed-point evaluation of each stratum with earlier strata held fixed. This semantics is a promise, not a consequence of arbitrary cyclic wiring.
+Let $L$ include the full encoded network, verifier circuits, parent and witness widths, stratum map and output decoder $O$. Let $N$ be original encoded input length and put
+\[
+K=N+L+(H+E)\lceil\log_2(H+1)\rceil+1.
+\]
+
+\begin{theorem}[SRF-1]
+For either output bit $d$, the condition that $O$ applied to the exact stratified least fixed point equals $d$ has a two-block representation
+\[
+\exists(b,r,w)\ \forall u:\ R_d(x,b,r,w,u)
+\]
+with ordinary matrix size $\widetilde O(K)$, independent of the number of strata except through the charged input network.
+\end{theorem}
+\begin{proof}
+Guess candidate values $b$ and a rank $1\le r_i\le H$ for every true site.
+In $z_i^{<}$, retain earlier-stratum parent values, and replace a same-stratum parent $j$ by $b_j\land[r_j<r_i]$. In $z_i^{\rm full}$ use all candidate parent values.
+For an existential site impose
+\[
+ (b_i\Rightarrow V_i(x,z_i^{<},w_i))\land
+ (\neg b_i\Rightarrow\neg V_i(x,z_i^{\rm full},u_i)).
+\]
+For a universal site impose
+\[
+ (b_i\Rightarrow V_i(x,z_i^{<},u_i))\land
+ (\neg b_i\Rightarrow\neg V_i(x,z_i^{\rm full},w_i)).
+\]
+Conjoin all range checks and $O(x,b)=d$. Witness vectors for different sites are independent; the existential vectors precede the universal challenges.
+Induct on strata, fixing correct earlier values. Within a stratum let $a$ be its least fixed point. Induct on increasing rank: every true candidate bit is supported using only already derived true bits, so monotonicity and $A(a)=a$ imply $b\le a$. The false-bit conditions give $A_i(b)=0$ for every false candidate bit. Monotonicity of the true-bit conditions gives $A_i(b)=1$ for every true candidate bit. Hence $b$ is a fixed point, and $a\le b$ by leastness. Therefore $b=a$.
+Conversely the exact least fixed point supplies valid ranks, by first appearance during simultaneous iteration from zero. There are at most $H$ strict increases. Choose local existential witnesses in their specified contexts; every universal condition then holds. Repeat for every stratum.
+Rank comparators and masks cost $O(\log(H+1))$ per parent occurrence. Two copies per local verifier suffice, or one with input multiplexing. The named wires, witness bits and decoder are charged. This yields the stated matrix bound.
+\end{proof}
+
+\begin{corollary}
+In one monotone stratum of existential sites, a monotone output predicate can be evaluated by one ordinary SAT query of encoded length $\widetilde O(K)$. For an arbitrary output decoder, $O(\log(H+1))$ SAT queries suffice.
+\end{corollary}
+\begin{proof}
+Omit all false-bit conditions. Every ranked feasible candidate is below the least fixed point $a$, and $a$ itself is feasible. For monotone output, existence of a candidate with output one is equivalent to $O(a)=1$. For arbitrary output, binary search for the maximum candidate Hamming weight, and then check the requested output at that weight. The unique maximum-weight candidate is $a$. Encode each ordinary verifier circuit by a charged Tseitin transformation.
+\end{proof}
+
+\section{Falsifiers and limits}
+The self-loop $A_1(b)=b_1$ has two fixed points but least fixed point zero. Dropping rank-founded support admits the false output one. A negating self-loop does not have any fixed point. A chain $A_1=1$, $A_i=b_{i-1}$ in one stratum requires $H$ distinct rank levels in this certificate scheme; this is not a time lower bound. The one-stratum optimization corollary must not be transported across arbitrary signed dependencies without the full two-block certificate.
+
+\section{Marked contradiction argument}
+\textbf{Assume ordinary $P=NP$ and fix one actual uniform deterministic SAT implementation with arbitrary finite exponent $p\ge1$, before choosing hardness $h$ or hierarchy depth $k$.}
+All costs are measured in original $N$. Let $A$ charge network extraction, monotonicity auditing, graph discovery, failed proposals, routing, bit operations, construction and decoding. For the two-block certificate, an inner counterexample SAT instance has encoded size $\widetilde O(K)$; the actual solver takes $\widetilde O(K^p)$ time. A conservative quadratic Cook--Levin encoding of its clocked rejection computation in the outer existential query has size $\widetilde O(K^{2p})$; construction is paid. The outer SAT call takes $\widetilde O(K^{2p^2})$. Thus one compatible implementation has
+\[
+T\le A+\widetilde O(K^{2p^2}),\quad
+S=O(N+T+1),\quad CM\le(T+1)(S+1).
+\]
+These are conservative caps, not independent optima. The one-stratum corollary instead uses $\widetilde O(K^p\log(H+1))$ plus acquisition, or one call for monotone output. Ordinary deterministic tableau simulation has conservative polynomial gate overhead.
+
+For the circuit lane, let $m=\lfloor 2h\log_2N\rfloor$ and $M=2^m$. Counting ordinary bounded-fan-in matrices with at most two quantified blocks gives at most $2^{O((s+1)m)}$ descriptions at gate budget $s\le M$. For a fixed predicate with support $t$, a random table agrees on all $t$ specified bits with probability $2^{-t}$. Union bounding over both polarities and dyadic budgets yields a table where every sound predicate has support $O((s+1)m)$. Selecting the lexicographically first such table is in $\Delta_5^P$ on explicit table length $M$: violation is $\Sigma_3^P$, prefix existence is $\Sigma_4^P$. For every fixed $h$ the padded family is in the PH and its exact two-block circuit exponent is $2h$ (ordinary table lookup gives the matching upper exponent).
+
+If actual SAT code supplied a single symbolic stratified network for this family with $K\le N^{h+C(p)+o(1)}$, $C(p)$ independent of $h$, SRF-1 would imply a contradictory two-block circuit bound for fixed $h>C(p)$. More generally, sound partial coverage $N^{-d+o(1)}$ with complete size $N^{c+o(1)}$ requires $c+d\ge2h$; charge the acceptance predicate. A separate network per input cannot be combined for free.
+The common symbolic size, sound coverage and globally valid stratification do not follow from the fixed SAT exponent. \textbf{End marked assumption.}
+
+\section{Audit and first open implication}
+The rank induction works with matched oracle predicates and does not bypass relativization. Nonalgebrization and natural-proofs bypass remain unestablished. No ETH, SETH, cryptographic hardness or exact counting hypothesis is used. Cai--Watanabe's fixed-exponent circuit lower bounds permit an evaluator exponent depending on hardness. The deterministic higher-QSAT exclusion $\tau_k+(k-1)\sigma_k<k$ follows from the checkpoint simulation and diagonalization in Diehl--van Melkebeek for compatible simultaneous caps; no such unrestricted caps follow here. FLMV likewise excludes particular simultaneous time--space profiles. The first open implication is a source-dependent common-exponent, globally valid stratified network or another genuinely nonrelativizing contraction.
+
+Finite regression: 4090 networks, 865440 candidate bit/rank comparisons, zero discrepancies. This tests semantics, not asymptotic performance.
+
+\begin{thebibliography}{9}
+\bibitem{niemela} I. Niemel\"a, Stable models and difference logic, ISAIM 2008.
+\bibitem{cw} J.-Y. Cai and O. Watanabe, On proving circuit lower bounds against the polynomial-time hierarchy, DOI \href{https://doi.org/10.1137/S0097539703422716}{10.1137/S0097539703422716}.
+\bibitem{dvm} S. Diehl and D. van Melkebeek, Time-space lower bounds for the polynomial-time hierarchy on randomized machines, DOI \href{https://doi.org/10.1137/050642228}{10.1137/050642228}.
+\bibitem{flmv} L. Fortnow et al., Time-space lower bounds for satisfiability, DOI \href{https://doi.org/10.1145/1101821.1101822}{10.1145/1101821.1101822}.
+\bibitem{aw} S. Aaronson and A. Wigderson, Algebrization: a new barrier in complexity theory, ECCC TR08-005.
+\bibitem{clingo} Potassco, \href{https://github.com/potassco/clingo}{clingo}, answer-set programming implementation reference.
+\end{thebibliography}
+\end{document}
