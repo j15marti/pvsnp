@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Signed Causal-Flow Certificates for Quantified Boolean Games}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\noindent Scoped intermediate result; independent review pending. P versus NP remains open.
+\begin{theorem}
+Let $Q_1z_1\cdots Q_nz_n F(z)$ be a prenex QBF with CNF matrix.
+A signed rational mass $W(z)=\sum_i a_i{\bf1}[A_i z=b_i]$ on Boolean plays, with affine equations over $\mathbb F_2$, certifies truth if its root mass is one, both children of every universal prefix have equal marginal mass, and $W{\bf1}[C=0]=0$ for every matrix clause $C$. These conditions are necessary and sufficient for existence of a certificate, with no size guarantee.
+\end{theorem}
+\begin{proof}
+Write $M_j(v)=\sum_s W(v,s)$ for the prefix marginal. At an existential move from nonzero mass, select a nonzero child, which exists because the parent is the sum of the children. At a universal move both children have half the parent mass. Inductively every play of this causal strategy ends with nonzero mass, hence satisfies each clause. Conversely a winning strategy places mass $2^{-u}$ on its unique play for each assignment of the $u$ universal bits. Point flats represent this mass, possibly exponentially. No positivity is needed.
+\end{proof}
+\paragraph{Exact verification.} Gaussian elimination over the suffix columns projects each affine indicator to an affine indicator multiplied by a power of two, or zero. For any rational bank $B=\sum_i b_i{\bf1}[S_i]$,
+\[
+ B=0\ \Longleftrightarrow\ \sum_{i,j}b_ib_j |S_i\cap S_j|=0.
+\]
+The right side is the squared norm and is computed by pairwise affine intersection counts. Clause falsity is an affine flat or empty. Each universal-prefix balance and clause-support constraint therefore has a deterministic polynomial-bit-cost verifier in the original encoding and explicit bank size. Clearing denominators costs at most the sum of their bit lengths; rank factors have at most $n+1$ bits. A globally affine causal strategy is represented by one flat of weight $2^{-u}$.
+\paragraph{Causality falsifier.} The false formula $\exists x\forall y[x=y]$ admits mass $1/2$ on $00,11$, satisfying root normalization, leaf support and unconditional uniformity of $y$, but not prefix balance.
+\paragraph{Symbolic exits.} With free input $x$, replace root one by a Boolean marginal $G(x)$. Nonzero root implies truth at that input. Dual certificates similarly certify falsity using a final existential Tseitin block for the negated matrix. A symbolic global pair is distinct from instance-specific certificates.
+\paragraph{Restricted counting.} For $\forall x\exists y[y=f(x)]$ with $m$ universal bits, support and conditional balance uniquely determine the leaf mass. Therefore a bank identifies $f$ uniquely. Among all $2^{2^m}$ tables the fraction admitting a bank code of at most $L$ bits is at most $2^{L+1-2^m}$. The explicit table source already has exponential length; no unrestricted computational lower bound follows.
+\paragraph{Marked conditional argument.} Assume $P=NP$ and fix one ordinary SAT algorithm of time $O(Q^p)$, arbitrary finite $p$, before hardness $h$ or hierarchy depth $k$. Given a unary certificate bound $L$, admission is NP and paid search takes $O((L+1)(N+L+1)^{ap})$ for a fixed verifier exponent $a$, plus all other acquisition and failed work. Neither the assumption nor this search establishes polynomial-size certificates. Universal compact admission for true arbitrary-depth QBF would imply $\mathrm{PSPACE}=\mathrm{NP}$ unconditionally. For a canonical parent with $b(2h)=2h$, a globally symbolic compiled circuit of size $N^{h+C(p)+o(1)}$ would contradict hardness at $h>C(p)$; the admission implication remains open. End assumption.
+\paragraph{Scope.} No simultaneous sublinear-space cap is supplied, no FLMV or higher-QSAT forbidden region is entered, and no relativization, natural-proofs or algebrization bypass is established. No ETH/SETH premise. See the research log for the cost ledger and peer audit.
+\begin{thebibliography}{9}
+\bibitem{cw} J.-Y. Cai and O. Watanabe, On proving circuit lower bounds against the polynomial-time hierarchy, SIAM J. Comput., doi:10.1137/S0097539703422716.
+\bibitem{flmv} L. Fortnow et al., Time-space lower bounds for satisfiability, JACM, doi:10.1145/1101821.1101822.
+\bibitem{dvm} S. Diehl and D. van Melkebeek, Time-space lower bounds for the polynomial-time hierarchy on randomized machines, doi:10.1137/050642228.
+\bibitem{aw} S. Aaronson and A. Wigderson, Algebrization, ECCC TR08-005.
+\end{thebibliography}
+\end{document}
