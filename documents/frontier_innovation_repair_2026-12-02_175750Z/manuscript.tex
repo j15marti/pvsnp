@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Blockwise Frontier Innovation Repair\\A Scoped Boolean Contraction and Conditional Compiler}
+\author{Nonrelativizing Proof Synthesis research track}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status:} Scoped mathematical result; independent review pending. The compiler is conditional. P versus NP remains open.
+\section{Nonexpansive error transport}
+Let $F_k$ be a terminal Boolean payoff, and let $F_{j-1}(x)=Q_j y\,F_j(x,y)$, where $Q_j$ is existential or universal Boolean quantification over an entire block. Let $B_j$ be arbitrary ordinary Boolean circuits on the matching domains. Set
+\[
+ E_j=\{F_j\ne B_j\},\qquad
+ I_j=\{Q_j y\,B_j(x,y)\ne B_{j-1}(x)\}.
+\]
+Write $\pi_j$ for deletion of the eliminated block.
+\begin{theorem}
+$E_{j-1}\subseteq \pi_j E_j\cup I_j$. In particular, $|E_{j-1}|\le |E_j|+|I_j|$.
+\end{theorem}
+\begin{proof}
+Outside $\pi_j E_j$ every child has identical true and baseline payoffs. Hence their quantified outputs agree. Outside $I_j$ this common value agrees with $B_{j-1}$. The cardinality bound follows because projection cannot increase cardinality.
+\end{proof}
+For any retained free input vector $u$, projection onto $u$ gives
+\[
+ \operatorname{supp}_u(E_0)\subseteq
+ \operatorname{supp}_u(E_k)\cup\bigcup_{j=1}^k\operatorname{supp}_u(I_j).
+\]
+This is a counting-measure Lipschitz bound, not a normalized Hamming-distance bound: OR of a single erroneous child among $2^w$ children can change its sole parent.
+\section{Matched circuit obstruction}
+For $m$ free bits, write $M=2^m$. For sufficiently large $m$ there exists a truth table $f_m$ at distance greater than $M(1/2-1/m)$ from every ordinary bounded-fan-in circuit with at most $\lfloor M/m^4\rfloor$ gates. Indeed, the logarithm of the circuit count is $O(M/m^3)$, while the probability that a random table lies within the stated distance of any one circuit is at most $\exp(-2M/m^2)$ by Hoeffding's inequality. The union bound is strictly below one. Canonical lexicographic selection is in $\Delta_3^P$ for the padded family $m=\lfloor h\log_2N\rfloor$, fixed $h$: the goodness property is coNP relative to explicit table size, and prefix extendibility is in $\Sigma_2^P$. The circuit exponent is $b(h)=h$ by the counting lower bound and truth-table lookup upper bound. The hardness parameter is distinct from quantifier depth.
+\begin{corollary}
+If $F_0=f_m$ and $B_0$ has at most $\lfloor M/m^4\rfloor$ gates, the union of projected terminal errors and innovations contains more than $M(1/2-1/m)$ free addresses.
+\end{corollary}
+This does not bound errors per specialized free input. It does not bound arbitrary algorithm runtime. The terminal source itself may have hardness-dependent encoding size.
+\section{Conditional output-sensitive compiler}
+\textbf{Begin marked assumption:} assume $P=NP$ and fix one ordinary uniform deterministic SAT implementation of time $O(Q^p)$ for explicit bit length $Q$, with arbitrary fixed $p\ge1$ before choosing $h,k$.
+
+Specialize any free input first. For an explicitly encoded QBF of length $N$ and $n\le N$ bits in the quantified moves, let $B$ denote the total encoded baseline bank and let
+\[
+ R=|E_k|+\sum_j |I_j|,\qquad K=N+B+n(R+1)+1.
+\]
+A declared upper bound on $R$ suffices. Let $A$ include actual baseline acquisition, specialization, failed discovery and transport. Maintain the exact residual as $D_j=B_j\oplus 1_{E_j}$, where $E_j$ is a dictionary of explicit prefix keys. For an existential block, the following two-block predicate finds a discrepancy outside previously found keys:
+\[
+ \exists x,z\ \forall y:
+ P(x)\land\big[
+ (\neg B_{j-1}(x)\land D_j(x,z))\lor
+ (B_{j-1}(x)\land\neg D_j(x,y))
+ \big].
+\]
+Here $P$ encodes the exclusion dictionary and any prefix restriction. If $B_{j-1}(x)=0$ the predicate seeks a positive witness; otherwise it checks that no positive witness exists. Complement both payoffs to handle a universal block. Bitwise self-reduction retrieves a new key in at most $n+1$ feasibility tests; a final unsuccessful test proves exhaustion. A terminal baseline differing from the input matrix can be repaired by ordinary SAT enumeration. The induction invariant is exact at every cut, and the theorem bounds the dictionary sizes by $R$. If the declared budget is exceeded, the implementation abstains.
+
+Direct gate copying and explicit indexed records allow conservative $\widetilde O(K^2)$ matrix construction and encoded length. Two paid quantifier collapses, using quasilinear bit-local Cook--Levin encoding in a compatible machine model \cite{dvm}, give per-test cost $\widetilde O(K^{2p^2})$. Thus
+\[
+ T\le A+\widetilde O((k+1)(n+1)(R+1)K^{2p^2}).
+\]
+Every actual query, failed search prefix and decoding operation is charged. On this same run $S\le O(N+T+1)$ and $CM\le(T+1)(S+1)$. Ordinary multitape circuit simulation has quasilinear time-to-gate overhead \cite{pf}; a different model requires its own charged conversion. There is no sublinear-space guarantee.
+
+An alternative acquisition rule is available if each actual residual has a baseline circuit with at most $s$ gates and at most $R'$ errors. Existentially guess a bounded ordinary gate list $C$ and error dictionary $L$, set $C'=C\oplus 1_L$, and verify
+\[
+ \exists(C,L)\ \forall(x,y)\ \exists z:
+ (D_j(x,y)\Rightarrow C'(x))\land
+ (C'(x)\Rightarrow D_j(x,z)).
+\]
+Well-formedness, distinct active keys and circuit evaluation are explicit ordinary Boolean checks, using multiplexers or gate consistency. For universal elimination use the dual. This fixed three-block predicate can be decided and searched by paid SAT reductions with a polynomial exponent independent of $k$ in the complete encoded candidate/input bound. It finds an exact corrected residual or reports failure. Iteration is safe under the per-cut existence promise. Sparse-error approximators already imply small exact circuits by adding dictionary membership gates, so this is an acquisition theorem, not an existence theorem. The promise is not supplied by $P=NP$.
+\section{First open implication}
+If a fully paid ordinary multitape compiler for the canonical parent $F_{2h}$ had time $N^{h+O_p(1)}$ including the terminal source encoding, then $b(2h)\le h+O_p(1)$, contradicting $b(2h)=2h$ for sufficiently large fixed $h$. Deriving the required source-dependent bounds on $B,R,A$ remains open. \textbf{End marked assumption.}
+
+The published higher-QSAT simultaneous exclusion $\tau_k+(k-1)\sigma_k<k$ follows from the checkpoint simulation, alternating diagonalization and bit-local reductions in \cite{dvm}. The FLMV bound excludes certain small-space profiles, not arbitrary fixed SAT exponents \cite{flmv}. Cai--Watanabe's fixed-hardness languages have hardness-dependent evaluator exponents \cite{cw}. No actual unrestricted crossing occurs here. Neither natural-proofs nor algebrization barriers are bypassed; semantic projection relativizes. No ETH, SETH, their negations, or counting-complexity assumption is used.
+
+\section{Reproducibility and review}
+The Python checker ran 262144 exhaustive projection checks and 3945 seeded repair steps, with zero discrepancies. Finite tests are not the proof. The research report is pinned at \url{https://github.com/j15marti/pnp/commit/389935b7a8c105eae62464124f227217b0abe66d}. Independent reconstruction is pending. This is intermediate work, not a resolution manuscript.
+\begin{thebibliography}{9}
+\bibitem{dvm} S. Diehl and D. van Melkebeek, Time-Space Lower Bounds for the Polynomial-Time Hierarchy on Randomized Machines. \url{https://doi.org/10.4230/DagSemProc.06111.20}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek and A. Viglas, Time-space lower bounds for satisfiability. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{cw} J.-Y. Cai and O. Watanabe, On Proving Circuit Lower Bounds against the Polynomial-Time Hierarchy. \url{https://doi.org/10.1137/S0097539703422716}.
+\bibitem{pf} N. Pippenger and M. J. Fischer, Relations Among Complexity Measures. \url{https://doi.org/10.1145/322123.322138}.
+\end{thebibliography}
+\end{document}
