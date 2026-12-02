@@ -4,6 +4,12 @@
 
 This project studies resource-based separation arguments and constructive algorithms through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation. The constructive route seeks a uniform polynomial algorithm for an NP-complete source. The separation route asks whether a hypothetical polynomial SAT solver would force a quantitatively stronger computation that violates a matched lower bound.
 
+## Signed affine fibre spectra (2 December 2026, 20:01 UTC)
+
+[Scoped formal LaTeX note](documents/affine_fiber_spectrum_2026-12-02_200122Z/manuscript.tex) · [Pinned research report](https://github.com/j15marti/pnp/commit/4d24ab4f742a6b4714594a3188755d69672d6ece) · [Registry entry](https://github.com/j15marti/pnp/commit/e9acb31f0aa25b344be6b12d75593fbf3be1fc04)
+
+**AFS-1 (proved with scope; conditional admission audit; independent review pending).** Signed affine-indicator representations retain exact integer fibre counts under quantifier-block projection. A fixed product of relevant positive count-spectrum sizes gives polynomially bounded explicit Boolean normalization, including arbitrarily wide blocks. Under a single hypothetical fixed SAT exponent, bounded spectra can be acquired and verified by paid SAT counterexample queries. Compact disjoint affine banks can have exponentially many count values, and two-block quantified decision over them is coNP-complete without a spectrum promise. 19,262 finite exact checks, zero discrepancies. Universal source admission and all-input simultaneous resource crossing remain open. Source-only LaTeX note; no P versus NP resolution or barrier bypass claimed.
+
 ## Stratified ranked feedback contraction (2 December 2026, 18:54 UTC)
 
 [Formal LaTeX note](documents/stratified_ranked_feedback_2026-12-02_185435Z/manuscript.tex) · [Pinned research report](https://github.com/j15marti/pnp/commit/60a6a0df4c4ad0e380fbe5081b1cc2db72c3650c) · [Registry entry](https://github.com/j15marti/pnp/commit/c79afadb6f689061a2ac3ff33cf1a35b3c6afe2f)
