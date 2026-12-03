@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Forced Checkpoint Plateaus in Quantified Boolean Games}
+\author{Proof Synthesis Research Track}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove an ordinary Boolean circuit-size transfer to bounded-horizon
+exact residual chains and one-sided causal winning-region checkpoint
+banks. For every open quantified formula, an always-true game with a
+near-linear-size source and a freely chosen number of alternating guard
+pairs forces every permitted checkpoint schedule to expose the open
+formula's truth function. Consequently, universal common-exponent
+bounded-horizon admission is equivalent to common-exponent open-QBF
+circuit existence. At unrestricted quantifier depth, a uniform polynomial
+representation cap is equivalent to $\mathrm{PSPACE}\subseteq
+\mathrm{P/poly}$; conditional on $P=NP$, it is equivalent to
+$P=\mathrm{PSPACE}$. This is a scoped representation theorem, not an
+unrestricted decision lower bound or a resolution of $P$ versus $NP$.
+\end{abstract}
+\section{Model}
+Let $H(x)=Q_1y_1\cdots Q_ry_r F(x,y)$ be an open quantified formula with
+an ordinary bounded-fan-in Boolean circuit matrix, explicit nonempty
+blocks, indexed encoded size $M$, and free input $x$. Write $f(x)$ for
+its truth value, $C(f)$ for the minimum ordinary gate count. Constants
+are allowed. Let $d$ be a positive integer block horizon. Choose
+$g\ge1$ with $2g\ge d$.
+A forward cut is the boundary after a whole quantifier block.
+An exact residual $W_j$ is the truth function of the remaining suffix
+as a function of the already played variables.
+A checkpoint schedule is $0=t_0<\cdots<t_J=K$ with gaps at most $d$.
+A one-sided bank consists of causal ordinary Boolean circuits $I_{t_i}$
+on prefix variables satisfying
+\[
+ I_0=1,\qquad I_K\Longrightarrow\Phi,\qquad
+ I_{t_i}\Longrightarrow Q_{t_i+1}\cdots Q_{t_{i+1}}I_{t_{i+1}}.
+\]
+The last implication holds for every prefix assignment. Shared
+multioutput DAGs are allowed; referenced ordinary gates are counted.
+The exact residual chain uses the same cut sequence in reverse.
+\section{Forced plateau theorem}
+\begin{theorem}
+There is a uniformly constructible always-true game $U$ with
+$K=2+2g+2r$ blocks and encoded size $N'=\widetilde O(M+g)$
+such that every $d$-gap exact residual chain has an endpoint of gate
+complexity at least $C(f)$, and every valid $d$-gap one-sided bank
+contains an output cone of at least $C(f)$ ordinary gates.
+\end{theorem}
+\begin{proof}
+Set
+\[
+ U=\forall x\exists b
+  (\forall u_i\exists v_i)_{i=1}^{g}
+  (\forall a_j\exists e_j)_{j=1}^{r}:\Phi .
+\]
+Here each guard variable is a bit, while $a_j,e_j$ are the length
+of $y_j$. Select $y_j=a_j$ if the statement $Q_j=\forall$ agrees
+with $b=1$, and $y_j=e_j$ otherwise. The payoff is
+\[
+ \Phi=[F(x,y)=b]\land\bigwedge_{i=1}^g[u_i=v_i].
+\]
+For fixed $x,b$, unused variables in the dual pairs are dummy
+variables. Removing them recovers the original game if $b=1$,
+or its dual with complemented payoff if $b=0$.
+Thus the core is winning exactly when $b=f(x)$. The guards can be won
+by copying $u_i$ to $v_i$. The whole game is true and every winning
+strategy selects $b=f(x)$. Unlike vacuous padding, each guard equality
+is a real payoff constraint. One copy of $F$, a constant number of
+binary gates per selected input bit or guard, and explicit index
+renumbering give the asserted size bound.
+
+For every $j\in[2,2+2g]$, set the played guard bits to zero. Any pending
+guard response and all subsequent guard pairs can be satisfied.
+The exact residual consequently obeys
+\[
+ W_j(x,1,0,\ldots,0)=f(x).
+\]
+Every schedule hits this interval: avoiding it would require a gap at
+least $2g+2>d$ (if it contains the final cut, intersection is immediate).
+Restriction of the corresponding circuit proves the exact-chain bound.
+
+For the bank, backward induction on its local conditions shows that
+every admitted checkpoint history has a winning continuation. Forward
+composition yields a winning strategy from the root that visits only
+admitted histories at selected cuts. For every $x$, let the universal
+player choose $x$ and all guard moves zero. The answer bit is forced,
+as are all played existential guard responses. Therefore at every
+selected cut in the interval,
+\[
+ I_j(x,f(x),0,\ldots,0)=1,\qquad
+ I_j(x,1-f(x),0,\ldots,0)=0 .
+\]
+The first equality follows by the forward strategy; the second by
+backward soundness. Hence restriction of that output to $b=1$ and
+zero guards computes $f$. Sharing cannot reduce the number of gates
+in its cone below $C(f)$.
+\end{proof}
+
+\section{Worst-case equivalence}
+Let $R_r(M)$ be the worst minimum gate count for open quantified
+functions of size at most $M$ and at most $r$ blocks. Let $E_{k,d}(N)$
+be the worst minimum maximum endpoint gate count among exact
+$d$-gap chains on true closed games of size at most $N$ and at most
+$k$ blocks. Define $J_{k,d}(N)$ analogously for total shared one-sided
+bank gate count. At $g=\lceil d/2\rceil$ the theorem gives
+\[
+ R_r(M)\le
+ \min\{E_{2+2g+2r,d}(\widetilde O(M+g)),
+       J_{2+2g+2r,d}(\widetilde O(M+g))\}.
+\]
+Every exact residual is itself an open formula of size $O(N)$.
+Choosing all block cuts gives the reverse bounds
+\[
+ E_{k,d}(N)\le R_k(O(N))+O(1),\quad
+ J_{k,d}(N)\le(k+1)(R_k(O(N))+O(1)).
+\]
+Port and index encoding costs add at most polynomial logarithmic
+factors and explicit port lists. Thus for any fixed positive horizon
+the three assertions of a common polynomial exponent over all fixed
+depths are equivalent (constants may depend on fixed depth).
+This does not say that every individual instance has equal optimal
+representation costs.
+
+\begin{corollary}
+With arbitrary quantifier depth, either universal polynomial
+bounded-horizon admission property, even restricted to true games,
+is equivalent to $\mathrm{PSPACE}\subseteq\mathrm{P/poly}$.
+\end{corollary}
+\begin{proof}
+Every PSPACE language has polynomial-size open QBF templates, by
+the polynomial reduction to TQBF with the input left free. For
+precision, unroll the reduction into a circuit and evaluate its
+encoded QBF using a fixed paired universal/existential schedule;
+the unused member of a pair is selected by the encoded owner, and
+an ordinary polynomial-size interpreter evaluates the encoded matrix.
+Polynomial overhead suffices. Apply the forced plateau theorem.
+Conversely residual truth is a PSPACE language on the formula and
+prefix encoding. Polynomial nonuniform circuits for this language
+can be specialized to each formula. All its at most $N+1$ cuts
+can then be represented within a common polynomial bound.
+\end{proof}
+
+\section{Conditional acquisition and limits}
+\textbf{Marked assumption $P=NP$.} Fix an actual uniform deterministic
+SAT implementation of time $O(Q^p)$ before choosing the hardness or
+depth parameters. For fixed $d$, bounded bank admission guesses the
+complete bank and schedule, universally challenges a local interval
+and prefix, then checks its at most $d$ quantified blocks.
+Variable ownership and interval length can be routed with dummy
+blocks in a fixed alternating schedule. The number of quantifier
+blocks is $O(d)$ and the explicit matrix construction is polynomial
+in $N+B$, with $B$ the bank encoding budget.
+Paid fixed-depth Cook--Levin collapse yields time
+$(N+B)^{c(p,d)}$ for admission, including decoding and failed
+searches. If a common polynomial cap applies to all true
+arbitrary-depth games, testing bounded admission decides TQBF;
+false games cannot admit a valid bank. Hence $P=\mathrm{PSPACE}$.
+The converse follows from the corollary.
+\textbf{End assumption.}
+
+For a counting-hard $m$-bit function with $C(f)=\Omega(2^m/m)$,
+an explicit multiplexer truth-table source can have
+$N'=\Theta(2^m m)$ indexed bits at fixed horizon.
+The mandatory endpoint gate floor is therefore
+$\Omega(N'/\log^2 N')$, not superpolynomial in the encoded source.
+A canonical counting table may be computably chosen but its
+acquisition is not free. The theorem transfers any stronger
+independently established circuit bound without changing its
+original input-size accounting.
+
+The source transformation requires polynomial bit work, independent
+of any hard truth table evaluation. In the conditional serial
+implementation all SAT query sizes $Q_i$ and costs
+$\sum_i O((Q_i+1)^p)$ are charged. Conservative inclusive bounds
+are $S=O(N'+T+1)$ and $CM\le(T+1)(S+1)$ up to model constants.
+No sublinear scratch-space guarantee follows. The theorem does not
+exclude a root-decision-only algorithm that omits these certificates.
+It supplies neither the simultaneous FLMV or higher-QSAT resource
+crossing \cite{flmv,dvm}, nor the missing common exponent from
+$P=NP$. Semantic composition and restriction work with oracle
+gate variants; no relativization, natural-proofs or algebrization
+bypass is established \cite{aw,rr}. Neither ETH nor SETH is assumed.
+Related synthesis and strategy-extraction literature distinguishes
+root winning strategies from all-position game values
+\cite{syn,bcc}.
+
+\section{Reproducibility}
+The accompanying JavaScript checker exhaustively checks small
+one-free-bit games with one core bit and both owners, and seeded
+two-core-bit controls. It checks 224 games, 3712 exact plateau
+restrictions, 8704 allowed cut schedules and valid sparse banks,
+100608 forced projections and rejection of 8704 corrupted banks,
+with zero discrepancies. These are finite semantic tests, not
+asymptotic performance or acquisition benchmarks.
+\begin{thebibliography}{9}
+\bibitem{syn} S. Akshay et al., Proof Systems for QBF Synthesis:
+Extracting Skolem and Herbrand Functions, SAT 2026,
+\url{https://doi.org/10.4230/LIPIcs.SAT.2026.3}.
+\bibitem{bcc} O. Beyersdorff, I. Bonacina, L. Chew,
+Lower Bounds: From Circuits to QBF Proof Systems,
+\url{https://eccc.weizmann.ac.il/report/2015/133/}.
+\bibitem{flmv} L. Fortnow et al., Time-Space Lower Bounds for
+Satisfiability, JACM 2005, \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{dvm} S. Diehl and D. van Melkebeek, Time-Space Lower Bounds
+for the Polynomial-Time Hierarchy on Randomized Machines,
+\url{https://doi.org/10.1137/050642228}.
+\bibitem{aw} S. Aaronson and A. Wigderson, Algebrization,
+\url{https://eccc.weizmann.ac.il/report/2008/005/}.
+\bibitem{rr} A. Razborov and S. Rudich, Natural Proofs,
+\url{https://eccc.weizmann.ac.il/report/1994/010/}.
+\end{thebibliography}
+\end{document}
