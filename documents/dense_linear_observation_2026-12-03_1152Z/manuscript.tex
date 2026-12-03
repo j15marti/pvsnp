@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Dense Characteristic-Two Linear Observation Barriers for Circuit Hardness}
+\author{P versus NP Research Project}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a scoped robust circuit-hardness observation lower bound. With threshold $s$ and truth-table length $L=\Theta(s\log s)$, bounded-error randomized classifiers using only adaptive binary linear measurements require $s^{1-o(1)}$ reply bits, even with arbitrary local computation. This includes full characteristic-two multilinear extension evaluations when reply widths are charged. A separate deterministic degree-budget lemma permits nonlinear Boolean polynomial observations. These are restricted information-access results, not unrestricted SAT lower bounds or a resolution of P versus NP.
+\end{abstract}
+\section{Model and main result}
+Let $s$ be a sufficiently large integer, $L$ the least power of two at least $64s\log_2(s+2)$, and $d=\log_2 L$. Write $E_s$ for the truth tables of $d$-input Boolean circuits with at most $s$ arbitrary fan-in-two gates, constants, and unrestricted fan-out. The promise is $t\in E_s$ versus $\operatorname{dist}_H(t,E_s)>\lfloor L/4\rfloor$. The input table $t$ is hidden. An observation is any binary linear form of $t$. Masks may be adaptive and dense; computation and input-independent advice are unrestricted. No circuit describing the hidden input is provided.
+\begin{theorem}
+Every randomized promise classifier with error at most $1/3$ on every promised input has worst-case expected reply-bit count
+\[
+ \Omega\left(\frac{s}{d\log(s+2)\log\log(s+4)}\right)=s^{1-o(1)}.
+\]
+The conclusion holds for exact dense multilinear extension access over any characteristic-two finite field, when all reply bits are charged.
+\end{theorem}
+\begin{proof}
+Set $w=\lceil\log_2(s+d+2)\rceil$. Padding and encoding the gate types, operands and output gives $|E_s|\le 2^K$ for $K=s(4+2w)+w\le L/8$ for large $s$. By the binary entropy bound for Hamming balls, a uniform $L$-bit table $U$ fails the far promise with probability at most
+\[
+ \delta=2^{K-(1-H_2(1/4))L}=2^{-\Omega(L)}.
+\]
+Here $H_2(1/4)<7/8$.
+
+Choose a fixed monic irreducible polynomial $F$ of degree $m$ over $\mathbb F_2$. For independent uniform $a,b\in\mathbb F_{2^m}$, in a fixed binary basis put
+\[
+ t_i=\langle a,b^i\rangle,\qquad 0\le i<L,
+\]
+where $b^0=1$. This is the classical powering construction related to \cite{aghp}. For every nonzero mask $u$, averaging $(-1)^{\langle u,t\rangle}$ first over $a$ leaves the probability that $\sum_i u_i b^i=0$. The root bound for a nonzero polynomial gives bias at most $\epsilon=(L-1)2^{-m}$.
+
+Every seed table has a small ordinary circuit. Cantor and Kaltofen \cite{ck} multiply binary polynomials of degree below $m$ with $O(m\log m\log\log m)$ binary field operations. For reduction of a polynomial $z$ of degree at most $2m-2$ modulo fixed monic $F$, write $z=FQ+R$. Using the reversal $\operatorname{rev}_j(P)=X^jP(1/X)$, obtain
+\[
+ \operatorname{rev}_{2m-2}(z)\equiv
+ \operatorname{rev}_{m}(F)\operatorname{rev}_{m-2}(Q)
+ \pmod {X^{m-1}}.
+\]
+Hardwire the truncated inverse of the reversed modulus, whose constant term is one. One truncated multiplication determines $Q$ and another computes $FQ$; addition obtains $R$. Field multiplication consequently has the same gate bound. The $d$ address bits select successive multiplications by the hardwired constants $b^{2^j}$, using $O(m)$ selector gates per multiplication; a final inner product costs $O(m)$ gates. The total is at most $Cdm\log(m+2)\log\log(m+4)$ for an absolute $C$. For sufficiently small fixed $c>0$, choose
+\[
+ m=\left\lfloor \frac{cs}{d\log(s+2)\log\log(s+4)}\right\rfloor .
+\]
+All seed tables are in $E_s$ for large $s$, and $m\gg d$. This is a nonuniform existence construction, not an efficient discovery algorithm for hidden tables.
+
+For a fixed random tape, any adaptive decision tree with at most $q$ reply bits has at most $2^q$ leaves. At each consistent leaf the masks are fixed; its input set is an affine subspace of rank $r\le q$. Expanding its indicator as the average of the $2^r$ characters of independent constraints shows that its probability under the seed distribution differs from its uniform probability by at most $(1-2^{-r})\epsilon\le\epsilon$. Inconsistent leaves have zero probability. Thus the transcript total variation is at most $2^{q-1}\epsilon$, also after mixing independent random tapes.
+
+Take $q=m-d-4$. Total variation is less than $1/32$. A classifier with error $1/3$ would have hard-acceptance probability difference at least $(2/3)(1-\delta)-1/3>1/4$ for large $s$, a contradiction. If the maximum expected count on promised inputs were at most $q/12$, truncate after $q$ reply bits. By Markov, its error is at most $5/12$ on each promised input. Its hard-acceptance gap is at least $(7/12)(1-\delta)-5/12>1/8$, again a contradiction. Arbitrary nonpromised histories may be completed to a bounded tree.
+
+Finally, for a point $z$ over a characteristic-two field the multilinear extension equals
+\[
+ \widetilde t(z)=\sum_{i\in\{0,1\}^d}t_i
+ \prod_{j=1}^d\bigl(i_jz_j+(1-i_j)(1-z_j)\bigr).
+\]
+Each coordinate in a fixed binary basis is an $\mathbb F_2$-linear form of $t$. Simulate each field answer by those coordinate observations before selecting the next query. Charge the entire bit width. This proves the extension claim.
+\end{proof}
+\section{Deterministic nonlinear degree budget}
+\begin{lemma}
+An exact deterministic classifier of $E_s$, using Boolean polynomial replies over $\mathbb F_2$, has total reply-polynomial degree at least $L-K$ along its all-zero input transcript. For the robust promise above the lower bound is $L-K-H_2(1/4)L$.
+\end{lemma}
+\begin{proof}
+On that transcript the reply polynomials $f_i$ are fixed. Form the indicator $P(t)=\prod_i(1+f_i(t)+f_i(0))$. This is nonzero at zero, and its multilinear reduction has degree at most the sum of their degrees. A nonzero multilinear polynomial of degree $r$ on $L$ Boolean inputs has support at least $2^{L-r}$. Induct on $L$ by writing $p=p_0+x_Lp_1$: if $p_1$ is nonzero, each nonzero assignment of $p_1$ gives one supported child; otherwise duplicate the support of $p_0$. All supported tables follow the same path. For exact classification they must lie in $E_s$; for robust promise none can be far, so there are at most $2^{K+H_2(1/4)L}$ of them. Compare counts. A sum of degrees at least $L$ already suffices.
+\end{proof}
+\section{Scope and open contraction}
+With $s=n^{2h}$ for a fixed hardness parameter $h$, the randomized reply-bit floor is $n^{2h-o(1)}$. This excludes a universal robust unknown-table classifier at budget $n^{h+C(p)+o(1)}$ for fixed $h>C(p)$, regardless of its local computation. It does not lower-bound the computation of a specified canonical hard table or an algorithm given its source description. Odd-characteristic extension replies, nonlinear nondeterministic oracle macros, and uncharged arbitrary-width replies are not covered. In particular this is not a formal algebrization barrier in the asymmetric sense.
+
+In the marked ordinary $P=NP$ thought experiment, fix a SAT exponent $p$ before $h$ and PH depth $k$. Explicit MCSP belongs to NP, but a polynomial algorithm in $L$ is consistent with the bound. The unresolved implication is a source-sensitive ordinary SAT-code contraction of the matched hardness-$2h$ evaluator to $n^{h+O_p(1)}$, or a uniform common-exponent QSAT compiler with simultaneous sublinear space. Charge all acquisition, failure, source expansion, query construction, bit arithmetic, routing, decoding and same-run space/CM. The established time-space bounds \cite{flmv,dvm} cannot be applied to this observation bound as though it were an ordinary machine upper bound. Actual unrestricted forbidden-region entry: none. No ETH, SETH or cryptographic assumptions are made. P versus NP remains open.
+
+Finite controls, not asymptotic tests: 87376 reciprocal reductions, 74 irreducibility checks, 1020 small-bias mask comparisons, 2000 adaptive parity trees and 24800 leaf comparisons, 1000 dense extension controls, zero discrepancies. See \url{https://github.com/j15marti/pnp/commit/76c929df08332ca59a151ba63eb7f9c7c2baa8a3}. Independent review and bibliographic priority are not claimed.
+\begin{thebibliography}{9}
+\bibitem{aghp} N. Alon, O. Goldreich, J. H{\aa}stad, R. Peralta. Simple constructions of almost $k$-wise independent random variables. Random Structures \& Algorithms 3 (1992), 289--304. \url{https://doi.org/10.1002/rsa.3240030308}.
+\bibitem{ck} D. Cantor, E. Kaltofen. On fast multiplication of polynomials over arbitrary algebras. Acta Informatica 28 (1991), 693--701. \url{https://kaltofen.math.ncsu.edu/bibliography/91/CaKa91.pdf}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek, A. Viglas. Time-space lower bounds for satisfiability. JACM 52 (2005), 835--865. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{dvm} S. Diehl, D. van Melkebeek. Time-space lower bounds for the polynomial-time hierarchy on randomized machines. SIAM J. Comput. 36 (2007), 563--594. \url{https://doi.org/10.1137/050642228}.
+\end{thebibliography}
+\end{document}
