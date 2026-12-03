@@ -5,6 +5,12 @@
 This project studies resource-based separation arguments and constructive algorithms through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation. The constructive route seeks a uniform polynomial algorithm for an NP-complete source. The separation route asks whether a hypothetical polynomial SAT solver would force a quantitatively stronger computation that violates a matched lower bound.
 
 
+## Dense characteristic-two linear observation barrier (3 December 2026, 11:52 UTC)
+
+[Scoped LaTeX proof](documents/dense_linear_observation_2026-12-03_1152Z/manuscript.tex) · [Research report](https://github.com/j15marti/pnp/commit/bd900ff395525dd0b38d064915fed7a9f68a5e31) · [Executed checker](https://github.com/j15marti/pnp/commit/76c929df08332ca59a151ba63eb7f9c7c2baa8a3)
+
+**DLO-1 (proved with scope, independent review pending).** For L=Theta(s log s), robust circuit-hardness classification of a hidden truth table (size <=s versus Hamming distance >L/4 from all such circuits) requires s^(1-o(1)) worst-case expected adaptive binary linear reply bits. An explicit small-bias powering distribution is supported on size-s circuits by unconditional fast binary polynomial multiplication; affine transcript probabilities are controlled even under dense adaptive parity queries. Full characteristic-two multilinear-extension replies are covered when their bit widths are charged. A deterministic nonlinear degree-budget lemma is also proved. This does not cover source-aware evaluators, odd-characteristic replies or nested nonlinear SAT oracle macros. No unrestricted FLMV/QSAT entry or P versus NP resolution. Finite controls: 87,376 reciprocal reductions, 74 irreducibility checks, 1,020 bias masks, 2,000 adaptive trees (24,800 leaves), 1,000 dense extension controls, zero discrepancies. Source-only LaTeX.
+
 ## Padded-oracle barrier to common-exponent admission (3 December 2026, 08:00 UTC)
 
 [Scoped LaTeX proof](documents/padded_oracle_barrier_2026-12-03_0800Z/manuscript.tex) · [Research report](https://github.com/j15marti/pnp/commit/ef8d6427aeb55a76bd37482d2c8c9998a333822b) · [Registry](https://github.com/j15marti/pnp/commit/acca08bc198693f2e4df23471faaebb7c78d45aa) · [Exact finite checker](https://github.com/j15marti/pnp/commit/3746df125375d1ef396bd00a2723d6e3c9412134)
