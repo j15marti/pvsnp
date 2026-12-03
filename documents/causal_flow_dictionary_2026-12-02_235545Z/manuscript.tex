@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Causal-flow dictionary synthesis and a weighted defect squeeze}
+\author{Nonrelativizing Proof Synthesis research track}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Scoped mathematical note; independent review pending. No resolution of P versus NP is claimed.
+
+\section{Exact synthesis on an admitted dictionary}
+Let $Q_1z_1\cdots Q_nz_n F(z)$ be a prenex quantified CNF with $q$ clauses. Fix an explicitly encoded dictionary of $R$ affine flats $S_i\subseteq\mathbb F_2^n$. Write
+\[
+W(z)=\sum_i a_i\mathbf1_{S_i}(z),\quad
+M_j(v)=\sum_s W(v,s),\quad l_i=|S_i|.
+\]
+The coefficients $a_i$ are rational. For each universal move $j$, let $D_j(v)=M_j(v0)-M_j(v1)$; for each clause $C$, let $B_C=W\mathbf1_{C=0}$. Let $D$ be the linear map from the coefficient vector to the concatenated vectors $D_j,B_C$.
+
+\begin{theorem}
+One can decide in deterministic polynomial bit time whether the supplied dictionary admits a normalized exact causal flow, and recover rational coefficients when it does. No SAT calls are needed.
+\end{theorem}
+\begin{proof}
+Form the integer Gram matrix $G=D^\top D$. For each flat, every prefix marginal is either zero or $2^{s-\operatorname{rank} B}$ times one affine indicator, by eliminating the $s$ suffix coordinates with coefficient matrix $B$. Fixing the next bit gives at most two weighted indicators in a balance difference. A falsified clause specifies one affine flat, or the empty set. Hence each Gram entry is a sum of products of powers of two and exact affine intersection cardinalities; these are obtained by binary Gaussian elimination. The entire matrix requires $O((n+q)(R+1)^2)$ rank computations. Its entries have $O(n+\log(n+q+1))$ bits, for example using the loose bound $4(n+q+1)2^{3n}$.
+
+Over the rationals $\ker G=\ker D$. The linear equations
+\[
+Ga=0,\qquad l^\top a=1
+\]
+are feasible exactly when $\operatorname{rank}([G;l^\top])>\operatorname{rank}(G)$. Rational elimination finds a solution or rejects the dictionary. A nonsingular minor and Cramer's rule give numerator and denominator bit lengths $O(R(n+\log(n+q+R+1)))$ per coefficient.
+
+For soundness, start at nonzero root mass. At an existential move some child has nonzero marginal because the parent is the sum of its children. At a universal move both children have half the parent mass. At a terminal history nonzero mass implies every clause is true. Conversely a winning deterministic strategy has a normalized flow assigning mass $2^{-u}$ to each of its $2^u$ plays, where $u$ is the number of universal bits. Point flats represent it, possibly exponentially. Failure on a particular dictionary does not imply falsity.
+\end{proof}
+
+For any positive integer weights constant on defect blocks, with explicitly encoded polynomial bit lengths, the weighted Gram matrix is also computable by this method. If $l\ne0$ and exact admission fails, $l\in\operatorname{im}G$. Solve $Gv=l$. Then $l^\top v>0$ and the minimum of $a^\top Ga$ subject to $l^\top a=1$ is $1/(l^\top v)$, attained at $v/(l^\top v)$. Indeed, expanding the quadratic form of the difference from this vector proves optimality. This removes coefficient discovery for a given dictionary, not dictionary discovery.
+
+\section{A weighted causal Lipschitz bound}
+Let $u,e$ count total universal and existential bits and $u_j,e_j$ count such bits strictly before universal move $j$. Define the unnormalized energy
+\[
+E(W)=2^{2u+e}\sum_C\|B_C\|_2^2+
+\sum_{j:Q_j=\forall}2^{2u_j+e_j}\|D_j\|_2^2.
+\]
+\begin{theorem}
+If the quantified game is false, $|M_0|^2\le (u+1)E(W)$ for every signed rational flow. In particular, $M_0=1$ and $E(W)<1/(u+1)$ imply truth.
+\end{theorem}
+\begin{proof}
+Fix a deterministic winning universal counterstrategy and let $A_j$ be the sum of $M_j$ over compatible prefixes of length $j$. There are exactly $2^{e_j}$ compatible prefixes before universal move $j$. At an existential move $A_j=A_{j-1}$. At a universal move
+\[
+2A_j=A_{j-1}+\sum_v s(v)D_j(v),
+\]
+where $s(v)=1$ for chosen bit zero and $-1$ otherwise. Telescoping yields
+\[
+M_0=2^u A_n-\sum_{j:Q_j=\forall}2^{u_j}\sum_v s(v)D_j(v).
+\]
+All compatible leaves falsify the matrix. Thus
+\[
+|A_n|\le \sqrt{2^e\sum_C\|B_C\|_2^2},\qquad
+|\sum_v s(v)D_j(v)|\le 2^{e_j/2}\|D_j\|_2.
+\]
+The triangle inequality and Cauchy--Schwarz on the $u+1$ terms prove the claim. No positivity assumption is used.
+\end{proof}
+
+\paragraph{Sharp single-boundary control.}
+For the false game $\forall z_1\cdots z_u\ (z_1\lor\cdots\lor z_u)$, take
+\[
+W=2^{-u}(1-\mathbf1_{z=0^u}+\mathbf1_{z=0^{u-1}1}).
+\]
+This three-flat bank has root mass one, nonnegative mass and exact winning support. All balance defects vanish except the last boundary at prefix $0^{u-1}$, where the defect is $-2^{1-u}$. Its unweighted squared error is $2^{2-2u}$ while its weighted energy is one. This attains the final-boundary coefficient in the triangle inequality, not necessarily the aggregate $u+1$ factor. An inverse-polynomial absolute tolerance on unweighted balance is therefore unsound, even for polynomial-size explicit inputs and banks.
+
+\section{Charged accounting and the remaining implication}
+Let $N$ be original QBF encoding length, $L$ dictionary length, $K=N+L+1$. The above compiler costs $K^{O(1)}$ bit operations with a fixed exponent independent of the number of blocks. Let $A$ charge all acquisition, failed paths, routing, communication and additional verification and decoding. The same serial implementation has $T\le A+K^{O(1)}$, $S=O(N+T+1)$ as a conservative cap, and $CM\le(T+1)(S+1)$ with consistent resident-bit convention. No sublinear space bound follows. Ordinary multitape time-to-circuit simulation has quasilinear overhead. No free oracle calls are used for a fixed dictionary.
+
+\paragraph{Marked contradiction argument.}
+Assume ordinary $P=NP$, fixing one deterministic ordinary SAT algorithm of arbitrary finite exponent $p$ before choosing hardness $h$ or PH depth $k$. A bounded dictionary can be searched for via an NP verifier and paid SAT/prefix queries, but existence is not guaranteed. Cai and Watanabe give, for each fixed hardness parameter, a fixed-level PH language requiring circuits of that polynomial size, with evaluator complexity dependent on hardness \cite{cw}. Let $N_0$ denote the hard-family input length, distinct from the encoded QBF length. Encode the truth of $b=f(x)$ in a suffix of a game beginning $\forall x\exists b$ using fixed-depth PH representations of the two polarities. Charge the full source encoding even if its exponent depends on $h$. The nonzero marginal argument forces the projected mass of the wrong $b$ to vanish and the correct mass to equal $2^{-|x|}$. A globally valid projected bank of encoded length $J$ (including actual coefficients and projected equations) computes $f$ with $\widetilde O(J)$ ordinary gates, by parity checks and balanced signed integer sums after clearing denominators, charging the resulting coefficient bits in $J$. If the actual SAT algorithm forced $J\le N_0^{h+C(p)+o(1)}$ for the hardness-$2h$ family, choosing fixed $h>C(p)$ would contradict its $N_0^{2h}$ lower bound. That implication is not established. End marked assumption.
+
+\paragraph{Audit.}
+The deterministic higher-QSAT boundary $\tau_k+(k-1)\sigma_k<k$ follows under compatible all-input simultaneous bounds from the checkpoint simulation, diagonalization and local reductions of Diehl and van Melkebeek \cite{dvm}. FLMV excludes specified small-space SAT profiles \cite{flmv}. No actual unrestricted entry is established here. Explicit affine structure is exploited, but the abstract flow proof can relativize and no nonalgebrization or natural-proofs bypass follows. No ETH, SETH, their negations, or counting-oracle premise is used. The sequence-form literature \cite{seq} is related but scales with the explicit tree size.
+
+\paragraph{Finite checks.}
+A reproducible Node BigInt control enumerated 2,120 games of one to three bits, performed 4,240 dictionary rank comparisons and 3,180 false-game weighted-defect checks, plus 12 three-flat falsifiers, with zero discrepancies. Explicit enumeration is only a reference test; the implicit Gram compiler is proved analytically, not performance-benchmarked by this test.
+
+\begin{thebibliography}{9}
+\bibitem{cw} J.-Y. Cai and O. Watanabe, On proving circuit lower bounds against the polynomial-time hierarchy, \url{https://doi.org/10.1137/S0097539703422716}.
+\bibitem{dvm} S. Diehl and D. van Melkebeek, Time-space lower bounds for the polynomial-time hierarchy on randomized machines, \url{https://doi.org/10.4230/DagSemProc.06111.20}.
+\bibitem{flmv} L. Fortnow et al., Time-space lower bounds for satisfiability, \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{seq} B. von Stengel, Efficient computation of behavior strategies, \url{https://doi.org/10.1006/game.1996.0050}.
+\end{thebibliography}
+\end{document}
