@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{PMC-1: Local Prefix-Marginal Circuit Certificates and the Admission Frontier}
+\author{Nonrelativizing proof synthesis research track}
+\date{December 3, 2026 (UTC)}
+\begin{document}
+\maketitle
+\noindent Status: proved with scope; not a resolution of P versus NP. No ETH, SETH, or negation assumed. This is a circuit reformulation of causal-flow certificates and standard Skolem strategy verification, not a claim of bibliographic novelty.
+\section{Local certificate}
+Let $Q_1z_1\cdots Q_nz_n F(z)$ be an explicitly encoded QBF, with ordinary Boolean matrix $F$, encoding length $N$, and $u$ universal bits. A prefix circuit $M(j,v)$ accepts a binary index $j$ and an $n$-bit zero-padded prefix $v$ of length $j$, and outputs a signed integer in an explicitly charged fixed bit width $d$. Interpret all operations over the integers (widen additions before comparison). Require
+\[
+M(0,\epsilon)=2^u,\qquad
+M(j,v)=M(j+1,v0)+M(j+1,v1),
+\]
+\[
+Q_{j+1}=\forall\Rightarrow M(j+1,v0)=M(j+1,v1),\qquad
+M(n,z)\ne0\Rightarrow F(z)=1.
+\]
+The middle identities apply to all canonical prefixes with $j<n$. All invalid addresses are ignored.
+\begin{theorem}
+Such a circuit exists if and only if the QBF is true. Its correctness is equivalent to unsatisfiability of one explicitly constructed ordinary Boolean counterexample circuit, of size $\widetilde O(N+L)$ bits, where $L$ is the full circuit encoding including ports and output width. No conditional count, joint count, random tape, or width bound is required.
+\end{theorem}
+\begin{proof}
+A nonzero parent has a nonzero child, and a nonzero universal parent has two equal nonzero children. Thus choose a nonzero child at existential moves and follow either child at universal moves; winning support holds at every reachable terminal. Signs are immaterial. Conversely take a deterministic winning strategy. A compatible prefix has mass $2^{u-u_j}$, where $u_j$ is the number of universal moves through position $j$; all other prefixes have mass zero. This satisfies the identities. A finite truth-table circuit exists, possibly exponential. For verification, use one arbitrary prefix address, compute its two children using the original index, padding and move order, and evaluate three copies of the proposed circuit. Check root separately, parent equality with widened arithmetic, universal equality, and terminal implication, guarded by their applicable indices. A disjunction of these violations gives a SAT miter. Tseitin encoding uses a constant number of copies and near-linear indexed encoding overhead. All input and output ports are explicit. 
+\end{proof}
+\section{Size equivalence and global admission}
+A winning multioutput Skolem circuit $S$ has one output per existential bit, each depending only on preceding universal bits (enforce syntactically or via an explicit causal implementation). To form $M$, evaluate $S$ on zero-padded universal input, compare every already played existential bit to its corresponding output, and output the appropriate power of two or zero. Cost is polynomial in $N+|S|$ (one copy of $S$, polynomial-size index masks and output selection). Conversely recursively choose a nonzero child with two prefix-circuit evaluations at each existential position, giving a causal strategy circuit of size polynomial in $N+L$, by unrolling at most $n$ stages. Exact signed flows and integer prefix circuits therefore have the same polynomial-size admission question as general causal circuit strategies, once the latter are allowed. The conversion from a previously supplied affine or factored dictionary is polynomial when its individual conditional sums are efficiently evaluable; it does not require joint counts.
+\begin{theorem}
+There exists one polynomial bounding prefix-circuit certificate length for every true arbitrary-depth explicit QBF if and only if $\mathrm{PSPACE}\subseteq\mathrm{P/poly}$. In particular, under $P=NP$, this admission statement is equivalent to $P=\mathrm{PSPACE}$.
+\end{theorem}
+\begin{proof}
+If PSPACE has polynomial circuits, the residual QBF truth predicate has such circuits at all input lengths. For each fixed true formula, hardwire it into the evaluator; at each existential move test the zero child and choose it if true, else choose one. Residual formulas can be formed and padded in polynomial time, with a polynomial common length, and the entire procedure unrolls into polynomial-size causal circuits. Convert to prefix circuits.
+Conversely, for any language $A$ in PSPACE, the predicate $b=A(x)$ is in PSPACE. The usual polynomial-time alternating-machine to QBF simulation (AP=PSPACE) gives a polynomial-size open QBF template $H_m(x,b)$ with free input bits $x,b$, whose truth is precisely this predicate for $|x|=m$. The construction is symbolic in input bits: polynomially many alternating moves encode the time-bounded machine, with a Boolean circuit simulating a fixed sequence of choices; append existential gate variables for CNF if desired. Thus $\forall x\exists b\,H_m(x,b)$ is true and every winning strategy must select $b=A(x)$. By the assumed common admission bound, its prefix circuit is polynomial in $m$. In fact a single evaluation at prefix $(x,0)$ suffices: its mass is nonzero exactly when $A(x)=0$, since the preceding universal prefix has fixed nonzero mass and the losing child cannot have nonzero mass. This gives polynomial circuits for $A$. Finally universal admission implies QBF belongs to $\Sigma_2^P$ by guessing the circuit and universally checking the local miter. Under $P=NP$ this collapses to P. The reverse follows from $P=\mathrm{PSPACE}$ and the first direction.
+\end{proof}
+\section{Marked conditional solver construction}
+Assume ordinary $P=NP$, fixing an actual SAT solver with time $O(Q^p)$, finite $p$, before choosing hierarchy depth $k$ or hardness $h$. For a true two-block $\forall x\exists y\,F$ with CNF matrix, repeatedly test the residual CNF with the next existential bit fixed to zero. Each of at most $n$ SAT calls has size $\widetilde O(N)$, including input assignment and prefix units. A uniform strategy evaluator therefore takes $\widetilde O(N^{p+1})$ time on a bit model where the SAT bound applies and the explicit encoding is generated in near-linear time per call. Convert the entire computation to an ordinary circuit with polynomial overhead (e.g. cubic conservative multitape bound after any necessary charged model translation). This proves polynomial-size admission for this two-block case, independent of the number of free universal bits. For each fixed depth $k$, the same argument using the collapsed residual QSAT predicates proves polynomial admission, but the exponent can depend on $k$.
+For supplied candidate $M$ the one-miter verifier costs one paid SAT decision on size $\widetilde O(N+L)$. To acquire a circuit of length at most unary $B$, use the two-block bounded predicate $\exists M\forall a:\neg\mathrm{Bad}(M,a)$. Under the assumption, explicitly compile two successive paid SAT reductions and prefix search. For $K=N+B+2$, a conservative bit-model time is $K^{O(p^2)}$, with the fixed verifier/reduction constants included and all failed attempts and routing charged separately. No universal $B$ follows.
+\section{Hardness and resource audit}
+For $A\in\Sigma_2^P$ with predicate $\exists a\forall c\,V(x,a,c)$, the forced-output game can be written $\forall x\exists b,a\forall c,a'\exists c': (b\Rightarrow V(x,a,c))\land(\neg b\Rightarrow\neg V(x,a',c'))$. Final existential Tseitin bits preserve order. This true four-block family forces $b=A(x)$, so a prefix circuit of length $L$ gives an ordinary circuit for $A$ with $O(L+m)$ gates by one evaluation and a nonzero test, not a recursive strategy rollout. Cai--Watanabe construct fixed-hardness $\Sigma_2^P$ languages but their evaluator exponent depends on hardness. If a matched canonical parent has circuit exponent $2h$, then $L\le m^{h+C(p)+o(1)}$ would contradict that bound for fixed $h>C(p)$. The source length $N_h(m)$, construction and hardwiring must be charged; this inequality is not implied by polynomial admission in $N_h$.
+For the actual serial execution, $T=A+U+\sum_i T_{\mathrm{SAT}}(Q_i)$ (acquisition and failed work $A$, local work $U$), $S=O(N+T+1)$, $CM\le(T+1)(S+1)$. No small-space guarantee. DvM equations (3)--(4), Lemma 5, Theorem 7 imply the excluded fixed-$k$ deterministic region $\tau_k+(k-1)\sigma_k<k$ in the compatible model with strict slack. The current bounds do not enter it. FLMV similarly does not exclude every fixed polynomial exponent. The semantic proof is not a demonstrated nonrelativizing or nonalgebrizing separation; no natural-proofs property against unrestricted circuits is proved.
+\section{First open implication}
+Derive from the fixed actual SAT code a globally valid parent-family certificate with hardness-independent additive gate overhead (including source expansion), or simultaneous all-input QSAT caps entering the established region. Universal arbitrary-depth admission under $P=NP$ would require the stronger collapse $P=\mathrm{PSPACE}$; this is neither proved nor contradicted here. Do not conflate fixed depth with variable depth. No objective switch.
+\begin{thebibliography}{9}
+\bibitem{cadet} Rabe et al., CADET certifying 2QBF solver, \url{https://github.com/MarkusRabe/cadet}.
+\bibitem{cw} Cai and Watanabe, On Proving Circuit Lower Bounds Against the Polynomial-Time Hierarchy, \url{https://doi.org/10.1137/S0097539703422716}.
+\bibitem{dvm} Diehl and van Melkebeek, Time-Space Lower Bounds for the Polynomial-Time Hierarchy on Randomized Machines, \url{https://doi.org/10.4230/DagSemProc.06111.20}.
+\bibitem{aw} Aaronson and Wigderson, Algebrization, \url{https://eccc.weizmann.ac.il/report/2008/005/}.
+\end{thebibliography}
+\end{document}
