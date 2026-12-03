@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Pclass}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\QSAT}{\mathsf{QSAT}}
+\newcommand{\DTIME}{\mathsf{DTIME}}
+\title{A Padded-Oracle Barrier to Common-Exponent Quantified Satisfiability}
+\author{Nonrelativizing Proof Synthesis Research Note (POB-1)}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a single Boolean oracle \(A\) for which \(\Pclass^A=\NP^A\), while, for every fixed even \(k\ge6\), existential-first \(k\)-block quantified satisfiability with oracle-circuit matrices has no deterministic oracle-time bound \(O(N^c)\) for \(c<2^{k/2-2}\). The proof uses a length-decreasing padded acceptance oracle, transcript expansion, and the published depth hierarchy theorem of Rossman, Servedio, and Tan. A corollary excludes a common exponent for local Boolean invariant certificates in this relativized setting. The result is an oracle-model obstruction, not a separation of ordinary \(\Pclass\) and \(\NP\).
+\end{abstract}
+\section{Model and result}
+Use binary oracle Turing machines with initially blank query tape, full query writing charged, one-bit unit-cost oracle replies, no input-dependent advice, and no restriction on workspace. The source \(\QSAT_k^A\) has at most \(k\) alternating Boolean quantifier blocks beginning existentially, and an explicitly indexed Boolean circuit matrix with ordinary gates and oracle gates whose input wires are all encoded. \(N\) denotes the complete indexed input bit length. The superscript indicates access to the same oracle during decision. No claim concerns ordinary CNF sources without oracle gates.
+\begin{theorem}
+There exists one oracle \(A\) with \(\Pclass^A=\NP^A\) such that for every fixed even \(k\ge6\) and every real \(0\le c<2^{k/2-2}\),
+\[
+ \QSAT_k^A\notin \DTIME^A(O(N^c)).
+\]
+In particular, there is no common polynomial exponent across fixed hierarchy depths, even with distinct machines and constants for each depth.
+\end{theorem}
+\section{Length-decreasing collapse}
+For an arbitrary raw Boolean table \(B:\{0,1\}^*\to\{0,1\}\), let \(A_B(0x)=B(x)\). Valid tag-one queries encode a binary-branching nondeterministic oracle machine \(M\), input \(x\), unary time limit \(t\), and padding, with total length \(L\ge\max(4,t^2)\) and \(t<L\). Their value is bounded acceptance of \(M^{A_B}(x)\) within \(t\) charged steps; malformed queries have value zero. Each internal query has length at most \(t\le\sqrt L<L\), because the query tape begins blank. This recursively defines the oracle by length. Every fixed \(\NP^{A_B}\) machine with a polynomial time bound is simulated by writing one padded query of polynomial length \(O(t^2+|x|+|M|+1)\). Hence \(\Pclass^{A_B}=\NP^{A_B}\) for every \(B\). In particular the usual fixed verifier of oracle-circuit SAT yields a fixed polynomial oracle-SAT exponent, independently of \(B\) and of the later hierarchy depth.
+\section{Transcript expansion}
+\begin{lemma}
+Freeze every raw bit outside addresses of length \(n\). Let a deterministic computation on a fixed input have a charged time cap \(n^a\), where \(a>0\) is fixed. If \(r\) is a nonnegative integer satisfying \(a/2^r<1\), its output, as a function of the fresh raw bits, has an unbounded-fan-in AND/OR circuit of depth at most \(2+2r\) and size \(\exp(n^{O(a+1)})\). Negations are only at inputs.
+\end{lemma}
+\begin{proof}
+A raw query is a literal or constant. Queries shorter than \(n+1\) depend on no fresh variable: for tag one this follows by length induction. Enumerate the accepting transcripts of a bounded computation, including nondeterministic choices (if any) and hypothesized oracle replies. A fixed transcript determines concrete query strings. Acceptance is the disjunction of the conjunctions that demand the consistency of each claimed reply with its oracle value. For \(t\) steps there are \(2^{O(t)}\) transcripts with \(O(t)\) replies each. The deterministic top machine has the same expansion with no nondeterministic choices.
+The first query length is at most \(n^a\). Each tag-one expansion replaces its queries by queries of at most the square root of its length. After \(r\) such expansions all remaining query lengths are at most \(n^{a/2^r}<n\). Each transcript expansion adds at most two AND/OR layers; negated subcircuits are dualized by De Morgan without increasing depth. The recursion has a fixed number of levels, each of size at most \(2^{O(n^a)}\) times a polynomial factor. Multiplication over levels proves the size bound. This is a proof-only expansion, not an efficient simulation.
+\end{proof}
+\section{Succinct oracle games and diagonalization}
+Fix even \(k\ge6\) and \(c<2^{k/2-2}\), and put \(r=k/2-2\). Choose \(a\) strictly between \(c\) and \(2^r\). By Theorem 1 and Section 6 of \cite{rst}, for arbitrarily large numbers \(M_0\) of leaves there is a depth-regular read-once alternating formula of depth \(k\), with fan-ins \(f_1,\ldots,f_k\) and \(M_0=\prod_i f_i\), that cannot be computed exactly by depth-\((k-1)\) circuits of size at most \(2^{M_0^{1/(6(k-1))}}\). Since \(k\) is even, its top is OR and its bottom is AND.
+Set
+\[
+ n=\sum_{i=1}^k\lceil\log_2 f_i\rceil,\qquad
+ 2^{n-k}<M_0\le 2^n.
+\]
+Quantify binary address segments \(u_1,\ldots,u_k\) of these lengths with the corresponding existential/universal alternation. The matrix queries \(A_B(0u_1\cdots u_k)\) if every index is valid. If the first invalid index is \(i\), the matrix returns zero for an existential block and one for a universal block, irrespective of later indices. These neutral values ensure by induction that padded index domains do not alter the game value. Valid tuples address independent raw bits. Binary comparisons against fixed fan-ins and the priority guard have \(O_k(n)\) gates and ports, so the complete indexed source length is \(N=O_k(n\log(n+2))\).
+For a deterministic candidate with clock \(C N^c\), its time on this instance is at most \(n^a\) for sufficiently large \(n\), since \(c<a\). Fix the unused addresses in the fresh slice to zero, and all other raw bits to any constants consistent with earlier stages. By the lemma its answer is a depth-\((k-2)\) circuit of size \(\exp(n^{O(a+1)})\). This is less than
+\[
+ 2^{M_0^{1/(6(k-1))}}=\exp(2^{\Omega_k(n)})
+\]
+for sufficiently large \(n\). A fresh raw assignment exists on which the candidate is wrong.
+Enumerate all tuples of even \(k\ge6\), nonnegative rational \(c<2^{k/2-2}\), deterministic machine, and positive integer clock multiplier \(C\), repeating every tuple infinitely often. At each stage pick a sufficiently large fresh \(n\) beyond all previously frozen raw lengths. Freeze the disagreeing assignment and every other unassigned raw bit through \(\max(n,\lceil n^a\rceil+1)\), using zero outside the selected slice. Strict query-length descent ensures that later stages cannot affect earlier computations or target values. The resulting single \(B\) defeats every clocked machine infinitely often. If a decider had an eventual bound with any real exponent below threshold, a rational larger exponent below threshold and a sufficiently large clock multiplier would give a defeated clocked machine that agrees with it eventually. Contradiction. The collapse argument holds for the final \(A=A_B\).
+\section{Boolean invariant admission}
+For a quantified game and proposed truth value, a Boolean invariant circuit on prefixes admits the root, at least one child at moves of the claimed winning player, both children at opponent moves, and only correct terminals. Backward induction proves soundness; the winning strategy tree proves unrestricted completeness. Allow oracle gates with all input wires explicitly charged. A local violation can be guessed and verified in polynomial oracle time. Thus the one fixed bounded-admission language, with a unary certificate budget \(B\), is in \(\Sigma_2^{\Pclass,A}=\Pclass^A\). Let \(e\ge1\) be one conservative fixed polynomial time exponent for that language, independent of \(k\).
+\begin{corollary}
+If at fixed \(k\) every instance has a correct-polarity invariant of encoded length \(O_k(N^{\beta_k})\), then
+\[
+ e\max(1,\beta_k)\ \ge\ 2^{k/2-2}
+\]
+for even \(k\ge6\). In particular no common finite \(\beta_k\) bound holds across fixed depths for this oracle.
+\end{corollary}
+\begin{proof}
+Test both polarities at successive budgets \(1,2,4,\ldots\). Only the correct polarity can be admitted. The first successful budget is at most twice the minimum length. All rejected budgets are charged; the geometric series gives time \(O((N+B_{\min}+2)^{e+o(1)})\). A strict inequality opposite to the claimed bound would imply a forbidden oracle-time cap at an exponent strictly below the theorem's threshold.
+\end{proof}
+Each fixed level still has polynomial-size certificates: the oracle PH collapses to \(\Pclass^A\), so the residual truth predicate at that fixed level has polynomial-size oracle circuits obtained by simulating its fixed polynomial-time oracle machine; a circuit labels a prefix according to residual truth. The exponent can depend on the level.
+\section{Scope, dependencies and first open implication}
+This separates qualitative from common-exponent quantitative collapse in a relativized model. Ko's qualitative oracle hierarchy results \cite{ko} provide background, not a premise. The depth theorem \cite{rst} is the load-bearing external result. Our construction is not a lower bound against ordinary circuits or ordinary QSAT, nor a bound against nonuniform oracle circuits. It grants the opaque oracle's response at unit cost, explicitly as part of the oracle model. Neither physical time, space, cumulative memory nor gate cost of that response is inferred. No actual ordinary FLMV or higher-QSAT forbidden-region entry follows. The square-root-space theorem \cite{williams} is a space inclusion, not a simultaneous time guarantee. No assumption of ETH or SETH or their negations is made. The proof does not establish an algebrization bypass \cite{aw}, because low-degree-extension queries are not covered, and no unrestricted natural-proofs property is asserted. The indispensable open implication is an ordinary-source or SAT-code-dependent common admission bound that fails to relativize to this padded decoder, with all acquisition and simultaneous resources charged. Independent review and bibliographic priority assessment are pending.
+\paragraph{Finite controls.} The companion exact checker compares neutral-guard games (12,940 cases), adaptive/nondeterministic transcript expansions (17,280 evaluations), 1,080 depth inequalities and 2,032 exponent inequalities, with no discrepancies. These are finite semantic checks, not an experimental proof of the asymptotic oracle separation.
+\begin{thebibliography}{9}
+\bibitem{rst} B. Rossman, R. Servedio, and L.-Y. Tan, An Average-Case Depth Hierarchy Theorem for Boolean Circuits, FOCS 2015. \url{https://arxiv.org/abs/1504.03398}.
+\bibitem{ko} K.-I. Ko, Relativized Polynomial Time Hierarchies Having Exactly K Levels, SIAM J. Comput. 1989. \url{https://doi.org/10.1137/0218027}.
+\bibitem{williams} R. Williams, Simulating Time with Square-Root Space, STOC 2025. \url{https://doi.org/10.1145/3717823.3718225}.
+\bibitem{aw} S. Aaronson and A. Wigderson, Algebrization: A New Barrier in Complexity Theory, ECCC TR08-005. \url{https://eccc.weizmann.ac.il/report/2008/005/}.
+\end{thebibliography}
+\end{document}
