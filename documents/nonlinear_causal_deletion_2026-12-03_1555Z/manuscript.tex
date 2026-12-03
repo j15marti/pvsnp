@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\title{Contextual Deletion of Nonlinear Boolean Modules\\by Causal Derivatives}
+\author{P versus NP research program: Proof Synthesis}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize contextual redundancy of a quantified module whose private existential variables enter linearly with fixed binary columns, but whose right-hand side is an arbitrary vector-valued Boolean function. The criterion is equivalent to a latest-release condition on algebraic normal form coefficients. Explicit sparse normal forms yield an unconditional algorithm, and arbitrary Boolean circuits admit a single SAT test of near-linear encoded size. These results do not establish universal quantified contraction, a simultaneous unrestricted time-space improvement, or a separation of P from NP.
+\end{abstract}
+\section{Definitions}
+Fix a quantified prefix on core variables $X$, private existential variables $Y$, and private universal variables $Z$. The arbitrary Boolean core matrix $H(X)$ does not reference private variables. The module is
+\[
+  \sum_{y\in Y} a_y y=f(X,Z),\qquad a_y\in\F^r,
+\]
+where the sum is in $\F^r$ and $f$ does not reference $Y$. A module is contextually deletable if for every $H$ the truth of the interleaved game with the conjunction of $H$ and the module equals that of $H$ with private variables removed. Number positions from one. Set
+\[
+ V_t=\operatorname{span}\{a_y:\operatorname{pos}(y)>t\}.
+\]
+For each universal $v$ set $\rho(v)=\operatorname{pos}(v)$. For each core existential $v$ let $\rho(v)$ be the position of its last preceding core universal, or zero if none. Write $w$ for a complete assignment of $X\cup Z$ and $e_v$ for its unit vector.
+\begin{theorem}[NCD-1]
+Contextual deletion holds if and only if
+\[
+ \begin{split}
+ f(w)&\in V_0\quad\text{for every }w,\\
+ f(w)+f(w+e_v)&\in V_{\rho(v)}
+ \quad\text{for every }w,v\in X\cup Z .
+ \end{split}
+\]
+Here the second line quantifies over assignments $w$ and variables $v$ separately.
+\end{theorem}
+\begin{proof}
+For necessity, pin every core existential to any specified constant. The resulting core is true, so every universal assignment extends to a winning play of the module. This implies the first condition. For a universal $v$, compare two universal assignments differing only in $v$ under the same pinned context and the same winning policy. The earlier private responses coincide. Subtracting the equations proves the second condition for universal $v$.
+For a core existential $v$ with release zero the second condition follows from the first. Otherwise let $u$ be its last preceding core universal. Fix $w$, and put $q=w+e_u$. One true core pins all existential values as in $w$; comparing $w,q$ gives $f(w)+f(q)\in V_{\operatorname{pos}(u)}$. Another true core pins the other existential values and requires $v$ to equal its value in $w$ when $u=q_u$, and its opposite otherwise. Comparing $w+e_v,q$ gives $f(w+e_v)+f(q)\in V_{\operatorname{pos}(u)}$. Adding gives the required derivative. Each comparison uses one policy within its own context; policies across contexts need not agree.
+
+For sufficiency, fix any winning core strategy as functions of preceding core universal bits only. Order all nonprivate-existential variables by their releases, breaking ties arbitrarily. Starting with the all-zero assignment, successively set each variable to its actual value. The change of $f$ is either zero or a derivative in $V_{\rho(v)}$, and is determined at the indicated release. The constant $f(0)$ lies in $V_0$. Fix linear right inverses from each suffix span to its private column coordinates. Distribute the initial value and the successive changes by these right inverses among strictly later private existential variables, adding their contributions. Every move is causal; the resulting sum telescopes to $f(w)$. Thus every winning core strategy lifts. In the other direction, a winning strategy for the conjunction projects to the core by fixing private universal bits to zero and simulating the private existential choices internally. The deletion algorithm itself need not synthesize any strategy.
+\end{proof}
+\section{Sparse algebraic normal form}
+\begin{corollary}
+For the canonical multilinear representation $f(w)=\sum_S c_S\prod_{v\in S}w_v$, contextual deletion holds exactly when
+\[
+ c_S\in V_{\max_{v\in S}\rho(v)}
+\]
+for every coefficient, with the empty-set maximum defined as zero.
+\end{corollary}
+\begin{proof}
+If a vector-valued function takes values in a subspace then all its multilinear coefficients lie there, by binary Mobius inversion. The derivative in variable $v$ has coefficients $c_S$ for $v\in S$. Nested suffix spans imply the stated condition, and the base condition supplies the constant coefficient. Conversely, each monomial contribution is available by its latest release and lies in the corresponding span; distribute it as in the preceding proof.
+\end{proof}
+For explicitly supplied canonical sparse normal form, no degree cap is necessary. Reverse scanning private columns and terms grouped by release gives time $\widetilde O(N+(m+L)r^2)$, where $N$ is complete indexed dense encoding length, $m$ is the number of variables and $L$ the number of terms. A straightforward materialized implementation has peak space $O(N+r^2+\log N)$ and cumulative memory at most $(T+1)(S+1)$ on the same execution. Duplicate terms require prior XOR aggregation. The basis phase alone on a verified release-ordered stream has $O(r^2+\log N)$ scratch, not including the cost of supplying and verifying that stream.
+\section{Circuit input: a single SAT miter}
+A failing condition has a witness consisting of an assignment, a variable selector (or a special base selector), and a dual vector $\lambda\in\F^r$. Require $\lambda^\top a_y=0$ for all private existential columns strictly after the selected release, and $\lambda^\top f(w)=1$ in the base case, or $\lambda^\top(f(w)+f(w+e_v))=1$ in the derivative case. Linear separation proves exactness. Decode the selector, compare against fixed positions, and use two copies of $f$ and binary dot products. With dense explicit columns and a complete indexed circuit source, the resulting ordinary Boolean SAT encoding is $\widetilde O(N)$. Safety is coNP-complete: choose no effective private column and a scalar arbitrary circuit on universal core variables, so that safety is equivalent to identically zero.
+Under the separate hypothesis $P=NP$, fix an ordinary SAT algorithm of time $O(Q^p)$ before selecting hierarchy depth $k$ or hardness parameter $h$. The explicit identified-module test costs $\widetilde O(N+T_{\rm SAT}(\widetilde O(N)))$ on an indexed RAM construction. Peak space includes the query and actual solver workspace; no sublinear guarantee is inferred. This test does not charge unknown-module discovery or solving the remaining core as free. The proof extends to simultaneous deletion of modules with disjoint private variable sets and only a common core, by lifting one core policy separately into each module.
+\section{Scope and proof frontier}
+Static pointwise extendibility is insufficient: $\exists y\forall u:y=u$ is false. Raw universal differences alone are also insufficient: $\exists y\forall u\exists x$ with module $y=x$ and core $x=u$ is false despite the core being true. Conversely, nonlinear replies such as $y=xz$ are covered if the response column is available after both input releases. Arbitrary variable-dependent private columns and nonlinear dependence on private existential bits are outside the theorem.
+A core with no deletable module can be an arbitrary QBF. This result is complementary to dependency-based quantifier reordering \cite{ss}. It gives no universal residual cap and no unrestricted forbidden-region entry from the established simultaneous time-space lower bounds \cite{flmv,dvm}. The semantic proof and miter admit oracle variants, so this is not a relativization or algebrization bypass. No natural-proofs bypass is claimed. The first open implication remains derivation from $P=NP$ alone of a common-exponent root-decision algorithm with a compatible sublinear workspace bound, or an actual solver-derived matched-hardness contraction. Neither ETH nor SETH is assumed. P versus NP remains open.
+\section{Finite verification}
+The accompanying role-owned JavaScript checker exhausts one-row models through three variables, and tests 500 seeded two-row four-variable models. It compares the criterion with independent exhaustive evaluation of every core context and with the unique ANF coefficients: 8652 models, 614980 context comparisons, 63250 coefficient checks, 491 safe and 8161 unsafe models, zero discrepancies. These are finite semantic tests, not native SAT runtime benchmarks.
+\begin{thebibliography}{9}
+\bibitem{ss} F. Slivovsky and S. Szeider, Quantifier Reordering for QBF, Journal of Automated Reasoning, DOI: \href{https://doi.org/10.1007/s10817-015-9353-1}{10.1007/s10817-015-9353-1}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek, A. Viglas, Time-Space Lower Bounds for Satisfiability, JACM, 2005, DOI: \href{https://doi.org/10.1145/1101821.1101822}{10.1145/1101821.1101822}.
+\bibitem{dvm} S. Diehl and D. van Melkebeek, Time-Space Lower Bounds for the Polynomial-Time Hierarchy on Randomized Machines, SIAM J. Comput., 2006, DOI: \href{https://doi.org/10.1137/050642228}{10.1137/050642228}.
+\bibitem{qute} Qute, \url{https://github.com/fslivovsky/qute}.
+\bibitem{cms} CryptoMiniSat, \url{https://github.com/msoos/cryptominisat}.
+\end{thebibliography}
+\end{document}
