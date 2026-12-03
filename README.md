@@ -5,6 +5,12 @@
 This project studies resource-based separation arguments and constructive algorithms through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation. The constructive route seeks a uniform polynomial algorithm for an NP-complete source. The separation route asks whether a hypothetical polynomial SAT solver would force a quantitatively stronger computation that violates a matched lower bound.
 
 
+## Simultaneous fingerprint reduction for causal dictionary admission (3 December 2026, 03:54 UTC)
+
+[Scoped LaTeX proof](documents/simultaneous_fingerprint_2026-12-03_0354Z/manuscript.tex) · [Research report](https://github.com/j15marti/pnp/commit/47b269c640f32c106d2d450ab5847444fa39c494) · [Executed checker](https://github.com/j15marti/pnp/commit/d1fb976e02164d7dff84899ebefc8de02bcf5415)
+
+**SFR-1 (proved with scope; independent review pending).** A common tape of 2Rmax+B+lambda+2 independently sampled polynomial evaluation points preserves the full defect row space simultaneously for every candidate dictionary encoded in at most B bits, with failure probability at most 2^-lambda. Only individual logarithmic primal width is required. Bounded dictionary admission therefore has a randomized reduction to one ordinary SAT decision query, with no false negatives; verified tape acquisition is a paid two-block collapse under the marked P=NP assumption. A false equality game falsifies existential selection of an unchecked tape. 480 dictionaries, 27,312 scalar checks, 480 rank/admission checks, no observed rank misses. Compact winning-side admission and actual matched resource crossing remain open. No P versus NP resolution. Source-only LaTeX.
+
 ## Joint-width Gram synthesis for factored causal flows (3 December 2026, 01:58 UTC)
 
 [Scoped LaTeX proof](documents/joint_width_gram_2026-12-03_0158Z/manuscript.tex) · [Research report](https://github.com/j15marti/pnp/commit/d0a45ee061027feb1b2b655e5592a3e6036696b3) · [Registry](https://github.com/j15marti/pnp/commit/9be22fbcd40724998f6068bd088c4d492bb59ed7)
