@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Universal Answer Games and Quantitative Prefix-Circuit Admission}
+\author{Nonrelativizing Proof Synthesis}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a single true quantified Boolean formula that forces an existential answer bit to evaluate every encoded QBF of a given capacity. The source size is near-linear for fixed depth and also for arbitrary depth using a longer fixed quantifier schedule. This transfers ordinary decision-circuit lower bounds to prefix-marginal certificates and gives a reverse admission bound with a factor linear in the number of moves. Neither a universal compact admission theorem nor a separation of P and NP is established.
+\end{abstract}
+\section{Encoding and universal game}
+Use a canonical padded indexed 3-CNF encoding with $m$ ordered Boolean variables, at most $m$ clauses, quantifier polarity per variable, and constant/inactive literal slots. The bit length is $N=\Theta(m\log(m+2))$. Invalid encodings have decision value zero. Write $D_k$ for QBF truth with at most $k$ blocks and $D_*$ for arbitrary depth. Let $C_k(N)$ denote ordinary Boolean gate complexity of the corresponding decision function. Let $A_k(s)$ be the maximum minimum fully encoded prefix-circuit certificate length for true QBFs of size at most $s$ and at most $k$ blocks. Analogous notation applies to arbitrary depth. We use compatible padded encodings.
+\begin{theorem}
+For each capacity there exists a uniformly constructible true QBF $U_{k,m}$ with initial universal input $x$ followed by an existential bit $b$, such that every winning strategy has $b=D_k(x)$. Its encoded size is $\widetilde O(kN)$ and it has at most $k+3$ blocks. A template $U_{*,m}$ of size $\widetilde O(N)$ with at most $2m+3$ blocks has the analogous property for arbitrary depth.
+\end{theorem}
+\begin{proof}
+For arbitrary depth, after $\forall x\exists b$, quantify $\exists E_i\forall U_i$ for each variable $i$ in order. For fixed $x,b$, select $E_i$ when the original quantifier, dualized if $b=0$, is existential, and select $U_i$ otherwise. Test whether the input matrix evaluated at these selected bits equals $b$. For invalid $x$ test only $b=0$. For fixed valid $x,b$, the unselected variables do not occur in the matrix; removing their quantifiers preserves truth by backward induction. The resulting game is the input game if $b=1$, its negation if $b=0$. Exactly the correct bit wins.
+
+For at most $k$ blocks, use $k+1$ alternating blocks beginning existential, each with $m$ slots. Number the original blocks starting at zero. For variable $i$ in block $r_i$, select slot $i$ from block $r_i+\delta$, where $\delta=0$ if the possibly dualized first quantifier is existential and $\delta=1$ otherwise. All unselected slots are dummy. Count polarity changes to calculate $r_i$ and verify the block bound. The same deletion argument applies. The initial existential block merges with the answer block; a final existential Tseitin block yields at most $k+3$ blocks. Gate constraints have a unique satisfying extension for each play if the matrix output is accepted, so this final block preserves truth.
+
+For an efficient indexed matrix interpreter, create definition records containing variable index and selected value and request records containing literal index and literal-slot position. Sort by variable index and record type, definitions first. A serial carry scan copies the preceding definition value into each request. Sort again by record type and slot index, restoring literal order. Apply signs and compute the CNF. Constants and inactive clauses are handled separately. A bitonic sorting network has $O(m\log^2(m+2))$ compare-exchanges on $O(\log(m+2))$-bit records; each costs $O(\log(m+2))$ Boolean gates. The fixed-depth selector adds $O(km\log(m+2))$ gates. Range checks and safe routing handle invalid records. Tseitin conversion and indexed encoding add only logarithmic overhead. The circuit and formula are constructible uniformly within polynomial bit cost. This gives the claimed encoded sizes.
+\end{proof}
+\section{Admission sandwich}
+A prefix-marginal circuit $M(j,v)$ outputs an explicitly encoded signed integer. It has normalized root $2^u$, where $u$ counts universal moves, local conservation $M(j,v)=M(j+1,v0)+M(j+1,v1)$, equal child masses at universal moves, and nonzero terminal mass only on winning leaves. A nonzero prefix admits a winning continuation: at existential moves at least one child is nonzero; at universal moves both children are half the nonzero parent. This also proves soundness for signed masses.
+\begin{theorem}
+The following relative bounds hold, with compatible padding and all wire addresses/output bits charged:
+\begin{align*}
+C_k(N)&\le O(A_{k+3}(\widetilde O(kN))+N),\\
+C_*(N)&\le O(A_*(\widetilde O(N))+N),\\
+A_k(N)&\le \widetilde O\big(N(C_k(\widetilde O(N))+N)\big).
+\end{align*}
+The reverse bound also holds at arbitrary depth.
+\end{theorem}
+\begin{proof}
+For a valid certificate for the universal game, the mass at prefix $(x,b=0)$ is nonzero precisely when the correct answer is zero. A losing branch cannot carry nonzero mass by the soundness argument, and the mass at the universal input prefix is positive. Hence one fixed-position circuit evaluation and zero-test computes the entire decision function, with cost $O(L+N)$ for encoded certificate length $L$.
+
+Conversely fix a true input game. A common decision circuit computes truth of a residual with preceding variables substituted into literal slots as constants; their quantifiers may remain as dummy slots. No new alternations are introduced. Since the source is fixed, the residual encoder costs $\widetilde O(N)$ gates. At each existential move the canonical winning policy chooses zero if the zero residual is true, and one otherwise. Given a prefix, test all earlier existential choices against this local policy, using at most $m$ copies of the decision and residual-encoding circuits. Return zero on incompatibility, otherwise return $2^{u-u_j}$ where $u_j$ is the number of preceding universal bits. The latter output selector uses near-linear gates. The canonical strategy wins, so the resulting prefix circuit satisfies all identities. Encoding costs at most logarithmic overhead. In a fixed capacity format the residual remains within the same capacity; other compatible sources can be padded at near-linear cost.
+\end{proof}
+\section{Conditional squeeze and limitations}
+Assume $P=NP$ and fix actual uniform SAT code of time $O(Q^p)$, arbitrary finite $p$, before choosing depth or hardness. If every universal game has a certificate of length $N^c$ with common fixed $c$, a bounded certificate search uses the two-block predicate $\exists M\forall a:\neg\mathrm{Bad}(M,a)$, with a polynomial-size ordinary Boolean local verifier. Two charged SAT collapses and prefix search cost $(N+L+|U|)^{O(p^2)}$, including polynomial compilation, in addition to other acquisition and routing. For each fixed depth, the common $c$ gives a common time exponent with possibly depth-dependent constants. Uniform coverage at arbitrary depth implies $P=PSPACE$, not an established contradiction. Without acquisition, the circuit bound is nonuniform only.
+
+Cai--Watanabe \cite{cw} provides fixed-hardness $\Sigma_2^P$ languages, with evaluator exponents depending on hardness. A lower bound $n^{2h}$ is not an equality for the optimal circuit exponent. If the source encoding of such a family has length $N_h(n)=n^{\alpha_h+o(1)}$, a bound $N_h^c$ on certificate length gives a composed circuit bound only $G_{\rm reduction}(n)+O(N_h^c+N_h)$, plus polylogarithmic padding overhead; the reduction gates and $\alpha_h$ must be charged. No common $h+O_p(1)$ upper exponent follows. The missing implication is compact admission from actual ordinary SAT code with the original input size and reduction fully charged. Same-run conservative serial bounds are $S=O(N+T+1)$ and $CM\le(T+1)(S+1)$. No compatible simultaneous low-space cap or actual entry into an FLMV/higher-QSAT forbidden region is proved \cite{flmv,dvm}. Explicit Boolean structure does not by itself bypass relativization, natural proofs, or algebrization \cite{aw}. No ETH/SETH assumption or resolution claim.
+\section{Regression and related work}
+A dependency-free JavaScript checker compared 2,120 complete small truth-table games, 4,240 paired schedule answer checks, 400 block schedule checks, and 27,998 bitonic routing checks, with zero discrepancies. It enumerates small games and tests the routing algorithm, not asymptotic resource use or a production Tseitin compiler. See \url{https://github.com/j15marti/pnp/commit/37cbe2aa554b8fbfbca569cf105b39fdbc240b04}. The universal-circuit implementation \url{https://github.com/encryptogroup/UC} is complementary; no claim of novelty for sorting networks or ordinary strategy extraction \cite{qbf}.
+\begin{thebibliography}{9}
+\bibitem{cw} J.-Y. Cai and O. Watanabe, On Proving Circuit Lower Bounds against the Polynomial-Time Hierarchy, \url{https://doi.org/10.1137/S0097539703422716}.
+\bibitem{qbf} How QBF Expansion Makes Strategy Extraction Hard, \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC7324150/}.
+\bibitem{flmv} L. Fortnow et al., Time-Space Lower Bounds for Satisfiability, \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{dvm} S. Diehl and D. van Melkebeek, Time-Space Lower Bounds for the Polynomial-Time Hierarchy on Randomized Machines, \url{https://doi.org/10.1137/050642228}.
+\bibitem{aw} S. Aaronson and A. Wigderson, Algebrization: A New Barrier in Complexity Theory, \url{https://eccc.weizmann.ac.il/report/2008/005/}.
+\end{thebibliography}
+\end{document}
