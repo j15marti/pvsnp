@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Causal Row-Span Synthesis without Joint Counting}
+\author{Nonrelativizing Proof Synthesis research track}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that signed causal-flow dictionary admission for quantified CNF games with individually bounded-width Boolean factor atoms admits randomized polynomial-time testing and, under a marked ordinary $P=NP$ assumption, deterministic paid counterexample-guided synthesis. No pairwise joint treewidth bound or exact Gram count is required. The result is restricted to supplied dictionaries; it does not resolve P versus NP.
+\end{abstract}
+\section{Causal equations}
+Let $Q_1z_1\cdots Q_nz_n F(z)$ be a quantified CNF. Let $A_i(z)$, $1\le i\le R$, be products of explicitly encoded Boolean factors, with supplied individual primal tree decompositions of width at most $w$. For rational $a_i$, put $W=\sum_i a_i A_i$ and let $l_i=\sum_z A_i(z)$. Define the integer matrix $D$ by its rows:
+\[
+D_{j,v,i}=\sum_s A_i(v,0,s)-\sum_s A_i(v,1,s)
+\]
+for every universal move $j$ and prefix $v$; and
+\[
+D_{C,z,i}=A_i(z)\mathbf1[C(z)=0]
+\]
+for each clause $C$ and terminal $z$. Admission means $Da=0,\ l^\top a=1$. Root mass one, parent-child additivity, and universal balance imply that a nonzero marginal can be maintained at existential moves and at both universal children. Nonzero terminal mass implies every clause is true. Hence admission certifies truth even for signed coefficients. It need not hold in a small supplied dictionary for every true game.
+
+\section{Single-atom evaluation}
+For a family $f$ of rows indexed by Boolean addresses $v$ of length $d_f\le n$, define
+\[
+P_f(t)=\sum_v D_{f,v}\prod_{j=1}^{d_f}t_j^{v_j}.
+\]
+This is a row-vector polynomial of degree at most $n$. For a universal family it is evaluated by subtracting two weighted counts of each individual atom, with current bit fixed and unary prefix weights $(1,t_j)$. For a terminal family, fix the clause-falsifying literals and apply unary weights to all terminal coordinates. An inconsistent restriction gives zero. None of these changes increases the individual primal width. Standard tree-decomposition dynamic programming therefore computes each evaluation and normalization count in $2^{w+1}\operatorname{poly}(N+L+R+\log M)$ bit operations for weights in $[1,M]$, where $N$ is original encoded input length and $L$ includes all explicit atom and decomposition encodings. Counts have $O(n\log(M+1)+n)$ bits. No intersection between different atoms is counted.
+
+\begin{theorem}[Randomized row-span recovery]
+Sample $R$ independent evaluation points per family from $\{1,\ldots,M\}^{d_f}$, with $M$ a power of two at least $2\max(1,nR)$. The resulting matrix spans the row space of $D$ with probability at least $1/2$. Stacking $t$ independent trials gives failure probability at most $2^{-t}$.
+\end{theorem}
+\begin{proof}
+Every evaluation is a linear combination of coefficient rows. Let $r=\operatorname{rank}D$. If $r=0$ the assertion is immediate. Choose $r$ independent coefficient rows and a nonzero $r$-column minor. Assign each chosen row to a different sample slot in its family (there are at most $R$ chosen rows). The determinant of those sampled rows on those columns is a polynomial in independent slot variables. Its coefficient of the product monomial formed by the chosen addresses equals the chosen nonzero minor, by multilinearity in rows and disjoint slot variables. The determinant is nonzero and has total degree at most $nr$. The Schwartz--Zippel bound gives failure probability at most $nr/M\le1/2$. Independent trials prove the amplification claim.
+\end{proof}
+Solve the sampled rational linear equations and normalization exactly. Every feasible dictionary is accepted, and an infeasible dictionary is rejected with amplified probability. Rejection is definitive, but a sampled feasible coefficient vector is not an exact certificate without further checking. In particular the admission language is in coRP for fixed logarithmic individual width, with explicit decompositions and size bounds. This is not a coRP algorithm for arbitrary QBF.
+
+\section{Deterministic synthesis under a marked hypothesis}
+\textbf{Assume ordinary $P=NP$.} Fix an actual deterministic uniform SAT solver with running time $O(Q^p)$ on query length $Q$, arbitrary finite $p$, before choosing hardness $h$ or hierarchy depth $k$. For fixed $c$ and $w\le c\log_2(N+L+2)$, each coefficient row of $D$ can be computed in polynomial time by single-atom restricted counting or terminal evaluation. Maintain an independent basis $B$. The predicate that some valid family/address yields a row outside $\operatorname{span} B$ has a polynomial-time verifier, including rational rank. Compile the verifier to SAT and use paid prefix queries to extract such an address. UNSAT certifies completeness. There are at most $R$ additions. Including the final failed search, at most $O((R+1)(n+\log(n+q+1)+1))$ SAT calls suffice, where $q$ counts clauses. Solve the basis equations with normalization. Integer row entries are bounded by $2^n$; determinant bounds give coefficient bit lengths $O(R(n+\log(R+1)))$.
+
+For $K=N+L+R+2$, choose a sufficiently large fixed verifier and encoding exponent $a(c)$. Complete time is bounded by
+\[
+T\le A+\operatorname{poly}(K)+
+ O((R+1)(n+\log(n+q+1)+1)K^{a(c)p}),
+\]
+with $A$ charging supplied dictionary acquisition, unsuccessful discovery, routing, communication and decoding. This is an explicit bit-cost bound, not free oracle use. On the same serial implementation $S=O(N+T+1)$ is a conservative upper bound and $CM\le(T+1)(S+1)$ in the corresponding cell-time convention. \textbf{End marked assumption.}
+
+\section{Limits and relation to separation}
+Earlier joint-width Gram synthesis computes exact numeric intersections, which can encode \#SAT for two individually low-width atoms via disjoint clause occurrences and equality paths. The present algorithm avoids that numeric objective. The missing implication is compact, globally valid, affordable dictionary admission from the hypothetical SAT implementation, together with a sufficiently small compiled ordinary evaluator or simultaneous all-input time-space caps in the original encoding. No gate bound $N^{h+O_p(1)}$ for a hardness-$2h$ parent, or deterministic QSAT tradeoff crossing $\tau_k+(k-1)\sigma_k<k$, follows here. Neither relativization nor algebrization is overcome; no ETH/SETH premise is used.
+
+\section{Finite checks and references}
+Independent seeded finite checks on 180 dictionaries compared 5207 scalar weighted counts with explicit coefficient evaluations and 180 sampled ranks with exact ranks; no sampled rank misses or exact basis discrepancies were observed. These tests are not asymptotic evidence. Independent mathematical review pending.
+
+\begin{thebibliography}{9}
+\bibitem{pit} Gurjar, Korwar, Saxena, Thierauf. Deterministic identity testing for sum of read-once oblivious arithmetic branching programs. \url{https://arxiv.org/abs/1411.7341}. Constantly many ROABPs; no general deterministic PIT claim imported.
+\bibitem{dpmc} Dudek, Phan, Vardi. DPMC weighted model counting. \url{https://github.com/vardigroup/DPMC}.
+\bibitem{flmv} Fortnow, Lipton, van Melkebeek, Viglas. Time-space lower bounds for satisfiability. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{dvm} Diehl, van Melkebeek. Time-space lower bounds for the polynomial-time hierarchy on randomized machines. \url{https://doi.org/10.1137/050642228}.
+\end{thebibliography}
+\end{document}
