@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Simultaneous Fingerprint Reduction for Bounded Causal Dictionary Admission}
+\author{P versus NP Research Project}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a scoped randomized one-query SAT reduction for bounded signed causal-flow dictionary admission. A shared polynomial-length random tape simultaneously preserves the row spaces of every candidate dictionary of bounded encoding length, permitting dictionary selection after the tape is sampled. Only individual factor-network treewidth, not pairwise joint treewidth, is required. Compact winning-side admission is unproved. No separation or resolution of P versus NP is claimed.
+\end{abstract}
+\section{Model}
+Let an explicit prenex quantified CNF have length \(N\), \(n\) moves, and \(q\) clauses. An encoded dictionary of length at most \(B\) consists of \(R\le R_{\max}\) Boolean factor products \(A_i(z)\) and valid individual primal tree decompositions of width \(w\le c\log_2(N+B+2)\), for fixed \(c\). All descriptions and numerical bounds are charged. Put \(W(z)=\sum_i a_i A_i(z)\), with rational coefficients. For universal move \(j\), the defect rows are
+\[
+d_{j,v,i}=\sum_s A_i(v,0,s)-\sum_s A_i(v,1,s).
+\]
+For clause \(C\), let \(d_{C,z,i}=A_i(z)[C(z)=0]\). Stack these rows in \(D\), and let \(l_i=\sum_z A_i(z)\). Exact admission is \(Da=0,\ l^\top a=1\). This certifies truth: a nonzero prefix has a nonzero child at an existential move, and two nonzero children at a balanced universal move. Terminal support ensures a winning play. The converse holds without a size guarantee by using point atoms on a winning strategy.
+\section{Shared tape}
+Write \(f\) for a defect family, \(v\) for its address of length \(d_f\le n\), and define
+\[
+P(t,s)=\sum_f s_f\sum_{v\in\{0,1\}^{d_f}}d_{f,v}\prod_{j=1}^{d_f}t_j^{v_j}.
+\]
+Its coefficient vectors are precisely the defect rows, and its degree is at most \(n+1\). Each evaluation is a linear combination of actual rows. Its coordinates are computable using individual weighted counts, fixing the current universal bit or the coordinates falsifying a clause, with unary weights \((1,t_j)\); width is unchanged. For integer weights at most \(M\), counts have polynomial bit length and evaluation costs \(2^{w+1}\operatorname{poly}(N+B+R+\log M)\).
+\begin{theorem}
+Choose a power of two \(M\ge4(n+1)\) and \(m=2R_{\max}+B+\lambda+2\) independent uniform points in \(\{1,\ldots,M\}^{n+\# f}\), for integer \(\lambda\ge1\). With probability at least \(1-2^{-\lambda}\), the same points span the complete defect row space for every valid dictionary encoded in at most \(B\) bits.
+\end{theorem}
+\begin{proof}
+For a fixed dictionary, a proper discovered subspace of its full row space is annihilated by a rational linear functional not annihilating all defect rows. Applying this functional to \(P\) gives a nonzero polynomial. Schwartz--Zippel bounds conditional failure of the next sample to increase rank, before saturation, by \(1/4\). If rank is incomplete after \(m\) samples there were at least \(m-R_{\max}+1\) failures before saturation. A union bound over subsets of those positions yields \(2^m4^{-(m-R_{\max}+1)}\). There are fewer than \(2^{B+1}\) candidate descriptions. A second union bound gives the claimed result. No independence between candidate dictionaries is required.
+\end{proof}
+Padding coordinate slots and adding \(N+1\) samples also gives a common tape for all source strings of length at most \(N\). This is nonuniform existence, not free uniform acquisition.
+\section{Decision reduction}
+Given the random tape, guess a dictionary and verify its decomposition and sampled row matrix \(B_s\). Accept iff
+\[
+\operatorname{rank}\begin{pmatrix}B_s\\l^\top\end{pmatrix}>\operatorname{rank}(B_s).
+\]
+This is an ordinary polynomial-time verifier at fixed \(c\), with unary numerical budget. A truly admitted dictionary passes every tape. A good common tape precludes false admissions. Hence bounded admission has a randomized polynomial reduction to one SAT decision with perfect completeness and error at most \(2^{-\lambda}\). No exact witness extraction from one decision is claimed. True games without a bounded dictionary may be rejected.
+A bad tape has an NP witness: a valid dictionary and one actual defect row outside its sampled span. Verification uses only individual restricted counts. This also gives a two-block condition for existence of a verified good tape.
+\section{Counterexample to free tape choice}
+The false game \(\forall x\forall y[x=y]\) has a proposed flow supported on \(00,11\), each of mass \(1/2\). All support and root constraints pass, as does first universal balance. The last balance polynomial is \((1-t_x)/2\), which vanishes at \(t_x=1\). Existentially guessing an unverified tape of all ones therefore accepts a false certificate. Random common tape before candidate choice, or exact verification, is indispensable.
+\section{Marked conditional resource statement}
+Assume ordinary \(P=NP\) only in this section. Fix an actual uniform deterministic SAT implementation of time \(O(Q^p)\), \(p\ge1\), before selecting hierarchy depth \(k\) or circuit hardness \(h\). Let \(K=N+B+R_{\max}+\lambda+2\). For fixed \(c\), choose a sufficiently large fixed \(a=a(c)\) covering explicit polynomial verification, bit arithmetic and Cook--Levin construction. The randomized route takes \(A+O(K^a+K^{ap})\) time. A verified good tape can be acquired by paid two-block collapse and prefix search, followed by the decision, with time \(A+K^{O_c(p^2)}\). Here \(A\) charges further discovery, unsuccessful proposals, routing, source expansion, communication and decoding. In the same serial bit-model execution \(S=O(N+T+1)\) and \(CM\le(T+1)(S+1)\). A fixed multitape implementation has quasilinear time-to-circuit simulation. Nonuniform hardwiring must charge tape and preprocessing gates. No common winning-side dictionary bound or compiled hardness exponent independent of \(h\) follows. No actual compatible forbidden-region entry is established. End assumption.
+\section{Limitations and related work}
+Individual weighted counting is related to DPMC \cite{dpmc}. Deterministic identity testing for sums of constantly many ROABPs \cite{pit} is not a general derandomization of this dictionary class. Fixed-polynomial circuit hardness \cite{cai} does not provide a common evaluator exponent; simultaneous time--space restrictions \cite{flmv,dvm} do not exclude every polynomial exponent. The first open step is a compact globally valid source-dependent admission or matched all-input resource cap derived from actual SAT code. No ETH/SETH assumption or nonrelativization, natural-proofs, or algebrization bypass is established.
+Executed finite checks: 480 dictionaries, 27312 scalar comparisons, 480 rank and admission comparisons, zero observed rank misses, one bad-tape control. The seeded test enumerates small histories and is not an asymptotic width benchmark. \href{https://github.com/j15marti/pnp/commit/d1fb976e02164d7dff84899ebefc8de02bcf5415}{Checker commit}.
+\begin{thebibliography}{9}
+\bibitem{dpmc} Dudek, Phan and Vardi. DPMC. \url{https://github.com/vardigroup/DPMC}.
+\bibitem{pit} Gurjar, Korwar, Saxena and Thierauf. Deterministic identity testing for sum of ROABPs. \url{https://arxiv.org/abs/1411.7341}.
+\bibitem{cai} Cai and Watanabe. Circuit lower bounds against PH. \url{https://doi.org/10.1137/S0097539703422716}.
+\bibitem{flmv} Fortnow et al. Time-space lower bounds for satisfiability. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{dvm} Diehl and van Melkebeek. Time-space lower bounds for PH on randomized machines. \url{https://doi.org/10.1137/050642228}.
+\end{thebibliography}
+\end{document}
