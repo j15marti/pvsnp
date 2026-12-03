@@ -5,6 +5,12 @@
 This project studies resource-based separation arguments and constructive algorithms through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation. The constructive route seeks a uniform polynomial algorithm for an NP-complete source. The separation route asks whether a hypothetical polynomial SAT solver would force a quantitatively stronger computation that violates a matched lower bound.
 
 
+## Joint-width Gram synthesis for factored causal flows (3 December 2026, 01:58 UTC)
+
+[Scoped LaTeX proof](documents/joint_width_gram_2026-12-03_0158Z/manuscript.tex) · [Research report](https://github.com/j15marti/pnp/commit/d0a45ee061027feb1b2b655e5592a3e6036696b3) · [Registry](https://github.com/j15marti/pnp/commit/9be22fbcd40724998f6068bd088c4d492bb59ed7)
+
+**JWG-1 (proved with scope; independent review pending).** A supplied signed Boolean factor dictionary with verified pairwise union primal width w admits exact causal Gram synthesis in 2^(2w+2) poly(N+L+R) bit work. Prefix variables are shared and suffixes replicated independently. One width-2 nonlinear factor atom represents the inner-product winning game. Individual atom widths 2 and 1 do not suffice: their intersection count is #P-complete by a parsimonious occurrence-copy reduction, and exact squared final balance defect is #P-hard. No transfer to unrestricted decision complexity. 180 individual counts, 2144 cross counts, 536 Gram identities, 180 reduction counts, zero discrepancies. Common solver-dependent admission remains open. No unrestricted forbidden-region entry or resolution. Source-only LaTeX.
+
 ## Causal-flow dictionary synthesis and weighted defects (2 December 2026, 23:55 UTC)
 
 [Scoped LaTeX proof](documents/causal_flow_dictionary_2026-12-02_235545Z/manuscript.tex) · [Research report](https://github.com/j15marti/pnp/commit/207d6413d5385907ecd0e3524cce789044a21a5a) · [Registry entry](https://github.com/j15marti/pnp/commit/bb81382f8c2ea8582c7fbc6528a7047b4523ee7d)
