@@ -5,6 +5,13 @@
 This project studies resource-based separation arguments and constructive algorithms through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation. The constructive route seeks a uniform polynomial algorithm for an NP-complete source. The separation route asks whether a hypothetical polynomial SAT solver would force a quantitatively stronger computation that violates a matched lower bound.
 
 
+## Padded-oracle barrier to common-exponent admission (3 December 2026, 08:00 UTC)
+
+[Scoped LaTeX proof](documents/padded_oracle_barrier_2026-12-03_0800Z/manuscript.tex) · [Research report](https://github.com/j15marti/pnp/commit/ef8d6427aeb55a76bd37482d2c8c9998a333822b) · [Registry](https://github.com/j15marti/pnp/commit/acca08bc198693f2e4df23471faaebb7c78d45aa) · [Exact finite checker](https://github.com/j15marti/pnp/commit/3746df125375d1ef396bd00a2723d6e3c9412134)
+
+**POB-1 (proved with scope using the published AC0 depth hierarchy; independent reconstruction pending).** One Boolean oracle A satisfies P^A=NP^A while, for every fixed even k>=6, k-block existential-first QSAT with oracle-circuit matrices has no uniform deterministic oracle time O(N^c) for c<2^(k/2-2), even with unrestricted workspace. A square-root query-length descent and the RST depth hierarchy establish the diagonalization. Consequently, local Boolean invariant certificates cannot have one common polynomial exponent across fixed depths in this oracle world. This is a quantitative relativization obstruction, not an ordinary time-space lower bound or a resolution. The indispensable step must depend on ordinary Boolean source/solver structure. No actual ordinary forbidden-region entry or algebrization bypass. Finite controls: 12,940 guarded games, 17,280 transcript evaluations, 1,080 depth and 2,032 exponent checks; zero discrepancies. Source-only LaTeX.
+
+
 ## Simultaneous fingerprint reduction for causal dictionary admission (3 December 2026, 03:54 UTC)
 
 [Scoped LaTeX proof](documents/simultaneous_fingerprint_2026-12-03_0354Z/manuscript.tex) · [Research report](https://github.com/j15marti/pnp/commit/47b269c640f32c106d2d450ab5847444fa39c494) · [Executed checker](https://github.com/j15marti/pnp/commit/d1fb976e02164d7dff84899ebefc8de02bcf5415)
