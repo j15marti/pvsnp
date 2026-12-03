@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Matched Circuit Hardness at Fixed Quantifier Depth:\\A Near-Linear Explicit-Table Source Audit (MHT-1)}
+\author{Nonrelativizing Proof Synthesis}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A counting construction gives one explicit language for each fixed positive integer hardness parameter \(h\), with ordinary bounded-fanin circuit complexity \(n^{h+o(1)}\), in \(\Sigma_5^P\cap\Pi_5^P\). A uniformly generated true six-block QBF of encoded length \(N_h(n)=n^{h+o(1)}\) forces its first existential answer bit to equal that language on every \(n\)-bit input. Every Boolean inductive winning-region certificate must therefore have at least \(n^h-O(1)\) ordinary gates. This supplies a matched hardness family, not a separation: explicit source expansion already consumes the hardness exponent. The argument is a quantitative audit of the classical Kannan-style counting construction, not a claim of bibliographic novelty.
+\end{abstract}
+
+\section{Counting and an exactly matched exponent}
+Fix \(h\ge1\) before taking \(n\to\infty\), set \(s=n^h\), and for sufficiently large \(n\) let
+\[
+ L=2^d,\quad d=\lceil\log_2(16s\lceil\log_2(s+2)\rceil)\rceil,\quad
+ w=\lceil\log_2(s+d+2)\rceil .
+\]
+We have \(d\le n\) eventually. Use circuits over all sixteen binary Boolean gates, with constant sources and unrestricted fan-out. Encode a circuit of at most \(s\) gates by padding to \(s\) topologically ordered gates (unused dummy gates allowed), each with a four-bit truth table and two \(w\)-bit source indices, followed by a \(w\)-bit output index. Invalid codes are ignored. Each such circuit on \(d\) inputs has a code of length
+\(K=s(4+2w)+w\). For \(s\ge16\), \(d\le s\): the inequality \(16s\lceil\log_2(s+2)\rceil\le2^s\) holds at 16 and persists as \(s\) increases since the left ratio is less than 2. Thus \(w\le \log_2(s+2)+2\) and \(K<L\). At most \(2^K<2^L\) different \(L\)-bit tables have circuits of size at most \(s\).
+Let \(t^*\) be the lexicographically first missing table, using a fixed order of addresses and bits. Define \(f_h(x)=t^*[x_1\cdots x_d]\) on \(n\) input bits, using any fixed values at the finitely many exceptional lengths.
+\begin{theorem}
+For each fixed \(h\), \(s<C(f_h,n)\le O(L)\), and hence
+\[
+ b(h):=\lim_{n\to\infty}\frac{\log C(f_h,n)}{\log n}=h.
+\]
+\end{theorem}
+\begin{proof}
+A circuit of size at most \(s\) on \(n\) inputs would, on fixing the unused inputs to constant zero, give a circuit of at most \(s\) gates computing the missing table on \(d\) inputs. A binary multiplexer tree hardwiring the \(L\) bits gives an ordinary bounded-fanin circuit of \(O(L)\) gates. Since \(L=\Theta(s\log s)\), both exponents agree.
+\end{proof}
+
+\section{A six-block forced-answer game}
+Write \(V(c)\) for valid circuit syntax and \(E(c,i)\) for evaluation at address \(i\) when valid. Define
+\[
+ H(t,c,i)=\neg V(c)\lor(E(c,i)\ne t[i]),\qquad
+ J(t,t',c',i')=(t'\ge t)\lor(V(c')\land E(c',i')=t'[i']).
+\]
+Evaluation values at invalid codes are arbitrary because the guards determine the appropriate truth value. Consider the game
+\[
+ \forall x\ \exists b,t\ \forall c,t'\ \exists i,c'\ \forall i'\ \exists g:
+ \quad F(x,b,t,c,t',i,c',i',g),
+\]
+where \(t,t'\) each have \(L\) bits, \(c,c'\) each have \(K\) bits, \(i,i'\) have \(d\) bits, and \(g\) consists of final auxiliary verification bits. The matrix existentially enforces
+\[
+ b=t[x_1\cdots x_d]\quad\land\quad H(t,c,i)\quad\land\quad J(t,t',c',i').
+\]
+The auxiliary bits may depend on all preceding moves. Crucially \(c'\) precedes \(i'\), so it must describe one circuit for the entire earlier table; allowing \(c'\) to depend on \(i'\) would invalidate minimality.
+\begin{theorem}
+The game is true. Every winning strategy fixes \(t=t^*\) for each \(x\), and chooses \(b=f_h(x)\). The explicit indexed 3-CNF source has length \(N_h(n)=\widetilde O(s+n)\) and at least \(L\) bits, hence \(N_h(n)=n^{h+o(1)}\).
+\end{theorem}
+\begin{proof}
+For \(t^*\), every valid \(c\) disagrees at some \(i\), and every smaller \(t'\) has a valid circuit \(c'\) matching it on all \(i'\). These choices are compatible. Conversely, if \(t\) is representable, the universal player selects its representing circuit \(c\), making \(H\) impossible. If \(t\) is missing but is not the first missing table, choose the smaller missing table \(t'\); no response \(c'\) can make \(J\) hold at every address \(i'\). Thus \(t^*\) is forced, and so is \(b\).
+
+For source size, syntax checking consists of bounded-size gate types, comparisons of binary source indices with the gate index, and an output range check. For each of the two circuit evaluations guess one bit per gate as part of \(g\). Make a definition record (source ID, value) for every input, constant and gate, and a request record (source ID, request ID) for each incoming wire and output. Sort by source ID with definitions before requests, carry the last definition and its value across its requests, and sort again by request ID to restore wire order. Require that the values read by each valid gate agree with its four-bit truth table and its guessed output. All this is an ordinary Boolean circuit: a bitonic sorting network on \(O(s+d)\) records of \(O(\log(s+d))\) bits uses \(O((s+d)\log^3(s+d))\) gates; the carry scan is linear in the record bit count. A valid acyclic code admits exactly the correct gate values by topological induction. Invalid codes bypass the corresponding evaluation constraint using the explicit guards, not guessed syntax. Lexicographic comparison is \(O(L)\) gates and each table lookup is an \(O(L)\)-gate multiplexer. Tseitin equivalences for the entire verification circuit are added to the final existential block, preserving truth; indexed clauses cost an additional logarithmic factor. Generation uses \(\widetilde O(s+n)\) bit operations in an ordinary indexed/RAM construction model, with the explicit output charged. The table quantifiers alone cost at least \(L\) encoded bits. No circuit truth-table expansion is hidden in a free oracle.
+\end{proof}
+
+Removing the outer universal \(x\), using free input \(x\) and pinning \(b\) to either 0 or 1 gives the same five-block existential-first predicate for each output polarity. Hence \(f_h\) as a language belongs to \(\Sigma_5^P\cap\Pi_5^P\) for each fixed \(h\). This is not a claim of optimal PH depth; Cai--Watanabe establish stronger depth bounds using other constructions.
+
+\section{Certificate transfer and the source-size squeeze}
+A Boolean inductive winning-region certificate \(I(j,v)\) admits the root, admits at least one child of every admitted existential prefix, admits both children of every admitted universal prefix, and accepts only satisfying terminal assignments. Backward induction shows that every admitted prefix is winning. All \(x\) are admitted after the initial universal block. At the first existential bit, precisely the correct answer may be admitted, and at least one is admitted. Therefore
+\[
+ f_h(x)=I(n+1,x1).
+\]
+Fix the index and padding inputs of \(I\); at most constant-size overhead is needed. Any such certificate uses at least \(s-O(1)\) gates, with its full bit encoding charged. For \(h'=2h\), the exact matched answer exponent is \(2h\), but the explicit source length is already \(n^{2h+o(1)}\). Any pipeline that writes this source must spend at least \(\Omega(L)\) bit-output operations. A total charged-time bound \(n^{h+C(p)+o(1)}\) therefore cannot hold for this explicit construction when \(h>C(p)\), regardless of the SAT solver. This is an obstruction to a proposed compiler route, not a lower bound on decision algorithms that avoid materializing this source. An explicit source length is not a necessary workspace bound if output is streamed. A bound \(N^\gamma\) translates to \(n^{2h\gamma+o(1)}\), not \(n^{h+O(1)}\).
+
+\section{Conditional constructive upper bound and first open arrow}
+Assume ordinary \(P=NP\), with a fixed uniform SAT solver of exponent \(p\), chosen before \(h\). Given a partial table prefix, the existence of an extension with circuit size greater than \(s\) has a two-block description: existentially guess the table, universally quantify the circuit code, and test non-equality by enumerating the \(L\) addresses. That test is polynomial in \(s+L\) with a common exponent. The two-block predicate can be decided by two charged SAT collapses using standard polynomial computation-to-SAT encodings. Prefix self-reduction obtains the entire \(t^*\) in \((s+L+n)^{O((p+1)^2)}\) time, including all unsuccessful bit choices (the constant in the exponent is independent of \(h\)). The existential mismatch address is found by scanning the table. For a smaller \(t'\), ordinary NP circuit search using the full table equality check finds \(c'\) by paid SAT self-reduction. Valid circuit gate outputs are computed directly. These give polynomial-time strategy evaluation and polynomial-size Boolean invariant circuits in \(N\), conditional on the assumption. The resulting exponent in \(n\) is \(O((p+1)^2h)\), not \(h+C(p)\). No matching sublinear workspace guarantee follows. For a serial bit-model implementation one may conservatively bound \(S=O(N+T+1)\) including stored source and \(CM=O((T+1)(S+1))\). All search, query writes, routing, failures and decoding are charged. Nonuniform hardwiring of a known table is not uniform acquisition.
+
+First OPEN: derive a source-sensitive contraction from the actual ordinary SAT solver that bypasses explicit hard-table materialization while producing a correct ordinary circuit of size below the matched hardness threshold. No actual unrestricted FLMV or higher-QSAT forbidden-region entry follows. The construction uses explicit ordinary circuits, but does not establish a nonrelativizing or nonalgebrizing separation; the counting property at a chosen fixed threshold alone does not supply a useful natural property against all polynomial-size circuits. No ETH or SETH premise is used. The proof does not establish bibliographic novelty.
+
+\begin{thebibliography}{9}
+\bibitem{Kannan} R. Kannan, Circuit-size lower bounds and non-reducibility to sparse sets, Information and Control 55 (1982).
+\bibitem{CW} J.-Y. Cai and O. Watanabe, On proving circuit lower bounds against the polynomial-time hierarchy, \href{https://doi.org/10.1137/S0097539703422716}{SIAM J. Comput.}
+\bibitem{UC} ENCRYPTO, \href{https://github.com/encryptogroup/UC}{Valiant universal circuit compiler}, implementation reference.
+\bibitem{DvM} S. Diehl and D. van Melkebeek, \href{https://doi.org/10.1137/050642228}{Time-space lower bounds for the polynomial-time hierarchy on randomized machines}.
+\bibitem{W} R. Williams, \href{https://doi.org/10.1145/3717823.3718225}{Simulating time with square-root space}, STOC 2025.
+\bibitem{NR} A. Razborov and S. Rudich, \href{https://eccc.weizmann.ac.il/report/1994/010/}{Natural proofs}.
+\end{thebibliography}
+\end{document}
