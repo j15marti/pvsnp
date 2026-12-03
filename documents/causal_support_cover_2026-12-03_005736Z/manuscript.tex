@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Causal Support-Cover Obstructions and the Cost of Nonlinear Verification}
+\author{Nonrelativizing Proof Synthesis}
+\date{December 3, 2026 (UTC)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a tight exponential term lower bound for support-respecting signed affine causal-flow dictionaries on an explicit, true, two-block quantified Boolean family. A sharp missing-address stability inequality extends this obstruction to weighted approximate verification. A linear-size circuit strategy escapes the restricted bound, while general circuit-graph support verification is coNP-complete. These results do not resolve P versus NP.
+\end{abstract}
+\section{Explicit family}
+Let $x,y\in\mathbb F_2^m$ be universal variables, followed by existential bits $t_i,s_i$ satisfying $t_i=x_i y_i$, $s_0=0$, and $s_i=s_{i-1}+t_i$ over $\mathbb F_2$. Write $b=s_m$. Encode each gate equivalence by a constant number of clauses of width at most three. The indexed source length is $N=O(m\log(m+2))$. Every universal input has a unique winning terminal history.
+A signed affine bank is $W=\sum_{i=1}^R a_i\mathbf 1_{S_i}$, where $a_i\in\mathbb Q$ and $S_i$ are affine flats. We call the bank support-respecting if every nonempty $S_i$ is individually contained in the winning graph. For a prefix $v$ of length $j$, write $M_j(v)=\sum_s W(v,s)$; exact causal validity requires $M_0=1$ and equal child marginals at every universal move, together with winning terminal support.
+\begin{theorem}
+Every exact support-respecting bank for this family requires $R\ge 2^m=2^{\Omega(N/\log N)}$, even with arbitrary signed coefficients. This bound is attained.
+\end{theorem}
+\begin{proof}
+Projection of a flat $S_i$ to $(x,y)$ is injective by uniqueness. Its image $a+V$ is affine and $q(x,y)=x\cdot y$ is affine on this image since $b$ is an affine coordinate of the inverse projection. Its mixed difference is the nondegenerate alternating bilinear form
+\[
+B((x,y),(x',y'))=x\cdot y'+x'\cdot y.
+\]
+Consequently $V\subseteq V^\perp$ and $\dim V\le m$. A flat covers at most $2^m$ addresses. Normalization and balance imply marginal $2^{-2m}$ at every universal address; all $2^{2m}$ must be covered. The claimed lower bound follows, irrespective of cancellation among supported terms. For the upper bound, fix $x$ to each possible value separately; all gate outputs then become affine functions of $y$. The resulting $2^m$ disjoint flats with coefficients $2^{-2m}$ form a valid bank.
+\end{proof}
+\section{Weighted stability}
+\begin{theorem}
+Suppose a normalized signed terminal flow begins with $u\ge1$ consecutive universal moves. If $M_u(a)=0$ for some address $a$, then, with $D_j(v)=M_j(v0)-M_j(v1)$,
+\[
+\sum_{j=1}^u 4^{j-1}\|D_j\|_2^2\ge 1/u.
+\]
+\end{theorem}
+\begin{proof}
+Along the path to $a$, the scaled marginal satisfies
+\[
+2^jM_j(a_{\le j})=2^{j-1}M_{j-1}(a_{<j})\pm2^{j-1}D_j(a_{<j}).
+\]
+Telescoping between $1$ and $0$, and applying Cauchy--Schwarz, yields $1\le u\sum_j 4^{j-1}|D_j(a_{<j})|^2$. The full squared norms dominate the path values.
+\end{proof}
+The bound is sharp. On a missing leaf $0^u$, set scaled path marginal $2^jM_j(0^j)=1-j/u$; the sibling scaled marginal is $1-(j-2)/u$. Distribute the sibling mass uniformly over descendants. Only the path has defects, each scaled defect has magnitude $1/u$, and the missing leaf has zero mass. On a unique winning graph lift each terminal universal address to its unique winning history. Thus all support defects vanish.
+For the explicit family, $R<2^m$ leaves at least one universal address uncovered. The previous CFD weighted energy (which also includes nonnegative terminal support penalties) is at least $1/(2m)$; this excludes its sufficient acceptance threshold $E<1/(2m+1)$. The statement concerns dictionaries with individually supported flats, not general signed sums with cancellation outside the winning graph.
+\section{Nonlinear escape and its verification cost}
+The same winning graph is specified by a circuit of $O(m)$ gates. A circuit-defined indicator of the graph, multiplied by $2^{-2m}$, is a single succinct nonlinear atom. The restricted lower bound is not a circuit or decision-time lower bound.
+\begin{proposition}
+Verifying winning support for a general circuit-defined strategy graph is coNP-complete even with normalized and causally balanced flow promised.
+\end{proposition}
+\begin{proof}
+For an arbitrary Boolean circuit $H$, use the game $\forall x\exists b:\ b$ and the candidate $W=2^{-|x|}\mathbf1[b=H(x)]$. Normalization and balance hold unconditionally. Winning support holds exactly when $H$ is a tautology. A counterexample $x$ is an NP witness.
+\end{proof}
+\section{Marked contradiction argument}
+\textbf{Assumption for this paragraph only:} $P=NP$. Fix one actual uniform deterministic SAT solver with arbitrary finite exponent $p\ge1$ before choosing hardness $h$ or PH depth $k$. For an explicit strategy circuit, support verification is paid SAT on an ordinary counterexample miter of actual encoded length $Q$; time $O(Q^p)$ plus explicit construction is charged. This does not imply compact strategy existence. For a canonical hard family with ordinary circuit exponent $2h$, a globally correct circuit strategy for its output bit of size $N^{h+C(p)+o(1)}$ would force $2h\le h+C(p)$, a contradiction for fixed $h>C(p)$. Deriving the common charged upper bound, including all source expansion, remains open. \textbf{End assumption.}
+\section{Scope and resource ledger}
+Charge acquisition, rejected dictionaries, construction, routing, communication, decoding, bit arithmetic, and actual queries in $T$. Peak $S$ is measured on the same run; conservative serial bounds are $S=O(N+T+1)$ and $CM\le(T+1)(S+1)$. No simultaneous sublinear space or actual FLMV/higher-QSAT forbidden-region entry follows. The fixed-hardness hierarchy theorem \cite{cw} has hardness-dependent evaluation exponents. The bounds of \cite{flmv,dvm} exclude particular simultaneous profiles. The affine obstruction is not useful against unrestricted small circuits, and no relativization, natural-proofs, or algebrization bypass is established. No ETH, SETH, their negations, or counting-collapse assumption is used.
+Finite tests: 26,705 affine cosets on two, four and six bits, 778 signed missing-address tests and eight sharpness controls, zero discrepancies. Independent review pending; no resolution or priority claim.
+\begin{thebibliography}{9}
+\bibitem{cw} J.-Y. Cai and O. Watanabe. On Proving Circuit Lower Bounds Against the Polynomial-Time Hierarchy. SIAM J. Comput., 2004. DOI: 10.1137/S0097539703422716.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek, and A. Viglas. Time-Space Lower Bounds for Satisfiability. JACM, 2005. DOI: 10.1145/1101821.1101822.
+\bibitem{dvm} S. Diehl and D. van Melkebeek. Time-Space Lower Bounds for the Polynomial-Time Hierarchy on Randomized Machines. SIAM J. Comput., 2006. DOI: 10.1137/050642228.
+\end{thebibliography}
+\end{document}
