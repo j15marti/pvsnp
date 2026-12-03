@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Causal Direction Matroids: A Palette Dichotomy and Terminal Quotient Rule}
+\author{Proof Synthesis Research Note}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify isolated causal linear-response games with a fixed finite binary direction palette. An independent palette admits an exact two-history nontruth certificate; every dependent palette is PSPACE-complete at unrestricted quantifier depth, even with constant target, no zero response columns, and pointwise full palette rank. The proof uses a minimal binary dependence and a terminal quotient to lift the three-direction construction of CRD-1. This also gives a selective contraction rule when a terminal response span removes all remaining palette dependencies. No separation of P and NP is claimed.
+\end{abstract}
+\section{Model}
+Fix a nonempty finite set $D\subseteq \mathbb F_2^r\setminus\{0\}$ of distinct vectors. An explicit quantified prefix contains universal bits $U$ and private existential response bits $y_i$. Its payoff is
+\[
+ \sum_i a_i(U_{<i})y_i=b(U).
+\]
+Each column is a Boolean-circuit-selected element of $D$ (zero may optionally be permitted); only universal bits preceding that response are inputs. The target is an ordinary circuit on all universal bits. All circuits and prefix are part of the encoded input $N$. We consider an isolated module, with no core. A history is a complete assignment to universal bits; pointwise feasibility permits independently selected response bits for that history, whereas truth requires a causal strategy. Full palette rank means that each history's active columns span $\operatorname{span}(D)$, not necessarily the ambient space.
+\section{Exact terminal quotient}
+\begin{lemma}[Terminal quotient]
+Suppose a final existential block after all universal moves contains fixed columns spanning $K\leq\mathbb F_2^r$, and these private variables occur nowhere else. Let $\pi:V\to V/K$ be the quotient map. Deleting this block and replacing every earlier column and the target by its image under $\pi$ preserves root truth.
+\end{lemma}
+\begin{proof}
+For each completed history and preceding response sequence, the terminal equation is solvable in the final private bits exactly when $b(U)+\sum_{i}a_i(U_{<i})y_i$ belongs to $K$, equivalently its quotient is zero. A winning projected strategy lifts by solving the final linear system for each observed history; a winning original strategy projects. This proves both directions without acquiring the strategies. A fixed linear map realizing the quotient can be constructed by Gaussian elimination and applied to the supplied circuit outputs. For a fixed palette the linear work per output is constant. For variable $r$ charge the basis calculation and all output gates; no free representation conversion.
+\end{proof}
+\section{Independent directions}
+\begin{lemma}[Independent palette]
+If $D$ is independent, nontruth has a certificate of at most two complete universal histories. Truth is coNP-complete for arbitrary circuit targets, even with one nonzero allowed direction used throughout and pointwise feasibility. Under the promise of a constant target and pointwise feasibility, every such game is true.
+\end{lemma}
+\begin{proof}
+Change coordinates to the basis $D$ of its span, extending to the ambient space if necessary. A target outside the span immediately gives a one-history obstruction. Each response changes only one coordinate. For coordinate $j$, identify the last active response by its position and its preceding universal prefix, or NONE. The final target coordinate must be zero on histories with NONE, and must agree on any two histories with the same last active node. Necessity follows because the state cannot change after that node and is a deterministic function of the preceding universal prefix. Sufficiency follows by resetting that coordinate at each active node to the common final target on histories for which it is the last such node, and arbitrarily if no such history exists. Other coordinates are unaffected. This defines strategies without computing them. The resulting one/two-history obstruction is polynomially checkable, and with fixed $D$ a shared two-copy circuit and prefix-equality flags give a near-linear encoded SAT miter for nontruth. For hardness choose $d\in D$ and the game $\exists y\forall z,u:dy=d(z\land C(u))$. Each history is feasible and truth holds exactly when $C$ is unsatisfiable. For constant target, pointwise feasibility ensures every required nonzero coordinate is activated at least once on every history, and its value may be fixed at the first activation.
+\end{proof}
+\section{Dependent directions}
+\begin{theorem}[Fixed-palette dichotomy]
+For every fixed dependent $D$, truth of causal response games is PSPACE-complete at arbitrary depth, even when every response column is nonzero, the target is constant, and every completed history has full palette rank. In particular, forbidding literal triples $a,b,a+b$ in the original palette does not restore tractability.
+\end{theorem}
+\begin{proof}
+Choose an inclusion-minimal dependent subset $C=\{c_1,\ldots,c_\ell\}\subseteq D$. Over $\mathbb F_2$, $\ell\geq3$, its sole nonzero relation is $\sum c_i=0$, and any proper subset is independent. Put $K=\operatorname{span}(c_1,\ldots,c_{\ell-3})$. The remaining three quotient images $d_1,d_2,d_3$ are distinct and nonzero: otherwise a proper subset of $C$ would be dependent. Their sum is zero, so they form precisely the three nonzero vectors of the two-dimensional quotient $W=\operatorname{span}(C)/K$.
+
+For completeness reconstruct the three-line QBF reduction of CRD-1. In $W$ write $L_i=\operatorname{span}(d_i)$. At a node carry a designated line $L$, and use the accumulated residual as state. At the terminal append two private responses: the first direction is the designated line, the second direction is a different line if the original circuit payoff is true, and the same line otherwise. Both are nonzero and available after all original universal choices. The winning residual set is $W$ if the payoff is true and $L$ if false.
+
+For an original universal bit, use a universal selector and preserve the designated line on both branches. Intersection implements AND. For an original existential bit, use a private response in direction $L$, then a universal selector assigning the original bit and designating the other two lines $L',L''$ on its two branches. If the child winning sets are each $W$ or their respective designated lines, their intersection is zero when both false, a line distinct from $L$ when exactly one true, and $W$ when both true. Adding $L$ gives $L$ in the first case and $W$ otherwise. This implements OR. All directions depend solely on past universal selectors, not on response values or future moves. Start with residual $d_2$ outside initial $L_1$. By backward induction the transformed game is true exactly when the original QBF is true.
+
+Prepend one dummy original existential bit ignored by the original payoff. Its direction and the next response direction (or terminal first direction) are distinct, so every completed selector history spans $W$. Lift each response direction to its chosen representative among $c_{\ell-2},c_{\ell-1},c_\ell$ and use constant target $c_{\ell-1}$. Append terminal responses in the fixed directions $c_1,\ldots,c_{\ell-3}$. By the terminal quotient lemma the lifted game has exactly the original truth. Every history spans $\operatorname{span}(C)$, since the quotient images span $W$ and the terminal directions span $K$. If $D$ has extra rank, extend a basis of $\operatorname{span}(C)$ to a basis of $\operatorname{span}(D)$ using elements of $D$, and append these additional complementary directions as terminal responses. They do not change truth: every other contribution and the target lies in $\operatorname{span}(C)$, and a sum of the complement directions lies there only when it is zero. They enforce full palette rank.
+
+The line selector is a three-state Boolean circuit updated at each simulated existential move; sharing those states and using the original payoff once gives $O_D(g+m)$ gates for $g$ original gates and $m$ original quantified bits. Indexed source size is $\widetilde O_D(g+m)$ with standard explicit encoding. The terminal slack is constant for fixed $D$. The construction is uniform and uses no SAT calls. PSPACE membership follows by depth-first game evaluation. The reduction is bitwise and can increase the quantifier depth, so no fixed-depth lower bound is asserted.
+\end{proof}
+\section{Selective escape and accounting}
+If a supplied isolated terminal response span $K$ leaves the distinct nonzero projected directions independent, the terminal quotient rule followed by the last-active test gives exact root admission in coNP for arbitrary depth. For a fixed palette and fixed quotient, the two-history miter has $\widetilde O(N)$ encoded size: two copies of the original circuit, constant linear output maps, coordinate selection, active-node and prefix-equality flags. Under the separately marked hypothesis $P=NP$ with a fixed actual deterministic SAT exponent $p\geq1$, this gives conditional $\widetilde O(N+N^p)$ time with indexed input and charged construction. Materialization and the actual SAT scratch space must be counted together: $S\leq\widetilde O(N)+S_{\rm SAT}(Q)$, and $CM\leq(T+1)(S+1)$ for these same-run caps. A conservative circuit simulation costs polynomial in $T+N$, not an independent small-gate guarantee. No automatic sublinear space cap follows.
+
+The dependent case rules out universal arbitrary-depth polynomial-time admission unless $P=PSPACE$. This is not a contradiction under $P=NP$. Neither ETH nor SETH is assumed. The reduction can use oracle leaf payoffs, so no nonrelativization, algebrization, or natural-proofs bypass is established. Neither the matched-hardness target $b(2h)\leq b(h)+O_p(1)$ nor all-input simultaneous FLMV/higher-QSAT crossing has been derived. First open: derive from actual ordinary SAT code a root-preserving transformation that creates suitable terminal slack or removes dependent directions on arbitrary fixed-depth inputs, charging discovery, failed transformations, remaining core, and same-run workspace. The original bitwise QBF compiler cannot be used as a fixed-$k$ resource transfer.
+\section{Evidence and context}
+The companion JavaScript checker exhausts nonempty palettes in dimensions 1--4, extracts a minimal circuit from each dependent palette, checks its quotient triangle, tests lifted QBF games with circuit lengths 3--5, and verifies terminal quotient identities. These are finite semantic checks, not asymptotic benchmarks. This note extends and independently reconstructs the CRD-1 three-direction reduction; it does not claim bibliographic priority. ATF-1's parity token and explicit history lower bounds concern a distinct representation and do not imply unrestricted decision hardness beyond their stated scope. Expansion versus other QBF proof systems is discussed in \cite{janota}; actual simultaneous time-space lower bounds in \cite{flmv,dvm}.
+\begin{thebibliography}{9}
+\bibitem{janota} M. Janota and J. Marques-Silva. Expansion-based QBF solving versus Q-resolution. Theoretical Computer Science 577, 25--42 (2015). \url{https://doi.org/10.1016/j.tcs.2015.01.048}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek and A. Viglas. Time-space lower bounds for satisfiability. JACM 52 (2005). \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{dvm} S. Diehl and D. van Melkebeek. Time-space lower bounds for the polynomial-time hierarchy on randomized machines. SIAM J. Comput. 36 (2006). \url{https://doi.org/10.1137/050642228}.
+\end{thebibliography}
+\end{document}
