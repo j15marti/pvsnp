@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\SAT}{\mathrm{SAT}}
+\newcommand{\QBF}{\mathrm{QBF}}
+\title{Boolean Inductive Certificates and the Common-Exponent Admission Frontier}
+\author{P versus NP research project: Nonrelativizing Proof Synthesis}
+\date{December 3, 2026 (UTC)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We replace integer prefix-marginal certificates by one-bit inductive winning regions, for either truth value. A supplied certificate is checked by a single ordinary SAT counterexample query. For fixed-depth quantified Boolean decision circuits, the reverse transfer to these weaker certificates uses one residual decision-circuit copy, rather than a linear number. Under a marked assumption \(P=NP\), paid bounded admission and budget doubling give an equivalence between common fixed-depth certificate, nonuniform circuit, and uniform time exponents. An escape construction shows why computing all residual values is not necessary for deciding a root. No common exponent is derived from \(P=NP\), no simultaneous low-space bound is obtained, and no separation is claimed.
+\end{abstract}
+\section{Inductive certificates}
+Let \(F=Q_1z_1\cdots Q_nz_n\,V(z)\) be a closed prenex Boolean formula, of original encoded length \(N\), with at most \(k\) quantifier blocks. Let \(a\in\{0,1\}\) be a proposed outcome. A circuit \(I(j,v)\) on an index and a canonical zero-padded prefix labels a subset of the game tree. The player seeking outcome 1 owns existential moves; the player seeking outcome 0 owns universal moves.
+\begin{theorem}
+The root has outcome \(a\) if and only if there is an ordinary Boolean circuit \(I\) satisfying
+\begin{align}
+ I(0,\epsilon)&=1,\\
+ I(j,v)&\implies I(j+1,v0)\lor I(j+1,v1)
+   &&\text{at a move owned by the player seeking }a,\\
+ I(j,v)&\implies I(j+1,v0)\land I(j+1,v1)
+   &&\text{at any other move},\\
+ I(n,z)&\implies V(z)=a.
+\end{align}
+For a supplied circuit of encoded length \(L\), validity is exactly the unsatisfiability of an ordinary counterexample formula of encoded length \(\widetilde O(N+L)\).
+\end{theorem}
+\begin{proof}
+Backward induction proves that every labeled prefix has residual truth \(a\), using the OR or AND semantics of its quantifier. The root is labeled. Conversely, label all prefixes whose residual truth is \(a\), or label only a winning strategy subtree. These labels have finite Boolean circuits, without a size guarantee. The verifier searches for a bad index and canonical prefix violating one of the displayed implications. It uses a constant number of circuit copies, the original matrix, range checks and prefix padding. Tseitin encoding gives the claimed size in a standard indexed bounded-fan-in basis. Solving the miter is charged; this is coNP verification, not a proved polynomial-time deterministic verifier.
+\end{proof}
+A nonzero-mass prefix certificate from PMC-1 gives such an invariant. The converse construction need not preserve its mass-circuit size. The general winning-region and Skolem certificate principles are familiar; we make no claim of priority for them.
+\section{Quantitative admission transfer}
+Use a fixed padded indexed encoding of CNF or DNF matrices with constant-literal tags and explicit ports. Unused quantified variables may remain. Let \(D_k(M)\) be the truth function for encoded formulas padded to capacity \(M\) with at most \(k\) blocks, either initial polarity, rejecting malformed inputs. Write \(C_k(M)\) for its minimum ordinary gate count. Let \(B_k(N)\) be the maximum over formulas of size at most \(N\) of the minimum explicit circuit description length of a valid invariant for their correct outcome.
+\begin{theorem}
+With the stated padding convention,
+\[
+ B_k(N)\leq\widetilde O(C_k(O(N))+N).
+\]
+\end{theorem}
+\begin{proof}
+For a fixed formula, construct an adapter \(R_F(j,v)\) retaining its quantifier prefix and replacing each already assigned literal by its constant value. Assigned original variables become dummy quantifiers. The resulting residual encoding has capacity \(O(N)\). Hardwired variable indices, index comparisons and multiplexers suffice in \(\widetilde O(N)\) gates. Consequently
+\[
+ I(j,v)=[D_k(R_F(j,v))=a]
+\]
+is a valid invariant for the actual outcome. Only one decision-circuit copy is used; indexed circuit description overhead is polylogarithmic. An incompatible encoding must pay for its adapter.
+\end{proof}
+In the other direction, the universal answer game of UAG-1 has prefix \(\forall x\exists b\), with continuation playing the encoded game if \(b=1\), its dual otherwise, and forcing \(b=0\) for malformed encodings. A schedule of \(k+1\) alternating blocks starting existential contains any original or dual prefix of at most \(k\) blocks with offset zero or one. Allocate at most \(N\) variable slots per block. Unused slots are dummy for fixed \(x,b\); a sorting network routes literal values by variable ID and restores record order. With padded CNF/DNF records this costs \(\widetilde O(kN)\) gates, including validity and matrix evaluation; final existential Tseitin variables give at most \(k+3\) blocks. For any valid true invariant, all prefixes after \(x\) are labeled, and exactly the correct \(b\) is labeled after the answer move. Thus
+\[
+ C_k(N)\leq O(B_{k+3}(\widetilde O(kN))+N).
+\]
+This transfer uses the one-bit invariant, not a sum over histories. Together these inequalities preserve existence of a common polynomial exponent across fixed \(k\), allowing a constant exponent increase for polylogarithmic factors. They do not remove source expansion for a hard language reduced to QBF.
+\section{Marked contradiction lane: uniform acquisition}
+\textbf{Assume \(P=NP\)} and fix one ordinary uniform deterministic SAT solver of time \(O(Q^p)\), with \(p\) arbitrary finite, before selecting \(h\) or \(k\).
+For budget \(B\), explicitly allocating the candidate bits, bounded invariant admission is
+\[
+ \exists I\ \forall w\;\neg \mathrm{Bad}(F,a,I,w).
+\]
+The matrix has polynomial-time computation with a fixed exponent independent of depth. First compile counterexample search for a supplied circuit into SAT and solve it using the actual solver. Then compile this deterministic computation on free candidate bits into another SAT instance. Elementary polynomial tableau and circuit simulation give a conservative charged bound
+\[
+ (N+B+2)^{O((p+1)^2)}
+\]
+per admission decision. No oracle answers are free. Test both outcomes at budgets \(1,2,4,\ldots\). Exactly one outcome is admissible, and finite completeness guarantees eventual termination. The geometric sum of all failed and successful tests is bounded by \((N+B_{\min}(F)+2)^{O((p+1)^2)}\), where \(B_{\min}\) is the minimum correct certificate length. Actual certificate extraction, if desired, costs additional paid prefix queries. Decision does not require extraction.
+\begin{corollary}
+Under the marked assumption the following are equivalent: existence of a common polynomial exponent for \(B_k\) for all fixed \(k\); existence of a common polynomial exponent for \(C_k\) for all fixed \(k\); and existence of one uniform deterministic QBF program with a common polynomial time exponent on every fixed-\(k\) slice. Constants and onset lengths may depend on \(k\).
+\end{corollary}
+\begin{proof}
+The first implies the third by doubling search with no need to know the constants. The third implies the second by polynomial circuit simulation of clocked computations on each fixed slice. The second implies the first by the one-copy construction.
+\end{proof}
+This equivalence does not follow merely from qualitative PH collapse, which permits a different exponent at every fixed depth. A common bound with constants uniform even when \(k\) grows with \(N\) would be a stronger assertion and imply \(P=PSPACE\). Neither assertion is derived here. \textbf{End marked assumption.}
+\section{Escapable exact-label obstruction}
+\begin{proposition}
+From any closed QBF \(H=Qz\,V(z)\) construct
+\[
+ F=\exists e\,Qz\,(\neg e\lor V(z)).
+\]
+It is true with a constant-gate invariant labeling the root and all prefixes with \(e=0\). Yet an exact residual truth circuit for all prefixes must compute \(H\) at the prefix \(e=1\).
+\end{proposition}
+Thus the source-and-prefix exact residual evaluation problem on these trivial-root games is PSPACE-hard. This is not a root decision lower bound. More quantitatively, for a matched hard family \(f_m(x)=\exists a\,\forall c\,V_m(x,a,c)\) with gate lower bound \(>m^h\), consider
+\[
+ F_m=\exists e\,\forall x\,\exists a\,\forall c\,(\neg e\lor V_m(x,a,c)).
+\]
+A constant-gate invariant certifies the escape. Any exact label circuit for all prefixes computes \(f_m\) by fixing the prefix length and \(e=1\) and feeding \(x\). Its gates therefore exceed \(m^h\) on the matched hard lengths (same circuit basis, with constants and wire specialization allowed). If CNF syntax is required, introduce terminal existential gate-equivalence variables and charge them. Explicit ports and the original encoding \(N_h(m)\) of the verifier are charged. We assert no superpolynomial lower bound in \(N_h\). In particular exact labels must not be imposed as a compulsory route to decision. Cai and Watanabe's fixed-hardness construction has evaluator exponent depending on hardness \cite{cw}.
+\section{CLOCK and the remaining squeeze}
+For the serial implementation, include source preparation, all failed budgets, SAT-query generation and solving, addressing, routing, arithmetic, and decoding in \(T\). The conservative same-run bounds are \(S=O(N+T+1)\) and \(CM\leq(T+1)(S+1)\) in a bit model. No independent resource minima are combined. Under the compatible original QSAT encoding and random-access machine assumptions, the deterministic checkpoint simulation, diagonalization and local reduction of Diehl and van Melkebeek \cite{dvm} exclude simultaneous exponents satisfying
+\[
+ \tau_k+(k-1)\sigma_k<k.
+\]
+For a common time exponent \(t\), compatible simultaneous space exponents therefore obey \(\sigma_k\geq(k-t)/(k-1)\) when \(k>t\). A common saving \(\sigma_k\leq1-\epsilon\) would contradict the bound for a sufficiently large fixed \(k>1+(t-1)/\epsilon\). Our actual upper bounds do not enter this forbidden region. FLMV likewise imposes simultaneous resource restrictions, not an exclusion of all polynomial SAT times \cite{flmv}.
+For a matched hard family with lower bound \(m^{2h}\) and source length \(N_h=m^{\alpha_h+o(1)}\), a certificate exponent \(c\) in \(N_h\) yields an exponent \(\alpha_h c\) in \(m\), plus charged input-reduction gates. We still require a solver-dependent subcritical admission bound (e.g. \(h+O_p(1)\) in the original hard-family input scale), or a common-exponent low-space compiler. A lower bound is not an equality for the minimum exponent.
+The semantic induction relativizes with matching oracle operations. No natural-proofs or algebrization bypass is established \cite{rr,aw}; no ETH/SETH or their negations are assumed. The primary objective remains open.
+\section{Finite checks and review}
+The executed checker (pnp commit \texttt{b869ccce9e62d9042ed6da5d2ec76f37a1c89746}) verified 16,384 two-move candidate/answer pairs, 2,048 three-move constructed certificates, 30,720 residual substitutions, 2,048 escape controls, and 2,544 sparse-carry/toggle peer replay checks, with zero discrepancies. It checks finite semantics, not asymptotic runtime. See the role-owned report (commit \texttt{3adc098ebd9c6d185a85d5334267d3a1e6986594}). Independent review remains pending. Related certifying solver implementations include CADET and DepQBF. The manuscript is a scoped research note, not a solution to P versus NP.
+\begin{thebibliography}{9}
+\bibitem{cw} J.-Y. Cai and O. Watanabe, On proving circuit lower bounds against the polynomial-time hierarchy, \href{https://doi.org/10.1137/S0097539703422716}{SIAM J. Comput. (2004)}.
+\bibitem{dvm} S. Diehl and D. van Melkebeek, Time-space lower bounds for the polynomial-time hierarchy on randomized machines, \href{https://doi.org/10.1137/050642228}{SIAM J. Comput. (2006)}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek and A. Viglas, Time-space lower bounds for satisfiability, \href{https://doi.org/10.1145/1101821.1101822}{JACM (2005)}.
+\bibitem{rr} A. Razborov and S. Rudich, \href{https://eccc.weizmann.ac.il/report/1994/010/}{Natural proofs}.
+\bibitem{aw} S. Aaronson and A. Wigderson, \href{https://eccc.weizmann.ac.il/report/2008/005/}{Algebrization: A new barrier in complexity theory}.
+\end{thebibliography}
+\end{document}
