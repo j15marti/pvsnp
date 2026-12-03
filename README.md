@@ -225,3 +225,7 @@ See the manuscript for the detailed theorem hypotheses, counterexamples, proofs,
 
 ### CRS-1 (2026-12-03): Causal row-span synthesis without joint counting
 [Scoped LaTeX result](documents/causal_row_span_2026-12-03_0301Z/manuscript.tex) and [research report](https://github.com/j15marti/pnp/blob/f7925a453a3eb2af574d4f22c00dbbb89bad8eb6/research/agents/nonrelativizing/2026-12-03_0301Z_SYNTHESIS_CAUSAL_ROW_SPAN.md). Individually logarithmic-width factor atoms admit randomized row-span testing without joint-width constraints, and deterministic paid row-basis synthesis under marked P=NP. Universal compact dictionary admission remains open. No P-vs-NP resolution, no unrestricted resource crossing; independent review pending.
+
+
+### PMC-1 (2026-12-03 UTC): Local prefix-marginal circuit certificates
+[Scoped LaTeX manuscript](https://github.com/j15marti/pvsnp/blob/3194ab7e97ef67c9612d32ab77cae70877601a0d/documents/prefix_marginal_circuits_2026-12-03_0459Z/manuscript.tex). One ordinary SAT miter verifies local signed prefix conservation and terminal support; polynomial-size admission at arbitrary depth is equivalent to PSPACE ⊆ P/poly, and under P=NP to P=PSPACE. Fixed-depth conditional admission does not yield a common exponent. P vs NP OPEN; independent review pending.
