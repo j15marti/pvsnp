@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\title{Exact Rank-Reset Compilation for Quantified Boolean Circuits\\and a Block-Boundary Rank Explosion}
+\author{P versus NP Research Program\\Nonrelativizing Proof Synthesis}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a rank-capped, SAT-query algorithm for exact finite-field tensor-train synthesis from explicit Boolean circuits. On a semantic persistence promise, innermost quantifier blocks can be eliminated and the representation reset after each elimination; if ordinary P=NP, the resulting uniform running time is polynomial with exponent independent of quantifier depth. We also exhibit an unconditional exponential rank explosion after one block, despite low rank at every source cut and an easy root decision. The result is scoped, not a resolution of P versus NP.
+\end{abstract}
+\section{Exact cross acquisition}
+Let a circuit $F(x,y)$ have complete encoded length $B$ and $n$ input variables. Its matrix $M_{x,y}=F(x,y)$ is over $\F$. For selected prefix and suffix sets $P,S$ of cardinality $r$, maintain an invertible minor $A=M(P,S)$ and the approximation
+\[
+ H(x,y)=M(x,S)A^{-1}M(P,y).
+\]
+The empty approximation is zero.
+\begin{lemma}
+If $H(x,y)\ne M(x,y)$, appending $x$ to $P$ and $y$ to $S$ yields an invertible minor of order $r+1$. If no such pair exists, $\operatorname{rank}M=r$.
+\end{lemma}
+\begin{proof}
+The enlarged minor has Schur complement $M(x,y)-H(x,y)=1$; both addresses must be new because equality already holds on the selected rows and columns. If there is no mismatch, the cross factorization is exact and has rank at most $r$, while $A$ has rank $r$.
+\end{proof}
+Construct the ordinary Boolean miter $F\oplus H$. Its indexed Tseitin encoding has length $\widetilde O((r+1)(B+n)+r^2)$: at most $2r+1$ copies of $F$ and a quadratic Boolean bilinear form suffice. Decision and witness extraction require at most $n+1$ ordinary SAT decisions at this scale by prefix self-reduction. With a cap $R$, after at most $R+1$ successful pivots we either obtain the full rank or a nonsingular $(R+1)$-minor witnessing overflow. All matrix entries are evaluated on explicit circuit inputs, and all arithmetic is binary Gaussian elimination.
+\section{Block elimination}
+\begin{lemma}
+If $S$ indexes a column basis, then for every earlier prefix $x$,
+\[
+ \exists y\,F(x,y)=\bigvee_{c\in S}F(x,c).
+\]
+For universal elimination the analogous construction uses the column basis of $1+F$ and negates the disjunction.
+\end{lemma}
+\begin{proof}
+A row vanishes on the basis columns if and only if it vanishes on every column. Complementation exchanges universal and existential quantification and adds at most one to the rank. An empty disjunction is false.
+\end{proof}
+The suffix assignments are actual fixed addresses, not predictions of future moves. The resulting Boolean function is exact for all earlier prefixes.
+\section{Exact representation reset}
+For a nonzero Boolean function on $n$ bits define $M_j(p,s)=F(ps)$ with $|p|=j$. Let $r_j$ be its rank and take full-rank minors $A_j=M_j(P_j,S_j)$, with $r_0=r_n=1$. Define row coordinates
+\[
+ \alpha_j(p)=M_j(p,S_j)A_j^{-1}.
+\]
+For $b\in\{0,1\}$ let the $a$th row of $T_j(b)$ be $\alpha_j(P_{j-1}[a]b)$. Restricting row functions to suffixes beginning with $b$ is linear, so
+\[
+ \alpha_j(pb)=\alpha_{j-1}(p)T_j(b),\qquad
+ F(x)=T_1(x_1)\cdots T_n(x_n).
+\]
+This gives the finite-field tensor-train form, related to unfolding-rank and multiplicity-automaton methods \cite{oseledets,beimel}. Conversely any such train factors each cut matrix through its internal dimension, which is therefore at least $r_j$. A zero function uses a constant. If all ranks are at most $R$, its train has $O(nR^2)$ bits of matrix entries and an evaluator of $O(nR^2)$ ordinary binary gates; address lists and construction are charged separately.
+\begin{theorem}[Conditional common exponent]
+Assume ordinary $\mathrm{P}=\mathrm{NP}$, and fix an actual uniform deterministic SAT implementation running in $O(Q^p)$ time before choosing the number of quantifier blocks $k$ or hardness parameter $h$. Let $N$ be the original complete encoded QBF length. If every exact residual after innermost whole-block elimination has every prefix/suffix rank at most $R\le N^r$ in the remaining order, for a fixed $r$ independent of $k$, then a single deterministic algorithm decides the promised class in $(N+R)^{O(p+1)}$ time, with the exponent independent of $k$. An explicit rank overflow is returned if the promise fails.
+\end{theorem}
+\begin{proof}
+Acquire the source train, eliminate the last block with the basis lemma, then reacquire the exact residual train. Repeat for at most $k\le n\le N$ blocks. A reset circuit has indexed length $\widetilde O(nR^2+n)$, and a block-eliminated circuit has length $\widetilde O(n(R+1)^3+n)$. Maximum cross-miter query length is thus $\widetilde O(N(R+2)+n(R+2)^4)$, including the initial source. There are at most $O((n+1)^3(R+2))$ ordinary SAT decisions, including counterexample extraction, failed tests, and block-basis calls. Exact field arithmetic, explicit evaluations, query generation, routing, and rebuilding take polynomial time in $N+R$ with fixed degree, even allowing polynomial tape-indexing overhead. This proves the asserted conservative time bound. For the same serial implementation $S=O(N+T+1)$ and $\mathrm{CM}=O((T+1)(S+1))$. No simultaneous sublinear-space cap follows.
+\end{proof}
+The promise refers to the matrix functions, not merely the syntactic structure of the source. A CNF conversion with auxiliary variables need not preserve it.
+\section{Unconditional falsifier}
+\begin{theorem}
+There is a family with polynomial source ranks in every variable order and linear-size ordinary circuits, but exponential residual rank after a single existential block, in either polarity and in every order respecting a specified earlier block boundary.
+\end{theorem}
+\begin{proof}
+Let $m=2^\ell\ge2$, $x,y\in\{0,1\}^m$, and let $z$ be an $\ell$-bit index. Put
+\[
+ F(x,y,z)=x_z\oplus y_z=\sum_{i=0}^{m-1}[z=i](x_i+y_i).
+\]
+Every summand separates over any cut into a product of two functions, giving rank at most $2m$ in every order. Binary multiplexer trees implement the circuit in $O(m)$ gates. Its explicit indexed length, including the prefix, is $N=O(m\log m)$. A direct guarded CNF also has length $O(m\log^2 m)$.
+After $\exists z$, the residual is $G(x,y)=[x\ne y]$. At the boundary $x\mid y$, its matrix is $I+J$, where $J$ is the all-ones square matrix of order $2^m$. In characteristic two $J^2=0$, whence $(I+J)^2=I$. Its complement has matrix $I$. Both ranks equal $2^m$, unaffected by permutations within either block. The exact fixed-boundary train thus requires exponential width, at least $2^{\Omega(N/\log N)}$ in the stated circuit encoding. Nevertheless $G$ has an ordinary $O(m)$-gate implementation, and the quantified game $\exists x\forall y\exists z\,F$ is false because the universal player chooses $y=x$. Hence this is a representation obstruction, not a root-decision lower bound.
+\end{proof}
+\section{Status and resource barriers}
+The reset theorem is a conditional constructive escape and its persistence hypothesis is false universally. A heterogeneous solver may leave the rank model; no lower bound on such a solver is inferred. The proof does not establish the ordinary circuit-hardness contraction $b(2h)\le b(h)+O_p(1)$ or the simultaneous resource target $\tau_k+(k-1)\sigma_k<k$ for unrestricted QSAT in the compatible model \cite{flmv,dvm}. The acquisition arguments relativize to an appropriate oracle-gate SAT model; no natural-proofs or algebrization bypass is claimed \cite{aw}. No ETH or SETH assumption is made.
+First open obligation: derive from explicit ordinary SAT code a decision-sufficient representation with common charged size and acquisition exponent that can switch away from wide exact residuals, together with compatible low-space execution.
+Finite exhaustive and seeded tests (not a complexity benchmark): 356 truth tables, 1640 rank comparisons, 1631 overflow certificates, 39512 quantified row comparisons, 10056 train entries, 37 selector cut ranks and 6 residual ranks, all passed. Independent review pending.
+\begin{thebibliography}{9}
+\bibitem{oseledets} I. V. Oseledets, Tensor-Train Decomposition, SIAM J. Sci. Comput., 2011. \url{https://doi.org/10.1137/090752286}.
+\bibitem{beimel} A. Beimel et al., Learning Functions Represented as Multiplicity Automata, J. ACM, 2000.
+\bibitem{flmv} L. Fortnow et al., Time-Space Lower Bounds for Satisfiability, J. ACM, 2005. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{dvm} S. Diehl and D. van Melkebeek, Time-Space Lower Bounds for the Polynomial-Time Hierarchy on Randomized Machines. \url{https://doi.org/10.1137/050642228}.
+\bibitem{aw} S. Aaronson and A. Wigderson, Algebrization: A New Barrier to Complexity Theory. \url{https://eccc.weizmann.ac.il/report/2008/005/}.
+\end{thebibliography}
+\end{document}
