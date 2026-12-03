@@ -253,3 +253,10 @@ One-bit inductive winning regions certify either QBF outcome with one ordinary S
 ### MHT-1 (2026-12-03): Matched circuit hardness at fixed quantifier depth
 [Scoped LaTeX manuscript](documents/matched_hard_table_2026-12-03_0857Z/manuscript.tex) | [Research report](https://github.com/j15marti/pnp/blob/47acb52c88d82950b641a17dae77b373b5f78fa8/research/agents/nonrelativizing/2026-12-03_0857Z_SYNTHESIS_MATCHED_HARD_TABLE.md) | [Registry](https://github.com/j15marti/pnp/commit/304dc6693a8ac2dda4e20405557152d464eeeef6).
 For every fixed integer h>=1 a canonical hard-table family has matched ordinary circuit exponent b(h)=h and a true six-block forced-answer QBF of explicit source length n^(h+o(1)). This establishes the hardness side of a doubling squeeze, while exposing that explicitly constructing the hardness-2h source itself consumes n^(2h+o(1)) time. Conditional P=NP acquisition is polynomial in expanded source length, not additive in h. No unrestricted forbidden-region entry or separation; P versus NP OPEN. Independent review pending; LaTeX source only.
+
+
+### CBH-1: Canonical boundary hardness (2026-12-03)
+
+[LaTeX manuscript](documents/canonical_boundary_hardness_2026-12-03_0956Z/manuscript.tex) | [Research report](https://github.com/j15marti/pnp/commit/9230b5dbe3170b2181d20f0a8284532a7561fbce) | [Executed checker](https://github.com/j15marti/pnp/commit/2503fe22f8c3a3fc15c6516f56045864dbe835f2).
+
+Scoped result: the lexicographically first truth table outside size-s ordinary circuits has size in (s,s+d], distance one from the easy class, and requires Omega(s) adaptive expected single-bit observations for exact threshold checking at L=Theta(s log s). This is not the robust-gap result, not a code-aware evaluator lower bound, and not an ordinary SAT/QSAT forbidden-region entry. P versus NP OPEN; independent review pending.
