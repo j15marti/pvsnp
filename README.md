@@ -215,3 +215,7 @@ See the manuscript for the detailed theorem hypotheses, counterexamples, proofs,
 
 ### CSC-1: Causal support-cover obstruction (2026-12-03 UTC)
 [Scoped theorem, LaTeX](documents/causal_support_cover_2026-12-03_005736Z/manuscript.tex): explicit true two-block inner-product game requires exactly 2^m support-respecting affine atoms even with signed coefficients; weighted approximate flow cannot bypass missing universal addresses. Linear-size nonlinear strategy escapes; general graph support verification is coNP-complete. Independent reconstruction pending; P vs NP OPEN.
+
+
+### CRS-1 (2026-12-03): Causal row-span synthesis without joint counting
+[Scoped LaTeX result](documents/causal_row_span_2026-12-03_0301Z/manuscript.tex) and [research report](https://github.com/j15marti/pnp/blob/f7925a453a3eb2af574d4f22c00dbbb89bad8eb6/research/agents/nonrelativizing/2026-12-03_0301Z_SYNTHESIS_CAUSAL_ROW_SPAN.md). Individually logarithmic-width factor atoms admit randomized row-span testing without joint-width constraints, and deterministic paid row-basis synthesis under marked P=NP. Universal compact dictionary admission remains open. No P-vs-NP resolution, no unrestricted resource crossing; independent review pending.
