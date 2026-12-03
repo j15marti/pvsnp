@@ -229,3 +229,9 @@ See the manuscript for the detailed theorem hypotheses, counterexamples, proofs,
 
 ### PMC-1 (2026-12-03 UTC): Local prefix-marginal circuit certificates
 [Scoped LaTeX manuscript](https://github.com/j15marti/pvsnp/blob/3194ab7e97ef67c9612d32ab77cae70877601a0d/documents/prefix_marginal_circuits_2026-12-03_0459Z/manuscript.tex). One ordinary SAT miter verifies local signed prefix conservation and terminal support; polynomial-size admission at arbitrary depth is equivalent to PSPACE ⊆ P/poly, and under P=NP to P=PSPACE. Fixed-depth conditional admission does not yield a common exponent. P vs NP OPEN; independent review pending.
+
+
+### UAG-1 (2026-12-03 UTC): Universal answer games and quantitative prefix admission
+[Scoped LaTeX proof](documents/universal_answer_game_2026-12-03_0558Z/manuscript.tex) · [Pinned research report](https://github.com/j15marti/pnp/commit/b114f864db4114fa5c28cfbd5dce6da22d028d40) · [Executed checker](https://github.com/j15marti/pnp/commit/37cbe2aa554b8fbfbca569cf105b39fdbc240b04).
+
+A single true near-linear-size QBF forces its answer bit to evaluate every encoded QBF of a fixed capacity. Fixed-depth templates use at most k+3 blocks and near-linear size for fixed k; arbitrary-depth templates also have near-linear source size. One exact prefix-circuit evaluation recovers the full decision function. A reverse admission bound uses at most a linear number of residual decision circuits. Source expansion of a hard family, uniform acquisition and simultaneous low-space caps are still charged and open; no absolute general-circuit lower bound or P-vs-NP resolution. 2,120 small games, 4,240 paired-schedule comparisons, 400 block-shift comparisons, 27,998 routing checks, zero discrepancies. Independent review pending; source-only LaTeX.
