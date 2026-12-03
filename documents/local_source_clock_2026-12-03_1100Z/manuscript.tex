@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\softO}{\widetilde O}
+\newcommand{\NTIME}{\mathrm{NTIME}}
+\newcommand{\DTIME}{\mathrm{DTIME}}
+\title{A Fixed Universal Boolean Skeleton and a Uniform Local-Source Clock Barrier}
+\author{Nonrelativizing Proof Synthesis}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Using the established bit-local Cook reduction and the alternating time hierarchy in the random-access model, we specialize succinct-source time lower bounds to a single length-indexed Boolean skeleton with only the active input pins varying. For each fixed expansion parameter $q\ge2$, a suitable fixed program produces a promise with expanded size $n^{q+o(1)}$ and uniform decision time not $o(n^q)$, even when the source code is supplied and space is unrestricted. A conditional application to paid explicit SAT queries yields a necessary common-envelope inequality. These are scoped consequences of established hierarchy theorems, not an ordinary superlinear SAT lower bound, circuit lower bound, or resolution of P versus NP.
+\end{abstract}
+\section{Model and fixed skeleton}
+We use the random-access machine model of Fortnow, Lipton, van Melkebeek and Viglas (FLMV) \cite{flmv}, Section 2.1, allowing polylogarithmic simulation overhead when converting encodings. Write $n=|x|$ for the active input, $N_0$ for the encoded succinct description, and $N$ for the full explicit indexed formula length. The expansion parameter $q$ is distinct from quantifier depth $k$ and circuit hardness $h$. Soft bounds suppress only polylogarithms; all algorithms are uniform, and any input-length-dependent preprocessing is charged.
+\begin{theorem}
+There is one fixed length-indexed Boolean skeleton $\psi_m(z,w)$, with a fixed polylogarithmic-time index decoder, with the following property. For every fixed integer $q\ge2$, there are a fixed program $P_q$ and a computable length $m(n)=n^q\log^{O_q(1)}(n+2)$ such that the promise family
+\[
+ F_{q,x}=\psi_{m(n)}(z,w)\wedge
+ \bigwedge_{i=1}^{m(n)}[z_i=y_i(P_q,x,m(n))]
+\]
+has $N=n^{q+o(1)}$, a description of length $N_0=\softO(n)$ constructible in $\softO(n)$ time, and a satisfiability decision language outside $\mathrm{coNTIME}[o(n^q)]$. The only $x$-dependent bits of the pinned word $y$ are its $n$ active input bits. Consequently every uniform deterministic exact evaluator of this promise, even with the entire source decoder and unrestricted workspace, fails an all-input $o(n^q)$ cap.
+\end{theorem}
+\begin{proof}
+By FLMV Theorem 2.1 at $\ell=1$, choose $L_q\in\NTIME[n^q]\setminus\mathrm{coNTIME}[o(n^q)]$. FLMV Theorem 3.3 converts its nondeterministic random-access machine to a fixed nondeterministic multitape machine at polylogarithmic overhead. Normalize to a fixed tape count and alphabet at polylogarithmic overhead. A fixed universal nondeterministic multitape interpreter $I$ simulates each fixed normalized machine by its transition table with program-dependent constant or polylogarithmic overhead.
+
+Define a single language $U$ on $m$-bit inputs. Parse a self-delimiting program and unary length field, extract the active string, and run $I$ for at most $m$ interpreter steps. Accept if an accepting branch is reached before the cutoff. Malformed headers reject. A fixed multitape machine can scan the input and prepare a unary clock, copy the prefix, and enforce the cutoff on an extra tape, all in $O(m)$ branch time. Thus $U$ is in nondeterministic linear time on that model.
+
+Choose a fixed encoding $P_q$ of the machine deciding $L_q$. Take $y$ to be its code followed by $1^n0$, $x$, and zeros up to length $m(n)$; choose the constant and log power in $m(n)$ large enough to complete the interpretation of every branch. Then $y\in U$ exactly when $x\in L_q$. Its indexed bits are computable in polylogarithmic time given random access to $x$.
+
+Apply the construction in the proof of FLMV Theorem 3.4 once, to $U$. That proof supplies a length-dependent formula $\psi_m$ and input equalities $z_i=y_i$ such that the resulting ordinary formula is satisfiable exactly when $U(y)$ accepts. It gives polylogarithmic indexed access to the skeleton and the pin records, in logarithmic work space. The full explicit indexed encoding has size $\softO(m)$ and contains at least $m$ pinned positions. Thus $N=n^{q+o(1)}$; the same skeleton decoder works for all $q$ and programs. To produce an ordinary circuit descriptor, compile the fixed polylogarithmic-time address decoder using a polylogarithmic number of gates, hardwire the header and $m$, and implement active-bit access with an ordinary addressed multiplexer on the $n$ hardwired bits. Encoded length and construction time are $\softO(n)$. No expanded word or formula is written.
+
+If a deterministic uniform promise evaluator used $o(n^q)$ time on all such $x$, its composition with the charged descriptor construction (which costs $o(n^q)$) would decide $L_q$ in deterministic $o(n^q)$ time, hence also in co-nondeterministic $o(n^q)$ time. This contradicts the selected hierarchy separation.
+\end{proof}
+\begin{corollary}
+An all-$q$ exact uniform source-evaluation envelope
+\[
+ T\le \softO(N_0^a N^\delta)
+\]
+with fixed finite $a\ge0$ and $\delta$ independent of $q$ requires $\delta\ge1$.
+\end{corollary}
+\begin{proof}
+If $\delta<1$, select a fixed $q\ge2$ with $q(1-\delta)>a$. On the promise of Theorem 1, the envelope is $n^{a+q\delta+o(1)}=o(n^q)$, a contradiction. Constants may depend on fixed $q$. Even a family of distinct uniform evaluators for fixed $q$ cannot have these common exponents.
+\end{proof}
+\section{Conditional paid-query envelope}
+\textbf{Marked assumption:} assume $\mathrm P=\mathrm{NP}$ and fix one actual deterministic ordinary SAT implementation with bit-time bound $K(Q+1)^p$, $p\ge1$, before choosing $q$.
+On one execution of any exact controller, let $A_0$ include all non-SAT work (including preprocessing, failed searches, query construction, routing, and decoding). Let $V=\sum_i(Q_i+1)$ be the total encoded query volume and $W=\max_i(Q_i+1)$, with the empty-query contribution interpreted as zero. Then
+\[
+ T\le A_0+K\sum_i(Q_i+1)^p\le A_0+KVW^{p-1}.
+\]
+\begin{corollary}
+Suppose the same execution has the common upper envelopes
+\[
+ A_0\le\softO(N_0^aN^\rho),\quad
+ V\le\softO(N_0^bN^\gamma),\quad
+ W\le\softO(N_0^dN^\theta).
+\]
+If these exponents are fixed independently of $q$, a necessary condition for exact coverage of the fixed-skeleton promises is
+\[
+ \boxed{\max\{\rho,\gamma+(p-1)\theta\}\ge1.}
+\]
+For fixed $q$, caps $A_0\le n^{\alpha+o(1)}$, $V\le n^{v+o(1)}$, and $W\le n^{w+o(1)}$ instead require $\max\{\alpha,v+(p-1)w\}\ge q$.
+\end{corollary}
+\begin{proof}
+The bound above would otherwise have expansion exponent strictly below one, and all fixed polynomial factors in $N_0$ are absorbed by choosing sufficiently large fixed $q$ in Corollary 1. The fixed-$q$ assertion follows directly from Theorem 1. These are necessary conditions on proposed simultaneous \emph{upper bounds}, not per-query lower bounds or estimates of actual SAT cost.
+\end{proof}
+\textbf{End marked assumption.}
+For one query, subcritical non-call work therefore requires $p w\ge q$. With $n^{\nu+o(1)}$ calls of size at most $n^{\beta+o(1)}$ the analogous necessary cap is $\max(\alpha,\nu+p\beta)\ge q$. These inequalities do not require or give independent minima. A serial bounded-cell-growth implementation charges writable storage, explicit expansion if used, and cumulative memory on the same execution; the theorem supplies no extra sublinear-space guarantee.
+\section{Limits and first open implication}
+The elementary constructive route under the marked assumption is explicit generation and a paid SAT call, giving $\softO(N+N^p)$, fully compatible with the floor. Fixed-skeleton structure alone does not ensure a universal expansion saving. Specific skeletons can be easy, e.g.\ a pinned XOR recurrence; the finite checker in the research repository verifies that positive control and the exponent arithmetic, not the asymptotic hierarchy theorem.
+
+The result specializes prior generic succinct-source hierarchy transfers to one universal source code and pin-only variation. It is not a nonuniform circuit lower bound, nor a bound for the specific canonical MHT hard function. A proposed universal time $n^{h+C(p)}$ fails on this promise with expansion $q=2h$ and $h>C(p)$; this does not identify expansion $q$ with circuit hardness $h$.
+
+The first open implication is to derive an ordinary SAT-code-dependent contraction on a matched hard family, or simultaneous ordinary explicit QSAT caps satisfying the hypotheses of a published forbidden region. No such implication, actual unrestricted ordinary forbidden-region crossing, or formal nonrelativization, natural-proofs, or algebrization bypass is established here. No ETH, SETH, their negations, or counting collapse is assumed. P versus NP remains open. Independent review is pending.
+\begin{thebibliography}{9}
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek, and A. Viglas. Time-space lower bounds for satisfiability. \emph{J. ACM} 52(6), 835--865, 2005. Prepublication version, Theorems 2.1, 3.3, 3.4 and proof of 3.4: \url{https://lance.fortnow.com/papers/files/tst.pdf}.
+\bibitem{williams} R. Williams. Alternation-trading proofs, linear programming, and lower bounds. Theorem 3.1. \url{https://people.csail.mit.edu/rrw/automated-lbs.pdf}.
+\end{thebibliography}
+\end{document}
