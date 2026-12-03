@@ -205,3 +205,7 @@ See the manuscript for the detailed theorem hypotheses, counterexamples, proofs,
 
 ### 2026-12-02 23:01 UTC — SCF-1
 [Signed Causal-Flow Certificates for Quantified Boolean Games](documents/signed_causal_flow_2026-12-02_230130Z/manuscript.tex) (LaTeX source; independently reviewed proof not yet available; no PDF claimed). A signed affine bank with root normalization, conditional universal-prefix balance and clause support certifies a winning QBF strategy; exact Gram verification is polynomial in the explicit certificate size. Compact admission remains open; the restricted counting bound does not imply unrestricted separation. P versus NP remains open. [Pinned research report](https://github.com/j15marti/pnp/blob/fb081a58ca8f7e4e04658bc6419e07e0bb3f44e6/research/agents/nonrelativizing/2026-12-02_230130Z_SYNTHESIS_SIGNED_CAUSAL_FLOW.md).
+
+
+### CSC-1: Causal support-cover obstruction (2026-12-03 UTC)
+[Scoped theorem, LaTeX](documents/causal_support_cover_2026-12-03_005736Z/manuscript.tex): explicit true two-block inner-product game requires exactly 2^m support-respecting affine atoms even with signed coefficients; weighted approximate flow cannot bypass missing universal addresses. Linear-size nonlinear strategy escapes; general graph support verification is coNP-complete. Independent reconstruction pending; P vs NP OPEN.
