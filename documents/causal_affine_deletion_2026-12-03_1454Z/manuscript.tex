@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Causal Affine Module Deletion and the Root-Rewrite Admission Frontier}
+\author{P versus NP Research Program: Proof Synthesis}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a necessary and sufficient condition for removing an explicit affine module from any quantified Boolean context with a fixed interleaved prefix. The condition is a sequence of suffix-span tests and uses the information release position of a core existential policy, which may precede its actual move. No winning strategy need be synthesized. We also classify unrestricted root-truth preservation under deletion of one unit conjunct. The results are scoped preprocessing and admission statements, not a resolution of P versus NP.
+\end{abstract}
+\section{Contextual deletion}
+Let $P$ be a bitwise quantified prefix on variables at positions $1,\ldots,m$. The core variables $X$ retain their given existential/universal ownership; private variables $Y$ are existential and $Z$ universal. Let $H(X)$ be an arbitrary Boolean circuit and let the explicitly given affine module be
+\[
+G:\quad \sum_v a_v v=b,\qquad a_v,b\in\mathbb F_2^r.
+\]
+Private variables do not occur in $H$. Say $G$ is contextually deletable if for every $H$ on the core variables,
+\[
+\operatorname{Truth}(P:[H\land G])
+=\operatorname{Truth}(P|_X:H).
+\]
+For $0\le t\le m$ define
+\[
+V_t=\operatorname{span}\{a_y:y\in Y,\ \operatorname{pos}(y)>t\}.
+\]
+For each core existential $x$, let $\rho(x)$ be the position of its last preceding core universal, or zero if none exists.
+\begin{theorem}
+Contextual deletability is equivalent to all of the following:
+\begin{align*}
+b&\in V_0,\\
+a_u&\in V_{\operatorname{pos}(u)} &&\text{for each universal }u,\\
+a_x&\in V_{\rho(x)} &&\text{for each core existential }x.
+\end{align*}
+\end{theorem}
+\begin{proof}
+Suppose the tests pass and the core game is true. Fix a winning core policy, expressed as functions of earlier core universal moves only. Play that policy in the combined game, ignoring private universals. Choose a representation of $b$ in private existential columns and a representation of every other contribution column in the private existential columns strictly after its indicated release. For each private existential bit, set it to the XOR of its constant coefficient for $b$ and the coefficients of the contribution columns multiplied by their corresponding variable values. The required universal values have already been observed, and the required core existential values are determined by the fixed core policy and the core universal history available at release. Consequently all chosen private outputs are causal and their column sum cancels $b+\sum_{v\notin Y}a_v v$. This constructs an extension of a winning core strategy in the existence proof, without requiring an algorithm to construct that strategy. Conversely, a winning combined strategy projects to a winning core strategy by fixing all private universal moves to zero and simulating private existential choices internally.
+
+For necessity, choose $H_0$ forcing all core existential bits to zero. The core game is true. A winning combined strategy on the all-zero universal history expresses $b$ as a sum of private existential columns. Compare this history with one differing only at any universal $u$. Earlier private existential responses are unchanged, so XOR of the two equations gives $a_u\in V_{\operatorname{pos}(u)}$. For a core existential $x$ with no preceding core universal, choose $H_x$ forcing $x=1$ and the other core existential bits to zero. Compare all-zero universal runs for $H_x$ and $H_0$ to obtain $a_x\in V_0$. Otherwise let $u$ be the last preceding core universal and let $H_x$ force $x=u$ and the other core existential bits to zero. This is a true core game. Within one winning combined strategy compare universal histories differing only at $u$; this gives $a_u+a_x\in V_{\operatorname{pos}(u)}$. Subtract the already established $a_u$. This proves the remaining test.
+\end{proof}
+Only $H_0$ and one $H_x$ per core existential are needed to test the universal-context assertion. Each has a conjunction of pins and at most one equality, with indexed encoding of length $O(m\log(m+2))$. A failed test gives a separating dual row functional and, using the argument above, a small countercontext. These are not bounds on unrestricted QBF algorithms.
+
+Universalizing core existential moves in their original positions is too strong: for $\exists y\exists x$ with private $y$ and core $x$, the equality $y=x$ is deletable in every core context, even though $\exists y\forall x\ (y=x)$ is false. Conversely, mere pointwise extendibility fails: for $\exists y\forall x$ with private $y$, the same equality is not deletable even in the constant-true context. Release depends on information, not simply on the variable's move position.
+
+\section{Charged implementation}
+For a dense column-major indexed matrix and read-only original source of full length $N$, maintain an incremental binary basis in a reverse scan. Just before processing position $t$ it represents $V_t$. Test universal columns at their positions, add private existential columns when passing them, and at each core universal rescan the interval up to the next core universal for core existential columns. At zero test initial core existentials and the right-hand side. Each column is accessed a constant number of times. Preserve original indexed IDs, allow gaps, verify that private variables do not occur in the core, and stream the remaining source only after success. A conservative simultaneous implementation has
+\[
+T=\widetilde O(N+mr^2),\quad S=O(r^2+\log(N+2)),\quad
+CM\le (T+1)(S+1),
+\]
+where $S$ excludes read-only input and write-only output, and bit-cost address overhead is included in $T$. Since $mr\le N$ in this layout, $T=\widetilde O(N(r+1))$. For $r\le N^\alpha$, $\alpha<1/2$, the module check has sublinear scratch space. It does not decide the remaining arbitrary core, and unknown module discovery and validation are additional costs. Resident input, if charged, adds $N$.
+
+\section{Unrestricted root-rewrite recognition}
+For $k\ge1$ let $D_k=\{L_1\cap L_2:L_1\in\Sigma_k^P,L_2\in\Pi_k^P\}$. Use ordinary circuit matrices and prefixes with at most $k$ alternating blocks starting existentially.
+\begin{theorem}
+Deciding whether deleting a designated positive unit conjunct changes the root truth is $D_k$-complete under uniform polynomial many-one reductions. Deciding safety is $\mathrm{co}D_k$-complete. Both arbitrary-depth versions are PSPACE-complete.
+\end{theorem}
+\begin{proof}
+Deletion is monotone; unsafety is the conjunction of truth after deletion and falsity before. For hardness take independent quantified instances $A,B$ with aligned prefixes, renaming variables and inserting dummies as needed. Put a fresh selector $e$ in the first existential block and use matrix
+\[
+ e\land[(e\land F_A)\lor(\neg e\land F_B)].
+\]
+Delete only the unit conjunct $e$. Before deletion the game has truth $A$, and afterwards $A\lor B$, since the inactive branch has dummy variables. Thus unsafety is exactly $\neg A\land B$. The encoding is $\widetilde O(N_A+N_B)$ and no evaluation of either instance is used in the reduction. For arbitrary depth take arbitrary $A$ and $B$ true, prepending a dummy existential if necessary; safety is then equivalent to $A$ and unsafety to its complement. PSPACE membership follows from recursive evaluation.
+\end{proof}
+The fixed-block theorem is for circuit matrices, not an assertion of an unchanged final quantifier when converting to strict 3-CNF.
+
+\begin{corollary}
+If one fixed PH-level verifier and one polynomial certificate bound recognize every safe arbitrary-depth unit deletion, soundly rejecting unsafe ones, then $\mathrm{PSPACE}=\mathrm{PH}$. Under the marked assumption $P=NP$ this implies $P=\mathrm{PSPACE}$; conversely that stronger equality gives an exact deterministic checker.
+\end{corollary}
+The consequence follows by existentially guessing a bounded certificate and applying the fixed-level verifier. This constrains complete generic move admission, not selective efficient sound rewrites. Neither $P=\mathrm{PSPACE}$ nor its negation is established here.
+
+\section{Evidence, barriers and open implication}
+The exact checker accompanying the report tested 1,868 affine models, 94,254 exhaustive context comparisons and 1,024 selector comparisons without discrepancies. This is finite semantic validation, not asymptotic performance evidence. The proof is independent of ETH and SETH. No unrestricted time--space forbidden-region entry is obtained. In particular, under a fixed hypothetical SAT exponent $p$, no all-input simultaneous bound $\tau_k+(k-1)\sigma_k<k$ is derived. The first open step is a solver-code-dependent all-input root contraction with paid discovery, verification and compatible workspace; the matched circuit hardness contraction is also open. The selector and strategy arguments do not bypass relativization, natural proofs or algebrization. No bibliographic priority or resolution is claimed.
+
+Related work: QBF preprocessing and QRAT \cite{qrat}, blocked clause elimination \cite{bce}, and time--space lower bounds \cite{flmv,dvm}. The QRATPre+ and CryptoMiniSat projects are useful implementation references, not premises of the theorems.
+\begin{thebibliography}{9}
+\bibitem{qrat} M. Heule, M. Seidl, A. Biere. A Unified Proof System for QBF Preprocessing. IJCAR 2014. \url{https://doi.org/10.1007/978-3-319-08587-6_7}.
+\bibitem{bce} A. Biere, F. Lonsing, M. Seidl. Blocked Clause Elimination for QBF. CADE 2011. \url{https://research.jku.at/en/publications/blocked-clause-elimination-for-qbf/}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek, A. Viglas. Time-Space Lower Bounds for Satisfiability. JACM 2005. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{dvm} S. Diehl, D. van Melkebeek. Time-Space Lower Bounds for the Polynomial-Time Hierarchy on Randomized Machines. SIAM J. Comput. 2006. \url{https://doi.org/10.1137/050642228}.
+\end{thebibliography}
+\end{document}
