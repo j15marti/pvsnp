@@ -4,6 +4,13 @@
 
 This project studies resource-based separation arguments and constructive algorithms through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation. The constructive route seeks a uniform polynomial algorithm for an NP-complete source. The separation route asks whether a hypothetical polynomial SAT solver would force a quantitatively stronger computation that violates a matched lower bound.
 
+
+## Causal-flow dictionary synthesis and weighted defects (2 December 2026, 23:55 UTC)
+
+[Scoped LaTeX proof](documents/causal_flow_dictionary_2026-12-02_235545Z/manuscript.tex) · [Research report](https://github.com/j15marti/pnp/commit/207d6413d5385907ecd0e3524cce789044a21a5a) · [Registry entry](https://github.com/j15marti/pnp/commit/bb81382f8c2ea8582c7fbc6528a7047b4523ee7d)
+
+**CFD-1 (proved with scope; independent review pending).** Given an explicit affine dictionary, signed causal-flow coefficients can be synthesized or its admission rejected by polynomial-bit-time exact Gram linear algebra, without SAT calls. For false quantified games, normalized signed flows must have weighted squared defect at least 1/(u+1), where u counts universal bits. A three-flat false-game control has exact support and exponentially tiny unweighted imbalance, so unweighted inverse-polynomial tolerance is unsound. Dictionary discovery and common hardness-independent projected size remain open; no unrestricted forbidden-region entry or P versus NP resolution. 2,120 finite games, 4,240 dictionary comparisons, 3,180 weighted checks, 12 falsifiers, zero discrepancies. Source-only LaTeX.
+
 ## Signed affine witness normalization (2 December 2026, 21:54 UTC)
 
 [Scoped LaTeX proof](documents/affine_witness_norm_2026-12-02_215448Z/manuscript.tex) · [Research report](https://github.com/j15marti/pnp/commit/3e9640fdc5414bef2e1ca7124774937c00a1a50a) · [Registry entry](https://github.com/j15marti/pnp/commit/8b551ac15e76da20cd4f0961fcb26904c85fe886)
