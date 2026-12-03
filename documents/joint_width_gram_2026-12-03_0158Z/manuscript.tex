@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Joint-Width Gram Synthesis for Signed Factored Causal Flows}
+\author{PNP Research Project: Nonrelativizing Proof Synthesis}
+\date{3 December 2026 (UTC)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend signed affine causal-flow verification to explicit Boolean factor atoms with supplied pairwise joint tree decompositions. Replicating the suffix while identifying the prefix yields exact causal Gram entries at width at most twice the original joint width plus one. Exact rational coefficient synthesis is then polynomial for logarithmic joint width. Individual atom width does not suffice: exact intersection counting for two atoms of widths two and one is \(\#P\)-complete by a parsimonious occurrence-copy reduction. These are scoped certificate and counting results, not an unrestricted complexity separation. Independent reconstruction is pending; \(P\) versus \(NP\) remains open.
+\end{abstract}
+\section{Setup and soundness}
+Let \(Q_1z_1\cdots Q_nz_n F(z)\) be a closed QBF with explicit CNF matrix \(F\) containing \(q\) clauses and encoded length \(N\). An atom \(A_i\) is a product of explicit Boolean factors over subsets of the \(n\) variables. Include every variable, even isolated ones, in the primal graph. Let
+\[
+W(z)=\sum_{i=1}^R a_i A_i(z),\qquad a_i\in\mathbb Q.
+\]
+For prefix \(v\) of length \(j-1\), define
+\[
+D_j^i(v)=\sum_s A_i(v,0,s)-\sum_s A_i(v,1,s)
+\quad (Q_j=\forall),\qquad B_C^i(z)=A_i(z)[C(z)=0].
+\]
+Let \(D\) concatenate the corresponding defect columns and \(l_i=\sum_z A_i(z)\). The exact certificate conditions are \(Da=0,\ l^\top a=1\). They imply truth: at an existential move at least one child of a nonzero marginal is nonzero; at a universal move both children have exactly half the parent marginal, and terminal support excludes every false clause. Conversely a winning strategy induces a normalized uniform flow on the plays compatible with it, representable by point atoms. No compactness is asserted. Signed mass is allowed in this proof.
+\section{Joint-width synthesis}
+\begin{theorem}
+Suppose each pair of atoms, including self-pairs, is supplied with a valid tree decomposition of the union of their primal graphs of width at most \(w\). Let \(L\) charge the full dictionary, decompositions, factor tables and variable indices. Exact admission and coefficient synthesis in this dictionary require at most
+\[
+2^{2w+2}\operatorname{poly}(N+L+R)
+\]
+bit operations. No SAT or counting oracle is used.
+\end{theorem}
+\begin{proof}
+For \(a,b\in\{0,1\}\) put
+\[
+C^{ab}_{ii',j}=\sum_{v,s,t}A_i(v,a,s)A_{i'}(v,b,t),
+\]
+where suffixes \(s,t\) are independent copies and \(v\) is shared. Then
+\[
+\langle D_j^i,D_j^{i'}\rangle
+=C^{00}_{ii',j}-C^{01}_{ii',j}-C^{10}_{ii',j}+C^{11}_{ii',j}.
+\]
+Given a joint decomposition, keep each prefix vertex once and duplicate each remaining vertex in every bag. Pin the two copies of move \(j\) separately. Each factor remains contained in a bag and each variable's bags remain connected. The new maximum bag size is at most \(2(w+1)\). Exact sum-product messages along the tree compute each count: assign factors to covering bags, multiply incoming messages for each bag assignment and sum over variables absent from the parent separator. Each table has at most \(2^{2w+2}\) entries. Ordinary integer counts are bounded by \(2^{2n}\).
+Terminal entries \(\langle B_C^i,B_C^{i'}\rangle=\sum_z A_iA_{i'}[C=0]\) use only additional unit factors, or are zero if the clause is tautological. Normalization counts use the self-pair decomposition. Thus \(G=D^\top D\) is computed with \(O((n+q+1)R^2)\) such counts and polynomial-bit arithmetic. It satisfies \(\ker_{\mathbb Q}G=\ker_{\mathbb Q}D\), since \(a^\top Ga=\|Da\|_2^2\). Exact rational elimination solves \(Ga=0,\ l^\top a=1\); feasibility is equivalent to \(\operatorname{rank}([G;l^\top])>\operatorname{rank}(G)\). Matrix entry bits are \(O(n+\log(n+q+1))\); determinant bounds give a solution with \(O(R(n+\log(n+q+R+1)))\) bits per numerator and denominator. Validation of decomposition coverage and connectedness is polynomial in the supplied encoding. This proves the claimed bit bound.
+\end{proof}
+Positive integer weights with polynomial-bit encodings can also be used in the Gram sum to compute weighted causal defects. Width is needed per pair, not necessarily simultaneously across the full dictionary.
+\begin{corollary}
+The inner-product winning game \(\forall x,y\exists t,s:\ t_i=x_i y_i,\ s_i=s_{i-1}\oplus t_i,\ s_0=0\) admits one factored atom of width two with mass \(2^{-2m}\), where \(x,y\) each have \(m\) bits.
+\end{corollary}
+\begin{proof}
+Use the ternary gate factors and bags \(\{x_i,y_i,t_i\}\), \(\{t_i,s_{i-1},s_i\}\). Connect the second type along the accumulator chain and attach each first type to its corresponding second type. Pin \(s_0\). The atom is the unique winning graph and uniform mass satisfies all causal constraints. Thus the previous exponential support-respecting affine cover obstruction does not transfer to this factored language.
+\end{proof}
+\section{An exact counting obstruction}
+\begin{theorem}
+Exact intersection counting for two explicit atoms of individual primal widths at most two and one, respectively, is \(\#P\)-complete under parsimonious reductions. Its zero-test is coNP-complete.
+\end{theorem}
+\begin{proof}
+For an arbitrary 3-CNF \(H\), create a distinct variable for each literal occurrence and one representative for each unused original variable. Atom \(A\) contains the clause factors on the distinct occurrence variables. These factors are disjoint and of arity at most three. Atom \(B\) contains equalities along a separate path joining all occurrences of each original variable. The paths have width at most one. Assignments satisfying both atoms correspond bijectively to satisfying assignments of \(H\), with the unused bits preserved. Hence \(\sum_z A(z)B(z)=\#\mathrm{SAT}(H)\). The construction is polynomial in the original indexed encoding, and a satisfying assignment of the intersection is a polynomial-time checkable witness. This proves both claims.
+\end{proof}
+Even the exact squared final universal balance defect is \(\#P\)-hard under metric reductions. Let \(d=|A|+|B|>0\), known from individual low-width counts, and set
+\[
+W(z,b)=\frac{[b=0]A(z)+[b=1]B(z)}{d}.
+\]
+It is normalized, and its last universal defect squared is
+\[
+\frac{|A|+|B|-2|A\cap B|}{d^2}.
+\]
+The two atoms have unchanged individual widths (a new isolated unary pin). The game matrix can be a tautology. This is not a lower bound on arbitrary decision algorithms, nor on the zero-test of this particular squared norm. It shows that exact Gram evaluation does not inherit individual-width tractability.
+\section{Marked contradiction argument and resource audit}
+\textbf{Assumption begins.} Assume ordinary \(P=NP\) and fix one actual uniform SAT algorithm with time \(O(Q^p)\), arbitrary fixed finite \(p\ge1\), before selecting PH depth \(k\) or hardness \(h\). For a numeric, unary-encoded dictionary budget \(B\), and a fixed bound \(w\le c\log N\), Theorem 1 makes bounded admission an NP predicate. Paid Cook--Levin reduction and prefix search recover a certificate if it exists. With \(K=N+B+2\), there is a fixed verifier exponent \(a(c)\) giving query sizes at most \(K^{a(c)}\), at most \(O(B+1)\) paid queries and polynomial local work. Thus
+\[
+T\le A+K^{O(a(c))}+O((B+1)K^{a(c)p}),
+\]
+where \(A\) charges all further discovery, failed attempts, decoding, routing and source expansion. For the same serial run, \(S\le O(N+T+1)\) and \(CM\le(T+1)(S+1)\); conservative ordinary circuit simulation has \(O((N+T+1)^3)\) gates. This does not give sublinear space.
+
+Take the canonical padded hard family \(F_{2h}\) on \(\lfloor 2h\log_2 N\rfloor\) active bits with lexicographically selected hard truth table. Counting circuits and a truth-table upper bound give circuit-hardness exponent \(b(2h)=2h\); the canonical bit evaluator is in fixed PH depth for fixed \(h\). If a globally correct symbolic factored flow for a game enforcing \(b=F_{2h}(x)\) could be obtained with actual compiled ordinary evaluator size \(N^{h+C(p)+o(1)}\), then \(2h\le h+C(p)\), contradicted by a fixed \(h>C(p)\). The projection is evaluated by fixing \(x,b\) and counting the remaining atom assignments, followed by exact rational addition, all charged. No such common-size admission follows from the fixed SAT exponent. \textbf{Assumption ends.}
+
+The first open implication is a solver-dependent common gate and joint-width admission theorem (or a decision-only bypass), not coefficient search. The known fixed-exponent circuit lower bounds of Cai and Watanabe have hardness-dependent evaluator complexity. FLMV and Diehl--van Melkebeek exclude simultaneous restricted time-space profiles; the latter's deterministic checkpoint and bit-local reduction yield the strict forbidden region \(\tau_k+(k-1)\sigma_k<k\) in the compatible all-input model. No actual unrestricted entry has been obtained. Ordinary factor structure is used, but no formal relativization, algebrization or natural-proofs bypass is established. No ETH, SETH, their negations, or counting-class collapse is assumed.
+\section{Finite checks and reproducibility}
+A seeded exact BigInt variable-elimination checker compared 180 single-atom counts, 2144 replicated cross counts, 536 Gram identities, and 180 occurrence-split counts with direct enumeration; zero discrepancies. This checks finite identities, not asymptotic runtime or the supplied tree-decomposition DP implementation. The role-owned proof and checker are pinned at
+\href{https://github.com/j15marti/pnp/blob/d0a45ee061027feb1b2b655e5592a3e6036696b3/research/agents/nonrelativizing/2026-12-03_0158Z_SYNTHESIS_JOINT_WIDTH.md}{research report} and
+\href{https://github.com/j15marti/pnp/blob/c5ace5ca6ea3bcd79732c6f55cd6e500f1f2c530/research/agents/nonrelativizing/2026-12-03_0158Z_SYNTHESIS_JOINT_WIDTH_check.js}{checker}.
+\begin{thebibliography}{9}
+\bibitem{ss} F. Slivovsky and S. Szeider, A Faster Algorithm for Propositional Model Counting Parameterized by Incidence Treewidth, SAT 2020. \href{https://doi.org/10.1007/978-3-030-51825-7_19}{DOI}.
+\bibitem{cw} J.-Y. Cai and O. Watanabe, On Proving Circuit Lower Bounds against the Polynomial-Time Hierarchy, SIAM J. Comput. \href{https://doi.org/10.1137/S0097539703422716}{DOI}.
+\bibitem{dv} S. Diehl and D. van Melkebeek, Time-Space Lower Bounds for the Polynomial-Time Hierarchy on Randomized Machines, \href{https://doi.org/10.4230/DagSemProc.06111.20}{Dagstuhl version}, equations 3--4, Lemma 5, Theorem 7.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek, A. Viglas, Time-Space Lower Bounds for Satisfiability, \href{https://doi.org/10.1145/1101821.1101822}{DOI}.
+\bibitem{aw} S. Aaronson and A. Wigderson, Algebrization: A New Barrier to Complexity Theory, \href{https://eccc.weizmann.ac.il/report/2008/005/}{ECCC}.
+\bibitem{rr} A. Razborov and S. Rudich, Natural Proofs, \href{https://eccc.weizmann.ac.il/report/1994/010/}{ECCC}.
+\end{thebibliography}
+\end{document}
