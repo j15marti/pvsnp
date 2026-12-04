@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Halting-Guarded Proof Length Diagonalization: A Uniformity Firewall}
+\author{Proof synthesis research note}
+\date{December 4, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A fixed sound arithmetic theory admits a uniformly generated family of true sentences whose provability is equivalent to halting and whose shortest proof length bounds the corresponding halting time. This is an adaptation of classical finite diagonalization and proof speedup, not a separation of P and NP. It audits replacing explicit clocks by program clocks in the META-PROOF-4 chain.
+\end{abstract}
+Fix a sound arithmetic theory \(F\) extending PA, with polynomial-time ordinary syntactic proof checking, explicit finite-alphabet bit-length proofs, binary numerals, and PA-provably correct bounded universal bit-machine simulation. Write \(t(a)\) for the first halting time of machine/input code \(a\), infinity if nonhalting. Let \(\mathrm{Prf}_F\) be the exact checker predicate, \(\mathrm{HaltWithin}\) the bounded simulation predicate, and \(\mathrm{Sub}\) the fixed syntax substitution function.
+\begin{theorem}
+There is a fixed formula \(H\) such that \(H(\bar a)\) has length \(O(|a|+1)\), is true for every standard \(a\), and
+\[
+ F\vdash H(\bar a)\ \Longleftrightarrow\ t(a)<\infty,\qquad
+ \ell_F(H(\bar a))\ge t(a)
+\]
+where \(\ell_F=\infty\) for an unprovable sentence. Thus provability on the indexed true family is computably enumerable complete.
+\end{theorem}
+\begin{proof}
+Apply the parameterized diagonal lemma with the fixed theory and checker:
+\[
+ H(a)\ \longleftrightarrow\
+ \forall\pi\,(\mathrm{Prf}_F(\pi,\mathrm{Sub}(\ulcorner H\urcorner,a))
+ \to\mathrm{HaltWithin}(a,|\pi|)).
+\]
+The equivalence is a theorem of \(F\). The complement is a finite proof and a finite bounded simulation counterexample, hence can be represented by a \(\Sigma_1\) formula using standard computation tableaux; the fixed point may be expressed as \(\Pi_1\). If a standard instance is false, its own valid proof exists, contradicting soundness. Therefore every instance is true; every proof forces halting by its length. If the machine halts at time \(t\), PA proves that concrete computation and monotonicity of the bounded halt predicate for all clocks at least \(t\). No proof shorter than \(t\) exists, and PA proves this finite checker fact by exhaustive checking of all strings of length below \(t\). Combine these two facts to prove the right-hand side and hence the sentence. This uses no efficient exhaustive proof construction. The map \(a\mapsto H(\bar a)\) is polynomial-time syntactic substitution. Provability is enumerable by proof search, and the equivalence gives the halting reduction.
+\end{proof}
+For each total recursive bound \(b\), a fixed clock program on unary \(n\) can compute \(\max_{i\le n^2}b(i)\) and then run strictly longer. The corresponding provable \(H\) has length \(O(n)\le n^2\) eventually and proof length strictly exceeding \(b(|H|)\). This does not give a single computably indexed family of all provable sentences defeating every recursive bound: enumerating proofs for each instance in such a family gives a total recursive length bound for that family.
+
+A capped version, with consequent \(\mathrm{HaltWithin}(a,|\pi|)\lor|\pi|>L\), is true and individually provable for all standard \(a,L\) by finite verification. Its proof length is at least \(\min(t(a),L+1)\). This is a separate diagonal family, not the original \(G_L\).
+\section{Resource and collapse audit}
+Under the marked assumption \(P=NP\), fix a single ordinary SAT algorithm of arbitrary finite time exponent \(p\). Unary bounded proof existence is in NP and prefix extraction is in FP. The binary budget version has an NEXP upper bound. The unary bounded counterexample miter for this particular family is unsatisfiable regardless of halting; its negative answer cannot decide unbounded provability. With complete encoded miter size \(Q=\operatorname{poly}(|a|+L)\) and charged generation costs \(A_T,A_S,A_{CM}\), a paid SAT call has \(T\le A_T+O(Q^p)\), \(S\le A_S+O(Q+S_{\rm SAT}(Q))\), and \(CM\le A_{CM}+O(Q^p(Q+S_{\rm SAT}(Q)))\), discarding construction scratch and charging retained data. No uniform bound on proof acquisition follows.
+
+Writing an explicit proof of length \(\ell\) costs \(\Omega(\ell)\) bit operations and exported bits; the corresponding log-word cost is \(\Omega(\ell/\log(\ell+|a|))\). Storage and retention are separate hypotheses: retaining \(\ell\) bits for \(j\) steps costs at least \(\ell j\) cumulative memory. No general space lower bound follows from streaming output. No FLMV, higher-QSAT, circuit, communication, cell-probe, or cumulative memory lower bound for unrestricted SAT follows. The project FLMV endpoint \(c=6/5,d=1/2\) has numerical slack \(1/90\) in the specified sufficient frontier, but no all-input contraction has been derived.
+
+The first open implication remains an explicit same-\(F\) proof of the original \(G_L\) of length at most \(L\) from ordinary \(P=NP\). This target contradicts the unconditional finite diagonal bound; its derivation, not the diagonal, would be the separation. A different calculus, externally correct SAT verdict, or compressed proof program does not supply it. No nonrelativization or algebrization bypass is established.
+\begin{thebibliography}{9}
+\bibitem{p} P. Pudl\'ak, Incompleteness in the finite domain, \url{https://doi.org/10.1017/bsl.2017.32}, Section 3.1.
+\bibitem{b} S. Buss, On G\"odel's theorems on lengths of proofs I, JSL 59 (1994), 737--756.
+\bibitem{cr} S. Cook and R. Reckhow, The relative efficiency of propositional proof systems, JSL 44 (1979), 36--50.
+\bibitem{k} E. Khaniki, New relations and separations of conjectures about incompleteness in the finite domain, \url{https://arxiv.org/abs/1904.01362}.
+\bibitem{f} Fortnow et al., Time-space lower bounds for satisfiability, \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{cm} Beame and Kornerup, Cumulative memory lower bounds, \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}.
+\end{thebibliography}
+\end{document}
