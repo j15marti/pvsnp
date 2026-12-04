@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Padded Guarded Absence: Common Hard Fibers for Certificate Portfolios}
+\author{Research synthesis note}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We amplify a guarded finite-diagonal certificate obstruction by existential choice of syntactically distinct padding. In one fixed sound arithmetic theory, infinitely many underlying negative instances have entire exponentially large fibers lacking short certificates across any fixed finite portfolio of sound polynomial-time verifiers. A conditional extension covers fixed polynomial-hierarchy admission under \(P=NP\). This is a scoped encoding-multiplicity bound, not an unrestricted separation.
+\end{abstract}
+\section{Guarded family}
+Let \(t(n)=2^n\) and \(u(n)=\lfloor 2^n/n^2\rfloor\), adjusting small lengths. The nondeterministic time hierarchy \cite{sfm} gives \(D=\mathrm{NTIME}(u)\subsetneq C=\mathrm{NTIME}(t)\) on multitape bit machines. If \(\mathrm{co}C\subseteq D\), complementing gives \(C\subseteq\mathrm{co}D\subseteq\mathrm{co}C\subseteq D\), a contradiction. Fix \(J\in\mathrm{co}C\setminus D\) and a machine \(K\) accepting its complement in time \(O(t)\), before selecting verifiers.
+
+Fix a sound arithmetic theory \(F\) extending PA with conventional explicit polynomial-time proof checking, binary Horner numerals, a parameterized diagonal lemma, and a feasible formalization of concrete accepting traces. The last assumption requires a proof of bounded acceptance from an actual trace in length polynomial in its duration and input length. This is an explicit formalization contract, not a consequence of soundness alone. Finite diagonalization is classical \cite{pudlak}.
+
+For \(x\in\{0,1\}^n\) and \(y\in\{0,1\}^{n^2}\), let \(t'=c2^n\) cover \(K\)'s runtime, and choose \(L=(t'+n+n^2+2)^b\) for sufficiently large fixed \(b\). Construct a single parameterized diagonal formula whose closed instances satisfy
+\[
+F\vdash H\leftrightarrow
+\bigl(\mathrm{tag}(y)=\mathrm{tag}(y)\bigr)
+\land\bigl(\mathrm{Acc}_K(x,t')\lor\neg\mathrm{Short}_F(H,L)\bigr).
+\]
+Here \(\mathrm{Short}_F\) is existence of a proof of the exact closed sentence of bit length at most \(L\). Use the numeral for \(1\Vert y\) as a literal syntactic tag in the template, without simplification. Distinct \(y\)'s give distinct sentences. With fixed syntactic substitution and linear-size numerals for strings, \(z=(H,\mathrm{bin}(L))\) and \(A=\neg\mathrm{Short}_F(H,L)\) have length \(\Theta(n^2)\), with polynomial construction and \(\log_2 L=bn+O(1)\).
+
+Every \(H\) is true: falsity would imply a valid short proof, violating soundness. A short proof implies bounded acceptance. Conversely, a concrete accepting trace and the fixed diagonal equivalence prove \(H\) within \(L\) by the choice of \(b\). Thus
+\[
+x\in J\quad\Longleftrightarrow\quad A_{x,y}\text{ is true}
+\]
+for every tag. On the negative-budget side the closed bounded absence is individually provable by finite exhaustive checking; on the other side the acceptance proof proves \(H\). No feasible exhaustive proof bound is presumed.
+
+\section{Hard fibers}
+\begin{theorem}
+For any fixed finite portfolio of ordinary deterministic bit-machine verifiers \(V_j(z,w)\), sound for \(A\) on the entire guarded image, with time \(O((|z|+|w|+1)^{q_j})\), and any fixed nonnegative rational \(\gamma_j\) satisfying \(\max_j q_j\gamma_j<1\), there are infinitely many lengths \(n\) with some \(x\in J\) for which
+\[
+\forall y\in\{0,1\}^{n^2}\ \forall j\
+\forall w,\quad |w|\le \lfloor2^{\gamma_jn}\rfloor
+\ \Longrightarrow\ V_j(z(x,y),w)=0 .
+\]
+Take \(q_j\ge1\) including framing and guessing costs.
+\end{theorem}
+\begin{proof}
+If only finitely many \(x\) had this property, a nondeterministic machine would guess \(y,j,w\) subject to the respective caps, construct \(z\), and run \(V_j\). Soundness rejects every \(x\notin J\); all but finitely many members have an accepting branch. Hardwire the finite exceptions. Counting the generated input, length counters, guessing, and bit-machine verification gives time \(2^{n\max_j(q_j\gamma_j)+o(n)}+\mathrm{poly}(n)\), which is \(o(u(n))\). This contradicts the selection of \(J\).
+\end{proof}
+Real strict caps can be enlarged to rational caps with strict slack.
+\begin{corollary}
+At infinitely many exact encoded input lengths \(N\), the portfolio misses at least \(2^{\Omega(N)}\) distinct guarded negative-budget instances, for certificates of length \(2^{\Omega(\sqrt N)}\) when every \(\gamma_j>0\). In particular every fixed polynomial certificate cap fails on exponentially many encoded instances along a subsequence.
+\end{corollary}
+\begin{proof}
+There are \(2^{n^2}\) distinct tags in the missing fiber and \(O(n^2)\) possible encoded lengths, each \(\Theta(n^2)\). Apply the pigeonhole principle. Choose positive \(\gamma_j<1/q_j\).
+\end{proof}
+This is syntactic multiplicity, not positive density or independent-core hardness. A sound verifier that normalizes tags is already included. Fixed stronger sound theories' explicit proof checkers are examples when asked to prove the exact absence sentence, not merely the always-true \(H\).
+
+\section{Fixed-rank local certification}
+Assume \(P=NP\). For a fixed polynomial-time local relation \(R_j(z,C,i)\) with polynomial-length challenges, define
+\[
+E_j(z,1^h)=\exists C,\ |C|\le h\ \forall i\ R_j(z,C,i).
+\]
+Guard the domains and assume sound admission implies \(A\). This is a fixed \(\Sigma_2^P\) language, hence admits a deterministic algorithm of some fixed bit-machine exponent \(q_j\) in the complete input length under collapse. Guess \(y,j\), construct \(z\), write the unary cap \(h=\lfloor 2^{\gamma_j n}\rfloor\), and invoke that algorithm. The same proof gives hard fibers when \(\max_j q_j\gamma_j<1\). The argument applies at any fixed PH rank with its actual exponent. Neither the unary cap nor the explicit decoder is free. No formal proof in \(F\) follows from semantic admission. Narrow implicit proof simulations \cite{pt} concern certified representations, not arbitrary semantic certificates.
+
+\section{Resource and proof scope}
+Each branch has actual time \(T\), writable space \(S\le O(T+1)\), and cumulative memory \(\mathrm{CM}=\sum_t S_t\le TS\). All live retained data are charged. Explicit certificate output and communication exceed the admitted cap on a hard fiber if a certificate is required and exists; streaming need not retain all bits. A word-operation output bound must divide by the actual word width. No unrestricted RAM probe, circuit, communication, or proof-complexity transfer is claimed.
+
+The FLMV deterministic random-access SAT sufficient exclusion \(d<((c+2)/c^2-c)/2\) has strict margin \(1/90\) at \((c,d)=(6/5,1/2)\) \cite{flmv}. This note constructs no such algorithm. The cumulative-memory sorting and matrix multiplication lower bounds in \cite{bk} have no established compatible reduction here. No DHF simulation, common-exponent AFEC acquisition, or subclock prediction follows. The construction does not bypass relativization, algebrization, or natural proofs. It requires neither ETH nor SETH.
+
+The first missing implication is an independently derived cap-preserving formal certificate for the original fixed verifier under \(P=NP\), or a complete physical decision-only resource contraction. The guarded family is distinct from the unguarded diagonal. The latter's constant truth is not a computational lower bound. P versus NP remains open.
+
+\begin{thebibliography}{9}
+\bibitem{sfm} J. Seiferas, M. Fischer, A. Meyer. Separating nondeterministic time complexity classes. JACM 25 (1978), 146--167. \url{https://doi.org/10.1145/322047.322061}.
+\bibitem{pudlak} P. Pudl\'ak. Incompleteness in the finite domain. \url{https://doi.org/10.1017/bsl.2017.32}.
+\bibitem{pt} P. Pudl\'ak, N. Thapen. Quantified propositional calculi and narrow implicit proofs. \url{https://arxiv.org/abs/2606.10535}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek, A. Viglas. Time-space lower bounds for satisfiability. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{bk} P. Beame, N. Kornerup. Cumulative memory lower bounds for randomized and quantum computation. \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}.
+\end{thebibliography}
+\end{document}
