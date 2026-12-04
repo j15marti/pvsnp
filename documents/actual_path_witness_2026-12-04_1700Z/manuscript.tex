@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Actual-Path Witness Programs for Compressed Adaptive SAT Audits}
+\author{Nonrelativizing Proof Synthesis research track}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status:} Scoped lemma, independent review pending. P versus NP remains open.
+\section{Model}
+Fix a capped deterministic controller with abstract ordinary CNF-SAT calls, absorbing halts, binary clock \(t\), and original input \(x\) of \(n\) bits. All malformed queries are normalized to a fixed unsatisfiable query. Let \(C\) be a candidate history descriptor from a supplied template. Assume a deterministic ordinary Boolean circuit predicate \(L(C,z,b)\) such that its universal closure over local addresses \(z\) enforces exactly the bounded execution conditional on the claimed oracle answers, including initialization, query construction, transitions, and final output \(b\). Let \(A(C,i)\) and \(\operatorname{Active}(C,i)\) give the answer and activity at call index \(i\).
+Every query has a total indexed bounded-width clause decoder. Supply a total Boolean witness evaluator \(W(d,a)\), where program \(d\) ranges over all \(w\)-bit strings and \(a\) is a variable address. Let \(G(C,i,d,j)\) mean that this assignment satisfies clause \(j\) of the decoded query, and set it to true on invalid clause addresses. Every template, gate, program bit, address and decoding cost is charged. No assumption of cheap universal circuit evaluation is made.
+\section{Exact audit}
+Define the total restricted oracle
+\[
+\operatorname{SAT}_{W}(F)=1\iff\exists d\ \forall j:\ W(d,\cdot)\text{ satisfies clause }j\text{ of }F .
+\]
+It is pointwise bounded above by ordinary SAT.
+\begin{theorem}
+The following four-block quantified circuit predicate admits exactly the restricted-oracle execution with output \(b\), if that execution is representable by the supplied history template:
+\begin{align*}
+&\exists C\ \forall(z,i,d)\ \exists(e,j)\ \forall j':\\
+& L(C,z,b)\land \big[\neg\operatorname{Active}(C,i)\\
+&\qquad{}\lor (A(C,i)\land G(C,i,e,j'))\\
+&\qquad{}\lor(\neg A(C,i)\land\neg G(C,i,d,j))\big].
+\end{align*}
+\end{theorem}
+\begin{proof}
+For an active affirmative call the chosen program \(e\) must satisfy all clauses, because it precedes \(j'\). The domain of \(d\) is nonempty, so its irrelevant presence cannot weaken this requirement. For a negative call every program \(d\) must have a violated clause \(j\). These are exactly the two polarities of \(\operatorname{SAT}_W\). Local validity is never disabled by the call guard. Induction over the execution gives the unique restricted transcript; conversely that transcript and its individual witnesses satisfy the predicate if represented.
+\end{proof}
+\begin{theorem}
+The restricted and actual ordinary-SAT transcripts are identical if and only if every affirmative call along the actual transcript has an admitted witness program.
+\end{theorem}
+\begin{proof}
+Every actual negative call has restricted answer zero. Under the stated coverage condition every actual positive call also agrees. Induct over the chronological calls and deterministic transitions. Conversely, identical transcripts entail agreement at each actual affirmative call, which implies coverage by definition.
+\end{proof}
+No completeness on off-path queries is needed. The restricted oracle gives a total transition rule for arbitrary checkpoint states, even on uncovered inputs. But without actual-path coverage a predicted Boolean output can be wrong; an accepting audit is not a proof of coverage. If neither output predicate holds, the restricted transcript is not represented. In particular, \(\operatorname{SAT}_W\) is not interchangeable with ordinary SAT on arbitrary guessed starts.
+\section{Conditional resource composition}
+Let \(M\) denote the complete explicit encoded quantified circuit length, including the input or a certified sufficient input bank, history evaluation, witness evaluation, clause decoder, gates and all address bits. Let acquisition and construction cost \(A_T,A_S,A_{CM}\), including failed attempts. Under the marked assumption \(P=NP\), fix a polynomial SAT algorithm with arbitrary exponent \(p\). Use one induced fixed-four-block circuit-matrix decision algorithm with actual simultaneous exponents \(q_4,u_4\). Then two output tests have
+\[
+T\le A_T+\widetilde O(M+M^{q_4}),\qquad
+S\le A_S+\widetilde O(M+M^{u_4}).
+\]
+If acquisition scratch is safely discarded, with retained data counted in \(M\), then
+\[
+CM\le A_{CM}+\widetilde O(M^2+M^{q_4}(M+M^{u_4})).
+\]
+Otherwise charge the persistent data during the calls. Probe count and traffic are charged, and word width is not unbounded at unit cost. Circuit-matrix conversion with existential gate-value variables after the final universal block can add a fifth block; use \(q_5,u_5\) for that implementation. No uniform bound in quantifier depth is assumed.
+For \(t=n^h\), \(M\le n^a t^\gamma\) and \(A_T\le n^\lambda\), the time exponent is at most
+\[
+\max\{\lambda,q_r a+q_r\gamma h\}+o(1).
+\]
+If \(q_r\gamma<1\), all constants precede \(h\), and \(h>\max\{\lambda,q_r a/(1-q_r\gamma)\}\), this is strictly below \(h\). A time-hierarchy contradiction additionally requires actual-path coverage and representability on a hard class with a charged ordinary computation clock. Abstract oracle ticks alone do not give this transfer. Unary clocks, decoder costs and explicit source expansion can destroy the gain.
+\section{Open implication and validation}
+The indispensable missing implication is a solver-code-dependent derivation of the jointly subcritical templates, coverage and acquisition costs. Qualitative PH collapse does not establish them. The easy-witness theorem in \cite{mw} assumes a common circuit exponent for all NP languages; Kannan's fixed-degree lower bounds \cite{kannan} have the opposite quantifier order. Neither square-root-space simulation \cite{williams} nor finite reflection \cite{pudlak} supplies the missing simultaneous resource guarantee. Existing cumulative memory bounds \cite{bk,alwen} and alternation trading \cite{flmv} apply in their respective models, with no transfer proved here.
+The finite checker in the research repository performed 480 local tests and 245760 candidate path tests, including 6210 covered cases with an uncovered off-path affirmative query. No discrepancies. It is a semantic test, not an asymptotic benchmark.
+\par\noindent Research log and checker:
+\url{https://github.com/j15marti/pnp/commit/9052ee1c76f707eb8d56c87e651ce60e9850ddba},
+\url{https://github.com/j15marti/pnp/commit/047666da3a276300dc6dc01a761bc234016d656e}.
+\begin{thebibliography}{9}
+\bibitem{mw} C. Murray and R. Williams. Circuit Lower Bounds for Nondeterministic Quasi-polytime from a New Easy Witness Lemma. \url{https://doi.org/10.1137/18M1195887}.
+\bibitem{kannan} R. Kannan. Circuit-Size Lower Bounds and Non-reducibility to Sparse Sets. Information and Control 55 (1982).
+\bibitem{williams} R. Williams. Simulating Time with Square-Root Space. STOC 2025. \url{https://doi.org/10.1145/3717823.3718225}.
+\bibitem{pudlak} P. Pudl\'ak. Reflection principles, propositional proof systems, and theories. \url{https://arxiv.org/abs/2007.14835}.
+\bibitem{bk} P. Beame and N. Kornerup. Cumulative Memory Lower Bounds for Randomized and Quantum Computation. \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}.
+\bibitem{alwen} J. Alwen et al. Cumulative Space in Black-White Pebbling and Resolution. \url{https://doi.org/10.4230/LIPIcs.ITCS.2017.38}.
+\bibitem{flmv} L. Fortnow et al. Time-Space Lower Bounds for Satisfiability. \url{https://doi.org/10.1145/1101821.1101822}.
+\end{thebibliography}
+\end{document}
