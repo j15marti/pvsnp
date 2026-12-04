@@ -1,5 +1,8 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## December 4, 2026: Canonical narrow decoders and the explicit Pi2 reflection interface
+[LaTeX manuscript](documents/canonical_narrow_decoder_2026-12-04_1853Z/manuscript.tex) | [checked log and reproducible test](https://github.com/j15marti/pnp/commit/e81019fa724cb23352a6040b6bc135317af074af). CND-1: explicit CNF admits a uniformly constructible polynomial-size bare resolution-with-weakening decoder, valid iff UNSAT, with exactly one bad source line per satisfying assignment. CND-2 (conditional P=NP): explicit Pi2 Skolem circuit and bare decoder, polynomial in the full encoded input. Neither is a certified narrow implicit proof in the Pudlak-Thapen calculus or a same-system arithmetic proof below the diagonal cap. P vs NP remains open; no unrestricted forbidden-region crossing.
+
 **Research status (2 December 2026): constructive and separation criteria remain conditional; P versus NP remains open.**
 
 This project studies resource-based separation arguments and constructive algorithms through exact constraint transformations, cooperative solver tracks, and provably bounded aggregate computation. The constructive route seeks a uniform polynomial algorithm for an NP-complete source. The separation route asks whether a hypothetical polynomial SAT solver would force a quantitatively stronger computation that violates a matched lower bound.
