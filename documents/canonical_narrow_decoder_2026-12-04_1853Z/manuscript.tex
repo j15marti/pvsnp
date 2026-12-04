@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Canonical Narrow Resolution Decoders and the Explicit $\Pi_2$ Reflection Interface}
+\author{Proof Synthesis Research Notes}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We distinguish a succinct decoder of a correct proof from a formally certified implicit proof. Every explicit unsatisfiable CNF has a polynomial-size, uniformly constructible bare narrow resolution-with-weakening decoder. Correctness of the canonical candidate is coNP-complete. Under $P=NP$, explicit two-block quantified statements uniformly admit a Skolem circuit and a canonical decoder for a corresponding propositional tautology. This does not supply a same-system certificate for a succinct arithmetic diagonal. No separation is claimed.
+\end{abstract}
+\begin{theorem}[CND-1]
+For an explicit CNF $F$ of encoded length $N$ with $n$ variables, a polynomial-time uniform construction produces a polynomial-size circuit describing $3\cdot2^n-1$ narrow resolution-with-weakening records. All records form a valid refutation exactly when $F$ is unsatisfiable; exactly $\#\mathrm{SAT}(F)$ source records fail.
+\end{theorem}
+\begin{proof}
+Rename variables $1,\ldots,n$. For a prefix $a$ of length $j$, let $B(a)$ be the clause of the opposite literals to the assigned bits. For each full assignment $a$, emit the first falsified source clause, or an invalid-source-index sentinel with empty clause if none exists; then emit $B(a)$ by weakening. Every genuine selected clause is a subclause of $B(a)$, as is the sentinel clause. For decreasing depths $j=n-1,\ldots,0$, emit $B(a)$ for each prefix, justified by resolution of $B(a0)$ and $B(a1)$ on variable $j+1$. The parents precede the children in the record sequence. The last record is empty, also for $n=0$. All non-source steps pass; a source step fails exactly at a satisfying assignment. The leaf records number $2^{n+1}$ and the remaining records number $2^n-1$.
+
+Records are encoded using two literal masks, source and parent indices, type and pivot, of polynomial width. On a record address, the decoder computes level and prefix by binary arithmetic, evaluates all explicit clauses on a leaf assignment, selects the first false clause using a priority circuit, and constructs the appropriate record. Each operation has polynomial Boolean size and a polynomial-time circuit construction in $N$. No expanded proof is constructed. The fixed local checker uses polynomial time and polynomial challenge length, with exact bounds, parent order and endpoint checks. Hence general validity is in coNP, and the canonical construction gives coNP-hardness.
+\end{proof}
+\begin{theorem}[CND-2, conditional]
+Assume $P=NP$ and fix one ordinary polynomial-time SAT algorithm. Given an explicit circuit matrix $R(x,y)$, a polynomial-time uniform construction produces a Skolem candidate $W(x)$ and a bare narrow decoder of a propositional refutation that is valid exactly when $\forall x\exists y\,R(x,y)$ is true.
+\end{theorem}
+\begin{proof}
+Given $R,x$, decide existence of $y$, then find the lexicographically first satisfying $y$ via prefix self-reduction, or return zero if no witness exists. There are at most $|y|+1$ SAT calls with polynomial-size explicit encodings. Fix the polynomial running-time bound of this algorithm and compile its computation to a Boolean circuit, hardwiring $R$ and leaving $x$ free. Both construction and circuit encoding have polynomial cost in the explicit original input. Thus $\forall x\exists y\,R(x,y)$ holds iff $\forall x\,R(x,W(x))$ holds. A Tseitin CNF for $\neg R(x,W(x))$ is unsatisfiable precisely in that case. Apply CND-1.
+\end{proof}
+\section{The missing formal interface}
+Pudl\'ak and Thapen's theorem states polynomial equivalence of $G_{i+1}$ and narrow implicit $G_i$ with resolution correctness proofs for $i\ge1$, and of $G_1$ and implicit resolution \cite{pt}. It converts existing proofs of the same quantifier-free tautology, not truth into proofs. The bare decoder above lacks the auxiliary proof of correctness. Cook--Reckhow polynomial boundedness under $NP=coNP$ concerns some propositional proof system \cite{cr}, not this prescribed auxiliary system or an arithmetic theory.
+
+For a fixed sound local certificate relation and its diagonal $G_{s,B}$, charge the complete unary-budget input $M=N_0+s+\log B+1$. The conditional construction uses polynomial size in $M$, not size at most $s$. The original certificate relation excludes certificates of size at most $s$ by soundness. A proof in another calculus, even if short relative to the expanded input, does not establish an accepted same-relation certificate. The missing implication is a noncircular formal correctness and same-system translation within the original cap. Finite reflection cannot be assumed \cite{pudlak}.
+
+\section{Resource and scope audit}
+All construction and paid SAT verification time are added. On the specified bit realization, peak live writable memory is bounded by the actual time plus input handling, and cumulative memory by $(T+1)(S+1)$. A retained decoder and query buffer count throughout their live intervals. Streaming explicit proof output requires at least the output length in bit operations but not equal peak memory. No word-RAM transfer, unrestricted circuit bound, or SAT cumulative-memory bound is claimed. The proposed FLMV endpoint $(6/5,1/2)$ has numerical strict slack $1/90$ \cite{flmv}; no complete SAT algorithm with these simultaneous bounds has been derived. No ETH or SETH premise, relativization or algebrization bypass, or separation is established.
+\section{Finite check}
+An exhaustive test of distinct non-tautological clause subsets on zero, one and two variables checked 522 formulas and 5676 decoded records; 423 formulas were unsatisfiable, 133 source records failed, and no discrepancy was observed. This is a semantic test, not formal verification or an asymptotic benchmark. The role-owned proof log contains the full checker.
+\begin{thebibliography}{9}
+\bibitem{pt} P. Pudl\'ak and N. Thapen, Quantified propositional calculi and narrow implicit proofs, arXiv:2606.10535, 2026. Version 1 introduction and theorem statements inspected; full revised proof not independently reconstructed.
+\bibitem{cr} S. Cook and R. Reckhow, The relative efficiency of propositional proof systems, 1979, doi:10.2307/2273702.
+\bibitem{pudlak} P. Pudl\'ak, Incompleteness in the finite domain, doi:10.1017/bsl.2017.32.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek, A. Viglas, Time-space lower bounds for satisfiability, doi:10.1145/1101821.1101822.
+\end{thebibliography}
+\end{document}
