@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Binary-Cap Proof Existence and Diagonal Shortcut Speedup}
+\author{Nonrelativizing Proof Synthesis}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed sound arithmetic theory with a canonical finite diagonal family, we construct a polynomial-time checkable augmented proof relation with the same theorem set, retaining all ordinary proofs, for which binary-bounded proof existence is NEXP-complete even on a uniform family of true and provable statements. The augmentation has exponential proof speedup over the original encoding. Under the hypothesis $P=NP$, universal polynomial-size fixed-PH local certificates for binary-bounded existence in the augmented relation are impossible. This is a scoped obstruction, not a separation of P and NP.
+\end{abstract}
+\section{Setup}
+Fix sound arithmetic $F$ extending PA with polynomial-time explicit proof checking and canonical succinct binary numeral terms. The parameterized diagonal lemma gives a family $G_\ell$ asserting that no $F$-proof of itself has bit length at most $\ell$. Use a syntactically injective canonical parameterization (a redundant $\ell=\ell$ conjunct suffices), computable in polynomial time in $\log(\ell+2)$, of length $O(\log(\ell+2))$ in the chosen encoding. Soundness excludes such short proofs and implies truth. Concrete finite verification in $F$ proves each standard instance, without a promised efficient proof length. See \cite{pudlak}.
+\section{An augmented proof relation}
+Fix a nonempty NEXP-complete language $K$ with explicit witness relation $V_K(x,w)$ checkable in polynomial time in $|x|+|w|+1$ and witness cap $2^{P(|x|)}$ for a fixed integer polynomial $P$. Such a relation follows by verifying an explicit accepting computation trace for a bounded nondeterministic machine; the numerical clock is compared in binary rather than simulated on a short malformed witness.
+For $n=|x|$ and integer $m\geq1$, let $\ell(x,m)$ have binary representation $1\,1^n\,0\,x\,0^m$. This representation is injective and $\ell(x,m)\geq2^m$.
+Define the fixed proof relation $Q$ by two disjoint prefix-coded branches: $0\pi$ is accepted precisely when $\pi$ is an ordinary $F$-proof of the requested sentence; $1\langle x,1^m,w\rangle$ is accepted precisely when $V_K(x,w)=1$, $|w|\leq2^{P(n)}$, and the conclusion equals $G_{\ell(x,m)}$. Use self-delimiting framing of length $O(n+m+|w|+1)$.
+\begin{theorem}[BCS-1]
+The relation $Q$ is polynomial-time checkable, proves exactly the theorems of $F$, and retains every ordinary proof with one extra bit. Its binary-cap bounded proof existence language is NEXP-complete, even when restricted to the above true $F$-provable instances.
+\end{theorem}
+\begin{proof}
+The verifier computes the canonical sentence without expanding $\ell$ and checks the supplied witness in polynomial time in the full explicit proof input. The shortcut branch is sound because each $G_\ell$ is already an $F$-theorem. Choose $m=P(n)+c(n+1)+c$ with fixed sufficiently large $c$ and $B=2^{m-1}$. The reduction $x\mapsto(G_{\ell(x,m)},\operatorname{bin}(B))$ is polynomial-time. On $x\in K$ an admitted shortcut fits $B$ by the framing bound. On $x\notin K$, injectivity precludes any shortcut for this sentence, and every ordinary proof exceeds $\ell\geq2^m>B$. Membership in NEXP follows by guessing at most $B$ bits and checking the explicit proof in polynomial time in its actual length; $B$ is at most exponential in the binary input length.
+\end{proof}
+\begin{theorem}[BCS-2]
+There is no polynomial-size simulation of $Q$ into $F$. Under $P=NP$, there is no sound and complete polynomial-size fixed-PH local certification scheme for the binary-cap positive instances of $Q$.
+\end{theorem}
+\begin{proof}
+Fix $x_0\in K$ and one witness $w_0$. The shortcut size is $O(m)$ for varying $m$, while the shortest $F$-proof exceeds $2^m$. A polynomial-size translation is therefore impossible. A computable, unbounded translation exists by enumeration of ordinary proofs.
+For localization, polynomial certificate and challenge lengths with a fixed number of quantifier blocks and a polynomial-time ordinary matrix would put the NEXP-complete language in PH. Under the marked hypothesis $P=NP$, PH collapses to P, contradicting the deterministic time hierarchy $P\subsetneq EXP\subseteq NEXP$. Even an ordinary polynomial-length NP certificate scheme is excluded unconditionally by the nondeterministic time hierarchy. This uses the additional coverage promise, not $P=NP$ alone.
+\end{proof}
+\section{Interpretation and resources}
+The augmented relation is not the original verifier and its own diagonal is not the old $F$-diagonal. This is an explicit proof-relation construction, not a lower bound for ordinary PA proofs of arbitrary statements. It differs from hardness of validating a particular supplied succinct decoder because bounded existence quantifies over all proofs. The theorem set remains unchanged, but feasible proof simulation does not.
+Let $N$ include the binary budget and sentence, and let $J=N+|\pi|+1$ be the explicit proof input. A fixed bit realization of verification has $T\leq J^d$, $S=O(T+1)$ and $CM\leq TS$, with actual addressed bits and proof communication charged. Circuit simulation is polynomial in $J$, not $\log J$. No unary budget is inserted into its own proof. Under collapse, unary proof existence and extraction cost polynomial time in the \emph{numerical} cap. No subclock history or space contraction follows. The numerical FLMV frontier at $(6/5,1/2)$ has slack $1/90$ \cite{flmv}; this construction supplies no complete SAT algorithm there. Cumulative-memory lower bounds \cite{cm} require an independent compatible reduction. No Kannan, AFEC, DHF or higher-QSAT transfer is asserted. Cook--Reckhow polynomial boundedness \cite{cr} and narrow implicit calculus simulations \cite{pt} are not transfers to this fixed original arithmetic encoding. The first open implication is an independently justified ordinary $P=NP$-derived same-verifier certificate contraction for the original diagonal, or a distinct physical contradiction. No ETH/SETH or barrier bypass is assumed.
+\begin{thebibliography}{9}
+\bibitem{pudlak} P. Pudl\'ak, Incompleteness in the finite domain, \href{https://doi.org/10.1017/bsl.2017.32}{BSL, 2018}.
+\bibitem{cr} S. Cook and R. Reckhow, Relative efficiency of propositional proof systems, \href{https://doi.org/10.2307/2273702}{JSL, 1979}.
+\bibitem{pt} P. Pudl\'ak and N. Thapen, Quantified propositional calculi and narrow implicit proofs, \href{https://arxiv.org/abs/2606.10535}{arXiv, 2026}.
+\bibitem{flmv} L. Fortnow et al., Time-space lower bounds for satisfiability, \href{https://doi.org/10.1145/1101821.1101822}{JACM, 2005}.
+\bibitem{cm} P. Beame and N. Kornerup, Cumulative memory lower bounds for randomized and quantum computation, \href{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}{ICALP, 2023}.
+\end{thebibliography}
+\end{document}
