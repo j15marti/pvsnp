@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\SAT}{\operatorname{Sat}}
+\newcommand{\len}{\ell_{\mathcal F}}
+\title{Weighted Certified Query Covers for Finite Reflection}
+\author{P versus NP research project\\Nonrelativizing Proof Synthesis}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A one-way formally certified cover of the counterexamples to a short arithmetic sentence by unsatisfiable explicit SAT instances gives a near-linear assembly bound in the total encoded proof and query lengths. Applied to finite diagonal sentences, it places a quantitative lower bound on the combined formal cover and local refutations. Conditional on a formally justified polynomial SAT solver, even a batch of very short queries cannot remove this burden. This is a restricted proof-production obstruction, not a separation of P and NP.
+\end{abstract}
+
+\section{Fixed proof system and hypotheses}
+Fix a sound arithmetic theory $\mathcal F$ extending PA, with a conventional line-list classical proof encoding with binary references, succinct binary numerals, and fixed propositional rule schemata. All lengths are encoded bits. Let $g_L$ be true, of length $O(\log L)$, and satisfy $\len(g_L)>L^\delta$ for some fixed $\delta>0$. For the ordinary finite diagonal $G_L$ asserting its own lack of an $\mathcal F$-proof of length at most $L$, take $\delta=1$. For a local certificate diagonal with both size caps $L$, this ordinary proof floor holds for any $\delta<1/e$ if an independently validated embedding of ordinary proofs of length $\ell$ into the original local relation has both encoded and decoded size at most $K(\ell+|g_L|+1)^e$. Without such an embedding no ordinary proof floor for that relation is asserted.
+
+\begin{theorem}[CQC-1]
+Let $Q_1,\ldots,Q_k$ be explicit CNFs of encoded lengths $M_i$, with $k\geq 1$. Write $S_i=\SAT(\overline{Q_i})$, a closed arithmetic formula of length $O(M_i+1)$. Suppose there are actual $\mathcal F$-proofs of $\neg S_i$ of lengths $\ell_i$, and an actual $\mathcal F$-proof of length $A$ of
+\[
+\neg g_L\longrightarrow \operatorname{BalOr}(S_1,\ldots,S_k),
+\]
+where the disjunction is balanced by recursive halving. Put
+\[
+W=1+|g_L|+A+\sum_{i=1}^k(1+M_i+\ell_i).
+\]
+There are fixed constants $K_0,c_0$ such that
+\[
+\len(g_L)\leq K_0 W\log_2(W+2)^{c_0}.
+\]
+In particular $W=\Omega(L^\delta/\log(L+2)^{c_0})$.
+\end{theorem}
+\begin{proof}
+Concatenate the given proofs, adjusting their binary line references. This costs at most a logarithmic factor. Each internal node of the balanced disjunction has two subformulas $U,V$. Instantiate a fixed classical derivation of $\neg U\to(\neg V\to\neg(U\lor V))$ and apply modus ponens. At each tree level the total subformula length is $O(\sum_i(M_i+1))$. There are $O(\log(k+1))$ levels. The final implication and double-negation elimination give $g_L$ at the additional cost of a constant number of substituted schematic lines. Thus the stated bound includes every line, reference and copy. If $W>L^\delta$ the lower bound is immediate; otherwise $\log(W+2)=O(\log(L+2))$, and the given proof floor proves it.
+\end{proof}
+
+The cover is one-way and may use queries selected adaptively. No equivalence or formal correctness of the selection algorithm is required if its final cover is actually proved. An empty cover is simply a proof of $g_L$. Nonstandard encodings require their own assembly analysis.
+
+\section{Conditional burden on coverage}
+Assume $P=NP$ for this section. Fix an actual polynomial SAT implementation before choosing $L$. For a preassigned $\mathcal F$, require separately that its negative-answer soundness be provable in $\mathcal F$, and that concrete physical computation traces have feasible explicit proofs in that theory. Then every explicit unsatisfiable CNF of size $M$ admits a uniformly obtainable $\mathcal F$-proof of unsatisfiability of length at most $K_1(M+1)^a$, for a fixed $a\geq1$: run the clocked solver, certify its actual rejection trace, and use its fixed soundness proof. These hypotheses are not guaranteed for arbitrary preassigned theories by external $P=NP$. If permitted to select a theory after choosing the solver, one can add its true correctness assertion to PA and then fix that theory before constructing its own new diagonal; this cannot change the verifier of a previously fixed diagonal.
+
+\begin{corollary}
+For an all-UNSAT certified cover in such a theory,
+\[
+A+1+|g_L|+\sum_{i=1}^k(M_i+1)^a
+=\Omega\left(\frac{L^\delta}{\log(L+2)^{c_0}}\right).
+\]
+If $k\le L^{\kappa+o(1)}$, $\max_i(M_i+1)\le L^{\gamma+o(1)}$, and $A\le L^{\eta+o(1)}$, then
+\[
+\max\{\eta,\kappa+a\gamma\}\ge\delta.
+\]
+\end{corollary}
+\begin{proof}
+Use the actual polynomial-length local proofs in Theorem 1. If both exponents were strictly below $\delta$, the resulting explicit proof would violate the floor. In particular a strictly subcritical local query aggregate forces the coverage proof itself to have length $L^{\delta-o(1)}$ or greater.
+\end{proof}
+
+This is a proof-length constraint, not a running-time lower bound on a decision-only solver. The assumption of $P=NP$ ends here.
+
+\section{Local certificate diagonal and selectors}
+For the original local predicate $R$, the diagonal has the form
+\[
+G=\forall C\ (|C|\le s\Rightarrow\exists i\ \neg R(C,i,G,B)),
+\]
+where $i$ ranges over admissible challenges. Any total admissible challenge selector $W(C)$ gives the logical implication
+\[
+\neg G\ \longrightarrow\ \exists C,\ |C|\le s:\ R(C,W(C),G,B).
+\]
+If $W$ is an actual failing-challenge selector, the right side is false. To use the theorem, the CNF compilation or covered family of CNFs must be formally connected to this implication in the original theory, with its proof length included in $A$. The explicit candidate bits and all decoding circuitry are charged. Independent existential witnesses in different blocks cannot be used in place of one common $C$. The size bound polynomial in an explicit unary cap is not a subcap bound.
+
+The narrow implicit proof simulations of Pudl\'ak and Thapen \cite{PT} concern certified proofs. Their Lemma 3.2 uses a PV transformation on an existing proof, with correctness provable in $S^1_2$, and produces a feasible auxiliary proof by propositional translation. Their Lemma 3.1 absorbs extended-Frege extensions into an enlarged decoder. Neither theorem removes formal cover cost or gives an original-system bound below a diagonal cap.
+
+\section{Physical accounting and limitations}
+For sequential local proof production with actual per-call resource triples $(T_i,S_i,CM_i)$, retaining $R_i$ bits across call $i$ incurs an additional cumulative memory $T_iR_i$. Add actual acquisition and assembly costs and count all retained descriptors, bits and queries. Streaming a proof does not force peak space equal to its length. The explicit proof-output lower bound does not imply a SAT time-space or cumulative-memory bound. FLMV's sufficient deterministic random-access frontier at $(6/5,1/2)$ has numerical margin $1/90$ \cite{FLMV}, but no complete SAT algorithm reaches it here. Model-specific cumulative memory lower bounds \cite{BK} require an independent reduction. No DHF, hierarchy, communication, restricted proof complexity or circuit lower bound is transferred. Neither ETH nor SETH is used.
+
+The first open implication is a derivation from ordinary $P=NP$ of a genuinely cap-preserving formal certificate for the original local verifier, including coverage and assembly, or a separate physical contradiction. Proof assembly is syntactic and does not bypass relativization, natural proofs or algebrization. P versus NP remains open.
+
+\begin{thebibliography}{9}
+\bibitem{PT} P. Pudl\'ak and N. Thapen. Quantified propositional calculi and narrow implicit proofs. 2026, v2. \url{https://arxiv.org/html/2606.10535v2}.
+\bibitem{Pudlak} P. Pudl\'ak. Incompleteness in the finite domain. \url{https://doi.org/10.1017/bsl.2017.32}.
+\bibitem{CR} S. Cook and R. Reckhow. The relative efficiency of propositional proof systems. \url{https://doi.org/10.2307/2273702}.
+\bibitem{FLMV} L. Fortnow, R. Lipton, D. van Melkebeek and A. Viglas. Time-space lower bounds for satisfiability. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{BK} P. Beame and N. Kornerup. Cumulative memory lower bounds for randomized and quantum computation. \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}.
+\end{thebibliography}
+\end{document}
