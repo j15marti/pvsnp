@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A Physical Time Floor for Internally Sound Proof Shortcuts}
+\author{Research synthesis, scoped result}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We isolate a conditional-on-formalization, unconditional-in-complexity lower bound on internally sound recognition of succinct arithmetic instances with large same-theory proof length. This is not an unrestricted computational lower bound. We also distinguish a preassigned arithmetic theory from a fixed theory legitimately chosen under a marked complexity assumption before its diagonal family is defined.
+\end{abstract}
+\section{Setup}
+Fix a sound finite-alphabet arithmetic proof calculus \(F\) extending PA with succinct binary numeral coding and feasible concrete-computation proof generation. Let \(g_n\) be uniformly specialized instances of a fixed arithmetic formula \(g(n)\) with polynomial-length specialization derivations, and suppose \(\ell_F(g_n)>2^{\delta n}\) eventually, for a fixed \(\delta>0\). The direct bounded-proof diagonal with numerical cap \(2^n\) has \(\delta=1\). A locally checked tableau version has a smaller positive \(\delta\) when every ordinary proof of length \(l\) yields an admissible encoded and decoded tableau of lengths at most \(K(l+n+2)^d\): take \(\delta=1/(2d)\). Local check soundness alone does not imply that embedding.
+\section{Certified shortcuts}
+\begin{theorem}
+Fix a deterministic ordinary bit-machine \(V(n,w)\) for which \(F\) proves
+\[
+\forall n,w,t\quad
+\operatorname{AcceptTrace}_V(n,w,t)\longrightarrow g(n).
+\]
+Here the acceptance predicate means a valid accepting execution of length \(t\), not an oracle reply or assumed promise \(g(n)\). If \(V(n,w)\) accepts in \(T\) physical steps, then for constants \(K,a\) depending only on the fixed coding, machine and formal derivation,
+\[
+|w|+T > (2^{\delta n}/K)^{1/a}-n-2
+\]
+eventually. In particular a witness-free internally sound accepting shortcut has exponential time on accepting instances; a polynomial-time internally sound certificate checker requires exponentially long admitted certificates.
+\end{theorem}
+\begin{proof}
+The concrete accepting computation can be written as a finite list of configurations, each of length \(O(n+|w|+T+1)\). Under the stipulated feasible arithmetization, local numeral computations and fixed transition checks have polynomial-size proofs. Concatenating those and introducing the trace existentially produces a formal proof of the concrete acceptance assertion with polynomial overhead in \(n+|w|+T+1\). Specialize the fixed soundness proof, apply modus ponens and specialize \(g(n)\) to \(g_n\). Thus
+\[
+2^{\delta n}<\ell_F(g_n)\le K(n+|w|+T+2)^a .
+\]
+Rearrange. If \(T\le K_0(n+|w|+1)^r\) then the input witness length itself is exponential. No uniform truth reflection was invoked beyond the stipulated proof of soundness of this particular verifier.
+\end{proof}
+The verifier need not accept all instances or terminate on all inputs. The statement is a restriction on accepting computations of internally sound code. External constant acceptance of the promised true family has no such soundness proof. A single local test of a succinct proof is not acceptance of the universal validity predicate.
+\section{Conditional theory selection}
+\begin{theorem}
+Assume ordinary \(P=NP\). Fix a particular correct clocked polynomial SAT decider \(A\) with its actual polynomial bound. There exists a fixed sound polynomial-time proof-checkable finite extension \(F_A\) of PA in which correctness of \(A\) is provable, and in which explicit UNSAT instances have uniformly polynomial-time generated arithmetic proofs. This does not imply polynomial-time internally sound acceptance of the binary-cap diagonal family constructed in \(F_A\).
+\end{theorem}
+\begin{proof}
+Adjoin the single true arithmetic sentence expressing the correctness and clock bound of \(A\), before defining any diagonal in this theory. Run \(A\) on an explicit UNSAT instance, formally verify the concrete computation and apply the axiom. Every cost is polynomial in the explicit input size. The ordinary unary bounded-proof problem for the fixed checker of \(F_A\) has a uniform polynomial SAT reduction; its correctness can be formalized using that axiom and the syntactic tableau construction. The input size is at least the numerical unary budget, not its binary length. Applying the first theorem to the new theory's own diagonal rules out a polynomial-time internally sound binary-budget shortcut on its accepted cases. No statement about the original PA-diagonal is translated by changing the theory.
+\end{proof}
+\section{Resources and limitations}
+Use actual input \(I=n+|w|+1\) and physical time \(T\) on the same bit realization. Conservatively \(S=O(I+T)\) and \(CM\le(T+1)(S+1)\). Trace materialization and proof output are charged. An exponentially long explicit exported witness requires corresponding communication but need not be simultaneously resident. No unrestricted SAT, circuit, peak-space or CM lower bound follows. The project FLMV endpoint \(c=6/5,d=1/2\) has strict numerical slack \(1/90\) in its sufficient frontier, but no all-input algorithm reaching it is derived. Neither ETH nor SETH is used. The remaining open implication is an independent ordinary \(P=NP\)-derived same-system proof below the original diagonal cap, or a compatible physical-resource contradiction. No separation or bibliographic priority is claimed.
+\begin{thebibliography}{9}
+\bibitem{pudlak} P. Pudl\'ak, Reflection principles, propositional proof systems, and theories, \url{https://arxiv.org/abs/2007.14835}.
+\bibitem{khaniki} E. Khaniki, New relations and separations of conjectures about incompleteness in the finite domain, \url{https://doi.org/10.1017/jsl.2021.99}.
+\bibitem{pt} P. Pudl\'ak and N. Thapen, Quantified propositional calculi and narrow implicit proofs, \url{https://arxiv.org/abs/2606.10535}.
+\bibitem{flmv} Fortnow, Lipton, van Melkebeek and Viglas, Time-space lower bounds for satisfiability, \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{bk} Beame and Kornerup, Cumulative Memory Lower Bounds for Randomized and Quantum Computation, \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}.
+\end{thebibliography}
+\end{document}
