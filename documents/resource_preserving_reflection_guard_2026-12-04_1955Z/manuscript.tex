@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Resource-Preserving Reflection Guards for Ordinary SAT Deciders}
+\author{Nonrelativizing Proof Synthesis}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed sound arithmetic theory we construct a guarded ordinary SAT decider that computes exactly the same language as any supplied correct decider, with arbitrarily small positive scratch-space overhead and near-linear cumulative-memory overhead. The theory cannot prove even its global negative-answer soundness. A succinct family of finite correctness assertions has exponential proof length in the same theory. This is a scoped reflection obstruction, not a separation of complexity classes.
+\end{abstract}
+\section{Fixed model}
+Fix ordinary sound PA with standard explicit finite-alphabet proof syntax, binary numerals and standard arithmetic coding, or a theory satisfying the same syntactic formalization and second-incompleteness hypotheses. Let $V(\pi)$ denote the clocked syntactic checker for proofs of $0=1$, running in $O((r+2)^d)$ bit steps on $r$-bit strings, with fixed $d\ge1$. Use its provably equivalent arithmetization. Work on explicitly indexed CNF, with read-only input, charged logarithmic addressing and dynamic writable bits. Fix $\eta>0$ and an integer $D>\max(2d,d/\eta,2)$. Encode a string $\pi$ of length $r$ as a CNF of distinct unit clauses on variables $x_1,\ldots,x_m$ with sign string
+\[
+1^r0\pi0^{(r+2)^D},\qquad m=2r+1+(r+2)^D.
+\]
+Each tagged formula $\mathrm{Enc}(\pi)$ is satisfiable by its sign assignment, and its indexed length is $N=\Theta(m\log(m+2))$. For 3-CNF use disjoint triples with the sign of the first literal carrying the bit. This is an explicit padded encoding, not a succinct reduction.
+\section{Reflection guard}
+\begin{theorem}[RPG-1]
+Given any total correct ordinary SAT decider $A$, the machine $A^*$ defined below is extensionally identical to $A$ on standard inputs, but the fixed theory cannot prove its global negative-answer soundness. On the same compatible realization,
+\[
+T^*\le O(T_A)+\widetilde O(N),\quad
+S^*\le\max(S_A,O(N^\eta+\operatorname{polylog}N))+O(1),\quad
+CM^*\le O(CM_A)+\widetilde O(N).
+\]
+\end{theorem}
+\begin{proof}
+Recognize the exact tag syntax; for a tag return NO if $V(\pi)$ accepts, YES otherwise. For a non-tag run $A$ unchanged. Soundness of the fixed theory excludes every standard accepted contradiction proof. Every tag is satisfiable, so the two machines agree externally.
+
+Define $J(L)=\forall\pi\, (|\pi|\le L\Rightarrow A^*(\mathrm{Enc}(\pi))=\mathrm{YES})$, with strings and computations expressed by the usual arithmetic coding. The theory proves uniformly $J(L)\leftrightarrow\mathrm{Con}_F(L)$ and likewise the unbounded version equivalent to $\mathrm{Con}(F)$. This follows by the actual code definition and tag construction, without using any global soundness principle. Global NO-soundness implies the unbounded tag assertion; the second incompleteness theorem excludes its provability. If $F$ proves $A$ correct, then $F$ proves full correctness of $A^*$ equivalent to $\mathrm{Con}(F)$; without that extra premise only the necessary direction is asserted.
+
+First scan the input using counters to validate every index, sign outside the payload and exact padding. Saturate length calculations at the actual input length so malformed inputs cannot force a large allocation. This costs $\widetilde O(N)$ time, polylogarithmic scratch and $O(N)$ input-bit probes. Only on a validated tag reread the payload, then run $V$. This uses $O(r^d+\operatorname{polylog}N)$ scratch and $\widetilde O(N+r^{2d})$ cumulative bits. The choice of $D$ gives the stated bounds. On non-tags discard parser scratch and enter $A$ directly after resetting the input position. The base and guard costs refer to this same composition. Output one decision bit. No free query or oracle.
+\end{proof}
+Under the separately marked hypothesis $P=NP$, fix an actual polynomial-time ordinary $A$ of arbitrary exponent $p\ge1$. The guarded implementation has time exponent at most $\max(p,1)+o(1)$ and is correct externally. This does not establish that there is no other implementation whose correctness is provable in $F$.
+\section{Finite proof-size transfer}
+\begin{theorem}[RPG-2]
+For standard PA and the usual explicit proof encoding, there is a constant $\delta>0$ such that, for sufficiently large $L$, every $F$-proof of $J(L)$ has length greater than $L^\delta$. Each finite standard instance is provable. The instance with $L=2^n$ has arithmetic sentence length $O(n)$.
+\end{theorem}
+\begin{proof}
+The Friedman--Pudl\'ak finite consistency bound in the standard measure gives $\ell_F(\mathrm{Con}_F(L))>L^{\epsilon_F}$ for some fixed $\epsilon_F>0$ \cite{pudlak86,pudlak98}. Specialize the fixed proof of $J(L)\to\mathrm{Con}_F(L)$ to the binary numeral $L$. Its size is polynomial in $\log L$. In a fixed ordinary calculus, concatenating a proof of $J(L)$ and applying the implication takes at most polynomial length in that proof and $\log L$, say $O((\ell+\log L+2)^a)$ with fixed $a$. Choose $0<\delta<\epsilon_F/a$. A proof of length at most $L^\delta$ would violate the finite consistency lower bound for large $L$. Each finite standard instance follows by concrete finite proof checking; there is no claim of an efficient such proof construction. A uniform proof of all instances is excluded by the previous theorem.
+\end{proof}
+The lower bound concerns a universal capped assertion, not an individual tagged computation. The explicit propositional translation has $L$ candidate bits and polynomial encoding length in $L$, not $\log L$. An external constant-YES predictor on the tagged promise does not provide a formal universal certificate.
+\section{Dependency audit}
+CND-1/2 provides a bare narrow decoder and, under ordinary $P=NP$, explicit Skolem circuits. Pudl\'ak--Thapen's simulations concern existing certified implicit proofs, not just semantic validity \cite{pt}. The peer CMC fixed-miter and charged extension-padding results separate resolution checking from extended resolution proof size. RPG supplies an additional obstruction: a resource guarantee and external correctness cannot universally replace formal correctness of a particular actual solver. A specific solver with independently established proof-producing guarantees and a length-preserving translation into the same fixed certificate relation on the exact original diagonal remains open. Even provable correctness of one solver would not by itself establish the required diagonal certificate bound. No theory or verifier is changed in any claimed implication.
+
+The FLMV numeric endpoint $(6/5,1/2)$ remains strictly below the sufficient frontier by $1/90$ \cite{flmv}; no complete solver attaining it was constructed. The guard does not improve the base solver. Explicit proof production requires output time and communication proportional to proof length in a bit model, but streaming precludes an automatic peak-space or cumulative-memory lower bound. Sorting and matrix-multiplication cumulative-memory results do not transfer without a compatible reduction \cite{bk}. No DHF, AFEC, SELF-AUDIT or other unrestricted forbidden-region crossing follows. Neither ETH nor SETH is assumed; no relativization or algebrization bypass established. Bibliographic priority is not claimed; independent machine formalization is pending.
+\begin{thebibliography}{9}
+\bibitem{pudlak86} P. Pudl\'ak, On the length of proofs of finitistic consistency statements in first order theories, 1986. \url{https://doi.org/10.1016/S0049-237X(08)70462-2}.
+\bibitem{pudlak98} P. Pudl\'ak, The Lengths of Proofs, Handbook of Proof Theory, 1998, Theorem 6.2.3. \url{https://users.math.cas.cz/~pudlak/length.pdf}.
+\bibitem{pt} P. Pudl\'ak and N. Thapen, Quantified propositional calculi and narrow implicit proofs, 2026. \url{https://arxiv.org/abs/2606.10535}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek, A. Viglas, Time-space lower bounds for satisfiability, 2005. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{bk} P. Beame, N. Kornerup, Cumulative Memory Lower Bounds for Randomized and Quantum Computation, 2023. \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}.
+\end{thebibliography}
+\end{document}
