@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Uniform Gap Admission and Exponential Robust Prover Obstructions}
+\author{P versus NP research project: synthesis}
+\date{December 5, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed ordinary classical multiprover verifier, circuit-bounded strategy admission with unary inverse advantage is in the second level of the polynomial hierarchy in a promise-free gap sense. Assuming P=NP, deterministic time hierarchy then gives a fixed verifier and infinitely many yes inputs on which exponentially bounded strategy bundles have at most exponentially small advantage over the soundness threshold. This is a conditional representation bound, not a separation of P and NP.
+\end{abstract}
+\section{Uniform admission (RPA-EXP-1)}
+Fix a polynomial-time verifier $V$ with soundness threshold $1/3$, $r_0(n)\geq1$ random bits and polynomial transcript bounds. A legal deterministic circuit bundle $C$ has total encoded length at most $W$, and each prover sees only its own local transcript. Write $a(x,C)$ for its acceptance probability.
+\begin{theorem}
+There is a fixed total language $A_V\in\Sigma_2^P$ on inputs $(x,1^W,1^K)$, $K\geq3$, accepting if some legal $C$ has $a(x,C)\geq1/3+1/K$, rejecting if all have $a(x,C)\leq1/3$.
+\end{theorem}
+\begin{proof}
+Run the fixed bundle independently $k=100K^4(r_0+1)^2$ times, resetting histories; accept if the fraction is at least $1/3+1/(2K)$. Hoeffding's bound gives error $\epsilon\leq e^{-k/(2K^2)}<\min(1/4,1/(r+1))$, where $r=kr_0$. Let $B_C$ be the amplified acceptance set in $\{0,1\}^r$. If its density is at least $1-\epsilon$, $r+1$ random XOR shifts have expected uncovered points at most $2^r\epsilon^{r+1}<1$, so a cover exists. If its density is at most $\epsilon$, no such cover exists by the union bound. Use the formula
+\[
+\exists C,s_1,\ldots,s_{r+1}\ \forall z\quad
+\bigvee_{j=1}^{r+1}\mathrm{AmpAccept}(x,C,z\oplus s_j).
+\]
+Validate syntax and locality. The predicate and quantified lengths are polynomial in $n+W+K$. The strategy is shared before the random challenge.
+\end{proof}
+A hidden uniform two-bit challenge illustrates why reversing the quantifiers is unsound: every fixed response succeeds with probability $1/4$, but a response selected after the challenge always succeeds.
+\section{Conditional exponential joint bound (RPA-EXP-2)}
+Assume $\mathrm{P}=\mathrm{NP}$ and fix an actual SAT exponent $p$, arbitrary and finite. Choose a fixed language $L\in\mathrm{DTIME}(2^n)\setminus\mathrm{DTIME}(2^{n/2})$ by deterministic time hierarchy. By the classical multiprover characterization of NEXP \cite{bfl}, choose a fixed ordinary verifier $V$ for $L$ with completeness $2/3$ and soundness $1/3$. Deterministic provers suffice by fixing private randomness.
+\begin{theorem}
+Let $q\geq1$ be the actual collapsed exponent for the single total admission language $A_V$, and let $Q\geq q$ be an integer. On infinitely many yes inputs of length $n$, every legal bundle of encoded size $W=2^{\lfloor n/(4Q)\rfloor}$ has acceptance strictly less than $1/3+1/W$.
+\end{theorem}
+\begin{proof}
+Set $K=W$. Construct the unary fields explicitly and run $A_V$ in time $O((n+W+K)^q)=2^{n/4+o(n)}$ or less. Every no input is rejected. If all sufficiently long yes inputs had a qualifying strategy, this algorithm, with finite exceptions hardwired, would decide $L$ in time $O(2^{n/2})$, contradicting the hierarchy.
+\end{proof}
+The exponent $q$ includes reductions, parsing, simulation and all acquisition of admission information; it is not assumed equal to $p$. More generally $W=2^{\alpha n},K=2^{\beta n}$ are admissible for this contradiction when $q\max(\alpha,\beta)<1/2$ and $K\geq3$.
+\section{Transcript coupling (RPA-EXP-3)}
+Couple a strategy with acceptance at least $2/3$ and any circuit bundle on the same random tape. Until the first differing response along the honest transcript, the paths coincide. If the disagreement event has probability $\eta$, the candidate acceptance is at least $2/3-\eta$. On the hard yes inputs above, every small bundle therefore disagrees with every such honest strategy on a fraction greater than $1/3-1/K$ of the honest random transcripts. This is a transcript-weighted bound rather than a uniform-address Hamming bound.
+\section{Resources and limits}
+The admission input length is $N=n+W+K+O(\log n)$, not the compact input length $n$. Repetitions, shifts, local circuit parsing, addressing and all repeated transcript communication are charged in the fixed predicate. Under the stated hypothesis one compatible decision implementation has time $O(N^q+N)$ and space $O(N+N^u)$ for a compatible $u$ (conservatively $u=q$). Its cumulative memory is at most their product on the same execution. No witness output or prefix extraction is required by the contradiction; if demanded, its paid queries are extra. The bound is not a SAT, unrestricted circuit, communication or cumulative-memory lower bound. There is no actual FLMV crossing.
+The shift-cover argument is based on Lautemann \cite{lautemann}. MIP=NEXP is an arithmetization result that algebrizes \cite{aw}; no algebrization or relativization bypass is obtained. The first open obligation is a solver-code-specific decision contraction with uniform subcritical acquisition, not an assumed universal small strategy. No ETH or SETH is used.
+\section{Reproducibility}
+The finite checker exhaustively tested small acceptance sets: 43 dense-cover cases, 15 sparse no-cover cases and two hidden-challenge controls, all without discrepancy. This is not an asymptotic proof test. Complete resource and reviewer details are in the \href{https://github.com/j15marti/pnp/commit/e8fac16e9ea9142e85c0bcae1fd994b19735e935}{pinned synthesis report}.
+\begin{thebibliography}{9}
+\bibitem{bfl} L. Babai, L. Fortnow, C. Lund. Non-deterministic exponential time has two-prover interactive protocols. Computational Complexity, 1991. \href{https://doi.org/10.1007/BF01200056}{DOI}.
+\bibitem{lautemann} C. Lautemann. BPP and the polynomial hierarchy. Information Processing Letters, 1983. \href{https://doi.org/10.1016/0020-0190(83)90044-3}{DOI}.
+\bibitem{aw} S. Aaronson, A. Wigderson. Algebrization: a new barrier to complexity theory. \href{https://eccc.weizmann.ac.il/report/2008/005/}{ECCC report}.
+\end{thebibliography}
+\end{document}
