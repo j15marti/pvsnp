@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Affine Shift Generators and Multiscale Robust Prover Coverage}
+\author{P versus NP research project}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compress a gap-admission shift cover into logarithmically many XOR generators. An additional existential quantifier block selects a translation without duplicating the amplified verifier. Conditional on ordinary \(P=NP\), multiscale hard-table selection yields a fixed classical multiprover verifier whose small strategies have exponentially vanishing coverage of its yes inputs at every large length. The resulting encoded-size frontier does not involve the exponent of the hypothetical SAT solver. These are restricted representation results, not a separation of complexity classes. Independent review is pending.
+\end{abstract}
+\section{Compressed shifts}
+\begin{lemma}
+Let \(A\subseteq\mathbb F_2^r\), \(r\geq1\), and \(d=\lceil\log_2(r+1)\rceil\). If \(A\) has density at least \(1-\epsilon\), \(\epsilon<1/2\), there exist \(d\) vectors whose span \(H\) satisfies \(A+H=\mathbb F_2^r\). If \(A\) has density at most \(\epsilon\) and \(2^d\epsilon<1\), no such span covers.
+\end{lemma}
+\begin{proof}
+Let \(B_0=\mathbb F_2^r\setminus A\). Averaging over shifts \(s\) shows that some intersection \(B_j\cap(B_j+s)\) has density at most the square of the density of \(B_j\). Choose such shifts iteratively. Then \(B_d\), the complement of \(A+H\), has density at most \(\epsilon^{2^d}<2^{-r}\), hence is empty. The converse is the union bound. No enumeration of the span is needed in the formula \(\exists s_1,\ldots,s_d\,\forall z\,\exists b\in\{0,1\}^d:\; A(z+\sum_i b_i s_i)\).
+\end{proof}
+
+\section{Charged admission}
+Fix an ordinary classical polynomial-time multiprover verifier \(V\) with soundness at most \(1/3\). Original input length is \(n\). Each prover circuit uses its own padded local history and public input only. Let \(W\) cap total encoded strategy size, \(K\geq3\) be inverse advantage and \(r_0\geq1\) be the random-bit count (pad an ignored bit if needed). Use universal circuits of size \(O((W+\operatorname{poly}(n))\log^2(W+\operatorname{poly}(n)+2))\) per move, with polynomially many moves, padded I/O, bounded fan-in and all gate-index bits charged \cite{KS}. Programs are fixed once, before any random challenges. All \(W\)-bit bundles are represented; allowing additional legal strategies in the admission superset does not alter soundness.
+
+Amplify using \(t=100K^2\lceil\log_2(100K(r_0+1))\rceil\) independent repetitions of this same fixed strategy. Threshold \(1/3+1/(2K)\) separates success at most \(1/3\) from success at least \(1/3+1/K\) with error at most \(\epsilon=\exp(-t/(2K^2))\) by Hoeffding \cite{Hoeffding}. Set \(r=tr_0\) and \(d=\lceil\log_2(r+1)\rceil\); \(\epsilon<1/2\), \(2^d\epsilon<1\). The lemma yields a total three-block quantified circuit:
+\[
+ \exists(\text{program},s_1,\ldots,s_d)\;\forall z\;\exists b:
+ \operatorname{AmpAccept}(x,\text{program},z+\sum_i b_is_i).
+\]
+Here \(b\) chooses a translation, not a new prover. A single amplified evaluation is used, giving full encoded length
+\[
+ B\leq K^2(W+1)\operatorname{poly}(n,\log(W+2),\log(K+2)).
+\]
+The bound concerns explicit circuit existence, not equally fast deterministic evaluation or uniform compilation. Unary caps yield a fixed polynomial-hierarchy admission language; binary caps do not eliminate numerical expansion.
+
+\section{Multiscale hard tables under a marked assumption}
+\begin{theorem}
+Assume ordinary \(P=NP\) with an arbitrary fixed actual SAT exponent. There is one fixed ordinary classical multiprover verifier for a language in \(E\), with completeness at least \(2/3\) and soundness at most \(1/3\), such that at every sufficiently large length the fraction of yes inputs admitting a legal \(W\)-bit strategy of success at least \(1/3+1/K\) is \(O(\sqrt{(B+\operatorname{poly}(n))/2^n})\) whenever the above encoded length bound \(B=o(2^n)\). In particular if \(W=2^{\alpha n+o(n)}\), \(K=2^{\beta n+o(n)}\), and \(\alpha+2\beta<1\), the fraction is at most \(2^{-(1-\alpha-2\beta)n/2+o(n)}\).
+\end{theorem}
+\begin{proof}
+Let \(M=2^n\) and \(D_\ell=\lceil\sqrt{M(\ell+n+2)}\rceil\). There are at most \(2^\ell\) quantified Boolean circuit descriptions of encoded length \(\ell\), each determining one Boolean function. A random \(M\)-bit truth table has Hamming distance at least \(M/2-D_\ell\) from every valid three-block description of length \(\ell\leq M\) with positive probability: the failure probability is at most \(\sum_{\ell=0}^M 2^\ell e^{-2(\ell+n+2)}<1\).
+
+Select the lexicographically first such table. A prefix-extension predicate guesses the full table, universally quantifies descriptions of length at most \(M\), and checks distances by evaluating each circuit at every address. With explicitly supplied unary \(M\), the check lies in a fixed level of PH, since evaluation of a three-block quantified circuit does. Under \(P=NP\) it has one actual polynomial-time implementation. At most \(M\) prefix queries and \(M\) output bits yield a uniform \(M^{O(1)}\)-time table generator. Its coordinate language \(L\) lies in \(E\). Choose a fixed verifier for \(L\) by the Babai--Fortnow--Lund theorem \cite{BFL}; this choice precedes all budgets.
+
+The admission circuit \(A\) above is pointwise sound (\(A\leq f\)), with description length \(\ell\leq B\). Its accepted set contains every yes input admitting a legal strategy at the required advantage. Constant circuits of length \(\ell_0=\operatorname{poly}(n)\) bound \(|\#f-M/2|\leq D_{\ell_0}\). Hence
+\[
+ \#\{\text{good yes inputs}\}\leq \#A=\#f-d_H(f,A)
+ \leq D_{\ell_0}+D_\ell.
+\]
+Dividing by \(\#f=M/2+o(M)\) proves the claim. The same hard table works across all charged budgets; no SAT exponent occurs in the displayed frontier, though the language, verifier and polynomial factors can depend on the hypothetical solver. The conditional assumption ends here.
+\end{proof}
+
+\section{Resource and scope audit}
+For actual unary admission input \(N=n+W+K+O(\log n)\), under the marked assumption choose an actual collapsed runtime exponent \(q\) and same-implementation workspace exponent \(u\). Charge acquisition \(A_T,A_S,A_{CM}\) and retained writable data \(J\). A materialized implementation obeys
+\[
+T=A_T+O(N+N^q),\quad S=\max(A_S,J+O(N+N^u)),
+\quad CM\leq A_{CM}+O((N+N^q)(J+N+N^u)).
+\]
+This includes physical construction, failed work, bit indices, communication, input/output and recomputation. Prefix extraction would additionally require paid calls to its own fixed language. The theorem itself does not need extraction. The \(B\)-bit matrix is not a short-time evaluation algorithm. No gate-count to CM or proof-size transfer is claimed.
+
+The prior RPA-EXP theorem had an exponent-dependent hierarchy obstruction. The present proof adds a compressed shift-generator construction and a direct fixed-depth counted admission frontier. Prior project QHC/GCB/QRC/M6-DPC robust-table ideas are acknowledged, and bibliographic priority is not asserted. Finite combinatorics and generic local admission do not bypass relativization; the BFL characterization uses arithmetization and algebrizes \cite{AW}. No nonalgebrizing or natural-proofs bypass is demonstrated. FLMV and cumulative-memory bounds require compatible same-realization models; no unrestricted forbidden region is reached. The remaining AFEC obligation is an independently justified all-input source-specific decision contraction with fixed acquisition exponent and subcritical slope, not universally small strategies. The original-theory META6 reflection bridge remains open.
+
+\begin{thebibliography}{9}
+\bibitem{Lautemann} C. Lautemann, BPP and the Polynomial Hierarchy, 1983. \url{https://doi.org/10.1016/0020-0190(83)90044-3}.
+\bibitem{Hoeffding} W. Hoeffding, Probability Inequalities for Sums of Bounded Random Variables, 1963. \url{https://doi.org/10.1080/01621459.1963.10500830}.
+\bibitem{BFL} L. Babai, L. Fortnow, C. Lund, Non-Deterministic Exponential Time has Two-Prover Interactive Protocols, 1991. \url{https://doi.org/10.1007/BF01200056}.
+\bibitem{KS} A. Kiss, T. Schneider, Valiant's Universal Circuit is Practical, 2016. \url{https://doi.org/10.1007/978-3-662-19890-3_27}.
+\bibitem{AW} S. Aaronson, A. Wigderson, Algebrization: A New Barrier in Complexity Theory. \url{https://eccc.weizmann.ac.il/report/2008/005/}.
+\bibitem{FLMV} L. Fortnow, R. Lipton, D. van Melkebeek, A. Viglas, Time-Space Lower Bounds for Satisfiability, 2005. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{BK} P. Beame, N. Kornerup, Cumulative Memory Lower Bounds for Randomized and Quantum Computation, 2023. \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}.
+\end{thebibliography}
+\end{document}
