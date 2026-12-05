@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Conjugate-Orbit Recovery and Complement-Conditioned Temporal Cuts}
+\author{P versus NP research program}
+\date{December 5, 2026}
+\begin{document}
+\maketitle
+\noindent Status: scoped results, not a separation. Independent review pending.
+\section{Off-grid evaluation}
+For $m\ge1$, write $M=2^m$, $L=M/2$, and $\mathbb F_4=\mathbb F_2[\omega]/(\omega^2+\omega+1)$. Let $f$ be an arbitrary Boolean table. Its canonical multilinear extension on $\{\omega,\omega^2\}^m$ has value vector $v=A^{\otimes m}f$, where
+\[
+A=\begin{pmatrix}\omega^2&\omega\\\omega&\omega^2\end{pmatrix}.
+\]
+\begin{theorem}[COR-1]
+Values on one representative from every conjugate pair form a binary-linear bijection from $\mathbb F_2^M$ to $\mathbb F_4^L$. Evaluation at a set $J$ of grid points has binary rank $|J\cup\overline J|$.
+\end{theorem}
+\begin{proof}
+$A^2=I$. Frobenius gives $v_{\bar z}=v_z^2$. Conversely for a conjugate-compatible vector, each inverse coordinate is the sum of traces $\operatorname{Tr}(c(x,z)v_z)$ over representatives, where $c(x,z)$ is the tensor matrix entry, and belongs to $\mathbb F_2$. Thus representative values are arbitrary and independent, and each represented pair contributes exactly two binary dimensions.
+\end{proof}
+\begin{theorem}[COR-2]
+Without target-dependent advice, raw reads, source code, or other field evaluation access, exact recovery of any one fixed Boolean point requires all $L$ distinct off-grid orbits. For a uniform Boolean table and randomized adaptive recovery of success $P$, the expected orbit count is at least $L(2P-1)_+$.
+\end{theorem}
+\begin{proof}
+Each tensor coefficient is nonzero. The trace pairing with that coefficient is a nonzero binary functional of its independent field symbol. A missing symbol can change the answer without changing the adaptive transcript. Conditional on any incomplete transcript the answer is uniform. Thus $P\le 1/2+\Pr(Q=L)/2$.
+\end{proof}
+For the XOR of two distinct Boolean points at Hamming distance $d$, the exact required count is
+\[
+L\left(1-\frac{2^d+2(-1)^d}{3\cdot2^d}\right).
+\]
+Indeed the ratio of inverse coefficients is a product of $d$ factors chosen from $\omega,\omega^2$; it equals one for precisely $(2^d+2(-1)^d)/3$ of the sign choices, and the cancellation is conjugation-invariant.
+\section{Complement-conditioned computational recovery}
+Group the representative symbols into $B$ blocks of $\ell$ symbols, $B\ell=L$. Fix public side input $X$, a universal deterministic decoder and numerical clock $\tau$. For $j\ge1$ put $d_j=\lceil\log_2\binom Bj\rceil+\lceil\log_2(B+1)\rceil+1$.
+\begin{theorem}[COR-3]
+There is a table $v$ such that for every nonempty $J$ of $j$ blocks,
+\[
+K^\tau(v_J\mid X,J,v_{\overline J})\ge (2\ell j-d_j)_+ .
+\]
+\end{theorem}
+\begin{proof}
+Condition on any complement value. The selected block bits are uniform. Fewer than $2^{2\ell j-d_j}$ short programs each recover at most one selected value when the threshold is positive. Failure probability is less than $2^{-d_j}$. Union over all nonempty subsets gives probability below $1/2$.
+\end{proof}
+Under the marked assumption $P=NP$, fix an arbitrary actual SAT exponent $p$. Lexicographic selection uses a fixed $\Sigma_2^P$ prefix-completion predicate with unary clock, explicit table length and bounded simulation. If its actual collapsed exponent is $q_2$, and full padded input length is $Z$, at most $M+1$ paid calls cost $O((M+1)(Z+Z^{q_2}))$, plus inversion. No equality $q_2=p$ is assumed. Unary clock construction alone costs $\Omega(\tau)$.
+
+At an actual cut, let the state require at most $cS_i+h_i$ bits to serialize, and let $Q_i$ additional bits suffice for all information not computable from the complement. If the restart decoder really outputs $J_i$ within $\tau$, including simulation, addresses, reply processing and output, then
+\[
+cS_i+h_i+Q_i\ge (2\ell |J_i|-d_{|J_i|})_+.
+\]
+Summing over distinct actual nonempty cuts yields
+\[
+cCM\ge\sum_i(2\ell |J_i|-d_{|J_i|}-h_i-Q_i)_+.
+\]
+Overlapping reply windows cannot be charged as distinct physical transfers without an independent multiplicity bound. The conditional Shannon entropy of the canonically generated table given defining inputs is zero.
+\section{Game and barrier}
+For an explicit Boolean circuit $F$, use $R((F,x),a,b)=F(x)\lor[b\ne F(a)]$. The root $\exists a\forall b\,R$ equals $F(x)$; on a NO instance its unique counterstrategy is $B(a)=F(a)$. The off-grid-only root inherits COR-2, but an ordinary source-aware evaluator can bypass it. Canonical extension parity-counting hardness via complementary-pair lifts is prior project work, not a new unrestricted lower bound. No same-realization SAT, FLMV, circuit or proof-complexity transfer is proved. The first open implication is an independently justified compact decision-essential solver-code adapter with subcritical charged acquisition. No ETH or SETH, no barrier bypass.
+\par\noindent Full proof, resource ledger, sources and checker: \url{https://github.com/j15marti/pnp/commit/6e335eed9522c31952753c128b2f5983c152c1e7}.
+\end{document}
