@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Last-Change Potentials for Stationary Observables: Local Admission and Binary-Clock Acquisition}
+\author{P vs NP Research Program}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize global stabilization of a Boolean observable by a pointwise least bounded integer potential. A supplied circuit for this potential can be verified with a one-step Boolean miter, independently of the numerical delay bound. Exact potential acquisition is PSPACE-complete in a binary-clock construction despite a simple nonminimal upper potential and constant terminal decision. Under \(P=NP\), universal polynomial circuit coverage for the local certificate system is equivalent to \(P=PSPACE\). The results are scoped, and do not resolve \(P\) versus \(NP\).
+\end{abstract}
+\section{Exact local characterization}
+Let \(T:X\to X\) be a deterministic map of a finite state set, \(g:X\to\{0,1\}\), and \(\Delta(s)=[g(s)\ne g(T(s))]\).
+\begin{theorem}[LCP-1]
+For every integer \(R\ge0\), \(g\circ T^R=g\circ T^{R+1}\) if and only if there is \(P:X\to\{0,\dots,R\}\) such that
+\[
+P(Ts)\le\max(P(s)-1,0),\qquad \Delta(s)=1\Rightarrow P(s)\ge1.
+\]
+The pointwise least such potential is
+\[
+P_*(s)=\max\big(\{0\}\cup\{j+1:\Delta(T^js)=1\}\big).
+\]
+Its maximum is exactly the global stabilization index.
+\end{theorem}
+\begin{proof}
+Iteration of descent gives \(P(T^js)\le\max(P(s)-j,0)\). Each flip at time \(j\) therefore forces \(P(s)\ge j+1\); no flip occurs at or after \(R\). Conversely, global consecutive equality persists under composition by \(T\); every flip has index less than \(R\). The displayed maximum is finite, and satisfies \(P_*(Ts)=\max(P_*(s)-1,0)\) and the flip implication. The previous inequality proves pointwise minimality.
+\end{proof}
+For an absorbing transition system with prescribed terminal label, additionally require that \(g\) agree on all terminal states. Then \(g(T^R(s_0))\) is the terminal decision. A direct construction unrolls \(R\) transitions and scans the last differing adjacent readouts, with encoded size and time \(\widetilde O((R+1)(D+\log(R+2)))\) for explicit source/per-step cost \(D\). This is not a succinct upper bound when \(R\) is binary. A decrementing clock \(c\) with readout \(y\oplus[c>0]\) admits \(P=c\) regardless of numerical horizon. The need to replay \(R\) steps remains.
+\section{Local admission and paid synthesis}
+\begin{theorem}[LCP-2]
+Given an explicitly encoded ordinary Boolean source and a proposed circuit \(P\), admission is in coNP, with one-step SAT counterexample miter. Bounded encoded-size existence and prefix completion with unary circuit budget \(W\) belong to \(\Sigma_2^P\).
+\end{theorem}
+Check range, saturating descent, the flip implication and terminal agreement on each state. Source validity/absorption is a separate contract, checkable locally for syntactically decreasing clocks. All integer arithmetic is exact bounded-width. The miter copies only a constant number of supplied circuits, not \(R\) transitions. Candidate \(g\) may also be synthesized. This is a specialized ranking-function interface, related to inductive model checking and transition invariants \cite{bradley,podelski}.
+Assume \(P=NP\) with arbitrary fixed actual SAT exponent \(p\) and compatible workspace \(u\). Let \(Z\) be the actual miter size and construction cost, \(J\) retained source and \(A_T,A_S,A_{CM}\) acquisition costs. Supplied admission costs
+\[
+T\le A_T+\widetilde O(Z+Z^p),\quad
+S\le\max(A_S,J+\widetilde O(Z+Z^u)),
+\]
+\[
+CM\le A_{CM}+\widetilde O((Z+Z^p)(J+Z+Z^u)).
+\]
+For bounded prefix extraction, let \(M\) denote the complete source, unary cap and prefix encoding size bound, and let \(q_2,u_2\) be actual simultaneous exponents of the fixed collapsed admission language. Do not equate \(q_2\) with \(p\).
+With \(O(W+1)\) calls, followed by at most \(R\) paid source transitions, a sequential materialized realization has
+\[
+L=(W+1)M^{q_2}+(R+1)(D+W+1),\quad
+B=J+M+M^{u_2}+D+W,
+\]
+\[
+T\le A_T+\widetilde O(L),\quad
+S\le\max(A_S,\widetilde O(B)),\quad
+CM\le A_{CM}+\widetilde O(LB).
+\]
+All address bits, failed calls, output and retained source are charged. These bounds presuppose admitted circuits exist; no coverage follows from collapse.
+\section{Binary-clock hardness and exact versus loose potentials}
+\begin{theorem}[LCP-3]
+Binary global stabilization is PSPACE-complete even for observables eventually zero with at most two flips along each trajectory. Exact pointwise potential threshold is PSPACE-complete even on a family with an explicit simple sufficient upper potential. Under \(P=NP\), universal polynomial-size local certificates for binary global stabilization exist if and only if \(P=PSPACE\).
+\end{theorem}
+\begin{proof}
+Membership follows by enumerating all states and simulating up to the binary cap using polynomial space. For hardness fix a deterministic PSPACE-complete decider and input \(x\). Add a binary decreasing clock \(c\in[0,H]\), \(H=2^k-1\) exceeding its runtime plus two; \(k\) polynomial in \(|x|\). At maximum clock reset to the initial configuration, simulate thereafter with stable halt latch, stutter at zero. The observable equals one exactly when \(c=1\) and the acceptance latch is set. It is zero at termination. At time \(H-1\) only maximum-clock initial states can have a nonzero readout; the reset ensures these do so exactly on acceptance. Therefore stabilization by \(H-1\) is equivalent to rejection. For the designated initial maximum-clock state, \(P_*=H\) on acceptance and zero on rejection, whereas the circuit \(P=c\) satisfies the local contract in both cases with cap \(H\).
+A polynomial universal certificate bound with the preceding verifier places the PSPACE-complete language in \(\Sigma_2^P\), hence in P under \(P=NP\). Conversely, if \(P=PSPACE\), the uniform polynomial-space bit predicate for the last flip up to binary \(R\) is polynomial time. Compile its bit computations into circuits, hardwire the source and cap, and collect the polynomially many output bits. This gives polynomial-size exact potential circuits on YES instances.
+\end{proof}
+\section{Limits and open interface}
+The PSPACE equivalence is not a proof that \(P\ne NP\), or that \(P\ne PSPACE\). A constant terminal answer can coexist with hard optimization; a single trajectory's consecutive equality need not persist. AFEC still needs source-specific early readouts with subcritical delay and uniform acquisition, for arbitrary fixed \(p\), not just local verification. The DHF transfer and same-system formal reflection remain open. The FLMV target \((6/5,1/2)\) has numerical frontier slack \(1/90\) but no achieved crossing \cite{flmv}. Square-root space simulation does not guarantee compatible time and cumulative memory \cite{williams}; cumulative-memory lower bounds on sorting and matrix multiplication do not automatically transfer to SAT \cite{beame}. The finite-map argument holds for arbitrary transitions and does not bypass relativization or algebrization \cite{aw}. No ETH or SETH used.
+\paragraph{Reproducible checks.}
+288 maps, 3056 stationary Boolean pairs, 15078 delay tests and 10882 candidate tests (826 admitted), zero discrepancies. Full proof, test and ledger: \url{https://github.com/j15marti/pnp/commit/eaa3a0e9f40c8f804e6515f21a7092f1f6822838}. Not machine-formalized; no novelty priority asserted.
+\begin{thebibliography}{9}
+\bibitem{bradley} A. Bradley, SAT-Based Model Checking without Unrolling, VMCAI 2011. \url{https://doi.org/10.1007/978-3-642-18275-4_7}.
+\bibitem{podelski} A. Podelski and A. Rybalchenko, Transition Invariants, LICS 2004. \url{https://doi.org/10.1109/LICS.2004.1319598}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek and A. Viglas, Time-Space Lower Bounds for Satisfiability, JACM 2005. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{williams} R. Williams, Simulating Time With Square-Root Space, STOC 2025. \url{https://arxiv.org/abs/2502.17779}.
+\bibitem{beame} P. Beame and N. Kornerup, Cumulative Memory Lower Bounds for Randomized and Quantum Computation, ICALP 2023. \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}.
+\bibitem{aw} S. Aaronson and A. Wigderson, Algebrization, 2008. \url{https://eccc.weizmann.ac.il/report/2008/005/}.
+\end{thebibliography}
+\end{document}
