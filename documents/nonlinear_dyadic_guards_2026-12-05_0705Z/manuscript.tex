@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Nonlinear Guards and Termwise Dyadic Precision in Signed Unsatisfiability Covers}
+\author{Proof synthesis research log}
+\date{December 4, 2026 (Pacific)}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Restricted representation theorem, independent review pending. No claim of bibliographic priority or resolution of P versus NP.
+\section{Affine linearization}
+\begin{theorem}
+A Boolean guard represented by an XOR/AND/NOT circuit with $a$ fan-in-two AND gates and $h$ affine output equations is a disjoint union of at most $2^a$ affine subspaces over $\mathbb F_2$, each of codimension at most $a+h$.
+\end{theorem}
+\begin{proof}
+On each affine cell keep all previous gate values as affine forms. At an AND gate $uv$, split on the affine equation $u=0$ or $u=1$. The product becomes respectively $0$ or $v$. The rank rises by at most one and the partition remains disjoint. After all gates, intersect with the $h$ output equations and remove empty cells.
+\end{proof}
+In the integer Boolean ring, a degree-$d$ multilinear coefficient of an indicator of a rank-$r$ affine space is divisible by $2^{\max(0,d-r)}$: expand each parity equation using products of $1-2x_j$, then multiply the $r$ indicators, reducing $x_j^2=x_j$. Consequently the same divisibility holds for the guard with $r$ replaced by $a+h$. This is a semantic decomposition; explicitly writing it may cost exponential time.
+\section{Termwise lower bound}
+Let $F$ encode inconsistent ternary flows on a connected bounded-degree expander with $n\ge4$ vertices, expansion $\kappa$, nonzero sum of vertex charges in $\mathbb F_3$. Encode trits by $00,01,10$, with clauses excluding $11$ and each violating incident tuple. Original indexed length $N=\Theta(n\log n)$. Fix integer $0\le D<\kappa n/4$.
+\begin{theorem}
+Suppose nonempty guards $G_i$ as above each lie in the falsifying cube of an authenticated original clause. Let nonzero rational weights $c_i$ have $q=\max(0,\max_i[-v_2(c_i)])$, and suppose on every Boolean input
+\[
+\sum_i 2^q c_i 1_{G_i}\equiv 2^q\pmod {2^{q+1}}
+\]
+in $R=\mathbb Z_{(2)}$. Then some term with $v_2(c_i)\le0$ satisfies
+\[
+a_i+h_i-v_2(c_i)>D.
+\]
+This applies in particular to exact signed rational coverage of the cube.
+\end{theorem}
+\begin{proof}
+Independently reconstruct the DABF local functional. Deleting any set $S$ of at most $D$ edges leaves a component with more than half the vertices, since otherwise a union of components of size between $n/4$ and $3n/4$ contradicts expansion. Choose a sink in the large component and uniformly sample ternary flows satisfying all other vertices. Such flows exist after correcting the total charge at the sink; their count is a power of three. Moving the sink inside the component translates flows without changing their marginal on $S$. The marginals for nested edge sets are therefore consistent. They define an $R$-linear functional $L$ on squarefree bit monomials of degree at most $D$. We have $L(1)=1$; for each original clause falsity indicator $f_C$, $L(f_C m)=0$ if the union bit support has size at most $D$. Indeed use the common marginal and choose a sink distinct from the vertex of the clause; invalid trit codes never occur.
+For any leaf of guard $i$, its affine constraints imply the independent $w$ fixed-coordinate equations of the containing falsity cube. Extend these to a basis of its $r\le a_i+h_i$ equations. Thus the leaf indicator equals $f_C$ times $r-w$ parity indicators. For $q_i=-v_2(c_i)\ge0$, truncate the latter product modulo $2^{q_i+1}$ to degree at most $r-w+q_i$. If $a_i+h_i+q_i\le D$, $L$ annihilates the resulting leaf polynomial. Since $2^qc_i$ has valuation $q-q_i$, the scaled truncation is correct modulo $2^{q+1}$. Terms with positive coefficient valuation vanish in that modulus. Pointwise congruence implies multilinear coefficient congruence by Boolean M\"obius inversion. If all nonvanishing terms obey the upper bound, applying $L$ yields $2^q\equiv0\pmod{2^{q+1}}$, impossible.
+\end{proof}
+The bound concerns the same term, even with unrestricted overlap and term count. Native ternary telescoping and unrestricted decision algorithms remain escapes. No superlinear bound in $N$ or general circuit, time, space, or cumulative-memory lower bound follows.
+\section{Paid modular admission}
+Explicit certificate length $W$ includes circuits, coefficient bits, clause IDs and all wiring. Compute residues of $2^qc_i$ by exact integer arithmetic modulo $2^{q+1}$, using inverses of odd denominators. A single ordinary SAT miter detects an assignment violating guard containment or the modular identity. It evaluates encoded guard circuits and modular additions directly, without enumerating affine leaves. A satisfying input to $F$ would zero every guard and contradict the nonzero residue, so this weaker modular certificate is sound. Supplied-certificate admission is in coNP; unary-$W$ bounded existence is in $\Sigma_2^p$.
+Assume only here $P=NP$, fixing arbitrary actual SAT time exponent $p$ and compatible workspace exponent $u$. For actual materialized miter size and construction cap $Z$, acquisition costs $A_T,A_S,A_{CM}$, and retained data $J$, one realization has
+\[
+T\le A_T+O(Z+Z^p),\quad
+S\le\max(A_S,J+O(Z+Z^u)),
+\quad CM\le A_{CM}+O((Z+Z^p)(J+Z+Z^u)).
+\]
+Charge all source retrieval, bit arithmetic, wiring, RAM addresses, query construction, failed calls and output. Bounded existential admission has some actual fixed exponent $r$ on $U=N+W+1$; extraction by at most $W+1$ prefix admissions costs $O((W+1)U^r)$ time and conservative simultaneous space $O(W+U^r)$, with $CM\le TS$. No existence or subcritical acquisition is implied.
+\section{Open implications and scope}
+The first missing implication remains an ordinary solver-code-specific all-input contraction for arbitrary fixed $p$, with uniform charged acquisition and same-realization resources. FLMV's proposed endpoint $(6/5,1/2)$ has numerical margin $1/90$ only; no complete algorithm reaches it. The restricted guard argument does not constrain opaque oracle gates or their low-degree extensions and survives in a PSPACE-oracle collapse world for ordinary inputs. No barrier bypass, ETH/SETH, or same-theory short formal certification is asserted.
+\section*{Reproduction and references}
+Proof and resource ledger: \url{https://github.com/j15marti/pnp/commit/b148b65dd2a748e3943061b94f2187a4c34b4d56}. Executed checker: \url{https://github.com/j15marti/pnp/commit/a6752b7f5ea19a56341371f58b44b52940689dae}. 2000 circuits, 127500 pointwise checks and 127500 coefficient checks, zero discrepancies. DABF parent: \url{https://github.com/j15marti/pnp/commit/089a37cec886336ef81c5fb6096690299d2c6f44}.
+\begin{thebibliography}{9}
+\bibitem{bgip} Buss, Grigoriev, Impagliazzo, Pitassi. Linear Gaps Between Degrees for the Polynomial Calculus Modulo Distinct Primes. JCSS, 2001. \url{https://doi.org/10.1006/jcss.2000.1726}.
+\bibitem{hit} Filmus et al. Proving Unsatisfiability with Hitting Formulas. ITCS 2024. \url{https://doi.org/10.4230/LIPIcs.ITCS.2024.48}.
+\bibitem{mc} Brandao, Calik, Turan, Peralta. Upper Bounds on the Multiplicative Complexity of Symmetric Boolean Functions. \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC7047778/}.
+\bibitem{flmv} Fortnow et al. Time-Space Lower Bounds for Satisfiability. JACM 2005. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{cm} Beame, Kornerup. Cumulative Memory Lower Bounds for Randomized and Quantum Computation. ICALP 2023. \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}.
+\bibitem{aw} Aaronson, Wigderson. Algebrization. \url{https://eccc.weizmann.ac.il/report/2008/005/}.
+\end{thebibliography}
+\end{document}
