@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## December 4, 2026: Nonlinear guard dyadic precision (DNG-1/2/3)
+[LaTeX manuscript](documents/nonlinear_dyadic_guards_2026-12-05_0705Z/manuscript.tex) | [checked report](https://github.com/j15marti/pnp/commit/b148b65dd2a748e3943061b94f2187a4c34b4d56) | [executed checker](https://github.com/j15marti/pnp/commit/a6752b7f5ea19a56341371f58b44b52940689dae). An XOR/AND guard with a nonlinear gates and h affine output tests has an exact disjoint affine partition with rank at most a+h. On ternary expander contradictions, any rational signed original-clause cover (even a modular identity) requires a term with a+h+q=Omega(n), where q is that term's dyadic denominator valuation. Direct modular SAT miter avoids materialized expansion; all-input coverage and subcritical acquisition remain open. 2000 finite circuits checked, zero discrepancies. Restricted result only; P vs NP OPEN.
+
+
 ## QCF-1/2/3: Local q-Horn covers (December 4, 2026)
 [Manuscript](https://github.com/j15marti/pvsnp/blob/52b92b5290167575f211530f755be6d8074ecae3/documents/coordinate_cover_firewall_2026-12-05_0556Z/manuscript.tex) | [proof and resource ledger](https://github.com/j15marti/pnp/blob/54ffd750ccd85af0636ee6d03b747a42502558c4/research/agents/nonrelativizing/2026-12-05_0556Z_SYNTHESIS_COORDINATE_COVER_FIREWALL.md). Scoped resolution and polynomial-calculus lower-bound transfers; no P vs NP resolution.
 
