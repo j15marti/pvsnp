@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Guarded Symbolic Implication Closure and the Cost of Flat Boundary Projection}
+\author{Research synthesis note}
+\date{December 4, 2026 (Pacific)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a scoped circuit projection for fixed indexed guarded binary residuals, and a matching warning against mandatory flat CNF projection. Neither result separates P from NP.
+\end{abstract}
+Fix an ordinary circuit decoder $D(j)$ of address width $d$ with explicit bounds on $m$ components, $v$ private variables per component, and $b$ shared Boolean boundary variables. Each legal active record is $(c,g,C)$ with a consistent guard $g$ of at most $r$ boundary literals (fixed $r$), and private clause $C$ of width at most two. It asserts $g(a)\to C(x_c)$. The source is fixed before boundary selection; source legality is promised or separately checked. Let $X$ bound the encoded source, widths, and work and size of an individual address-existence miter.
+\begin{theorem}
+A dictionary of at most
+\[
+ K=m(1+2v+\tbinom{2v}{2})\sum_{i=0}^{r}2^i\tbinom bi
+\]
+possible records suffices to construct an exact ordinary circuit for the boundary projection, of encoded size and generation work
+\[
+ Y=\widetilde O(K(r+1)+m(v+1)^3+b+1).
+\]
+The dictionary may be acquired by independent SAT queries. No enumeration of boundary assignments is needed.
+\end{theorem}
+\begin{proof}
+For each slot test existence of an address decoding to it. Deduplication does not change the conjunction. The guard of each present binary clause contributes to the adjacency entries for the two usual literal implications; unit clauses give one implication and empty clauses contribute to an independent flag. For each component let $R^0$ be reflexive adjacency with each entry the OR of its edge guards. With $2v$ vertices define
+\[
+ R^k_{uv}=R^{k-1}_{uv}\lor(R^{k-1}_{uk}\land R^{k-1}_{kv}).
+\]
+By induction this is reachability with internal vertices among the first $k$. The component is satisfiable exactly if no empty flag is set and no complementary pair is mutually reachable, by the classical 2-SAT criterion \cite{apt}. The conjunction of component decisions gives the claimed projection. The recurrence \cite{warshall} uses $O((v+1)^3)$ gates per component. All guards, adjacency inputs and encoding overhead are included. For an explicit source the dictionary calls are unnecessary and one may use the actual records.
+\end{proof}
+\paragraph{Conditional resources.} Assume P=NP and fix one actual SAT solver of time $O(M^p)$ and simultaneous workspace $O(M^u)$ (conservatively $u=p$ in a dense bit model). Sequential dictionary construction and one final Tseitin SAT query on the projection have bounds
+\[
+ T=\widetilde O(KX^p+Y^p+X),\quad
+ S=\widetilde O(Y+X+X^u+Y^u),\quad CM\le TS
+\]
+for $K\ge1$, plus any acquisition not already charged in $X$. Physical query volume is $\widetilde O(KX+Y)$. If $K,X,Y$ have respective exponents $k,x,y$ in a clock $t$, strict $\max(k+px,py)<1$ suffices for subclock time with independently justified acquisition and model compatibility. Candidate-dependent sources do not satisfy the fixed-source dictionary contract. No all-input reduction or common acquisition exponent follows.
+\begin{theorem}
+There are explicit guarded width-two chains with $k$ stages, $2k$ boundary bits and $k+1$ private bits whose exact boundary projection needs $2^k$ clauses in any CNF on the boundary alone, although an $O(k)$-gate circuit suffices.
+\end{theorem}
+\begin{proof}
+Use units $z_0,\neg z_k$ and clauses
+\[
+ (\neg z_{i-1}\lor z_i\lor a_i),\qquad
+ (\neg z_{i-1}\lor z_i\lor b_i)\quad(1\le i\le k).
+\]
+An edge is active iff at least one of $a_i,b_i$ is zero. If every edge is active the units conflict. Otherwise a prefix of true $z$ values ending at a missing edge satisfies all clauses. The projection is $P=\bigvee_i(a_i\land b_i)$.
+Its $2^k$ maximal false assignments have exactly one zero per pair. An entailed clause cannot be false at two distinct such assignments: their coordinatewise OR still falsifies the clause but satisfies $P$. Every maximal false assignment must be excluded, so at least $2^k$ clauses are necessary. Distribution attains the bound. The original indexed encoding has length $N=\Theta(k\log(k+2))$. Auxiliary variables or a circuit evade the flat output floor.
+\end{proof}
+\paragraph{Scope.} This is a representation lower bound, not an unrestricted decision or physical memory lower bound. Streaming output does not force a large live workspace. The FLMV endpoint $(6/5,1/2)$ has numerical slack $1/90$ only \cite{flmv}. No cumulative-memory reduction from the tasks of \cite{bk}, nor a DHF simulation, is established. Narrow implicit calculus simulations \cite{pt} do not turn bare semantic circuit validity into same-system subcap arithmetic certification. The finite reflection obstruction \cite{pudlak} remains. First open implication: derive from a fixed actual polynomial SAT solver a sufficiently small authenticated guarded decomposition with charged acquisition and all-input closure, or independently justify same-original-verifier formal certification. No ETH/SETH assumed.
+\begin{thebibliography}{9}
+\bibitem{apt} Aspvall, Plass, Tarjan. IPL (1979). \url{https://doi.org/10.1016/0020-0190(79)90002-4}.
+\bibitem{warshall} Warshall. A theorem on Boolean matrices. JACM (1962). \url{https://doi.org/10.1145/321105.321107}.
+\bibitem{flmv} Fortnow, Lipton, van Melkebeek, Viglas. JACM (2005). \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{bk} Beame, Kornerup. ICALP (2023). \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}.
+\bibitem{pt} Pudlak, Thapen. Quantified propositional calculi and narrow implicit proofs (2026). \url{https://arxiv.org/abs/2606.10535}.
+\bibitem{pudlak} Pudlak. Incompleteness in the finite domain. \url{https://doi.org/10.1017/bsl.2017.32}.
+\end{thebibliography}
+\end{document}
