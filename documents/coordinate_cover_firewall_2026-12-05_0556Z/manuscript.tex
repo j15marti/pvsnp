@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Local q-Horn Covers: Resolution Size and Signed-Coordinate Degree Obstructions}
+\author{P versus NP research synthesis}
+\date{December 4, 2026 (Pacific)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We transfer local q-Horn contradiction certificates to original-variable resolution. Combining this with the published hitting-proof simulation and polynomial-calculus degree lower bounds yields distinct obstructions to explicit bounded-overlap covers and shallow signed coordinate covers of Tseitin contradictions. These are representation and proof-system bounds, not unrestricted SAT lower bounds.
+\end{abstract}
+\section{Local lifting (QCF-1)}
+Let $F$ be a CNF on $b$ variables of width at most $w$, where $w\ge2$. A consistent partial assignment $a$ defines a subcube, and $B_a$ denotes the clause false exactly on that subcube.
+\begin{theorem}
+If a subset of $F|_a$ is q-Horn and unsatisfiable, then $F$ derives $B_a$ in resolution with weakening, with $O((b+1)(w+1))$ lines and width at most $w+|a|$.
+\end{theorem}
+\begin{proof}
+Round feasible q-Horn weights to $0,1/2,1$, according to their relation to $1/2$. If a clause has a weight greater than $1/2$, every other weight is less than $1/2$; otherwise it contains at most two half weights. Thus rounding preserves feasibility. Orient integral variables with positive weight one. Integral-only clauses are Horn. A mixed clause has at most two half literals and only negative integral literals. Compute the Horn least assignment by positive unit derivations, with at most $b$ heads. An integral contradiction needs one additional negative Horn clause. Otherwise, resolve each negative integral literal of the surviving mixed clauses against its derived unit. The unsatisfiable 2-CNF remainder has either an empty clause or complementary implication paths of length $O(b)$. Derive contradictory units by resolution along those paths. Every step has width at most $w$; at most $O((b+1)(w+1))$ steps are needed, including selected reasons. Orient literals back. The originating clause of every retained restricted axiom is contained in its union with $B_a$. Weaken it to this union; append $B_a$ to every line. Pivots are outside the assigned variables, so the lifted derivation is legal and ends in $B_a$.
+\end{proof}
+\section{Coverage size (QCF-2)}
+Suppose $K$ cubes cover the whole Boolean cube and each has the local core contract. If disjoint, their complementary clauses form an unsatisfiable hitting formula. If multiplicity is bounded by a fixed $k$, it is Hitting[$k$]. The local derivations supply these clauses as lemmas of the original $F$, not as new axioms. The hitting simulation of \cite{hitting}, Theorem 4.2 and Remark 4.3 in its full version, gives a decision tree of size $b^{O(\log^2(K+1))}$ in the disjoint case. Indeed, at a restriction with $m$ remaining clauses, a narrowest clause has width at most $\log_2 m$. Some literal clashes with at least $(m-1)/\log_2m$ others. The corresponding fast branch removes that fraction. Each path has at most $O(\log^2(K+1))$ fast turns and depth at most $b$. Counting turn strings proves the bound. Appending the resulting resolution derivation to the local derivations yields
+\[
+L_{\rm Res}(F)\le \operatorname{poly}(b,w)\big(K+b^{O(\log^2(K+1))}\big).
+\]
+For a constant-degree odd Tseitin expander on $n$ vertices, $b=\Theta(n)$, encoded length $N=\Theta(n\log n)$, and general resolution requires $2^{\Omega(n)}$ lines \cite{bsw,hitting}. Consequently
+\[
+K\ge 2^{\Omega(\sqrt{n/\log n})}.
+\]
+For fixed $k$, Proposition 4.4 of \cite{hitting} provides a quasipolynomial simulation and hence $K\ge 2^{n^{\Omega_k(1)}}$. For an ordinary exhaustive restriction tree, sibling resolution combines local proofs directly, giving $K\ge 2^{\Omega(n)}/\operatorname{poly}(n)$ and maximum depth $\Omega(n)$. No claim is made about unrestricted overlap or implicit cover size.
+\section{Signed depth (QCF-3)}
+\begin{theorem}
+Let $F$ be the parity CNF of an odd-vertex constant-degree regular expander, with all vertex charges one. Suppose arbitrary consistent coordinate cubes $a_i$ satisfy the local core contract and rational coefficients $c_i$ give the pointwise identity $\sum_i c_i1_{a_i}=1$. Then $\max_i|a_i|=\Omega(n)$.
+\end{theorem}
+\begin{proof}
+Use polynomial calculus over $\mathbb Q$ in sign variables $y_e$, axioms $y_e^2-1=0$ and vertex polynomials $1+\prod_{e\ni v}y_e=0$. This is the mod-two Tseitin encoding of \cite{bgip}, Theorem 8, requiring degree at least $\epsilon n/8$ for expansion $\epsilon$. For any nontautological clause $C$, let $f_C$ be its falsity indicator, a product of distinct affine sign factors $(1\pm y_e)/2$. Each original clause forbids an even-parity assignment on one vertex. Multiplying the vertex axiom by $f_C$ and reducing $y_e^2=1$ derives $2f_C$ at degree at most twice the constant vertex degree $r$. Thus derive the original clause indicators in degree at most $2r$. In a resolution step, multiply each premise indicator by missing factors to obtain $f_R(1+y_e)/2$ and $f_R(1-y_e)/2$, where $R$ is the resolvent. Add them. Degree is at most $|R|+1$; weakening multiplies missing factors. Tautological lines can be discarded by subsumption. If $D=\max_i|a_i|$, QCF-1 therefore derives every $f_{B_{a_i}}=1_{a_i}$ in degree at most $\max(2r,D+w+1)$. Multilinearity makes the pointwise rational identity an exact polynomial identity. Taking the linear combination gives $1=0$ within that degree. Therefore $D\ge\epsilon n/8-w-1$ for sufficiently large $n$. This argument charges expanded polynomials as ordinary PC objects and imposes no bound on their size.
+\end{proof}
+\section{Resources and limits}
+A supplied explicit fixed-overlap cover is checked by local core validation, enumerating all $(k+1)$-fold intersections to bound multiplicity, and inclusion-exclusion through order $k$. Each consistent intersection fixes a known number of bits. The coverage cost is $O(K^{k+1}\operatorname{poly}(b,\log K))$ bit work. For a signed rational cover, exact second moment $\mathbb E[(\sum_i c_i1_{a_i}-1)^2]=0$ suffices; pairwise intersections and all rational coefficient lengths are charged. With encoded certificate length $W$ and original length $N$, both fixed verifiers take polynomial time and space. In one materialized execution $CM\le TS$, all addresses, probes, stored records, source reads and recomputation charged. Under the marked assumption $P=NP$, fix an arbitrary actual SAT exponent $p$ and compatible workspace $u$. Unary bounded-certificate existence is NP; a constructed SAT query of actual size $Z=\operatorname{poly}(N+W)$ has time $O(Z^p+Z)$ and workspace $O(Z+Z^u)$, plus acquisition and retained source. Extraction adds $O(W)$ calls. Existence of a polynomial cover is not supplied by collapse; QCF-2 excludes it for fixed overlap. QCF-3 excludes shallow signed coordinate covers, not affine guards of low equation rank with dense coordinate support. Arbitrarily overlapping unweighted covers of $O(n)$ cubes already exist on Tseitin by taking individual falsified clauses; general coverage testing is coNP-complete. Gaussian elimination decides Tseitin directly. Hence no unrestricted decision, space, CM, or time lower bound follows. The FLMV numerical endpoint remains a target, not a realized algorithm; AFEC coverage and DHF simulation remain open. No ETH/SETH, relativization or algebrization bypass is claimed. No arithmetic same-system reflection follows from these restricted proof simulations.
+\begin{thebibliography}{9}
+\bibitem{hitting} Filmus, Hirsch, Riazanov, Smal, Vinyals. Proving Unsatisfiability with Hitting Formulas. ITCS 2024. \url{https://doi.org/10.4230/LIPIcs.ITCS.2024.48}; full ECCC TR23-016 revision 1, Theorem 4.2, Remark 4.3, Proposition 4.4, Theorem 4.16.
+\bibitem{bsw} Ben-Sasson, Wigderson. Short Proofs Are Narrow. JACM 48 (2001). \url{https://doi.org/10.1145/375827.375835}.
+\bibitem{bgip} Buss, Grigoriev, Impagliazzo, Pitassi. Linear Gaps Between Degrees for the Polynomial Calculus Modulo Distinct Primes. JCSS 62 (2001), 267--289, Theorem 8. \url{https://logic.pdmi.ras.ru/~grigorev/pub/binomial_journal1.pdf}.
+\bibitem{backdoors} Dreier, Ordyniak, Szeider. SAT Backdoors: Depth Beats Size. JCSS 2024. \url{https://doi.org/10.1016/j.jcss.2024.103520}.
+\end{thebibliography}
+\end{document}
