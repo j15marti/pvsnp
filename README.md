@@ -1,5 +1,8 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## QCF-1/2/3: Local q-Horn covers (December 4, 2026)
+[Manuscript](https://github.com/j15marti/pvsnp/blob/52b92b5290167575f211530f755be6d8074ecae3/documents/coordinate_cover_firewall_2026-12-05_0556Z/manuscript.tex) | [proof and resource ledger](https://github.com/j15marti/pnp/blob/54ffd750ccd85af0636ee6d03b747a42502558c4/research/agents/nonrelativizing/2026-12-05_0556Z_SYNTHESIS_COORDINATE_COVER_FIREWALL.md). Scoped resolution and polynomial-calculus lower-bound transfers; no P vs NP resolution.
+
 ## December 4, 2026: q-Horn guarded core admission (QGC-1/2/3)
 [LaTeX manuscript](documents/qhorn_guarded_core_2026-12-05_0506Z/manuscript.tex) | [checked report](https://github.com/j15marti/pnp/commit/ccc702c8b5d6e2b5f4b7c5c1417ad299f30fbd71) | [executed checker](https://github.com/j15marti/pnp/commit/02cde2e828e7941b4e001b3a89d9b8b6ca3d5bc3). A sharp max(1,2b) q-Horn contradiction-support bound and an O(b) authenticated nonadmission witness extend fixed indexed guarded projections beyond renamable Horn, without dictionary enumeration or deterministic role acquisition. Joint admitted-SAT is coNP-complete. Two NP decisions provide sound abstaining control. Conditional fixed-p paid costs require compatible bit-local conversion and independently established source coverage. 1722 repository controls, separate 2422 Python formulas/2400 boundary comparisons, zero discrepancies. No unrestricted crossing or barrier bypass; P vs NP OPEN.
 
