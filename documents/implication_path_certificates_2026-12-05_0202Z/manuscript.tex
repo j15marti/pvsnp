@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Addressed Implication-Path Certificates and Boundary-Rank Contraction}
+\author{P versus NP research synthesis}
+\date{December 4, 2026 (Pacific)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a circuit-indexed residual 2-CNF over an explicitly bounded private variable set, unsatisfiability has a short addressed implication-path witness. Independent components can be merged into the same existential witness block. A shared existential boundary produces an exact two-block quantified decision problem, complete for $\Sigma_2^P$ in the general indexed-source model. We give a paid conditional transcript compiler, not a separation of P and NP.
+\end{abstract}
+\section{Model and exact certificate}
+Let $D(i,c,a,j)$ be an ordinary explicit Boolean decoder of legal active residual clauses of width at most two, where $i$ denotes a query, $c$ a component, $a$ a global boundary assignment, and $j$ an address of width $d$. There are at most $v$ private variables, with $v$ explicitly bounded. Let $X$ dominate the actual source and decoder encoding and construction work, all explicit widths, and any necessary local history evaluator. Assume separate authentication of the supplied source and legal indices.
+\begin{theorem}
+There is a uniform ordinary predicate $\mathrm{Bad}(i,c,a,Z)$ with encoded circuit size and construction work $\widetilde O((v+1)X)$ and witness length $O((v+1)(d+\log(v+2)))$ such that component UNSAT holds exactly when $\exists Z\,\mathrm{Bad}(i,c,a,Z)$.
+\end{theorem}
+\begin{proof}
+The certificate is either a legal empty-clause address, or a variable $x$ and two paths $x\leadsto\neg x$ and $\neg x\leadsto x$. Every edge is justified by the address of an actual clause $l\lor r$ supplying the implication $\neg l\to r$ or $\neg r\to l$. A unit clause is treated as a repeated literal. Each path has at most $2v-1$ edges after cycle deletion. Check lengths, endpoints, legal indices, and decoder outputs by making one decoder copy per edge slot. If $v=0$ only the empty-clause mode applies. Soundness follows because any satisfying assignment respects every edge. Completeness follows from the classical implication-graph SCC criterion \cite{apt}. No expanded clause list is required.
+\end{proof}
+For an independent component conjunction at fixed $a$, its unsatisfiability is $\exists c,Z\,(\mathrm{Active}(c)\land \mathrm{Bad}(i,c,a,Z))$. With a shared existential boundary, satisfiability is
+\[
+\exists a\ \forall(c,Z)\ \neg(\mathrm{Active}(c)\land \mathrm{Bad}(i,c,a,Z)).
+\]
+Unshared satisfiability is coNP-complete in the general circuit-indexed model, even for a single variable: emit $x$ unconditionally and $\neg x$ at addresses satisfying an arbitrary Boolean circuit. For shared boundary, replace the activation condition by $\neg R(a,j)$ for an arbitrary explicitly encoded predicate; satisfiability is exactly $\exists a\forall j\,R(a,j)$, giving $\Sigma_2^P$ completeness. These statements do not concern ordinary explicit 2-SAT.
+\section{Conditional charged compiler}
+Assume $P=NP$ and fix an actual deterministic SAT solver with arbitrary fixed time exponent $p\ge 1$, simultaneous space exponent $u$ (otherwise use $u=p$). In the compatible multitape bit model a conservative uniformly generated tableau circuit has size and construction cost $\widetilde O(m^\kappa)$, $\kappa=2p$, including ordinary Tseitin and parameter-fixing encodings. Write $M=\widetilde O((v+1)X)$ for a chosen explicit certificate verifier size bound. Eliminate one block for unshared conjunction, two for shared boundary; denote this number by $r$. This yields an exact response circuit with bound $\widetilde O(M^{\kappa^r})$. For an independently authenticated causal history template, form an existential bug miter of length $Q=\widetilde O(M^{\kappa^r})$ for any incorrect answer or structural defect. Compile the miter SAT decision with symbolic history parameters, negate, and existentially select the candidate history and desired final bit. The final explicit SAT query size bound is $Q_2=\widetilde O(M^{\kappa^{r+1}})$. One staged materialized realization has
+\[
+T=\widetilde O(Q_2^p),\quad S=\widetilde O(Q_2+Q_2^u),\quad CM\le TS.
+\]
+Soundness is by chronological induction; completeness requires actual history coverage. No candidate coverage follows from $P=NP$. Alternatively, existentially supply a boundary selector for positive rows and a component/path selector for every boundary on negative rows. A universal row, boundary, component and path challenge suffices, yielding a fixed $\Sigma_2^P$ admission under explicit unary circuit caps. The selectors' size and coverage are separate obligations.
+If $X=t^{b+o(1)}$, $v+1=t^{\nu+o(1)}$, the conservative admission time exponent relative to $t$ is at most $p\kappa^{r+1}(b+\nu)$. For shared components, $p=2,\kappa=4,b=.005,\nu=.001$ gives $.768$. These are hypothetical source and history caps, not an achieved predictor.
+\section{Formal and physical limits}
+Concrete witnessed paths give ordinary resolution refutations of the residual component, with actual addressed clause authentication required. The universal absence of paths does not automatically have a short formal proof in the original fixed arithmetic system. Narrow implicit proof simulations \cite{pt} require their specified certified representations, not bare semantic validity. The original META6 verifier, sentence, and cap are unchanged. External unary caps need not be self-inclusive.
+The FLMV random-access sufficient frontier \cite{flmv} at $(c,d)=(6/5,1/2)$ has slack $1/90$; no algorithm reaches it here. The known cumulative-memory bounds \cite{bk} apply to their stated tasks and models, not unrestricted SAT by this construction. Circuit and proof-output bits, address decoding and RAM communication are charged; streamed output does not imply peak-space lower bounds. No DHF or higher-QSAT transfer without validated hypotheses, no ETH or SETH assumption, no barrier bypass. The first open implication is a source-specific authenticated width-two history reduction with independent all-input coverage and charged subcritical acquisition or a same-original-system formal subcap certificate.
+\section{Finite verification}
+An executed Python BFS construction and separate edge-address checker agreed with brute force on 522 exhaustive small CNFs (423 UNSAT), 500 seeded random CNFs, and 300 random shared-boundary component tables. These are finite semantic checks, not asymptotic performance benchmarks.
+\begin{thebibliography}{9}
+\bibitem{apt} B. Aspvall, M. F. Plass, R. E. Tarjan. A linear-time algorithm for testing the truth of certain quantified Boolean formulas. IPL, 1979. \url{https://doi.org/10.1016/0020-0190(79)90002-4}.
+\bibitem{flmv} L. Fortnow et al. Time-space lower bounds for satisfiability. JACM, 2005. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{bk} P. Beame, N. Kornerup. Cumulative memory lower bounds for randomized and quantum computation. ICALP 2023. \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}.
+\bibitem{pt} P. Pudl\'ak, N. Thapen. Quantified propositional calculi and narrow implicit proofs. 2026. \url{https://arxiv.org/abs/2606.10535}.
+\end{thebibliography}
+\end{document}
