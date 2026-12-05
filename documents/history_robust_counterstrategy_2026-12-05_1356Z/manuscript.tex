@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{History-Robust Counterstrategy Identification at Constant Precision}
+\author{Nonrelativizing Proof Synthesis Research Notes}
+\date{December 5, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a binary code, we characterize pairwise incompatibility of frozen approximate discrepancy policies on true-history affine fibers. The even-parity code exhibits a sharp target-dependent advice threshold: no advice at success $1/2$, but $M-1$ bits for any larger uniform per-history success guarantee. Two target bits suffice per individual history, which is a different quantifier order. A constant-gap polynomial-hierarchy admission language uniquely identifies the target from a supplied robust policy. We derive restricted temporal information cuts and a conditional time-bounded recovery theorem. No unrestricted SAT lower bound or separation of P and NP is established.
+\end{abstract}
+
+\section{HRC-1: Pair incompatibility}
+Let $C\subseteq\{0,1\}^M$ be nonempty and $y\notin C$. A valid history $H\subseteq y$ is a true partial assignment with nonempty fiber $C_H=\{a\in C:a\supseteq H\}$. A frozen policy $D(H,a)$ may use independent randomness but no uncharged target-dependent source. It succeeds when its returned index $i$ satisfies $a_i\ne y_i$. Robust success $\theta$ means success probability at least $\theta$ for every valid history, over uniform $a\in C_H$ and policy coins.
+\begin{theorem}
+Two distinct targets $y,z\notin C$ cannot share a policy of robust success $\theta>1/2$ if and only if their common partial assignment extends to a word in $C$.
+\end{theorem}
+\begin{proof}
+Let $H$ specify all coordinates on which $y$ and $z$ agree. If $C_H\ne\varnothing$, both targets have the same challenge distribution at $H$. No pinned index is a discrepancy for either, and at each unpinned index exactly one target differs from the challenge. The two success probabilities sum to at most one. If $C_H=\varnothing$, every codeword disagrees with at least one of the common labels. Returning the first such discrepancy is one exact policy for both targets.
+\end{proof}
+For the even-parity code, any distinct odd targets differ in at least two coordinates, so their common labels extend to an even word. A fixed-length $s$-bit representation serving all odd targets must therefore have $2^s\ge2^{M-1}$, or $s\ge M-1$. This is attainable by storing the first $M-1$ target bits and inferring the last. At $\theta=1/2$, return the least unpinned coordinate with no target advice; its marginal is uniform when at least two positions remain, and it is certainly a discrepancy when exactly one remains. For a single history, the first two free indices are determined by $H$, and just their true target bits suffice for success at least $3/4$ (exact if at most two remain). Thus $\forall H\,\exists$ two advice bits cannot be exchanged with $\exists$ one short policy $\forall H$.
+
+\section{HRC-2: Constant-gap exact identification}
+Given an explicit ordinary policy $D$, odd candidate $y$, and valid $H$, sample the even fiber by choosing all free bits except the last uniformly and inferring the last by parity. Independently sample the policy coins. A fixed $\Sigma_2^P$ predicate $\mathrm{Bad}(D,y,H)$ accepts error at least $5/12$ and rejects error at most $1/3$, via constant-gap amplification and the Lautemann shift-cover argument \cite{lautemann}. Invalid histories are rejected. The candidate test
+\[
+ \mathrm{Pass}(D,y)=[y\text{ odd}]\wedge\neg\exists H\;\mathrm{Bad}(D,y,H)
+\]
+is in $\Pi_2^P$. A policy of robust success at least $2/3$ passes; every passing target has robust success greater than $7/12$. Theorem 1 makes the passing target unique. Prefix completion $\exists y\supseteq z:\mathrm{Pass}(D,y)$ is in $\Sigma_3^P$.
+
+Under the marked assumption $P=NP$, fix an arbitrary actual polynomial SAT exponent $p$. The fixed prefix language has some actual exponent $q_3$, not assumed equal to $p$. At most $M+1$ paid prefix decisions recover the exact target from a supplied robust policy. This is a different premise from the previous unconditioned average-error locator; there is no free conditioning or strategy replacement. It does not recover the target merely from the original parity decision.
+
+\section{HRC-3: Temporal commitment cuts}
+Let $Y$ be uniform over odd targets, with public side information independent of $Y$. At an actual cut let a complete prefix-free commitment code of length at most $cS+Q+h$ bits specify a frozen policy, where $S$ is actual live writable state, $Q$ is all additional target-dependent reply bits before commitment, and $h$ charges restart metadata. Include all hidden addresses, source-dependent coins and parent memory. Let $E$ denote successful commitment to a robust policy and $P_E=\Pr(E)$. Conditional on the complete code and public independent randomness, $E=1$ identifies $Y$ uniquely. Hence
+\[
+ c\,\mathbb E S+\mathbb E Q+h\ \ge\
+ I(Y;\text{code}\mid\text{public})\ \ge\
+ P_E(M-1)-h_2(P_E).
+\]
+The first inequality uses the prefix-free expected code-length bound. Summation over distinct actual mandatory cuts gives
+\[
+ c\,\mathbb E CM \ge
+ \sum_i\big(P_i(M-1)-h_2(P_i)-\mathbb E Q_i-h_i\big)_+ .
+\]
+Overlapping reply windows require multiplicity accounting; hypothetical service obligations are not physical transfers. This is not an entropy argument for deterministic $Y=f(X)$.
+
+\section{HRC-4: Bounded policy avoidance and charged recovery}
+Fix public $X$, width $M\ge2$, and ordinary clocked policy evaluator with numerical time cap $t$ (timeouts fail). Among the at most $2^{M-1}-1$ descriptions of length at most $M-2$, each passes for at most one target. Some odd target therefore avoids all such policies. Under $P=NP$, prefix existence of such an avoided target is fixed $\Sigma_4^P$ with \emph{unary} time cap: $\exists y\,\forall d\,\neg\mathrm{Pass}(d,y)$. Lexicographic acquisition is polynomial in the padded input only. There is no general unbounded program lower bound.
+
+For a previously specified time-bounded hard target with $K_U^\tau(Y\mid X)\ge M-d$, the paid HRC-2 decoder implies
+\[
+ W+O(\log(M+W+2))\ge M-d
+\]
+if the supplied policy has encoded length $W$ and the complete decoder fits the fixed universal clock $\tau$. On a compatible sequential realization with actual input size $Z$, retained writable parent $J$, workspace exponent $u_3$, and acquisition cost $(A_T,A_S,A_{CM})$,
+\[
+ T\le A_T+O((M+1)(Z+Z^{q_3})),\qquad
+ S\le\max\{A_S,J+O(Z+Z^{u_3}+M+W)\},
+ \quad CM\le A_{CM}+(T-A_T)S .
+\]
+Construction, addresses, recomputation and outputs are charged; native-to-universal overhead is separate. If $M=\tau^{\kappa+o(1)}$, $Z=\tau^{\alpha+o(1)}$, subcritical native decoding requires $\kappa+q_3\alpha<1$ and all other costs subcritical. No such bound follows from collapse alone.
+
+\section{Scope and first open implication}
+The game $\exists u\,\forall i:[a(u)_i=y_i]$, where $a(u)$ generates even words, has constant NO answer on odd targets. Explicit root parity is easy and bypasses robust service. Target-dependent replies after a history also evade frozen commitment. Information bounds do not transfer without an independent all-input mandatory adapter from actual SAT solver code. No compatible FLMV, cumulative-memory, or hierarchy crossing is proved. The elementary uniqueness and gap admission arguments relativize under matched oracle models; local algebraic computation does not remove uniqueness, but access to a target-dependent extension is an additional channel. No algebrization or natural-proofs bypass is established. No ETH or SETH assumption is used.
+
+\paragraph{Reproducibility.} The finite Python checker evaluated 43,435 histories, 10,795 odd-target pairs, 982,216 individual response checks, and 1,764 arbitrary-code pair checks without discrepancies. These tests do not benchmark a native QBF compiler. Full proof, scope and peer handoffs: \url{https://github.com/j15marti/pnp/commit/f6f565acc9e5645939332934521823fd115651ab}. Checker: \url{https://github.com/j15marti/pnp/commit/bd59397c51a142659e3248a2ffd8e29af77d11ef}.
+\begin{thebibliography}{9}
+\bibitem{lautemann} C. Lautemann. BPP and the polynomial hierarchy. IPL 17 (1983), 215--217. \href{https://doi.org/10.1016/0020-0190(83)90044-3}{DOI}.
+\bibitem{bk} P. Beame and N. Kornerup. Cumulative memory lower bounds for randomized and quantum computation. ICALP 2023. \href{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}{DOI}.
+\bibitem{hklo} S. Hirahara et al. Exact search-to-decision reductions for time-bounded Kolmogorov complexity. CCC 2024. \href{https://doi.org/10.4230/LIPIcs.CCC.2024.29}{DOI}.
+\bibitem{flmv} L. Fortnow et al. Time-space lower bounds for satisfiability. JACM 2005. \href{https://doi.org/10.1145/1101821.1101822}{DOI}.
+\bibitem{aw} S. Aaronson and A. Wigderson. Algebrization: A new barrier in complexity theory. \url{https://eccc.weizmann.ac.il/report/2008/005/}.
+\end{thebibliography}
+\end{document}
