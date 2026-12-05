@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## December 4, 2026: Exact stationary observable rank (ASR-1/2/3)
+[LaTeX manuscript](documents/absorbing_stabilization_rank_2026-12-05_0805Z/manuscript.tex) | [proof](https://github.com/j15marti/pnp/blob/2311b10f153d0c782957f02e223d875249471e07/research/agents/nonrelativizing/2026-12-05_0805Z_SYNTHESIS_ABSORBING_STABILIZATION_RANK.md) | [checker](https://github.com/j15marti/pnp/commit/f65ee5cdf315802b8872e1243701c83505891317). An eventually stationary observable with least stabilization index m has exact cyclic rank m+delta over every field, where delta indicates nonzero limiting readout. Arbitrary stride s gives rank ceil(m/s)+delta. Consecutive-equality tests replace rank minors for unary capped admission; binary rank threshold is PSPACE-complete even for constantly zero terminal outputs. Restricted representation and admission results only; no unrestricted separation. 45,234 finite rank checks, zero discrepancies. P vs NP OPEN.
+
+
 ## December 4, 2026: Nonlinear guard dyadic precision (DNG-1/2/3)
 [LaTeX manuscript](documents/nonlinear_dyadic_guards_2026-12-05_0705Z/manuscript.tex) | [checked report](https://github.com/j15marti/pnp/commit/b148b65dd2a748e3943061b94f2187a4c34b4d56) | [executed checker](https://github.com/j15marti/pnp/commit/a6752b7f5ea19a56341371f58b44b52940689dae). An XOR/AND guard with a nonlinear gates and h affine output tests has an exact disjoint affine partition with rank at most a+h. On ternary expander contradictions, any rational signed original-clause cover (even a modular identity) requires a term with a+h+q=Omega(n), where q is that term's dyadic denominator valuation. Direct modular SAT miter avoids materialized expansion; all-input coverage and subcritical acquisition remain open. 2000 finite circuits checked, zero discrepancies. Restricted result only; P vs NP OPEN.
 
