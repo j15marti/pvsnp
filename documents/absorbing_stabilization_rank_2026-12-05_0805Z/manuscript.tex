@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact Stationary Observable Rank and Binary-Threshold Hardness}
+\author{P versus NP Research Project}
+\date{December 4, 2026 (Pacific)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any finite deterministic transition and eventually stationary scalar observable, the cyclic linear rank is exactly the stabilization index plus the indicator of a nonzero limiting observable. The same formula holds under arbitrary positive stride. Consecutive-iterate equality gives a short admission procedure under an arbitrary fixed polynomial SAT solver; however, binary rank-threshold admission is PSPACE-complete even when all terminal outputs equal zero. These statements are scoped, and do not resolve P versus NP.
+\end{abstract}
+\section{Exact rank}
+Let \(T:X\to X\) be a total map on a finite state set and \(U f=f\circ T\) on the vector space of functions \(X\to\mathbb F\), for any field. Suppose \(f_j=U^j g\) is eventually stationary, with least stabilization index \(m\) and limit \(f_\infty\). Put \(\delta=1\) if \(f_\infty\ne0\) and zero otherwise.
+\begin{theorem}[ASR-1]
+The cyclic span dimension is \(m+\delta\); its minimal annihilator is \(z^m(z-1)^\delta\). At positive integer stride \(s\), the corresponding dimension is \(\lceil m/s\rceil+\delta\).
+\end{theorem}
+\begin{proof}
+Put \(v=g-f_\infty\). Its nilpotency index is \(m\). The vectors \(v,Uv,\dots,U^{m-1}v\) are independent: in a nontrivial relation apply \(U^{m-1-i}\), where \(i\) is the first nonzero coefficient index. Their span is nilpotent and intersects the fixed space trivially. The original orbit span contains \(f_m=f_\infty\) and every difference \(f_j-f_\infty\). This gives the formula and annihilator, including the zero-rank case. Replace \(U\) with \(U^s\) for the stride result.
+\end{proof}
+For an absorbing computation with terminal-arrival indicator, \(m\) is the maximum terminal delay \(H\). An explicitly unrolled stride-\(s\) orbit construction reaches at least \(s\lceil H/s\rceil\ge H\) base transitions. This is a construction cost only, not a general circuit lower bound. A terminal outcome observable may stabilize earlier.
+\section{Short admission under collapse}
+\begin{theorem}[ASR-2]
+For an ordinary Boolean circuit transition and readout, a unary stabilization cap \(R\) can be tested and, on success, the exact stabilization index found with \(O(\log(R+2))\) ordinary SAT decisions on consecutive-iterate bug miters.
+\end{theorem}
+\begin{proof}
+The identity \(f_j=f_{j+1}\) implies all later identities by composition, and conversely holds exactly for \(j\ge m\). Test \(R\), then binary search, sharing a single chain of \(j+1\) transition copies in each miter. A nonzero-limit test gives \(\delta\) if needed. No dense rank minor or sample bank is necessary. The exact final readout is \(f_m\).
+\end{proof}
+Assume \(P=NP\) and fix an arbitrary actual SAT exponent \(p\ge1\), with compatible simultaneous workspace exponent \(u\). Let \(D\) include source encoding and widths; \(Z=\widetilde O((R+2)(D+1))\) is the encoded miter length and construction work under a compatible bounded-word implementation. With retained data \(J\) and charged acquisition costs \(A_T,A_S,A_{CM}\), one sequential realization has
+\[
+T\le A_T+\widetilde O(\log(R+2)(Z+Z^p)+Z),
+\quad S\le\max\{A_S,J+\widetilde O(Z+Z^u)\},
+\]
+\[
+CM\le A_{CM}+\widetilde O(\log(R+2)(Z+Z^p)(J+Z+Z^u)).
+\]
+If actual construction exceeds this bound use its actual cost. All failed queries, recomputation, input and output, and addressing are charged. A binary cap does not allow a free unroll.
+\section{Binary threshold}
+\begin{theorem}[ASR-3]
+On explicit ordinary circuit maps with a descending binary clock, stuttering halts and eventually identically zero readout, testing cyclic rank at least a binary threshold \(K\ge1\) is PSPACE-complete.
+\end{theorem}
+\begin{proof}
+By ASR-1 the predicate is equivalent to \(\exists x:g(T^{K-1}(x))\ne0\). Enumerate states and simulate each with a binary clock and polynomial workspace. For hardness take a fixed deterministic polynomial-space PSPACE-complete decider \(M\) and input \(x\). Choose binary \(H\ge3\) so \(H-2\) steps suffice. The transition at clock \(H\) resets the configuration to the initial configuration of \(M(x)\) and decrements the clock; at \(1<c<H\) it advances one machine step (stabilizing halting latches) and decrements. At \(c=1\) it decrements to zero, zero stutters, and invalid \(c>H\) maps to zero. The observable is one iff \(c=1\) and the accepting latch is set. After \(H\) steps it is identically zero. After \(H-1\) steps only states starting at \(H\) can have nonzero output, exactly when \(M\) accepts \(x\). The reduction uses polynomially many explicit gates and \(K=H\) in binary. Thus rank at least \(H\) is PSPACE-hard.
+\end{proof}
+This hardness concerns rank admission, not the final decision, which is constantly zero.
+\section{Scope and barriers}
+These results refine the project's OJR and ORC recurrence and rank tests, and the CPA cross-play audit. The general algebraic identity holds for oracle-induced finite maps too. No relativization or algebrization bypass is established. The missing implication is an independently justified, uniformly acquired decision-preserving early-stationary source adapter for the hierarchy-hard family, with jointly subcritical time and compatible space and cumulative memory. No ETH/SETH assumption is used. No unrestricted forbidden-region entry is claimed.
+
+\paragraph{References.}
+D. Wiedemann, \emph{Solving Sparse Linear Equations over Finite Fields}, DOI 10.1109/TIT.1986.1057137.
+L. Fortnow et al., \emph{Time-Space Lower Bounds for Satisfiability}, DOI 10.1145/1101821.1101822.
+P. Beame and N. Kornerup, \emph{Cumulative Memory Lower Bounds for Randomized and Quantum Computation}, DOI 10.4230/LIPIcs.ICALP.2023.17.
+T. Baker, J. Gill, R. Solovay, DOI 10.1137/0204037.
+S. Aaronson and A. Wigderson, ECCC TR08-005.
+\end{document}
