@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Approximate Counterstrategies, Selective Recovery, and Temporal Information Cuts}
+\author{P versus NP research program: synthesis track}
+\date{December 5, 2026}
+\begin{document}
+\maketitle
+\noindent Status: scoped results. P versus NP remains open.
+\section{Exact range--error tradeoff}
+Let \(C=\{Au:u\in\mathbb F_2^r\}\subseteq\mathbb F_2^M\), where \(A\) has full column rank, and \(y\notin C\). Set
+\[
+d_y=\min\{\operatorname{wt}(h):h\in C^\perp,\ h\cdot y=1\}.
+\]
+The complementary game asks the first player to predict \(y\) by a codeword and the second to return a disagreement coordinate. Average error is measured over uniform \(u\) and independent response coins.
+\begin{theorem}
+For a response range of at most \(s\) coordinates, minimum possible average error is \(2^{-s}\) if \(s<d_y\), and zero otherwise (zero range denotes abstention).
+\end{theorem}
+\begin{proof}
+On a fixed coordinate set \(S\), the best response succeeds whenever \(Au|_S\ne y|_S\). If the affine equality is feasible, its probability is \(2^{-\operatorname{rank} A_S}\); otherwise it is zero. Duality identifies the smallest infeasible set as \(d_y\). A basis of rows plus one inconsistent row shows \(d_y\le r+1\); hence for \(s<d_y\) there exist \(s\) independent rows attaining the lower bound.
+\end{proof}
+\section{Adaptive recovery}
+\begin{theorem}
+For a fixed resettable locator of average error \(\epsilon\), a learner can recover \(k\) distinct correct labelled coordinates with probability at least
+\[
+\max\{0,1-\epsilon(2^k-1)\},\qquad 1\le k\le d_y.
+\]
+\end{theorem}
+\begin{proof}
+At stage \(j\), use Gaussian elimination to sample a uniform codeword consistent with all \(j\) inferred labels. Abort on inconsistency or a repeated or invalid reply; infer the opposite bit of a claimed disagreement. On any fully correct history with \(j<d_y\), the consistent fiber is nonempty and has uniform probability at least \(2^{-j}\). The conditional probability of a wrong reply is at most \(2^j\epsilon\). A correct reply is fresh. Sum first-error probabilities. The learner does not test the hidden labels. Fixed strategy and independently reset coins are essential.
+\end{proof}
+\section{Temporal information transfer}
+Use the even-parity code and a uniformly random odd target. For \(k<M\), any fixed \(k\) distinct labels are correct on fraction \(2^{-k}\) of targets. A decoder with \(s\) snapshot bits and \(Q\) total additional reply bits has success at most \(2^{s+Q-k}\): fix independent coins and enumerate snapshot/reply strings, each of which determines at most one output list. Adaptive addresses are reconstructed, or separately charged. Thus for positive recovery guarantee,
+\[
+s+Q\ge k+\log_2(1-\bar\epsilon(2^k-1)).
+\]
+Taking \(k=s+Q+1<M\) yields \(\bar\epsilon>2^{-s-Q-2}\). Storing \(s\) labels attains \(2^{-s}\) without reads for \(1\le s<M-1\); with \(M-1\) bits the odd-parity promise determines the last.
+For variable lengths, let \(W\) be a prefix-free complete snapshot/reply encoding and \(R\) independent coins. If \(P\) is the success probability, then
+\[
+H(y\mid W,R)\le h_2(P)+M-1-Pk,\quad
+\mathbb E|W|\ge Pk-h_2(P).
+\]
+Consequently, when \(|W|\le cS+Q+h\) pointwise, each actual cut has \(c\mathbb E S+\mathbb E Q+h\ge Pk-h_2(P)\). Summation across distinct deterministic cuts present on every run bounds cumulative memory; hypothetical recovery reply budgets are not necessarily actual disjoint transfers. No unrestricted SAT memory bound follows.
+\section{Time-bounded avoidance and conditional acquisition}
+Fix a randomized universal bit decoder and compact public side input (not the target), with numerical clock \(\tau\). For \(5\le k<M\), any description outputs a correct selective list of length \(k\) with average probability at most \(2^{-k}\) over odd targets. Markov and a union bound over descriptions of length at most \(k-5\) show some odd target on which all these descriptions have success at most \(1/4\). A fixed gap-admission language in \(\Sigma_2^P\), obtained by amplification and shift covering, accepts probability at least \(1/2\) and rejects probability at most \(1/4\). Select the lexicographically first target avoiding all accepted short descriptions. Prefix completion belongs to a fixed \(\Sigma_3^P\) language with explicit target length and unary \(\tau\). Under the marked assumption \(P=NP\), with arbitrary actual SAT exponent \(p\), acquisition costs at most \(O((M+1)(Z+Z^{q_3}))\) for its actual admission exponent \(q_3\) and complete padded query length \(Z\); \(q_3\) is not assumed equal to \(p\). This assumption does not yield a compact binary-clock representation.
+For the selected target, a source-free approximate locator with error at most \(1/[2(2^k-1)]\) cannot simultaneously have a complete composed decoder description of length at most \(k-5\) and recovery time at most \(\tau\). All affine sampling, resets, evaluations, explicit challenge strings, output and simulation overhead must be charged. The deterministic selected target has no positive conditional Shannon entropy given its defining parameters.
+\section{Decision-only escape and outstanding implication}
+For an odd target, every proper projection of the even-parity code is surjective. All deletion-only universal-coordinate root queries are therefore true except the full query, which is false; no such answers distinguish odd targets. Full membership is easy. Existentially pinned queries are different problems. Hard recovery is not compulsory for the original root.
+With \(k=\tau^{\kappa+o(1)}\), query size \(\tau^{\alpha+o(1)}\), actual admission exponent \(q\), and all remaining work \(\tau^{\gamma+o(1)}\), an independently justified source-free decoder of the forbidden description/accuracy would contradict avoidance if \(\max(\kappa+q\alpha,\gamma)<1\) in the charged universal model. No such adapter is established. The FLMV target remains unreached; no unrestricted CM, circuit, proof-length or nonrelativizing/algebrizing transfer is claimed. No ETH or SETH.
+\section*{References and reproducibility}
+Full derivation, literature audit and checker: \url{https://github.com/j15marti/pnp/commit/615052423f7a942e08dab5833318e647ee5064ad}. Parent CIRC-CER: \url{https://github.com/j15marti/pnp/commit/31244cf3b9638493dfc71a0e95d21d162f66d5bb}.
+\begin{thebibliography}{9}
+\bibitem{Angluin} D. Angluin, Queries and concept learning, 1988. \url{https://doi.org/10.1007/BF00116828}
+\bibitem{Lautemann} C. Lautemann, BPP and the polynomial hierarchy, 1983. \url{https://doi.org/10.1016/0020-0190(83)90044-3}
+\bibitem{BK} P. Beame and N. Kornerup, Cumulative memory lower bounds for randomized and quantum computation, 2023. \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}
+\bibitem{FLMV} Fortnow et al., Time-space lower bounds for satisfiability, 2005. \url{https://doi.org/10.1145/1101821.1101822}
+\end{thebibliography}
+\end{document}
