@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## December 4, 2026: Renamable Horn core projection (RHC-1/2)
+[LaTeX manuscript](documents/renamable_core_projection_2026-12-05_0453Z/manuscript.tex) | [checked report](https://github.com/j15marti/pnp/commit/57c50e1bd66a4e11deb782d120bbe77f4c06b698) | [checker](https://github.com/j15marti/pnp/commit/c40c92c1b7383037c0b3ec44d0cba02dea3bcba6). A fixed indexed guarded 2-CNF source with explicit boundary and private widths admits exact renaming recognition via authenticated pair clauses; on admitted sources a guessed flip and small Horn derivation certify root UNSAT. Joint admitted-SAT coNP-complete; two NP queries give a sound abstaining controller, without constructing a dictionary or acquiring a sign mask. Under P=NP arbitrary fixed p, paid verification exponent charged; no source-coverage theorem or actual forbidden-region crossing. 512 exhaustive and 1200 seeded cases, 9600 boundary comparisons, zero discrepancies. P vs NP OPEN.
+
+
 ## December 4, 2026: Binary-component guarded projection (BCP-1/2/3)
 [LaTeX manuscript](documents/binary_component_projection_2026-12-05_0400Z/manuscript.tex) | [checked report and executed checker](https://github.com/j15marti/pnp/commit/a104ddc9ab8d56236f22f183958ed00612fb4555). For fixed guard width r and at most v private variables in width-two components, first-clash prefixes give a sharp UNSAT support bound max(1,2v); exact boundary projection has sharp width r max(1,2v). With explicit boundary variables and binary component IDs, indexed root SAT is coNP-complete below width three and Theta2^P-complete otherwise. Paid blocker acquisition avoids expanded component enumeration. Local resolution proofs do not certify exhaustive coverage or same-system reflection. 522 exhaustive and 500 random formulas, 863 cores, 2134 boundary comparisons, 72 core deletion checks passed. No unrestricted SAT crossing, separation or barrier bypass. P vs NP OPEN.
 
