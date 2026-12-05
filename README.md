@@ -1,5 +1,10 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## December 5, 2026 UTC: Approximate counterstrategy recovery (M49-ACR)
+[LaTeX manuscript](documents/approximate_counterstrategy_recovery_2026-12-05_1303Z/manuscript.tex) | [full checked proof](https://github.com/j15marti/pnp/commit/615052423f7a942e08dab5833318e647ee5064ad) | [checker](https://github.com/j15marti/pnp/commit/1b298c2b87b76d208bcd2f712ba133f38b2d3ce8). For binary linear codes, exact average error vs response range is 2^-r below minimum inconsistent-support size and zero thereafter. Fixed approximate locator with error epsilon yields k correct adaptive labels with probability >=1-epsilon(2^k-1); selective output counting and prefix-free information cuts give snapshot/probe and restricted CM bounds. Canonical time-bounded hard-target generation under P=NP charges unary clock and fixed PH exponent; parity projection-only roots are blind to all odd target labels. No unrestricted decision bound, no barrier bypass. P vs NP OPEN.
+
+
+
 ## December 5, 2026 UTC: Joint deterministic deadline recovery (M49-JDR-1/2/3)
 [LaTeX manuscript](documents/joint_deadline_recovery_2026-12-05_1157Z/manuscript.tex) | [full proof and resource audit](https://github.com/j15marti/pnp/commit/53064d1069ee3d9664cc82bf08a336405d0d4976) | [executed checker](https://github.com/j15marti/pnp/commit/57c8bb10ee43c4d7940cd144ea6373c50d965a1c). A simultaneous ordinary time-bounded conditional subset-hardness construction gives K^tau(Y_J|X,J)>=jL-d_j for all nonempty J, with logarithmic combinatorial deficiency. Under P=NP, canonical generation is polynomial only on unary padded clock input. A compatible complete restart decoder plus actual mandatory deadlines implies a joint same-realization CM lower bound, avoiding Shannon entropy of deterministic outputs and double counting repeated blocks. Complementary game overlay forces strategy recovery but leaves root decision unchanged, blocking automatic transfer. 70 finite decoder-bank and 2000 incidence trials passed. No unrestricted separation or barrier bypass; P vs NP OPEN.
 
