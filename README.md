@@ -1,5 +1,8 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## December 4, 2026: Guarded symbolic implication closure (GSC-1/2)
+[LaTeX manuscript](documents/guarded_symbolic_closure_2026-12-05_0259Z/manuscript.tex) | [checked research report](https://github.com/j15marti/pnp/commit/2178ba0e9feae73acf4e89d7026fb125b57c1476). For a fixed indexed source with bounded guard width and explicit private variable universe, acquire guarded clause slots by paid independent SAT decisions, then build exact symbolic reachability over shared boundary bits. A k-stage guarded chain requires 2^k clauses in a boundary-only equivalent CNF but only O(k) Boolean gates. 7464 random boundary comparisons and 1364 chain checks passed. Fixed-source and candidate-dependent acquisition distinguished. No unrestricted decision lower bound, no barrier bypass; P vs NP OPEN.
+
 ## December 4, 2026: Checkpoint decision invariant separation (CDI-1)
 [LaTeX manuscript](documents/checkpoint_decision_invariant_2026-12-05_0055Z/manuscript.tex) | [checked report](https://github.com/j15marti/pnp/commit/d178a43467ce75bbafdfc731b80f020211c33955) | [executed checker](https://github.com/j15marti/pnp/commit/e5045a1b19ef294dcc8c385327778da51d96c3a6). An ordinary indexed deterministic computation with identically accepting output forces every exact full-state inductive invariant to equal an arbitrary computed Boolean function on a checkpoint restriction. Under marked P=NP, paid fixed-PH selection of a robust hard table yields a fixed E program with invariant gate floor Omega(2^n/n) relative to compact descriptor N=Theta(n), not expanded state width. 278 tables, 2122 checkpoints, zero discrepancies. No decision-time or unrestricted SAT lower bound, no barrier bypass. P vs NP OPEN.
 
