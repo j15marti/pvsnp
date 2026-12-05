@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Local Recurrence Admission and a Guarded Formal Audit Floor}
+\author{Research synthesis note}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a clocked SAT candidate with a common advice seed, a universal local recurrence test is equivalent to finite-domain correctness and gives a fixed two-block admission predicate without semantic oracle calls. A guarded extensionally correct solver nevertheless has succinct local correctness assertions requiring nearly the full numerical diagonal proof budget in the original arithmetic theory. Neither result separates P from NP.
+\end{abstract}
+\section{Local admission}
+Use an explicit CNF encoding in which restrictions delete clauses and literals without increasing length. For a fixed unary bound \(n\), seed \(z\) of polynomially bounded length \(a(n)\), and ordinary clocked total Boolean procedure \(B(n,z,f)\), let \(R(n,z,f)\) test direct truth on variable-free formulas and otherwise test
+\[
+ B(n,z,f)=B(n,z,f|_{v=0})\lor B(n,z,f|_{v=1}),
+\]
+where \(v\) is the canonical first occurring variable.
+\begin{theorem}
+For every seed, the candidate is correct on all valid inputs of length at most \(n\) iff \(R\) holds on that domain. The predicate that some good seed gives output \(e\) on an input \(x\) in the domain is in \(\Sigma_2^P\), for fixed polynomial-time \(B\) and polynomial seed length.
+\end{theorem}
+\begin{proof}
+Induct on the number of occurring variables. The base check determines truth and the children have smaller rank and remain in the domain. The converse is SAT self-reducibility. Thus a single bad local triple witnesses incorrectness. The admission predicate is
+\[
+ \exists z\ \forall f\,[R(n,z,f)\wedge B(n,z,x)=e],
+\]
+with malformed challenges made vacuous for \(R\). All evaluations use the same seed; all seeds must be clocked, not just good ones. The matrix is ordinary polynomial-time computation. The two possible outputs cannot both be admitted.
+\end{proof}
+A false positive can be traced along a predicted positive child until a local defect is found or a true base gives a satisfying assignment. A false negative with a supplied satisfying assignment can be traced along that assignment to a defect. At most \(n\) levels are needed; no sublinear bound follows.
+Under the marked assumption \(P=NP\), for a fixed ordinary SAT implementation and this fixed admission language there exists an actual deterministic polynomial exponent \(q_2\). Admission costs \(O((n+a(n)+1)^{q_2})\); obtaining a seed by prefix search costs an additional factor \(O(a(n)+1)\). The single-defect predicate is NP, with conditional polynomial witness extraction. Neither coverage nor subcritical acquisition follows.
+\section{A guarded formal obstruction}
+Fix sound \(F\supseteq\mathrm{PA}\) with a polynomial-time syntactic proof checker, binary numerals, and standard parameterized finite diagonal \(G_L\) saying that it has no \(F\)-proof of bit length at most \(L\). Its shortest proof exceeds \(L\). Assume a conventional explicit line-list encoding with binary references permitting append of a specialized fixed derivation of polylogarithmic size at polylogarithmic cost when the existing proof has length at most \(L\).
+\begin{theorem}
+For any total clocked correct SAT solver \(A\), a fixed ordinary solver \(A^*\) agrees with it extensionally, and has succinct true local recurrence assertions \(U_L\) of length \(O(\log L)\) with
+\[
+ \ell_F(U_L)>L-O(\operatorname{polylog} L).
+\]
+Here \(\ell=\infty\) is permitted. In a conventional finite-computation formalization, each \(U_L\) is individually provable.
+\end{theorem}
+\begin{proof}
+Encode a pair \((L,\pi)\) by distinct unit clauses with self-delimiting sign pattern and polynomial padding. All tagged formulas are satisfiable. The modified machine returns NO on a valid tag exactly when \(|\pi|\le L\) and the fixed checker accepts \(\pi\) as a proof of exact \(G_L\); on other tags it returns YES, and on non-tags it runs \(A\). Soundness and the finite diagonal imply extensional equality.
+For a sufficiently large fixed integer \(E\), let \(m(L)=(L+2)^E\) bound the encoded lengths of all tags with \(|\pi|\le L\). Let \(U_L\) assert the local recurrence for every valid formula of length at most \(m(L)\), including direct base correctness. Assume the ordinary coding, clocks, restriction length and tag construction have the described PA-provable properties; the rank induction from Theorem 1 is then a fixed arithmetic derivation. If any short proof of \(G_L\) existed, its tag would contradict the bounded correctness implied by \(U_L\). Thus \(F\) proves the parameterized implication \(U_L\to G_L\), using only the literal guard and recurrence induction, not an internal soundness claim for \(F\). Specializing at binary \(L\) adds only polylogarithmic length. Appending this derivation to a proof of \(U_L\) would violate the diagonal floor if that proof were short enough. Finite concrete checks give individual provability with no efficient upper bound.
+\end{proof}
+If the proof checker and diagonal generator take \(O(r^d)\) time on payload length \(r\), pad by \((r+2)^D\) for \(D>\max(2d,d/\eta,2)\), fixed \(\eta>0\). Two-pass tag validation uses polylogarithmic space until validated, then reads payload and checks it. On the same bit-model realization,
+\[
+ T^*\le O(T_A)+\widetilde O(N),\quad
+ S^*\le\max(S_A,O(N^\eta+\operatorname{polylog}N))+O(1),\quad
+ CM^*\le O(CM_A)+\widetilde O(N).
+\]
+Parser memory is discarded on non-tags before running \(A\). The guard has \(N=\Theta(r^D\log(r+2))\) and checker cumulative memory at most \(O(r^{2d})\). Under \(P=NP\) a polynomially clocked \(A\) may be chosen, but formal recurrence remains hard for this \(A^*\). No claim about every solver or impossibility of a well-behaved selected solver.
+\section{Scope and dependency ledger}
+The local recurrence interface applies to a candidate shared padding seed only if its fully clocked recursive execution is supplied; existence of a correct seed is separate. The numerical FLMV endpoint \(c=6/5,d=1/2\) has strict frontier slack \(1/90\); no complete SAT algorithm enters it. CM is sum of live bits, not a lower bound inferred from peak space times time. Materialized child inputs add linear space and retained buffers add CM. Circuit compilation, query bits and advice acquisition are charged; no DHF, communication, cell-probe, or restricted proof-system lower bound is transferred. No ETH/SETH or barrier bypass. First open implication: ordinary \(P=NP\) to independently justified complete decision-only contraction or same-original-system cap-preserving certification.
+\section*{References}
+\begin{enumerate}
+\item[] Karp and Lipton, Turing machines that take advice, 1982.
+\item[] Blum and Kannan, Designing programs that check their work, \url{https://doi.org/10.1145/73007.73015}.
+\item[] Pudlak, Incompleteness in the finite domain, \url{https://doi.org/10.1017/bsl.2017.32}.
+\item[] Tourlakis, \url{https://doi.org/10.1006/jcss.2001.1767}.
+\item[] Fortnow, Lipton, van Melkebeek, Viglas, \url{https://doi.org/10.1145/1101821.1101822}.
+\item[] Beame and Kornerup, \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}.
+\item[] Pudlak and Thapen, \url{https://arxiv.org/abs/2606.10535}.
+\end{enumerate}
+\end{document}
