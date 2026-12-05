@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Binary-Component Guarded Projection: Sharp Width and Query-Rank Thresholds}
+\author{Research synthesis, conditional and restricted results}
+\date{December 4, 2026 (Pacific)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed guard width and private 2-CNF component size, we derive an exact boundary-only width cap, with a matching construction, and classify the root decision problem for ordinary circuit-indexed records, even with exponentially many component identifiers. The complexity is coNP-complete below the width-three threshold and $\Theta_2^P$-complete at and above it. A paid compiler avoids enumerating components. These results do not establish an unrestricted SAT lower bound or resolve P versus NP.
+\end{abstract}
+\section{Model}
+Fix integers $r\ge1$, $v\ge0$. Let $b$ be an explicit (or unary bounded) boundary-variable count. An ordinary Boolean decoder $D(j)$ supplies a record consisting of a binary component identifier, a consistent guard conjunction of at most $r$ boundary literals, and a private clause of width at most two on $v$ positions. Invalid records denote absence. Each component uses its own private variables. Write $k=\max(1,2v)$ and $w=rk$. The exact projection $P(a)$ is true if all components activated by $a$ are satisfiable. The original input size $N$ includes all bit widths and decoder data, not an expanded dictionary.
+\begin{lemma}
+Every unsatisfiable 2-CNF on $v\ge1$ variables contains an unsatisfiable subcollection of at most $2v$ clauses.
+\end{lemma}
+\begin{proof}
+An empty clause suffices. Otherwise, by the implication criterion \cite{apt}, choose a literal $x$ mutually reachable with its complement. Along a simple path from $x$ to $\neg x$, truncate at the first complementary pair. Before this pair the underlying variables are distinct; at most $v$ edges are needed. If $x$ were true, all these implications would hold and the pair would contradict consistency. Thus the prefix implies $\neg x$. The reverse path similarly supplies at most $v$ clauses implying $x$. Their union is unsatisfiable. For $v=0$ only an empty clause is required. This elementary support bound is consistent with the established minimally unsatisfiable 2-CNF classifications \cite{ak,kc}.
+\end{proof}
+\begin{theorem}
+The projection is expressible as a boundary-only $w$-CNF. Conversely every $w$-CNF is representable in the specified guarded grammar. The maximum necessary width is $\min(b,w)$.
+\end{theorem}
+\begin{proof}
+For every unsatisfiable support of at most $k$ records from one component, negate the union of their guards to obtain a boundary clause. Omit tautologies. These clauses are sound, and every rejecting boundary assignment activates a support from the lemma, proving exactness. For sharpness use the minimally unsatisfiable core consisting of an equality chain $x_1=\cdots=x_v$ and closing inequality $x_v\ne x_1$, represented by $2v$ binary clauses ($v\ge2$). Removing any clause from an equality edge permits the required orientation across the two remaining constant segments; removing a closing-edge clause permits all variables equal. For $v=1$ use opposite units, for $v=0$ an empty clause. Split any target clause into $k$ groups of at most $r$ literals and guard each core clause by the conjunction of complements of its group. The component is unsatisfiable exactly when the target clause is false. Use independent components for each clause. A positive clause of width $\min(b,w)$ cannot be represented by narrower boundary-only CNF: a clause rejecting all-zero must contain every variable, or it rejects a satisfying singleton assignment.
+\end{proof}
+A supplied clash prefix yields a resolution derivation of the corresponding guarded unit: resolve the implications along the prefix and then the complementary pair, accumulating guard disjunctions. The two guarded units resolve to the blocker. With weakening if necessary this uses $O(v+1)$ inferences of width $O(w+2)$, not a proof of exhaustive coverage.
+\section{Indexed decision classification}
+For each consistent set $S$ of at most $w$ signed boundary literals, define $E(S)$ by existence of at most $k$ legal record addresses of one component whose guards are contained in $S$ and whose private clauses are jointly unsatisfiable. This is NP, with ordinary decoder evaluations. Exactly projecting can use all clauses $\neg S$ with $E(S)$ true, with at most
+\[
+B_w=\sum_{i=0}^{\min(b,w)}2^i {b\choose i}
+\]
+slots, independent of the number of components.
+\begin{theorem}
+For fixed $r,v$, indexed root satisfiability is coNP-complete for $w\le2$ and $\Theta_2^P$-complete for $w\ge3$. For explicit record lists it is in P for $w\le2$ and NP-complete otherwise.
+\end{theorem}
+\begin{proof}
+For $w\le2$, guess an unsatisfiable outer support of at most $\max(1,2b)$ boundary clauses and an $E$ witness for each. This certifies rejection in NP. The indexed hardness follows from a decoder emitting an unguarded empty clause iff its address satisfies a supplied Boolean circuit. For general fixed $w$, binary-search the largest count of distinct $S$ with $E$ witnesses by NP threshold queries. One final NP query asks for that many distinct such $S$ and a satisfying boundary assignment. Exact count ensures completeness. This uses $O(\log N)$ NP queries, the class $\Theta_2^P$ \cite{jt}.
+
+For hardness when $w\ge3$, take any polynomial parallel SAT-query computation with explicit queries $Q_i$ and ordinary postprocessor $H$. Boundary bits include proposed answers $y_i$, witnesses $u_i$, and Tseitin variables. Encode $y_i\Rightarrow Q_i(u_i)$ and $H(y)=1$ as explicit 3-CNF and embed each clause using the preceding theorem. Additionally, at addresses $(i,u)$ emit a private empty clause guarded by $\neg y_i$ iff $Q_i(u)=1$. These records forbid false negatives; the explicit constraints forbid false positives. Hence the root is satisfiable iff the parallel computation accepts. The reduction constructs a polynomial-size decoder without solving its queries. The explicit-list classifications follow from 2-SAT and the 3-CNF embedding.
+\end{proof}
+\section{Conditional charged compiler}
+Assume ordinary $P=NP$ only in this section, fixing one SAT implementation with arbitrary finite time exponent $p\ge1$ and compatible space exponent $u$. Let $X$ dominate original input length and actual encoded miter size and generation work for one $E(S)$, and $Y=\widetilde O(B_w(w+1)+b+1)$ for the materialized indexed blocker CNF. Sequential dictionary acquisition and a final SAT call have
+\[
+T=\widetilde O(B_w X^p+Y^p+Y),\quad
+S_{\rm peak}=\widetilde O(Y+X+X^u+Y^u),\quad CM\le TS_{\rm peak}.
+\]
+Total logical query volume is $\widetilde O(B_wX+Y)$. For $w\le2$, the outer clash-prefix witness and its inner support witnesses permit a separate single ordinary SAT miter of size and generation work $Z=\widetilde O((b+1)X)$, complemented for root SAT. Its time and space bounds are $\widetilde O(Z^p)$ and $\widetilde O(Z+Z^u)$. No independent resource minima are combined. If $B_w=t^{\kappa+o(1)},X=t^{\xi+o(1)},Y=t^{\upsilon+o(1)}$, the first route needs $\max(\kappa+p\xi,p\upsilon)<1$ for subclock time. For $b+1=t^{\beta+o(1)}$ the second needs $p(\beta+\xi)<1$. Neither follows from collapse.
+\section{Scope and dependencies}
+The first missing implication is an independently justified source-specific, all-input decomposition and subcritical acquisition for a hierarchy-hard class or a complete recursive SAT controller. Candidate-dependent source dictionaries require separate verification. The FLMV endpoint $(6/5,1/2)$ has numerical slack $1/90$ but is not achieved \cite{flmv}. DHF and cumulative-memory transfer require compatible simulations; sorting and matrix lower bounds \cite{bk} do not apply to SAT automatically. Local blocker proofs do not imply short same-system arithmetic proofs or the certified narrow implicit simulation hypotheses \cite{pt}. No ETH/SETH or barrier bypass. P versus NP remains open.
+
+The role log and executed finite checker are at \url{https://github.com/j15marti/pnp/commit/a104ddc9ab8d56236f22f183958ed00612fb4555}. It checks 522 exhaustive formulas, 500 additional random formulas, 863 UNSAT supports, 2134 boundary assignments and 72 core deletion tests with zero discrepancies. Finite semantic checks, not formalization or complexity benchmarks.
+\begin{thebibliography}{9}
+\bibitem{apt} Aspvall, Plass, Tarjan. \url{https://doi.org/10.1016/0020-0190(79)90002-4}.
+\bibitem{ak} Abbasizanjani, Kullmann. Classification of minimally unsatisfiable 2-CNFs. \url{https://arxiv.org/abs/2003.03639}.
+\bibitem{kc} Kullmann, Clewer. Simple minimally unsatisfiable subsets of 2-CNFs. 2026. \url{https://arxiv.org/abs/2603.10944}.
+\bibitem{jt} Jenner, Toran. Computing functions with parallel queries to NP. \url{https://doi.org/10.1016/0304-3975(94)00080-3}.
+\bibitem{flmv} Fortnow, Lipton, van Melkebeek, Viglas. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{bk} Beame, Kornerup. \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}.
+\bibitem{pt} Pudlak, Thapen. \url{https://arxiv.org/abs/2606.10535}.
+\end{thebibliography}
+\end{document}
