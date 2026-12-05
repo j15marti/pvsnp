@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Sparse Admission Certificates for Guarded q-Horn Projections}
+\author{Research synthesis note}
+\date{December 4, 2026 (Pacific)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed circuit-indexed independent private 2-CNF components, with explicit boundary and private variable widths, we derive sparse certificates of both syntactic q-Horn nonadmission and unsatisfiability on admitted projections. The exact blocker dictionary may be exponential and need not be constructed. The joint admitted-and-satisfiable language is coNP-complete. The results concern a restricted grammar and do not resolve P versus NP.
+\end{abstract}
+\section{Model}
+A fixed ordinary Boolean decoder produces legal addressed records consisting of a binary component ID, a consistent conjunction of boundary literals, and a private clause of width at most two. There are $b$ explicit boundary variables and at most $v$ explicitly bounded private variables per component. Private components are independent given the boundary. For each inclusion-minimal contradictory private support with consistent union of guards, form the boundary clause negating that union. Let $H$ be the set of these blockers. For every boundary assignment, $H$ equals the existential projection: a failing private component has a minimal active contradictory support, and each blocker excludes only assignments activating a contradictory support.
+
+Any minimally unsatisfiable 2-CNF on $v$ variables has at most $k=\max(1,2v)$ clauses. An empty clause gives a one-clause support. Otherwise mutual implication paths between a literal and its complement can each stop at the first complementary pair; after choosing simple paths each such prefix has at most $v$ edges. The two prefixes jointly force contradiction. Thus a blocker is authenticated by at most $k$ addresses, checking legal common component, private unsatisfiability, satisfiability after each single deletion, and the guard union. No global dictionary is assumed.
+
+\section{q-Horn support}
+A q-Horn formula admits literal weights $w(l)\in[0,1]$, $w(l)+w(\neg l)=1$, with $\sum_{l\in C}w(l)\leq1$ for every clause $C$. This is the classical q-Horn grammar \cite{bch,bhs}. Round below and above $1/2$ to $0$ and $1$, respectively, keeping exact halves. A literal above half cannot coexist with another at or above half, and no clause has three exact halves. Rounding preserves feasibility.
+\begin{theorem}[QGC-1]
+An unsatisfiable q-Horn CNF on $b$ variables has an unsatisfiable subset of at most $\max(1,2b)$ clauses. This bound is sharp.
+\end{theorem}
+\begin{proof}
+Orient the integral-weight variables so positive literals have weight one. Let $i$ be their count and $h=b-i$ the number of half-weight variables. Clauses with only integral variables are Horn. A mixed clause has only negative integral literals and at most two half-weight literals. Horn forward propagation either derives contradiction using at most $i+1$ reasons, or produces a least model $T$. All models of the integral-only clauses contain $T$. Under $T$, surviving mixed clauses form a 2-CNF on the half-weight variables. If that formula is satisfiable, combining a witness with $T$ satisfies the original formula. If it is unsatisfiable, choose a support of at most $2h$ residual clauses by the preceding implication-path argument; add at most $i$ Horn reasons forcing the true atoms of $T$. Every model of these reasons forces all antecedents in the selected mixed clauses, so the combined support is contradictory. For $b\geq1$, both bounds are at most $2b$. The empty-clause case covers $b=0$. A minimally contradictory chain of equalities with a closing inequality gives $2b$ clauses for $b\geq2$; opposite units handle $b=1$.
+\end{proof}
+
+\section{Sparse recognition and joint decision}
+\begin{theorem}[QGC-2]
+For the indexed grammar above, failure of syntactic q-Horn admission has an NP certificate containing $O(b+1)$ authenticated blockers. The joint language $\{D:H\text{ is q-Horn and satisfiable}\}$ is coNP-complete, assuming the grammar permits conditional empty private records. The following sound three-valued controller uses two NP decisions and is complete on admitted sources.
+\end{theorem}
+\begin{proof}
+The classical pair graph \cite{bhs} has an edge $l\to\neg m$ and its dual $m\to\neg l$ for each pair of distinct literals in a blocker. Choose an increasing topological SCC rank $r$. Assign $w(l)$ by the sign of $r(l)-r(\neg l)$ as $0,1/2,1$. For every edge $l\to z$, both $r(l)\leq r(z)$ and $r(\neg z)\leq r(\neg l)$ hold, so $w(l)\leq w(z)$. Hence every pair inequality holds. A violated clause must then have at least three half literals. Each is in the same SCC as its complement and is forced to have weight $1/2$ in every feasible weighting. Such a clause precludes feasibility. Conversely absence of a violation supplies feasible weights. A certificate for nonadmission $B$ consists of the terminal clause and six simple paths, two between each of the three literals and its complement, each edge authenticated by an addressed blocker. At most $1+6(2b-1)$ blocker occurrences suffice when $b\geq1$; $B$ is false for $b=0$.
+
+Let $U$ be the existence of at most $\max(1,2b)$ authenticated blockers with feasible half-integral roles whose subset is contradictory. Check roles and solve the small subset by Horn propagation and 2-SAT. By QGC-1, $U$ holds exactly for unsatisfiability when $B$ is false; $U$ implies unsatisfiability without any admission promise. Return UNSAT if $U$, SAT if both $B,U$ are false, and UNKNOWN otherwise. Joint admitted-SAT is $\neg(B\lor U)$. CoNP hardness follows from a fixed decoder that emits an empty private clause precisely at addresses satisfying an arbitrary explicit input CNF: the projection is constant and admitted, and satisfiable iff the input is UNSAT.
+\end{proof}
+An independent cardinality bound follows from Helly's theorem for the clause-weight halfspaces and implicit box bounds: any infeasible system has at most $b+1$ blocker constraints witnessing infeasibility. The explicit SCC path certificate avoids invoking an uncharged LP solver.
+
+A strict grammar extension is given by the four clauses $(\pm a\lor\pm b\lor z)$, one per sign pair. They admit weights $(1/2,1/2,0)$ but no common renaming to Horn. The complementary ternaries $(a\lor b\lor c)$ and $(\neg a\lor\neg b\lor\neg c)$ are satisfiable but not q-Horn, since their weight sums add to three. Conditional inclusion of the second gives coNP-hard syntactic admission with always-satisfiable root in any fixed source grammar capable of expressing a ternary blocker. Thus neither root satisfiability nor q-Horn recognition alone implies universal coverage.
+
+\section{Charged conditional implementation}
+Let $X$ include original input length, explicit widths, address/record bit costs and decoder evaluation. Source acquisition is separate, with time $A_T$, space $A_S$, cumulative memory $A_{CM}$ and retained bits $J$. In an indexed bounded-word model, each certificate uses $O((b+1)(v+1))$ addresses. Check each private support using at most $k$ deletion tests with ordinary 2-SAT; the cost is absorbed by $\widetilde O(kX)$ because $X\geq v+1$. Horn counters, SCC and path checks on the selected blockers give total verifier time $M=\widetilde O((b+1)(v+1)X)$, including malformed guesses.
+
+\textbf{Assume P=NP, fixing an arbitrary actual SAT exponent $p\geq1$ and its simultaneous space exponent $u$.} Under a validated near-linear bit-local Cook conversion for the compatible verifier model \cite{flmv}, the two explicit SAT queries have size and construction $\widetilde O(M)$. A sequential materialized implementation satisfies
+\[
+ T\leq A_T+\widetilde O(M^p),\quad
+ S\leq\max(A_S,J+\widetilde O(M+M^u)),
+\]
+\[
+ CM\leq A_{CM}+\widetilde O(M^p(J+M+M^u)).
+\]
+If conversion is not validated, use actual fully charged query size and construction cost instead of $M$; no exponent claim follows automatically. Query volume is $\widetilde O(M)$ in the stated conversion, and the output is one bit or abstention. All words, addresses and recomputation are charged. With clock $t=n^h$, structural slopes $\xi,\beta,\nu$ for $X,b+1,v+1$ and fixed acquisition exponent $\lambda$, a sufficient AFEC slope is $p(\xi+\beta+\nu)<1$, together with independently established hard-class coverage and acquisition. Neither is implied by collapse. \textbf{End assumption.}
+
+\section{Limits and reproducibility}
+The semantic grammar admits more sources than the renamable-Horn test but not all sources. Candidate-dependent decoders require their own quantified acquisition and authentication. Local blocker derivations do not supply exhaustive coverage proofs or a same-system subcap arithmetic certificate. The narrow implicit proof equivalences of Pudl\'ak and Thapen \cite{pt} concern specified certified representations. No transfer of sorting or matrix multiplication cumulative-memory lower bounds \cite{bk}, fixed-degree circuit bounds, or restricted proof/communication bounds to unrestricted SAT is made. The numerical FLMV point $(6/5,1/2)$ has strict slack $1/90$; no complete algorithm attains it. The admission argument does not demonstrate a relativization, natural-proofs or algebrization bypass. No ETH or SETH is assumed.
+
+The complete proof and peer audit are in \url{https://github.com/j15marti/pnp/commit/ccc702c8b5d6e2b5f4b7c5c1417ad299f30fbd71}. A repository checker (\url{https://github.com/j15marti/pnp/commit/02cde2e828e7941b4e001b3a89d9b8b6ca3d5bc3}) checked 1722 formulas, including 739 contradictory admitted cores and 382 nonadmission cores, with zero discrepancies. A separate Python test checked 2422 formulas and 2400 guarded boundary comparisons. These are finite semantic tests, not physical benchmarks or formalized proofs. Independent review pending. First open implication: a fully charged source-specific all-input guarded representation with subcritical slopes from ordinary P=NP alone, or a cap-preserving proof in the original fixed arithmetic system. P versus NP remains open.
+\begin{thebibliography}{9}
+\bibitem{bch} E. Boros, Y. Crama, P. L. Hammer. Polynomial-time inference of all valid implications for Horn and related formulae. 1990. \url{https://doi.org/10.1007/BF01531068}.
+\bibitem{bhs} E. Boros, P. L. Hammer, X. Sun. Recognition of q-Horn formulae in linear time. 1994. \url{https://doi.org/10.1016/0166-218X(94)90033-7}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek, A. Viglas. Time-space lower bounds for satisfiability. 2005. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{pt} P. Pudl\'ak, N. Thapen. Quantified propositional calculi and narrow implicit proofs. 2026. \url{https://arxiv.org/abs/2606.10535}.
+\bibitem{bk} P. Beame, N. Kornerup. Cumulative memory lower bounds for randomized and quantum computation. 2023. \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}.
+\end{thebibliography}
+\end{document}
