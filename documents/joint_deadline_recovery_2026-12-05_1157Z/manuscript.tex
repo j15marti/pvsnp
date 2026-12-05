@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Joint Time-Bounded Recovery and Deadline Cumulative Memory}
+\author{P versus NP Research Project: Synthesis}
+\date{December 5, 2026}
+\begin{document}
+\maketitle
+\noindent \textbf{Status:} restricted theorem; $P$ versus $NP$ remains open. Independent review pending.
+\begin{theorem}[JDR-1]
+Fix a deterministic universal decoder $U$, side input $X$, $m$ labelled $L$-bit blocks and numerical time cap $\tau$. Put
+\[
+d_j=\lceil\log_2\binom mj\rceil+\lceil\log_2(m+1)\rceil+1 .
+\]
+There exists a table $Y$ such that every nonempty $J\subseteq[m]$ obeys
+\[
+K_U^\tau(Y_J\mid X,J)\geq\max(0,|J|L-d_{|J|}).
+\]
+Under $P=NP$, its lexicographically first such table is computable in polynomial time on the source padded with unary $m,L,\tau$.
+\end{theorem}
+\begin{proof}
+For fixed $J$ of size $j$ with positive target bound, fewer than $2^{jL-d_j}$ programs have shorter descriptions. Each determines at most one output. For uniform $Y$, the probability of failure is therefore less than $2^{-d_j}$. The union bound over all nonempty $J$ is at most $m/(2(m+1))<1/2$. For generation, a prefix-completion query guesses the remaining table and universally checks all subset masks and too-short programs by bounded simulation. With unary clock this is one fixed $\Sigma_2^P$ language. Collapse to $P$ and at most $mL$ paid prefix decisions suffice. The generator's exponent need not fit $\tau$. In the deterministic family $H(Y\mid X)=0$.
+\end{proof}
+\begin{theorem}[JDR-2]
+Consider a deterministic implementation emitting every distinct labelled block $Y_j$ once during steps $[s_j,e_j)$. Set $J_i=\{j:i\leq s_j,\ e_j\leq i+D\}$. Suppose its complete restart decoder, with program length at most $cS_i+h$, returns $Y_{J_i}$ from side input $X,J_i$ within the same $\tau$ whenever this program length is below the target in JDR-1. Here $S_i$ counts all live writable bits, $h$ charges metadata, and $D$ is the physical deadline. Then
+\[
+c\,CM\geq\sum_{i:J_i\ne\varnothing} (|J_i|L-d_{|J_i|}-h)_+ .
+\]
+For sufficiently large $L$ relative to $\log m+h$, this is at least
+\[
+\frac L2\sum_j|\,[\max(0,e_j-D),s_j]\cap\mathbb Z\,|.
+\]
+\end{theorem}
+\begin{proof}
+Any cut with a shorter restart encoding would contradict JDR-1. Sum its memory lower bound over distinct actual cuts and interchange the incidences. The bound $\binom mj\leq(em/j)^j$ gives the second inequality when $d_j+h\leq jL/2$. No independent per-block memory sums are used. Accessible external storage, parent memory, read-back output, addresses and private randomness must be encoded or supplied as part of the side input before hardness construction; physical restart overhead must fit $\tau$. Repeated identical block labels cannot be counted twice at one cut.
+\end{proof}
+\begin{theorem}[JDR-3]
+Under $P=NP$, for any fixed ordinary polynomially balanced game $R_0(Z,a,b)$, the padded predicate
+\[
+ R'(X,Z,(a,j),(b,c))=R_0(Z,a,b)\lor[c\ne Y_j(X)]
+\]
+has the same existential-universal root decision, but every complementary counterstrategy on a NO instance must recover the exact block $Y_j$.
+\end{theorem}
+\begin{proof}
+Normalize indices to valid labels. For each $a,j$, universal $c$ includes the correct block, so $\forall b,c\,R'$ is equivalent to $\forall b\,R_0$. On NO, falsifying the disjunction requires $c=Y_j$ and $\neg R_0$. The canonical padded generator is polynomial under the stated assumption. However, decision can delete the overlay, so no mandatory recovery lower bound follows for the root.
+\end{proof}
+\section*{Resource and barrier audit}
+Fix any actual ordinary SAT exponent $p$, not a favorable example. Let $N$ include unary clock and source, $Z'=O(N+mL+1)$ or the actual encoding, and $q,v$ the actual compatible collapsed prefix admission time and space exponents. Sequential construction costs $O((mL+1)(Z'+Z'^q))$ time and $O(N+mL+Z'+Z'^v)$ peak space; its cumulative memory is bounded by their product on the same run. Unary output, circuit acquisition, failed queries, RAM addressing and recomputation are not free. The first open implication is a decision-necessary recovery reduction with subcritical uniform acquisition on a hierarchy-hard source, not optional strategy reconstruction. No unrestricted FLMV, DHF, CM or same-system proof-length transfer has been established. Generic counting and restart arguments do not bypass relativization or algebrization. No ETH or SETH is assumed.
+\section*{References and reproducibility}
+\noindent Full proof and parent ledger: \url{https://github.com/j15marti/pnp/commit/53064d1069ee3d9664cc82bf08a336405d0d4976}. Executed finite checker: \url{https://github.com/j15marti/pnp/commit/57c8bb10ee43c4d7940cd144ea6373c50d965a1c}. Seventy finite decoder-bank tests and two thousand incidence tests passed; these are not asymptotic benchmarks.
+\begin{thebibliography}{9}
+\bibitem{h} Hirahara, Kabanets, Lu, Oliveira. Exact Search-To-Decision Reductions for Time-Bounded Kolmogorov Complexity. CCC 2024. DOI 10.4230/LIPIcs.CCC.2024.29.
+\bibitem{p} Patrascu and Demaine. Logarithmic Lower Bounds in the Cell-Probe Model. SIAM J. Comput. 2006. DOI 10.1137/S0097539705447256.
+\bibitem{b} Beame and Kornerup. Cumulative Memory Lower Bounds for Randomized and Quantum Computation. ICALP 2023. DOI 10.4230/LIPIcs.ICALP.2023.17.
+\bibitem{f} Fortnow, Lipton, van Melkebeek, Viglas. Time-Space Lower Bounds for Satisfiability. JACM 2005. DOI 10.1145/1101821.1101822.
+\bibitem{a} Aaronson and Wigderson. Algebrization: A New Barrier to Complexity Theory. ECCC 2008/005.
+\end{thebibliography}
+\end{document}
