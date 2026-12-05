@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Renamable Horn Core Projection without Dictionary Acquisition}
+\author{P versus NP research program}
+\date{December 4, 2026 (Pacific)}
+\begin{document}
+\maketitle
+For a fixed circuit-indexed guarded 2-CNF source, syntactic renamability of its projected core blockers can be recognized by a coNP test, and infeasibility certified without acquiring a renaming or a projected dictionary. This is a scoped result, not a resolution of P versus NP.
+
+Let $D(j)$ decode guarded records with binary component identifiers, $b$ explicit boundary variables, and at most $v$ explicit private variables per component. Guards are conjunctions of signed boundary literals; private clauses have width at most two. All widths, source evaluation, and address costs are charged.
+\begin{theorem}[RHC-1]
+Let $H$ consist of clauses negating the consistent combined guards of all inclusion-minimal contradictory private supports in individual components. Let $J$ be the 2-CNF containing $\ell\lor\ell'$ for each pair of distinct literals in any clause of $H$. Then $H$ is the exact boundary projection and $J$ is satisfiable exactly when $H$ is renamable Horn. The joint admitted-SAT language belongs to coNP.
+\end{theorem}
+\begin{proof}
+Every contradictory private 2-CNF has a support of at most $k=\max(1,2v)$ clauses: take mutually reachable complementary literals, select simple paths, and truncate each direction at its first complementary pair. Each prefix uses at most $v$ edges and refutes its starting literal. The empty clause case is immediate. Every minimal contradictory support therefore has at most $k$ records. Every rejecting boundary activates such a minimal support and every blocker is sound.
+
+For a flip mask $f$, literal $\ell$ becomes negative exactly when $\ell(f)=1$. Lewis's renaming criterion \cite{Lewis} gives $J$. A certificate for $J$ unsatisfiable supplies at most $\max(1,2b)$ pair clauses, each authenticated by at most $k$ original addresses, checking private minimality by single deletions. Call this NP predicate $B$.
+
+A second NP predicate $U$ guesses $f$ and at most $b+1$ authenticated blockers that, after flipping, form a Horn forward derivation of bottom \cite{DG}. It implies $H$ unsatisfiable regardless of unselected blockers. If $J$ is satisfiable and $H$ unsatisfiable then such a derivation exists. The complement of the joint language is therefore $B\lor U$. Two NP tests give a sound controller: UNSAT if $U$ holds, SAT if both fail, and unknown otherwise.
+\end{proof}
+\begin{theorem}[RHC-2]
+Recognition of syntactic renamability and the joint admitted-SAT language are coNP-complete for the indexed grammar with $r,v\ge1$, or $r\ge2,v=0$, where $r$ is the guard width cap.
+\end{theorem}
+\begin{proof}
+For recognition, make three of the four signed binary clauses on two boundary variables unconditional and the fourth present exactly when an input SAT formula has a satisfying address. Three pair clauses permit a mask, four do not. Each binary blocker is represented by opposite private units with singleton guards in an independent component, or by a guarded empty clause when $v=0,r\ge2$. For joint admitted-SAT hardness use an unconditional private unit and its opposite present iff the input is SAT (or a conditional empty record). The boundary relation is always constant, hence admitted. Neither construction expands all addresses. The all-unit regime is not included in recognition hardness.
+\end{proof}
+Syntactic recognition is not semantic recognition: the four binary clauses with a common additional positive literal $z$ have projection $z$, but no common renaming of the displayed clauses.
+
+\paragraph{Charged bounds.} Let $X$ include complete source size, decoder time and all explicit widths. Verifier time and witness bits are bounded by $M=\widetilde O((b+1)(v+1)X)$: decode each core once; private minimality uses $k$ linear-time 2SAT checks, each of length $O(k+v)$ up to indexing overhead. This is absorbed since $X\ge v+1$. Under the marked hypothesis $P=NP$, fix arbitrary actual compatible SAT exponents $p,u$. With bit-local Cook conversion \cite{FLMV} and genuinely addressable padding, two paid SAT calls give $T=\widetilde O(M^p)$ and $S=\widetilde O(M+M^u)$ in the materialized implementation, excluding separately charged acquisition and retained source. A separate virtual implementation may omit resident $M$ with validated local generation. Charge all regeneration, and $CM\le TS$ on the same run. If $X=n^{a+\xi h}$, $b+1=n^{b_0+\beta h}$, $v+1=n^{v_0+\nu h}$ and acquisition has fixed exponent $\lambda$, the sufficient time exponent is $\max(\lambda,p(a+b_0+v_0)+p(\xi+\beta+\nu)h)$ up to lower-order terms. No all-input coverage or subcritical acquisition follows.
+
+\paragraph{Scope.} Source-specific reduction with small independently charged parameters remains open. Candidate-dependent existential source selection can raise the rank again. No original-theory certificate below its diagonal cap follows from semantic admission \cite{PT}. No transfer from sorting or matrix multiplication CM bounds \cite{BK}, no unrestricted crossing and no demonstrated barrier bypass. No ETH or SETH assumed.
+
+\paragraph{Finite checks.} 512 exhaustive 2-CNFs, 1200 seeded guarded sources, 9600 boundary comparisons and 3004 consistent minimal cores, zero discrepancies. See the \href{https://github.com/j15marti/pnp/commit/57c50e1bd66a4e11deb782d120bbe77f4c06b698}{report} and \href{https://github.com/j15marti/pnp/commit/c40c92c1b7383037c0b3ec44d0cba02dea3bcba6}{executed checker}. Finite tests only, not asymptotic benchmarks.
+\begin{thebibliography}{9}
+\bibitem{Lewis} H. Lewis, Renaming a set of clauses as a Horn set, JACM 1978, \url{https://doi.org/10.1145/322047.322059}.
+\bibitem{DG} W. Dowling and J. Gallier, Linear-time algorithms for testing satisfiability of propositional Horn formulae, 1984, \url{https://doi.org/10.1016/0743-1066(84)90014-1}.
+\bibitem{FLMV} L. Fortnow et al., Time-space lower bounds for satisfiability, JACM 2005, \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{PT} P. Pudl\'ak and N. Thapen, Quantified propositional calculi and narrow implicit proofs, 2026, \url{https://arxiv.org/abs/2606.10535}.
+\bibitem{BK} P. Beame and N. Kornerup, Cumulative memory lower bounds for randomized and quantum computation, 2023, \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.17}.
+\end{thebibliography}
+\end{document}
