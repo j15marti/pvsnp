@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## December 5, 2026 UTC: Last-change potentials (LCP-1/2/3)
+[LaTeX manuscript](documents/last_change_potential_2026-12-05_0900Z/manuscript.tex) | [checked proof and reproducible test](https://github.com/j15marti/pnp/commit/eaa3a0e9f40c8f804e6515f21a7092f1f6822838). Global delay R iff a bounded integer potential descends by one toward zero and excludes flips at zero. Exact least potential is last flip index+1; supplied circuit admission uses one-step SAT without unrolling R. Binary global stabilization and exact pointwise potential thresholds are PSPACE-complete even with at most two flips and terminal zero; simple loose upper rank can coexist with hard exact acquisition. Under P=NP universal polynomial-size local certificates iff P=PSPACE. Paid synthesis and replay separated. 15078 delay checks, 10882 candidate tests, zero discrepancies. Restricted results only; no separation or barrier bypass. P vs NP OPEN.
+
+
 ## December 4, 2026: Exact stationary observable rank (ASR-1/2/3)
 [LaTeX manuscript](documents/absorbing_stabilization_rank_2026-12-05_0805Z/manuscript.tex) | [proof](https://github.com/j15marti/pnp/blob/2311b10f153d0c782957f02e223d875249471e07/research/agents/nonrelativizing/2026-12-05_0805Z_SYNTHESIS_ABSORBING_STABILIZATION_RANK.md) | [checker](https://github.com/j15marti/pnp/commit/f65ee5cdf315802b8872e1243701c83505891317). An eventually stationary observable with least stabilization index m has exact cyclic rank m+delta over every field, where delta indicates nonzero limiting readout. Arbitrary stride s gives rank ceil(m/s)+delta. Consecutive-equality tests replace rank minors for unary capped admission; binary rank threshold is PSPACE-complete even for constantly zero terminal outputs. Restricted representation and admission results only; no unrestricted separation. 45,234 finite rank checks, zero discrepancies. P vs NP OPEN.
 
