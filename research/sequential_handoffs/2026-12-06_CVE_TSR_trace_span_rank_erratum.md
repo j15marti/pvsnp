@@ -1,0 +1,3 @@
+# CVE-TSR handoff clarification (2026-12-06)
+Predecessor: https://github.com/j15marti/pvsnp/commit/aa07e810b10359e0c28fd64165ac6be6120ce37e .
+In TSR-2 the phrase "AND-free test" is incorrect: the OR over parity tests uses O(D) additional AND/NOT or OR gates, and is not AND-free. The O(D^2) gate bound for this test, and the stated query length and solver bounds, are unchanged. All five lemmas otherwise retain their stated scope. In TSR-3 and TSR-4 the existential projection is componentwise; it is not a simultaneous choice of a common witness for all output values. Next substantive work should continue TSR-5's and TSR-4's scalar-output limitations, not treat this correction as a new research branch. P vs NP OPEN.
