@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,graphicx,tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \newtheorem{theorem}{Theorem}
-\title{Lower Bounds for Irreversible SAT Mazes: Analytical Decision-Tree Unfolding}
+\title{An Attempted Proof of $P\ne NP$ via Irreversible Guarded SAT Mazes: Model, NP-Completeness, Lower Bounds and Implications}
 \author{Research note}
 \date{December 6, 2026}
 \begin{document}
@@ -312,6 +312,52 @@ For explicit assignment lists, explicit conflict edges, fixed-order rooted-subtr
 For recognizable serial CNF with complete violated-clause disclosure, unrestricted inference permits at most $q+1$ attempts by selecting a model of the learned clauses; every failure adds a new clause. Under $P=NP$ this is a polynomial total-cost algorithm. Even if only a violated clause index is supplied, known variables and arbitrary assignment access suffice for at most $2nq+1$ attempts: maintain for each clause a superset of its literals, initially all $2n$ literals; on a violation remove all literals true under the tested assignment. Select a model of the relaxed CNF or declare UNSAT if none exists. The hidden clause remains a subset, and every failure removes at least one literal. This is polynomial total cost under $P=NP$, but the general hidden maze need not disclose indices.
 
 A uniform deterministic polynomial-total-cost robot on a family containing the reduction would decide SAT in polynomial time by explicit simulation. The converse holds for the recognizable interfaces just specified, not automatically for arbitrary hidden geometry. A separation requires an unconditional superpolynomial total-cost lower bound on the same interface admitting a conditional polynomial upper bound, or an equivalent unrestricted explicit SAT lower bound. The analytical unfolding is not an input and does not impose mandatory enumeration. No such separation lemma is proved here. P versus NP remains open.
+
+
+\section{Comprehensive separation argument and implications}
+\subsection{Statement of the target}
+Let $\mathcal L$ be explicit irreversible maze reachability, with the complete graph and door description encoded in $N$ bits. The target is $\mathcal L\notin P$. By the polynomial reduction proved above, this is equivalent to $P\ne NP$. The analytical tree is an auxiliary object, not the input.
+
+\begin{theorem}[Conditional separation]
+Suppose every uniform deterministic decider for $\mathcal L$ has worst-case time not bounded by any polynomial in $N$. Then $P\ne NP$. Equivalently, it suffices to establish such a total-cost lower bound for robots on the recognizable serial CNF interface, where arbitrary assignments can be implemented and a failed assignment discloses a violated clause index.
+\end{theorem}
+\begin{proof}
+The explicit language is NP-complete. If $P=NP$, it has a polynomial-time decider. For the recognizable interface, the relaxed-clause algorithm above makes at most $2nq+1$ attempts, with each assignment extracted by polynomially many SAT decisions under $P=NP$. All bookkeeping, physical steps and observation processing have polynomial cost. Thus an unconditional lower bound excluding every polynomial total-cost robot on that interface contradicts $P=NP$. Conversely a polynomial total-cost robot on this interface can be simulated on the explicit reduction, including its observations, in polynomial time and hence decides 3-SAT in polynomial time.
+\end{proof}
+
+\subsection{Quantifier and resource audit}
+The required statement is
+\[
+ \forall A\text{ correct uniform deterministic decider}\quad
+ \forall p>0\quad T_A(N)\notin O(N^p).
+\]
+The established enumeration bounds quantify only over algorithms required to enumerate or materialize specified objects. These are different quantifiers. A fixed quadratic physical lower bound excludes only a bounded range of exponents. The arbitrary hidden interface also lacks a general conditional polynomial acquisition theorem.
+
+Write $T$ for total charged time, $S$ for peak workspace and $CM=\sum_t S_t$ for cumulative workspace in a fixed machine model. A polynomial-time algorithm has polynomial workspace and cumulative workspace under ordinary bounded-write accounting. Consequently an unrestricted superpolynomial lower bound on any of these resources, or on a fixed product of them, would suffice when it applies to every correct explicit decider. The full-stack cumulative bound above does not satisfy that universal condition. Free physical resets, observations, and corridor movement must be charged for computational simulation; door count alone does not bound arbitrary geometry. Randomized expected polynomial zero-error time yields a ZPP conclusion rather than automatically a deterministic P conclusion.
+
+\subsection{Countermodels to premature closure}
+A single clause with its last literal at depth $n$ has exponential fixed-order fragmentation but constant-width symbolic description. Disjoint parity blocks require exponentially many ordinary subcubes but admit polynomial Gaussian elimination. The assignment prefix has exponentially many mutually exclusive histories yet is represented by a linear-size DAG. These examples disprove the general inference from explicit expansion cost to unrestricted decision cost. A compact guarded reachability circuit exists for every fixed-assignment verification DAG; its satisfiability, rather than its evaluation on a supplied assignment, is the hard problem.
+
+\subsection{Consequences if the missing lemma is proved}
+An unrestricted lower bound as in the conditional separation theorem would establish $P\ne NP$, exclude deterministic polynomial algorithms for every NP-complete decision language under polynomial many-one reductions, and imply that SAT and UNSAT are both outside P. It would not by itself establish $NP\ne coNP$, ETH, exponential SAT time, or the nonexistence of polynomial-size nonuniform circuits. Conversely, a uniform polynomial total-cost algorithm on the recognizable interface would establish $P=NP$ and collapse the polynomial hierarchy to P.
+
+\subsection{Final proof ledger}
+\begin{center}
+\begin{tabular}{p{.55\linewidth}p{.35\linewidth}}
+\hline
+Obligation & Status\\ \hline
+Faithful irreversible complementary commitments & Proved\\
+Explicit reachability in NP and NP-hardness & Proved\\
+Guarded mutually exclusive pathway semantics & Proved\\
+Exponential analytical unfolding and fragmentation & Proved, scoped\\
+Exponential explicit representation and traversal costs & Proved, scoped\\
+Near-quadratic hidden acquisition & Proved for routed family\\
+Polynomial acquisition with violated-clause indices & Proved under interface promise\\
+Polynomial total cost under $P=NP$ & Proved for recognizable interface\\
+Unrestricted superpolynomial lower bound on same interface & Open\\ \hline
+\end{tabular}
+\end{center}
+The missing lemma is precisely the unrestricted lower bound. This manuscript proves the preceding components and the conditional implication, not the missing lemma. Accordingly it is a comprehensive separation attempt and not a resolution of the P versus NP problem.
 
 \begin{thebibliography}{9}
 \bibitem{irs} D. Itsykson, A. Riazanov, P. Smirnov, Tight Bounds for Tseitin Formulas, SAT 2022, doi:10.4230/LIPIcs.SAT.2022.6.
