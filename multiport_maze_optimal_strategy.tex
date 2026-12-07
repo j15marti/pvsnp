@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\title{Optimal Exploration of Multiport Boolean Letter-Linked Mazes}
+\author{Research note}
+\date{December 6, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive exact minimax physical-clock policies for two finite maze families, generalize to multiple ports, and formulate optimal adaptive exploration with perfect recall. These are scoped information-acquisition results, not unrestricted computational lower bounds.
+\end{abstract}
+\section{Model and objective}
+A fixed directed acyclic maze has selectable entrance ports, gated bifurcating Ys, doorless bypasses and doorless merging Ys. Traversing an open door closes itself and opens or closes every other door with its letter according to its fixed operation. Local labels and states are visible, but operations and geometry are not supplied. Restarts restore initial states and preserve memory. Each traversed bifurcation costs one unit, including a forced bypass; merges, distance, port selection and resets cost zero. Observing the current junction before choosing costs zero. Internal computation is tracked separately. The robot must decide reachability with zero error; physical escape is an optional stronger requirement.
+For the exact examples below the family architecture is public, but the actual hidden bits are not. This additional promise is not part of the general door-count-only model.
+\section{Independent hidden ports}
+Each of $k$ ports has an initially open trap gate $G_i$ with a failure branch and a bypass leading to a test gate $A_i$. The test gate leads to success if open; its bypass leads to failure. All letters are distinct. The hidden initial bits are $b_i$. Reachability is $\bigvee_i b_i$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.85,every node/.style={font=\small}]
+\foreach \i/\x in {1/0,2/6}{
+\node (p\i) at (\x,0) {Port \i};
+\node (g\i) at (\x,-1) {$G_\i$};
+\node (a\i) at (\x,-2.5) {$A_\i$};
+\node[red] (f\i) at (\x-1.5,-2) {F};
+\node[red] (h\i) at (\x+1.5,-3.5) {F};
+\node[teal] (s\i) at (\x,-4) {Success};
+\draw[->] (p\i)--(g\i);
+\draw[->,blue] (g\i)--node[left]{gate}(f\i);
+\draw[->] (g\i)--node[right]{bypass}(a\i);
+\draw[->,blue] (a\i)--(s\i);
+\draw[->] (a\i)--(h\i);}
+\end{tikzpicture}
+\end{center}
+Success endpoints can merge into one exit using free binary merges. Each F is a failure endpoint. Blue edges are gated.
+Inspect each untested port by bypassing its trap. If the test is open, declare SAT or cross it to escape. If locked, reset and inspect another port. If all are locked, declare UNSAT without crossing the last test junction.
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+$b_1$&$b_2$&Result&Decision&With escape\\\midrule
+1&1&SAT&1&2\\
+1&0&SAT&1&2\\
+0&1&SAT&2&3\\
+0&0&UNSAT&2&2\\\bottomrule
+\end{tabular}
+\end{center}
+Optimality: on the all-locked instance, changing any unobserved bit to one yields an indistinguishable SAT alternative. Each inspection costs at least one. Thus worst-case decision cost is exactly $k=D/2$. Worst-case cost with escape is $k+1$. For one open test and a uniformly random port order, its rank is uniform on $1,\ldots,k$, giving mean $(k+1)/2$ and variance $(k^2-1)/12$. These are analytical results, not simulations.
+\section{Hidden causal operation}
+Two ports merge before an open trap $G$. Its bypass leads to open control $A_1$. Crossing or bypassing $A_1$ leads through a free merge to test $A_2$. Both A doors share the same letter. Let $b$ be the initial test bit and $u$ the bit set by crossing the control. The test leads to success if open, otherwise the bypass leads to failure.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (p) at (-1,0) {Port 1};\node (q) at (1,0) {Port 2};
+\node (m) at (0,-.7) {Merge};\node (g) at (0,-1.5) {$G$};
+\node[red] (f) at (-2,-2) {F};\node (a) at (0,-2.6) {$A_1$};
+\node (l) at (-1.5,-3.5) {}; \node (r) at (1.5,-3.5) {};
+\node (j) at (0,-4.2) {Merge};\node (b) at (0,-5) {$A_2$};
+\node[teal] (s) at (-1.5,-6) {Exit};\node[red] (h) at (1.5,-6) {F};
+\draw[->] (p)--(m);\draw[->] (q)--(m);\draw[->] (m)--(g);
+\draw[->,blue] (g)--(f);\draw[->] (g)--(a);
+\draw[->,blue] (a)--node[left]{set $u$}(l);\draw[->] (l)--(j);
+\draw[->] (a)--node[right]{retain $b$}(r);\draw[->] (r)--(j);
+\draw[->] (j)--(b);\draw[->,blue] (b)--(s);\draw[->] (b)--(h);
+\end{tikzpicture}
+\end{center}
+Reachability is $b\lor u$. First bypass $G$ and $A_1$ to observe $b$. If open, decide SAT or escape. Otherwise reset, bypass $G$, cross $A_1$ and observe $u$. If locked, decide UNSAT; otherwise decide SAT or escape.
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+$b$&$u$&Result&Decision&With escape\\\midrule
+1&1&SAT&2&3\\
+1&0&SAT&2&3\\
+0&1&SAT&4&5\\
+0&0&UNSAT&4&4\\\bottomrule
+\end{tabular}
+\end{center}
+On $(0,0)$ both experiments are necessary: changing either untested bit yields an indistinguishable SAT maze. Each experiment costs two. Worst-case decision cost is exactly four and worst-case escape-inclusive cost is five. Testing $u$ first is equally minimax optimal; the preferred order depends on any prior distribution.
+\section{General optimal policy}
+For a finite known hypothesis class, a belief state $Z$ records the consistent mazes together with their current robot positions and door states, as determined by the complete history. Each legal action $a$ induces possible observations $o$ and successor beliefs $Z_{a,o}$. For terminating deterministic policies the minimax value obeys
+\[
+V(Z)=\min_a\{c(a)+\max_{o}V(Z_{a,o})\}.
+\]
+The terminal value is zero when all consistent mazes agree on reachability. For escape-inclusive optimization, SAT termination additionally requires actual escape. A free reset cannot be used to justify a spurious zero-cost fixed point.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=6mm,every node/.style={font=\small},box/.style={draw,rounded corners,minimum width=55mm,minimum height=8mm}]
+\node[box] (o) {Observe local state};
+\node[box,below=of o] (b) {Update consistent hypotheses};
+\node[box,below=of b] (d) {Decisive evidence?};
+\node[box,below left=9mm and -10mm of d] (y) {Declare result};
+\node[box,below right=9mm and -10mm of d] (n) {Choose minimax action};
+\draw[->] (o)--(b);\draw[->] (b)--(d);\draw[->] (d)--node[left]{yes}(y);\draw[->] (d)--node[right]{no}(n);
+\draw[->] (n.east)--++(8mm,0)|-(o.east);
+\end{tikzpicture}
+\end{center}
+An exact finite-state implementation computes winning sets $W_{j,h}$ for remaining physical budget $j$ and action horizon $h$. Initialize with terminal beliefs. Add a belief if some legal action of cost at most $j$ has every possible successor in $W_{j-c(a),h-1}$. Increase the horizon until the finite-state sets stabilize. The smallest winning budget gives the optimal clock, and the recorded action gives a policy. The horizon enforces termination despite zero-cost cycles. Enumeration can be enormous.
+\section{Lower-bound implications}
+For an UNSAT maze, every SAT alternative must be excluded by at least one experiment. If there are $K$ alternatives and each experiment distinguishes at most $b$ of them, at least $\lceil K/b\rceil$ experiments are necessary. A clock bound additionally requires a positive cost per distinguishing experiment. Perfect recall does not remove this indistinguishability obstruction.
+Under $P=NP$, evidence sufficiency is polynomial in a supplied history and a known polynomial bound on candidate descriptions, assuming polynomial replay and class membership. This does not guarantee polynomial acquisition or optimal policy synthesis. A variable-length alternating strategy problem is not automatically in a fixed level of PH. The examples establish linear physical lower bounds only. No unrestricted algorithmic superpolynomial lower bound or P versus NP separation is claimed.
+\end{document}
