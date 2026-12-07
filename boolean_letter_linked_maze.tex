@@ -80,6 +80,63 @@ Every satisfying assignment yields a successful route by selecting its variable 
 The construction uses exactly $4v+3q+1$ doors and $O(v+q)$ vertices and edges. Labels require logarithmically many bits. Every bifurcation has one incoming edge, one gated outgoing edge and one ordinary outgoing edge. Every other nonterminal has an ordinary outgoing edge. All merges have at most two incoming edges and one outgoing edge. Each gadget is planar and acyclic, and serial connectors are bridges. The physical treewidth is bounded by a constant because each gadget has bounded size. The reduction is polynomial.
 \end{proof}
 
+
+\section{Guarded mutually exclusive pathways}
+A spatial loopback leads to a distinct downstream vertex; it is not a directed cycle. A geometric crossing is not a merge. A section is passed only upon reaching its designated continuation, not upon crossing an individual open door.
+
+The canonical four-control assignment prefix establishes $(c_{P_i},c_{N_i})=(x_i,1-x_i)$ for every variable before verification. A merge never resets commitments. Different variables are not intrinsically exclusive: their mutual exclusions must be implemented by logical guards. An ordinary bypass imposes no negated literal unless a mandatory complementary gate is added, with its bypass leading to failure.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small},b/.style={draw,rounded corners,align=center}]
+\node[b] (s) at (0,0) {Assignment};
+\node[b,blue] (p) at (-3,-1.5) {$P_i^+,N_i^-$\\$(1,0)$};
+\node[b,orange] (n) at (3,-1.5) {$P_i^-,N_i^+$\\$(0,1)$};
+\node[b] (m) at (0,-3) {Merge: retain commitments};
+\node[b] (v) at (0,-4.5) {Guarded verification};
+\draw[->] (s)--(p);\draw[->] (s)--(n);
+\draw[->] (p)--(m);\draw[->] (n)--(m);\draw[->] (m)--(v);
+\end{tikzpicture}
+\end{center}
+The diagram summarizes the canonical assignment gadget; mandatory failure bypasses are shown in the earlier detailed diagram.
+
+\begin{theorem}[Guarded pathway consistency]
+In a verification DAG following the complete canonical assignment prefix, label gated edges by their literals and ordinary edges by $\top$. A directed path $p$ is traversable under $x$ exactly when $x\models\bigwedge_{e\in p}\ell_e$.
+\end{theorem}
+\begin{proof}
+All groups are committed. Every unvisited literal door has the bit of its literal under $x$, and subsequent crossings do not alter other doors. Acyclicity prevents revisiting a crossed door. Induction along the path proves the claim. In particular, a path containing complementary literals is impossible.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (s) at (0,0) {$s$};\node (a) at (2,1) {$a$};\node (b) at (2,-1) {$b$};
+\node (m) at (4,0) {$m$};\node (g) at (6,0) {$g$};
+\node (t) at (8,1) {$t$};\node[red] (f) at (8,-1) {$F$};
+\draw[->,blue,thick] (s)--node[above]{$A$}(a);
+\draw[->] (s)--(b);\draw[->] (a)--(m);\draw[->] (b)--(m);\draw[->] (m)--(g);
+\draw[->,orange,thick] (g)--node[above]{$\neg A$}(t);\draw[->] (g)--(f);
+\node[align=center] at (4,-2) {Crossing $A$ cannot enable $\neg A$.\\A merge preserves the assignment.};
+\end{tikzpicture}
+\end{center}
+
+A merge can introduce unintended concatenated paths even with fixed commitments. For example, the intended condition $(A\land B)\lor(\neg A\land C)$ is not equivalent to $(A\lor\neg A)\land(B\lor C)$. Keep the two interiors separate, or re-test the branch selector before its continuation. The following diagram is a logical schematic; each mandatory gate has a failure bypass and each alternative split is implemented by the binary test construction above.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (s) at (0,0) {$s$};\node (a) at (-2,-1.5) {$A$};\node (n) at (2,-1.5) {$\neg A$};
+\node (b) at (-2,-3) {$B$};\node (c) at (2,-3) {$C$};\node (t) at (0,-4.5) {$t$};
+\draw[->,blue] (s)--(a);\draw[->,blue] (a)--(b);\draw[->,blue] (b)--(t);
+\draw[->,orange] (s)--(n);\draw[->,orange] (n)--(c);\draw[->,orange] (c)--(t);
+\draw[red,dashed] (a)--(c);\draw[red,dashed] (n)--(b);
+\node[fill=white,text=red] at (0,-2.25) {$\times$};
+\node at (0,-5.2) {Dashed crossovers are absent, not corridors.};
+\end{tikzpicture}
+\end{center}
+
+For a section from $s$ to $t$, the exact condition is $\bigvee_{p:s\leadsto t}\bigwedge_{e\in p}\ell_e$. A linear-size Boolean circuit represents this without path enumeration: set $R(t)=1$, other terminal values to zero, and compute $R(u)=\bigvee_{(u,w)\in E}(\ell_{uw}\land R(w))$ in reverse topological order, treating $t$ as a terminal boundary. This condition need not be a single clause. Tseitin gate encoding gives an equisatisfiable CNF with auxiliary variables.
+
+For serial sections with explicit path alternatives, select one internally consistent conjunction per section. Pairwise compatibility (absence of opposite literals) is necessary and sufficient for joint consistency, yielding a multipartite clique formulation. Two alternatives per section admit a 2-SAT encoding of forbidden pairs; arbitrary numbers do not guarantee tractability. This formulation assumes fixed commitments and serial section boundaries, not arbitrary dynamic routes.
+
+The robot receives no automatic clause boundaries, complementary-group map or remote feedback. The compact two-control variant remains a restricted construction, not the canonical fully committed verification prefix. The explicit NP-completeness proof is preserved; no unrestricted separation or polynomial SAT algorithm is established.
+
 \section{Forward progress and observation}
 For a successful route the physical clock is $J=1+\sum_i(2+\mathbf1[x_i=0])+\sum_j r_j$, where $r_j\in\{1,2,3\}$ is the chosen literal position. Hence $1+2v+q\le J\le1+3v+3q$. Each attempt in a general DAG costs at most the number of doors. Port count and free geometry must be bounded separately for algorithmic complexity. Every maximal legal forward route reaches either the designated exit or a recognizable failure sink. No closed door traps the robot. A failure sink permits a reset. Requiring every route to reach the designated exit would trivialize reachability. The robot may learn from closed doors without immediately restarting. Door count alone does not bound arbitrary doorless geometry. Exhaustive exploration of the finite unfolded path tree terminates with locally enumerable branching and recognizable terminals; a polynomial bound on geometry is additionally needed for polynomial-size candidate descriptions.
 
