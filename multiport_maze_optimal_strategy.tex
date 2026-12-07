@@ -2,7 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,booktabs,tikz}
 \usetikzlibrary{arrows.meta,positioning}
-\title{Optimal Exploration of Multiport Boolean Letter-Linked Mazes}
+\title{Optimal Exploration of Irreversible Multiport Boolean Letter-Linked Mazes}
 \author{Research note}
 \date{December 6, 2026}
 \begin{document}
@@ -11,7 +11,7 @@
 We derive exact minimax physical-clock policies for two finite maze families, generalize to multiple ports, and formulate optimal adaptive exploration with perfect recall. These are scoped information-acquisition results, not unrestricted computational lower bounds.
 \end{abstract}
 \section{Model and objective}
-A fixed directed acyclic maze has selectable entrance ports, gated bifurcating Ys, doorless bypasses and doorless merging Ys. Traversing an open door closes itself and opens or closes every other door with its letter according to its fixed operation. Local labels and states are visible, but operations and geometry are not supplied. Restarts restore initial states and preserve memory. Each traversed bifurcation costs one unit, including a forced bypass; merges, distance, port selection and resets cost zero. Observing the current junction before choosing costs zero. Internal computation is tracked separately. The robot must decide reachability with zero error; physical escape is an optional stronger requirement.
+A fixed directed acyclic maze has selectable entrance ports, gated bifurcating Ys, doorless bypasses and doorless merging Ys. The first crossing of a letter group commits all other doors of that letter to open or closed according to the crossed door's operation. Later crossings close only the crossed door and never change the commitment. Local labels and states are visible, but operations and geometry are not supplied. Restarts restore initial states, clear commitments and preserve perfect recall. Each traversed bifurcation costs one unit, including a forced bypass; merges, distance, port selection and resets cost zero. Observing the current junction before choosing costs zero. Internal computation is tracked separately. The robot must decide reachability with zero error; physical escape is an optional stronger requirement.
 For the exact examples below the family architecture is public, but the actual hidden bits are not. This additional promise is not part of the general door-count-only model.
 \section{Independent hidden ports}
 Each of $k$ ports has an initially open trap gate $G_i$ with a failure branch and a bypass leading to a test gate $A_i$. The test gate leads to success if open; its bypass leads to failure. All letters are distinct. The hidden initial bits are $b_i$. Reachability is $\bigvee_i b_i$.
@@ -72,7 +72,7 @@ $b$&$u$&Result&Decision&With escape\\\midrule
 \end{center}
 On $(0,0)$ both experiments are necessary: changing either untested bit yields an indistinguishable SAT maze. Each experiment costs two. Worst-case decision cost is exactly four and worst-case escape-inclusive cost is five. Testing $u$ first is equally minimax optimal; the preferred order depends on any prior distribution.
 \section{General optimal policy}
-For a finite known hypothesis class, a belief state $Z$ records the consistent mazes together with their current robot positions and door states, as determined by the complete history. Each legal action $a$ induces possible observations $o$ and successor beliefs $Z_{a,o}$. For terminating deterministic policies the minimax value obeys
+For a finite known hypothesis class, a belief state $Z$ records the consistent mazes together with their current robot positions, door states and commitment flags, as determined by the complete history. Each legal action $a$ induces possible observations $o$ and successor beliefs $Z_{a,o}$. For terminating deterministic policies the minimax value obeys
 \[
 V(Z)=\min_a\{c(a)+\max_{o}V(Z_{a,o})\}.
 \]
@@ -89,7 +89,47 @@ The terminal value is zero when all consistent mazes agree on reachability. For 
 \end{tikzpicture}
 \end{center}
 An exact finite-state implementation computes winning sets $W_{j,h}$ for remaining physical budget $j$ and action horizon $h$. Initialize with terminal beliefs. Add a belief if some legal action of cost at most $j$ has every possible successor in $W_{j-c(a),h-1}$. Increase the horizon until the finite-state sets stabilize. The smallest winning budget gives the optimal clock, and the recorded action gives a policy. The horizon enforces termination despite zero-cost cycles. Enumeration can be enormous.
+\section{Ideal strategy for genuine static 3-SAT mazes}
+The primary research family is the faithful reduction in \texttt{boolean\_letter\_linked\_maze.tex}. It uses $D=4v+3q+1$ doors, complementary letter groups $P_i,N_i$, and three sequential literal tests per clause. The first crossing commits a group until reset. In the assignment phase, a successful branch commits both complementary groups. In the verification phase, traversing a true literal cannot change any other literal's truth value. The robot must decide SAT or UNSAT, not minimize the length of a successful route.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small},b/.style={draw,rounded corners,align=center,minimum height=8mm}]
+\node[b] (u) at (0,0) {Uncommitted\\$P_i,N_i$};
+\node[b,blue] (p) at (-3,-1.8) {$P_i=1,\ N_i=0$};
+\node[b,orange] (n) at (3,-1.8) {$P_i=0,\ N_i=1$};
+\node[b] (m) at (0,-3.4) {Clause tests\\commitments unchanged};
+\draw[->] (u)--node[above left]{true branch}(p);
+\draw[->] (u)--node[above right]{false branch}(n);
+\draw[->] (p)--(m);\draw[->] (n)--(m);
+\draw[->,dashed] (m.east)--++(2.5,0)|-node[pos=.25,right]{reset}(u.east);
+\end{tikzpicture}
+\end{center}
+The robot records all observations, including bypassed open doors, locked doors, port choices, and merge observations. It never assumes that a failed traversal reveals a new clause. In the general unknown-geometry model it maintains hypotheses about both the maze and the hidden commitment flags. A visible letter is not necessarily a unique door identifier. A later open door of a committed group is a test, not a new assignment. Inference may use any sound technique, including Gaussian elimination, decomposition, symmetry, or general SAT solving.
+
+\subsection{Recognizable serial architecture: a constructive upper bound}
+Consider the additional promise that the robot knows the assignment-gadget semantics and can implement any chosen assignment, recognizes clause boundaries and literal identities, and can inspect all three literals of a violated clause before failure. These promises are not consequences of visible letters alone. Maintain a set $K$ of learned clauses, initially empty. Compute a satisfying assignment of $K$, or declare UNSAT if none exists. Reset if needed and implement the assignment. At each clause take the first open literal; if none is open, observe the three labels and add that violated clause to $K$. If the exit is reached, declare SAT. All learned clauses belong to the actual formula, so an inconsistent $K$ certifies UNSAT. A violated clause cannot already belong to $K$, because the chosen assignment satisfies $K$. Hence this particular policy uses at most $q+1$ attempts. The general ideal robot is not required to follow this policy.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=6mm,every node/.style={font=\small},b/.style={draw,rounded corners,align=center,minimum width=52mm,minimum height=8mm}]
+\node[b] (k) {Learned clauses $K$};
+\node[b,below=of k] (s) {Solve $K$};
+\node[b,below left=8mm and -12mm of s] (u) {UNSAT};
+\node[b,below right=8mm and -12mm of s] (a) {Reset and commit assignment};
+\node[b,below=of a] (t) {Traverse clause tests};
+\node[b,below left=8mm and -12mm of t] (e) {SAT: exit};
+\node[b,below right=8mm and -12mm of t] (f) {Observe violated clause};
+\draw[->] (k)--(s);\draw[->] (s)--node[left]{inconsistent}(u);
+\draw[->] (s)--node[right]{model}(a);\draw[->] (a)--(t);
+\draw[->] (t)--(e);\draw[->] (t)--(f);
+\draw[->] (f.east)--++(7mm,0)|-(k.east);
+\end{tikzpicture}
+\end{center}
+Each attempt costs at most $D$ bifurcations, so $J\le D(q+1)=O(D^2)$. With unrestricted free internal inference this physical bound is unconditional on the promised subclass. If $P=NP$, the internal SAT search is polynomial by self-reduction, and the combined algorithmic cost is polynomial provided all observation and reset processing is polynomially bounded. This is an upper bound, not a proof that this policy is minimax optimal. In the unrestricted unknown-geometry model the clause-disclosure promise may fail.
+
+\subsection{Perfect recall without clause disclosure}
+In the general model, define $B(H)$ as all admissible mazes consistent with history $H$. Each candidate carries its own current commitment flags and position. The robot may declare UNSAT exactly when no consistent candidate is reachable; it may declare SAT exactly when all consistent candidates are reachable. The minimax policy of the preceding section remains valid with these augmented states. If candidate descriptions are polynomially bounded, class membership and replay are polynomial, and $P=NP$, both evidence-sufficiency tests are polynomial in the history length and size bound. This does not bound the number of experiments needed to obtain decisive evidence.
+
 \section{Lower-bound implications}
 For an UNSAT maze, every SAT alternative must be excluded by at least one experiment. If there are $K$ alternatives and each experiment distinguishes at most $b$ of them, at least $\lceil K/b\rceil$ experiments are necessary. A clock bound additionally requires a positive cost per distinguishing experiment. Perfect recall does not remove this indistinguishability obstruction.
-Under $P=NP$, evidence sufficiency is polynomial in a supplied history and a known polynomial bound on candidate descriptions, assuming polynomial replay and class membership. This does not guarantee polynomial acquisition or optimal policy synthesis. A variable-length alternating strategy problem is not automatically in a fixed level of PH. The examples establish linear physical lower bounds only. No unrestricted algorithmic superpolynomial lower bound or P versus NP separation is claimed.
+Under $P=NP$, evidence sufficiency is polynomial in a supplied history and a known polynomial bound on candidate descriptions, assuming polynomial replay and class membership. This does not guarantee polynomial acquisition or optimal policy synthesis. A variable-length alternating strategy problem is not automatically in a fixed level of PH. The independent-port and hidden-operation examples are calibration controls, not the main SAT-derived family. The serial SAT strategy below has a conditional quadratic physical upper bound; a matching lower bound for that precise subclass is not claimed. No unrestricted algorithmic superpolynomial lower bound or P versus NP separation is claimed.
 \end{document}
