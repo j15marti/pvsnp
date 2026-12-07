@@ -2,7 +2,8 @@
 // Tests guarded-DAG semantics and exact longest-common-prefix batch minimax.
 function lcp(x,s,b){let k=0;while(k<b&&((x>>(b-1-k))&1)===((s>>(b-1-k))&1))k++;return k}
 function unit(i,t,a,c){let out=[];for(let p of [0,1])for(let q of [0,1])out.push([[i,t],[a,p],[c,q]]);return out}
-function formula(b,s,y){let F=[];for(let i=0;i<b;i++)F.push(...unit(i,(s>>(b-1-i))&1,b+1,b+2));F.push(...unit(b,0,b+1,b+2),...unit(b,y?0:1,b+1,b+2));return F}
+function parity(b,t){let F=[];for(let p=0;p<2;p++)for(let q=0;q<2;q++)for(let r=0;r<2;r++)if((p^q^r)!==t)F.push([[b,1-p],[b+1,1-q],[b+2,1-r]]);return F}
+function formula(b,s,y){let F=[];for(let i=0;i<b;i++)F.push(...unit(i,(s>>(b-1-i))&1,b+1,b+2));F.push(...parity(b,0),...parity(b,y?0:1));return F}
 // Each clause: tests a1,a2,a3; gated edges to two binary merge vertices;
 // ordinary bypass to next test or failure. Build reverse-topological recurrence.
 function guarded(F,x){
@@ -28,7 +29,7 @@ for(let b=1;b<=5;b++){
   let x=z<<b|a<<(b+1);
   for(let i=0;i<b;i++)x|=((w>>(b-1-i))&1)<<i;
   for(let y of [0,1]){
-   if(guarded(formula(b,s,y),x)!==Boolean(y&&w===s&&!z))throw Error('guard');
+   if(guarded(formula(b,s,y),x)!==Boolean(y&&w===s&&!(z^(a&1)^(a>>1))))throw Error('guard');
    assignments++;
   }
   if(w!==s){if(observedBlocks(formula(b,s,0),x)!==observedBlocks(formula(b,s,1),x))throw Error('trace');tracePairs++}
@@ -62,4 +63,19 @@ for(let b=1;b<=4;b++){
    roundChecks++;
  }
 }
-console.log(JSON.stringify({assignments,tracePairs,subsets,roundChecks,discrepancies:0}));
+let totals=0,polarity=0;
+function count(F,b){let C=Array(2*(b+3)).fill(0);for(let c of F)for(let [v,t] of c)C[2*v+t]++;return C.join(',')}
+for(let b=1;b<=8;b++)for(let s=0;s<2**b;s++){if(count(formula(b,s,0),b)!==count(formula(b,s,1),b))throw Error('polarity');polarity++}
+let memo=new Map();
+function opt(b,r){
+ if(!r)return Infinity;
+ let key=b+','+r;if(memo.has(key))return memo.get(key);
+ let val=2**b;
+ for(let k=0;k<b;k++)val=Math.min(val,2**k+opt(b-k-1,r-1));
+ memo.set(key,val);return val
+}
+for(let b=0;b<=24;b++)for(let r=1;r<=26;r++){
+ let R=Math.min(r,b+1),B=b-R+1,k=Math.floor(B/R),t=B%R;
+ if(opt(b,r)!==(R-t)*2**k+t*2**(k+1))throw Error('total optimum');totals++;
+}
+console.log(JSON.stringify({assignments,tracePairs,subsets,roundChecks,totals,polarity,discrepancies:0}));
