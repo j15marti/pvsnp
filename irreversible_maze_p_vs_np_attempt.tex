@@ -10,6 +10,7 @@
 \maketitle
 \begin{abstract}
 We prove NP-completeness of explicit reachability in a planar directed acyclic maze with irreversible first-traversal same-letter commitments. A separate robotic observation model supplies only the door count and local labels and states. The robot has perfect recall, unrestricted inference, and a bifurcation clock. We establish a conditional polynomial-time evidence-sufficiency test under $P=NP$, without assuming that every failed attempt reveals a new constraint. Information acquisition remains a separate open issue.
+We additionally construct the exact optimal indexed belief-state policy and prove unconditional exponential terminal-only Hidden SAT query complexity, distinguishing this from the original physical interface and unrestricted explicit computation.
 \end{abstract}
 \section{Model}
 A finite directed acyclic graph has multiple selectable entrance ports, designated exit $t$, recognizable failure endpoints, and total incident degree at most three. Forward arrows enforce direction. Bypass corridors may reconnect downstream; genuine directed cycles are excluded from this theorem. Tunnels may cross at different depths without creating adjacency. Every bifurcation has exactly one gated outgoing edge and one ordinary outgoing edge. Every merge has two incoming edges and one ordinary outgoing edge. Edges are ordinary corridors or doors. Each door $d$ has an initially open bit, a visible letter $\lambda(d)$, and a fixed operation $u(d)\in\{+,-\}$. Letters are extensible identifiers, not a fixed 26-symbol alphabet. An open door may be crossed forward. Each letter group has a commitment flag initially unset. On its first crossing, the group is committed to open (for $+$) or closed (for $-$), and all other doors of that letter are set accordingly. On subsequent crossings the operation is ignored: no other door changes state. The crossed door closes behind the robot in either case and is never reopened during that attempt. Configuration locking is distinct from physical locking: an untraversed door committed open remains traversable. Ordinary corridors are always traversable. Every door edge leaves a junction with exactly one incoming edge and exactly two outgoing edges, one gated and one ordinary. Every nonterminal has at least one ordinary outgoing edge. Terminals are recognizable success or failure endpoints; only $t$ is success. No coordinates are required. A restart restores the initial configuration, clears every commitment flag and preserves robot memory. The robot knows the total door count and observes only local labels and current states, including closed doors; operation signs are initially hidden. The maze is fixed before play. No map, coordinates, or remote observations are supplied. In particular, crossing a door produces no notification of the existence, number, location, operation signs, clause membership, or states of other doors bearing its letter. Remote configuration changes and commitment flags are not directly observable. The robot may infer conditional consequences from its history and the known transition rule, but learns the local letter and current state of a remote door only upon encountering it. The robot may restart at any time, retains perfect recall of all actions and observations, and may use arbitrary logical inference. Its physical clock charges one unit per bifurcating Y encountered, even if the door is locked and the bypass forced. Merges, corridor and tunnel distance, port selection and (by convention) resets are free. Internal computation, observation encoding and memory operations are separate algorithmic resources. It must halt with a correct SAT or UNSAT decision. A failed attempt need not reveal any new constraint.
@@ -358,6 +359,70 @@ Unrestricted superpolynomial lower bound on same interface & Open\\ \hline
 \end{tabular}
 \end{center}
 The missing lemma is precisely the unrestricted lower bound. This manuscript proves the preceding components and the conditional implication, not the missing lemma. Accordingly it is a comprehensive separation attempt and not a resolution of the P versus NP problem.
+
+
+\section{Constructive optimal indexed exploration}
+Fix a finite public class of admissible descriptions of length at most $N$, with known door count $D$. A belief state $B$ consists of pairs of candidate descriptions and their current physical configurations, including position and commitment flags. All candidates are fixed before play. The black-box indexing oracle may compute arbitrary functions of the public class and observed history, but has no access to the actual hidden description. It may perform exact SAT, counting, symbolic compression and policy optimization at zero charged cost. The clock $J$ counts traversed bifurcations only. Reset restores initial physical state but preserves history and clock.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=9mm,every node/.style={draw,rounded corners,align=center,font=\small}]
+\node (h) {Observed history $H$};
+\node[below=of h] (b) {Indexed belief $B(H)$};
+\node[below=of b] (v) {Optimal terminating policy};
+\node[below=of v] (a) {Physical action: cost $0$ or $1$};
+\node[below=of a] (o) {Local observation};
+\node[right=of b] (d) {All candidates agree?\\Return SAT or UNSAT};
+\draw[->] (h)--(b);\draw[->] (b)--(v);\draw[->] (v)--(a);\draw[->] (a)--(o);
+\draw[->] (b)--(d);\draw[->] (o.west)--++(-1,0)|-(h.west);
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}[Exact constructive minimax algorithm]
+For every finite admissible class and finite physical state space, the optimal worst-case bifurcation cost of a terminating zero-error strategy is computed by the following winning-set construction. If no such strategy exists its value is infinity.
+\end{theorem}
+\begin{proof}
+For integer budget $j\ge0$, let $W_{j,0}$ contain exactly decisive beliefs (all candidates agree on reachability). Set $W_{j,h+1}$ equal to $W_{j,h}$ together with all beliefs admitting a common legal action $a$ of cost $c(a)\le j$ for which every possible observation successor belongs to $W_{j-c(a),h}$. Negative budgets have empty winning sets. By induction on $h$, membership is equivalent to a strategy that terminates within $h$ actions and budget $j$. For fixed $j$, iterate simultaneously over budgets $0,\ldots,j$ until stabilization; finiteness guarantees termination. Every terminating deterministic strategy on a finite candidate class has a finite maximum action horizon. Thus the least winning budget is the exact optimum. To detect impossibility first compute the unbudgeted winning set by the same finite attractor iteration ignoring costs. If the initial belief is outside it, return infinity; otherwise enumerate budgets until a winning budget is found. Execute a witnessing action decreasing the remaining horizon, update the belief by replay, and repeat. This prevents zero-cost reset loops. Uniform tie-breaking is permitted among actions satisfying both the budget and decreasing-horizon conditions. No computational complexity assumption is used.
+\end{proof}
+
+Equivalently, for finite optimal values the Bellman equation is
+\[
+ V(B)=\min_a\{c(a)+\max_o V(B_{a,o})\},
+\]
+with decisive value zero; the winning-set construction selects the terminating solution rather than spurious zero-cost fixed points.
+
+\begin{theorem}[Exact binary-feedback lower bound]
+Let $Q=2^n$. In the terminal-only Hidden SAT interface, the public family contains a zero function and every singleton indicator $f_h(x)=\mathbf1[x=h]$. Each complete query costs exactly $n$ bifurcations and partial queries reveal nothing. The optimal worst-case clock is $nQ$; on a uniformly chosen singleton the minimum expected clock is $n(Q+1)/2$. Both hold with unlimited inference and perfect recall.
+\end{theorem}
+\begin{proof}
+After $r$ distinct negative queries, the zero function and all $Q-r$ unqueried singleton functions remain consistent. Correctness forbids stopping while both types remain. On the zero function all $Q$ queries are necessary. On a uniform singleton, fix the random tape and consider the order of distinct queries along the all-negative transcript. The successful index is uniform in that order, so its expected rank is $(Q+1)/2$. Repeats and partial queries cannot improve the bound. Nonrepeating enumeration attains both bounds. The argument also applies to zero-error randomized policies by conditioning on tapes correct for the finite family.
+\end{proof}
+The exact recurrence is $V(m)=n+V(m-1)$, $V(0)=0$, for $m$ untested alternatives. Uniform selection of an untested complete assignment does not imply that every individual conditional binary choice is fair after prior failures; fairness is appropriate only for genuinely symmetric alternatives.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,level distance=12mm,level 1/.style={sibling distance=55mm},level 2/.style={sibling distance=27mm},level 3/.style={sibling distance=13mm}]
+\node {start} child {node {0} child {node {00} child {node {000}} child {node {001}}} child {node {01} child {node {010}} child {node {011}}}} child {node {1} child {node {10} child {node {100}} child {node {101}}} child {node {11} child {node {110}} child {node {111}}}};
+\end{tikzpicture}
+
+Eight mutually exclusive queries; a negative terminal reply excludes only its own singleton alternative.
+\end{center}
+
+The hidden functions have compact CNF descriptions: a singleton is the conjunction of $n$ unit literals; add a duplicate unit to make $n+1$ clauses. The zero function uses contradictory units and duplicate units to reach the same clause count. This establishes a compact hidden-formula query lower bound, not a faithful compact realization by the original visible-letter maze rules. The routed physical family above is a separate faithful construction with near-quadratic clock in its explicit size.
+
+\section{Feedback hierarchy and unconditional acquisition algorithms}
+For known $n,q$, stable violated-clause indices yield the relaxed-literal algorithm described above, with at most $2nq+1$ queries. Full violated-clause disclosure yields at most $q+1$ queries. These query bounds are unconditional with free inference.
+
+For violation-count feedback and fixed maximum width $k$, let $Z(x)$ count false clauses. Each non-tautological clause contributes a product of at most $k$ factors $x_i$ or $1-x_i$, after duplicate literals are removed. Thus $Z$ is multilinear of degree at most $k$. Query every indicator vector $\mathbf1_T$ with $|T|\le k$. The coefficient of monomial $S$ is
+\[
+ a_S=\sum_{T\subseteq S}(-1)^{|S|-|T|}Z(\mathbf1_T).
+\]
+This reconstructs the function in $\sum_{j=0}^k\binom nj$ queries, polynomial for fixed $k$. The oracle then decides whether its minimum on the Boolean cube is zero. Under $P=NP$, reconstruction and the final existential decision have polynomial computational cost for fixed $k$. These upper bounds require the stated feedback and arbitrary assignment access; they are not automatic properties of physical mazes.
+
+\section{Bifurcation exponent and final scope}
+For a family of encoded size $N$, define the optimal clock exponent as $\limsup \log(1+J^*(N))/\log N$, along its unbounded size sequence. The binary-feedback family has infinite exponent because its hidden CNF descriptions have length $O(n\log n)$ and its query clock is $n2^n$. The faithful routed physical family has exponent at least two under the standard encoding. No assumption of $P=NP$, nor any hypothetical SAT exponent, is needed for either lower bound.
+
+Any implementation required to acquire the same observations by traversing the same bifurcations has total charged time at least $J$. This is an unconditional computational-time lower bound for the interactive interface. It does not constrain an explicit-input decider that can inspect the hidden formula directly. In fact the singleton/zero family is easy with explicit input, so it is a counterexample to a general resource-preserving transfer from explicit decision to hidden exploration. NP-completeness of explicit maze reachability does not remove this distinction.
+
+The constructive achievement is an exact optimal algorithm and an exponential hidden-query lower bound, together with a faithful physical acquisition lower bound. A compact terminal-only realization under the original door rules and an unrestricted explicit-input lower bound remain open. No proof of $P\ne NP$ is claimed.
 
 \begin{thebibliography}{9}
 \bibitem{irs} D. Itsykson, A. Riazanov, P. Smirnov, Tight Bounds for Tseitin Formulas, SAT 2022, doi:10.4230/LIPIcs.SAT.2022.6.
