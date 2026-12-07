@@ -103,6 +103,67 @@ Existence of a consistent SAT maze is in NP: guess a candidate description and a
 The physical clock counts bifurcations only. Total algorithmic cost additionally accounts for computation, memory, observation and the implementation of free physical operations. The preceding theorem bounds inference on a supplied history, not the time required to obtain a decisive history. A polynomial number of observations does not follow from perfect recall or from $P=NP$. A minimum decisive history for a particular maze is also distinct from the cost of discovering it using a uniform strategy without foreknowledge.
 
 The explicit reachability theorem remains valid regardless of the robot's observation policy. The reduction is a faithful static 3-CNF implementation with irreversible complementary commitments, rather than a dynamic reassignment system. The existence of exponentially many assignments does not imply exponentially many necessary experiments. The online problem is an interactive access model, not automatically a standard NP-complete language. Earlier blind-search bounds cannot be imported without proving indistinguishability under the new visible labels. A separation would require a conditional polynomial total-clock upper bound and an unconditional superpolynomial lower bound for the same admissible family, observation interface and cost model. Neither the evidence-sufficiency theorem nor the explicit NP-completeness proof supplies that lower bound. No separation of P from NP is claimed.
+
+\section{Polarity-overlap coverage framework}
+The main lower-bound research family consists of faithful static CNF mazes, not hidden connectivity puzzles. The reduction extends to clauses of fixed width $k\ge3$ by chaining $k$ literal-test splits with binary merges. The original four-control construction uses $D=4v+kq+1$ doors. A compact variant uses two initially open controls $P_i^+,N_i^-$ per variable: the false branch bypasses both, leaving positive literal doors initially closed and negative literal doors initially open; the true branch crosses both, and bypassing the second control leads to failure. All verification doors have opening operations, so an uncommitted negative group first crossed under a false assignment commits open without changing its other literal bits. Positive groups under false assignments remain closed. Thus the compact variant faithfully implements CNF with $D=2v+kq+1$; the original theorem and its four-control construction remain unchanged.
+
+For a clause $C_i$ on $k$ distinct variables, define the excluded Boolean subcube
+\[
+ B_i=\{x\in\{0,1\}^v:C_i(x)=0\}.
+\]
+Each has cardinality $2^{v-k}$, and reachability is equivalent to incomplete coverage:
+\[
+ M_F\text{ is UNSAT}\iff \bigcup_{i=1}^q B_i=\{0,1\}^v.
+\]
+For two clauses sharing $s$ variables, their excluded subcubes are disjoint if at least one shared literal has opposite polarity. Otherwise their intersection has cardinality $2^{v-2k+s}$. This uses literal polarity, not the operation sign of a physical control door.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+\foreach \x/\lab in {0/Disjoint,4/Compatible overlap,8/Independent supports}{
+\draw (\x,0) rectangle ++(3,2);
+\node[align=center] at (\x+1.5,-.35) {\lab};}
+\fill[blue,opacity=.35] (.2,.3) rectangle (1.3,1.7);
+\fill[orange,opacity=.45] (1.7,.3) rectangle (2.8,1.7);
+\fill[blue,opacity=.35] (4.2,.3) rectangle (6,1.7);
+\fill[orange,opacity=.45] (5.2,.6) rectangle (6.8,1.9);
+\fill[blue,opacity=.35] (8.2,0) rectangle (9.5,2);
+\fill[orange,opacity=.45] (8,0.8) rectangle (11,1.6);
+\end{tikzpicture}
+
+Schematic subcube intersections; areas are not to scale.
+\end{center}
+
+Let $Z(x)=\sum_i\mathbf1[x\in B_i]$ for uniform $x$, and $p=2^{-k}$. Then
+\[
+ \mathbb E Z=qp,\qquad
+ \operatorname{Var}(Z)=qp(1-p)+2\sum_{i<j}
+ (\Pr[B_i\cap B_j]-p^2).
+\]
+Compatible sharing contributes covariance $p^2(2^s-1)$; opposite polarity contributes $-p^2$; disjoint variable supports contribute zero. The occurrence statistic $\Gamma=\sum_a p_a n_a$, where $p_a,n_a$ count positive and negative occurrences of variable $a$, does not determine these pairwise statistics, since multiple conflicts can occur in one clause pair.
+
+Define a conflict graph $G$ on clauses, joining two whenever their excluded subcubes are disjoint. A nonempty collection $I$ has common intersection exactly when it is independent in $G$: pairwise consistency of partial Boolean assignments implies joint consistency. With $U(I)$ the union of their variable supports, inclusion-exclusion yields
+\[
+ \left|\bigcup_i B_i\right|=
+ \sum_{\substack{\varnothing\ne I\subseteq[q]\\I\text{ independent in }G}}
+ (-1)^{|I|+1}2^{v-|U(I)|}.
+\]
+If $r=\alpha(G)$, all terms above order $r$ vanish, giving an exact algorithm in $O^*(\sum_{j=1}^{r}\binom qj)$ time (polynomial factors suppressed). One may enumerate compatible subsets recursively without knowing $r$ in advance. However $r=\max_x Z(x)\ge q/2^k$, so fixed-width formulas with growing $q$ cannot universally have bounded intersection order. Pairwise disjoint equal-width subcubes are an easy special case: full coverage holds exactly when $q=2^k$. Unipolar formulas are also easy, by assigning every variable its common satisfying polarity. Neither maximal conflict nor maximal compatibility alone establishes hardness.
+
+\subsection{Matched SAT and UNSAT alternatives}
+A minimally UNSAT formula $F$ becomes SAT upon removal of any clause $C_i$. Replace $C_i$ by a duplicate of another clause $C_j$ ($j\ne i$), producing a SAT alternative $F_i$. Clause count, width, door count and serial gadget architecture are preserved; occurrence and polarity counts need not be preserved. These alternatives are admissible when duplicate clauses are allowed. Fix the original UNSAT maze before play. For a reset-delimited experiment $e$ (including partial attempts), let $d(e)$ count alternatives whose observations differ when the recorded actions are replayed. If $b=\max_e d(e)$, every zero-error correct robot must perform at least $\lceil q/b\rceil$ experiments on the original maze, provided $b>0$. Indeed every alternative must be excluded by some experiment, and the union of excluded alternatives has size at most the sum of the individual capacities. This argument applies pathwise to terminating zero-error randomized policies, up to probability-zero exceptional runs. A physical-clock lower bound requires an additional lower bound on the cost of informative experiments. No constant bound on $b$ is asserted: visible labels along successful prefixes can distinguish many alternatives.
+
+\subsection{Higher-order statistics and design criteria}
+The factorial moments obey
+\[
+ \mathbb E\binom Zj=\sum_{|I|=j}\Pr\left[\bigcap_{i\in I}B_i\right],
+ \qquad
+ \Pr[Z=0]=\sum_{j=0}^q(-1)^j\mathbb E\binom Zj.
+\]
+Seek SAT/UNSAT pairs matching low-order moments, occurrence distributions and polarity statistics while differing in $\Pr[Z=0]$. Such pairs would defeat inference restricted to the matched statistics, not arbitrary algorithms. Candidate families should have genuine mixed-polarity clauses, approximately regular occurrence counts, large logical treewidth, substantial minimally UNSAT cores and nontrivial higher-order intersections. Suggested widths are 3 and 10, with increasing variable counts (40, 80, 160 and beyond). Measure physical clock, internal time, peak space, cumulative memory, core size, coverage moments and distinguishability capacity separately. No empirical measurements or existence theorem for moment-matched hard families are claimed here.
+
+\subsection{Implications for complexity}
+For the recognizable serial architecture, if the robot can implement any chosen assignment and identify all literals of a violated clause, choosing a model of the learned clauses yields at most $q+1$ attempts: each failure adds a previously unknown clause. Thus $J\le D(q+1)$ even with free unrestricted inference. Under $P=NP$ the model selection and inconsistency tests are polynomial as well. This is a conditional-interface result, not a universal acquisition bound for unknown geometry. Exact coverage counting is equivalent to counting satisfying assignments by subtraction from $2^v$; polynomial decision under $P=NP$ does not presently imply polynomial exact counting. The proposed coverage framework guides hard-instance construction but supplies no unrestricted superpolynomial lower bound. Any separation must charge all computational resources and compare identical access models.
+
 \begin{thebibliography}{9}
 \bibitem{cook} S. A. Cook, The complexity of theorem-proving procedures, STOC, 1971, pp. 151--158.
 \bibitem{karp} R. M. Karp, Reducibility among combinatorial problems, in Complexity of Computer Computations, 1972, pp. 85--103.
