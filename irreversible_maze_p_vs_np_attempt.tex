@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,graphicx,tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \newtheorem{theorem}{Theorem}
-\title{An Attempted P versus NP Separation via Irreversible SAT Mazes}
+\title{Lower Bounds for Irreversible SAT Mazes: Analytical Decision-Tree Unfolding}
 \author{Research note}
 \date{December 6, 2026}
 \begin{document}
@@ -79,6 +79,63 @@ Every satisfying assignment yields a successful route by selecting its variable 
 
 The construction uses exactly $4v+3q+1$ doors and $O(v+q)$ vertices and edges. Labels require logarithmically many bits. Every bifurcation has one incoming edge, one gated outgoing edge and one ordinary outgoing edge. Every other nonterminal has an ordinary outgoing edge. All merges have at most two incoming edges and one outgoing edge. Each gadget is planar and acyclic, and serial connectors are bridges. The physical treewidth is bounded by a constant because each gadget has bounded size. The reduction is polynomial.
 \end{proof}
+
+
+\section{Guarded mutually exclusive pathways}
+A spatial loopback leads to a distinct downstream vertex; it is not a directed cycle. A geometric crossing is not a merge. A section is passed only upon reaching its designated continuation, not upon crossing an individual open door.
+
+The canonical four-control assignment prefix establishes $(c_{P_i},c_{N_i})=(x_i,1-x_i)$ for every variable before verification. A merge never resets commitments. Different variables are not intrinsically exclusive: their mutual exclusions must be implemented by logical guards. An ordinary bypass imposes no negated literal unless a mandatory complementary gate is added, with its bypass leading to failure.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small},b/.style={draw,rounded corners,align=center}]
+\node[b] (s) at (0,0) {Assignment};
+\node[b,blue] (p) at (-3,-1.5) {$P_i^+,N_i^-$\\$(1,0)$};
+\node[b,orange] (n) at (3,-1.5) {$P_i^-,N_i^+$\\$(0,1)$};
+\node[b] (m) at (0,-3) {Merge: retain commitments};
+\node[b] (v) at (0,-4.5) {Guarded verification};
+\draw[->] (s)--(p);\draw[->] (s)--(n);
+\draw[->] (p)--(m);\draw[->] (n)--(m);\draw[->] (m)--(v);
+\end{tikzpicture}
+\end{center}
+The diagram summarizes the canonical assignment gadget; mandatory failure bypasses are shown in the earlier detailed diagram.
+
+\begin{theorem}[Guarded pathway consistency]
+In a verification DAG following the complete canonical assignment prefix, label gated edges by their literals and ordinary edges by $\top$. A directed path $p$ is traversable under $x$ exactly when $x\models\bigwedge_{e\in p}\ell_e$.
+\end{theorem}
+\begin{proof}
+All groups are committed. Every unvisited literal door has the bit of its literal under $x$, and subsequent crossings do not alter other doors. Acyclicity prevents revisiting a crossed door. Induction along the path proves the claim. In particular, a path containing complementary literals is impossible.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (s) at (0,0) {$s$};\node (a) at (2,1) {$a$};\node (b) at (2,-1) {$b$};
+\node (m) at (4,0) {$m$};\node (g) at (6,0) {$g$};
+\node (t) at (8,1) {$t$};\node[red] (f) at (8,-1) {$F$};
+\draw[->,blue,thick] (s)--node[above]{$A$}(a);
+\draw[->] (s)--(b);\draw[->] (a)--(m);\draw[->] (b)--(m);\draw[->] (m)--(g);
+\draw[->,orange,thick] (g)--node[above]{$\neg A$}(t);\draw[->] (g)--(f);
+\node[align=center] at (4,-2) {Crossing $A$ cannot enable $\neg A$.\\A merge preserves the assignment.};
+\end{tikzpicture}
+\end{center}
+
+A merge can introduce unintended concatenated paths even with fixed commitments. For example, the intended condition $(A\land B)\lor(\neg A\land C)$ is not equivalent to $(A\lor\neg A)\land(B\lor C)$. Keep the two interiors separate, or re-test the branch selector before its continuation. The following diagram is a logical schematic; each mandatory gate has a failure bypass and each alternative split is implemented by the binary test construction above.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\node (s) at (0,0) {$s$};\node (a) at (-2,-1.5) {$A$};\node (n) at (2,-1.5) {$\neg A$};
+\node (b) at (-2,-3) {$B$};\node (c) at (2,-3) {$C$};\node (t) at (0,-4.5) {$t$};
+\draw[->,blue] (s)--(a);\draw[->,blue] (a)--(b);\draw[->,blue] (b)--(t);
+\draw[->,orange] (s)--(n);\draw[->,orange] (n)--(c);\draw[->,orange] (c)--(t);
+\draw[red,dashed] (a)--(c);\draw[red,dashed] (n)--(b);
+\node[fill=white,text=red] at (0,-2.25) {$\times$};
+\node at (0,-5.2) {Dashed crossovers are absent, not corridors.};
+\end{tikzpicture}
+\end{center}
+
+For a section from $s$ to $t$, the exact condition is $\bigvee_{p:s\leadsto t}\bigwedge_{e\in p}\ell_e$. A linear-size Boolean circuit represents this without path enumeration: set $R(t)=1$, other terminal values to zero, and compute $R(u)=\bigvee_{(u,w)\in E}(\ell_{uw}\land R(w))$ in reverse topological order, treating $t$ as a terminal boundary. This condition need not be a single clause. Tseitin gate encoding gives an equisatisfiable CNF with auxiliary variables.
+
+For serial sections with explicit path alternatives, select one internally consistent conjunction per section. Pairwise compatibility (absence of opposite literals) is necessary and sufficient for joint consistency, yielding a multipartite clique formulation. Two alternatives per section admit a 2-SAT encoding of forbidden pairs; arbitrary numbers do not guarantee tractability. This formulation assumes fixed commitments and serial section boundaries, not arbitrary dynamic routes.
+
+The robot receives no automatic clause boundaries, complementary-group map or remote feedback. The compact two-control variant remains a restricted construction, not the canonical fully committed verification prefix. The explicit NP-completeness proof is preserved; no unrestricted separation or polynomial SAT algorithm is established.
 
 \section{Forward progress and observation}
 For a successful route the physical clock is $J=1+\sum_i(2+\mathbf1[x_i=0])+\sum_j r_j$, where $r_j\in\{1,2,3\}$ is the chosen literal position. Hence $1+2v+q\le J\le1+3v+3q$. Each attempt in a general DAG costs at most the number of doors. Port count and free geometry must be bounded separately for algorithmic complexity. Every maximal legal forward route reaches either the designated exit or a recognizable failure sink. No closed door traps the robot. A failure sink permits a reset. Requiring every route to reach the designated exit would trivialize reachability. The robot may learn from closed doors without immediately restarting. Door count alone does not bound arbitrary doorless geometry. Exhaustive exploration of the finite unfolded path tree terminates with locally enumerable branching and recognizable terminals; a polynomial bound on geometry is additionally needed for polynomial-size candidate descriptions.
@@ -180,50 +237,84 @@ Seek SAT/UNSAT pairs matching low-order moments, occurrence distributions and po
 For the recognizable serial architecture, if the robot can implement any chosen assignment and identify all literals of a violated clause (including their logical polarity and clause membership), choosing a model of the learned clauses yields at most $q+1$ attempts: each failure adds a previously unknown clause. Thus $J\le D(q+1)$ even with free unrestricted inference. Under $P=NP$ the model selection and inconsistency tests are polynomial as well. This is a conditional-interface result, not a universal acquisition bound for unknown geometry. Neither the no-remote-feedback axiom nor visible letters alone supplies clause boundaries, complementary-group identities or the ability to implement arbitrary assignments. Early failures can conceal downstream incidence information. A lower-bound construction must compare complete local observation transcripts, not merely the physical commitment states. Exact coverage counting is equivalent to counting satisfying assignments by subtraction from $2^v$; polynomial decision under $P=NP$ does not presently imply polynomial exact counting. The proposed coverage framework guides hard-instance construction but supplies no unrestricted superpolynomial lower bound. Any separation must charge all computational resources and compare identical access models.
 
 
-\section{Separation attempt: rigorous bounds and the remaining obligation}
-\begin{theorem}[Quadratic acquisition bound in a genuine CNF family]
-For each $k\ge3$, there is a family of irreversible mazes implementing width-$k$ CNF with $D=\Theta(k2^k)$ doors, on which every zero-error robot has worst-case physical clock $\Omega(D^2/\log D)$.
-\end{theorem}
-\begin{proof}
-For each $h\in\{0,1\}^k$ let $C_h$ be the clause falsified only by $h$. The base formula contains all $Q=2^k$ clauses. Alternative $h$ replaces $C_h$ with $C_{h'}$ for a fixed choice $h'\ne h$. The alternative has exactly one satisfying assignment $h$. Use the original four-control assignment gadgets so both complementary groups are committed before verification. A binary routing tree tests each variable using a positive gated branch and a bypass to a negative gated branch; bypassing both leads to failure. Only the branch matching the assignment can advance. At leaf $x$, test the $k$ literals of the clause at that leaf. For the base and all alternatives, every clause other than the leaf's original clause is satisfied by $x$, except possibly the replaced clause, which is satisfied whenever it is replaced. Thus reachability agrees with the stated CNF on every assignment. The tree uses $2(Q-1)$ doors, the leaves $kQ$, the controls $4k$, and the entrance trap one. Add $L=(k+2)Q$ fresh-letter trap splits in a common prefix; each gated branch ends in failure. Total $D=2(k+2)Q+4k-1$. All leaf doors use already committed groups, so modifying their labels cannot alter any upstream observation or update. The graph is a DAG of subcubic gadgets, with a binary merge network collecting successful leaf exits. On the base maze, any unvisited leaf remains consistent with its SAT alternative, since remote updates provide no feedback. Each attempt visits at most one leaf, and reaching any leaf costs at least $L$. Hence $J\ge LQ=(k+2)4^k=\Omega(D^2/\log D)$. The argument holds for zero-error randomized policies almost surely. It does not imply exponential cost in encoded input size.
-\end{proof}
-
-\begin{theorem}[Moment-order obstruction]
-For connected simple cubic graphs with $m$ vertices, there are width-three CNF SAT and UNSAT mazes of equal size $D=18m+1$ in the original reduction, with identical positive and negative occurrence counts and identical violation moments of every order less than $m$.
-\end{theorem}
-\begin{proof}
-Assign one variable per edge and impose a parity equation at each vertex, encoding it by four clauses forbidding the four wrong local assignments. There are $3m/2$ variables and $4m$ clauses. Each edge variable occurs four times positively and four times negatively. The incidence matrix over $\mathbb F_2$ has image the even-parity subspace, since the graph is connected. Choose charge vectors of even and odd total parity. Under uniform edge assignments the violation vector is uniform on the respective parity coset; each violated vertex contributes exactly one violated clause. Every proper subset of violation bits is uniform in both cosets. Expanding the $r$th power of their sum proves equality of moments for $r<m$. The probability of zero violations is $2^{1-m}$ in the even case and zero in the odd case. Thus moment-only inference needs order at least $m=\Omega(D)$. Enumerating all clause subsets of size $m$ takes exponential time, but this is not necessary for arbitrary algorithms: the charge parity decides these formulas directly.
-\end{proof}
-
-\section{Ideal strategy and resource equivalence}
-For a known finite hypothesis class, maintain the consistent candidates with their individual positions, door bits and commitments. The terminating minimax physical policy has value
-\[
- V(B)=\min_a\left(c(a)+\max_o V(B_{a,o})\right),
-\]
-with zero terminal value for unanimous reachability status. Zero-cost cycles are excluded by requiring termination; finite-horizon winning-set iteration gives the least winning budget. This is a specification, not an efficient implementation. Random tie-breaking among equally preferred actions is permitted, but does not guarantee uniform sampling of satisfying assignments or polynomial computation.
-
-For the recognizable serial CNF subclass, assume the robot can implement arbitrary assignments and recover a complete violated clause on each failed verification attempt. Maintain learned clauses $K$, solve $K$ for a model or declare UNSAT, and test the model. Every failure adds a new clause, hence $J\le D(q+1)$. This bound holds with free inference in either universe. If $P=NP$, model extraction by self-reduction and bookkeeping are polynomial. Conversely, a uniform deterministic polynomial total-cost robot on this subclass yields a polynomial SAT algorithm by explicit simulation of the reduction and observations. Therefore, under these stated interface promises,
-\[
- P=NP\iff \exists\text{ uniform deterministic polynomial-total-cost robot}.
-\]
-Charge internal computation, observation processing and simulation overhead, not just junctions. A zero-error randomized expected-polynomial solver would instead imply $NP\subseteq ZPP$, not immediately $P=NP$.
+\section{Analytical unfolding and lower bounds}
+Let $n$ be the number of independent Boolean assignment decisions. The analytical tree is the full binary prefix tree of depth $n$, not a physical graph or an input encoding. Its vertices are decision histories, even when physical routes merge. Forced bypasses and repeated tests are not independent Boolean decisions. The canonical assignment prefix uses $4n$ doors, and the serial width-$k$ verification uses $kq$ doors plus one entrance trap. Write $D=4n+kq+1$ and $N$ for the explicit bit length. For fixed width and $q=O(n)$, $D=\Theta(n)$ and $N=O(n\log n)$.
 
 \begin{center}
-\begin{tikzpicture}[>=Stealth,node distance=8mm,every node/.style={font=\small},b/.style={draw,rounded corners,align=center}]
-\node[b] (p) {$P=NP$};
-\node[b,below=of p] (u) {Polynomial total cost\\recognizable serial interface};
-\node[b,below=of u] (l) {Missing: unrestricted superpolynomial\\lower bound for this same interface};
-\node[b,below=of l] (c) {Conditional contradiction only};
-\draw[->] (p)--(u);\draw[->,dashed] (u)--(l);\draw[->,dashed] (l)--(c);
+\begin{tikzpicture}[>=Stealth,scale=.8,every node/.style={font=\small}]
+\foreach \i in {0,1,2}{
+\draw[->] (0,-2*\i)--(-1,-2*\i-1)--(0,-2*\i-2);
+\draw[->] (0,-2*\i)--(1,-2*\i-1)--(0,-2*\i-2);}
+\node at (0,0.6) {Physical DAG};
+\begin{scope}[xshift=7cm]
+\foreach \d in {0,1,2}{
+\pgfmathtruncatemacro{\last}{2^\d-1}
+\foreach \j in {0,...,\last}{
+\pgfmathsetmacro{\xx}{6*(\j+.5)/2^\d-3}
+\pgfmathsetmacro{\xl}{6*(2*\j+.5)/2^(\d+1)-3}
+\pgfmathsetmacro{\xr}{6*(2*\j+1.5)/2^(\d+1)-3}
+\draw[->] (\xx,-2*\d)--(\xl,-2*\d-2);
+\draw[->] (\xx,-2*\d)--(\xr,-2*\d-2);}}
+\node at (0,.6) {Analytical tree};
+\end{scope}
 \end{tikzpicture}
 \end{center}
 
-\section{Proof audit and conclusion}
-The near-quadratic physical bound concerns assignment-routed formulas, not the recognizable serial interface. It is polynomial and therefore compatible with either universe. The moment-order theorem concerns a restricted inference statistic; parity gives an efficient unrestricted counteralgorithm. Neither establishes a lower bound against all uniform algorithms. The no-remote-feedback rule does not imply that a polynomial-time explicit SAT solver can acquire hidden incidence information in polynomial physical time. Conversely, an exponential acquisition lower bound in the general hidden maze would not contradict $P=NP$ without a resource-preserving conditional acquisition theorem. Exact counting and exact uniform sampling are not supplied merely by PH collapse.
+\begin{theorem}[Exact unfolding]
+There are $2^d$ histories at depth $d$, $2^n$ leaves and $2^{n+1}-1$ vertices. Distinct histories at the same depth impose mutually exclusive conjunctions. Explicitly listing all leaf assignments costs $\Omega(n2^n)$ bits; listing all unordered conflict edges between them requires $\binom{2^n}{2}$ records.
+\end{theorem}
+\begin{proof}
+Each independent decision doubles the number of prefixes. Distinct prefixes disagree at some coordinate, hence their conjunctions cannot both hold. The counts follow by summing a geometric series and counting pairs. The bit bound assumes explicit $n$-bit assignment records, not a symbolic encoding.
+\end{proof}
 
-The missing separation lemma is an unconditional superpolynomial worst-case total-cost lower bound for the recognizable serial subclass, or an equivalent unrestricted SAT lower bound. Proving it would close the contradiction above. No such lemma is established here; asserting it would assume the desired separation. The manuscript is an attempted proof with an explicit open obligation, not a completed proof of either $P=NP$ or $P\ne NP$.
+\begin{theorem}[Exact fixed-order fragmentation]
+For a non-tautological clause on $k$ distinct variables, whose last variable in a fixed decision order is at depth $d$, its falsifying region has exactly $2^{d-k}$ maximal rooted subtrees, each with $2^{n-d}$ leaves. Any exact cover of that region by rooted subtrees requires at least $2^{d-k}$ terms.
+\end{theorem}
+\begin{proof}
+At depth $d$ the $k$ clause coordinates must equal their unique falsifying values, while the other $d-k$ coordinates are free. Each such prefix gives a full excluded subtree. No ancestor is entirely excluded because it has not fixed the last clause variable. These maximal subtrees partition the region; every rooted subtree contained in the region lies within one of them. This proves minimality.
+\end{proof}
+For any fixed global order, a width-$k$ formula using every variable has some clause containing the last variable, so representing each individual exclusion by explicit rooted subtrees requires at least $2^{n-k}$ terms for that clause. This is not a bound on the union of exclusions, adaptive orders, or arbitrary symbolic algorithms.
+
+\begin{theorem}[Explicit traversal and cumulative memory]
+An exhaustive traversal visiting each analytical vertex once takes $\Omega(2^n)$ vertex operations. If the full prefix is stored in an explicit bit stack at each visit, the cumulative stack occupancy is exactly
+\[
+ \sum_{d=0}^n d2^d=(n-1)2^{n+1}+2.
+\]
+\end{theorem}
+\begin{proof}
+Count visits at each depth and differentiate the finite geometric sum, or use induction. Peak prefix occupancy is $n$ bits; auxiliary implementation costs are separate. This accounting charges one snapshot per visited vertex and does not claim that every algorithm visits those vertices or stores a full stack.
+\end{proof}
+
+\begin{theorem}[Order-independent subcube representation obstruction]
+There are width-three formulas with $n=3m$ variables and $q=4m$ clauses for which any exact union of ordinary Boolean subcubes representing the satisfying assignments requires $4^m$ terms.
+\end{theorem}
+\begin{proof}
+Use $m$ disjoint three-variable even parity equations, each encoded by four clauses excluding its odd assignments. Each block has four solutions. Flipping any one coordinate of a solution violates its block, so every subcube contained in the solution set is a singleton. There are $4^m$ solutions. Gaussian elimination nevertheless solves this family in polynomial time.
+\end{proof}
+
+\section{Physical acquisition bound}
+\begin{theorem}
+There is a genuine width-$k$ CNF maze family with $D=\Theta(k2^k)$ doors requiring $\Omega(D^2/\log D)$ physical clock on an UNSAT member for every zero-error robot.
+\end{theorem}
+\begin{proof}
+Let $Q=2^k$ and $C_h$ be the clause falsified only by assignment $h$. The base formula contains all $Q$ clauses. Alternative $h$ replaces $C_h$ by $C_{h'}$ with $h'\ne h$, making $h$ its unique solution. After the canonical four-control prefix, a binary routing tree tests positive and negative literals at successive levels (each node uses two gated splits with ordinary bypasses, the second bypass failing). Only the assignment-consistent leaf can be reached. At leaf $x$, test its clause. For every family member this is equivalent to checking the full formula: all original clauses other than $C_x$ are satisfied by $x$, and if a different clause was replaced, $C_x$ still fails. All verification groups are already committed. Merge successful leaf routes using binary merges. Prepend $L=(k+2)Q$ fresh-letter trap splits with gated failure branches. The total door count including the original entrance trap is $D=2(k+2)Q+4k-1$. On the base maze an unvisited leaf is indistinguishable from its SAT alternative: only that leaf's labels differ, and no remote feedback is available. Every correct terminating zero-error robot must visit every leaf, at most one per attempt, each costing at least $L$. Thus $J\ge LQ=\Omega(D^2/\log D)$. The argument holds almost surely for randomized zero-error policies by fixing random tapes outside the finite union of exceptional sets.
+\end{proof}
+For a uniformly chosen SAT alternative, the expected number of leaf inspections before first distinguishing it is at least $(Q+1)/2$ if the robot must identify the successful leaf or decide correctly on the UNSAT member as well. This family has explicit exponential size in $k$, so its physical lower bound is polynomial in input size. With standard $N=O(D\log D)$ encoding it excludes clock exponents strictly below two, not all polynomial exponents.
+
+\section{Restricted proof complexity and moment bounds}
+For connected cubic graphs on $m$ vertices, encode each vertex parity equation by four width-three clauses. The edge-variable incidence map over $\mathbb F_2$ has image the even-parity subspace: every column has two ones and a spanning tree spans that subspace. Even and odd charge totals give SAT and UNSAT respectively. The violation vector is uniform on its parity coset, and each violated vertex contributes exactly one violated clause. Every proper subset of violation bits is uniform in both cases. Consequently all moments of the number of violated clauses through order $m-1$ coincide, while the zero-violation probabilities are $2^{1-m}$ and zero. The canonical door count is $18m+1$. Moment-only inference requires order at least $m$; explicit enumeration of all $m$-clause subsets costs exponential time. Neither is an unrestricted lower bound. Charge parity solves the explicit instances efficiently.
+
+Itsykson, Riazanov and Smirnov \cite{irs} prove $2^{\Omega(\operatorname{tw}(G))}$ lower bounds for regular resolution and OBDD conjunction/reordering refutations of Tseitin contradictions. On bounded-degree expander graphs of linear treewidth these are exponential in the structural maze size. Transfer to a maze solver requires that its computation actually yields a refutation in the specified system with controlled overhead. Arbitrary solvers need not do so.
+
+\section{Forbidden regions and the open separation}
+For explicit assignment lists, explicit conflict edges, fixed-order rooted-subtree exclusions, and full-stack exhaustive traversal, the preceding theorems exclude polynomial resources in the indicated representation or accounting model. They do not exclude a polynomial unrestricted algorithm. The guarded verification recurrence in the preceding model section is itself a linear-size circuit, so exponential pathway count does not imply exponential circuit size. The physical acquisition bound concerns the routed family, not every serial maze.
+
+For recognizable serial CNF with complete violated-clause disclosure, unrestricted inference permits at most $q+1$ attempts by selecting a model of the learned clauses; every failure adds a new clause. Under $P=NP$ this is a polynomial total-cost algorithm. Even if only a violated clause index is supplied, known variables and arbitrary assignment access suffice for at most $2nq+1$ attempts: maintain for each clause a superset of its literals, initially all $2n$ literals; on a violation remove all literals true under the tested assignment. Select a model of the relaxed CNF or declare UNSAT if none exists. The hidden clause remains a subset, and every failure removes at least one literal. This is polynomial total cost under $P=NP$, but the general hidden maze need not disclose indices.
+
+A uniform deterministic polynomial-total-cost robot on a family containing the reduction would decide SAT in polynomial time by explicit simulation. The converse holds for the recognizable interfaces just specified, not automatically for arbitrary hidden geometry. A separation requires an unconditional superpolynomial total-cost lower bound on the same interface admitting a conditional polynomial upper bound, or an equivalent unrestricted explicit SAT lower bound. The analytical unfolding is not an input and does not impose mandatory enumeration. No such separation lemma is proved here. P versus NP remains open.
 
 \begin{thebibliography}{9}
+\bibitem{irs} D. Itsykson, A. Riazanov, P. Smirnov, Tight Bounds for Tseitin Formulas, SAT 2022, doi:10.4230/LIPIcs.SAT.2022.6.
 \bibitem{cook} S. A. Cook, The complexity of theorem-proving procedures, STOC, 1971, pp. 151--158.
 \bibitem{karp} R. M. Karp, Reducibility among combinatorial problems, in Complexity of Computer Computations, 1972, pp. 85--103.
 \end{thebibliography}
