@@ -1,0 +1,21 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.88\linewidth,height=6.4cm,xlabel={Exclusion coefficient $b$},
+ylabel={Coefficient of $\log_2 n$},xmin=0,xmax=110,ymin=0,ymax=140,
+grid=major,grid style={gray!15},
+legend style={at={(0.03,0.97)},anchor=north west,font=\footnotesize,draw=none,fill=white},
+tick label style={font=\small},label style={font=\small}]
+\addplot[navy,very thick,domain=0:110]{x};
+\addlegendentry{Lower bound: $b$}
+\addplot[teal,very thick,domain=0:110]{.5*x+17};
+\addlegendentry{Indexed upper: $b/2+17$}
+\addplot[ochre,dashed,thick,domain=0:45]{2.5*x+25};
+\addlegendentry{Coarse scalar upper: $5(b/2+5)$}
+\addplot[only marks,mark=*,mark size=2pt,teal] coordinates {(34,34)};
+\node[anchor=west,font=\footnotesize,fill=white] at (axis cs:37,30) {crossing at $b=34$};
+\end{axis}
+\end{tikzpicture}
+\caption{Illustrative coefficients only: $\kappa=2$, $r=3$, $q=5$, and $g(b)=b/2$. The indexed upper coefficient is $g+\kappa+qr=b/2+17$, which lies below $b$ for $b>34$. Multiplying both description and runtime by five hides this possible crossing. No candidate family with these parameters has been constructed.}
+\label{fig:indexed}
+\end{figure}

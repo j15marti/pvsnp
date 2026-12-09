@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## December 9, 2026: Audited proof directions and indexed Levin refinement
+
+[Compiled PDF](documents/proof_directions_2026-12-09/proof_directions_2026-12-09.pdf) | [Main LaTeX](latex/proof_directions_2026-12-09.tex) | [Proof sections and vector diagrams](latex/proof_directions_2026-12-09/) | [BibTeX](latex/proof_directions_2026-12-09.bib) | [Source audit](documents/proof_directions_2026-12-09/source_audit.md).
+
+Audits selected research from December 4–9, Pacific Time. The main refinement separates index-description bits from SAT-oracle simulation time: the sufficient Levin crossing is b > g(b) + kappa + q r(b). A fixed fractional index saving can suffice with a sublinear per-candidate time exponent, without materializing the full candidate list. Includes arbitrary-subspace residual rank, general feature rank census, outer-span precision, the confirmed conditional chain law and its remaining clock obligation, a proved streaming-compression transfer, finite-state CLOCK, uniform cutoff equivalences, finite ZFC reflection, five vector figures, and the preserved twenty-entry forbidden-region ledger.
+
+**Status: conditional proof directions; P versus NP remains open.** Semantic coverage, a sufficient simultaneous streaming lower bound, or another matched structural transfer is still required. Existing manuscripts are preserved. The new PDF is compiled, references resolved, and rendered pages inspected; mathematical review remains AI-assisted and is not formal certification. Build instructions and scope are in the [document guide](documents/proof_directions_2026-12-09/README.md).
+
 ## December 9, 2026: Delta–LexSAT and bidirectional Levin squeeze
 
 [Formal LaTeX manuscript](documents/delta_lexsat_bidirectional_squeeze_2026-12-09/manuscript.tex). Integrates the original B-FWLD/ETAD manuscript with canonical Delta–LexSAT synthesis, symmetric circuit referees, rank completion, the sparse event-log transfer from nonadmission to ordinary Levin hardness, and the independent NP-oracle list squeeze. Includes TikZ logical diagrams, PGFPlots crossing graphs, and the full twenty-region applicability ledger. **Status: conditional separation only; P versus NP remains open.** The sublinear oracle-acquisition or compact semantic-referee premise remains unproved. Source verified; compilation and independent review pending.

@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,tabularx,array,xcolor}
+\usepackage{tikz,pgfplots,float,caption,fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{146D73}
+\definecolor{ochre}{HTML}{996222}
+\definecolor{lightblue}{HTML}{EEF4F8}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdftitle={Audited Proof Directions for P versus NP},
+ pdfauthor={pvsnp research working notes, prepared with AI assistance}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{P versus NP: audited proof directions}}
+\fancyhead[R]{\small 9 December 2026}
+\fancyfoot[L]{\footnotesize Research manuscript; separation remains open}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Open hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathrm P}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\PH}{\mathrm{PH}}
+\newcommand{\SAT}{\mathrm{SAT}}
+\newcommand{\Kt}{\operatorname{Kt}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\CM}{\operatorname{CM}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Good}{\operatorname{Good}}
+\newcommand{\Err}{\operatorname{Err}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\openlabel}{\textcolor{ochre}{\textbf{Open obligation.}}}
+\newcommand{\scope}{\textcolor{teal}{\textbf{Scope.}}}
+\tikzset{box/.style={draw=navy,rounded corners=2pt,fill=lightblue,
+ align=center,inner sep=6pt,font=\small},openbox/.style={box,draw=ochre,
+ fill=orange!6},arrow/.style={-{Latex[length=2mm]},thick,draw=navy}}
+\title{\textcolor{navy}{Audited Proof Directions for P versus NP}\\[5pt]
+\large Finite-window diagonalization, indexed Levin descriptions,\\
+semantic rank, streaming compression, and finite reflection}
+\author{pvsnp research working manuscript\\
+\small Prepared with AI assistance; independent mathematical review remains necessary}
+\date{December 9, 2026, Pacific Time}
+\begin{document}
+\maketitle
+\begin{center}
+\fcolorbox{navy}{lightblue}{\parbox{0.92\linewidth}{
+\textbf{Status.} This document proves intermediate statements and sufficient
+conditions for separation. It does not prove $\PP\ne\NP$ or $\PP=\NP$.
+Every route ends at an explicitly stated unproved lemma.
+No ETH, SETH, physical-computability axiom, or blanket ZFC reflection
+principle is assumed.}}
+\end{center}
+\begin{abstract}
+We audit the research recorded during December 4--9, 2026 and develop
+proof chains with explicit resource and quantifier conditions.
+The main refinement separates the description cost of selecting a candidate
+from the polynomial time overhead of eliminating an ordinary SAT oracle.
+An implicitly indexed family can yield a Levin contradiction even when
+its index length grows linearly with the exclusion parameter, provided
+it saves a fixed fraction and the per-candidate time exponent is sublinear.
+We also extend the sparse residual-rank obstruction to arbitrary acquired
+subspaces and prove a rank-census classification for arbitrary supplied
+feature factorizations. A sound outer span can tolerate linearly many
+spurious dimensions. An established streaming-compression theorem supplies
+a complementary separation target with a fully proved transfer.
+The chain-rule, finite-cutoff, ZFC, and physical-state directions are
+retained with their exact limitations. In particular, finite cutoffs for
+each parameter do not give a uniformly computable cutoff, and observation
+counts give a finite clock only with transition congruence.
+The document includes proofs, counterexamples, diagrams, and a source audit.
+\end{abstract}
+\clearpage
+\tableofcontents
+\newpage
+\input{proof_directions_2026-12-09/01_scope_and_fwld.tex}
+\input{proof_directions_2026-12-09/02_indexed_levin.tex}
+\input{proof_directions_2026-12-09/03_rank_and_clock.tex}
+\input{proof_directions_2026-12-09/04_chain_and_streaming.tex}
+\input{proof_directions_2026-12-09/05_finite_and_zfc.tex}
+\input{proof_directions_2026-12-09/06_ledger_and_agenda.tex}
+\bibliographystyle{plainnat}
+\bibliography{proof_directions_2026-12-09}
+\end{document}

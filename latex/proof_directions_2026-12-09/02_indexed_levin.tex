@@ -1,0 +1,134 @@
+\section{Indexed candidates and the asymmetric Levin squeeze}
+\label{sec:indexed}
+The previous oracle-list criterion compares ordinary Levin complexity with
+oracle Levin complexity through one multiplicative constant
+\cite{repo-delta}. A more precise accounting treats description length and
+runtime separately. It also permits candidates to be generated individually
+from their indices, without first materializing a complete list.
+These changes weaken the sufficient acquisition hypothesis. They do not
+establish that hypothesis.
+
+Let $V$ be a fixed ordinary SAT-oracle counterpart of the universal machine
+$U$. Queries are explicit strings; writing, simulation, and output count
+toward the running time. An oracle supplying the answer to a succinctly
+represented exponential computation would be a different model.
+
+\begin{lemma}[Asymmetric oracle elimination under collapse]
+\label{lem:asymmetric}
+Assume $\PP=\NP$. There are fixed constants $q,c\ge1$ such that every
+$V$-program of length $D$ that outputs $z$ within $T$ charged steps satisfies
+\[
+                 \Kt_U(z)\le D+q\log(D+T+1)+c.
+\]
+\end{lemma}
+\begin{proof}
+Fix a polynomial-time SAT decider. A single deterministic interpreter
+simulates $V$ and replaces each query by this decider. There are at most
+$T$ queries, each of length at most $T$. Their processing, the nonoracle
+work, and efficient universal simulation take at most
+$c_1(D+T+1)^q$ time for fixed constants $c_1,q$.
+The interpreter followed by the original plain program has length
+$D+c_2$. Taking the logarithm of the runtime proves the inequality.
+If a chosen programming convention requires a program-length delimiter,
+add $O(\log(D+2))$; this is lower order in the application below.
+\end{proof}
+
+The coefficient $q$ multiplies logarithmic runtime, not the number of
+index bits copied into the simulator. This distinction is relevant when
+the index is long compared with the logarithm of the per-candidate time.
+
+\begin{theorem}[Indexed-candidate separation criterion]
+\label{thm:indexed}
+Let $\mathcal B$ be an unbounded set of fixed integers $b>1$.
+For each $b\in\mathcal B$, suppose there is an ordinary SAT-oracle
+transducer $G_b$, a fixed integer $j_b>b$, and a permitted index length
+$m_b(n)$ such that
+\[
+ m_b(n)\le g(b)\log n+o_b(\log n).
+\]
+Every permitted candidate $G_b(1^n,i)$ is an explicitly written $n$-bit
+string computed within $n^{r(b)+o_b(1)}$ charged steps, where $r(b)\ge1$.
+This clock bounds the complete implementation on the fixed oracle
+machine $V$, including decoding parameters, reconstructing $1^n$ from
+binary $n$, and interpreting $G_b$; it is not a clock on a different
+machine before universal simulation.
+For arbitrarily large $n$, suppose some permitted index gives an output
+$z$ with $\neg C_{n,b,j_b}(z)$ in the same unconditional history universe
+as Theorem~\ref{thm:nonadmission}. The index need not be efficiently
+recognizable. Let $\kappa$ be a fixed parameter-encoding coefficient,
+independent of $b$, such that the complete generating program has length
+at most
+\[
+                 [g(b)+\kappa+o_b(1)]\log n+O_b(1).
+\]
+If the ratios
+\begin{equation}
+            \frac{b-g(b)-\kappa}{r(b)},\qquad b\in\mathcal B,
+\label{eq:indexratio}
+\end{equation}
+are unbounded above, then $\PP\ne\NP$.
+It also suffices that the candidate-family hypotheses be established
+under the marked assumption $\PP=\NP$.
+\end{theorem}
+\begin{proof}
+Assume $\PP=\NP$ and fix the exponent $q$ from
+Lemma~\ref{lem:asymmetric}. Choose a single finite $b\in\mathcal B$ with
+\begin{equation}
+                     b>g(b)+\kappa+q\,r(b).
+\label{eq:indexcross}
+\end{equation}
+Fix $G_b,j_b$ and their description constants. At an eligible length $n$,
+choose a successful index and hardcode it with binary $n$ and these fixed
+parameters. The resulting oracle program constructs $1^n$ and runs the
+indexed generator. By the complete-wrapper clock assumption, this
+program uses at most $n^{r(b)+o_b(1)}$ charged steps on $V$.
+The full program length is $O_b(\log n)$. The simulation lemma gives
+\begin{equation}
+ \Kt_U(z)\le
+      [g(b)+\kappa+q\,r(b)+o_b(1)]\log n+O_b(1).
+\label{eq:indexupper}
+\end{equation}
+Theorem~\ref{thm:nonadmission} gives the opposing bound
+$\Kt_U(z)\ge b\log n-O_{b,j_b}(\log\log n)$.
+For a sufficiently large eligible $n$, the strict inequality
+\eqref{eq:indexcross} makes these bounds incompatible.
+\end{proof}
+
+The order of choices matters. The fixed simulator determines $q$; the
+unbounded parameter family then supplies one finite $b$; finally a
+sufficiently large finite $n$ absorbs the $b$-dependent constants.
+No uniform convergence in $b$, efficient successful-index search, or
+growing substitution $b=b(n)$ is used. Per-$n$ advice beyond the charged
+index is not allowed. Ordinary self-delimiting coding of binary $n$
+permits $\kappa=1$ with an additional $O(\log\log n)$ term. Keeping
+$\kappa$ explicit accommodates other declared encodings.
+
+\begin{corollary}[A fixed fractional index saving suffices]
+\label{cor:fraction}
+Under the coverage hypotheses of Theorem~\ref{thm:indexed}, suppose
+$r(b)=a+f(b)$ with fixed $a$, $f(b)=o(b)$, and
+$g(b)\le(1-\varepsilon)b$ for one fixed $\varepsilon>0$ along
+$\mathcal B$. Then $\PP\ne\NP$.
+\end{corollary}
+\begin{proof}
+The numerator of \eqref{eq:indexratio} is at least
+$\varepsilon b-\kappa$, while its denominator is $o(b)$.
+\end{proof}
+
+Thus the index coefficient need not be sublinear in $b$. A fixed
+fractional saving can suffice when the per-candidate time exponent is
+sublinear. This is an indexed family: printing $n^{g(b)}$ complete
+candidates would itself cost $n^{g(b)+1}$ output operations, preventing
+that time profile when $g(b)=\Theta(b)$. The proof pays for the selected
+index and selected candidate only.
+
+\input{proof_directions_2026-12-09/figures/indexed_crossing.tex}
+
+\openlabel\ Establish semantic coverage by such an indexed family.
+Counting guarantees omitted strings, and rank-nullity guarantees small
+annihilator circuits in the sparse universe. Neither result places a
+nonadmitted string in a family with the acquisition and index bounds
+required here. The unary-cap construction has costs polynomial in
+$B=n^b$, which do not supply the stipulated sublinear dependence on $b$.
+The new inequalities sharpen the target while leaving this substantive
+coverage assertion open.

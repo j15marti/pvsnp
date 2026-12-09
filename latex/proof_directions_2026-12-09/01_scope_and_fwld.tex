@@ -1,0 +1,221 @@
+\section{Review scope and principal decisions}
+\label{sec:scope}
+The review uses the six calendar dates December 4--9 in
+America/Los\_Angeles. The repository snapshot inspected is
+\href{https://github.com/j15marti/pvsnp/tree/b2f868a61aceaee6581fb861fb941dee23228366}
+{\code{b2f868a61aceaee6581fb861fb941dee23228366}}.
+Its history contains 217 commits in this interval up to that snapshot.
+We inspected the principal manuscripts, selected relevant research notes,
+the supplied detailed PDF guide, and retrieved recent discussion records.
+This is a targeted mathematical audit, not independent verification of
+every claim in every historical commit.
+
+The first bidirectional FWLD manuscript is central: its negative
+bounded-history branch is a representation lower bound, not a contradiction.
+The subsequent semantic-coverage, chain-rule, empty-branch, and
+Delta--LexSAT manuscripts already preserve that distinction
+\cite{repo-first,repo-semantic,repo-chain,repo-empty,repo-delta}.
+The recent circuit-correctness and inductive-region notes also identify
+the gap between finite verification and universal correctness
+\cite{repo-cfa,repo-isr}.
+
+\paragraph{What this iteration changes.}
+The indexed-candidate theorem in Section~\ref{sec:indexed} improves the
+previous scalar oracle simulation estimate. Section~\ref{sec:rank} permits
+both false inclusions and omissions in the acquired subspace, and
+Section~\ref{sec:features} removes the fixed-degree restriction from the
+rank-census template when an explicit feature factorization is supplied.
+These are refinements of proof conditions; no literature priority is claimed.
+The deterministic chain rule under $\PP=\NP$ is confirmed prior work,
+not a newly supplied missing hypothesis.
+
+\paragraph{Status conventions.}
+An unconditional theorem has the stated machine or encoding assumptions
+but does not assume $\PP=\NP$. A theorem \emph{under collapse} assumes
+$\PP=\NP$, which implies $\PH=\PP$. A separation criterion has an additional
+hypothesis that is displayed explicitly. An open hypothesis is not used
+as an established fact elsewhere.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{p{.22\linewidth}XX}
+\toprule Direction & Established part & Missing part\\ \midrule
+Indexed Levin family & Nonadmission lower bound and asymmetric oracle simulation & A cheap indexed family that covers a nonadmitted output\\
+Sparse semantic rank & Annihilator existence, selector obstruction, tolerable outer-span inflation & A sufficiently precise outer span acquired below the clock\\
+Feature census & Explicit factorized feasibility is in $\Theta_2^P$ & A small factorization of the actual semantic audit\\
+Chain-rule violation & The applicable chain law follows from $\PP=\NP$ & Conditional hardness at the relaxed decoder clock\\
+Streaming compression & $\PP=\NP$ gives small-space, fast-update search-MCSP & A simultaneous space/update lower bound\\
+Finite cutoffs and ZFC & Computability equivalences and finite proof-length obstructions & An independent structural argument proving the required bound\\
+\bottomrule
+\end{tabularx}
+\caption{Complete implications up to explicitly named open premises.}
+\end{table}
+\input{proof_directions_2026-12-09/figures/overview.tex}
+
+\section{Common conventions and the order of quantifiers}
+\label{sec:conventions}
+All logarithms are base two unless stated otherwise. Fix a conventional
+plain-program universal deterministic local-write machine $U$ with
+polynomial-overhead simulation. A fixed interpreter can precede a raw
+program with constant description overhead. Other self-delimiting
+conventions add explicitly charged logarithmic terms. All output writes,
+query construction, input reconstruction, and universal simulation count.
+An arbitrary merely computable interpreter is not enough for these
+quantitative statements.
+
+Define
+\[
+ \Kt_U(z)=\min_{U(\pi)=z}
+ \left(|\pi|+\left\lceil\log\max(1,T_U(\pi))\right\rceil\right).
+\]
+In contrast, $K^t(z\mid y)$ minimizes program length subject to a
+fixed time cap $t$ and a separately supplied conditional input $y$.
+Random-access $\mathrm{KT}$, time-bounded $K^t$, and Levin $\Kt$ are
+different quantities. A theorem concerning one is not automatically a
+theorem concerning another.
+
+When assuming $\PP=\NP$, first fix one SAT algorithm and all exponents
+of the finitely many reductions being used. Next choose one finite
+hardness parameter, then one finite clock exponent, and finally a
+sufficiently large finite input length. For example,
+\[
+ \exists q\;\forall b\;\exists j>qb+2\;\forall n\ge n_0(b,j)
+\]
+does not justify an arbitrary growing substitution $b=b(n)$.
+Likewise, a polynomial algorithm for each fixed PH level does not give
+a common exponent for every level.
+
+For a polynomial-time proof checker $V$, the predicate
+$\exists w,\ |w|\le B:\ V(x,w)=1$ is in NP when the input includes $1^B$.
+The same classification in input length $|x|+\log B$ does not follow.
+A circuit answering random-access history queries can be small while
+the computation it represents is long. Correctness and size require
+separate proofs.
+
+\paragraph{Finite instances.}
+When no eligible program, certificate, or counterexample exists, we use a
+separate logical outcome rather than an infinite resource value.
+A family being unbounded means that a finite parameter can be chosen
+above every specified finite threshold.
+
+\section{The sparse finite-window mechanism}
+\label{sec:sparse}
+Fix a sufficiently large $n$, a positive integer $j$, and common input
+$a=(1^n,\operatorname{bin}j)$. Put
+\[
+ \ell=\lceil\log\log n\rceil,\quad N=2^\ell,\quad
+ m=2N,\quad W=n^j.
+\]
+Let $R=R_{n,j}\subseteq\F^m$ contain the suffixes $z$ for which a plain
+program shorter than $\ell$, on the same input $a$, outputs
+$0^{n-m}z$ and halts within $W$ steps. Other outputs contribute no vector.
+Set $V=\spn R$.
+
+\begin{lemma}[Counting and linear annihilators]
+\label{lem:annihilator}
+$|R|\le N-1$, $\dim V\le N-1$, and $\dim V^\perp\ge N+1$.
+A nonzero $u\in V^\perp$ defines an annihilator $z\mapsto u^\top z$
+with $O(m)$ Boolean gates and usual encoded length $O(m\log(m+2))$.
+\end{lemma}
+\begin{proof}
+There are $2^\ell-1$ binary strings shorter than $\ell$, each producing
+at most one output. Rank is at most the number of spanning vectors.
+Rank-nullity supplies $u$, and a chain of XOR gates computes its form.
+\end{proof}
+This is an existential circuit \emph{upper} bound, not a SAT lower bound.
+
+\begin{theorem}[Finite-window self-inclusion]
+\label{thm:fwld}
+No program shorter than $\ell$ can, on the same common input, output a
+correctly padded vector outside $R$ by time $W$.
+A correct avoidance procedure must exceed the time cap or the eligible
+description cap, including independent advice.
+\end{theorem}
+\begin{proof}
+If both caps were met, the program's own output would belong to $R$.
+\end{proof}
+
+A solver can avoid a \emph{certified subset} of $R$ while its own output
+belongs to $R$ and lacks a certificate below the chosen cap.
+An auditor answering NO to that bounded question is correct.
+Inspecting at $T+1$ reveals the halted output; it does not make the audit
+instantaneous or guarantee a short positive certificate.
+
+\section{From bounded-history nonadmission to Levin hardness}
+\label{sec:history}
+Use a different, unconditional description universe, with no free common
+input. Fix integers $b>1$, $j>b$ and put
+$h=\lfloor n/2\rfloor$, $B=n^b$, $W=n^j$.
+Define bounded-history admission by
+\[
+ C_{n,b,j}(z)\iff
+ \exists\pi,H,t\;\forall v:\quad
+ |\pi|<h,\ |H|\le B,\ t\le W,\
+ \operatorname{Check}(\pi,H,t,z,v).
+\]
+Here $H$ encodes a circuit for a full random-access local tableau.
+The checker enforces initialization, deterministic transitions,
+boundaries, and the exact halted output. Binary time and cell addresses
+use $O(\log W+\log n)$ bits. The cap is on encoded circuit bits.
+On $(z,1^n,1^B,\operatorname{bin}W)$, admission is in $\Sigma_2^P$,
+and prefix extension of its complement is in $\Sigma_3^P$.
+
+\begin{lemma}[Sparse event-log representation]
+\label{lem:event}
+A $T$-step local-write computation with program and input length
+$O(T+n)$ has a random-access history circuit of encoded length
+$O((T+n)\log^2(T+n+2))$, using the natural
+$O(\log(T+n+2))$-bit time and cell addresses.
+\end{lemma}
+\begin{proof}
+Hardwire initial data, writes with their time, address, and symbol, and
+head/control records. There are $O(T+n)$ records.
+For a time/cell query, compare every record and select the latest
+preceding matching write with a priority circuit.
+Comparisons use $O(\log(T+n+2))$ gates per record.
+Wire/gate encoding contributes a further logarithmic factor.
+This is an existential representation bound, not a construction-time claim.
+\end{proof}
+To match an admission interface with wider $O(\log W+\log n)$-bit
+addresses, test the extra high bits and handle out-of-range queries
+according to the tableau convention before using the natural-address
+circuit. This adds polynomial overhead in the address width.
+For fixed $j$ and $W=n^j$, it is absorbed by the displayed bound,
+with constants depending on $j$.
+
+\begin{theorem}[Output-level lower bound]
+\label{thm:nonadmission}
+For fixed integers $b>1,j>b$, sufficiently large $n$, and every
+$z\in\{0,1\}^n$,
+\[
+ \neg C_{n,b,j}(z)\ \Longrightarrow\
+             \Kt_U(z)\ge b\log n-O_b(\log\log n).
+\]
+\end{theorem}
+\begin{proof}
+If the Levin cost is at most $b\log n-c\log\log n$ for a sufficiently
+large fixed $c>2$, a producer has length $O_b(\log n)<h$ and time
+$T\le n^b/(\log n)^c<W$.
+Lemma~\ref{lem:event} puts its history below $B$ for large $n$.
+The initial-data term is smaller than $B$ because $b>1$.
+This would witness admission, a contradiction.
+\end{proof}
+
+\begin{proposition}[What collapse constructs]
+\label{prop:selfhistory}
+Under $\PP=\NP$, for every fixed integer $b>1$ there are a fixed integer
+$j>b$ and a
+polynomial-time generator producing a nonadmitted $n$-bit output
+within $W=n^j$. All its eligible producing histories exceed $n^b$.
+\end{proposition}
+\begin{proof}
+At most $2^h-1$ outputs are admitted. Generalized LexSAT can therefore
+select a missing string in $K(n+B+\log W)^q$ time under collapse,
+including search and simulation.
+Choose $j>q\max(1,b)+2$.
+The program encoding $n,b,j$ has $O(\log n)+O_{b,j}(1)<h$ bits,
+and runs within $W$ for large $n$.
+Any eligible history below $B$ contradicts the chosen nonadmission.
+\end{proof}
+The generator's exponent grows with $b$. It is not the independently
+cheap producer needed for the next separation criterion.

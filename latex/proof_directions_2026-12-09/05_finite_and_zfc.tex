@@ -1,0 +1,203 @@
+\section{Physical state bounds and finite autonomous clocks}
+\label{sec:physical}
+The original physical proposal can be formalized without assigning an
+infinite value to any resource. Its applicability depends on what is
+counted as a state. Information capacity, dynamical configurations,
+proof symbols, and counterexample lengths have different units.
+Physical capacity estimates distinguish stored bits from operations and
+depend on a physical model \cite{lloyd2002}.
+
+\begin{theorem}[Finite autonomous state bound]
+\label{thm:finite}
+Let $\mathcal C$ contain at most $Q\ge1$ complete configurations, with
+deterministic time-independent transition $F:\mathcal C\to\mathcal C$.
+Let halting be a predicate on configurations. If a trajectory first halts
+after $\tau$ transitions, then $\tau\le Q-1$.
+\end{theorem}
+\begin{proof}
+All configurations from the initial state through the first halting state
+are distinct. Indeed, a repeated configuration before halting repeats
+its subsequent deterministic evolution, producing an earlier halt;
+a repeat of the halting configuration also gives an earlier halt.
+There are therefore $\tau+1\le Q$ configurations.
+\end{proof}
+
+Complete configurations must include relevant clocks, input positions,
+memory, and environmental state. For an observation map $\phi$ with
+$Q$ possible values, Lemma~\ref{lem:quotient} supplies the necessary
+transition-congruence condition
+\[
+ \phi(c)=\phi(c')\ \Longrightarrow\
+ \phi(F(c))=\phi(F(c')),
+\]
+and halting must also factor through $\phi$.
+A long counter observed only as ``waiting'' or ``halted'' has two
+observable values but can wait arbitrarily long.
+Similarly, finite quantum dimension does not count all exact state
+vectors: $\cos\theta\,|0\rangle+\sin\theta\,|1\rangle$ varies continuously.
+Finite precision and deterministic rounding require an explicit model.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{Xl}
+\toprule Hypothetical independent choices, $N_0=10^{80}$ & Formal count\\
+\midrule
+One binary spin label per constituent & $2^{N_0}$\\
+One independent bit for every unordered pair & $2^{\binom{N_0}{2}}$\\
+One independent bit for every nonempty subset & $2^{2^{N_0}-1}$\\
+Two 64-bit coordinates for each of $2^{N_0}$ amplitudes
+& $2^{128\,2^{N_0}}$\\
+\bottomrule
+\end{tabularx}
+\caption{Retained modeling proposals, not established counts of physically
+independent or distinguishable states. Amplitude descriptions need not
+be normalized, distinct, or mutually distinguishable quantum states.}
+\end{table}
+
+If there are $Q_{\rm state}$ possible memory configurations, their
+information capacity is at most $\log Q_{\rm state}$ bits.
+Neither quantity automatically bounds a formal proof length
+$B_{\rm proof}$ or an error horizon $H_{\rm error}$ for abstract
+algorithms on unrestricted input lengths. A fixed finite input domain
+admits a finite lookup table and does not settle asymptotic separation.
+
+\section{Uniform finite counterexample cutoffs}
+\label{sec:cutoff}
+Use the efficient plain-program system of Section~\ref{sec:conventions}.
+Let $A_{e,p}(x)$ simulate program $e$ for
+$(|x|+|e|+2)^p$ steps, returning a default bit on timeout or malformed
+non-Boolean output.
+Every fixed pair defines a polynomial-time function, and these candidates
+include every polynomial-time Boolean function after increasing $p$.
+Assign malformed SAT inputs value zero.
+For a wrong candidate only, define
+\[
+ E(e,p)=\min\{|x|:A_{e,p}(x)\ne\SAT(x)\},\qquad
+ R(p,d)=\max\bigl(\{E(e,p):|e|\le d,\ A_{e,p}\text{ wrong}\}\cup\{0\}\bigr).
+\]
+Every $R(p,d)$ is finite. The finite-maximum construction resembles the
+computability distinction underlying Busy Beaver functions
+\cite{rado1962}.
+
+\begin{theorem}[Uniform cutoff equivalence]
+\label{thm:cutoff}
+$\PP\ne\NP$ if and only if there is a total computable function
+$Q(p,d)$ satisfying $R(p,d)\le Q(p,d)$ for all $p,d$.
+In the forward direction, $R$ itself is computable.
+\end{theorem}
+\begin{proof}
+Assume $\PP\ne\NP$. Given $p,d$, enumerate the finitely many programs
+of length at most $d$. Examine inputs in increasing length, comparing
+their clocked outputs with an exhaustive SAT computation, and mark
+each program at its first error. Every candidate is wrong, so eventually
+all are marked. Return the greatest first-error length. This is one
+uniform terminating algorithm for $R$.
+
+Conversely, suppose such a computable $Q$ exists. Global correctness of
+$(e,p)$ is decidable by checking every input of length at most
+$Q(p,|e|)$: an incorrect candidate has an error within this range.
+Suppose also $\PP=\NP$, and fix a correct polynomial-time SAT solver $S$.
+From any blank-input program $M$, compile a program $B_M$ that, on input
+$x$ of length $n$, simulates $M$ for $n$ steps, computes $S(x)$, and
+flips that bit exactly when the bounded simulation observed halting.
+
+Efficient universal simulation gives a bound
+$C(n+|M|+2)^a$ with fixed $C,a$ independent of $M$.
+A fixed header and, if needed, padding ensure
+$|M|\le|e_M|\le|M|+c$ for the compiled description.
+Choose one exponent $p_*$ large enough to absorb $C$ and all fixed
+simulation overhead. Thus $A_{e_M,p_*}=B_M$ without timeout on every
+input. If $M$ never halts this candidate is correct. If $M$ halts, it
+flips the correct answer at every sufficiently large input length.
+The correctness decision would therefore decide whether $M$ halts,
+contradicting halting undecidability.
+\end{proof}
+
+\input{proof_directions_2026-12-09/figures/cutoff.tex}
+
+The theorem is an exact reformulation, not an independently proved
+separation premise. Its forward algorithm has no established
+unconditional termination proof. Each individual finite parameter pair
+has a cutoff even under $\PP=\NP$; the requirement is one computable
+function covering all pairs. A bound for one arbitrary small exponent
+does not suffice. The argument works for every decidable language $L$,
+with $L\notin\PP$ replacing $\PP\ne\NP$, and relativizes when all
+computations receive the same oracle. Physical finiteness supplies
+neither uniformity nor a nonrelativizing step.
+
+\section{Finite reflection and ZFC proof bounds}
+\label{sec:zfc}
+Fix an effective theory $T$ extending sufficient arithmetic, with a
+decidable proof predicate and finite binary proof strings. Use a standard
+numeralwise-correct arithmetization: $T$ proves each concrete accepting
+or rejecting computation of the proof checker. Standard arithmetizations
+of ZFC meet these requirements. Complexity claims about bounded proof
+search below additionally use a polynomial-time syntactic checker, as
+available for conventional ZFC proof encodings. The computability
+equivalences require only decidability. Bounded
+self-reference provides a genuine formal proof-length obstruction
+\cite{pudlak-length,yanofsky2003}.
+
+\begin{theorem}[Bounded Parikh sentence]
+\label{thm:parikh}
+If $T$ is consistent, then for every finite $q$ there is a sentence $G_q$
+having a $T$-proof, while every such proof has length at least $q$.
+\end{theorem}
+\begin{proof}
+The diagonal lemma supplies a sentence satisfying
+\[
+ T\vdash G_q\ \longleftrightarrow\
+ \neg\exists\pi\bigl(|\pi|<q\land\operatorname{Prf}_T(\pi,G_q)\bigr).
+\]
+A proof of $G_q$ shorter than $q$ could itself be verified in $T$.
+The displayed equivalence would then yield $\neg G_q$, contradicting
+consistency. Thus every shorter string fails to prove $G_q$.
+There are finitely many such strings; each failure is a concrete
+decidable fact provable in $T$. Combining these finite verifications
+proves the right-hand side and hence $G_q$.
+\end{proof}
+
+This does not conflict with $\PP=\NP$. Proof search with unary cap
+$1^b$ may correctly answer NO when $b<q$; its polynomial time is measured
+in $b$, not merely $\log b$. Cook--Reckhow's polynomially bounded
+propositional-proof-system characterization concerns $\NP=\mathrm{coNP}$,
+not short ZFC proofs of every true arithmetic sentence
+\cite{cookreckhow1979}. A short proof that a proof exists need not
+contain a short proof of the original sentence \cite{yanofsky2003}.
+
+For each wrong candidate let $L_T(e,p)$ be the shortest $T$-proof of
+some \emph{true concrete} claim $\Err(e,p,x)$, with $x$ explicitly
+encoded. Such proofs exist because the relevant finite computation and
+SAT evaluation can be verified exhaustively. Define
+\[
+ R_T(p,d)=\max\bigl(\{L_T(e,p):|e|\le d,\ A_{e,p}\text{ wrong}\}\cup\{0\}\bigr).
+\]
+
+\begin{proposition}[Concrete proof cutoff equivalence]
+\label{prop:proofcutoff}
+$R_T$ has a total computable majorant if and only if $\PP\ne\NP$.
+This statement needs no consistency assumption when concrete claimed
+errors are independently checked.
+\end{proposition}
+\begin{proof}
+Under separation, find an error for every candidate in a finite tranche
+as in Theorem~\ref{thm:cutoff}. Enumerate proofs until a proof of each
+chosen true error is found. Their maximum length gives a computable
+majorant.
+Conversely, enumerate all proofs of length at most the proposed bound. For every
+conclusion matching $\Err(e,p,x)$, independently evaluate the actual
+finite error claim. A wrong candidate has a true proved error within
+the cap; a correct candidate has none. This decides global correctness,
+and the halting reduction above implies separation.
+\end{proof}
+
+\paragraph{Necessary source correction.}
+Pudl\'ak's Theorem~3.1 bounds proofs of the specific finite-consistency
+sentences $\operatorname{Con}_T(n)$ under stated theory hypotheses;
+it gives an $n^\epsilon$ lower bound and, for sequential finitely
+axiomatized theories, polynomial upper bounds
+\cite{pudlak2017}. It does not lower-bound every bounded computation
+assertion by a polynomial in its execution time. Stronger cross-theory
+superpolynomial finite-consistency bounds remain conjectural there.
+Transferring formal proof hardness to unrestricted SAT computation
+requires a separate resource-controlled reduction.

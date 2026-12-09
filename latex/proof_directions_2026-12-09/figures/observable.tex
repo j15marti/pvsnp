@@ -1,0 +1,19 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=9mm and 10mm]
+\node[box,text width=4.3cm] (a) {Concrete transition $F$\\Complete configuration width charged};
+\node[box,text width=4.3cm,right=of a] (b) {Feature relation $\mathcal D$\\Exact quotient or sound overapproximation};
+\node[box,text width=4.3cm,below=of a] (c) {Actual terminal span $V$\\$\dim V\le N-1$};
+\node[box,text width=4.3cm,below=of b] (d) {Computed outer span $B$\\$V\subseteq B$};
+\node[openbox,text width=9.0cm,below=12mm of $(c.south)!0.5!(d.south)$] (e) {Two open requirements must hold together\\Precision: $\dim B-\dim V\le N$ \qquad Cost: $H+X^q<W$};
+\node[box,text width=9.0cm,below=of e] (f) {Nonzero annihilator of $B$ gives an omitted output\\Eligible short acquisition would contradict self-inclusion};
+\draw[arrow] (a)--(b);
+\draw[arrow] (a)--(c);
+\draw[arrow] (b)--node[right,font=\footnotesize,align=left] {$O(\log W)$\\compositions}(d);
+\draw[arrow] (c)--(d);
+\draw[arrow] (d.south)--++(0,-4mm)-|(e.north);
+\draw[arrow] (e)--(f);
+\end{tikzpicture}
+\caption{A single useful outer span can replace full-history reconstruction. Soundness alone is insufficient: precision and acquisition cost must both be proved.}
+\label{fig:observable}
+\end{figure}

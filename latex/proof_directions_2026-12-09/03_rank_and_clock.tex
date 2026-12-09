@@ -1,0 +1,211 @@
+\section{Residual rank with imperfect acquired subspaces}
+\label{sec:rank}
+Continue the sparse universe of Section~\ref{sec:sparse}, with
+$R\subseteq\F^m$, $V=\spn R$, $m=2N$, and exclusion clock $W$.
+The inner-span argument in the Delta--LexSAT manuscript
+\cite{repo-delta} extends to an acquired subspace that permits both false
+inclusions and omissions.
+
+\begin{theorem}[Arbitrary-subspace selector obstruction]
+\label{thm:residual}
+A fixed deterministic interpreter acquires a subspace $\widehat V$ of
+codimension $r$, a full-row-rank matrix $A\in\F^{r\times m}$ with
+$\ker A=\widehat V$, and a canonical right inverse $J$ with $AJ=I_r$.
+Suppose its encoded overhead is $D$, put
+\[
+ h=\ell-D-1\ge0,\qquad L=2^h,\qquad k=\min\{r,L\},
+\]
+and suppose each $h$-bit selector for $1\le i\le k$ makes it output
+$0^{n-m}Je_i$ within $W$. Acquisition, linear algebra, selector decoding,
+simulation, and output are included. All selectors recompute the same
+$A,J$ from the same common input. Then
+\[
+ \dim(V+\widehat V)-\dim\widehat V
+       =\dim A(V)\ge\min\{r,L\}.
+\]
+In particular, if $r\le L$, then $V+\widehat V=\F^m$.
+\end{theorem}
+\begin{proof}
+Each selected program has length $D+h=\ell-1$, so $Je_i\in R$ by
+self-inclusion. Applying $A$ gives $k$ independent vectors $e_i$ in
+$A(V)$. The dimension identity follows from the quotient map with kernel
+$\widehat V$. If $k=r$, the quotient image is the whole quotient.
+\end{proof}
+
+No soundness assumption on $\widehat V$ was used. For an inner span this
+recovers a missing-rank lower bound. For a positive-codimension outer
+span, $A(V)=0$ would contradict even one eligible selector.
+Thus this theorem is an obstruction to cheap precision, not the missing
+precision guarantee. The interpreter overhead cannot be dropped.
+
+\begin{proposition}[Tolerance of spurious outer dimensions]
+\label{prop:outer}
+If $B\supseteq V$ and $\dim B-\dim V\le N$, then
+$\dim B\le2N-1$. A nonzero $u\in B^\perp$ and a coordinate unit vector
+$z$ with $u^\top z=1$ give $z\notin R$.
+\end{proposition}
+\begin{proof}
+Use $\dim V\le N-1$, then rank-nullity and $R\subseteq B$.
+\end{proof}
+The outer approximation can therefore tolerate linearly many spurious
+dimensions. This is a weaker precision requirement than nearly complete
+inner coverage. Acquiring such an outer span below the same clock still
+requires proof.
+
+\section{Rank census for general feature factorizations}
+\label{sec:features}
+The recovered rank-census argument \cite{repo-rcf} uses fixed-degree
+polynomial features. Its proof only needs an explicitly supplied
+polynomial-dimensional factorization.
+
+\begin{theorem}[Factorized universal constraints]
+\label{thm:census}
+Let ordinary explicit circuits compute
+$c:\{0,1\}^q\to\F^d$ and $\Psi:\{0,1\}^a\to\F^d$.
+All widths and $d$ are polynomial in the full encoded input length $M$.
+Deciding
+\[
+             \exists v\ \forall u:\quad c(u)^\top\Psi(v)=0
+\]
+belongs to $\Theta_2^P=P^{\NP[O(\log M)]}$.
+Under $\PP=\NP$, a satisfying $v$, when one exists, is extractable in
+polynomial time in $M$.
+\end{theorem}
+\begin{proof}
+Define
+\[
+ r=\dim\spn\{c(u)\},\qquad
+ t=\max_v\dim\spn\{c(u):c(u)^\top\Psi(v)=0\}.
+\]
+We always have $t\le r$. Feasibility implies equality. Conversely,
+$t=r$ supplies one $v$ annihilating a basis of the complete row span,
+and hence every row. Each threshold $r\ge k$ is in NP: guess $k\le d$
+indices, evaluate their rows, and test independence. For $t\ge k$, also
+guess one common $v$ and check its orthogonality to every guessed row.
+Binary search finds both ranks with $O(\log(d+1))$ NP queries.
+Under collapse, prefix restriction and self-reduction extract $v$.
+\end{proof}
+
+An alternative $\mathrm{FP}^{\NP}$ construction acquires a complete row
+basis by repeatedly querying for a generated row outside the current
+span. At most $d$ additions occur. Its final negative query certifies
+that the resulting explicit subsystem is equivalent to all indexed
+constraints. Neither procedure requires low degree once the factorization
+is supplied.
+
+\begin{proposition}[Faithful feature dimension can be exponential]
+\label{prop:featurecounter}
+For $u,v\in\{0,1\}^k$ and a fixed $v_*$, put
+$f_u(v)=\mathbf1[u=v]$ for $u\ne v_*$ and $f_{v_*}=0$.
+Joint feasibility $\forall u:f_u(v)=0$ is simply $v=v_*$.
+Nevertheless, every exact representation
+$f_u(v)=c(u)^\top\Psi(v)$ has feature dimension at least $2^k-1$,
+even with arbitrary nonlinear features.
+\end{proposition}
+\begin{proof}
+The $2^k-1$ nonzero row functions are independent: evaluation at each
+corresponding $v=u$ extracts its coefficient. Their span must lie in the
+span of the coordinate functions of $\Psi$, whose dimension is at most
+the number of features.
+\end{proof}
+Thus the useful target is a small factorization of a specified audit, or
+a decision-preserving simplification. Universal row-faithful compression
+is false even for this easy joint predicate.
+
+\section{CLOCK through exact quotients and sound abstractions}
+\label{sec:clock}
+A count of observations bounds execution only when those observations
+retain enough information to determine the next observation.
+
+\begin{lemma}[Exact quotient criterion]
+\label{lem:quotient}
+For a deterministic transition $F:C\to C$ and an observation map
+$\phi:C\to Y$, there is a map $G$ on $\phi(C)$ satisfying
+$\phi\circ F=G\circ\phi$ if and only if
+\[
+ \phi(c)=\phi(c')\ \Longrightarrow\ \phi(Fc)=\phi(Fc').
+\]
+If halting also depends only on $\phi(c)$ and $|\phi(C)|\le Q$, a first
+halt occurs after fewer than $Q$ transitions, or never occurs.
+\end{lemma}
+\begin{proof}
+The displayed condition makes $G(\phi(c))=\phi(Fc)$ well-defined;
+the converse is immediate. Before a first halt, a repeated quotient state
+would repeat its deterministic future and preclude a later first halt.
+The initial and first halting quotient states are therefore distinct
+members of a sequence of at most $Q$ states.
+\end{proof}
+
+\paragraph{Linear relation powering.}
+The empty-branch manuscript \cite{repo-empty} supplies a less exact but
+sound alternative. Let $F$ be an absorbing clocked transition and $I$ its
+eligible starts. Suppose $\phi(c)\in\F^d$ and a linear readout $P$
+represent the required terminal outputs, with zero for nonproduction.
+Form
+\[
+ U=\spn\{\phi(i):i\in I\},\qquad
+ D=\spn\{(\phi(c),\phi(Fc)):c\in C\}.
+\]
+Assume these generating sets have uniform NP presentations whose witness
+widths and complete verification costs are polynomial in a charged size
+$X$, including $d$, readout size, and $\log(W+1)$.
+NP span queries acquire $U,D$ exactly. Gaussian elimination composes
+linear relations by identifying and eliminating their middle coordinates.
+Binary powering uses $O(\log(W+1))$ compositions. Consequently
+\[
+                   B=P\bigl(D^{\circ W}[U]\bigr)
+\]
+is obtainable in $\mathrm{FP}^{\NP}$ in $\poly(X)$ time and contains
+the true terminal span $V$: each actual step is an allowed relation step.
+If $\phi(Fc)=A\phi(c)$ for a linear map $A$, then $D$ is its graph
+on the feature span and $B=PA^WU=V$.
+
+\begin{proposition}[Sparse concrete outputs can have full abstract rank]
+\label{prop:abstractcounter}
+Let the state be $(u,v)$ with $u,v$ drawn from an alphabet of $K$ values,
+initial state $(0,0)$, transition $F(u,v)=(v,v)$, and features
+$\phi(u,v)=(1,e_u)$. Let $P$ discard the constant coordinate.
+The sole concrete output after one step is $e_0$, whereas
+$P(D[U])=\F^K$.
+\end{proposition}
+\begin{proof}
+For every $v$, state $(0,v)$ has the initial feature $(1,e_0)$ and
+successor feature $(1,e_v)$. Thus the abstract image contains every
+coordinate vector after readout. The actual initial state remains fixed.
+\end{proof}
+
+\input{proof_directions_2026-12-09/figures/observable.tex}
+
+\paragraph{A single inductive separator.}
+Here $\mathrm{Init}$ and $F$ range over the same eligible programs and
+finite window as the sparse universe. The predicate
+$\mathrm{Bad}_{A_0}(c)$ means that $c$ is a halted eligible computation
+with correctly padded output accepted by the proposed annihilator $A_0$.
+A circuit $J$ can certify an annihilator $A_0$ without supplying every
+history if
+\[
+ \mathrm{Init}\Rightarrow J,\qquad
+ J(c)\Rightarrow J(Fc),\qquad
+ J(c)\Rightarrow\neg\mathrm{Bad}_{A_0}(c).
+\]
+Induction proves safety. Joint bounded synthesis of $J,A_0$ and a point
+$z$ with $A_0(z)=1$ is in fixed PH when all descriptions, state widths,
+transition circuits, and verification are polynomial in $X$.
+For an abstraction, its sound relation to concrete execution must first
+be established. A small invariant over $n^j$ configuration bits does
+not make those quantified bits disappear.
+
+Under collapse let $q$ bound the fixed synthesis implementation and let
+$H$ charge remaining acquisition, simulation, linear algebra, and output.
+The required complete contract is
+\begin{equation}
+ H+X^q<W,\qquad
+ \text{wrapped description length}<\ell.
+\label{eq:clockcontract}
+\end{equation}
+Constants can be absorbed only with strict asymptotic slack.
+Together with soundness and positive output codimension, this contract
+contradicts Theorem~\ref{thm:fwld}. Establishing small $X$, sufficient
+precision, and the contract on the actual sparse family is the open
+obligation. Bounded synthesis supplies an object only when an object
+within that bound exists.

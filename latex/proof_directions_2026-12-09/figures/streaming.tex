@@ -1,0 +1,16 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=11mm and 9mm]
+\node[box,text width=3.7cm] (a) {Seen truth-table prefix\\Stored circuit $C_i$ agrees};
+\node[box,text width=3.7cm,right=of a] (b) {Next bit $(i,b)$\\Use $n$-bit address};
+\node[box,text width=8.2cm,below=12mm of $(a.south)!0.5!(b.south)$] (c) {Bounded synthesis\\Find $D$ with $D(i)=b$ and $\forall x<i,\ D(x)=C_i(x)$};
+\node[box,text width=3.7cm,below left=12mm and -1.8cm of c] (d) {YES\\Store $D$; preserve prefix};
+\node[box,text width=3.7cm,below right=12mm and -1.8cm of c] (e) {NO\\No small circuit for full table};
+\draw[arrow] (a.south)--++(0,-4mm)-|(c.north);
+\draw[arrow] (b.south)--++(0,-4mm)-|(c.north);
+\draw[arrow] (c)--(d);
+\draw[arrow] (c)--(e);
+\end{tikzpicture}
+\caption{Exact prefix repair. Under $\PP=\NP$, bounded synthesis and extraction have polynomial cost in the circuit cap. Exhaustive synthesis uses little space unconditionally but may take enormous update time. A useful lower bound must distinguish these costs.}
+\label{fig:streaming}
+\end{figure}

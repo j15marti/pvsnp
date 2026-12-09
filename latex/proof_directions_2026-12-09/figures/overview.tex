@@ -1,0 +1,19 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=10mm and 13mm]
+\node[box,text width=9.1cm] (a) {Assume $\PP=\NP$ and fix its algorithms\\Bounded PH decision and search become polynomial in the actual encoding};
+\node[box,text width=4.15cm,below left=12mm and -1.5cm of a] (b) {Nonadmission\\$\Kt(z)\ge b\log n-o(\log n)$};
+\node[box,text width=4.15cm,below right=12mm and -1.5cm of a] (c) {Streaming compression\\Small state and fast updates};
+\node[openbox,text width=4.15cm,below=of b] (d) {Open: indexed coverage\\$b>g+\kappa+qr$};
+\node[openbox,text width=4.15cm,below=of c] (e) {Open: joint lower bound\\No small-state, fast-update streamer};
+\node[box,text width=9.1cm,below=13mm of $(d.south)!0.5!(e.south)$] (f) {Either completed route would imply $\PP\ne\NP$\\The highlighted premise in each route is not established};
+\draw[arrow] (a.south) -- ++(0,-4mm) -| (b.north);
+\draw[arrow] (a.south) -- ++(0,-4mm) -| (c.north);
+\draw[arrow] (b)--(d);
+\draw[arrow] (c)--(e);
+\draw[arrow] (d.south)--++(0,-5mm)-|(f.north);
+\draw[arrow] (e.south)--++(0,-5mm)-|(f.north);
+\end{tikzpicture}
+\caption{Two principal separation chains. Theorems justify the arrows; colored open-premise boxes are required to complete the paths. The semantic-rank and chain-rule routes provide additional possible approaches.}
+\label{fig:overview}
+\end{figure}

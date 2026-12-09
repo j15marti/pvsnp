@@ -1,0 +1,20 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=10mm and 10mm]
+\node[box,text width=9cm] (a) {Each fixed finite program budget has a finite maximum first-error length};
+\node[box,text width=4.1cm,below left=12mm and -1.6cm of a] (b) {Assume $\PP\ne\NP$\\Every clocked SAT candidate fails};
+\node[box,text width=4.1cm,below right=12mm and -1.6cm of a] (c) {Assume $\PP=\NP$\\A correct baseline solver exists};
+\node[box,text width=4.1cm,below=of b] (d) {Finite exhaustive refutations\\One uniform computation terminates};
+\node[box,text width=4.1cm,below=of c] (e) {Halting-dependent wrappers\\A uniform cutoff would decide halting};
+\node[box,text width=4.1cm,below=of d] (f) {Computable majorant exists\\No efficiency guarantee};
+\node[box,text width=4.1cm,below=of e] (g) {No computable majorant\\Each individual value is still finite};
+\draw[arrow] (a.south)--++(0,-4mm)-|(b.north);
+\draw[arrow] (a.south)--++(0,-4mm)-|(c.north);
+\draw[arrow] (b)--(d);
+\draw[arrow] (c)--(e);
+\draw[arrow] (d)--(f);
+\draw[arrow] (e)--(g);
+\end{tikzpicture}
+\caption{Finiteness and uniform computability have different quantifiers. A physical cap on one finite system does not establish the uniform majorant in the left branch.}
+\label{fig:cutoff}
+\end{figure}

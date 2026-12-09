@@ -1,0 +1,214 @@
+\section{The confirmed chain law and the remaining clock obligation}
+\label{sec:chain}
+The deterministic conditional chain law under $\PP=\NP$ is an established
+part of the existing research, not an additional hypothesis still needed
+to enter the argument \cite{repo-chain,repo-empty}. Kabanets and
+Kolokolova's formal Section~7 states the relevant quantifiers, and the
+forward proof of their Theorem~7.6 explicitly derives the law from
+$\PP=\NP$ \cite{kk2026}. The NP-hardness premise in that theorem is used
+for the reverse equivalence. It is unnecessary for this forward
+implication.
+
+Fix a constant accuracy parameter $D>1$. Under collapse there are a
+polynomial $p_D$ and a constant $c_D$ such that, for tuples
+$Z=(z_1,\ldots,z_m)$, side information $y$, and sufficiently large $t$
+at least polynomial in $N+|y|$, where $N=\sum_i|z_i|$,
+\begin{equation}
+ K^t(Z\mid y)\ge
+ \sum_{i=1}^m K^{p_D(t)}(z_i\mid y,z_{<i})
+       -c_Dm\log(t+2)-N/D.
+\label{eq:confirmed-chain}
+\end{equation}
+The polynomial is fixed after choosing $D$ and is independent of the
+number of blocks. Its exponent need not be uniform over all accuracy
+parameters. These are bounded-time program lengths $K^t$, not Levin
+$\Kt$ values.
+
+\begin{proposition}[A time-matched chain crossing]
+\label{prop:chaincross}
+Assume collapse and fix the parameters of
+\eqref{eq:confirmed-chain}. Suppose independent arguments give
+$K^{p_D(t)}(z_i\mid y,z_{<i})\ge h_i$.
+Every program producing $Z$ from the same $y$ by time $t$, with charged
+description length $d$, satisfies
+\[
+                \sum_i h_i\le d+c_Dm\log(t+2)+N/D.
+\]
+Consequently, a strict reverse inequality would contradict collapse.
+\end{proposition}
+\begin{proof}
+The generating program witnesses $K^t(Z\mid y)\le d$.
+Substitute the conditional lower bounds into
+\eqref{eq:confirmed-chain} and combine the inequalities.
+\end{proof}
+
+The companion prefix-count argument gives more precise accounting for a
+fixed generator with an $s$-bit seed \cite{repo-empty}. It counts seeds
+consistent with successive prefixes and uses multiplicative approximate
+counting under collapse. Arithmetic coding makes the conditional costs
+telescope. For one fixed polynomial $P_0$, its conclusion is
+\[
+ \sum_i K^{P_0(t)}(z_i\mid y,z_{<i})\le s+O(m)
+\]
+when the seed length, clock and next block length are recoverable from
+the condition in polynomial time in $t$. Without that recoverability,
+the safe overhead is $O(m\log(t+2))$. The assumptions include explicit
+output and a parsable tuple; the counting predicate uses an explicit
+clock. This avoids a fractional loss in padded output length, but does
+not accelerate the acquisition of the conditionally hard blocks.
+
+\begin{lemma}[Rerunning a canonical generator]
+\label{lem:rerun}
+Fix a deterministic generator $G$ that prints a parsable tuple $Z$ from
+$y$ within $t$ steps. Suppose the next block index is recoverable from
+$(y,z_{<i})$ in time polynomial in $t$. There is a fixed polynomial
+$P_G$ such that
+\[
+                   K^{P_G(t)}(z_i\mid y,z_{<i})=O(1).
+\]
+If the index must be supplied, the upper bound is $O(\log(i+2))$.
+\end{lemma}
+\begin{proof}
+A fixed program recovers or reads the index, reruns $G(y)$, counts the
+blocks, and prints the requested one. Charge parsing, recovery and
+universal simulation to the fixed polynomial $P_G$.
+\end{proof}
+
+The polynomial $P_G$ need not equal the chain theorem's $p_D$.
+The rerun lemma rules out a claimed conditional lower bound only after
+the permitted clock is shown to accommodate that rerun. Conversely,
+enlarging the chain decoder's clock changes the lower bounds that must
+be proved. A canonical construction alone supplies neither the desired
+hardness nor an original-clock contradiction. Linear independence is
+also insufficient: successive standard basis vectors have maximal
+rank but constant-length descriptions from their dimension and prefix.
+
+\openlabel\ Prove a retained conditional hardness sum at the actual
+decoder clock, with common information and all interfaces charged.
+The chain law is available. The missing step concerns the specific
+blocks to which it would be applied.
+
+\section{A complete transfer from streaming compression lower bounds}
+\label{sec:streaming}
+The earlier invariant-streaming work motivates separating a compact
+representation from the cost of updating it \cite{repo-isr}.
+McKay, Murray and Williams provide an established transfer of precisely
+this form: appropriate simultaneous streaming space and update-time
+lower bounds for circuit compression imply $\PP\ne\NP$
+\cite{mmw2019}. The following proof specializes their consequence to
+ordinary Boolean circuits and makes the maintained object explicit.
+
+Let $N=2^n$, with $n\ge2$ known, and set $s(n)=n^2$.
+The input is the $N$-bit truth table of an $n$-variable Boolean function,
+read once in lexicographic order. Exact search-MCSP[$s$] must output a
+fan-in-two AND/OR/NOT circuit with at most $s$ gates if one exists,
+and otherwise report NO. It need not return a minimum-size circuit.
+Working space includes all stored circuit codes and computation buffers.
+Update time is the work between successive input reads; initialization
+and final reporting are charged as well. The algorithm may compute
+between reads, but it cannot reread earlier truth-table bits.
+
+\begin{theorem}[Small-space, fast-update compression under collapse]
+\label{thm:stream}
+If $\PP=\NP$, exact search-MCSP[$n^2$] has a deterministic one-pass
+algorithm with both working space and worst-case update time
+$\poly(n)=\poly(\log N)$. Initialization and final reporting have the
+same type of bound.
+\end{theorem}
+\begin{proof}
+Use a fixed padded circuit-code length
+$L=\Theta((s+n)\log(s+n))$ and a polynomial-time validity predicate
+$\operatorname{Valid}_s$. Padding permits circuits with fewer than $s$
+gates; malformed codes are rejected. Maintain a circuit $C_i$ of at
+most $s$ gates matching the first $i$ input bits. Initially any legal
+circuit, such as the projection $x_1$, suffices because the prefix is
+empty. Store the position with $n+1$ bits.
+
+When the next bit $b$ arrives at position $i$, consider
+\begin{align*}
+ \exists D\in\{0,1\}^L:\quad &\operatorname{Valid}_s(D),\quad D(i)=b,\\[-2pt]
+ &\forall x\in\{0,1\}^n:\ x<i\Longrightarrow D(x)=C_i(x).
+\end{align*}
+Here $D(x)$ means evaluation of the circuit encoded by $D$.
+The matrix evaluates explicitly supplied small circuits. This is a
+fixed $\Sigma_2^P$ predicate on polynomial-length strings, including
+when a prescribed prefix of $D$ is added. Keep the $n$-bit index width
+explicit, even at position zero. For a variable cap, $1^s$ or a
+padded $L$-bit field must supply the appropriate input scale; the
+present $s=n^2$ already has a polynomial bound in $n$.
+
+Under collapse, each such predicate is decidable in polynomial time
+in $L+n$. If no code exists, enter an absorbing NO state and discard
+the remaining stream. Otherwise recover a code by successive prefix
+queries, using at most $L$ queries, and replace $C_i$ by that circuit.
+All temporary buffers and the actual deterministic decision procedure
+use polynomial space, since their running time is polynomial.
+
+The invariant follows by induction: the new circuit agrees with the
+previous true prefix and the newly read bit. If the full truth table
+has an $s$-gate circuit $C^*$, then $C^*$ is a witness at every update,
+so rejection is impossible. If all $N$ updates succeed, $C_N$ agrees
+with every input bit and is a valid final output. Otherwise no
+$s$-gate full-table circuit can exist. This proves correctness and the
+stated resource bounds.
+\end{proof}
+
+The update preserves the previous prefix's semantics, not the old
+circuit's syntax or its predictions on unread positions. Thus an
+arbitrary successful choice loses no possible completion.
+This is a self-contained specialization of the known streaming
+compression implication. The general theorem of
+McKay--Murray--Williams permits oracle circuits and uses compact
+$\Sigma_3$ oracle queries; its oracle-model bounds must not be
+reported as unconditional ordinary-machine bounds.
+
+\paragraph{Keep the compression measures distinct.}
+The $\mathrm{MKTP}$ streaming consequence in their Theorem~1.7 concerns
+random-access $\mathrm{KT}$. Its Levin $\Kt$ circuit counterparts have
+conclusions about $\mathrm{EXP}$ circuit complexity. These are different
+tasks and conclusions; none licenses replacing the explicit circuit
+compression problem above by a Levin problem without a proved reduction
+\cite{mmw2019}.
+
+\input{proof_directions_2026-12-09/figures/streaming.tex}
+
+\begin{corollary}[The simultaneous lower-bound target]
+\label{cor:streamtarget}
+If, for every fixed $k$, no correct deterministic one-pass algorithm
+for exact search-MCSP[$n^2$] has simultaneously space $O(n^k)$ and
+worst-case update, initialization and reporting time $O(n^k)$, then
+$\PP\ne\NP$.
+\end{corollary}
+\begin{proof}
+Under collapse, Theorem~\ref{thm:stream} supplies fixed polynomial
+bounds. Choose $k$ at least their maximum exponent.
+\end{proof}
+
+Excluding only one selected polynomial exponent is insufficient:
+collapse does not identify that exponent. A decision lower bound in
+the same model would also suffice, because the search algorithm
+decides whether the required circuit exists.
+
+\begin{proposition}[Small space with unrestricted finite update time]
+\label{prop:slowupdate}
+Unconditionally, exact search-MCSP[$n^2$] has a deterministic one-pass
+algorithm using $O(L+n)=O(n^2\log n)$ working space and
+$2^{O(L+n)}$ worst-case update time.
+\end{proposition}
+\begin{proof}
+Keep the same prefix-circuit invariant. Enumerate all $L$-bit candidate
+codes and, for each valid code, enumerate all $n$-bit inputs preceding
+$i$ to test agreement with $C_i$ and the new bit. Store only the two
+codes, the enumeration counters and circuit-evaluation workspace.
+There are at most $2^L2^n\poly(L+n)$ operations per update and
+$O(L+n)$ live bits. Select the first successful candidate or reject
+permanently if none exists. The preceding correctness proof applies.
+\end{proof}
+
+\openlabel\ Prove a joint space/update lower bound, rather than a
+pure storage lower bound. The unconditional algorithm shows why
+counting distinguishable stream states alone cannot establish the
+desired separation. A reduction from equality, information transfer,
+or another hard task must preserve lexicographic stream access, the
+circuit cap, input scale, output requirements and both charged
+resources. No such unrestricted reduction is proved here.

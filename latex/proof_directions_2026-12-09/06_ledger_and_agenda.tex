@@ -1,0 +1,263 @@
+\section{Known-root local certificates can still be large}
+\label{sec:localdiagonal}
+The recent SLC and inductive-region notes give an obstruction relevant
+to replacing complete histories by a single terminal invariant
+\cite{repo-slc,repo-isr}. Use a fixed circuit-marker format for a finite
+succinct alternating game. Root, terminal, and transition checks are
+polynomial-time on polynomial-width addresses. Positive reachability
+uses a clock or well-founded rank. The format is sound by induction and
+complete with an unrestricted finite truth-table representation.
+Let $E(G,b,1^B)$ denote bounded admission of a marker for root value $b$.
+This is one fixed $\Sigma_2^P$ predicate.
+
+\begin{proposition}[Conditional known-root noncoverage]
+\label{prop:knownroot}
+Under $\PP=\NP$, this format has uniformly describable finite succinct
+games of each known root value whose marker descriptions exceed $2^n$
+bits, although finite markers exist.
+\end{proposition}
+\begin{proof}
+Parse an $n$-bit $x$ as a machine $M$, a space constant $c\le n$, a bit
+$b$, and padding. Construct its clocked $cn$-space alternating game
+$G(M,x,c)$ uniformly, with a fixed default for malformed data.
+Use a binary configuration-count clock long enough to preserve the
+least-fixed-point acceptance value of the finite alternating
+configuration graph. Its counter has polynomial width in the encoded
+parameters. Clock truncation therefore changes no root value.
+Under collapse,
+\[
+ D(x)=b\mathbin{\oplus}E(G(M,x,c),b,1^{2^n})
+\]
+is computable in $2^{O(n)}$ time: the game encoding has polynomial
+length, and the admission input has length $2^n+\poly(n)$.
+By the alternation theorem
+$\operatorname{ASPACE}(O(n))=\operatorname{DTIME}(2^{O(n)})$
+\cite{cks1981}, a fixed alternating linear-space machine $M_0$ decides
+$D$. Choose a sufficient space constant $c_0$ afterward.
+On sufficiently long padded inputs encoding $(M_0,c_0,b)$, the game root
+is $D(x)$. If admission were YES, soundness would make the root $b$,
+while the definition makes it $1-b$. Hence admission is NO and the root
+is $b$. Finite completeness gives a marker, but none within $2^n$.
+\end{proof}
+
+\scope\ This conditional result concerns the specified local formats.
+It is not a proof-system-independent lower bound or a separation.
+The space constant depends on the admission algorithm, so enlarging
+the cap while retaining its old constant is invalid.
+A specialized short-invariant theorem for the FWLD family remains a
+possible target. A generic inference from a known answer to a small
+local certificate does not.
+
+\section{Lipschitz Squeeze, contraction, and model-specific lower bounds}
+\label{sec:ledger}
+Retain the terms \emph{Lipschitz Squeeze} and \emph{Lipschitz Contraction}.
+For query lengths $L_i$, put
+$V_q=\sum_i(L_i+1)$ and $L_{\max}=\max_i(L_i+1)$.
+A fixed SAT time bound $K(L+1)^p$, $p\ge1$, gives
+\[
+ T\le H+K V_qL_{\max}^{p-1}+D_{\rm work}.
+\]
+With exponent coordinates $(g,v,\beta,d)$, this is the bound
+\[
+ F_p(g,v,\beta,d)=\max\{g,\ v+(p-1)\beta,\ d\}.
+ \tag{LS}\label{eq:ls}
+\]
+It is $1$-Lipschitz in the weighted distance
+$\max\{|\Delta g|,|\Delta v|+(p-1)|\Delta\beta|,|\Delta d|\}$:
+apply the triangle inequality to each affine term and then to their
+maximum. For $p=1$ the unused $\beta$ coordinate makes this a
+pseudometric.
+
+A computational contraction needs an implemented semantic-preserving
+transformation. If it actually yields
+$E_{k+1}\le(1-\alpha_k)E_k+\eta_k$, with $0\le\alpha_k\le1$,
+divergent $\sum_k\alpha_k$, and $\eta_k\le L\alpha_k$, then
+$\limsup_k E_k\le L$.
+Indeed $E_k-L\le(E_0-L)\prod_{i<k}(1-\alpha_i)$, and the product tends
+to zero. This analytic fact does not establish the computational update
+or pay for earlier transformations. The divergent-series proposals
+remain conditional on retained gains.
+
+\paragraph{Cumulative memory and information transfer.}
+For visited writable footprint $S_t$, set
+$\CM=\sum_{t<T}\max(1,S_t)$. Then
+$T\le\CM\le T\max(1,S)$.
+Bounded footprint growth from a bounded initial footprint also gives
+$S^2=O(\CM+1)$.
+Sequential-input cuts can impose communication of complete work
+configurations across many boundaries. Random access can bypass that
+interface. Existing SAT time--space bounds exclude specified low-time,
+small-space combinations; they do not exclude every polynomial exponent
+\cite{flmv2005}.
+The illustrative exponent tuple
+$(T,S,\CM)=(n^{10},n^3,n^{13})$ is compatible with a quadratic cumulative
+floor. It is a consistency check on inequalities, not a SAT algorithm.
+
+\paragraph{Kannan and easy witnesses.}
+Fixed-degree circuit hardness has the order $\forall d\,\exists L_d$,
+not one common exponent for every language under collapse
+\cite{kannan1982}. For a matched hard family, an upper exponent
+$u_d+pB_d<d$ would contradict the lower exponent.
+A resource-preserving compiler is still required.
+The relevant easy-witness lemma assumes a common fixed circuit exponent
+for all NP languages \cite{murraywilliams2019}.
+Ordinary $\PP=\NP$ does not provide that stronger hypothesis.
+Nor does a space-only simulation automatically bound time,
+certificate length, and acquisition simultaneously.
+
+\begin{longtable}{p{.06\linewidth}p{.26\linewidth}p{.59\linewidth}}
+\caption{Preserved forbidden-region ledger. These are scoped exclusion
+criteria, not twenty independent unrestricted SAT lower bounds.}\\
+\toprule No. & Channel & Applicability or transfer required\\
+\midrule\endfirsthead
+\toprule No. & Channel & Applicability or transfer required\\
+\midrule\endhead
+1 & Lipton--Viglas & Applicable small-space SAT machine model and time threshold.\\
+2 & FLMV & Proved time--space region for the same SAT representation.\\
+3 & Alternation trading & Fixed model, alternation overhead, and simultaneous resources.\\
+4 & Information transfer & Unavoidable communication at the specified cuts for the actual task.\\
+5 & Cumulative memory & A matched input-access model; sequential cuts do not imply RAM bounds.\\
+6 & Materialization & Independently required simultaneous retention with actual bit lengths.\\
+7 & Kannan compiler & The same hard function and an upper exponent below its lower exponent.\\
+8 & FWLD & Same common input, program length, output format, and clock.\\
+9 & B-FWLD & A positive short history contradicts nonadmission; a correct NO does not.\\
+10 & Levin lower bound & All producing programs in the stated unconditional universe.\\
+11 & Levin-hard PH subset & An infinite fixed-PH subset with superlogarithmic Levin hardness.\\
+12 & Oracle Levin & Explicit ordinary queries; description and runtime both charged.\\
+13 & Overlapping kernels & Correct reconstruction with the same conditioning and clock.\\
+14 & Sparse semantic errors & An actual coverage or classifier guarantee, not counting alone.\\
+15 & Plateau contraction & A proved retained gain after repair and acquisition.\\
+16 & Residual rank & Same acquisition and selector universe as Theorem~\ref{thm:residual}.\\
+17 & Inverse CLOCK & Total authentication size, not only the terminal circuit.\\
+18 & Chain rule & Lower bounds at the relaxed decoder clock and actual error budget.\\
+19 & Solver contract & A task and deadline guaranteed by the hypothetical solver.\\
+20 & Auditor/ETAD & An incorrect verdict or missed guaranteed deadline; bounded NO may be correct.\\
+\bottomrule
+\end{longtable}
+
+ZFC and physical-state mechanisms provide additional scoped statements,
+not automatic new branches of a contradiction.
+Likewise, several formal Boolean-ideal lifting and quotient-certificate
+formulations in the recent notes reduce to the same coverage obligation
+\cite{repo-bil,repo-bqi}. They cannot be counted as independent
+alternatives whose failures jointly prove separation.
+
+\section{Literature leads and next proof contracts}
+\label{sec:agenda}
+\paragraph{A recently published range-avoidance lead.}
+Chung et al.'s December 7, 2026 publication studies randomized hardness of
+range avoidance, including AffineAvoid and CollisionAvoid, and its
+connection to one-way functions \cite{chung2026}.
+It also relates randomized avoidance to approximation of Levin complexity.
+This is relevant to annihilators and indexed candidates, but the input
+circuits are explicit. The result does not construct a small, cheaply
+acquired circuit for the long universal computation.
+The paper's preprint predates its publication.
+
+\paragraph{The surviving branch.}
+Under hypothetical collapse, small semantic objects can exist while
+every positive certificate below a chosen cap is correctly rejected.
+Acquiring a sound representation can require an exponent that grows
+with the requested hardness. This branch is compatible with the
+displayed inequalities. Combining the forbidden regions has not
+eliminated it.
+
+\paragraph{Priority A: an indexed output family.}
+Specify $G_b$, its exact admission universe, per-index exponent $r(b)$,
+index coefficient $g(b)$, and full description coefficient $\kappa$.
+Prove coverage independently and then show the ratios in
+\eqref{eq:indexratio} are unbounded.
+A fixed fractional index saving with $r(b)=o(b)$ suffices.
+Full-list generation and recognition of the successful index are
+unnecessary.
+
+\paragraph{Priority B: computational streaming lower bounds.}
+For dense ordered search-MCSP with cap $n^2$, exclude every simultaneous
+polynomial workspace/update budget.
+Proposition~\ref{prop:slowupdate} rules out a pure information-capacity
+space proof. A reduction must preserve cap, truth-table length, order,
+preprocessing, update time, and final reporting.
+
+\paragraph{Priority C: one affordable outer span.}
+Prove soundness, at most $N$ spurious dimensions, and
+\eqref{eq:clockcontract} for the sparse FWLD computation.
+The feature-census theorem supplies a concrete possible template.
+Its dimension and evaluation cost require independent bounds.
+
+\paragraph{Priority D: conditional hardness after relaxation.}
+Construct a joint printer and independently hard conditional blocks
+meeting Proposition~\ref{prop:chaincross}. Explain why the permitted
+decoder cannot simply rerun the printer.
+Unconditioned hardness or rank alone is insufficient.
+
+\paragraph{Finite cutoffs and ZFC.}
+The cutoff equivalence precisely specifies what universal finite auditing
+would need; bounded fixed points explain legitimate long-proof NO
+branches. These are diagnostic and equivalence results at present.
+Their universal completion premise is not an established consequence
+of collapse or physical finiteness.
+
+\paragraph{Relativization.}
+The uniform cutoff argument relativizes when the candidates,
+exhaustive verification, and proposed majorant all receive the same
+oracle. Baker--Gill--Solovay give oracles with opposite outcomes for the
+relativized P versus NP question \cite{bgs1975}.
+Circuit, ZFC, or algebraic terminology alone does not exhibit a
+nonrelativizing step. Each proposed closure must identify the actual
+structural lemma that survives this check in the ordinary model.
+No barrier bypass is claimed here.
+
+\begin{theorem}[Conditional disjunctive closure]
+If $\PP=\NP$ forces at least one of the sufficient open conditions above,
+with all hypotheses of its corresponding theorem satisfied on the same
+task and encoding, then $\PP\ne\NP$.
+\end{theorem}
+\begin{proof}
+Assume equality, fix its algorithms and finite constants, and apply the
+sufficient theorem for the resulting branch. That theorem gives a
+contradiction.
+\end{proof}
+The unproved work is to force at least one of those branches.
+The individual implications do not establish that disjunction.
+
+\appendix
+\section{Source map and retained corrections}
+\label{app:sources}
+The companion \code{source_audit.md} records exact selected paths,
+commit identifiers, and content hashes. Earlier manuscripts are preserved.
+Discussion retrieval locates prior ideas; source texts and the
+explicit derivations control the mathematical claims.
+
+\begin{longtable}{p{.18\linewidth}p{.34\linewidth}p{.39\linewidth}}
+\toprule Date/track & Source examined & Consequence retained\\
+\midrule\endfirsthead
+\toprule Date/track & Source examined & Consequence retained\\
+\midrule\endhead
+Dec.\ 4 & Actual-path witness manuscript & Off-path repair is unnecessary if every actual affirmative query has coverage; actual coverage remains required.\\
+Dec.\ 5 & Inductive regions and ordered/sparse streaming & Partial regions can replace exact histories; arbitrary indexed observations differ from ordered truth-table bits.\\
+Dec.\ 6 & Clocked finite audit (CFA) & Unary bounded audits, binary succinct audits, and global correctness are distinct.\\
+Dec.\ 7 & Rank census (RCF), local certificates (SLC) & Supplied features enable rank queries; known roots do not guarantee short local markers.\\
+Dec.\ 7 & Maze and cumulative-memory notes & Hidden acquisition and sequential input cuts retain their access-model restrictions.\\
+Dec.\ 8 Pacific & First B-FWLD manuscript & Self-inclusion and legitimate bounded-history NO branch.\\
+Dec.\ 8 Pacific & Semantic coverage and chain-rule manuscripts & Sparse errors, rank deficits, explicit clocks, and conditional chain laws.\\
+Dec.\ 8--9 & Empty-branch and Delta--LexSAT manuscripts & Shared-generator accounting, outer spans, event-log Levin transfer, and list criterion.\\
+Dec.\ 9 & Supplied detailed PDF and ZFC/cutoff discussion & Uniform finite-refutation equivalence and physical-$Q$ distinctions.\\
+\bottomrule
+\end{longtable}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{XX}
+\toprule Tempting inference & Correct statement\\ \midrule
+Small annihilator means a SAT lower bound & It is an existential circuit upper bound; acquisition needs proof.\\
+PH collapse makes bounded NO contradictory & NO is valid unless existence within that cap was guaranteed.\\
+Deterministic chain law needs extra hardness under $\PP=\NP$ & The forward implication is already established; clock-matched hardness remains missing.\\
+Every bounded computation inherits Pudl\'ak's floor & The theorem has specific finite-consistency targets and theory assumptions.\\
+Finite horizons give a uniform computable bound & The uniform assertion here is equivalent to separation.\\
+Small output rank implies small verification rank & The explicit counterexamples refute this inference.\\
+Incompressibility must be impossible & Counting supplies incompressible objects; efficient acquisition is the issue.\\
+Another wrapper guarantees contraction & Each synthesis and audit layer must pay its actual encoding and exponent.\\
+\bottomrule
+\end{tabularx}
+\caption{Corrections that prevent earlier gaps from recurring under different terminology.}
+\end{table}
