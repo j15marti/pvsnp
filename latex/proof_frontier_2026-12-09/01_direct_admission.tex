@@ -1,0 +1,204 @@
+\section{Direct admission improves the indexed separation criterion}
+\label{dir:section}
+The indexed Levin argument in \citet{indexed2026} compares a combined
+description-plus-log-time upper bound with a scalar lower bound. Its
+sufficient condition is $b>g(b)+\kappa+q r(b)$. The admission relation
+itself permits a stronger argument: test the description and time
+budgets separately. This removes the requirement that the index
+coefficient $g(b)$ save a fixed fraction of $b$. The acquisition and
+semantic coverage hypotheses remain substantive assumptions.
+
+\subsection{Nonadmission gives time-bounded incompressibility}
+Fix a conventional plain-program universal ordinary deterministic
+local-write machine $U$, with efficient simulation and explicit output.
+Programs have no free auxiliary input. Fix integers $j>b>1$, and put
+\[
+ h(n)=\lfloor n/2\rfloor,\qquad B(n)=n^b,\qquad W(n)=n^j.
+\]
+The predicate $\Adm_{n,b,j}(z)$ means that some program of length less
+than $h(n)$ produces the $n$-bit string $z$ by time $W(n)$ and has an
+authentic random-access history circuit of complete encoded length at
+most $B(n)$. Its local checker enforces the initial configuration,
+deterministic transitions, boundaries, and exact halted output.
+The history format is the same ordinary format as in \citet{prior2026}.
+It does not contain uncharged oracle gates.
+
+\begin{lemma}[Short producers have compact event histories]
+\label{dir:event}
+For fixed $j$, a $T$-step run with $T\le W(n)$ of a program shorter than $n/2$ has an
+authentic history circuit of encoded length at most
+\[
+ A_j(T+n)\log^2(T+n+2)
+\]
+for a fixed constant $A_j$, with the required $W=n^j$ address interface.
+\end{lemma}
+\begin{proof}
+Hardwire the initial data, each local write with its timestamp and
+address, and the head and control-state records. There are $O(T+n)$
+records. A time/cell query compares the records and selects the latest
+applicable write. The comparisons use logarithmic gate overhead, and
+encoding the circuit contributes another logarithm. Halting and
+absorbing padding use time comparisons. The wider interface requires
+tests on $O(j\log n)$ address bits; for fixed $j$ their cost is absorbed
+in the stated bound. This is an existential history representation,
+not a claim that a separate constructor prints it for free.
+\end{proof}
+
+\begin{lemma}[Nonadmission excludes every short fast producer]
+\label{dir:incompressibility}
+For fixed $j>b>1$, there is $c_{b,j}>0$ such that, for sufficiently
+large $n$, setting
+\[
+ \tau_b(n)=\left\lfloor c_{b,j}\frac{n^b}{(\log n)^2}\right\rfloor
+\]
+gives
+\[
+ \neg\Adm_{n,b,j}(z)
+ \quad\Longrightarrow\quad
+ K_U^{\tau_b(n)}(z)\ge h(n).
+\]
+Equivalently, no program shorter than $h(n)$ produces $z$ by
+$\tau_b(n)$. This formulation does not assign an infinite running time
+to a missing producer.
+\end{lemma}
+\begin{proof}
+Suppose a shorter program produces $z$ within the displayed clock.
+Since $b>1$, eventually $\tau_b(n)$ dominates $n$, and
+$\log(\tau_b(n)+n+2)\le(b+1)\log n$ after reducing the positive
+constant if necessary. Choose $c_{b,j}$ small enough that
+Lemma~\ref{dir:event} puts its encoded history below $n^b$.
+Also $\tau_b(n)<n^j$ for large $n$. The program, history, and actual
+halting time then witness $\Adm_{n,b,j}(z)$, a contradiction.
+\end{proof}
+
+Thus every eligible ordinary producer of a nonadmitted output needs
+$\Omega(n^b/\log^2 n)$ time. This retains more information than the
+earlier consequence $\Kt(z)\ge b\log n-O(\log\log n)$: it controls
+time for \emph{all} descriptions below the linear threshold, rather
+than only their combined Levin cost.
+
+\subsection{The strengthened indexed theorem}
+Fix an oracle machine $V$ with a fixed finite collection
+$\mathcal O=\{L_1,\ldots,L_s\}\subseteq\PH$ of oracle languages.
+Queries are explicit strings, and their construction is charged.
+Under $\PP=\NP$, choose ordinary polynomial-time implementations of
+these languages once. A fixed interpreter then converts any complete
+$V$-program of length $D$ and charged running time $T$ into an ordinary
+program with length $D+O(\log(D+2))+O(1)$ and runtime at most
+\[
+ K(D+T+1)^q,
+\]
+for fixed $K,q$. A plain concatenation convention can reduce the
+description overhead to a constant. The constants do not depend on
+the particular program being simulated.
+
+\begin{theorem}[Direct indexed admission criterion]
+\label{dir:criterion}
+Let $\mathcal B$ be an unbounded set of fixed integers $b>1$. Suppose
+that for each $b\in\mathcal B$ there are a transducer $G_b$ on $V$, a
+fixed integer $j_b>b$, permitted finite index sets $\mathcal I_{b,n}$,
+and constants $r(b)\ge1$ and $\delta_b>0$ with the following properties.
+Every permitted candidate $G_b(1^n,i)$ explicitly outputs $n$ bits in
+at most $n^{r(b)+o_b(1)}$ charged steps. Its complete generating program
+has length at most $(1/2-\delta_b)n$ for sufficiently large $n$.
+For arbitrarily large $n$, some permitted index produces an output
+$z$ satisfying $\neg\Adm_{n,b,j_b}(z)$.
+
+If the ratios $b/r(b)$ are unbounded above, then $\PP\ne\NP$.
+The conclusion also holds if these generator hypotheses are themselves
+proved only under the marked assumption $\PP=\NP$.
+\end{theorem}
+\begin{proof}
+Assume $\PP=\NP$ and fix the simulation exponent $q$. Choose one
+finite $b$ with $q r(b)<b$. Fix its generator, clock, and constants.
+At a sufficiently large successful length, hardcode the successful
+index and binary $n$. By hypothesis, all those bits, generator code,
+fixed parameters, and additional advice are already included in $D$.
+The wrapper reconstructing $1^n$ and interpreting the generator is
+already included in the charged oracle clock.
+
+The compiled description is shorter than $h(n)$, because its extra
+overhead is logarithmic and the hypothesis leaves a linear margin.
+Explicit output gives $T\ge n$, while $D=O(n)$. Hence the ordinary
+simulation takes $n^{q r(b)+o_b(1)}$ time. The strict inequality
+$q r(b)<b$ makes this smaller than $\tau_b(n)$ for sufficiently large
+$n$. Lemma~\ref{dir:incompressibility} contradicts the stipulated
+nonadmission.
+\end{proof}
+
+The successful index need not be efficiently recognizable: the proof
+hardcodes one index whose existence is hypothesized. No growing
+substitution $b=b(n)$ or uniform convergence in $b$ is used. In
+particular, the complete description bound
+\[
+ D\le[g(b)+\kappa+o_b(1)]\log n+O_b(1)
+\]
+satisfies the theorem for every finite $g(b)$, with no inequality
+between $g(b)$ and $b$. Even indices of linear length are allowed if
+their complete descriptions leave the stated margin below $n/2$.
+The new sufficient time condition is simply $q r(b)<b$ after choosing
+one parameter. In particular, $r(b)=o(b)$ suffices.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+ budget/.style={draw,rounded corners,align=center,text width=4.7cm,
+ inner sep=5pt,fill=gray!5}]
+\node[budget] (sim) at (0,0) {Fix ordinary simulations\\of the finite PH oracle pool};
+\node[budget] (desc) at (-2.8,-1.45) {Complete description\\$D+O(\log(D+2))<h(n)$};
+\node[budget] (time) at (2.8,-1.45) {Complete ordinary runtime\\$T_U\le\tau_b(n)$};
+\node[budget] (admit) at (0,-3.05) {History fits $B(n)$; halt fits $W(n)$\\the output is admitted};
+\draw[->] (sim)--(desc);
+\draw[->] (sim)--(time);
+\draw[->] (desc)--(admit);
+\draw[->] (time)--(admit);
+\end{tikzpicture}
+\caption{Direct admission checks the description and time thresholds
+separately. It does not spend the index bits against the smaller scalar
+lower bound $b\log n$ on Levin complexity.}
+\label{dir:figure}
+\end{figure}
+
+The fixed oracle pool is essential to this quantifier order. If the
+allowed PH level grows with $b$, its ordinary simulation exponent can
+also grow with $b$. A common exponent must then be proved separately;
+PH collapse alone does not supply it for variable levels.
+
+\subsection{The remaining acquisition and chain-rule obligations}
+The known prefix-search construction still fails the strengthened
+hypothesis. It submits a bounded-history predicate with an explicitly
+written unary cap $1^B$, where $B=n^b$. Writing even one such query
+costs at least $B$ steps, so that implementation has $r(b)\ge b$.
+Its collapse-based ordinary running time is polynomial in $B$, with
+exponent $O(b)$ on the $n$ scale. Replacing $1^B$ by a binary encoding
+changes the task: the history witness is no longer polynomially bounded
+in the compact input length. Fixed PH membership must be established
+again, rather than retained by notation.
+
+Preprocessing is charged to the complete producer unless supplied as
+advice, in which case its description is charged. Counting alone also
+does not supply coverage. A family of more than $2^{h(n)}$ distinct
+outputs forces a nonadmitted member, but indexing that many outputs
+costs at least $h(n)$ bits. Conversely, a large cheaply generated
+short-index family can lie entirely inside the admitted set.
+
+The conditional chain law under collapse, confirmed in the forward
+proof of Theorem 7.6 of \citet{kk2026}, requires lower bounds for
+\[
+ K^{p_D(t)}(z_i\mid y,z_{<i}),
+\]
+where $t$ is the complete tuple-generation time and the polynomial
+$p_D$ is fixed after the accuracy parameter. Lemma~\ref{dir:incompressibility}
+instead concerns unconditional $K^{\tau_b(n)}(z)$. It cannot be inserted
+at a different conditioning or clock. A conditional application must
+define admission relative to exactly $(y,z_{<i})$, charge its input
+representation, and retain hardness through $p_D(t)$. The canonical
+construction already spends at least $B$ writing its unary query,
+while the established hardness window is only $\Theta(B/\log^2 n)$.
+No such retained hardness sum is currently established.
+
+The improved frontier is therefore a weaker, explicit separation
+criterion: short complete descriptions and an acquisition exponent
+sublinear in the exclusion parameter suffice. Semantic coverage at
+that cost remains a hypothesis. No new literature priority or completed
+separation is asserted.

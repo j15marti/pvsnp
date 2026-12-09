@@ -1,0 +1,362 @@
+\section{Canonical average-case hardness and compact coverage}
+\label{cov:section}
+
+The preceding resource manuscript \cite{prior2026} constructs a canonical
+language with circuit complexity $\Omega(2^n/n)$ and, under $\PP=\NP$,
+membership in $\EE$. Its certificate-patching argument forces
+$\Omega(2^n/n^2)$ uncovered inputs for every fixed compact PH certificate
+scheme. We strengthen the canonical choice to obtain an almost-total
+coverage deficit while preserving the same exact circuit lower bound.
+The construction is a standard counting-and-concentration argument.
+It is not a proof of $\PP\ne\NP$ or a new nonrelativizing method.
+
+\subsection{A table satisfying two hardness requirements}
+\label{cov:construction}
+
+All circuits in this section have fan-in at most two. For counting we
+allow all sixteen two-input Boolean operations, two constant input wires,
+and a designated output wire. For $n\ge64$, define finite integers
+\begin{align}
+N&=2^n,&
+S(n)&=\left\lfloor\frac{N}{16(n+1)}\right\rfloor,\label{cov:params-exact}\\
+\ell(n)&=\lceil\log_2 n\rceil,&
+s(n)&=2^{\ell(n)^2},&
+r(n)&=\left\lceil\sqrt{8n\,s(n)N}\right\rceil.
+\label{cov:params-average}
+\end{align}
+The threshold $S$ concerns exact computation. The smaller threshold $s$
+concerns approximation. In particular, $s$ eventually exceeds every
+fixed polynomial, while $\log_2 s=o(n)$.
+
+\begin{lemma}[Finite parameter and counting bounds]
+\label{cov:count}
+For $n\ge64$, $s(n)\le N/(128n)$ and $r(n)\le N/4$.
+If $M(n,q)$ counts circuits on $n$ inputs with at most $q$ gates, then
+\begin{equation}
+M(n,q)\le(q+1)(n+q+2)[16(n+q+2)^2]^q.
+\label{cov:count-general}
+\end{equation}
+For the two thresholds above,
+\begin{equation}
+\log_2 M(n,S)\le N/4,
+\qquad
+\log_2 M(n,s)\le4ns.
+\label{cov:count-specific}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The parameter assertion at $n=64$ is immediate. For $\ell\ge7$ and
+$2^{\ell-1}<n\le2^\ell$, the inequality
+$\ell^2+\ell+7\le2^{\ell-1}+1\le n$ holds by induction, starting at
+$\ell=7$. Hence $s\cdot128n\le2^{\ell^2+7+\ell}\le2^n=N$.
+Thus $\sqrt{8nsN}\le N/4$; since $N/4$ is an integer, the same holds
+after taking the ceiling.
+
+For each gate, choose its type and two predecessor wires. Allowing every
+predecessor to range over all $n+q+2$ wires gives an upper bound even
+though it also counts invalid orderings. Choose the output wire and sum
+over the possible gate counts to obtain \eqref{cov:count-general}.
+For $q\in\{S,s\}$, $n+q+2\le N$ and $q+1\le N$, so
+\[
+\log_2 M(n,q)\le2n+q(4+2n).
+\]
+For $q=S$, the right side is at most
+$2n+N(n+2)/(8(n+1))\le N/4$ for $n\ge64$.
+For $q=s$, use $s\ge2$ and $n\ge4$ to bound the three terms
+$2n$, $4s$, and $2ns$ by $ns$, $ns$, and $2ns$ respectively.
+\end{proof}
+
+Call an $N$-bit table \emph{admissible} if
+\begin{align}
+T&\ne\operatorname{tt}(C)
+&&\text{for every circuit $C$ of size at most $S(n)$},
+\label{cov:exact-condition}\\
+d_H(T,\operatorname{tt}(C))&\ge N/2-r(n)
+&&\text{for every circuit $C$ of size at most $s(n)$}.
+\label{cov:average-condition}
+\end{align}
+Here $\operatorname{tt}(C)$ is the truth table in lexicographic input
+order and $d_H$ is Hamming distance.
+
+\begin{lemma}[Every short prefix has an admissible extension]
+\label{cov:prefix-extension}
+For $n\ge64$, every prescribed prefix of length $r(n)$ extends to an
+admissible table.
+\end{lemma}
+
+\begin{proof}
+Fix the prefix and choose the remaining $N-r$ bits independently and
+uniformly. For any particular circuit $C$, its distance from the random
+completion is $a+X$, where $a\ge0$ is the fixed-prefix distance and
+$X$ is binomial with parameters $N-r$ and $1/2$. Its expected total
+distance is at least $N/2-r/2$. Therefore the bounded-independent-sum
+inequality \cite{hoeffding1963} gives
+\begin{align*}
+\Pr\{d_H(T,\operatorname{tt}(C))<N/2-r\}
+&\le\exp\left(-\frac{r^2}{2(N-r)}\right)\\
+&\le\exp(-4ns).
+\end{align*}
+The second inequality uses $r^2\ge8nsN$.
+For completeness, this tail estimate follows from
+$\mathbb E\exp(\lambda\sum_{i=1}^m X_i)
+=(\cosh\lambda)^m\le\exp(m\lambda^2/2)$ for independent fair signs,
+followed by Markov's inequality and minimization over $\lambda$.
+
+A union bound and Lemma~\ref{cov:count} bound the probability of
+violating \eqref{cov:average-condition} by
+\[
+M(n,s)e^{-4ns}\le\exp((4\ln2-4)ns)<1/4.
+\]
+At most $M(n,S)\le2^{N/4}$ tables violate
+\eqref{cov:exact-condition}. Among the $2^{N-r}$ completions of our
+prefix, the fraction of these tables is at most
+\[
+2^{N/4-(N-r)}=2^{-3N/4+r}\le2^{-N/2}<1/4.
+\]
+The total excluded fraction is less than one, so an admissible
+completion exists.
+\end{proof}
+
+\begin{definition}[The strengthened canonical language]
+\label{cov:definition}
+Let $T_n^\star$ be the lexicographically first admissible table and set
+\[
+H^\star(x)=T^\star_{|x|}[\operatorname{int}(x)]
+\qquad(|x|\ge64),
+\]
+using zero-based indexing. For shorter inputs, set $H^\star(x)=0$.
+\end{definition}
+The approximation assertion is established for this new canonical
+choice. It must not be attached without proof to the earlier
+lexicographically first table satisfying only exact hardness.
+
+\begin{theorem}[Exact and average-case hardness under one definition]
+\label{cov:hard-language}
+The language $H^\star$ is recursive and satisfies, for every $n\ge64$,
+\[
+\Cmin(H_n^\star)>S(n)=\Omega(2^n/n).
+\]
+Every circuit of size at most $s(n)$ disagrees with $H_n^\star$ on at
+least $N/2-r(n)$ inputs. Moreover,
+\[
+\PP=\NP\quad\Longrightarrow\quad H^\star\in\EE.
+\]
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{cov:prefix-extension} proves existence. Both hardness claims
+then follow from admissibility. Exhaustive finite enumeration constructs
+the table without any complexity assumption, proving recursiveness.
+
+To obtain the conditional upper bound, define
+$\operatorname{Ext}^\star(1^N,p)$ to assert that an admissible $N$-bit
+table extends $p$. Reject malformed inputs and non-power-of-two $N$.
+Guess the complete table, then universally quantify over circuit codes;
+a tag distinguishes the two gate bounds. Given a table and circuit,
+evaluating the circuit on all $N$ inputs and counting disagreements
+takes polynomial time in $N$. Circuit descriptions have polynomial
+length in $N$. Thus
+$\operatorname{Ext}^\star\in\Sigma_2^P$ on the explicit input scale
+$\Theta(N)$.
+
+Under $\PP=\NP$, this one fixed predicate has a polynomial-time
+algorithm. Greedy prefix search makes $N$ queries to construct the
+lexicographically first admissible table, in $N^{O(1)}=2^{O(n)}$ time.
+Return the requested bit to decide $H^\star$.
+\end{proof}
+The witness still contains $N=2^n$ bits. A binary description of $N$
+does not put this full-table search in PH on the original $n$-bit
+scale. All per-instance computations are finite; the upper bound just
+proved is exponential, not polynomial, in that scale.
+
+\subsection{A quantitative law for errors and abstentions}
+\label{cov:partial}
+
+A partial decision circuit has a defined bit and a value bit. It may
+return $0$, $1$, or an abstention $\bot$. For a fixed input length,
+let $e$ count wrong non-abstaining answers, $u$ count abstentions, and
+$c=N-u$ count covered inputs. These counts use the uniform set of all
+$N$ inputs; no distributional promise is hidden in the notation.
+
+\begin{theorem}[Errors--abstentions inequality]
+\label{cov:tradeoff}
+If the two circuits obtained by replacing every abstention with 0 and
+with 1 each have at most $s(n)$ gates, then
+\begin{equation}
+2e+u\ge N-2r(n),
+\qquad\text{equivalently}\qquad c-2e\le2r(n).
+\label{cov:error-law}
+\end{equation}
+In particular, every sound such partial circuit covers at most $2r(n)$
+inputs.
+\end{theorem}
+
+\begin{proof}
+Let $u_0$ and $u_1$ count abstentions on inputs with true values 0 and 1.
+The constant-0 completion makes $e+u_1$ errors and the constant-1
+completion makes $e+u_0$ errors. Each count is at least $N/2-r(n)$ by
+Theorem~\ref{cov:hard-language}. Add the inequalities and use
+$u_0+u_1=u$. Soundness sets $e=0$.
+\end{proof}
+
+If at most an $\varepsilon<1/2$ fraction of the answered inputs are
+wrong, so $e\le\varepsilon c$, then
+\[
+(1-2\varepsilon)c\le2r(n).
+\]
+The same errors--abstentions inequality holds in expectation for a
+randomized procedure whose every fixed-seed completion meets the
+circuit bound: apply the theorem for each seed and average. All
+varying advice, random bits, and ordinary implementation costs must
+remain within that circuit-size premise.
+
+\begin{theorem}[Almost-total compact PH coverage deficit]
+\label{cov:ph-deficit}
+Assume $\PP=\NP$. Fix sound PH predicates $V_0,V_1$ with a fixed
+polynomial certificate-length bound. Let $c_V(n)$ be the number of
+$n$-bit inputs to $H^\star$ for which either answer has an admitted
+certificate. For every such fixed scheme there is $n_V$ such that
+\begin{align}
+c_V(n)&\le2r(n)=2^{n/2+O((\log n)^2)},\label{cov:covered}\\
+u_V(n)&\ge2^n-2r(n)\qquad(n\ge n_V).
+\label{cov:uncovered}
+\end{align}
+The conclusion also holds for a fixed finite coalition of sound
+compact PH formats, or polynomially many uniformly indexed formats
+with common fixed PH levels and polynomial caps.
+\end{theorem}
+
+\begin{proof}
+For each $b$, the certificate-existence predicate
+$Q_b(x)=\exists w:\ V_b(x,w)$, with the stated witness cap, belongs
+to a fixed level of PH. Under collapse both predicates are in P and
+have polynomial-size ordinary circuits. Return their certified value,
+or abstain if neither holds. Soundness excludes simultaneous
+certificates for opposite answers. The two constant completions have
+polynomial size and hence at most $s(n)$ gates for all sufficiently
+large $n$. Theorem~\ref{cov:tradeoff} gives $c_V(n)\le2r(n)$.
+
+By the definition of $r$,
+\[
+\log_2 r(n)=\frac n2+\frac{\ell(n)^2}2+
+\frac{\log_2 n}2+\frac32+o(1)
+=\frac n2+O((\log n)^2).
+\]
+For a coalition, include its format index in the certificate. Under the
+stated uniformity and common-bound conditions the union is again one
+fixed compact PH scheme, to which the same argument applies.
+\end{proof}
+
+The covered fraction is at most $2^{-n/2+O((\log n)^2)}$.
+This theorem concerns $H^\star$, not ordinary Circuit-SAT. It shows
+that collapse cannot be used to infer compact coverage of every
+exponential computation. A correct certificate-NO response is
+compatible with collapse on this task.
+
+\subsection{An explicit matching partial certifier}
+\label{cov:matching}
+
+\begin{proposition}[A polynomial-time certified zero prefix]
+\label{cov:prefix-certifier}
+For every $n\ge64$, the first $r(n)$ entries of $T_n^\star$ are zero.
+There is one ordinary polynomial-time partial procedure that certifies
+exactly those $r(n)$ inputs at each such length.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{cov:prefix-extension} applied to $0^{r(n)}$ gives an
+admissible table with that prefix. The lexicographically first
+admissible table must share it. The procedure returns the certified
+answer 0 when $\operatorname{int}(x)<r(|x|)$ and abstains otherwise.
+The parameters, including the integer square root, can be computed
+with polynomially many operations on $O(n)$-bit integers. Equivalently,
+use a polynomial-time verifier with an empty certificate for this
+index comparison and no admitted certificates for answer 1.
+\end{proof}
+
+The precise asymptotic coverage window is
+\begin{align*}
+&\exists V_{\rm prefix}\in\PP\quad
+  \forall n\ge64:\ c_{V_{\rm prefix}}(n)=r(n),\\
+&\PP=\NP\ \Longrightarrow\
+  \forall V\ \exists n_V\ \forall n\ge n_V:\ c_V(n)\le2r(n).
+\end{align*}
+There is no common starting length for all certificate schemes.
+In particular, do not maximize over all fixed schemes separately at
+each finite length: a different machine can hardcode any one finite
+truth table as an exceptional case. The meaningful upper statement
+concerns each fixed scheme over its unbounded family of finite inputs.
+The numerical factor of two is not claimed to be optimal.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\node[box,text width=7cm] (h) at (0,0)
+ {Canonical $H^\star$: exact and average-case conditions};
+\node[box,text width=3.7cm] (exact) at (-4.3,-1.55)
+ {Exact hardness\\$\Cmin(H_n^\star)>S(n)$};
+\node[box,text width=3.7cm] (average) at (0,-1.55)
+ {Partial circuits\\$c-2e\le2r(n)$};
+\node[box,text width=3.7cm] (prefix) at (4.3,-1.55)
+ {Prefix extension\\P certifier covers $r(n)$};
+\node[box,text width=7cm] (window) at (2.15,-3.35)
+ {Under $\PP=\NP$: $r(n)$ is achieved;\\
+ each fixed compact PH scheme eventually covers at most $2r(n)$};
+\draw[arrow] (h)--(exact);
+\draw[arrow] (h)--(average);
+\draw[arrow] (h)--(prefix);
+\draw[arrow] (average)--(window);
+\draw[arrow] (prefix)--(window);
+\end{tikzpicture}
+\caption{Two hardness scales are retained in one function. The explicit
+prefix certifier is compatible with the coverage ceiling. The lower
+node is an obstruction theorem, not an unproved separation step.}
+\label{cov:figure}
+\end{figure}
+
+\subsection{Fallback cost and the remaining separation target}
+\label{cov:target}
+
+The exact lower bound remains available even though the approximation
+threshold $s(n)$ is smaller. Under collapse, let $Q_0,Q_1$ be the two
+polynomial-circuit admission predicates of a sound scheme. If a
+fallback $R_n$ is correct on its uncovered inputs, then
+\[
+Q_1(x)\lor
+\bigl(\neg Q_0(x)\land\neg Q_1(x)\land R_n(x)\bigr)
+\]
+computes $H_n^\star$. Consequently the fallback's total Boolean
+function has circuit complexity at least
+\[
+S(n)-n^{O(1)}=\Omega(2^n/n).
+\]
+Under the ordinary receiver and charged-advice conventions of
+\cite{prior2026}, nearly linear time-to-circuit simulation also gives
+$\tau_R(n)+D_R(n)=\Omega(2^n/n^2)$. These statements do not assert
+that every SAT solver must execute this fallback.
+
+The stronger coverage result supplies the following precise sufficient
+target for a separation argument: independently prove that one fixed
+sound compact PH scheme for $H^\star$ covers more than $2r(n)$ inputs
+at infinitely many sufficiently large lengths. Under $\PP=\NP$,
+Theorem~\ref{cov:ph-deficit} would prohibit this. Complete coverage is
+therefore unnecessary for this route. The established prefix scheme
+covers $r(n)$ and does not cross the threshold; no scheme crossing it
+has been established here.
+
+Finally, the square-root scale in the coverage bound has a useful
+limitation. For any Boolean function $f$, set $g(x)=(-1)^{f(x)}$ and
+define the normalized Walsh coefficients
+\[
+\widehat g(a)=N^{-1}\sum_x g(x)(-1)^{a\cdot x}.
+\]
+Orthogonality gives $\sum_a\widehat g(a)^2=1$. Some coefficient thus
+has magnitude at least $1/\sqrt N$, so a parity or its complement
+agrees with $f$ on at least $1/2+1/(2\sqrt N)$ of the inputs. Such a
+parity has a linear-size circuit. An average-case condition against
+all small circuits cannot therefore require $r<\sqrt N/2$.
+Our $r=2^{n/2+O((\log n)^2)}$ is near this unavoidable scale for the
+method. This observation does not claim that every function has a
+sound compact certifier covering $\sqrt N$ inputs.
+

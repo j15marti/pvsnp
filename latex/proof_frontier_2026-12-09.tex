@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,tabularx,array,xcolor}
+\usepackage{tikz,pgfplots,float,caption,fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{146D73}
+\definecolor{ochre}{HTML}{996222}
+\definecolor{pale}{HTML}{EEF4F8}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdftitle={Strengthened Proof Chains for P versus NP},
+ pdfauthor={pvsnp research working notes, prepared with AI assistance}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{P versus NP: strengthened proof chains}}
+\fancyhead[R]{\small 9 December 2026}
+\fancyfoot[L]{\footnotesize Intermediate theorems; separation remains open}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.16}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Open hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathrm P}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\PH}{\mathrm{PH}}
+\newcommand{\EE}{\mathrm E}
+\newcommand{\Cmin}{\operatorname{C}_{\min}}
+\newcommand{\MCSP}{\mathrm{MCSP}}
+\newcommand{\Kt}{\operatorname{Kt}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\polylog}{\operatorname{polylog}}
+\newcommand{\Adm}{\operatorname{Adm}}
+\newcommand{\Clock}{{\mathrm{CLOCK}}}
+\newcommand{\CM}{\operatorname{CM}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\tikzset{box/.style={draw=navy,rounded corners=2pt,fill=pale,
+ align=center,inner sep=6pt,font=\small},
+ gap/.style={box,draw=ochre,fill=orange!6},
+ arrow/.style={-{Latex[length=2mm]},thick,draw=navy}}
+\title{\textcolor{navy}{Strengthened Proof Chains for P versus NP}\\[6pt]
+\large Direct admission, quantitative certificate coverage,\\
+and a streaming lower-bound frontier}
+\author{pvsnp research working manuscript\\
+\small Prepared with AI assistance}
+\date{December 9, 2026, Pacific Time}
+\begin{document}
+\maketitle
+\begin{center}
+\fcolorbox{navy}{pale}{\parbox{0.92\linewidth}{
+\textbf{Status.} The intermediate results and conditional implications
+below have explicit proofs. The hypotheses that would complete a
+separation are identified and remain unproved. This manuscript does
+not prove $\PP\ne\NP$ or $\PP=\NP$. No claim of novelty or formal
+proof-assistant certification is made.}}
+\end{center}
+\begin{abstract}
+We strengthen three proof chains from the recent resource-clock,
+finite-window, and Williams-method manuscripts. First, direct
+admission keeps program length and execution time as separate
+constraints. This removes the earlier requirement of a fixed
+fractional saving in index-description bits: short complete
+descriptions and a sufficiently small acquisition exponent suffice.
+Second, a new canonical truth table satisfies simultaneous exact and
+average-case circuit hardness. Under $\PP=\NP$, it belongs to $\EE$,
+yet every fixed compact PH certificate scheme covers at most
+$2^{n/2+O((\log n)^2)}$ of its $2^n$ inputs, eventually. An explicit
+polynomial-time partial certifier attains the same coverage scale.
+Third, a self-contained streaming construction shows that a fixed
+$N^{1.01}$ time lower bound for low-threshold MCSP on one work tape
+would imply separation. We isolate a sufficient time-sensitive
+hitting property, prove why storage-only arguments cannot supply it,
+and audit the threshold mismatch with existing lower bounds.
+All programs, clocks, descriptions, advice, and queries are charged
+on their actual encoding scale. The terminal contradictions are
+precise; forcing their remaining premises is the unresolved work.
+\end{abstract}
+\clearpage
+\tableofcontents
+\newpage
+
+\section{Scope, quantifiers, and what improved}
+\label{front:scope}
+
+The purpose of this iteration is to weaken the remaining sufficient
+hypotheses and to identify which available methods can actually
+prove them. Earlier notes developed the resource clock, indexed Levin
+diagonalization, semantic coverage, sparse rank, and the Lipschitz
+Squeeze. The present document preserves their model restrictions and
+improves three specific interfaces \cite{indexed2026,prior2026,streaming2026}.
+Selected December 4--9 research is recorded in the companion source
+audit. This is a targeted review, not a claim to have independently
+verified every historical repository statement.
+
+\paragraph{Finite resources and an unbounded family.}
+Every individual input, circuit, witness, time budget, and space
+budget in this manuscript is finite. An asymptotic theorem ranges over
+arbitrarily large finite inputs. A fixed numerical universe cutoff
+does not replace that quantifier. A resource clock may halt a machine
+when a charged budget is exhausted; the clock by itself does not
+guarantee that an object exists within that budget.
+
+\paragraph{Conventions.}
+All logarithms are base two unless denoted $\ln$.
+The class $\EE$ is $\bigcup_{c>0}\mathrm{DTIME}(2^{cn})$.
+The quantity $\Cmin(f)$ counts gates in ordinary fan-in-two Boolean
+circuits. Complete circuit descriptions additionally encode wires,
+types, inputs, and outputs. The finite-clock assertion
+$K_U^t(z)\ge h$ means that no ordinary program shorter than $h$ prints
+$z$ within $t$ steps. Thus no infinite resource value is needed.
+Levin's $\Kt$ charges program length plus logarithmic running time;
+the indexed $\mathrm{KT}$ used in some MCSP results is a different
+measure. Polynomial exponents may depend on a fixed machine or
+language, but not on its growing input length.
+
+\paragraph{The collapse quantifier.}
+The assumption $\PP=\NP$ yields
+\[
+ \forall L\in\PH\quad \exists M_L,K_L,a_L\quad
+ \forall x:\ M_L(x)=L(x),\qquad T_{M_L}(x)\le K_L(|x|+1)^{a_L}.
+\]
+Here $M_L$ is an ordinary deterministic algorithm and $K_L,a_L$ are
+finite constants. This does not specify a universal exponent for
+all languages. A fixed finite pool of explicitly encoded PH queries
+does have a common simulation exponent after its algorithms are
+fixed. Section~\ref{dir:section} uses exactly that weaker fact.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{P{.18\linewidth}YY}
+\toprule Route & Improvement established here & Remaining sufficient premise\\
+\midrule
+Direct FWLD admission & Description and time thresholds are tested
+separately; fractional index savings are unnecessary. & A short-description
+indexed family reaches a nonadmitted output with $b/r(b)$ unbounded.\\
+Canonical coverage & Almost every input lacks a compact certificate;
+an explicit partial certifier matches the coverage scale. & One fixed
+sound compact PH scheme covers more than $2r(n)$ inputs infinitely often.\\
+Streaming MCSP & Under collapse, low-threshold MCSP has one-work-tape
+time $N^{1+o(1)}$. & Exclude time $O(N^{1.01})$ at the same threshold
+and input convention, or prove the specified hitting property.\\
+\bottomrule
+\end{tabularx}
+\caption{Each row supplies a complete conditional proof chain.
+None of the remaining premises is asserted as established.}
+\label{front:table}
+\end{table}
+
+\paragraph{A change of canonical language is explicit.}
+The new language $H^\star$ in Section~\ref{cov:section} adds an
+approximation-hardness constraint to the earlier exact-hardness
+definition. The improved coverage theorem concerns this new language.
+It is not silently attached to the previous canonical table or to
+Circuit-SAT. All retained exact-hardness and exponential-time
+properties are reproved for $H^\star$.
+
+\input{proof_frontier_2026-12-09/01_direct_admission.tex}
+\input{proof_frontier_2026-12-09/02_coverage.tex}
+\input{proof_frontier_2026-12-09/03_streaming.tex}
+\input{proof_frontier_2026-12-09/04_logical_frontier.tex}
+
+\begingroup
+\raggedright
+\bibliographystyle{plainnat}
+\bibliography{proof_frontier_2026-12-09}
+\endgroup
+\end{document}

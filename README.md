@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## December 9, 2026: Strengthened proof chains and the low-threshold MCSP target
+
+[Compiled PDF](documents/proof_frontier_2026-12-09/proof_frontier_2026-12-09.pdf) | [Main LaTeX](latex/proof_frontier_2026-12-09.tex) | [Proof sections and vector diagrams](latex/proof_frontier_2026-12-09/) | [BibTeX](latex/proof_frontier_2026-12-09.bib) | [Complete source package](documents/proof_frontier_2026-12-09/proof_frontier_2026-12-09_source.zip) | [Source audit](documents/proof_frontier_2026-12-09/source_audit.md).
+
+Strengthens three proof chains after reviewing the recent FWLD, coverage, rank, and Williams-method notes and the primary streaming-compression literature. Direct admission removes the earlier fractional index-description saving requirement: a short complete description and an acquisition exponent with unbounded b/r(b) suffice. A new canonical H-star retains Omega(2^n/n) circuit hardness while adding average-case hardness; under P=NP, every fixed compact PH certificate scheme eventually covers at most 2r(n)=2^{n/2+O((log n)^2)} inputs. An explicit P partial certifier covers r(n), so certificate-NO remains legitimate on this task. The streaming route gives a concrete sufficient target: exclude O(N^1.01) time for MCSP with threshold n^2, N=2^n, in the specified length-informed one-work-tape model. Includes proofs of compact slow updates, a one-way communication upper bound, the space-only hitting-set obstruction, and a sufficient time-sensitive hitting property. The threshold mismatch with the existing nearly quadratic lower bound is explicit.
+
+**Status: improved intermediate theorems and three precise conditional separation contracts; P versus NP remains open.** No crossing of the remaining coverage, acquisition, or low-threshold time boundary is established. Earlier manuscripts are preserved. The new source and diagrams are compiled and checked; see the [document guide](documents/proof_frontier_2026-12-09/README.md) for scope, validation, and reproducible build instructions.
+
 ## December 9, 2026: Williams methods and sharpened resource transfers
 
 [Compiled PDF](documents/williams_resource_transfer_2026-12-09/williams_resource_transfer_2026-12-09.pdf) | [LaTeX](latex/williams_resource_transfer_2026-12-09.tex) | [BibTeX](latex/williams_resource_transfer_2026-12-09.bib) | [Build and scope](documents/williams_resource_transfer_2026-12-09/README.md).

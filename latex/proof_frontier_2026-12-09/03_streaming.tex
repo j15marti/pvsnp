@@ -1,0 +1,292 @@
+\section{Streaming compression and a precise lower-bound target}
+\label{stream:section}
+
+The streaming route supplies an established implication from a restricted
+computational lower bound to $\PP\ne\NP$. Its remaining premise concerns
+the time needed to update a compact representation. The existence of a
+compact representation alone does not supply that premise. We specialize
+the theorem of McKay, Murray and Williams \cite{mmw2019}, extend the
+prefix-circuit formulation in the earlier manuscript \cite{streaming2026},
+and isolate a time-sensitive generator property that would finish this
+particular proof chain.
+
+\subsection{Model and the conditional upper bound}
+\label{stream:model}
+
+Let $N=2^n$, $n\ge16$, and consider either threshold
+\[
+ s(n)=n^2\qquad\hbox{or}\qquad
+ s(n)=2^{\lceil\sqrt n\rceil}.
+\]
+An input is an $N$-bit truth table, streamed in lexicographic order.
+The parameter $n$ is supplied before the table in a self-delimiting
+$O(n)$-bit header. Header processing is charged. This convention makes
+the knowledge of the stream length explicit. Write
+$\mathrm{DTIME}_{1,\ell}[T(N)]$ for deterministic time $O(T(N))$ with
+this length convention, one two-way read/write work tape, and one
+one-way read-only input tape. The input head may pause but cannot move
+left. All machines have a fixed finite description. The length
+declaration is promised correct: the time bounds and lower-bound
+target range over these well-formed tables. No claim about efficient
+rejection of arbitrarily malformed length declarations is used.
+
+The decision problem $\MCSP[s]$ asks whether the table has an ordinary
+fan-in-two Boolean circuit with at most $s$ gates. Its search version
+returns such a circuit or reports NO. Minimum-size output is unnecessary.
+Use padded codes of length
+\[
+             L=\Theta\bigl((s+n)\log(s+n)\bigr)
+               =\Theta\bigl(s\log(s+n)\bigr).
+\]
+A polynomial-time predicate $\operatorname{Valid}_s$ recognizes valid
+codes. Space includes codes, counters and all computation buffers.
+Update time includes all work between consecutive stream reads;
+initialization and final reporting are also charged.
+
+\begin{theorem}[Fast prefix maintenance under collapse]
+\label{stream:collapse}
+If $\PP=\NP$, exact search-$\MCSP[s]$ has a deterministic one-pass
+algorithm with space, worst-case update time, initialization time and
+final reporting time all bounded by $\poly(s+n)$.
+\end{theorem}
+\begin{proof}
+After reading $i$ bits, maintain a circuit $C_i$ of size at most $s$
+matching their values. For the empty prefix, any valid circuit works.
+After reading bit $b$ at index $i$, ask whether a code $D$ exists with
+\begin{equation}
+ \begin{aligned}
+ &\exists D\in\{0,1\}^{L}\ \forall x\in\{0,1\}^{n}:\\
+ &\qquad\operatorname{Valid}_s(D)\ \land\ D(i)=b\ \land\
+ \bigl(x<i\Longrightarrow D(x)=C_i(x)\bigr).
+ \end{aligned}
+ \label{stream:merge}
+\end{equation}
+The matrix evaluates explicitly supplied circuits. Include the code
+length and gate cap at their actual scale, for example with a unary
+cap field. This is a fixed $\Sigma_2^P$ predicate on $O(L+n)$ bits.
+Adding a prescribed prefix of $D$ preserves this classification.
+
+Under $\PP=\NP$, these queries have ordinary deterministic
+polynomial-time algorithms. Successive prefix queries recover a
+witness using at most $L$ decisions. Replace $C_i$ by that witness.
+If no witness exists, enter an absorbing NO state and consume the
+remaining input. The actual decision algorithms and their buffers
+have polynomial cost; an oracle answer is not treated as free.
+
+The invariant follows by induction. If a small circuit exists for the
+complete table, it witnesses every successful extension query, so NO
+is impossible. Conversely, any circuit surviving all $N$ updates
+computes the complete table. Matching the old prefix, rather than
+preserving the old circuit's syntax or unread predictions, is what
+makes arbitrary successful choices sound.
+\end{proof}
+
+\begin{corollary}[A fixed-exponent sufficient target]
+\label{stream:fixedtarget}
+For either threshold above,
+\[
+ \MCSP[s]\notin\mathrm{DTIME}_{1,\ell}[N^{1.01}]
+                  \quad\Longrightarrow\quad\PP\ne\NP.
+\]
+\end{corollary}
+\begin{proof}
+Under collapse, the preceding algorithm has $\poly(s+n)$ live work
+cells. Encode its finitely many work tapes and head markers on one
+work tape. A scan of this encoding simulates a step with polynomial
+overhead in $s+n$, without moving the input head left. Total time is
+therefore $N\poly(s+n)$. For $s=n^2$ this is
+$N\polylog N$; for $s=2^{\lceil\sqrt n\rceil}$ it is $N^{1+o(1)}$.
+Both are eventually smaller than $N^{1.01}$. The search algorithm
+also decides membership.
+\end{proof}
+
+This formulation absorbs the unknown exponent of the collapsed
+polynomial algorithm. It does not prove the required lower bound.
+The one-work-tape restriction is essential to the specified target;
+it must not be silently replaced by a different input or tape model.
+
+\subsection{The established lower bound has a different threshold}
+\label{stream:knownbounds}
+
+For time-constructible $s(n)\ge n$, McKay, Murray and Williams obtain oracle-model bounds
+$\widetilde O(s)$ space, $\widetilde O(s^2)$ update time and
+$N\widetilde O(s)$ ordinary work, with short $\Sigma_3$ queries
+\cite{mmw2019}. Their collapse consequence is polynomial in $s$;
+the displayed oracle costs are not unconditional ordinary-machine
+costs. Their MKTP streaming result uses indexed $\mathrm{KT}$,
+whose cost is program length plus running time. Levin's $\Kt$ uses
+logarithmic time cost and cannot replace it without a separate transfer.
+
+Cheraghchi, Hirahara, Myrisiotis and Yoshida prove a nearly quadratic
+randomized one-work-tape lower bound at thresholds $2^{\mu n}$ with
+$\mu$ close to one. More generally, for
+$1/2<\mu'<\mu<1$, their lower bound applies at time
+$N^{2(\mu'-o(1))}$, even with arbitrary oracle queries of length
+$N^{o(1)}$ \cite{chmy2021}. Their input tape is separate, read-only
+and one-way. They explicitly identify the threshold mismatch below.
+
+\begin{center}
+\small
+\begin{tabular}{P{0.25\linewidth}P{0.29\linewidth}P{0.35\linewidth}}
+\hline
+Statement & Circuit threshold & Time scale \\
+\hline
+Collapse upper bound & $n^2$ or $2^{\lceil\sqrt n\rceil}$ &
+$N^{1+o(1)}$ \\
+Existing unconditional lower bound & $N^\mu$, $\mu>1/2$ &
+$N^{2(\mu'-o(1))}$, $1/2<\mu'<\mu$ \\
+Sufficient missing lower bound & $n^2$ or $2^{\lceil\sqrt n\rceil}$ &
+Exclusion of $O(N^{1.01})$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Under collapse, the small-exponential-threshold formulation is
+$\forall\varepsilon>0\ \exists\mu>0$ sufficiently small such that
+$\MCSP[2^{\mu n}]$ has time $N^{1+\varepsilon}$.
+The quoted CHMY lower bound uses their raw-table input convention,
+with an initially empty work tape. Our sufficient target uses the
+explicitly defined length-informed convention; no equality of these
+model definitions is assumed. The choice of $\mu$ depends on the unknown collapsed polynomial.
+It is not supplied as a numerical threshold \cite{chmy2021}.
+Knowing $n$ in advance does not repair the exponent mismatch.
+The short-oracle robustness also prevents obtaining a high-threshold
+nearly linear oracle upper bound by the same method. This reflects
+the locality obstruction in hardness magnification
+\cite{chmy2021,locality2022}.
+
+\subsection{Finite computation defeats a storage-only argument}
+\label{stream:finite}
+
+\begin{lemma}[Compact storage with slow updates]
+\label{stream:slow}
+Unconditionally, exact search-$\MCSP[s]$ has a one-pass algorithm
+using $O(L+n)$ bits of storage and $2^{O(L+n)}$ time per update.
+\end{lemma}
+\begin{proof}
+Maintain the same prefix invariant. Enumerate all $L$-bit candidate
+codes and all inputs $x<i$ to test \eqref{stream:merge} directly.
+Two circuit codes, enumeration counters and evaluation workspace
+use $O(L+n)$ bits. At most $2^L2^n\poly(L+n)$ work is needed.
+Every update terminates after finitely many steps. The correctness
+proof of Theorem~\ref{stream:collapse} applies unchanged.
+\end{proof}
+
+\begin{lemma}[One-way communication upper bound]
+\label{stream:communication}
+At any fixed cut of the ordered table, with $n$, $s$ and the cut
+public, deterministic one-way communication for $\MCSP[s]$ is at
+most $L+1$ bits. The same message suffices when the receiver must
+produce a small circuit whenever one exists.
+\end{lemma}
+\begin{proof}
+Alice exhaustively finds a circuit matching her prefix, or sends
+DEAD if none exists. In the former case she sends its padded code.
+Bob reconstructs that exact prefix by evaluating the circuit and
+combines it with his suffix. Exhaustive finite computation then
+decides or constructs the answer. In the latter case every completion
+is a NO instance. Local computation is unrestricted in this protocol.
+\end{proof}
+
+Thus a cut-preserving local reduction from deterministic equality on
+$d$ bits cannot give $d\gg L$: it would contradict equality's $d$-bit
+one-way communication lower bound. An information-transfer argument
+must charge additional computational structure to go further.
+
+\begin{proposition}[Obstruction to a space-only hitting set]
+\label{stream:width}
+Let $s\log(s+n)=o(N)$. There is an ordered read-once branching
+program of width at most $2^L+1$ recognizing the complement of
+$\MCSP[s]$. For all sufficiently large $n$, this language has density
+at least $1/2$. Consequently, no set consisting entirely of tables
+with circuits of size at most $s$ hits every dense language of this
+branching-program width, regardless of its seed length.
+\end{proposition}
+\begin{proof}
+At layer $i$, use one state per possible canonical prefix circuit,
+plus DEAD. The transition selects the first extension consistent
+with the next input bit, with arbitrary finite work allowed when
+constructing the branching program. At most $2^L+1$ states are
+needed; the layer itself records $i$. Complement the final acceptance
+condition. There are at most $2^L$ easy truth tables among $2^N$
+tables, so the complement has density at least $1-2^{L-N}$.
+Every set supported on easy tables misses this dense language.
+\end{proof}
+
+Width treats a transition as free. The proof does not produce a
+fast uniform transition algorithm. It rules out applying a generic
+space-only pseudorandomness theorem at this width to obtain the
+needed locally simple support. A successful generator argument must
+exploit time, tape motion or another charged computational restriction.
+
+\subsection{A time-sensitive hitting property would close this route}
+\label{stream:hitting}
+
+\begin{definition}[Locally simple, time-sensitive hitting property]
+\label{stream:hittingdefinition}
+For each $n$, let $H_n\subseteq\{0,1\}^{2^n}$ consist entirely of
+tables with circuits of size at most $s(n)$. Require the following
+property. For every fixed deterministic machine $M$ with one work
+tape and the length-informed one-way input convention, there is
+$n_M$ such that, for all $n\ge n_M$, whenever $M$ halts on every
+$N$-bit table within the literal budget $N^{1.01}$ and accepts at
+least half of those tables, it accepts some member of $H_n$.
+\end{definition}
+
+The dependence of $n_M$ on the fixed machine prevents a false
+requirement concerning arbitrary finite exceptions hardcoded into
+different machines. An alternative sufficient formulation bounds
+the number of internal states at length $N$ by $q(n)\to\infty$.
+This eventually includes every fixed candidate decider.
+
+\begin{theorem}[Conditional completion through time-sensitive hitting]
+\label{stream:hittingtheorem}
+For either threshold in Section~\ref{stream:model}, a family
+satisfying Definition~\ref{stream:hittingdefinition} implies
+$\PP\ne\NP$.
+\end{theorem}
+\begin{proof}
+Assume $\PP=\NP$. Complement the fixed decision algorithm from
+Corollary~\ref{stream:fixedtarget}. Its time $N^{1+o(1)}$, including
+all fixed constants, is eventually below the literal budget
+$N^{1.01}$. Counting shows that its accepting set, consisting of
+tables whose circuit complexity exceeds $s$, has density at least
+$1/2$. The hitting property supplies an accepted member of $H_n$.
+That table has circuit complexity both at most $s$ and greater than
+$s$, which is impossible.
+\end{proof}
+
+This is a genuine terminal contradiction with a clearly stated
+unproved premise. Full pseudorandom indistinguishability is stronger
+than necessary; hitting dense acceptance sets suffices. No efficient
+seed enumeration is assumed in the theorem. Choosing all easy tables
+as $H_n$ establishes local simplicity but leaves the hitting property
+unproved. The existing local-generator mechanism has a square-root
+time scale, consistent with the $\mu>1/2$ threshold in the known
+lower bound \cite{chmy2021}.
+
+\subsection{The cost of repairing thresholds by padding}
+\label{stream:padding}
+
+Dummy-variable padding $g(x,z)=f(x)$ preserves circuit gate
+complexity, up to fixed basis conventions. If the table grows from
+$N$ to $M=N^a$, matching an original threshold $N^{\mu_H}$ with
+$M^{\mu_L}$ requires $a=\mu_H/\mu_L$. A target
+$M^{1+\varepsilon}$ algorithm costs
+\[
+ N^{(\mu_H/\mu_L)(1+\varepsilon)}
+\]
+on the original scale, before simulation overhead. To contradict a
+known $N^\delta$ lower bound one needs
+$(\mu_H/\mu_L)(1+\varepsilon)<\delta$. With $\delta<2$, this
+cannot push $\mu_L$ arbitrarily close to zero.
+
+Padding to the concrete thresholds is more expensive. Matching
+$m^2=N^{\mu_H}$ requires padded table length
+$M=2^{N^{\mu_H/2}}$. Matching $2^{\sqrt m}=N^{\mu_H}$ requires
+$M=2^{\Theta(n^2)}=N^{\Theta(\log N)}$. Neither gives the required
+time transfer. These calculations are necessary scale checks; they
+do not assume that a one-work-tape simulation of the reduction is
+free. The remaining research task is a lower bound or hitting
+construction at the original low circuit threshold, with its actual
+time cost retained.

@@ -1,0 +1,220 @@
+\section{Combining the results without assuming the missing step}
+\label{front:combined}
+
+\subsection{The three literal contradictions}
+Each route now ends in an ordinary mathematical incompatibility.
+For direct admission, a fixed program both meets the definition of
+$\Adm_{n,b,j}(z)$ and produces a stipulated nonadmitted output.
+For certificate coverage, a fixed scheme eventually has both
+$c_V(n)>2r(n)$ and $c_V(n)\le2r(n)$ at a successful length.
+For time-sensitive hitting, the same truth table has
+$\Cmin(f)\le s$ and $\Cmin(f)>s$.
+The issue is establishing the premises that reach these endpoints.
+
+\begin{theorem}[Three sufficient closure contracts]
+\label{front:closure}
+Each of the following additional results would imply $\PP\ne\NP$.
+\begin{description}
+\item[Direct admission.] Establish the generator hypotheses of
+Theorem~\ref{dir:criterion}, including semantic coverage, with unbounded
+$b/r(b)$ and one fixed finite PH oracle pool.
+\item[Coverage.] Establish a single fixed sound compact PH certificate
+scheme for $H^\star$ with $c_V(n)>2r(n)$ at infinitely many lengths.
+\item[Streaming.] Prove the lower bound in
+Corollary~\ref{stream:fixedtarget}, or establish the hitting property of
+Definition~\ref{stream:hittingdefinition}.
+\end{description}
+Each additional result may be proved unconditionally or derived under
+the explicitly marked assumption $\PP=\NP$.
+\end{theorem}
+\begin{proof}
+Assume $\PP=\NP$. The first premise contradicts
+Lemma~\ref{dir:incompressibility} by the common fixed simulation
+exponent. The second contradicts Theorem~\ref{cov:ph-deficit} after
+the scheme's fixed threshold length. The third contradicts the
+ordinary one-work-tape algorithm in
+Corollary~\ref{stream:fixedtarget}; for the hitting alternative,
+Theorem~\ref{stream:hittingtheorem} gives the explicit circuit-size
+contradiction. Each contradiction refutes the assumption.
+\end{proof}
+
+The theorem does not assert that at least one premise must hold.
+In particular, a disjunction of sufficient conditions is not a
+proof that a solver must enter their union of forbidden regions.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\node[box,text width=9.6cm] (collapse) at (0,0)
+ {Assume $\PP=\NP$; fix ordinary implementations and all exponents};
+\node[gap,text width=3.65cm] (gen) at (-4.3,-1.65)
+ {Open: fast short-description\\nonadmitted output};
+\node[gap,text width=3.65cm] (cover) at (0,-1.65)
+ {Open: one compact scheme\\covering more than $2r$};
+\node[gap,text width=3.65cm] (hit) at (4.3,-1.65)
+ {Open: low-threshold\\time lower bound or hitting};
+\node[box,text width=3.65cm] (ga) at (-4.3,-3.4)
+ {Admitted and nonadmitted\\for the same output};
+\node[box,text width=3.65cm] (ca) at (0,-3.4)
+ {$c_V>2r$ and $c_V\le2r$\\for the same scheme};
+\node[box,text width=3.65cm] (ha) at (4.3,-3.4)
+ {$\Cmin\le s$ and $\Cmin>s$\\for the same table};
+\draw[arrow,dashed] (collapse)--(gen);
+\draw[arrow,dashed] (collapse)--(cover);
+\draw[arrow,dashed] (collapse)--(hit);
+\draw[arrow] (gen)--(ga);
+\draw[arrow] (cover)--(ca);
+\draw[arrow] (hit)--(ha);
+\end{tikzpicture}
+\caption{Solid arrows are the proved conditional transfers. Dashed
+arrows are missing existence or lower-bound implications, not deductions
+from collapse. The diagram records three alternatives, not an exhaustive
+win--win theorem.}
+\label{front:diagram}
+\end{figure}
+
+\subsection{How the earlier lower-bound channels enter}
+The earlier twenty-entry ledger is preserved in the audited directions
+manuscript \cite{indexed2026}. The relevant interfaces group as follows.
+\begin{longtable}{P{.22\linewidth}P{.34\linewidth}P{.35\linewidth}}
+\toprule Channel & Valid consequence & Transfer still required\\
+\midrule\endfirsthead
+\toprule Channel & Valid consequence & Transfer still required\\
+\midrule\endhead
+FWLD and Levin & Short producers below the clock are excluded from
+nonadmission. & A cheap producer that actually reaches the excluded set.\\
+Exact circuit hardness & $H^\star$ and its correct fallback require
+$\Omega(2^n/n)$ gates. & A fast original-scale reduction or mandatory
+recovery of that same function by the proposed solver.\\
+Certificate coverage & Compact PH schemes miss almost all inputs to
+$H^\star$ under collapse. & Coverage beyond the proved $2r$ threshold,
+not the ability to decide whether a certificate exists.\\
+SAT time--space and alternation trading & Particular low-time,
+small-space regions are excluded. & The actual collapsed solver must
+land in one of those simultaneous regions on the same model.\\
+Information transfer and cumulative memory & Charged cut messages and
+state retention can impose model-specific costs. & An unavoidable
+interface for this task; MCSP has the compact slow protocol proved here.\\
+Sparse rank and feature census & A supplied sound feature space can
+certify residual-rank deficits. & Affordable acquisition, soundness,
+dimension, and semantic coverage of the supplied space.\\
+Chain rule & Collapse supplies the forward conditional chain inequality. &
+Conditional block hardness that survives the relaxed decoder clock.\\
+Finite audit and ZFC & Bounded searches, finite histories, and particular
+formal proof predicates are decidable on their stated scales. & A uniform
+completeness and size guarantee, not just finite existence.\\
+\bottomrule
+\end{longtable}
+
+The circuit-to-time transfer from the preceding manuscript remains
+useful \cite{prior2026}. If a source function with
+$\Cmin(H_n)=\Omega(2^n/n)$ is computed by a generator of size $g(n)$,
+followed by an ordinary receiver on $m(n)$ bits with time $t(m)$, then
+\[
+ g(n)+O\bigl((t(m(n))+m(n))\log(t(m(n))+m(n)+2)\bigr)
+       =\Omega(2^n/n).
+\]
+This inequality charges the same composed computation. A one-bit
+correctness verdict does not establish that the receiver computes the
+source function. The time-sensitive MCSP route is attractive precisely
+because its upper-to-lower-bound implication is proved without that
+unestablished mandatory-recovery assertion.
+
+\begin{proposition}[Canonical hardness does not force nonadmission]
+\label{front:canonical-admission}
+Assume $\PP=\NP$. There is a finite exponent $a$ such that, for every
+fixed integer $b>a$ and $j>b$, the complete tables $T_m^\star$ from
+Section~\ref{cov:section} are admitted at output length $L=2^m$,
+for all sufficiently large $m$:
+\[
+ \Adm_{L,b,j}(T_m^\star).
+\]
+\end{proposition}
+\begin{proof}
+The proof of Theorem~\ref{cov:hard-language} constructs the complete
+table in time polynomial in $L$. Choose a fixed ordinary implementation
+and a finite exponent $a\ge1$ bounding its total production time by
+$O(L^a)$. A complete program containing that implementation and the
+binary parameter $m$ has length $O(\log L)$, hence less than $L/2$
+eventually. For $b>a$, its event history has encoded length
+$O(L^a\log^2 L)<L^b$, and its runtime is below $L^j$. These are
+exactly the admission conditions.
+\end{proof}
+
+Thus the hard table is not an automatic solution to the direct-admission
+obligation. Its Boolean circuit lower bound and its short, slower
+ordinary generation coexist. A construction that increases the
+exclusion parameter must retain a strict advantage over that
+parameter's complete acquisition cost.
+
+\subsection{Lipschitz Squeeze and honest acquisition costs}
+Retain the earlier terminology. Let a fixed SAT implementation cost at
+most $K(L+1)^p$ on queries of length $L$. With non-oracle work $H$,
+total explicit query length $V_q=\sum_i(L_i+1)$, maximum query length
+$L_{\max}$, and additional charged decoding $D$, one has
+\[
+ T\le H+K V_qL_{\max}^{p-1}+D.
+\]
+On exponent coordinates this gives the Lipschitz Squeeze
+\[
+ F_p(g,v,\beta,d)=\max\{g,\ v+(p-1)\beta,\ d\}.
+\]
+A Lipschitz Contraction requires an implemented transformation that
+reduces the relevant coordinates after all acquisition, copying,
+checking, and repair costs. The maximum cannot decrease merely because
+a large input is renamed as a short parameter. In the direct admission
+route, an explicit unary query of length $n^b$ already fixes a lower
+floor of $b$ on the acquisition exponent. In the streaming route,
+working on a compact circuit of length $\poly(n)$ is legitimate because
+the prefix invariant proves that this circuit retains every already
+read bit needed by the next update.
+
+This distinction suggests a precise direction for further work:
+seek a preserved semantic invariant with a low-cost update rule.
+The invariant must describe the actual previously acquired information,
+and every expensive predicate used to update it must be accounted for.
+The streaming proof provides such an invariant under collapse. Obtaining
+a conflicting lower bound at its low circuit threshold remains open.
+
+\subsection{The adversary, solver, and judge branches}
+For the original competition, asking $M_A$ for the smallest
+Circuit-SAT instance on which a specified $M_B$ fails has no guaranteed
+positive answer. Under $\PP=\NP$, choose a correct polynomial-time
+$M_B$ and an adequate bound for its actual algorithm. The set of
+failures is empty, so a correct semantic NO is compatible with collapse.
+A smaller stipulated budget may make a timeout possible, but does not
+contradict the existence of a larger polynomial bound.
+
+The present coverage theorem strengthens this observation for a
+different, explicit task. Under collapse, $H^\star$ is in $\EE$, and
+fixed compact certificate schemes legitimately answer certificate-NO
+on almost all inputs. The ability to decide bounded existence in PH
+does not convert those negative answers into positive witnesses.
+A judge that correctly distinguishes semantic NO, resource exhaustion,
+and absent bounded certificates preserves those distinctions; it does
+not invalidate them.
+
+The strongest current chains therefore finish only after one precise
+resource or coverage assertion has been independently established.
+No infinite loop, automatic timeout contradiction, universal succinct
+certificate, or nonrelativizing barrier bypass has been proved.
+
+\appendix
+\section{Reproducibility and source status}
+The source package contains this master file, all four included proof
+sections, the BibTeX database, and build instructions. Figures are
+vector TikZ drawings compiled directly from the source. The companion
+document guide records the PDF hash, selected repository sources, and
+the literature versions used.
+
+The primary literature was checked for the distinctions that affect
+the argument: the forward implication in the revised chain-rule
+paper \cite{kk2026}; the resource-bounded compression and streaming
+results of McKay, Murray and Williams \cite{mmw2019}; the threshold
+and tape-model restrictions of Cheraghchi et al.\ \cite{chmy2021}; and
+the locality limitation described by Chen et al.\ \cite{locality2022}.
+The concentration inequality used for the canonical construction is
+stated and derived in the proof, with historical attribution to
+Hoeffding \cite{hoeffding1963}. Prior repository manuscripts are working
+notes rather than external validation. The new arguments remain
+subject to independent mathematical review.
