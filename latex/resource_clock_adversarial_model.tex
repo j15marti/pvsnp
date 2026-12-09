@@ -25,7 +25,7 @@
 \title{\textbf{The Resource-Clock Adversarial Model}\\[4pt]
 \large \(\Clock\), error-code interrogation, and matched resource transfers}
 \author{P versus NP research program}
-\date{December 9, 2026 (Pacific Time)\\Version 1.0: reference specification and research extensions}
+\date{December 9, 2026 (Pacific Time)\\Version 1.1: reference specification and research extensions}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -290,6 +290,43 @@ If all apply to the same family, compatible realizations, and scale, with consta
 
 \textbf{Self-inclusive audit.} A predictor of a run's resource exhaustion can be reversed by a wrapper that halts on predicted exhaustion and deliberately exceeds the clock otherwise. The contradiction applies only when the entire predictor and reversal fit inside the very audited envelope and the wrapper belongs to the audit domain. Otherwise the prediction can correctly report exhaustion caused by the predictor itself. Neither PH collapse nor a unary simulation guarantees a subcritical predictor. A correct proof of separation must not rely on an inconsistent audit contract that also fails on trivial P tasks.
 
+\section{Research extension IV: compulsory escalation and nonrelativization}
+\label{sec:escalation}
+Define an inflationary resource update \(R_{j+1}=\max(R_j,\Phi(R_j))\) componentwise. A feasible fixed point is an envelope \(R\) with \(\Phi(R)\preceq R\). A fixed-PH update can run forever even under collapse: \(T\mapsto T+1\) is a trivial counterexample to the assertion that efficient individual rounds imply termination. An infinite loop is contradictory only if the entire fixed task is independently proved total and every valid algorithm must discharge the escalating obligations. Increasing an auxiliary obligation not required by the task cannot establish a SAT lower bound.
+
+The supercritical cycle in the preceding section is stronger than a claim about infinite iteration. If \(C_A\ge K C_A^\rho\) with fixed \(K>0,\rho>1\), then \(C_A\le K^{-1/(\rho-1)}\). Thus a family with unbounded \(C_A\) cannot satisfy the cycle. For a genuine separation the cycles must be necessary for the same native task and compatible realizations, with collapse independently guaranteeing a feasible polynomial envelope. A hypothetical loop by itself does not prove that guarantee false.
+
+\subsection{Time-bounded information acquisition}
+If the parties' total varying explicit private input has \(n\) bits, a protocol may transmit it in \(n\) bits plus agreed framing, then compute locally. If all inputs are public, unbounded local computation may eliminate communication entirely. Therefore a pure information-theoretic lower bound cannot force superlinear communication relative to all varying input without another restriction.
+
+Fix an ordinary deterministic receiver with public input \(x\), \(I\) bits of varying incoming transcript, and \(D\) bits of varying advice. Charge all framing, timing and other side information or forbid such channels. If it recovers a mandatory object \(z\) in \(\tau\) steps, a fixed universal machine can replay the receiver using a self-delimiting description of transcript and advice. For a fixed polynomial \(p_R\),
+\[
+K_U^{p_R(|x|+I+D+\tau+2)}(z\mid x)
+ \le I+D+O(\log(I+D+2)).
+\]
+Here \(K_U^t\) denotes conditional time-bounded program length. This gives a matched information--time tradeoff: a conditional hardness lower bound at the actual relaxed clock forces transcript/advice or extra time. The corresponding Levin bound is
+\[
+Kt_U(z\mid x)\le I+D+
+ O(\log(|x|+I+D+\tau+2)).
+\]
+Recovering a full table from an \(s\)-gate circuit on \(k\) bits requires \(2^k\operatorname{poly}(s,k)\) time by ordinary evaluation; one indexed query does not reconstruct it. An independently hard object and compulsory recovery at the same clock remain necessary.
+
+\subsection{A nonrelativizing circuit-history lane}
+Generic resource counting, bounded simulation, recursion-theorem wrappers, and finite error codes do not by themselves overcome relativization. The oracle separation of Baker, Gill and Solovay \cite{bgs} is a control: a proof that works unchanged with arbitrary oracle gates would also purport to separate an oracle world in which \(\PP^O=\NP^O\).
+
+Use ordinary circuit syntax as a substantive input rather than merely a representation label. The Williams algorithm-to-lower-bound theorem implies that a sufficiently nontrivial SAT algorithm for all polynomial-size ordinary circuits on \(m\) variables yields \(\mathrm{NEXP}\not\subseteq\PP/\mathrm{poly}\) \cite{williams}. Under collapse, ordinary Circuit-SAT has polynomial runtime in the full encoding, which is \(m^{O(1)}\) for any fixed polynomial circuit-size cap. Also \(\mathrm{NEXP}=\mathrm{EXP}\) under collapse by padding. Hence
+\[
+\PP=\NP\quad\Longrightarrow\quad
+\mathrm{EXP}\not\subseteq\PP/\mathrm{poly}.
+\]
+This is a genuine conditional consequence using nonrelativizing circuit-analysis techniques, not a contradiction. In particular collapse does not imply the opposite circuit containment. The known proof uses succinct witness/history circuits and native circuit checking; it is not a black-box configuration count \cite{oracles}.
+
+The useful resource-clock interpretation is a native history circuit \(H\) and an ordinary violation circuit \(V_{M,x,H}\) on address bits, satisfiable exactly when a required local computation condition fails. Construct and charge the miter, its input-address length and the SAT call. An unsatisfiable violation circuit certifies all checked local conditions, if the history representation and predicates are sound and complete. This avoids enumerating all addresses when a sufficiently small history circuit is available, but does not guarantee its existence or acquisition. Requiring all relevant histories to have such circuits is a separate coverage hypothesis; the algorithm-to-lower-bound method exploits a circuit containment assumption precisely to obtain witnesses. General arbitrary oracle computations cannot automatically be replaced by small ordinary Boolean miters.
+
+A second prospective bridge is to combine the known near-maximum circuit lower bound for \(\mathrm E^{\mathrm{prMA}}/1\) of Ren and Williams \cite{ren} with the circuit-to-time criterion in Section~\ref{sec:transfer1}. Charge promise-oracle simulation, advice, generator cost, and the reduction's actual expanded input length. An exponential circuit lower bound at an exponential-time source scale does not automatically yield superpolynomial hardness at a padded SAT scale. This bridge remains open. Ordinary arithmetization alone is also insufficient to establish a non-algebrizing separation; see Aaronson and Wigderson \cite{algebrize}.
+
+\textbf{Research target.} Establish a same-scale native Boolean history/circuit construction whose mandatory verification, acquisition or coverage forces a supercritical resource cycle while the complete task remains fixed-PH. Any candidate must pass the explicit oracle replacement test, the encoding expansion test, and the polynomial-closure control above. No such transfer is proved here.
+
 \section{Forbidden-region applicability ledger}
 The numbering preserves the current conversational 27-entry inventory. Earlier manuscripts use differing numbering; cite a name as well as an index. Entries include restricted results, accounting identities, and conditional targets, not 27 independent unrestricted lower bounds.
 \small
@@ -344,5 +381,9 @@ The key remaining obligations are: (i) construct a native same-scale generator s
 \bibitem{kannan} R. Kannan. Circuit-size lower bounds and non-reducibility to sparse sets. \emph{Information and Control} 55 (1982), 40--56. \url{https://doi.org/10.1016/S0019-9958(82)90382-5}.
 \bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek, A. Viglas. Time-space lower bounds for satisfiability. \emph{JACM} 52 (2005), 835--865. \url{https://doi.org/10.1145/1101821.1101822}.
 \bibitem{bgs} T. Baker, J. Gill, R. Solovay. Relativizations of the P =? NP question. \emph{SIAM Journal on Computing} 4 (1975), 431--442. \url{https://doi.org/10.1137/0204037}.
+\bibitem{williams} R. Williams. Algorithms and lower bounds: Satisfiability and lower bounds for NEXP. See \emph{Non-uniform ACC circuit lower bounds}, JACM 61 (2014), and the general algorithm-to-lower-bound connection discussed in \url{https://doi.org/10.4230/LIPIcs.ITCS.2023.99}.
+\bibitem{oracles} \emph{On Oracles and Algorithmic Methods for Proving Lower Bounds}. ITCS 2023. \url{https://doi.org/10.4230/LIPIcs.ITCS.2023.99}.
+\bibitem{ren} H. Ren and R. Williams. \emph{Near-Maximum Circuit Lower Bounds for Exponential Time with Merlin-Arthur Queries}. ECCC TR26-118, 2026. \url{https://eccc.weizmann.ac.il/report/2026/118/}.
+\bibitem{algebrize} S. Aaronson and A. Wigderson. \emph{Algebrization: A New Barrier in Complexity Theory}. \url{https://www.scottaaronson.com/papers/alg.pdf}.
 \end{thebibliography}
 \end{document}
