@@ -1,5 +1,8 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## December 8, 2026 Pacific: Unified forbidden-region squeezes
+[LaTeX research manuscript](documents/unified_forbidden_regions_2026-12-09/manuscript.tex). Consolidates FWLD/B-FWLD, sparse covers, PH selection, algebraic inductive invariants, checkpoint contraction, four-channel accounting, divergent-series amplification, cumulative memory, information transfer, Kannan and independent Levin oracle/immunity criteria. Includes three embedded TikZ diagrams, a fifteen-region ledger and explicit open hypotheses. Conditional framework only: semantic coverage, retained contraction and mandatory region entry are unproved. P versus NP remains OPEN. Source compilation and independent mathematical review pending.
+
 ## December 9, 2026 UTC: Bidirectional finite-window Levin diagonalization (B-FWLD / ETAD)
 [LaTeX manuscript](documents/bidirectional_finite_window_levin_2026-12-09/manuscript.tex). Integrates linear-size Levin annihilators, finite-clock time-information dichotomy, event-triggered audit, uniform threshold and oracle-Levin separation criteria, charged DOUBLE-WRAPPER and conditional self-history hardness. The YES branch of restricted avoidance contradicts self-inclusion; the NO branch gives a scoped representation lower bound, not an automatic contradiction. Includes quadratic sequential-input UNSAT cumulative-memory derivation and model-matched cross-resource ledger. Mandatory disjunctive forbidden-region entry remains open; no unrestricted separation or barrier bypass. Source-only LaTeX; independent review and compilation pending. P versus NP OPEN.
 
