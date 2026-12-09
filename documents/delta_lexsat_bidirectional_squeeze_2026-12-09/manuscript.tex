@@ -1,0 +1,376 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,longtable,array,geometry,xcolor,hyperref,tikz,pgfplots}
+\geometry{margin=1in}
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.17}
+\definecolor{navy}{HTML}{19385A}
+\definecolor{teal}{HTML}{087D83}
+\definecolor{brick}{HTML}{A23D35}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{hypothesis}[theorem]{Open hypothesis}
+\newcommand{\Kt}{\mathrm{Kt}}
+\newcommand{\PH}{\mathrm{PH}}
+\newcommand{\F}{\mathbb F_2}
+\setlength{\emergencystretch}{2em}
+\title{Delta--LexSAT and Bidirectional Finite-Window Levin Diagonalization\\
+\large Symmetric circuit games, rank completion, and the independent oracle-Levin squeeze}
+\author{Research working manuscript}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\begin{center}\textbf{Status: conditional separation architecture. P versus NP remains open.}\end{center}
+\begin{abstract}
+We integrate the original bidirectional finite-window Levin diagonalization (B-FWLD) with the subsequent Delta--LexSAT controller, small terminal circuits, symmetric circuit games, rank completion, and the full forbidden-region ledger. The principal distinction is between small semantic representations and the cost of authenticating them. A valid bounded-history nonadmission verdict yields an ordinary Levin-complexity lower bound through a charged sparse event log. The independent NP-oracle simulation bound under $P=NP$ then gives an exact separation criterion: sublinear dependence of oracle acquisition plus list-index cost on the history exclusion exponent suffices. We prove the scoped structural results and conditional implications, audit the remaining logical escapes, and give quantitative graphs of the crossing conditions. No ETH or SETH is assumed. The missing semantic acquisition or resource-transfer theorem is stated explicitly rather than assumed.
+\end{abstract}
+\tableofcontents
+
+\section{Scope, provenance, and quantifiers}
+The starting point is the first December 9 UTC manuscript \cite{first}, with the later chain-rule and empty-branch notes \cite{squeeze,empty} and semantic coverage framework \cite{semantic}. This document preserves their mechanisms in two distinct exclusion universes. Do not transfer a conclusion between these universes without an explicit reduction.
+
+Fix an efficient universal deterministic local-write machine $U$, with finite binary programs and finite output, and charge its simulation overhead. The marked hypothesis is $P=NP$. Fix a correct SAT decider of runtime $K(L+1)^p$ on explicitly encoded inputs of length $L$. Every fixed-level PH predicate then has a deterministic polynomial-time algorithm in its actual encoding; different predicates may have different exponents. All hardness exponents below are chosen after the applicable fixed compiler is specified. Explicit circuit budgets are unary unless a different sound encoding is established. Binary time addresses do not make long computations polynomial-time verifiable.
+
+The notation Big Delta denotes a constructive controller using fixed-level PH queries, Big Theta denotes bounded optimization and auditing, and Big Sigma and Big Pi denote witness and challenge mechanisms. These are architectural roles, not new complexity classes. In standard notation $\Delta_{k+1}^P=P^{\Sigma_k^P}$, and all fixed levels collapse under the marked hypothesis. Symmetric $S_2^P$ lies in $\Sigma_2^P\cap\Pi_2^P$. We do not assume that all such algorithms share a polynomial exponent.
+
+\section{Two exclusion universes}
+\subsection{Sparse conditional finite-window universe}
+For sufficiently large $n$, set
+\[
+ \ell=\lceil\log_2\log_2 n\rceil,\qquad N=2^\ell,\qquad W=n^j,\qquad m=2N\le n.
+\]
+Every eligible plain program receives the same input $a=(1^n,j)$, with any additional fixed public parameters supplied identically. Define
+\[
+ R=\{z\in\F^m:\exists\pi,\ |\pi|<\ell,\ 
+ U(\pi,a)=0^{n-m}z\text{ within }W\}.
+\]
+Each program contributes at most one output. Set $V=\operatorname{span}R$. The common input is fixed throughout each diagonalization; an externally supplied basis or circuit is not free advice.
+
+\begin{theorem}[Sparse rank and representation bounds]
+Unconditionally $|R|\le N-1$, $\dim V\le N-1$, and $\dim V^\perp\ge N+1$. A nonzero linear annihilator of $R$ exists with $O(N)=O(\log n)$ Boolean gates. An exact terminal-output lookup circuit for the fewer than $N$ eligible program indices exists with $O(N^2)$ gates, including a nonproduction flag and a projected suffix of $m$ bits.
+\end{theorem}
+\begin{proof}
+Count all binary strings shorter than $\ell$. Rank is at most the number of vectors. A nonzero normal $a_0\in V^\perp$ defines the parity circuit $z\mapsto a_0^\top z$. Its evaluation uses $O(m)$ gates. For the lookup circuit, assign distinct $\ell$-bit indices to all eligible programs (and a dummy index), and use a binary multiplexer tree with $O(N)$ gates per output bit. A fixed encoding of the indices distinguishes programs of different lengths. The circuit hardwires the actual outcomes; uniform acquisition is not implied.
+\end{proof}
+
+For any supplied normal $a_0\ne0$, a coordinate unit vector at a nonzero entry gives $a_0^\top z=1$ and is omitted if the normal is valid. Gate counts are not encoded bit lengths; standard gate descriptions add logarithmic factors.
+
+\subsection{Unconditional Levin universe}
+Define, with the ceiling convention,
+\[
+ \Kt(z)=\min_{\pi:U(\pi)=z} (|\pi|+\lceil\log_2T_\pi\rceil).
+\]
+Define $\Kt_W$ by restricting to halts within $W$. Here there is no free conditional input. The parameters $n,b,j$ must be encoded in the generating program. The B-FWLD admission universe in Section~\ref{sec:bfwld} uses program length $h=\lfloor n/2\rfloor$, not $\ell$. This difference is essential: a sparse conditional nonadmission verdict alone does not imply the unconditional Levin lower bound.
+
+\section{Delta, LexSAT, and rank completion}
+Under collapse, ordinary LexSAT is in FP by successive prefix queries. If a formula of length $L$ has $k$ variables, at most $k+1$ SAT calls suffice; charge formula construction and simulation. For a fixed PH relation $Q(x,y)$ and a polynomially bounded witness length, generalized lexicographic selection follows by testing $\exists y$ extending each candidate prefix. This is a fixed-level PH predicate, hence in P under collapse.
+
+\begin{theorem}[Rank completion with a semantic teacher]
+Given a sound basis $V_0\subseteq V$, select a nonzero normal to $V_i$, and a vector $z_i$ on which it evaluates to one. If $z_i$ is in $R$, adjoin it to $V_i$; otherwise output the omission. With exact membership responses the process terminates in at most $N-\dim V_0$ selections.
+\end{theorem}
+\begin{proof}
+Each positive membership answer increases rank by exactly one, whereas rank cannot exceed $N-1$. At that rank the next independent vector cannot belong to $R$.
+\end{proof}
+The potential $E_i=N-1-\dim V_i$ decreases by one per successful positive update. The semantic teacher is not supplied by ordinary LexSAT.
+
+\begin{theorem}[Self-inclusion rank deficit]
+Suppose a fixed interpreter of encoded overhead $D$ acquires a sound basis $V_B$ and, for each raw selector of length $\ell-D-1$, outputs a distinct independent quotient direction modulo $V_B$ inside $W$, including all basis acquisition and simulation. Put $L=2^{\ell-D-1}$. Then
+\[
+ \dim V-\dim V_B\ge L,\qquad \dim V_B+L\le N-1.
+\]
+\end{theorem}
+\begin{proof}
+Each selector program has length below $\ell$ and thus its output is in $R$. Independence in the quotient gives the first inequality; counting gives the second. One may compute the ordered quotient basis deterministically by Gaussian elimination; all programs must use the same acquired basis and common input.
+\end{proof}
+In particular, a uniform subcritical procedure certifying rank deficit $o(N)$ in the actual span is impossible. The stronger threshold $\dim V_B>N-1-L$ also yields a contradiction, but its attainability is unproved. The selector overhead cannot be discarded.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.85\linewidth,height=5.3cm,xlabel={Interpreter overhead $D$ (bits)},ylabel={Required initial coverage (fraction)},xmin=0,xmax=10,ymin=.45,ymax=1.02,grid=major,legend pos=south east]
+\addplot[navy,thick,domain=0:10,samples=101]{1-2^(-x-1)};
+\addlegendentry{Threshold $1-2^{-D-1}$}
+\end{axis}
+\end{tikzpicture}
+\caption{Illustrative asymptotic certified rank fraction needed for the rank-completion crossing. The exact inequality is $\dim V_B>N-1-L$. The graph is a conditional threshold, not measured coverage.}
+\end{figure}
+
+\section{Small circuit selection and the symmetric game}
+The exact terminal circuit has a small nonuniform representation. Let $\mathcal C$ contain all circuits with the agreed input and output format and an explicit polynomial description cap covering the exact circuit. Multiple descriptions can compute the same function; correctness is semantic, not syntactic equality.
+
+\begin{theorem}[Symmetric referee criterion]
+Suppose a fixed uniform polynomial-time referee $J(a,C,C')$ has these properties: any correct circuit defeats every incorrect circuit, every incorrect circuit loses to any correct circuit, and at least one correct circuit defeats or ties all correct circuits. Then a winning circuit can be selected by a $\Sigma_2^P$ predicate, and under collapse it is uniformly obtainable in polynomial time in the charged compact input.
+\end{theorem}
+\begin{proof}
+Use $\exists C\in\mathcal C\ \forall C'\in\mathcal C:J(a,C,C')=1$, interpreting a tie as acceptable. The assumed universally unbeaten correct circuit witnesses existence, and every incorrect candidate fails against it. Generalized LexSAT extracts a witness.
+\end{proof}
+If the entire wrapped acquisition, circuit evaluation, linear algebra and padded output has a fixed exponent $q$ independent of $j$, choose fixed $j>q$ with simulation slack. For large $n$ the wrapper is shorter than $\ell$. It produces an omitted output and simultaneously belongs to the same range, a contradiction. The compact referee is an open premise.
+
+A miter $\exists\pi:C(\pi)\ne C'(\pi)$ locates disagreements cheaply, even by enumeration of $O(\log n)$ indices. It does not determine which circuit is correct. For supplied complete random-access histories, the first inconsistent transition can be located by local miters and binary search. Small terminal tables do not imply small history circuits. A checkpoint game with $O(\log W)$ rounds does not automatically belong to fixed PH, and its checkpoint width must be charged. DOUBLE-WRAPPER may replace adaptive responses by a strategy circuit, but its smallness and soundness must be established independently.
+
+\subsection{A weaker one-bit game}
+Use a separate sparse output family with $d=N$ free suffix bits. At prefix $u$, let $M(ub)$ count actual eligible producing programs in child $b$. On the promise that exactly one child is occupied, identify that child; outside the promise either answer is permitted. A circuit listing the actual range and testing prefix occupancy has $O(Nd)=O(\log^2 n)$ gates.
+
+\begin{lemma}[Empty-branch criterion]
+A correct promise rule followed in the opposite direction for $d$ steps produces an omitted suffix.
+\end{lemma}
+\begin{proof}
+If the final leaf were occupied, every chosen child would be occupied. The promise rule then implies every sibling was also occupied. The $d$ disjoint sibling subtrees and final leaf require $d+1>N-1$ distinct outputs.
+\end{proof}
+A compact symmetric game would suffice: if child zero is uniquely occupied, $\exists s_0\forall s_1:J(a,u,s_0,s_1)=0$; if child one is uniquely occupied, $\exists s_1\forall s_0:J(a,u,s_0,s_1)=1$. All moves and verification must be compact. Under collapse the first predicate is decidable in P, and the second promise excludes the first. This is a promise analogue of $S_2^P$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex,node distance=8mm,every node/.style={draw,rounded corners,align=center,inner sep=6pt,font=\small}]
+\node (a) {Small terminal circuit exists\\unconditionally};
+\node[below=of a] (b) {Compact symmetric referee?};
+\node[below left=13mm and 2mm of b, text width=2.2in] (c) {YES: fixed PH synthesis\\Delta + LexSAT};
+\node[below right=13mm and 2mm of b,text width=2.2in] (d) {NO / unestablished:\\semantic acquisition escape};
+\node[below=of c,text width=2.2in] (e) {If charged cost $<W$:\\FWLD self-inclusion};
+\node[below=of d,text width=2.2in] (f) {Need independent resource\\transfer, not mere failure};
+\draw[->](a)--(b);\draw[->](b)--(c);\draw[->](b)--(d);\draw[->](c)--(e);\draw[->](d)--(f);
+\end{tikzpicture}
+\caption{Logical branches of the circuit game. Existence of a compact circuit does not establish a compact referee.}
+\end{figure}
+
+\subsection{Producer-count contraction and overapproximation}
+For a fixed suffix universe, $M(u)=M(u0)+M(u1)$ and $M(\varnothing)<2^\ell$. If the selected child retains at most $(1-\epsilon)M(u)$ on $g$ steps, then after any number of additional nonincreasing steps,
+\[
+ M(u_{\rm final})\le 2^\ell(1-\epsilon)^g.
+\]
+It vanishes when $g>\ell\ln2/[-\ln(1-\epsilon)]$. Approximate counts within factor two permit a $4/5$ contraction by choosing the smaller estimate, but Stockmeyer counting on the explicit simulation costs polynomial time in the expanded clock \cite{stock}. The compact true-count comparison remains open. Modular counts do not follow from collapse alone; parity zero is not absence.
+
+A sound outer span $\widehat V\supseteq V$ of dimension below $2N$ supplies an annihilator immediately. If $\widehat V$ has full rank, then $\dim(\widehat V/V)\ge N+1$. This rank inflation is an exact structural bound, not a violation of collapse. False inclusions are permissible as long as positive codimension remains. A one-step affine abstraction with compact features can be constructed through NP span queries and iterated by linear-relation powering, as in \cite{empty}. Its precision on the universal computation is not guaranteed.
+
+\section{B-FWLD and the event-triggered NO branch}\label{sec:bfwld}
+Use the unconditional universe. Set $h=\lfloor n/2\rfloor$, $B=n^b$, $W=n^j$. Let
+\[
+ C_B(z)\iff \exists\pi,H,t\ \forall i,c:\ 
+ |\pi|<h,\ |H|\le B,\ t\le W,\ 
+ \operatorname{Check}(\pi,H,t,z,i,c).
+\]
+Here $H$ is an encoded random-access history circuit. The fixed local tableau checker enforces initialization, deterministic transition, boundaries, and the exact halted output. An accepted history must be sound. Binary addresses have $O(\log W+\log n)$ bits. The input includes $1^n,1^B,\operatorname{bin}W,z$; $C_B\in\Sigma_2^P$ and prefix extension of its complement is in $\Sigma_3^P$.
+
+Counting guarantees a nonadmitted $n$-bit string, since fewer than $2^h$ programs are eligible. Under collapse, Delta and generalized LexSAT acquire the lexicographically first one, $z_B$, in time at most $K(n+B+\log W)^q$ on the defining machine after absorbing overhead. Fix $b$, then a fixed $j>q\max(1,b)+2$. The wrapper encodes $n,b,j$ in $O(\log n)$ bits and halts within $W$ for all sufficiently large $n$.
+
+\begin{theorem}[All eligible histories exceed the cap]
+Under the marked hypothesis and the preceding construction, the output $z_B$ has no valid producing history of encoded size at most $B$ among the eligible computations. In particular its own generating history exceeds $B$.
+\end{theorem}
+\begin{proof}
+The first assertion is $\neg C_B(z_B)$ by construction. The actual generating program is eligible. Its history, if within the cap, would witness $C_B(z_B)$.
+\end{proof}
+ETAD triggers an audit at the actual halt $T+1$. A YES verdict contradicts nonadmission; NO is correct. A timeout is a contract violation only if the applicable deadline is independently guaranteed. If auditing participates in output generation, include that cost in the clock. A short proof of nonadmission is not a positive history.
+
+\section{Sparse event-log transfer to ordinary Levin complexity}
+\begin{lemma}[History encoding bound]
+For the fixed local-write machine and compatible tableau encoding, a $T$-step computation with program and input length at most $O(T+n)$ has a random-access history circuit with encoded size $O((T+n)\log^2(T+n+2))$.
+\end{lemma}
+\begin{proof}
+Record the time, address and symbol of each local write, and the head positions and control at each step. There are $O(T+n)$ records, including initial data. For a time/cell query, test each record for matching address and time at most the queried time, and select the latest eligible write by a priority circuit. Initial or blank symbols supply the default. Head and control queries are handled by indexed lookup. Comparisons and multiplexing use $O(\log(T+n+2))$ gates per record, with a further logarithmic factor for conventional gate encoding. The record list is hardwired; its fast acquisition is not asserted. For other tableau conventions this bound must be checked separately.
+\end{proof}
+\begin{theorem}[Nonadmission implies output-level Levin hardness]\label{thm:levin}
+For fixed $b>1$ and $j>b$, with the unconditional admission universe above, every $n$-bit $z$ satisfying $\neg C_B(z)$ obeys
+\[
+ \Kt(z)\ge b\log_2 n-O_b(\log\log n).
+\]
+\end{theorem}
+\begin{proof}
+Let $k=\lfloor b\log_2 n-c\log_2\log_2 n\rfloor$ for a sufficiently large fixed $c>2$. If $\Kt(z)\le k$, a producer has length at most $k<h$ for large $n$ and runtime at most $2^k\le n^b/(\log n)^c<W$. The history encoding lemma gives size $O((n^b/(\log n)^c+n)\log^2n)\le B$ for large $n$ since $b>1$. Thus this producer is admitted, a contradiction.
+\end{proof}
+This is stronger than hardness of the particular selected history: it excludes every sufficiently low Levin-cost producer. It is not a lower bound of this strength for the sparse conditional universe without modifying its eligibility rules.
+
+\section{Independent NP-oracle simulation and the list squeeze}
+Use the analogous $\Kt^{NP}$ on a fixed universal ordinary NP-oracle machine. All query strings are explicit; writing queries and output is charged. Under $P=NP$, a fixed deterministic simulator replaces the oracle by the SAT algorithm, including reduction and simulation overhead.
+\begin{lemma}[Collapse simulation]
+There exists a fixed finite $c_A$ such that for every $z$,
+\[
+ \Kt(z)\le c_A(\Kt^{NP}(z)+1).
+\]
+\end{lemma}
+\begin{proof}
+Simulate an oracle program of length $D$ and runtime $T$ with fixed description overhead (or a fixed linear encoding overhead) and polynomial time in $T+D+1$. The number and total length of explicit queries are bounded by charged time. Taking logarithms and absorbing constants gives the claimed uniform inequality. It is not an assertion about an exponentially powerful oracle or succinct queries.
+\end{proof}
+
+\begin{theorem}[Sublinear oracle-list criterion]\label{thm:list}
+Suppose for unbounded fixed integers $b>1$ there are uniform ordinary NP-oracle list generators, with fixed interpreter and parameters encodable in $O(\log n)+O_b(1)$ bits, that for arbitrarily large $n$ output a list of at most $n^{g(b)}$ strings of length $n$, at least one satisfying $\neg C_B(z)$ for $B=n^b$ and a fixed $j(b)>b$. Suppose the charged list generation and indexed extraction take at most $n^{a+f(b)+o(1)}$ time on the defining oracle machine, with $a$ fixed. If
+\[
+ \liminf_{b\to\infty}\frac{f(b)+g(b)}b=0
+\]
+along the available unbounded parameter sequence, with the description overhead constants uniform in $b$ except additive $O_b(1)$, then $P\ne NP$.
+\end{theorem}
+\begin{proof}
+Choose the successful list member nonuniformly and encode its index using at most $g(b)\log_2n+O(\log\log n)+O_b(1)$ bits (the fixed layout or a self-delimiting index suffices). Include $n,b,j$ in the parameter encoding. Its oracle Levin complexity is at most $(a+a_0+f(b)+g(b)+o(1))\log_2n+O_b(1)$ for fixed $a_0$. By Theorem~\ref{thm:levin} its ordinary Levin complexity is at least $b\log_2n-O_b(\log\log n)$. Under collapse compare with $c_A$ times the oracle upper bound. Fix a sufficiently large available $b$ with $b>c_A(a+a_0+f(b)+g(b))$; then choose sufficiently large eligible $n$. Contradiction.
+\end{proof}
+A version in which the list guarantee is derived only under $P=NP$ also suffices by the same conditional argument. No efficient identification of the successful index is required; its description cost is paid. An unconditional list of this type has not been established. Counting alone permits a list larger than the entire range, which in the unconditional universe can be exponential in $n$. Even restricting to low Levin cost $b\log n$ gives a counting list on the order of $n^b$, whose index cost is linear in $b\log n$. The unary cap construction has runtime polynomial in $B$ and therefore does not give $f(b)=o(b)$.
+
+Define the illustrative margin
+\[
+ \mathcal M(b)=b-c_A(a+a_0+f(b)+g(b)).
+\]
+Positive margin with strict asymptotic slack is the exact squeeze. The earlier 17-variable exploratory inventory $t,s,c,i,\mu,c_u,c_{\min},c_m,p_b,h,q,v,w,r,d,e,\ell$ is retained in \cite{squeeze}; its coefficients were not recovered. The four effective parameters here are $b,f,g,c_A$ plus fixed overheads. This is a reduction of the accounting for this route, not a universal complexity lower bound.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.85\linewidth,height=6cm,xlabel={History cap exponent $b$},ylabel={Coefficient of $\log_2 n$},xmin=0,xmax=100,ymin=0,ymax=110,grid=major,legend pos=north west]
+\addplot[brick,thick,domain=0:100]{x};
+\addlegendentry{Ordinary lower bound $b$}
+\addplot[teal,thick,domain=0:100]{5*(3+.1*x)};
+\addlegendentry{Hypothetical upper: $5(3+0.1b)$}
+\addplot[navy,dashed,thick,domain=0:19]{5*(3+x)};
+\addlegendentry{Linear acquisition: $5(3+b)$}
+\end{axis}
+\end{tikzpicture}
+\caption{Illustrative oracle-Levin crossing for $c_A=5$, overhead $a+a_0=3$. A subcritical acquisition-plus-index coefficient crosses at $b>30$. A linear coefficient of one does not. These parameters are hypothetical, not proved solver bounds.}
+\end{figure}
+
+\section{Power-short reductions and Lipschitz Squeeze}
+The first manuscript's independent reduction criterion is as follows. Suppose an exact avoidance reduction has local work $O(n^\eta W^\theta)$, $O(n^\alpha)$ SAT queries of maximum encoded length $O(n^\delta W^\beta)$, and all simulation costs absorbed or explicitly corrected. Then
+\[
+ T_G=O(n^\eta W^\theta+n^{\alpha+\delta p}W^{\beta p}).
+\]
+For $W=n^j$, strict subcriticality follows if
+\[
+ \theta<1,\quad \beta p<1,\quad
+ j>\max\left(\frac{\eta}{1-\theta},\frac{\alpha+\delta p}{1-\beta p}\right).
+\]
+An exact reduction family with $\beta$ tending to zero, fixed $\theta<1$ and constants independent of the subsequent $j$, would suffice after fixing $p$. No such family is established. If a universal simulator has a polynomial overhead, its exponent must be included before using these inequalities.
+
+More generally for total query volume $V_q$ and maximum width $L_q$, with $p\ge1$,
+\[
+ \sum_i K(L_i+1)^p\le K V_q L_q^{p-1}.
+\]
+For exponents $(g,v,\beta,d)$ of local work, volume, width and reconstruction, the Lipschitz Squeeze is $F_p=\max(g,v+(p-1)\beta,d)$. The threshold is $F_p<j$ with charged simulation. Nonexpansion under nested verification classes does not imply a strict contraction. If actual retained excess $E_i$ obeys $E_{i+1}\le (1-\alpha_i)E_i+\eta_i$, with $\sum\alpha_i=\infty$, $0\le\alpha_i\le1$, and $\eta_i\le L\alpha_i$, then $\limsup E_i\le L$. Deriving the recurrence with semantic retention is the open computational step.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.82\linewidth,height=5.7cm,xlabel={SAT exponent $p$},ylabel={Query-width exponent $\beta$},xmin=1,xmax=15,ymin=0,ymax=1,grid=major]
+\addplot[fill=teal!18,draw=none,domain=1:15,samples=100]{1/x}\closedcycle;
+\addplot[navy,thick,domain=1:15,samples=100]{1/x};
+\node at (axis cs:8,.045) {\scriptsize $\beta p<1$};
+\node at (axis cs:8,.54) {\small Width escape};
+\end{axis}
+\end{tikzpicture}
+\caption{The power-short width condition. The shaded region is only one necessary component of the displayed sufficient crossing; local work, query count, output and simulation must also fit.}
+\end{figure}
+
+\section{Shared-generator chain rule and information accounting}
+The companion empty-branch manuscript \cite{empty} derives a deterministic shared-generator chain rule from approximate prefix counts under $P=NP$, related to Longpr\'e--Watanabe and Kabanets--Kolokolova \cite{lw,kk}. If a fixed generator prints a parsed tuple $Z=(z_1,\ldots,z_m)$ with an $s$-bit seed inside $t$, and common input and prefix allow the decoder to recover $s,t$ and block layout in polynomial time in $t$, then for a fixed polynomial $P_0$,
+\[
+ \sum_i K^{P_0(t)}(z_i\mid y,z_{<i})\le s+O(m).
+\]
+Without recoverability, the safe overhead is $O(m\log(t+2))$. The proof counts seeds consistent with each prefix, uses deterministic multiplicative approximate counting under collapse, and arithmetic-codes each block with cost $\log(C_{i-1}/C_i)+O(1)$; these terms telescope. The decoder's polynomial in the explicit clock is not a subcritical generator. Here $K^t$ measures program length at a fixed time cap, unlike Levin $\Kt$.
+
+Independent conditional lower bounds $K^{P_0(t)}(z_i\mid y,z_{<i})\ge h_i$ would yield $\sum h_i\le s+O(m)$. Canonical LexSAT removes arbitrary witness-choice advice when all parameters are recoverable, but not the acquisition time. Linear independence of output vectors does not imply conditional computational incompressibility; standard basis vectors are a counterexample. Nor does high random-access circuit complexity imply high Levin cost without a time-matched transfer.
+
+\section{Logical paths and all forbidden regions}
+The eight original forbidden regions of \cite{first} were expanded into the twenty-entry ledger of \cite{squeeze}. The following table preserves them with their applicability conditions. A forbidden-region predicate means violation of an independently established model-matched bound, not merely a large measured resource.
+
+\small
+\begin{longtable}{p{.07\linewidth}p{.27\linewidth}p{.57\linewidth}}
+\toprule ID & Channel & Applicable contradiction or limitation\\\midrule\endhead
+1 & Lipton--Viglas & Matched SAT time--space crossing; not arbitrary polynomial exponents.\\
+2 & FLMV & Applicable alternation-trading threshold in the specified machine model.\\
+3 & Williams & Applicable time--space bound; space reduction alone does not contract time.\\
+4 & Information transfer & Insufficient communication across independently required cuts.\\
+5 & Cumulative memory & Scoped quadratic sequential-input UNSAT floor; no general random-access transfer.\\
+6 & Materialization & Insufficient footprint for independently required retained objects.\\
+7 & Kannan & Same-function circuit upper bound below the fixed-degree lower bound.\\
+8 & FWLD & Eligible generation of an output proved omitted in the same universe.\\
+9 & B-FWLD & Valid bounded history contradicts certified nonadmission.\\
+10 & Levin conservation & Charged description and log runtime below established hardness.\\
+11 & Levin immunity & Infinite fixed-PH subset of sufficiently Levin-hard strings.\\
+12 & Oracle-Levin & Ratio $\Kt(z)/(\Kt^{NP}(z)+1)$ exceeding the fixed simulation constant.\\
+13 & Overlapping kernels & Reconstruction below a matched conditional hardness threshold.\\
+14 & Semantic coverage & Subcritical true-range classification with sufficiently small error.\\
+15 & Plateau & Retained contraction crossing; computational retention not established.\\
+16 & Rank coverage & Certified rank plus eligible independent quotient directions exceeds cap.\\
+17 & Theta inverse CLOCK & Authenticated hardness exceeds charged synthesis cost.\\
+18 & Chain rule & Retained conditional hardness sum exceeds shared description at matched clocks.\\
+19 & Solver contract & Violation of an independently guaranteed correct solver bound.\\
+20 & Auditor / ETAD & Incorrect audit or violation of independently guaranteed deadline; correct NO permitted.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex,node distance=8mm,every node/.style={draw,rounded corners,align=center,inner sep=6pt,font=\small}]
+\node (a) {Assume $P=NP$; fix compiler $q$ and simulator $c_A$};
+\node[below=of a] (b) {Delta + LexSAT generates $z_B$ with $\neg C_B(z_B)$};
+\node[below=of b] (c) {Theta / ETAD audits bounded history};
+\node[below left=12mm and 1mm of c,text width=2.15in] (d) {YES: $C_B(z_B)\land\neg C_B(z_B)$};
+\node[below right=12mm and 1mm of c,text width=2.3in] (e) {Correct NO: every admitted-size history is excluded};
+\node[below=of e,text width=2.3in] (f) {Event-log transfer:\\$\Kt(z_B)\ge b\log n-O_b(\log\log n)$};
+\node[below=of f,text width=2.3in] (g) {Independent oracle-list upper bound?};
+\node[below left=10mm and 1mm of g,text width=2.15in] (h) {Sublinear: oracle-Levin contradiction};
+\node[below right=10mm and -4mm of g,text width=1.7in] (i) {Linear cost: escape remains};
+\draw[->](a)--(b);\draw[->](b)--(c);\draw[->](c)--(d);\draw[->](c)--(e);\draw[->](e)--(f);\draw[->](f)--(g);\draw[->](g)--(h);\draw[->](g)--(i);
+\end{tikzpicture}
+\caption{Bidirectional logical audit. YES is impossible; the NO branch gives a real lower bound, not itself a contradiction. The oracle-list upper bound can concern any nonadmitted output in the same universe, not necessarily the canonical $z_B$.}
+\end{figure}
+
+\section{Path B and hierarchy escalation}
+Let Path A be successful acquisition of a sound small terminal circuit or rank-deficient outer span within the sparse CLOCK. It is terminally contradictory with self-inclusion. Path B is failure of that acquisition. Three distinct cases must not be conflated:
+\begin{center}
+\begin{tabular}{p{.43\linewidth}p{.43\linewidth}}
+\toprule Case & Logical status\\\midrule
+No small terminal circuit exists & Contradicts the unconditional lookup bound.\\
+Compact fixed-PH correctness exists but no uniform polynomial acquisition exists & Contradicts PH collapse and generalized LexSAT.\\
+Small circuit exists but compact correctness is unproved & Compatible with the established premises.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Failure of one implementation is not failure of all polynomial algorithms. A polynomial exponent depending on a fixed slice $j$ is not a uniform polynomial bound on the compact language across all $j$. The diagonal argument shows that under collapse the uniform compact correctness relation for the sparse universal range cannot be in PH; proving such membership would separate.
+
+A $\Sigma_3^P$ architecture $\exists C\forall x\exists w:J(C,x,w)$ or a $\Sigma_4^P$ architecture $\exists C\forall\pi\exists w\forall u:V(C,\pi,w,u)$ allows local responses and adversarial challenges. $\Delta_4^P$ or $\Delta_5^P$ coordinates the corresponding synthesis. These memberships hold only for a fixed polynomial-time matrix and polynomially bounded moves in the charged encoding. A compact terminal circuit does not supply the responses automatically. A sound compact referee or coverage predicate is sufficient; no full history certificate is required.
+
+\section{Final conditional separation and unresolved obligation}
+\begin{theorem}[Disjunctive separation criterion]
+If under $P=NP$ a single specified, fully charged construction must satisfy at least one applicable forbidden-region predicate from the ledger, each of which contradicts an independently established bound or guaranteed contract under that hypothesis, then $P\ne NP$.
+\end{theorem}
+\begin{proof}
+Fix the hypothetical solver and all compiler constants. Exhaust the finite disjunction. Every branch violates an independent premise.
+\end{proof}
+The substantive proof obligation is exhaustiveness. The present results leave a compatible logical branch: a small semantic circuit exists; bounded history audit correctly returns NO; the minimum history exceeds $B$; uniform semantic acquisition is expensive; oracle acquisition or list-index cost grows proportionally to $b$; no model-matched time--space or circuit upper bound is violated. This is a consistency check on the inequalities, not a construction of a world with $P=NP$.
+
+\begin{hypothesis}[Primary open target: sublinear oracle acquisition]
+Under the marked hypothesis, the generators in Theorem~\ref{thm:list} exist with the specified uniform description and charged time bounds and $\liminf (f(b)+g(b))/b=0$.
+\end{hypothesis}
+This is sufficient, not claimed to follow from collapse. Alternative independent targets are a compact symmetric unique-child referee, a sound subcritical rank-deficient outer span, a retained power-short reduction family, an infinite fixed-PH subset of strings of superlogarithmic Levin complexity, or a matched Kannan/FLMV/CM contradiction on the residual branch. For the infinite-subset criterion, under collapse canonical prefix search would generate an occupied-length member with $O(\log n)$ Levin cost, contradicting its stipulated superlogarithmic hardness.
+
+\begin{center}
+\begin{tabular}{p{.62\linewidth}p{.25\linewidth}}
+\toprule Component & Status\\\midrule
+Small circuits, annihilator, rank bound & Proved\\
+Rank completion and self-inclusion deficit & Proved with stated costs\\
+LexSAT and bounded PH synthesis & Conditional on collapse\\
+Symmetric selection and empty-branch criterion & Proved conditional criteria\\
+B-FWLD nonadmission and event-log transfer & Proved in stated model\\
+Ordinary NP-oracle Levin simulation & Conditional on collapse\\
+Sublinear oracle-list squeeze & Proved conditional criterion\\
+Compact referee / sublinear acquisition & Open\\
+Mandatory forbidden-region entry & Open\\
+P versus NP separation & Not established\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{12}
+\bibitem{first} \emph{Bidirectional Finite-Window Levin Diagonalization}. December 9, 2026 UTC. \href{https://github.com/j15marti/pvsnp/blob/e6707ae143ba18ad192bf9abd9d0d6a7f0ab6574/documents/bidirectional_finite_window_levin_2026-12-09/manuscript.tex}{Versioned manuscript}.
+\bibitem{squeeze} \emph{Conditional Chain Rules and the Multi-Resource Lipschitz Squeeze}. December 2026. \href{https://github.com/j15marti/pvsnp/blob/0622dfdac9f9c1db37aa161e8fe4804b32def123/latex/chain_rule_lipschitz_squeeze.tex}{Versioned manuscript}.
+\bibitem{empty} \emph{Choosing an Empty Branch in Finite-Window Levin Diagonalization}. December 8, 2026 Pacific. \href{https://github.com/j15marti/pvsnp/blob/c733bb9adb521ac7a97f35e796a922fcc2356a45/documents/empty_branch_fwld_2026-12-08/manuscript.tex}{Versioned manuscript}.
+\bibitem{semantic} \emph{Semantic Coverage and Amplified Sparse-Census FWLD}. \href{https://github.com/j15marti/pvsnp/blob/main/latex/semantic_coverage_fwld.tex}{Manuscript}.
+\bibitem{stock} L. Stockmeyer. On approximation algorithms for \#P. SIAM J. Comput. 14 (1985), 849--861. \href{https://doi.org/10.1137/0214060}{DOI}.
+\bibitem{lw} L. Longpr\'e and O. Watanabe. On symmetry of information and polynomial time invertibility. Information and Computation 121 (1995), 14--22.
+\bibitem{kk} V. Kabanets and A. Kolokolova. Kolmogorov's approach to P vs. NP: chain rules for time-bounded Kolmogorov complexity. STOC 2026. \href{https://eccc.weizmann.ac.il/report/2025/089/}{ECCC TR25-089}.
+\bibitem{ks} O. Korten and R. Santhanam. How to construct random strings. CCC 2025. \href{https://doi.org/10.4230/LIPIcs.CCC.2025.35}{DOI}.
+\bibitem{rw} H. Ren and R. Williams. Near-maximum circuit lower bounds for exponential time with Merlin-Arthur queries. 2026. \href{https://eccc.weizmann.ac.il/report/2026/118/}{ECCC TR26-118}. Related adaptive-query techniques, not a proof of the required compact referee.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek and A. Viglas. Time-space lower bounds for satisfiability. J. ACM 52 (2005), 835--865.
+\bibitem{kannan} R. Kannan. Circuit-size lower bounds and non-reducibility to sparse sets. Information and Control 55 (1982), 40--56.
+\bibitem{bgs} T. Baker, J. Gill and R. Solovay. Relativizations of the P =? NP question. SIAM J. Comput. 4 (1975), 431--442. The sparse diagonalization and bounded synthesis arguments alone do not evade relativization; the missing transfer needs additional structure.
+\end{thebibliography}
+\end{document}
