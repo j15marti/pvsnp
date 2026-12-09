@@ -1,0 +1,683 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,tabularx,array,xcolor}
+\usepackage{tikz,pgfplots,caption,fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{146D73}
+\definecolor{ochre}{HTML}{996222}
+\definecolor{pale}{HTML}{EEF4F8}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdftitle={Williams Methods, Canonical Hard Functions, and Resource Transfer},
+ pdfauthor={pvsnp research working notes}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Williams methods and resource transfer}}
+\fancyhead[R]{\small 9 December 2026}
+\fancyfoot[L]{\footnotesize Conditional results; P versus NP remains open}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathrm P}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\PH}{\mathrm{PH}}
+\newcommand{\EE}{\mathrm E}
+\newcommand{\CSAT}{\operatorname{CircuitSAT}}
+\newcommand{\Cmin}{\operatorname{C}_{\min}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\CM}{\operatorname{CM}}
+\newcommand{\Clock}{\operatorname{CLOCK}_{R}}
+\newcommand{\Kt}{\operatorname{Kt}}
+\tikzset{box/.style={draw=navy,rounded corners=2pt,fill=pale,align=center,
+ inner sep=6pt,font=\small},gap/.style={box,draw=ochre,fill=orange!7},
+ arrow/.style={-{Latex[length=2mm]},thick,draw=navy}}
+\title{\textcolor{navy}{Williams Methods, Canonical Hard Functions,\\
+and Resource Transfer}\\[6pt]
+\large A strengthened conditional chain and a quantitative audit\\
+of the remaining P versus NP obligation}
+\author{P versus NP research working notes\\
+\small Prepared with AI assistance; no priority claim or formal certification}
+\date{December 9, 2026, Pacific Time}
+\begin{document}
+\maketitle
+\begin{center}
+\fcolorbox{navy}{pale}{\parbox{.92\linewidth}{
+\textbf{Status.} The statements proved here strengthen the resource model,
+but do not establish $\PP\ne\NP$. The main results are a conditional
+near-maximal circuit lower bound at every sufficiently large length,
+a sharper circuit-to-time transfer, and a quantitative lower bound on
+the inputs missed by any fixed compact PH certificate system.
+The missing step is a separately justified transfer at the original
+input scale, or an unrestricted lower bound for one fixed NP language.}}
+\end{center}
+\begin{abstract}
+We test Williams's algorithms-to-lower-bounds technique against the
+adversary, defender, and Big Theta resource-clock model. Williams's
+quantitative theorem supplies exponential circuit hardness in $\EE$
+under $\PP=\NP$. A direct canonical truth-table construction strengthens
+this to $\Omega(2^n/n)$ circuit hardness at every sufficiently large
+length. For this function, any correct reduction to explicit Circuit-SAT
+must satisfy a circuit-composition inequality that charges both
+construction and expanded instance size. Pippenger--Fischer simulation
+improves the earlier quadratic time transfer to nearly linear overhead.
+A separate patching argument proves that every sound, fixed-level PH
+certificate scheme with polynomial witness caps must leave
+$\Omega(2^n/n^2)$ inputs uncovered under collapse. The same hard truth
+table nevertheless has constant conditional program description and,
+under collapse, only $O(n)$ Levin complexity. Thus circuit hardness does
+not force a comparable amount of incoming information. We also audit the
+quantifiers in the NP easy-witness approach and the distinctions between
+unary full-table scale and binary index scale. All per-instance bounds
+are finite.
+\end{abstract}
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{Question, models, and proof status}
+The question is whether an adversary $M_A$, a defender $M_B$, and an
+auditor $\Theta$ can be forced into an inconsistency under $\PP=\NP$.
+The companion resource specification \cite{clockmodel} defines operational
+timeouts, intrinsic lower bounds, reason codes, and the vector clock
+$\Clock$. This note refines the transfer obligations rather than changing
+their semantics.
+
+Let $n$ be the source input length, $N=2^n$ its complete truth-table
+length, and $m$ the bit length of an explicitly encoded Circuit-SAT
+instance. Ordinary Boolean circuits have fan-in at most two over a fixed
+finite basis. $\Cmin(f)$ counts gates. A standard circuit description
+requires $O((s+1)\log(n+s+2))$ bits for $s$ gates and $n$ inputs;
+gate count and encoded length are not identical. Time refers to a fixed
+ordinary deterministic multitape Turing machine with one-dimensional
+tapes. Oracle calls must be eliminated before an ordinary-time claim is
+made. Advice, externally supplied tables, and output materialization
+are charged separately.
+
+Every $n,N,m$ and every resource cap below is finite. Statements about
+arbitrarily large $n$ concern a family of finite instances. No fixed
+physical-universe cap is used as an asymptotic assumption.
+
+\noindent\begin{tabularx}{\linewidth}{p{.29\linewidth}Y}
+\toprule Statement & Status\\\midrule
+Fast Circuit-SAT implies high-class circuit lower bounds & Established
+Williams theorem, with its precise class and parameters.\\
+Canonical hard function has $\Omega(2^n/n)$ circuits & Unconditional
+counting; membership in $\EE$ here is conditional on $\PP=\NP$.\\
+Cheap compiler plus cheap defender is impossible for that function &
+Proved composition inequality.\\
+Compact PH certificates miss exponentially many inputs & Proved under
+$\PP=\NP$ for the canonical hard function.\\
+These missed inputs are ordinary SAT failures & Not proved and does not
+follow from the preceding statements.\\
+Every correct SAT solver must recover the hard table or history &
+Not established. This additional obligation cannot be stipulated as a
+consequence of PH collapse.\\\bottomrule
+\end{tabularx}
+
+\section{What Williams's theorem supplies}
+The quantitative theorem used here is Theorem 1.2 of the author
+manuscript of \citet{williams2013}.
+
+\begin{theorem}[Williams, quantitative form]
+If Circuit-SAT on $v$ variables and $g$ gates has a deterministic
+algorithm of time $O(2^{(1-\delta)v}g^c)$ for fixed $\delta>0$ and $c$,
+then some language in $\EE^{\NP}$ does not have circuits of size
+$2^{\varepsilon n}$ for some $\varepsilon>0$.
+\end{theorem}
+The cited theorem also permits co-nondeterministic algorithms. We need
+only its deterministic special case. The lower-bound assertion implies
+hardness at infinitely many lengths; it is not a bound on Circuit-SAT
+itself.
+
+Under $\PP=\NP$, Circuit-SAT has polynomial time in its complete encoding,
+so the algorithmic hypothesis holds. Also $\EE^{\NP}=\EE$: a
+$2^{an}$-time oracle machine makes at most $2^{an}$ queries, each of
+length at most $2^{an}$, and replacing each query by a fixed polynomial
+algorithm still costs $2^{O(n)}$. Consequently,
+\[
+\PP=\NP\ \Longrightarrow\
+\exists L\in\EE\ \exists\varepsilon>0:
+L\notin\operatorname{SIZE}(2^{\varepsilon n}).
+\]
+The conclusion is compatible with $\PP=\NP$: exponential-time languages
+need not become polynomial-time languages. The paper also recalls the
+older implication $\PP=\NP\Rightarrow\mathrm{EXP}\not\subseteq\PP/\poly$.
+
+\section{A stronger canonical hard function}\label{sec:canonical}
+The following transparent counting construction is sufficient for our
+refined resource analysis. It is a specialization of standard
+hard-truth-table methods, not a claimed new circuit lower-bound method.
+Related maximum-complexity constructions are discussed in the revised
+\citet{vyas2024}.
+
+\begin{definition}[Canonical table]
+For $n\ge16$ set
+\[
+N=2^n,\qquad s(n)=\left\lfloor\frac{2^n}{16(n+1)}\right\rfloor.
+\]
+Let $T_n$ be the lexicographically first $N$-bit truth table not computed
+by any circuit on $n$ inputs with at most $s(n)$ gates. Define
+$H(x)=T_{|x|}[\operatorname{int}(x)]$, using zero-based lexicographic
+indexing. For $|x|<16$, set $H(x)=0$.
+\end{definition}
+
+\begin{theorem}[Canonical near-maximal hardness]\label{thm:canonical}
+The language $H$ is well-defined and recursive, and
+\[
+\Cmin(H_n)>s(n)=\Omega(2^n/n)\qquad(n\ge16).
+\]
+If $\PP=\NP$, then $H\in\EE=\operatorname{DTIME}(2^{O(n)})$.
+\end{theorem}
+\begin{proof}
+Allow all sixteen two-input Boolean gate types, two constant input wires,
+and a designated output wire. This only enlarges the class being counted.
+With $s=s(n)$, the number of circuits of at most $s$ gates is at most
+\[
+(s+1)(n+s+2)\,[16(n+s+2)^2]^s.
+\]
+For $n\ge16$, $n+s+2\le N$ and $s+1\le N$. Therefore the binary logarithm
+of this count is at most
+\[
+2n+s(4+2n)
+\le2n+\frac{N(n+2)}{8(n+1)}<N.
+\]
+There are $2^N$ truth tables. Thus at least one is missing, proving
+existence and the gate lower bound. Exhaustive finite enumeration gives
+recursiveness without any complexity assumption.
+
+For a prefix $p$ of length at most $N$, define
+\[
+\Ext(1^N,p)\iff
+\exists T\in\{0,1\}^{N}\;
+\bigl[p\preceq T\ \land\
+\forall C\in\mathcal C_{n,s(n)}\ (C\text{ does not compute }T)\bigr].
+\]
+Reject malformed inputs and non-power-of-two $N$. Circuit descriptions
+have polynomial length in $N$. For a particular $T,C$, test whether
+$C$ computes $T$ by evaluating $C$ on all $N$ assignments. This takes
+polynomial time in $N$; invalid circuit codes can be treated as vacuous.
+Hence $\Ext\in\Sigma_2^P$ with respect to the explicit input length
+$\Theta(N)$.
+
+Under $\PP=\NP$, one fixed polynomial-time algorithm decides $\Ext$.
+There is a constant $q\ge1$ such that its running time is $O(N^q)$ on
+these queries. Starting with the empty prefix, test extension by 0;
+choose 0 if possible and 1 otherwise. At most $N$ queries construct
+$T_n$ in $O(N^{q+1})$ time, including query and output writing after
+enlarging $q$ if necessary. Compute the requested bit to decide $H$.
+Because $N=2^n$, the total time is $2^{O(n)}$.
+\end{proof}
+
+\begin{remark}[The input-scale distinction]
+The PH predicate receives $1^N$, not a binary description of $N$ alone.
+A procedure taking $N^q$ steps takes $2^{qn}$ steps on the source scale.
+Keeping the table existentially quantified does not shorten its
+$N$ witness bits. Replacing the table by a small Boolean circuit would
+exclude every table that Definition 3.1 deliberately selects.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=9mm]
+\node[box,text width=5.3cm] (input) {Source input $x$, length $n$};
+\node[box,below=of input,text width=5.3cm] (table) {Explicit table scale $N=2^n$\\
+PH prefix queries have length $\Theta(N)$};
+\node[box,below=of table,text width=5.3cm] (cost) {Collapse gives $N^{O(1)}=2^{O(n)}$ work\\
+Hard table $T_n$ and indexed language $H$};
+\node[gap,right=9mm of table,text width=4.2cm] (gap) {A polynomial-size formula in $n$\\
+for the same semantic task\\is an additional, unproved step};
+\draw[arrow] (input)--(table);
+\draw[arrow] (table)--(cost);
+\draw[arrow,dashed] (input.east)-|(gap.north);
+\end{tikzpicture}
+\caption{Collapse preserves polynomial time in the actual query length.
+It does not identify the index length $n$ with the table length $2^n$.}
+\end{figure}
+
+\section{A sharper circuit-to-time transfer}\label{sec:transfer}
+\begin{proposition}[Exact composition]\label{prop:composition}
+Let $G_n$ be an ordinary multi-output Boolean circuit with $g(n)$ gates
+and $m(n)$ output bits, each output string a valid explicit Circuit-SAT
+encoding. Suppose
+\[
+H(x)=\CSAT(G_n(x))\quad\text{for every }x\in\{0,1\}^n.
+\]
+If Circuit-SAT restricted to these $m$-bit encodings has a decision
+circuit of $b(m)$ gates, then
+\[
+\Cmin(H_n)\le g(n)+b(m(n)).\tag{1}\label{eq:composition}
+\]
+Consequently $g(n)+b(m(n))>s(n)$ for $n\ge16$.
+\end{proposition}
+\begin{proof}
+Connect the $m(n)$ outputs of $G_n$ to the inputs of the decision
+circuit. Wires do not require gates in the chosen convention. The
+composed circuit has the claimed size and computes $H_n$.
+\end{proof}
+
+\begin{corollary}[Ordinary-time form]\label{cor:time}
+If a fixed ordinary deterministic multitape solver $B$ decides
+Circuit-SAT in worst-case time $t(m)$, then for a constant $K_B$,
+\[
+g(n)+K_B\,[t(m(n))+m(n)+1]
+ \log_2[t(m(n))+m(n)+2]>s(n).\tag{2}\label{eq:time}
+\]
+\end{corollary}
+\begin{proof}
+Pippenger--Fischer simulation \cite{pf1979} converts an ordinary
+$t$-step computation on one-dimensional tapes into a Boolean circuit
+of $O(t\log t)$ gates. Including input length handles reading,
+padding, and $t<m$ conventions. Substitute this circuit bound into
+Proposition~\ref{prop:composition}.
+\end{proof}
+
+This replaces the companion model's conservative
+$O((t+m)^2)$ simulation by $O((t+m)\log(t+m))$ for the stated machine
+model. If $g(n)\le s(n)/2$, then
+\[
+t(m(n))+m(n)=\Omega(2^n/n^2).\tag{3}\label{eq:inversion}
+\]
+To see this, write $u=t+m+2$. Inequality (2) gives
+$u\log u=\Omega(2^n/n)$. If $u\ge2^n$ the conclusion is immediate;
+otherwise $\log u\le n$, giving (3). Constants depend on the fixed
+implementation. This is a lower bound relative to source length $n$.
+It is not superpolynomial in $m$ when $m$ is itself exponential in $n$.
+
+\begin{corollary}[Exponent exclusion region]\label{cor:exponents}
+Suppose the defender has time $t(m)=O(m^p)$ for a fixed $p\ge1$, and a
+correct reduction family has bounds
+\[
+m(n)\le2^{\alpha n+o(n)},\qquad
+g(n)\le2^{\beta n+o(n)}.
+\]
+The simultaneous strict inequalities
+\[
+\boxed{\beta<1\quad\text{and}\quad p\alpha<1}\tag{4}\label{eq:region}
+\]
+are impossible. Equivalently, such a reduction and defender must have
+$\max\{\beta,p\alpha\}\ge1$.
+\end{corollary}
+\begin{proof}
+If both strict inequalities hold, the left side of (2) is
+$2^{\eta n+o(n)}$ for some $\eta<1$, whereas
+$s(n)=2^{n-O(\log n)}$. This contradicts (2) for large $n$.
+\end{proof}
+The boundary $\max\{\beta,p\alpha\}=1$ is not excluded by this
+coarse exponent calculation. Finite constants and polynomial factors
+still matter there. If $M_A$ explicitly prints $m$ bits, its ordinary
+running time is also at least proportional to $m$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.78\linewidth,height=6.2cm,xmin=0,xmax=.65,
+ ymin=0,ymax=1.45,xlabel={Output-length exponent $\alpha$},
+ ylabel={Compiler-gate exponent $\beta$},
+ xtick={0,.1666667,.3333333,.5},xticklabels={$0$,$1/6$,$1/3$,$1/2$},
+ ytick={0,.5,1},axis lines=left,clip=false]
+\path[fill=teal!14] (axis cs:0,0) rectangle (axis cs:.3333333,1);
+\addplot[ochre,thick,dashed] coordinates {(.3333333,0)(.3333333,1.4)};
+\addplot[ochre,thick,dashed] coordinates {(0,1)(.62,1)};
+\node[align=center,font=\small] at (axis cs:.165,.46)
+ {Excluded region\\$\beta<1$, $3\alpha<1$};
+\node[align=center,font=\small] at (axis cs:.48,.46)
+ {Not excluded\\by this bound};
+\node[align=center,font=\small] at (axis cs:.28,1.23)
+ {Compiler can absorb the hardness};
+\end{axis}
+\end{tikzpicture}
+\caption{Illustrative $p=3$ slice of (4). This is a proved exclusion
+region for a correct reduction of $H$. No theorem currently forces the
+adversary and defender into its interior.}
+\end{figure}
+
+\section{Quantifying the missing certificate coverage}\label{sec:coverage}
+A partial decision procedure may output $0$, $1$, or an abstention
+symbol $\bot$. It is sound if every non-abstaining output equals $H(x)$.
+
+\begin{lemma}[Patching uncovered inputs]\label{lem:patch}
+Suppose a sound partial procedure on $n$ input bits has a circuit of
+$a(n)$ gates, with defined/value output bits. Let $U_n$ be the inputs
+on which it abstains, and put $u_n=|U_n|$. For an absolute constant $K$,
+\[
+\Cmin(H_n)\le a(n)+K n u_n+K.\tag{5}\label{eq:patch}
+\]
+\end{lemma}
+\begin{proof}
+For each $y\in U_n$ satisfying $H(y)=1$, hardwire an equality test
+$x=y$. Each test needs $O(n)$ gates. OR these tests and OR the result
+with the partial circuit's defined-and-value output. Soundness makes
+this correct on covered inputs; the exception tests make it correct
+on uncovered inputs. It is permissible to hardwire the set and its
+answers because this is a nonuniform circuit upper bound. No efficient
+method of finding the exception set is being assumed.
+\end{proof}
+
+\begin{definition}[Fixed compact PH certificate scheme]
+Fix a constant level $k$, a polynomial $p$, and two predicates
+$V_0,V_1$ in fixed levels of PH. A certificate for answer $b$ on $x$
+is a string $z$ with $|z|\le p(|x|)$ and $V_b(x,z)=1$.
+Soundness means that every such certificate implies $H(x)=b$.
+The predicates, level, and polynomial cap are fixed across all lengths.
+Coverage is not assumed.
+\end{definition}
+
+\begin{theorem}[Conditional coverage deficit]\label{thm:coverage}
+Assume $\PP=\NP$. For every fixed compact PH certificate scheme for
+$H$, there are constants $c>0$ and $n_1$ such that for all $n\ge n_1$,
+\[
+\#\{x\in\{0,1\}^n:\text{neither answer has an admitted certificate}\}
+\ \ge\ c\frac{2^n}{n^2}.\tag{6}\label{eq:coverage}
+\]
+\end{theorem}
+\begin{proof}
+The two certificate-existence predicates
+$Q_b(x)=\exists z,\ |z|\le p(|x|):V_b(x,z)$ belong to a fixed level
+of PH. Under collapse they are in P. Check both predicates and return
+their certified bit, or $\bot$ if neither holds. Soundness prevents
+both answers from being certified. This fixed partial procedure has
+$a(n)=n^{O(1)}$-size circuits. By Lemma~\ref{lem:patch} and
+Theorem~\ref{thm:canonical},
+\[
+u_n>\frac{s(n)-a(n)-K}{Kn}=\Omega(2^n/n^2)
+\]
+for all sufficiently large $n$.
+\end{proof}
+
+Thus the collapse hypothesis does not fill compact semantic coverage
+gaps for this hard language. It forces a quantitative gap. This theorem
+concerns $H$, not Circuit-SAT. Under $\PP=\NP$, Circuit-SAT can have a
+complete polynomial-time answer procedure and associated trivial
+certification of that procedure's answers. Giving $H$ the same
+certification contract would require an additional theorem.
+
+More generally, (5) says that a proof based on coverage must charge both
+the partial solver and the uncovered set. A polynomial-size partial
+solver cannot leave only polynomially many exceptions for $H$. A
+large easy covered subset is insufficient: the missing inputs can
+carry all the obstruction.
+
+\subsection{Combining channels does not remove the deficit}
+Theorem~\ref{thm:coverage} also applies to a finite union of sound
+certificate formats. Include a format index $j$ in the certificate and
+ask $\exists j,z:\ V_{b,j}(x,z)$. A fixed finite collection has a common
+fixed PH level and polynomial length cap. The argument even covers
+polynomially many uniformly indexed formats when their verifier levels
+and polynomial caps have common fixed bounds. The union is again one
+compact PH certificate scheme.
+
+Thus the deficit persists for a finite coalition of the four verification
+channels or of the certificate-bearing forbidden-region mechanisms.
+This statement applies only when each channel has the stated sound
+compact interface; it does not reclassify every resource lower bound as
+a certificate scheme.
+
+\begin{corollary}[Fallback retains the hard part]\label{cor:fallback}
+Under the assumptions of Theorem~\ref{thm:coverage}, let $R_n$ be any
+ordinary circuit correct for $H$ on all uncovered inputs $U_n$, with
+arbitrary behavior elsewhere. Then
+\[
+\Cmin(R_n)\ge s(n)-n^{O(1)}=\Omega(2^n/n).
+\]
+More precisely, its implemented gate count is at least $s(n)$ minus
+the sizes of the two admission circuits and a constant.
+\end{corollary}
+\begin{proof}
+Let $Q_0,Q_1$ be the two polynomial-circuit admission predicates from
+the proof of Theorem~\ref{thm:coverage}. The circuit
+\[
+Q_1(x)\ \lor\
+\bigl(\neg Q_0(x)\land\neg Q_1(x)\land R_n(x)\bigr)
+\]
+computes $H_n$. Composition and the lower bound on $H_n$ prove the
+claim. The same argument applies to a minimum-size circuit computing
+the fallback's total Boolean function.
+\end{proof}
+Under the ordinary time--advice convention of the next section, this
+also forces $\tau_R(n)+D_R(n)=\Omega(2^n/n^2)$ for a fallback.
+A repair that is correct only on the missing inputs still carries
+essentially the full circuit lower bound.
+
+\section{What information and history transfers really imply}
+\subsection{A time--advice tradeoff}
+Let a fixed ordinary deterministic receiver $R$ receive an $n$-bit
+index $x$ and one common advice string $a_n$ of length $D(n)$. Suppose
+it returns $H(x)$ on every $x$ within worst-case time $\tau(n)$.
+There is no extra index-dependent advice or uncharged oracle.
+Pippenger--Fischer simulation, followed by hardwiring $a_n$, gives
+\[
+\Cmin(H_n)\le K_R u(n)\log(u(n)+2),
+\quad u(n)=\tau(n)+D(n)+n+1.
+\]
+Consequently
+\[
+\tau(n)+D(n)=\Omega(2^n/n^2).\tag{7}\label{eq:advice}
+\]
+This is a tradeoff. It does not assert that $D(n)$ alone is large:
+a short program with sufficiently long local computation is allowed.
+
+\subsection{Why circuit hardness is not raw information content}
+Given $n$, a fixed program can enumerate and construct the canonical
+$T_n$. Hence plain conditional Kolmogorov complexity satisfies
+\[
+K(T_n\mid n)=O(1).
+\]
+Under $\PP=\NP$, Theorem~\ref{thm:canonical} constructs the whole table
+in $2^{O(n)}$ time, giving for the usual Levin program-plus-log-time
+measure
+\[
+\Kt(T_n\mid n)=O(n).
+\]
+Both statements coexist with $\Cmin(H_n)=\Omega(2^n/n)$.
+The hard table has a short algorithmic recipe. Its difficulty is in
+fast evaluation, not in having exponentially many independent incoming
+bits. If the protocol requires printing the entire table, output cost
+is at least $2^n$ bits; that is a materialization requirement, not a
+necessary cost of every related one-bit verdict.
+
+\subsection{Sharpened pointwise history recovery}
+Suppose $z_n$ is a particular authentic history string with address
+length $O(n)$. Suppose every ordinary circuit returning its addressed
+bit has encoded description longer than $B(n)$. If a fixed receiver,
+with an $O(n)$-bit public input and $D(n)$ bits of common advice,
+returns every addressed bit in time $\tau(n)$, put
+$u=\tau+D+n+1$. Circuit simulation gives $O(u\log u)$ gates and
+$O(u\log^2(u+2))$ description bits. Therefore
+\[
+B(n)<K u\log^2(u+2).\tag{8}\label{eq:history}
+\]
+For $B(n)=2^{\varepsilon n}$, this yields
+$\tau(n)+D(n)=\Omega(2^{\varepsilon n}/n^2)$.
+This sharpens the earlier quadratic simulation, which lost a factor
+of two in the exponential rate. The premise must be a lower bound for
+the same history and complete circuit encoding. A verdict about the
+history need not recover it, and history recovery need not be a
+required stage of an ordinary SAT decision algorithm.
+
+\noindent\begin{tabularx}{\linewidth}{p{.26\linewidth}Y}
+\toprule Proposed transfer & What is proved, and the precise qualification\\\midrule
+Circuit to time & Equation (2), for the same function, complete output
+encoding, and ordinary multitape implementation.\\
+Authentication to information & No generic exponential transcript bound.
+Equation (7) holds if every indexed bit must be recovered. Explicit
+printing costs the output length.\\
+Information to circuit & A fixed fast receiver with all advice charged
+has a small ordinary circuit. Equations (7)--(8) are consequences;
+sufficiently long finite local recomputation is an escape.\\
+Circuit hardness to incompressibility & False without a decoder-clock
+restriction, as the canonical $T_n$ demonstrates.\\\bottomrule
+\end{tabularx}
+
+\section{Testing the NP easy-witness route}\label{sec:easy}
+The original Williams conclusion is above NP. The later work of
+\citet{mw2020} reaches fixed polynomial circuit lower bounds within NP,
+but its quantifiers matter.
+
+In Theorem 1.1 of the cited author version, a sufficiently fast gap
+Circuit-SAT procedure implies that for some $c\ge1$ and every fixed $k$,
+\[
+\operatorname{NTIME}[n^{c k^4/\varepsilon}]
+\not\subseteq\operatorname{SIZE}(n^k).\tag{9}\label{eq:mw}
+\]
+Its algorithmic hypothesis is a nondeterministic
+$O(2^{(1-\varepsilon)v})$ gap-UNSAT algorithm for $v$-input circuits
+of size $2^{\varepsilon v}$, for a suitable typical circuit class.
+For unrestricted circuits, a polynomial-time SAT solver with exponent
+$p$ satisfies this after choosing a sufficiently small fixed
+$\varepsilon>0$, with slack to absorb encoding factors.
+
+The lower-bound language in (9) can depend on $k$, and its permitted
+nondeterministic running-time exponent grows with $k$. The conclusion
+has the form
+\[
+\forall k\ \exists L_k\in\NP:
+L_k\notin\operatorname{SIZE}(n^k).
+\]
+The separation sought by a nonuniform route has the stronger order
+\[
+\exists L\in\NP\ \forall k:
+L\notin\operatorname{SIZE}(n^k).
+\]
+These quantifiers cannot be exchanged. Under $\PP=\NP$, each $L_k$
+can have some larger polynomial-time exponent $d_k$ and hence some
+larger polynomial circuit exponent. There is no common exponent for
+all NP languages furnished by the collapse assumption.
+
+The easy-witness lemma in the same paper assumes that all NP languages
+have size-$n^k$ circuits for one fixed $k$. That is stronger than
+$\NP\subseteq\PP/\poly$, and is not a consequence of $\PP=\NP$.
+Giving the adversary a variable $k$ and letting it keep increasing
+$k$ does not repair the quantifiers: a runtime $n^{d_k}$ is not a
+single polynomial in the joint input $(k,x)$ when $d_k$ is unbounded.
+
+\section{Consequences for the competition and forbidden regions}
+Consider the proposed contradiction chain with $M_A$ a fixed
+$\Delta_4^P$ mechanism, $M_B$ an ordinary correct SAT solver, and
+$\Theta$ a fixed-level bounded auditor. Under $\PP=\NP$, every task
+already proved to be in a fixed PH level has some polynomial-time
+implementation at its full input scale. This does not guarantee that
+the hard source $H$ has a polynomial-size ordinary SAT encoding.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=9mm]
+\node[box,text width=5.8cm] (collapse) at (0,0) {Assume $\PP=\NP$};
+\node[box,text width=5cm] (sat) at (-3.2,-1.6)
+ {Ordinary SAT solver\\$t(m)=m^{O(1)}$};
+\node[box,text width=5cm] (hard) at (3.2,-1.6)
+ {Canonical $H\in\EE$\\$\Cmin(H_n)=\Omega(2^n/n)$};
+\node[box,text width=6.4cm] (transfer) at (0,-3.3)
+ {Composition forces\\$g(n)+O((t(m)+m)\log(t(m)+m))>s(n)$};
+\node[gap,below=of transfer,text width=6.4cm] (extra)
+ {A separately proved compiler bound\\$\max\{\beta,p\alpha\}<1$ would contradict this};
+\draw[arrow] (collapse)--(sat);
+\draw[arrow] (collapse)--(hard);
+\draw[arrow] (sat.south)--(transfer.west);
+\draw[arrow] (hard.south)--(transfer.east);
+\draw[arrow,dashed] (extra)--(transfer);
+\end{tikzpicture}
+\caption{The solid arrows are proved. The dashed condition is not
+supplied by PH collapse. An exclusion region is not a theorem of
+mandatory entry into that region.}
+\end{figure}
+
+Code 001, semantic NO, can therefore be correct: no challenge defeats a
+correct solver equipped with a sufficient clock. For the separate task
+of certifying $H$ with compact PH certificates, code 003 can likewise
+be correct on many inputs by Theorem~\ref{thm:coverage}. Increasing an
+arbitrary cap does not imply that the original compact contract was
+satisfiable. A timeout under a cap below the algorithm's actual
+polynomial bound is not a contradiction to its membership in P.
+
+\begin{longtable}{p{.29\linewidth}p{.63\linewidth}}
+\toprule Earlier mechanism & Effect of the present improvement\\\midrule\endhead
+FWLD and Levin exclusion & A short recipe can still require a long
+decoder clock. Keep the program, time, and coverage predicates matched.
+The canonical table is not incompressible in $K$ without a time restriction.\\
+Information transfer & Use (7) or (8) only when indexed recovery is
+mandatory. A one-bit soundness verdict need not carry the table.\\
+Cumulative memory and configuration bounds & These constrain a specified
+ordinary execution. They do not prove that every SAT algorithm must
+execute the hard-table construction.\\
+Time--space SAT bounds & Model and exponent restrictions remain
+essential. An arbitrary polynomial SAT algorithm is not forced into
+a small-space forbidden region.\\
+Rank, sparse coverage, and certificates & The new deficit (6) is a
+quantitative coverage theorem for $H$. Its inputs are not thereby
+converted into ordinary SAT failures.\\
+Lipschitz Squeeze or Contraction & An exclusion inequality is useful,
+but mandatory entry needs a proved map from the actual solver resources
+to the excluded parameters.\\
+Finite clocks, wrappers, and ZFC & Finite instances and finite proof
+searches remain well-defined. No compact proof coverage or reflection
+principle follows merely from collapse.\\\bottomrule
+\end{longtable}
+
+\section{Remaining separation obligation and audit record}
+One sufficient next theorem would give a correct compiler for the
+specific $H$ of Section~\ref{sec:canonical}, under $\PP=\NP$, with
+strictly subcritical bounds in Corollary~\ref{cor:exponents}. This would
+contradict the fully proved composition inequality. But it is not an
+ordinary implementation lemma: the present results already show that
+such a compiler cannot be inferred from generic PH search. A polynomial
+many-one reduction of $H$ to SAT would place an unconditionally
+near-maximal-circuit language in NP, itself a major nonuniform lower
+bound. Moving that entire obligation into a wrapper or a one-bit judge
+does not reduce its strength.
+
+Alternatively, a successful algorithms-to-lower-bounds argument could
+give one fixed NP language with unbounded polynomial circuit hardness,
+or show that every assumed polynomial-time SAT solver induces a
+particular ordinary history-recovery or information task violating a
+proved bound. The induction must apply to all correct solvers, include
+all advice and compilation costs, and preserve the original encoding
+scale. These are concrete obligations, not established conclusions.
+
+\subsection{Nonrelativization and source correction}
+Williams's broader algorithms-to-lower-bounds program supplies techniques
+that are not captured by a generic black-box adversary. Using a theorem
+from that program does not make every subsequent proposed bridge
+nonrelativizing. The canonical-table argument above is a standard
+counting-and-search argument and is not presented as overcoming a
+relativization barrier.
+
+The revised Vyas--Williams report \cite{vyas2024} explicitly corrects
+Theorem 1.10 of its conference version, with an erratum coauthored with
+Jiatu Li proving the negation of that theorem. We do not rely on that
+conference claim about an oracle making circuit acceptance-probability
+approximation easy while the relevant exponential oracle class has
+polynomial circuits. The original Williams theorem and the explicit
+proofs in this note do not require that claim.
+
+\subsection{What was checked}
+The argument was audited in three independent analysis tracks:
+the exact Williams statement and hard-table construction; history and
+ordinary-time simulation; and closure, quantifiers, and partial
+coverage. These are AI-assisted mathematical checks, not a proof
+assistant verification or independent scholarly review. The source
+keeps all unresolved assumptions visible. It does not assert a
+resolution of P versus NP or novelty for the elementary lemmas.
+
+\begingroup
+\small\raggedright
+\setlength{\bibsep}{3pt}
+\bibliographystyle{plainnat}
+\bibliography{williams_resource_transfer_2026-12-09}
+\endgroup
+\end{document}

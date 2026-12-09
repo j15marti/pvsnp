@@ -1,5 +1,17 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## December 9, 2026: Williams methods and sharpened resource transfers
+
+[Compiled PDF](documents/williams_resource_transfer_2026-12-09/williams_resource_transfer_2026-12-09.pdf) | [LaTeX](latex/williams_resource_transfer_2026-12-09.tex) | [BibTeX](latex/williams_resource_transfer_2026-12-09.bib) | [Build and scope](documents/williams_resource_transfer_2026-12-09/README.md).
+
+Checks the precise Williams algorithms-to-lower-bounds theorem and strengthens the conditional target using a canonical hard truth table: under P=NP, one E language requires Omega(2^n/n) ordinary Boolean gates at every sufficiently large length. Proves a nearly linear circuit-to-time transfer, the compiler exclusion condition max(beta, p alpha) < 1, an Omega(2^n/n^2) compact-PH coverage deficit that survives finite coalitions, and a fallback circuit lower bound. The same hard table has a constant conditional program description, exposing why circuit hardness does not force comparable incoming information. Includes three vector figures, a quantitative theorem chain, and the NP easy-witness quantifier audit.
+
+**Status: proved intermediate results and conditional obstructions; P versus NP remains open.** No result forces a polynomial-time SAT solver into the excluded region. The missing original-scale compiler or mandatory-recovery transfer remains explicit. Source, bibliography, and compiled PDF are preserved together; mathematical review is AI-assisted, not formal certification.
+
+## December 9, 2026: Resource-clock adversarial reference model
+
+[Model specification](latex/resource_clock_adversarial_model.tex), version 1.2, defines CLOCK_R, ordinary versus oracle implementations, operational versus intrinsic defeat, reason-code interrogation, the coupled resource ledger, and the three scoped transfer mechanisms. The Williams companion note above improves its conservative quadratic circuit simulation for ordinary one-dimensional tape machines. This is a reusable model, not a claimed proof of separation.
+
 ## December 9, 2026: Audited proof directions and indexed Levin refinement
 
 [Compiled PDF](documents/proof_directions_2026-12-09/proof_directions_2026-12-09.pdf) | [Main LaTeX](latex/proof_directions_2026-12-09.tex) | [Proof sections and vector diagrams](latex/proof_directions_2026-12-09/) | [BibTeX](latex/proof_directions_2026-12-09.bib) | [Source audit](documents/proof_directions_2026-12-09/source_audit.md).

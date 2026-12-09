@@ -13,7 +13,9 @@
 \newcommand{\PP}{\mathrm P}
 \newcommand{\NP}{\mathrm{NP}}
 \newcommand{\PH}{\mathrm{PH}}
-\newcommand{\Clock}{\mathrm{CLOCK}_{R}}
+\newcommand{\R}{\mathbf R}
+\newcommand{\capR}{\overline{\mathbf R}}
+\newcommand{\Clock}{{\mathrm{CLOCK}_{R}}}
 \newcommand{\CM}{\mathrm{CM}}
 \newcommand{\CSAT}{\operatorname{CircuitSAT}}
 \newcommand{\Defeat}{\operatorname{Defeat}}
@@ -25,7 +27,7 @@
 \title{\textbf{The Resource-Clock Adversarial Model}\\[4pt]
 \large \(\Clock\), error-code interrogation, and matched resource transfers}
 \author{P versus NP research program}
-\date{December 9, 2026 (Pacific Time)\\Version 1.1: reference specification and research extensions}
+\date{December 9, 2026 (Pacific Time)\\Version 1.2: reference specification and transfer audit}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -33,6 +35,18 @@ A reusable specification of the adversary \(M_A\), defender \(M_B\), and Big The
 \end{abstract}
 \tableofcontents
 \clearpage
+
+\paragraph{December 9 transfer audit.}
+The companion note \emph{Williams Methods, Canonical Hard Functions, and
+Resource Transfer} in
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/williams_resource_transfer_2026-12-09.tex}{the repository}
+sharpens the conservative quadratic circuit simulations below to
+$O((T+n)\log(T+n+2))$ gates for fixed ordinary machines with
+one-dimensional tapes, using Pippenger--Fischer simulation. It proves
+conditional near-maximal circuit hardness in E, a quantitative deficit
+for compact PH certificate coverage including finite coalitions, and a
+fallback circuit lower bound. These results do not establish a
+separation of P and NP or mandatory forbidden-region entry for SAT.
 
 \section{Scope and status conventions}
 The two hypotheses \(U_=:\PP=\NP\) and \(U_{\ne}:\PP\ne\NP\) use the same ordinary computational model. Each competition has finite budgets, but there is an unbounded family of competition sizes. The earlier \(Q_U\) physical state-count proposal is historical and is not an axiom here.
@@ -133,7 +147,7 @@ This is an elementary equivalence: finitely many exceptional inputs could be abs
 \section{Protocol and reason codes}\label{sec:codes}
 For fixed instance \(x\), let \(E\) denote semantic existence of a defeating challenge within the declared domain, \(R\) feasible acquisition by some permitted implementation, \(Q\) existence of a matching certificate, \(A\) acquisition by the designated adversary, and \(V_f\) successful authentication of the acquired challenge. Define eligibility so that \(R\Rightarrow E\), \(A\Rightarrow R\), \(Q\Rightarrow E\) for sound defeat certificates; \(V_f\Rightarrow A\land Q\) for the mandatory-certificate protocol. Existence of a proof of nonexistence is a separate predicate, not \(Q\).
 
-\begin{longtable}{P{.12\linewidth}P{.34\linewidth}P{.44\linewidth}}
+\begin{longtable}{P{.125\linewidth}P{.335\linewidth}P{.44\linewidth}}
 \toprule Code & Assertion (precedence order) & Theta's interrogation\\\midrule\endhead
 001 & \(\neg E\) & Audit domain coverage and defender sufficiency. Distinguish bounded from global NO.\\
 002 & \(E\land\neg R\) & Identify infeasible acquisition envelope and Pareto relaxations. An observed timeout alone does not establish \(\neg R\).\\
@@ -267,12 +281,12 @@ One can select a lexicographically first table outside a finite small-circuit/ad
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Stealth,box/.style={draw=navy,rounded corners,fill=pale,align=center,text width=4.5cm,minimum height=9mm},every node/.style={font=\small}]
-\node[box] (r) {Exact timeout audit\\\(\operatorname{EQ}(u,v)\)};
-\node[box,below left=12mm and 2mm of r] (i) {Private-input communication\\\(I_{\rm sys}\ge d\)};
-\node[box,below right=12mm and 2mm of r] (c) {Ordinary circuit output cone\\\(C_{\min}\ge 2d-1\)};
-\node[box,below=9mm of i] (t) {Bit bandwidth\\\(T_{\rm sys}=\Omega(d)\)};
-\node[box,below=9mm of c] (s) {Mandatory one-pass cut\\\(S=\Omega(d)\)};
-\node[box,below right=10mm and 2mm of t] (cm) {Local footprint growth\\\(\CM=\Omega(d^2)\)};
+\node[box] (r) at (0,0) {Exact timeout audit\\\(\operatorname{EQ}(u,v)\)};
+\node[box] (i) at (-3,-1.6) {Private-input communication\\\(I_{\rm sys}\ge d\)};
+\node[box] (c) at (3,-1.6) {Ordinary circuit output cone\\\(C_{\min}\ge 2d-1\)};
+\node[box] (t) at (-3,-3.1) {Bit bandwidth\\\(T_{\rm sys}=\Omega(d)\)};
+\node[box] (s) at (3,-3.1) {Mandatory one-pass cut\\\(S=\Omega(d)\)};
+\node[box] (cm) at (0,-4.7) {Local footprint growth\\\(\CM=\Omega(d^2)\)};
 \draw[->] (r)--(i);\draw[->] (r)--(c);\draw[->] (i)--(t);\draw[->] (r.east) to[out=0,in=0,looseness=1.6] (s.east);\draw[->] (s)--(cm);
 \end{tikzpicture}
 \caption{Matched control: one exact audit admits multiple scoped lower bounds. The cut and communication restrictions are essential.}
