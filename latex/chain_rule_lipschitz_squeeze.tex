@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,hyperref,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{hypothesis}[theorem]{Open hypothesis}
+\newcommand{\Kt}{\mathrm{Kt}}
+\newcommand{\PH}{\mathrm{PH}}
+\title{Conditional Chain Rules and the Multi-Resource Lipschitz Squeeze\\
+\large Big Theta, annihilator circuits, finite CLOCKs and the residual exponential}
+\author{Research working manuscript}
+\date{December 8, 2026 Pacific / December 9 UTC}
+\begin{document}
+\maketitle
+\noindent\textbf{Status: P versus NP remains open.}
+This manuscript preserves the new conditional chain-rule bridge and the full research ledger. It proves scoped implications and identifies the remaining acquisition and transfer hypotheses. No ETH or SETH is used. All clock choices are finite; asymptotics express families of finite instances. This is a source-only research draft, not an independently reviewed separation proof.
+\tableofcontents
+
+\section{Provenance and quantifiers}
+This document supplements, rather than replaces, the original bidirectional FWLD manuscript \cite{first}, unified forbidden-region manuscript \cite{unified}, and revised semantic-coverage manuscript \cite{semantic}. The central new input is Kabanets and Kolokolova's revised March 13, 2026 manuscript \cite{kk}, especially Theorems 1.1, 1.2 and 8.11. Fix an efficient universal machine and charge output, ordinary SAT queries, simulation, advice, construction, and all decoding. Under the marked assumption $P=NP$, fix a correct SAT algorithm of exponent $p$ before choosing hardness parameters. A fixed PH language has a common polynomial exponent; there is no common exponent over all PH languages or all fixed parameter slices.
+
+\section{The chain-rule bridge under collapse}
+Write $K^t(x\mid y)$ for minimum program length at time cap $t$, and $\Kt(x)$ for the minimum of program length plus ceiling log runtime. These are different measures. Let
+\[
+ P_{x,y,t,s}=\Pr_{r\in\{0,1\}^t}[K^t(x\mid y,r)\le s].
+\]
+The probabilistic measure $pK^t$ in \cite{kk} allows the short program to depend on the random string; it is not a single randomized program. Use their threshold and promise conventions.
+\begin{lemma}[Explicit-clock gap decisions]
+Under $P=NP$, deterministic polynomial-time promise separators exist for the conditional probabilistic gap problem of \cite{kk}, including arbitrarily small constant fractional description-length gaps, in the unary-clock encoding.
+\end{lemma}
+\begin{proof}
+With $1^t$ present, the inner event is in NP by guessing a bounded program and simulating for at most $t$ steps. Under collapse it is in P. Sampling estimates the probability to a fixed additive accuracy smaller than half the promise probability gap, with bounded error. The promise version of the Sipser--Lautemann argument gives a PH separator and hence a P separator. A YES at the original time and size threshold has the high probability; a NO at the relaxed time and size threshold has the low probability even at the original thresholds, by monotonicity (random strings can be extended and unused bits ignored, with the paper's machine conventions). Thus the required gap separator exists. The deterministic gap problem is even simpler: use exact bounded-program decision at the smaller threshold. All costs are polynomial in the expanded input including $t$, not in $\log t$.
+\end{proof}
+\begin{theorem}[Conditional chain-rule and hardness bridge]
+Under $P=NP$, the hypotheses of Theorem 8.11 of \cite{kk} are satisfied in its explicit-clock formulation. Consequently
+\[
+ E\not\subseteq\mathrm{io\text{-}SIZE}[2^{o(n)}],\qquad (1/3)\text{-CRA}\in FP.
+\]
+Together with the deterministic and probabilistic gap algorithms, the chain-rule characterizations in \cite{kk} give their conditional multi-string chain rules at the stated error tolerances and relaxed clocks.
+\end{theorem}
+\begin{proof}
+Apply the preceding lemma for each required constant accuracy. Theorem 8.11 gives the two conclusions. Apply the forward sufficiency directions of Theorems 1.1 and 1.2, interpreted with their formal Section 7 hypotheses and parameter conventions. In particular the exponential circuit hardness needed for the deterministic rule is no longer an independent hypothesis in the marked collapse world.
+\end{proof}
+This is a substantive conditional consequence, not a contradiction: exponential worst-case circuit hardness in $E=\mathrm{DTIME}(2^{O(n)})$ is consistent with polynomial algorithms for NP. The paper's error formulation uses accuracy-dependent constants; we do not assert a single uniform exponent simultaneously for all accuracy parameters. In applications below fix the desired error tolerance and all associated constants before selecting the remaining parameters.
+
+\section{Conditional kernels and the CLOCK sandwich}
+For the applicable deterministic rule, use its form
+\[
+ K^t(Z\mid y)\ge \sum_{i=1}^m K^{t^c}(z_i\mid y,z_{<i})
+ -Cm\log_2 t-e(N,t),\qquad N=\sum_i|z_i|.
+\]
+Here the polynomial relaxation is bounded by $t^c$ after choosing a constant $c$, and $t$ must satisfy the paper's minimum time requirement relative to all string lengths. At fixed small fractional error one may use the corresponding linear error tolerance in place of $e$; the probabilistic analogue uses $pK$ throughout. If each conditional term is at least $h_i$, set
+\[
+ H_{\rm ret}=\sum_i h_i-Cm\log_2t-e(N,t).
+\]
+\begin{theorem}[Retained information--CLOCK disjunction]
+A program producing $Z$ given the same $y$, with total encoded length $D+I+\kappa$ including advice and wrapper overhead, satisfies
+\[
+ T_G>t\quad\text{or}\quad D+I+\kappa\ge H_{\rm ret}.
+\]
+\end{theorem}
+\begin{proof}
+If it finishes inside $t$, the program witnesses the upper bound on $K^t(Z\mid y)$. Compare with the chain rule.
+\end{proof}
+This statement concerns the same output and conditional input. One must not sum unrelated lower bounds or treat linear independence as conditional computational hardness.
+
+For $t=n^r$, use short blocks of length $L=\lceil\alpha\log_2 n\rceil$ rather than padded $n$-bit blocks. If $h_i\ge (1-\delta)L$ and $e\le\epsilon N$, the retained lower bound is
+\[
+ H_{\rm ret}\ge m((1-\delta-\epsilon)\alpha-Cr)\log_2n-O(m).
+\]
+Choose $\alpha$ large relative to $Cr$, and respect $t\ge\operatorname{poly}(N+|y|)$, even when $m$ grows. An error $o(N)$ alone is not necessarily negligible compared with logarithmic hardness in long padded blocks. The short-block construction is also used in the proof of Theorem 8.11 of \cite{kk}; it is not claimed here as novel.
+\begin{center}
+\begin{tikzpicture}[>=Latex,every node/.style={draw,rounded corners,align=center,inner sep=7pt}]
+\node (a) {Conditional exclusion: $t^c=n^{rc}$};
+\node[below=8mm of a] (b) {Global reconstruction: $t=n^r$};
+\node[below=8mm of b] (d) {Charged Big Theta acquisition: $n^{F_p+o(1)}$};
+\draw[->] (a)--(b);\draw[->] (b)--(d);
+\end{tikzpicture}
+\end{center}
+The desired crossing is $F_p<r$ and $D+I+\kappa<H_{\rm ret}$. Direct unary-clock verification of the local complexity has acquisition scale $n^{rcq}$ for an applicable fixed polynomial exponent $q$. It cannot give the desired inequality simply by invoking collapse. Moreover sequentially generating a block using an already fast generator conditioned on its prefix can itself violate local hardness; the clocks must be matched before applying the rule.
+
+\section{Recovering the residual exponential and the 17-channel model}
+The historical conversation recorded the exploratory inventory
+\[
+ t,s,c,i,\mu,c_u,c_{\min},c_m,p_b,h,q,v,w,r,d,e,\ell.
+\]
+The exact original definitions and interaction matrix coefficients were not recovered. Preserve the symbols as a research index, not a proved product of independent resources. The following reduction is a new accounting synthesis.
+For exhaustive scale $2^k$, let $R(k)=2^k/T(k)$ and
+\[
+ \lambda(k)=\frac{\log_2 T(k)}k,\quad
+ T(k)=2^{\lambda(k)k},\qquad
+ \log_2 R(k)=k(1-\lambda(k)).
+\]
+A polynomial ceiling $k^p$ requires $\lambda(k)\le p\log_2 k/k$. A lower bound $\lambda(k)=\omega(\log k/k)$ would exclude every polynomial ceiling. A positive constant residual is exponential; a residual tending to zero need not be polynomial. These are identities, not lower bounds on SAT. The earlier logarithmic conservation target $B+\log_2\tau\ge(r-o(1))\log_2 n$ requires the matched description and exclusion hypotheses; the padded admission boundary $q\max(1,v(r))\ge r$ is not an unrestricted SAT inequality.
+
+\begin{center}
+\begin{tabular}{p{.23\linewidth}p{.62\linewidth}}
+\toprule Channel & Charged quantities\\\midrule
+Execution & $T$, actual halt, exclusion and acquisition clocks\\
+Storage & $S$, cumulative memory, materialized footprint\\
+Information & $D,I,H_{\rm ret}$, conditional reconstruction\\
+Representation & Circuit and encoded history caps $B,C$\\
+Acquisition & Query volume $V$, maximum width $L_{\max}$, solver exponent $p$, local work and decoding\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a fixed SAT solver, aggregate query costs satisfy
+\[
+ T_G\le H+KV L_{\max}^{p-1}+R_{\rm dec}
+\]
+after absorbing compatible simulation costs, where $V=\sum_i(L_i+1)$ and $L_{\max}=\max_i(L_i+1)$. In exponent coordinates $g,v,\beta,d$ define
+\[
+ F_p(g,v,\beta,d)=\max\{g,v+(p-1)\beta,d\}.
+\]
+This is the Lipschitz Squeeze (LS). It is 1-Lipschitz in the weighted distance
+$\max\{|\Delta g|,|\Delta v|+(p-1)|\Delta\beta|,|\Delta d|\}$ (a pseudometric for $p=1$).
+Lipschitz Contraction (LC) would require an actual semantic-preserving transformation, not just Lipschitz continuity. If a nonnegative excess satisfies $E_{k+1}\le(1-\alpha_k)E_k+\eta_k$ with $0\le\alpha_k\le1$, $\sum\alpha_k=\infty$, and $\eta_k\le L\alpha_k$, then $\limsup E_k\le L$ by iterating the inequality. Finite crossing follows for a target strictly greater than $L$. The computational retention hypothesis is open. A divergent retained gain such as $\sum 1/(k\ln k\ln\ln k)$ does not by itself provide a computational update.
+
+\section{Big Theta, circuit admission and repair avoidance}
+Counting gives a nonzero singleton annihilator $A_z(x)=\prod_{i:z_i=1}x_i\prod_{i:z_i=0}(1-x_i)$ of $O(n)$ gates for some excluded $z$. The encoded description costs $O(n\log n)$ in a conventional circuit representation. Existence is not acquisition.
+For a projected sparse range $R$ with $s$ elements in $\mathbb F_2^m$, the degree-$d$ square-free evaluation matrix has at most $s$ rows and $\sum_{i=0}^d {m\choose i}$ columns. When the latter exceeds $s$, its nullspace contains a nonzero multilinear annihilator, since the square-free monomials form a basis of Boolean functions. In particular a homogeneous linear annihilator exists for $m>s$. Affine annihilation is obtained by adding a constant coordinate.
+
+A random-access circuit $H(t,a)$ can replace a materialized history. With an explicit unary cap $1^B$, local universal checks give $\Sigma_2^P$ bounded admission; complement prefix selection is fixed PH. Under collapse, the canonical omitted output from the admitted range has a producing computation inside the chosen clock, yet every eligible producing history lies outside the cap. This is the first manuscript's B-FWLD NO branch. A correct NO is not an auditor failure.
+
+The DOUBLE-WRAPPER replaces exponentially many responses by a strategy circuit and checks its universal miter. For fixed PH games with polynomially bounded moves, collapse gives polynomial-size strategy circuits by canonical response selection and circuit simulation. It does not supply fixed-PH membership for arbitrary compact binary-clock outcomes.
+
+Alternatively, for a clock-augmented transition map $F$ and terminal bad predicate $\mathrm{Bad}_A$, use an inductive separator $J$:
+\[
+ \mathrm{Init}\Rightarrow J,\quad J(s)\Rightarrow J(F(s)),\quad
+ J\Rightarrow\neg\mathrm{Bad}_A.
+\]
+Induction proves safety and hence annihilator validity. A separator exists whenever the finite system is safe, but a small separator need not follow. Bounded joint synthesis
+\[
+ \exists A,J,z\ \forall s:\ A(z)=1\land \mathrm{Safe}(A,J,s)
+\]
+is fixed PH only with explicitly bounded state width, transition encoding and circuit descriptions. Big Theta can minimize total admitted size or maximize authenticated hardness. Let $M$ charge all of these objects, not just $J$. With uniform acquisition $M^q$ under collapse and parameter description cost $D$, the inverse CLOCK inequality is
+\[
+ b\lceil\log_2n\rceil\le D+q\log_2M+O(1).
+\]
+Hence the minimum total authentication size is at least $n^{b/q-O(1)}$ for fixed parameters and the stated encoding. A sublinear exponent upper bound would contradict this. Minimization alone cannot establish it.
+
+APW-1 only requires affirmative witness coverage on the actual trajectory for restricted and ordinary transcripts to coincide \cite{apw}. Even that is stronger than observable agreement. For ordinary and restricted projected outputs $z_\pi,\widehat z_\pi$, encode nonproduction by zero and define $E=\operatorname{span}\{z_\pi+\widehat z_\pi\}$. Any sound subspace cover $L\supseteq E$ gives
+\[
+ V\subseteq\widehat V+L,\quad (\widehat V+L)^\perp\subseteq V^\perp.
+\]
+If the sum has dimension below the ambient dimension, a common nonzero annihilator exists. Counting permits such a cover for sparse output families, but acquiring a sound cover cheaply remains open. One-sided oracle errors do not imply small known discrepancy spaces. If both outputs are given by the same supplied affine map of oracle-answer vectors, its column space gives a cover, with all dimensions and acquisition costs charged.
+
+\section{Sparse rank, lists and oracle-Levin alternatives}
+With $\ell=\lceil\log_2\log_2 n\rceil$, fewer than $N_0=2^\ell$ short programs are eligible. In a free-coordinate space of dimension $2N_0$, acquire a basis of the bounded certified span $V_B$ by fixed-PH selection under collapse. Extend it by independent quotient directions. A fixed plain-program interpreter of overhead $D$ and selectors of length $\ell-D-1$ produces $2^{\ell-D-1}$ such directions inside a sufficiently large fixed exclusion clock, when the certificate cap is fixed first. Self-inclusion gives
+\[
+ \dim V-\dim V_B\ge 2^{\ell-D-1}=\Omega(\log n).
+\]
+Sound rank coverage with deficit $o(\log n)$ inside the same clock would contradict this, even without exact output coverage. The common conditional input and interpreter must match. The cardinality analogue and robust classifier theorem are proved in \cite{semantic}. A tiny projected annihilator is not necessarily hard for the unwindowed Levin threshold $b\log n$; the sparse program-length and full Levin universes must not be conflated.
+
+Under $P=NP$, ordinary explicit-query NP-oracle Levin complexity satisfies
+\[
+ \Kt(z)\le c_A(\Kt^{NP}(z)+1).
+\]
+This is the first manuscript's independent upper bound. An unbounded ratio contradicts collapse. The sparse event log of a local-write $T$-step computation gives a history circuit of encoded size $O((T+n)\log^2(T+n))$ in a compatible model. Output-level nonadmission at $B=n^b$ thus forces $\Kt(z)\ge b\log_2n-O(\log\log n)$ for fixed $b>1$, provided every low-cost producing computation belongs to the admission universe. It does not force a sublinear oracle acquisition exponent. Unary $B$ costs at least $B$ to materialize.
+
+A list containing one hard string may avoid exact selection: concatenate equal-sized blocks and extract a chosen block using a charged index, length and universal simulation. For a near-linear simulation with polylog overhead, the extraction penalty is $O(\log(Mn)+\log(\Kt(Z)+2))$. For other machines retain their actual simulation loss. A list with $M=n^{o(b)}$ and acquisition time $n^{o(b)}$ containing one string of Levin hardness $b\log n$ would yield an unbounded oracle advantage under these conditions. Exhaustive counting only yields a list of order $n^b$. Neither a short authenticated list nor a power-short oracle reduction has been established.
+
+\section{Full forbidden-region ledger}
+The following preserves the preceding 18-region inventory and the original solver/auditor contracts as separate entries. A region is usable only with its own model, task, quantifiers and independent premises; names do not create lower bounds.
+\begin{longtable}{p{.08\linewidth}p{.32\linewidth}p{.49\linewidth}}
+\toprule ID & Region & Scope and remaining transfer\\\midrule\endhead
+1 & Lipton--Viglas & Applicable SAT time--space crossing; not arbitrary polynomial exponents.\\
+2 & FLMV & Applicable alternation-trading threshold; matched RAM model required.\\
+3 & Williams & Applicable stronger time--space threshold; square-root-space simulation alone does not contract time.\\
+4 & Information transfer & Communication lower bound on a specified required cut; unrestricted access can escape.\\
+5 & Cumulative memory & Sequential padded function-disequality UNSAT construction gives scoped quadratic floor; independent review pending.\\
+6 & Materialization & Footprint lower bound when simultaneous retention is required; no free retention assumption.\\
+7 & Kannan & Fixed-degree circuit hardness; matched compiler exponent crossing required.\\
+8 & FWLD & Eligible generation of an excluded output; definitional contradiction.\\
+9 & B-FWLD & Certified nonadmission versus independent valid history upper bound.\\
+10 & Levin conservation & Time and description below independently established hardness.\\
+11 & Levin immunity & Infinite fixed-PH subset of sufficiently Levin-hard strings; oracle-random-string route also preserved.\\
+12 & Oracle-Levin & Ratio exceeding fixed collapse simulation constant.\\
+13 & Overlapping kernels & Matched conditional reconstruction within relaxed clock and information cap.\\
+14 & Sparse semantic coverage & Robust classifier error and amplified census deficit.\\
+15 & Plateau & Retained contraction crossing; actual computational progress unproved.\\
+16 & Rank coverage & Subcritical authenticated quotient deficit $o(\log n)$ versus $\Omega(\log n)$.\\
+17 & Big Theta inverse CLOCK & Authenticated hardness greater than its synthesis cost.\\
+18 & Chain rule & Charged description below retained conditional sum within global clock.\\
+19 & Solver contract & Violation only of an independently guaranteed correct, charged bound.\\
+20 & Auditor contract / ETAD & Actual halt triggers audit; correct NO is permitted, timeout violates only an applicable promised bound.\\
+\bottomrule
+\end{longtable}
+Preserve additionally the explicit random-string oracle criterion of \cite{semantic}, finite portfolios, inductive invariants, checkpoint contraction, UWI-1 compact history indexing, EWRC-1 and actual-path selection as alternative mechanisms, not additional independent universal inequalities.
+
+\section{Kannan and exponential hardness: the proposed next crossing}
+The bridge in Section 2 supplies hard $E$ functions under collapse. Their input length $m$ must be distinguished from explicit truth-table length $n=2^m$. A near-maximal circuit lower bound in $m$ is compatible with polynomial-time construction in $n$. The uniform $E$ function is not automatically an NP language on compact input. A compiler must independently provide a circuit for the same hard function on its original input length.
+The previous Kannan test has the form $u_d+pB_d\ge d$ for matched exponents. Crossing $(d-u_d)/B_d>p$ suffices when $B_d>0$. Under update $(d,u,B)\mapsto(d+\alpha,u+h-\delta,B-\beta)$, the ratio gain is
+\[
+ R'-R=(\alpha+R\beta+\delta-h)/(B-\beta).
+\]
+No retained computational update follows from this algebra. The stronger $E$ lower bound may sharpen the hardness side, but a source-matched compiler is still missing.
+
+\section{Final proof obligation}
+\begin{hypothesis}[Mandatory retained-resource crossing]
+Under the marked collapse assumption, a specified uniform construction from the preceding sections forces at least one of the applicable twenty forbidden regions, with all representation, time, information and transfer conditions established independently.
+\end{hypothesis}
+If proved, the finite disjunction contradicts collapse. The chain-rule disjunction is established, but it is not the mandatory crossing hypothesis: slow acquisition, large certificates or a correct negative audit can remain consistent with $P=NP$. Directly choosing a longer exclusion clock changes the semantic problem. Nor can fixed polynomial algorithms for individual slices be promoted to one exponent uniformly over the hardness parameter.
+The narrowest next targets are (i) a matched power-short acquisition of conditional hard blocks or annihilators, (ii) a retained LC update with all interfaces paid, (iii) a same-function compiler into the exponential-hardness channel, or (iv) an independent oracle-Levin gap. Any one may suffice. None is established here.
+\begin{thebibliography}{9}
+\bibitem{kk} V. Kabanets and A. Kolokolova. Kolmogorov's Approach to P vs. NP: Chain Rules for Time-Bounded Kolmogorov Complexity. Revised ECCC TR25-089, March 13, 2026. \url{https://eccc.weizmann.ac.il/report/2025/089/revision/1/download/}. See Theorems 1.1, 1.2, 8.11 and formal definitions in the text.
+\bibitem{first} Bidirectional Finite-Window Levin Diagonalization. \url{https://github.com/j15marti/pvsnp/blob/e6707ae143ba18ad192bf9abd9d0d6a7f0ab6574/documents/bidirectional_finite_window_levin_2026-12-09/manuscript.tex}.
+\bibitem{unified} Unified Forbidden-Region Squeezes. \url{https://github.com/j15marti/pvsnp/blob/main/documents/unified_forbidden_regions_2026-12-09/manuscript.tex}.
+\bibitem{semantic} Semantic Coverage and Amplified Sparse-Census FWLD. \url{https://github.com/j15marti/pvsnp/blob/main/latex/semantic_coverage_fwld.tex}.
+\bibitem{apw} Actual-Path Witness Programs. \url{https://github.com/j15marti/pvsnp/blob/main/documents/actual_path_witness_2026-12-04_1700Z/manuscript.tex}.
+\end{thebibliography}
+\end{document}
