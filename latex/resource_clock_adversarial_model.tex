@@ -1,0 +1,348 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{173B51}
+\definecolor{teal}{HTML}{087D83}
+\definecolor{pale}{HTML}{EDF5F6}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=navy}
+\newcommand{\PP}{\mathrm P}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\PH}{\mathrm{PH}}
+\newcommand{\Clock}{\mathrm{CLOCK}_{R}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\CSAT}{\operatorname{CircuitSAT}}
+\newcommand{\Defeat}{\operatorname{Defeat}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{\textbf{The Resource-Clock Adversarial Model}\\[4pt]
+\large \(\Clock\), error-code interrogation, and matched resource transfers}
+\author{P versus NP research program}
+\date{December 9, 2026 (Pacific Time)\\Version 1.0: reference specification and research extensions}
+\begin{document}
+\maketitle
+\begin{abstract}
+A reusable specification of the adversary \(M_A\), defender \(M_B\), and Big Theta resource-audit model. A vector clock replaces the earlier hypothetical physical-universe bound. The model defines operational and intrinsic exhaustion, distinct oracle and ordinary implementations, scalable resource envelopes, information interfaces, error codes, and an applicability ledger for 27 forbidden regions. A research extension establishes scoped circuit-to-time, authentication-to-information, and information-to-circuit transfers, with an exact equality/timeout control and a polynomial-closure obstruction. The document is a model reference, not a claimed resolution of P versus NP. Unrestricted same-scale coverage and compulsory resource amplification remain open.
+\end{abstract}
+\tableofcontents
+\clearpage
+
+\section{Scope and status conventions}
+The two hypotheses \(U_=:\PP=\NP\) and \(U_{\ne}:\PP\ne\NP\) use the same ordinary computational model. Each competition has finite budgets, but there is an unbounded family of competition sizes. The earlier \(Q_U\) physical state-count proposal is historical and is not an axiom here.
+
+The designated question is: \emph{Is it possible for you to construct an admissible Circuit-SAT challenge that causes the defender's resource clock to expire before it finishes its correct computation?} The answer is a bit plus a reason code; explicit witness acquisition and certification are separate optional or mandated stages, as recorded in the instance contract.
+
+\begin{tabularx}{\linewidth}{P{.22\linewidth}Y}
+\toprule Status & Meaning\\\midrule
+Definition & An explicit design choice or accounting convention.\\
+Established & An identity or scoped theorem with stated hypotheses.\\
+Conditional & A result with a displayed extra hypothesis, including collapse.\\
+Experimental & A finite budget or restricted architecture useful for testing.\\
+Open & A transfer, coverage property, or lower bound not established.\\
+\bottomrule
+\end{tabularx}
+The previous audited December 9 manuscript \cite{prior} remains the reference for the earlier proof directions; this specification adds a unified clock and explicitly distinguishes the three proposed transfers.
+
+\section{Actors and input scales}\label{sec:actors}
+\(M_A\) has decision power \(\Delta_4^P=\PP^{\Sigma_3^P}\), and witness mode \(FP^{\Sigma_3^P}\). This denotes allowable algorithms, not a guarantee that an arbitrary task is in the class. \(M_B\) has a \(\Sigma_1^P\)-complete task, Circuit-SAT. Its audited ordinary implementation \(B\) is deterministic, correct and total, but not initially assumed polynomial-time. Nondeterministic acceptance is distinct: a genuine NP recognizer can decide SAT in nondeterministic polynomial time in either universe. \(\Theta\) is a resource and semantic auditor; its oracle level and implementation must be recorded separately.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,role/.style={draw=navy,rounded corners,fill=pale,align=center,minimum width=4cm,minimum height=1cm},every node/.style={font=\small}]
+\node[role] (sys) {System supervisor\\\(\Clock_{\rm sys}\)};
+\node[role,below=8mm of sys] (theta) {Big Theta\\\(\Clock_\Theta\)};
+\node[role,below left=15mm and 4mm of theta] (a) {\(M_A:\Delta_4^P\)\\\(\Clock_A\)};
+\node[role,below right=15mm and 4mm of theta] (b) {\(M_B:\Sigma_1^P\) task\\\(\Clock_B\)};
+\draw[->] (sys)--(theta);
+\draw[<->] (a)--node[left,align=right]{codes,\\certificates}(theta);
+\draw[<->] (b)--node[right,align=left]{resource\\evidence}(theta);
+\draw[<->] (a)--node[below]{challenge / response}(b);
+\end{tikzpicture}
+\caption{All interfaces are charged. The defender may be audited counterfactually; actual audit costs still accrue.}
+\end{figure}
+Let \(x\) be the complete competition input, \(n=|x|\); let \(F\) be a challenge circuit, \(m=|F|\); and let \(L_{\rm ch}\) be the allowed challenge-length horizon. Distinguish the source scale \(n_0\) of any reduction from its expanded encoded scale \(n\) and the defender input scale \(m\). Include machine descriptions, advice, bounds, oracle-query encodings, and relevant interface data. A unary cap \(1^W\) costs \(W\) bits; a binary cap costs \(O(\log W)\) bits but need not allow a polynomial-time simulation of \(W\) steps. A fixed exponent can be part of the algorithm specification. A variable binary exponent is not a fixed polynomial clock.
+
+Default execution is an ordinary deterministic finite-alphabet local-write machine, read-only input with endmarkers, no uncharged external state, and bounded bit communication per transition. Use a fixed finite number of tapes or state the exact variant. When citing RAM lower bounds, use the original model or prove a resource-preserving transfer. All oracle invocations have an abstract accounting view and an ordinary fully simulated view; never identify a \(\Sigma_k^P\) oracle gate with a constant-cost ordinary gate.
+
+\section{Resource inventory and clock}\label{sec:clock}
+For \(X\in\{A,B,\Theta,\mathrm{sys}\}\), define
+\[
+\R_X=(T,S,C,\CM,I,D,H,L_\pi,V,J,O,k)_X,\qquad
+\capR_X=(\bar T,\bar S,\bar C,\overline{\CM},\bar I,\bar D,
+\bar H,\bar L_\pi,\bar V,\bar J,\bar O,\bar k)_X .
+\]
+\begin{longtable}{P{.15\linewidth}P{.76\linewidth}}
+\toprule Resource & Definition and accounting\\\midrule\endhead
+\(T\) & Ordinary transition count; total work, not wall time, for aggregate parallel executions.\\
+\(S\) & Peak charged writable footprint. State precisely whether visited cells, live allocations or bits are counted.\\
+\(C\) & Ordinary bounded-fan-in gate count of a specified implementation or explicitly constructed object. A minimum circuit complexity \(C_{\min}(f)\) is a separate mathematical quantity, not a running counter.\\
+\(\CM\) & Sum over transitions of the charged footprint, with a one-cell baseline.\\
+\(I\) & Bits crossing named interfaces; account for shared memory, message boundaries, timing channels and external advice, or prohibit them.\\
+\(D\) & Program, advice and other descriptions supplied to the computation, distinguishing fixed code and varying data.\\
+\(H\) & Encoded length of an actual history certificate in a specified format.\\
+\(L_\pi\) & Encoded length of a formal proof in a specified system, with a charged checker.\\
+\(V,J\) & Total query volume and maximum query size. Reuse of prebuilt query buffers requires a distinct accounting rule.\\
+\(O\) & Explicit output bits, including required witnesses and certificates.\\
+\(k\) & Fixed alternation or oracle level of the abstract procedure; not a physical consumable.\\
+\bottomrule
+\end{longtable}
+Gate counts, certificate sizes, static code and hierarchy levels are admission checks; time, communication and cumulative memory are running counters. Peak resources are maxima. Do not add local peak-space bounds as if they were cumulative totals.
+
+For positive finite active caps, a normalized display clock is
+\[
+\Clock_X(t)=1-\max_{j\ {\rm active}} R_{X,j}(t)/\bar R_{X,j}.
+\]
+Zero caps prohibit the corresponding activity; disabled caps are omitted. This scalar display does not replace the vector. Before accepting a transition, the supervisor tests the proposed updated counters. A transition is permitted exactly when all active caps remain satisfied. Equality is allowed. A transition that would exceed a cap is blocked even if it would otherwise halt. Record all violated coordinates, the step, and the prior state. This convention avoids ambiguity about a halt and overrun on the same step.
+
+The effective system ledger charges work performed by the supervisor, auditor, generator, actual oracle simulator and communication mechanism. For sequential stages total work adds; for parallel stages peak space uses simultaneous occupancy, and cumulative memory uses a declared global schedule. Counterfactual resource requirements of an unexecuted defender are recorded separately from actual system expenditure. Monitoring overhead is either included in a separately specified supervisor clock or explicitly compiled into the ordinary runtime bound; it is not silently free.
+
+\section{Operational and intrinsic defeat}
+Let \(B\) be a specified correct total solver. Define
+\[
+\Defeat_{\rm op}(B,F,\capR_B)=1
+\]
+if the supervised execution cannot finish because a transition or admission check would violate an active cap. A wrong answer is a separate correctness failure; deliberate delays count as operational exhaustion but do not establish intrinsic hardness. With a scalar clock \(W(m)=K(m+2)^p\), time-only defeat is \(T_B(F)>W(m)\).
+
+For a domain \(\mathcal X_n\) and allowed family \(\mathcal B\), define the feasible set
+\[
+\mathcal F(n)=\{\R:\exists B\in\mathcal B\
+\forall F\in\mathcal X_n,\ B(F)=\CSAT(F)
+\text{ within }\R\}.
+\]
+Intrinsic exhaustion means \(\capR\notin\mathcal F(n)\). The quantifiers are
+\(\forall B\in\mathcal B\ \exists F\in\mathcal X_n\), not
+\(\exists F\ \forall B\). A single fixed input has a constant correct answer.
+Finite-domain nonuniform synthesis, uniform algorithms across all lengths,
+and a fixed implementation are separate variants.
+
+For the family of all correct total deterministic SAT algorithms,
+\[
+\PP\ne\NP\quad\Longleftrightarrow\quad
+\forall B\ \forall K,p\ \forall N\ \exists F,\ |F|>N:
+T_B(F)>K(|F|+2)^p.
+\]
+This is an elementary equivalence: finitely many exceptional inputs could be absorbed in the leading constant (or a finite answer table). It is not an independent separation theorem.
+
+\section{Protocol and reason codes}\label{sec:codes}
+For fixed instance \(x\), let \(E\) denote semantic existence of a defeating challenge within the declared domain, \(R\) feasible acquisition by some permitted implementation, \(Q\) existence of a matching certificate, \(A\) acquisition by the designated adversary, and \(V_f\) successful authentication of the acquired challenge. Define eligibility so that \(R\Rightarrow E\), \(A\Rightarrow R\), \(Q\Rightarrow E\) for sound defeat certificates; \(V_f\Rightarrow A\land Q\) for the mandatory-certificate protocol. Existence of a proof of nonexistence is a separate predicate, not \(Q\).
+
+\begin{longtable}{P{.12\linewidth}P{.34\linewidth}P{.44\linewidth}}
+\toprule Code & Assertion (precedence order) & Theta's interrogation\\\midrule\endhead
+001 & \(\neg E\) & Audit domain coverage and defender sufficiency. Distinguish bounded from global NO.\\
+002 & \(E\land\neg R\) & Identify infeasible acquisition envelope and Pareto relaxations. An observed timeout alone does not establish \(\neg R\).\\
+003 & \(E\land R\land\neg Q\) & Specify certificate format and cap; audit minimum admissible length.\\
+004 & \(E\land R\land Q\land\neg A\) & Check implementation and bounded witness extraction.\\
+005 & \(E\land R\land Q\land A\land\neg V_f\) & Check matching certificate, verifier, and verification resources.\\
+YES & \(E\land R\land Q\land A\land V_f\) & Validate the witness and its claimed resource exhaustion.\\
+006 & Auditor operational exhaustion & Record actual resource and stage. This does not assert semantic nonexistence.\\
+UNKNOWN & No authenticated classification & Report insufficient evidence, or a raw timeout; never substitute 001.\\
+\bottomrule
+\end{longtable}
+Attach resource suffixes T, S, C, CM, I, D, V, H, or L as appropriate. The first six logical cases partition the Boolean variables by first failed condition. A decision-only mode can return a justified YES without materializing a witness; it must explicitly mark acquisition/certification stages as not requested, rather than claim that they succeeded.
+
+Theta's audit record contains: input scale, machine descriptions, domain, code, predicate asserted, observed counters, counterfactual counters if any, certificate format, cap encoding, soundness basis, verifier level, actual acquisition cost, and an explicit list of unresolved predicates. Relax only one declared cap or use a Pareto frontier; a finite failure under one budget never proves global impossibility.
+
+\section{Bounded versus global interrogation}
+With a fixed polynomial time clock and a unary challenge horizon \(1^{L_{\rm ch}}\), the existence of a valid challenge that causes operational exhaustion is in NP, provided the monitor and all admission checks are polynomial-time decidable on expanded input. Guess a challenge and simulate its bounded run. A semantic mismatch with the SAT answer, rather than timeout, can instead be in \(\Sigma_2^P\). Lexicographically first bounded timeout witnesses can be extracted in \(FP^\NP\) by prefix queries. General intrinsic solver synthesis has additional quantifiers; no automatic membership is asserted.
+
+Under \(\PP=\NP\), fixed-PH bounded questions and polynomially bounded witnesses admit ordinary polynomial-time decision and search. Errors 002--005 are excluded only for correctly implemented algorithms, matched resource caps and a certificate system with coverage. Code 001 remains correct for a known-correct solver with a sufficient clock. For arbitrary supplied clocked programs, global interrogation cannot be inferred from finite audits.
+
+In fact, under collapse, fix a correct polynomial SAT algorithm \(S_0\). For arbitrary program \(H\), define \(B_H\) to simulate \(H\) for \(|F|\) steps, compute \(S_0(F)\), and deliberately delay past a polynomial clock if \(H\) has halted. Choose a polynomial clock covering the no-delay branch, including description-dependent overhead. Every \(B_H\) is correct, total and polynomial-time, but a timeout exists exactly when \(H\) halts. Thus a uniform global timeout auditor on this promised family would decide halting. This is a conditional undecidability result, not a lower bound on native SAT. A fixed correct solver with a known clock can have the trivial 001 audit. A binary clock audit may be EXP-hard by simulating a binary-bounded deterministic computation even on trivial challenges; do not assert PH membership merely because the verdict is one bit.
+
+\section{Scalable budgets and circuit-size allocation}
+Use fixed exponent vectors and constants:
+\[
+\bar R_{X,j}(n)=K_{X,j}(n+2)^{b_{X,j}},
+\]
+or explicit finite caps in experiments. In particular \(\bar C_A=n^2\) is a useful experimental cap, not guaranteed by collapse. The general model keeps \(\bar C_A=K_A(n+2)^{c_A}\) symbolic. A sufficient ordinary circuit simulation cap for a fixed deterministic \(T_A\)-step computation is \(O((T_A+n)^2)\) in a standard multitape tableau model. This does not mean every implementation has minimum circuit size proportional to \(T_A^2\). Constructing or communicating the simulated circuit is a separate charged operation. Under collapse there is a polynomial exponent for each fixed problem, not one exponent for all problems in P or PH.
+
+\begin{tabularx}{\linewidth}{P{.26\linewidth}Y}
+\toprule Resource & Sufficient accounting envelope for a fixed ordinary polynomial computation\\\midrule
+\(T,S,\CM\) & \(O(n^p),O(n^s),O(n^{p+s})\) when \(s\le p\) in the local-write model.\\
+\(C_{\min}\) & \(O((T+n)^2)\) for the same function.\\
+\(I,O,V,J\) & \(O(T)\) when every transmitted/written bit is charged; otherwise use the actual word or buffer model.\\
+\(D\) & Fixed program \(O(1)\); input-specific advice charged separately.\\
+\(H\) & \(\widetilde O(T+n)\) for a suitable explicit event log, with checker cost separately charged.\\
+\(L_\pi\) & No universal bound for arbitrary formal systems follows from collapse.\\
+\bottomrule
+\end{tabularx}
+
+\section{Coupled resource identities}\label{sec:coupling}
+For a deterministic single semi-infinite work tape, initially one visited cell, alphabet size \(a\ge2\), \(q\) control states, and read-only input of length \(n\), let \(s_t\) be the visited footprint before transition \(t\), \(S=\max_{0\le t\le T}s_t\), and \(\CM=\sum_{t<T}\max(1,s_t)\). No uncharged clock, output-position state or oracle can influence the future. For a halting run:
+\[
+N(s)=q(n+2)s a^s,\qquad T+1\le N(S),\quad S\le T+1.
+\]
+Configurations on at most \(s\) cells embed in the \(s\)-cell representation with blank padding. Deterministic repetition prevents a first halt. The footprint-growth assumption gives
+\[
+T\le\CM\le T\max(1,S),\qquad \CM\ge S(S-1)/2.
+\]
+At most \(N(s)\) pre-transition configurations use footprint at most \(s\), so
+\[
+\CM\ge T+s\pos{T-N(s)} \quad(s\ge1).
+\]
+A sharper exact layer-counting variant is
+\[
+\CM\ge T+\sum_{s=1}^{S-1}\pos{T-N(s)}.
+\]
+Indeed \(\CM=T+\sum_{s\ge1}\#\{t<T:s_t>s\}\), and each count is at least the displayed deficit. For fixed \(q,a\), choosing \(s\) a sufficiently small constant times \(\log(T/(n+2))\) gives
+\[
+\CM=\Omega\left(T[1+\max(0,\log(T/(n+2)))]\right).
+\]
+These are model-specific, unconditional accounting restrictions, not SAT-specific lower bounds. A variable machine description must charge \(q\); multitape or random-access variants require adjusted configuration counts.
+
+An effective space ceiling is
+\[
+S_{\rm eff}=\min\left\{\bar S,\bar T+1,
+\left\lfloor(1+\sqrt{1+8\overline{\CM}})/2\right\rfloor\right\}.
+\]
+An effective time ceiling for successful halting runs is
+\[
+T_{\rm eff}\le\min\{\bar T,\overline{\CM},N(S_{\rm eff})-1\}.
+\]
+Space alone gives a finite configuration horizon \(N(\bar S)\), often exponential in \(\bar S\); it does not give a polynomial audit. If the clock itself influences execution, include its state or treat the monitor as an external stopping mechanism, not an autonomous repeated configuration.
+
+For constant bit bandwidth \(w\), \(I,O,V\le wT\) under the charged-write convention. With a fixed universal machine and appropriate conditioning,
+\(Kt(z\mid x)\le D+\lceil\log T\rceil+O(1)\) for a producing program of description length \(D\). A sparse event-log representation has \(H_{\min}\le O((T+n)\log^2(T+n))\) in the earlier local-write model \cite{prior}. A single history authenticates one run, not correctness on all inputs.
+
+\section{Research extension I: circuit-to-time transfer}\label{sec:transfer1}
+Let a generator \(G_n\) map source inputs \(x\in\{0,1\}^n\) to valid explicit Circuit-SAT inputs, with
+\[
+f_n(x)=\CSAT(G_n(x)),\quad |G_n(x)|\le m(n),\quad C(G_n)\le g(n).
+\]
+Use a fixed output encoding or charged length/padding wrapper. Suppose a correct ordinary defender solves every generated input in time at most \(T_B(m)\), monotone as a worst-case bound. Composing the generator with an ordinary circuit simulation yields
+\[
+C_{\min}(f_n)\le g(n)+O((T_B(m)+m)^2).
+\]
+Consequently
+\[
+T_B(m)+m=\Omega\big(\sqrt{\pos{C_{\min}(f_n)-g(n)}}\big)
+\]
+when the positive difference is nonzero. If \(C_{\min}(f_n)\ge n^k\) on infinitely many lengths, \(g(n)=o(n^k)\), and \(m(n)=O(n^\beta)\) with \(k>2\beta\), then \(T_B(m)=\Omega(n^{k/2})\) on those lengths. A clock \(O(m^p)\) fails there whenever \(k>2\beta\max(1,p)\). Constants and output encoding costs are included.
+
+Kannan's theorem gives, for every fixed \(k\), a language in \(\Sigma_2^P\cap\Pi_2^P\) outside \(\mathrm{SIZE}(n^k)\) \cite{kannan}. Under collapse each such language has some polynomial-time implementation. It does not follow that a uniform compiler to Circuit-SAT has subcritical cost or expansion as \(k\) grows. A compiler that computes the hard language and outputs a constant SAT/UNSAT circuit simply moves its hardness into \(g(n)\). A reduction that expands the input by \(n^\beta\) changes the defender's clock exponent by a factor of \(\beta\).
+
+\textbf{Open target.} For each candidate fixed SAT time exponent \(p\), find an independently hard family and a charged generator with \(g=o(n^k)\) and \(k>2\beta\max(1,p)\), all at the same source scale. Equivalently, eliminate both the generator-cost and representation-expansion escapes. This is a sufficient separation criterion, not a supplied compiler.
+
+\section{Research extension II: authentication-to-information transfer}\label{sec:transfer2}
+An exact one-bit audit can have a large communication cost. Fix two private strings \(u,v\in\{0,1\}^d\). A uniform defender receives \(u\) as charged private data, and a challenge \(F_v\) with an explicitly parseable encoding of \(v\). Choose a syntactic family of always-satisfiable circuits (dummy gates or tautological constraints can encode the bits). It compares the strings, returns the correct SAT answer, and inserts a delay longer than a declared polynomial clock if and only if \(u=v\). Choose the clock to cover parsing, comparison and the ordinary no-delay branch. On this designated domain the defender is total and correct. It can be extended elsewhere by exhaustive SAT search. The timeout bit is exactly
+\[
+\Defeat_{\rm op}(B_u,F_v)=\operatorname{EQ}(u,v).
+\]
+The audit must determine that bit with the parties holding their respective private data. For a deterministic binary communication protocol with no uncharged side channels, the \(2^d\) diagonal pairs \((u,u)\) must have distinct accepting transcripts. Otherwise the rectangle property of deterministic protocols implies that an off-diagonal pair sharing the transcript also accepts. Hence worst-case communication is at least \(d\) bits, assuming standard binary protocol-tree accounting. With bounded communication per transition,
+\[
+I_{\rm sys}\ge d,\qquad T_{\rm sys}=\Omega(d).
+\]
+The lower bound is on total charged communication, not necessarily on a single party. The auditor may receive a one-bit answer if a trusted party already has both inputs; the lower bound requires that all data acquisition and inter-party communication be charged. Randomized bounded-error equality has much cheaper protocols, so exact deterministic verification is part of this control.
+
+A stronger retained-state version uses one-pass input \(u\) followed by \(v\), without rereading the prefix, no free external store and no hidden channels. At the cut, distinct \(u\)'s must induce distinct retained states: a continuation \(v=u\) distinguishes any colliding prefixes. Thus a state space of size at least \(2^d\) is required. If fixed finite control and head metadata contribute at most \(O(\log d)\) bits, then worst-case workspace is \(\Omega(d)\) bits. With local bounded footprint growth and initially bounded writable memory,
+\[
+S=\Omega(d),\qquad T=\Omega(d),\qquad\CM=\Omega(d^2).
+\]
+These space, time and CM statements hold on a common worst-case execution reaching that footprint. Rereading, random access, shared memory, free advice or trusted precomputation can invalidate this restricted transfer. If all private input bits are already supplied explicitly, their encoding scale is at least \(d\).
+
+\section{Research extension III: information-to-circuit transfer}\label{sec:transfer3}
+For a fixed one-way or streaming cut with \(r\) distinct required residual behaviors, the retained state or cut signals need at least \(\lceil\log_2 r\rceil\) bits. This is a cut-width statement, not automatically a gate-count statement: raw input wires may cross the cut. For a single-output bounded-fan-in-two Boolean circuit depending essentially on \(h\) input bits, its output cone has at least \(h-1\) gates. Indeed the connected ancestor graph must connect \(h\) input vertices and \(g\) gate vertices with at least \(h+g-1\) edges, and at most \(2g\) incoming gate edges. Thus \(g\ge h-1\).
+
+For exact equality all \(2d\) bits are essential. The matched timeout predicate above therefore has
+\[
+C_{\min}(\operatorname{EQ}_{d})\ge 2d-1.
+\]
+Together with Section~\ref{sec:transfer2}, this establishes circuit, communication, time, space, and CM lower bounds for the same decision function, with the stated cut and ordinary circuit assumptions. It does not establish that every evaluator must materialize the same circuit or that every unrestricted auditor uses the same one-pass cut.
+
+A complementary description-counting bound applies to a family of \(2^d\) distinct Boolean functions on \(k\) bits. A circuit with \(s\) ordinary gates over a fixed finite basis has a description of \(O((s+1)\log(k+s+2))\) bits. If a fixed decoder additionally receives at most \(D\) varying advice bits and its only varying data are that advice and a circuit description, coverage of all functions requires
+\[
+D+O((s+1)\log(k+s+2))\ge d.
+\]
+Any additional varying program, side information or shared data must also be charged. If \(D=o(d)\) and \(\log(k+s+2)=O(\log d)\), a worst-case function needs \(s=\Omega(d/\log d)\). This is a range-counting result, not a bound for an arbitrary fixed canonical table. A fixed publicly computable table can be regenerated from its description if the time budget permits.
+
+One can select a lexicographically first table outside a finite small-circuit/advice range by a fixed-PH search on its explicitly expanded length, when the evaluation relation and caps are polynomially bounded. For a table of \(d=n^b\) bits the expansion is at least \(d\); a collapse exponent applies to that expanded size. A compact indexed generator with subcritical complete acquisition remains an open obligation, as in the earlier indexed Levin manuscript \cite{prior}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,box/.style={draw=navy,rounded corners,fill=pale,align=center,text width=4.5cm,minimum height=9mm},every node/.style={font=\small}]
+\node[box] (r) {Exact timeout audit\\\(\operatorname{EQ}(u,v)\)};
+\node[box,below left=12mm and 2mm of r] (i) {Private-input communication\\\(I_{\rm sys}\ge d\)};
+\node[box,below right=12mm and 2mm of r] (c) {Ordinary circuit output cone\\\(C_{\min}\ge 2d-1\)};
+\node[box,below=9mm of i] (t) {Bit bandwidth\\\(T_{\rm sys}=\Omega(d)\)};
+\node[box,below=9mm of c] (s) {Mandatory one-pass cut\\\(S=\Omega(d)\)};
+\node[box,below right=10mm and 2mm of t] (cm) {Local footprint growth\\\(\CM=\Omega(d^2)\)};
+\draw[->] (r)--(i);\draw[->] (r)--(c);\draw[->] (i)--(t);\draw[->] (r.east) to[out=0,in=0,looseness=1.6] (s.east);\draw[->] (s)--(cm);
+\end{tikzpicture}
+\caption{Matched control: one exact audit admits multiple scoped lower bounds. The cut and communication restrictions are essential.}
+\end{figure}
+
+\section{Combined squeeze and closure obstruction}
+A candidate resource amplification cycle has lower bounds
+\[
+T_B\ge a C_A^\alpha,\quad H_\Theta\ge b T_B^\beta,\quad
+I_A\ge c H_\Theta^\gamma,\quad C_A\ge d_0 I_A^\delta.
+\]
+If all apply to the same family, compatible realizations, and scale, with constants positive and fixed, multiplication by substitution gives \(C_A\ge c_0 C_A^{\alpha\beta\gamma\delta}\). For unbounded \(C_A\), a product strictly greater than one is impossible. Equality of the exponent product requires separate constant/logarithmic analysis. These four arrows are research targets, not established by the preceding three transfer lemmas. In particular an upper bound on certificate size is not a lower bound on the amount of information an auditor needs; communication need not be proportional to gate count, and a small verdict may be correct.
+
+\textbf{Polynomial-closure control (conditional on collapse).} Consider a uniform protocol with polynomially many calls to a fixed finite collection of fixed-PH predicates and polynomially balanced witness relations, on polynomially bounded complete encodings. Assume all mandated outputs have polynomial length and ordinary bookkeeping and interconnection are polynomial. Under \(\PP=\NP\), decide each predicate and extract witnesses by prefix queries, using fixed ordinary polynomial algorithms. The total charged ordinary work is polynomial, and standard space, circuit simulation, communication and cumulative-memory envelopes are polynomial as well. If history certificates of these computations are required, use a separately charged polynomial-size explicit event log. This gives a compatible sufficiently large resource envelope for the protocol. No arbitrary short ZFC or semantic coverage requirement is implied. Thus finite acyclic combinations of these operations cannot on their own force resource exhaustion for every polynomial envelope. Any purported compulsory supercritical cycle must either exploit a genuinely new native lower bound, an unproved compact coverage property, or an inconsistent extra contract.
+
+\textbf{Self-inclusive audit.} A predictor of a run's resource exhaustion can be reversed by a wrapper that halts on predicted exhaustion and deliberately exceeds the clock otherwise. The contradiction applies only when the entire predictor and reversal fit inside the very audited envelope and the wrapper belongs to the audit domain. Otherwise the prediction can correctly report exhaustion caused by the predictor itself. Neither PH collapse nor a unary simulation guarantees a subcritical predictor. A correct proof of separation must not rely on an inconsistent audit contract that also fails on trivial P tasks.
+
+\section{Forbidden-region applicability ledger}
+The numbering preserves the current conversational 27-entry inventory. Earlier manuscripts use differing numbering; cite a name as well as an index. Entries include restricted results, accounting identities, and conditional targets, not 27 independent unrestricted lower bounds.
+\small
+\begin{longtable}{P{.06\linewidth}P{.24\linewidth}P{.59\linewidth}}
+\toprule ID & Channel & Scope / use\\\midrule\endhead
+1 & Lipton--Viglas & Restricted SAT time-space tradeoff in its original model.\\
+2 & FLMV & For time exponent below the golden ratio, specified small space bounds are impossible \cite{flmv}.\\
+3 & Alternation trading & Small-space time bounds and limits of the proof method; not arbitrary polynomial exclusion.\\
+4 & Information transfer & Bit bandwidth, communication cuts, and distinguishability; prove a mandatory cut.\\
+5 & Cumulative memory & Charged footprint sum, model-specific lower bounds.\\
+6 & Materialization & Explicit outputs require charged writing; compact access is an escape.\\
+7 & Kannan & Fixed-exponent PH circuit hardness; preserve source scale \cite{kannan}.\\
+8 & FWLD & Self-inclusive finite-window diagonalization, with eligibility charged.\\
+9 & B-FWLD & Bounded history nonadmission; not general semantic hardness.\\
+10 & Levin & \(Kt\) description and runtime accounting.\\
+11 & Levin-hard languages & Hard targets require a matched acquisition theorem.\\
+12 & Oracle elimination & Charge actual simulation exponent and query lengths.\\
+13 & Overlapping kernels & Charge shared information without double counting.\\
+14 & Semantic coverage & Open: sufficiently complete compact admission.\\
+15 & Plateau contraction & Open: retained resource gain across iterations.\\
+16 & Residual rank & Scoped linear algebra; prove faithful semantic factorization.\\
+17 & Inverse CLOCK & Self-inclusive prediction requires predictor to fit the audited clock.\\
+18 & Conditional chain law & Conditional time-bounded chain rules with actual relaxed clocks.\\
+19 & Solver contract & Bounded witness extraction with matched budgets.\\
+20 & Auditor contract & Soundness and matched verification; no free completeness.\\
+21 & ZFC proof length & Bounded proof admission and self-reference; no arbitrary polynomial proof guarantee.\\
+22 & Finite configuration horizon & Autonomous deterministic finite-state bound; can be exponential.\\
+23 & Uniform counterexample cutoff & Global correctness/timeout audit obstruction; no computable cutoff from physical finiteness.\\
+24 & Streaming compression & Restricted simultaneous update-time and memory questions; rereads may escape.\\
+25 & Configuration exhaustion & \(T+1\le N(S)\); overlaps 22.\\
+26 & Quadratic footprint & \(\CM\ge S(S-1)/2\) for local growth; overlaps 5.\\
+27 & Configuration density & \(\CM\ge T+\sum_{s<S}[T-N(s)]_+\); same deterministic run.\\
+\bottomrule
+\end{longtable}
+\normalsize
+The primary integration is through Sections~\ref{sec:coupling}--\ref{sec:transfer3}. Before applying a region, record the quantified algorithm family, input scale, model, resource definition, and whether the lower and upper bounds refer to the same function and execution. Classical SAT tradeoffs are not transferred to arbitrary encodings without checking reduction cost. Generic counting and oracle arguments do not by themselves overcome relativization \cite{bgs}.
+
+\section{Reference audit template and open obligations}
+\begin{enumerate}
+\item[] \textbf{Instance.} Record \(n,m,L_{\rm ch}\), exact valid challenge syntax, source scale and all cap encodings.
+\item[] \textbf{Roles.} Record \(M_A,B,\Theta\) implementations, oracle levels, correctness promises, uniformity, and advice.
+\item[] \textbf{Clocks.} Record local and system caps, bandwidth and footprint convention, monitor overhead, and whether B runs or is audited counterfactually.
+\item[] \textbf{Verdict.} Record code, stage, proof obligation, certificates, and all actually exhausted resources. Preserve UNKNOWN when not authenticated.
+\item[] \textbf{Transfer.} Record \(f,G,g,m,k,p\), the required communication cut, retained-state or circuit counting argument, and the exact encoding expansion.
+\item[] \textbf{Region check.} Cite each applicable region by number and name; record whether it is established, conditional, or open, and the resource inequalities on the same family.
+\item[] \textbf{Escape test.} Check source rereads, oracle simulation, advice, constant outputs, nonuniform synthesis, arbitrary polynomial exponents, alternative certificates, binary clocks, and auditor overhead.
+\end{enumerate}
+The key remaining obligations are: (i) construct a native same-scale generator satisfying the circuit-to-time inequality for each candidate exponent, (ii) make the information boundary unavoidable in the unrestricted SAT task, and (iii) prove that the necessary information cannot be cheaply recomputed or supplied in another ordinary representation. The matched equality timeout control demonstrates that all three resources can be coupled, but its explicit input size and restricted cut leave a polynomial escape. The model is deliberately usable even if P=NP. No unconditional separation is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{prior} P versus NP research program. \emph{Audited proof directions and indexed Levin refinement}, December 9, 2026. \url{https://github.com/j15marti/pvsnp/tree/dc79fd35f3737fc789a1e9cb9d2b668d84e87a99/documents/proof_directions_2026-12-09}.
+\bibitem{kannan} R. Kannan. Circuit-size lower bounds and non-reducibility to sparse sets. \emph{Information and Control} 55 (1982), 40--56. \url{https://doi.org/10.1016/S0019-9958(82)90382-5}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek, A. Viglas. Time-space lower bounds for satisfiability. \emph{JACM} 52 (2005), 835--865. \url{https://doi.org/10.1145/1101821.1101822}.
+\bibitem{bgs} T. Baker, J. Gill, R. Solovay. Relativizations of the P =? NP question. \emph{SIAM Journal on Computing} 4 (1975), 431--442. \url{https://doi.org/10.1137/0204037}.
+\end{thebibliography}
+\end{document}
