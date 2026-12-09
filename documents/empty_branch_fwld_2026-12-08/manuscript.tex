@@ -1,0 +1,288 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,hyperref}
+\geometry{left=1.02in,right=1.02in,top=.85in,bottom=.9in}
+\definecolor{navy}{HTML}{19385A}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Choosing an Empty Branch in Finite-Window Levin Diagonalization}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{Choosing an Empty Branch in\\Finite-Window Levin Diagonalization}
+\author{Research note for the P versus NP manuscripts}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The first manuscript's finite-window diagonalization needs an omission from the range of short programs. We reduce that requirement to choosing between two output prefixes when exactly one is occupied. A deterministic rule running inside the exclusion clock generates its own test paths. On a fraction tending to one of the nodes along those paths, it follows the uniquely occupied child. A second formulation gives a quantitative obstruction to randomized covers, even when false inclusions are allowed. We derive a shared-generator chain bound without a fractional loss in padded length under $P=NP$, determine exact list lengths for linear annihilators, and give a finite CLOCK test using a linear relation on observables. The remaining separation problem is to obtain independent information about the true outputs at the same clock. No unconditional separation follows here.
+\end{abstract}
+
+\section{One bit of information about a true computation}
+Use the fixed plain universal machine and time convention of the first and semantic-coverage manuscripts \cite{first,semantic}. For large $n$, let $\ell=\lceil\log_2\log_2 n\rceil$, $N=2^\ell$, and $W=n^j$. Every program receives the same input $a=(1^n,j)$, with any other fixed public parameters supplied identically. For a specified number $d$ of free coordinates, the candidates are $0^{n-d}y$, $y\in\{0,1\}^d$. Write $R_d$ for the suffixes actually output in this padded format by programs of length strictly below $\ell$ at time at most $W$. Thus $|R_d|\le N-1$. Each choice of $d$ defines its own candidate family. All comparisons along an argument use that same $d$, input, machine and window.
+
+For a prefix $u$, call a child occupied if some member of $R_d$ extends it. A total deterministic rule $Q(a,u)$ selects the next bit. On the promise that exactly one child is occupied, its task is to select the empty child. The rule may act arbitrarily when both or neither are occupied.
+
+\begin{lemma}[One-path criterion]
+For $d=N$, a rule correct on this promise yields an omitted suffix in $d$ calls. If the wrapper has length below $\ell$, its fully charged runtime must exceed $W$.
+\end{lemma}
+\begin{proof}
+Follow the rule to a leaf. If the leaf is occupied, its chosen child at every step was occupied. Promise correctness means every sibling was also occupied. These $d$ sibling subtrees and the final leaf are disjoint, yielding at least $d+1$ outputs. This contradicts $|R_d|\le N-1$. Consequently the leaf is omitted. A short wrapper outputting its padded encoding within $W$ would put it back in $R_d$.
+\end{proof}
+
+The required input to the rule is only a prefix of $O(\log n)$ bits in addition to $a$. A compact-input fixed-level polynomial-hierarchy (PH) separator for the two promise cases would, under $P=NP$, yield a single polynomial-time rule. Choose $j$ after fixing its exponent and charging writing, all calls, and universal simulation. The lemma would then give $P\ne NP$. An exact answer about the entire history is unnecessary on this route. No compact PH separator for the true promise cases has been obtained.
+
+\begin{theorem}[Failure on paths selected by the rule]\label{thm:paths}
+Set $d=2\ell$. Fix the rule and a wrapper consisting of a fixed interpreter followed by a raw selector. Let $D$ charge all fixed description overhead. Use $h=\ell-D-1$ selector bits and $k=2^h$ roots, one for each $h$-bit prefix. From each root follow $Q$ for $L=d-h$ steps, then output the padded leaf. Suppose every such execution, including padding and universal simulation, finishes by $W$. Among the $kL$ visited prefix decisions, at least
+\[
+             kL-(N-1-k)
+\]
+follow the uniquely occupied child. The fraction is at least $1-(N-1-k)/(kL)=1-O_D(1/\ell)$.
+\end{theorem}
+\begin{proof}
+Each of the $k$ leaf programs has length below $\ell$, so each leaf is a distinct true output. For every decision whose sibling is occupied, reserve one output from that sibling subtree. Two sibling subtrees branching off the same path are disjoint. Subtrees from different roots are disjoint as well. The reserved outputs differ from the $k$ leaves. There can therefore be at most $|R_d|-k\le N-1-k$ such decisions. At every other decision the chosen child contains the actual leaf and its sibling is empty. The interpreter can read the selector length from the plain program. The number $D$ is fixed before $n$ grows.
+\end{proof}
+This is a distribution on the rule's own paths: choose a root and a depth uniformly. On this distribution the promise holds almost everywhere, and every promised visit goes the wrong way. Random prefixes drawn independently of the rule can have different behavior. Random coins or externally supplied selectors used by a proposed implementation must be accounted for before treating it as an eligible program.
+
+\paragraph{A concrete Lipschitz Contraction.}
+There is a numerical version with $d=4\ell$. Let $M(u)$ count true producing programs for the subtree of $u$, with repetitions of the same output counted by program. The children partition this mass. If both child counts have factor-two estimates, choose the smaller estimate. Its true count is at most four times its sibling's and hence at most $4M(u)/5$. Along a nonempty path $g$ accurate steps give $M(\mathrm{leaf})\le(4/5)^g M(\varnothing)$ because the other steps cannot increase mass. With $4\ell$ accurate steps this is below one. The strict contraction is on actual producer counts. Applying Stockmeyer's theorem to simulation with an explicit unary $W$ prices the counts in $\operatorname{poly}(W)$ time under collapse \cite{stock}. The missing input is a compact comparison whose entire wrapped computation fits inside $W$.
+
+
+\paragraph{How little a positive certificate needs to verify.}
+A sufficient certificate relation has a compact, uniformly bounded witness for the occupied child whenever a prefix has exactly one occupied child. On such a prefix every accepted witness must name that child. No completeness or soundness is needed on prefixes outside the promise for this argument. The verifier may be fixed-level PH in the compact input and explicit witness bound. Under $P=NP$, test witness existence for both bits and take the opposite of an accepted bit, using a fixed fallback if necessary. The one-path lemma then applies if the total cost fits $W$. A witness here could certify an output prefix common to many histories. It need not describe any complete history.
+
+\paragraph{An oracle test of the remaining inference.}
+Give both the eligible programs and the proposed prefix rule access to the same oracle $A$, charging explicit queries in the usual oracle machine model. The disjoint-subtree proofs still apply word for word. Baker, Gill and Solovay give an oracle with $P^A=NP^A$ \cite{bgs}. For this oracle $\mathrm{PH}^A=P^A$, yet the compact unique-child promise for the oracle-producing programs has no fixed-level $\mathrm{PH}^A$ separator. Such a separator would give an eligible oracle wrapper for $d=N$ by choosing $j$ after its running-time exponent. This contradiction rules out deriving the ordinary separator solely by arguments that continue to hold after this uniform oracle substitution. It leaves open a proof using structure of ordinary, oracle-free computation.
+
+\section{Randomized covers with a quantitative margin}\label{sec:frac}
+Let $X$ be an explicitly scannable candidate family with $H$ members and let $R\subseteq X$ be its true eligible outputs. A random mask $S_\omega\subseteq X$ has marginals $p_z=\Pr_\omega[z\in S_\omega]$. Suppose $\mathbb E|S_\omega|\le B$, put $\rho=B/H$, and fix a deterministic procedure returning $\widehat p_z$ with $|\widehat p_z-p_z|\le\eta$ for every $z$. False inclusions are permitted. A randomized circuit with bounded explicit coin length and uniformly decidable seed membership supplies such estimates under $P=NP$ when membership for a seed is in fixed PH in the charged presentation. After collapse the numerator counts ordinary accepting coin strings. Factor approximation, amplified on independent tuples as in Section~\ref{sec:prefix-counts}, gives the required additive accuracy in time polynomial in the presentation and $1/\eta$. A binary window contributes only through genuine compact tests.
+
+\begin{theorem}[Marginal coverage of actual outputs]\label{thm:masks}
+Order $X$ by increasing $\widehat p_z$, breaking ties lexicographically. Fix the above plain-program convention and let $k=2^{\ell-D-1}\le H$, where $D$ covers the estimator and the wrapper. If the full scan, ordering, selection and printing fit the same $W$ for each selector, a set $A\subseteq R$ of $k$ distinct outputs satisfies
+\[
+  \frac1k\sum_{z\in A}p_z\le\rho+2\eta.
+\]
+For $\gamma>2\eta$ and $0<\rho+\gamma\le1$ there are at least
+$k(\gamma-2\eta)/(\rho+\gamma)$ members of $R$ with $p_z<\rho+\gamma$.
+\end{theorem}
+\begin{proof}
+Take the first $k$ estimates. The selector programs print these candidates within the clock, so they are in $R$. The least $k$ estimated values have average at most the average of all estimates, which is at most $\rho+\eta$ by linearity of expectation. Moving to the true values costs a further $\eta$. If $b$ of these $k$ values are below $\rho+\gamma$, their mean is at least $(1-b/k)(\rho+\gamma)$. Rearranging gives the bound.
+\end{proof}
+
+For the enlarged $H=2N$ family in the semantic-coverage manuscript take $B=N$, giving $\rho=1/2$. A uniform random $N$-element mask attains $p_z=1/2$ everywhere. Uniformly filling a mask after retaining a certified set $C$ of size $c\le N$ gives $p_z=(N-c)/(2N-c)$ on every unclassified candidate. Thus this particular randomized repair supplies no positive margin on missed actual outputs.
+
+For $d=2\ell$ one can instead take $H=N^2$, $B=N$, $\eta=1/N$ and a uniform estimator with this precision. The selected $k=\Theta(N)$ actual outputs have average inclusion probability at most $3/N$. Therefore \emph{any fixed positive} inclusion probability on all but $o(N)$ true outputs would suffice for a contradiction in this geometry. One must still derive that coverage and pay the costs of the estimator for the enlarged family. Collective range avoidance \cite{kk} applies to supplied circuits with the paper's stretch and probability conventions. Its polynomial cost is in the supplied circuit encoding. Ordinary finite-window simulation does not yield a circuit presentation with a subcritical acquisition bound.
+
+\begin{theorem}[A relative advantage on the full output cube]\label{thm:relative}
+Use the same short programs and let $R$ now be all their $n$-bit outputs at the common window. Set $X=\{0,1\}^n$. Suppose a random mask has $\mathbb E|S_\omega|\le B$ for a known positive bound $B\le 2^n$ of polynomial encoding length. Put $\mu=B/2^n$. Assume $P=NP$, a fixed uniform compact seed-membership predicate as above, and charge the cost of constructing its presentation. For $\delta=1/n$, there is a deterministic procedure selecting $k=2^{\ell-D-1}$ distinct candidates, each satisfying
+\[
+                       p_z\le (1+\delta)^3\mu .
+\]
+More precisely the procedure selects from an efficiently decidable subset with that guarantee. If its entire wrapped cost per selected output is at most $W$, all $k$ belong to $R$.
+\end{theorem}
+\begin{proof}
+Markov's inequality gives at least $2^n\delta/(1+\delta)$ candidates with $p_z\le(1+\delta)\mu$. For each candidate deterministically approximate the integer numerator of $p_z$ within factor $1+\delta$ using Stockmeyer's theorem under collapse and the product amplification of Section~\ref{sec:prefix-counts}. Divide by the known number of equally likely seeds. Use rational estimates with the stated precision, allowing extra internal precision before rounding. Call the estimate low if it is at most $(1+\delta)^2\mu$. All the Markov candidates pass. Every candidate passing the test has $p_z\le(1+\delta)^3\mu$. This works for exponentially small $\mu$ because the estimator has multiplicative accuracy. Zero numerators are recognized separately.
+
+The estimate test is deterministic at the chosen polynomial clock on the charged input. Existence of a passing extension of a prefix, also constrained to exceed the preceding candidate when necessary, is therefore in NP relative to that implementation and is in P under collapse. Lexicographic prefix search retrieves $k$ distinct passing candidates by $O(nk)$ queries. There are enough candidates at all large $n$. A fixed selector interpreter outputs the designated one. If it is eligible, its output belongs to $R$. No enumeration of $2^n$ strings is used.
+\end{proof}
+A uniform random singleton has $p_z=2^{-n}$ for every $z$, attaining the blind baseline for $B=1$. If a compact, subcritical singleton sampler gave every actual output except $o(\log n)$ a probability at least $(1+c)2^{-n}$ for any fixed $c>0$, Theorem~\ref{thm:relative} would contradict $P=NP$. The sampler, public parameter encoding and fixed implementation must satisfy the stated conditions on the same arbitrarily large lengths. Extremely rare simulations cannot be treated as compact because their expected running time is small: the seed-membership test must meet the charged worst-case bound.
+
+\paragraph{A link to the Annihilator.}
+Suppose a cheap sampler returns a nonzero $a\in\mathbb F_2^n$ and a bit $b$. Sample a random point of the hyperplane $a\cdot z=b$ by setting all but a pivot bit uniformly. The resulting singleton has
+\[
+                 p_z=2^{1-n}\Pr[a\cdot z=b].
+\]
+Thus even a bank of individually imperfect affine equations would suffice if it predicts every actual output except $o(\log n)$ with probability $1/2+\epsilon$ or better for a fixed $\epsilon>0$ and at the required clocks. The success condition is pointwise over the eligible outputs, with probability over the bank. Uniformly sampling nonzero normals from the perpendicular of a certified span $C$ illustrates the limitation. For $z\notin C$, a nonzero linear functional on $C^\perp$ vanishes on exactly $2^{u-1}-1$ of its $2^u-1$ nonzero normals, where $u=\dim C^\perp$. This gives no positive bias toward the zero equation on such $z$. Existence of one good normal by counting gives no weight bound for an efficiently sampled family.
+\section{A deterministic chain rule from approximate prefix counts}
+\label{sec:prefix-counts}
+
+The marked hypothesis $P=NP$ permits a direct coding argument for a shared
+generator. It removes the fractional loss in total output length from the
+deterministic information bound. We give the derivation because its hypotheses
+and its decoding clock determine which FWLD blocks can be used. Stockmeyer
+supplies the approximate counter \cite{stock}. Longpr\'e and Watanabe give
+the earlier two-string result \cite{longpre}, and Kabanets and Kolokolova
+characterize multi-string rules under weaker, explicit gap hypotheses
+\cite{kk}. We make no priority claim for the following application.
+
+\begin{theorem}[Prefix counts for a clocked generator]
+Assume $P=NP$. Fix a deterministic generator $G$ with a polynomial-time
+parsable tuple format. On common input $y$ and seed $v\in\{0,1\}^s$, admit a
+tuple only if $G$ finishes within $t$ steps. Assume $s,|y|\le t$, each block is printed explicitly and has length at
+most $t$, and the tuple encoding specifies all block boundaries, including
+those of empty blocks. There is a fixed polynomial $p$ such that every admitted tuple $Z=(z_1,\ldots,z_m)$ satisfies
+\[
+ \sum_{i=1}^m K^{p(t)}(z_i\mid y,z_{<i})
+       \le s+O(m\log(t+2)).
+\]
+If the decoder can recover $s,t$ and the next block length from $(y,z_{<i})$
+by fixed algorithms within $\operatorname{poly}(t)$ time, the bound improves
+to $s+O(m)$. Constants can depend on the generator, algorithms, uniform
+collapse implementation and programming convention.
+\end{theorem}
+
+\begin{proof}
+Let $C_i$ be the number of seeds that give an admitted tuple beginning with
+$z_1,\ldots,z_i$. Then $C_0\le2^s$ and $C_m\ge1$. For the $i$th block, keep
+only seeds from $C_{i-1}$ whose next block has length $L_i=|z_i|$. Let $M(u)$
+count these seeds when the next block also begins with the bit string $u$.
+We have $M(\varnothing)\le C_{i-1}$, $M(z_i)=C_i$, and
+$M(u)=M(u0)+M(u1)$ at each interior prefix. The predicate on an individual
+seed runs in polynomial time on the input containing $1^t$.
+
+Under collapse there is a deterministic polynomial-time multiplicative
+factor-two approximation to every such count by Stockmeyer's theorem.
+Zeros can also be recognized by the existential seed test. To obtain
+positive rational estimates $\widehat M$ with
+$e^{-1/t}M\le\widehat M\le e^{1/t}M$, apply the factor-two procedure to the
+number $M^k$ of ordered $k$-tuples of valid seeds for $k=4\lceil t\rceil$.
+Take its $k$th root to relative precision $1/(10(t+1))$, rounding to a
+rational in polynomial time. The resulting multiplicative error is within
+$e^{1/t}$ in either direction. Set the estimate of a zero count to zero.
+The amplified predicate and the binary lengths of its counts remain
+polynomial in $t$.
+
+At prefix $u$, split the current arithmetic-coding interval in the
+proportions $\widehat M(u0)$ and $\widehat M(u1)$. The fraction assigned to
+each positive child $ub$ is at least $e^{-2/t}M(ub)/M(u)$. Consequently,
+since $L_i\le t$ under the output clock, the interval for the actual block has
+length at least
+\[
+ e^{-2L_i/t}\frac{C_i}{M(\varnothing)}
+       \ge e^{-2}\frac{C_i}{C_{i-1}}.
+\]
+An interior dyadic point can be written with at most
+$\lceil\log_2(C_{i-1}/C_i)\rceil+O(1)$ fractional bits. A fixed plain
+interpreter reads these bits, follows the successive rational splits and
+prints $L_i$ bits. The interval computations can use exact rational
+arithmetic on the estimated probabilities. There are at most $t$ splits,
+each with polynomially many bits, so the endpoints and the total decoding
+time are polynomial in $t$. For a zero-length block the decoder simply
+prints the empty string.
+
+If needed, encode $s,t,L_i$ in $O(\log(t+2))$ bits per block. When these
+parameters are recoverable from the stated condition, the fixed interpreter
+has only constant overhead per block. The sum telescopes since
+$\sum_i\log_2(C_{i-1}/C_i)=\log_2(C_0/C_m)\le s$.
+\end{proof}
+
+For general tuples, take $s=K^t(Z\mid y)$ and use the predicate that the defining universal machine completes its tuple on an $s$-bit program within exactly the prescribed cap of $t$ simulated steps. Verification of this predicate costs $\operatorname{poly}(t)$, which is absorbed in the decoding polynomial, whenever the encoding and length conditions above hold. This gives the first
+inequality with $K^t(Z\mid y)$ on the right. For FWLD parameters one can
+also retain the constant overhead per block without assuming that $s$ is
+known. Suppose $t$ and the layout are recoverable as above and $s\le t$.
+Use a uniform seed of length $2t+O(1)$, parse a self-delimiting integer
+$h\le t$ followed by an $h$-bit program, and ignore the remaining seed bits.
+A shortest $s$-bit program receives seed probability at least
+$2^{-s-O(\log(s+2))}$. The same prefix-count proof, with this polynomially
+bounded seed length, gives for a fixed polynomial $p$
+\[
+ \sum_i K^{p(t)}(z_i\mid y,z_{<i})
+ \le K^t(Z\mid y)+O(\log(K^t(Z\mid y)+2))+O(m).
+\]
+For example, $t=n^r$ with fixed $r$ is recoverable from $1^n$. Equal-length
+blocks with a known layout can then be padded without paying a loss
+proportional to their padding. Applying the inequality still requires
+lower bounds on the actual conditional blocks at this decoder's relaxed
+clock $p(t)$. The explicit unary simulation used for the counts gives no
+subcritical acquisition algorithm for those blocks.
+\section{Lists of omitted points and lists of annihilators}
+
+Let $V_B\subseteq V\subseteq\mathbb F_2^m$ be the certified and actual spans. Work in $Q=\mathbb F_2^m/V_B$ of dimension $u$. Suppose only that the unknown subspace $S=V/V_B$ has dimension at most $k<u$. An omitted point is a vector $x\notin S$. A linear annihilator is a nonzero functional $a\in Q^*$ that vanishes on $S$. Pulling $a$ back to the original coordinates gives a form vanishing on $V$. The following lengths are worst-case guarantees over all such $S$.
+
+\paragraph{Exact linear list lengths.}
+A fixed primal list guaranteed to contain an omitted point needs exactly $k+1$ entries. A fixed dual list guaranteed to contain an annihilator needs exactly $2^{k+1}-1$ entries. For the primal claim, take $k+1$ independent points. Any list of at most $k$ points is contained in its own span of dimension at most $k$. For the dual upper bound, list the nonzero forms in a fixed $(k+1)$-dimensional subspace of $Q^*$. Restriction to $S$ has rank at most $k$ and therefore kills a nonzero form in the list.
+
+For the dual lower bound, start with $M\le 2^{k+1}-2$ nonzero forms. For a uniform nonzero $x\in Q$, each form takes value one with probability $2^{u-1}/(2^u-1)>1/2$. When the list is nonempty, some $x$ leaves at most $\lfloor(M-1)/2\rfloor$ forms that vanish at $x$. Remove all the others. After at most $k$ choices no form survives. Their span is a subspace of dimension at most $k$ on which every listed form fails. This is the binary blocking-set bound of Bose and Burton~\cite{bose}. In particular, if an independent argument gives $k=o(\log n)$, a list of $2^{o(\log n)}$ dual candidates suffices. Its guaranteed success still concerns the existence of a correct member.
+
+\paragraph{Degree and the size of an explicit candidate list.}
+For this paragraph use the separate hypothesis that the projected \emph{set} $R\subseteq\mathbb F_2^m$ has at most $r$ points, with $1\le r<m$. The degree-$d$ condition below asks for a nonzero multilinear polynomial vanishing on the points of $R$. For $d>1$, vanishing on these points need not imply vanishing on their span. Let $M_d(r,m)$ be the smallest length of a fixed list guaranteed to contain such a polynomial of degree at most $d$ for every $R$. For $1\le d\le \lceil\log_2(r+1)\rceil$ one has
+\[
+ \max\{r+1,(1-2^{-d})^{-r}\}\le M_d(r,m)
+ \le 2^{d-1}\big(2^{\lfloor r/2^{d-1}\rfloor+1}-1\big).
+\]
+For the upper bound, partition on $d-1$ coordinate bits. A lightest cell has at most $r'=\lfloor r/2^{d-1}\rfloor$ range points. Multiply its indicator by a nonzero homogeneous linear form on $r'+1$ fresh coordinates that vanishes on the projected points in that cell. The product is nonzero because those coordinates vary freely in the cell. Listing all choices gives the bound. The required fresh coordinates exist since $m\ge r+1$ and $d-1+r'+1\le r+1$ in the stated range. At $d=\lceil\log_2(r+1)\rceil$, a simpler list of $r+1$ disjoint coordinate-cell indicators attains the exact minimum.
+
+For the first lower bound, one point per listed nonzero polynomial can defeat a list of length at most $r$. For the second, assign each nonzero residual polynomial $f$ the weight $2^{-\deg f}$ and assign zero weight to the zero function. Fixing one input bit does not decrease the average of the two child weights. If both restrictions survive, neither degree increases. If only one survives, the original is $x_i g$ or $(1+x_i)g$ and the surviving degree drops by one. Choose the child maximizing the sum of weights over the current list until every bit is fixed. The resulting point hits at least a $2^{-d}$ fraction of the list. Repeating $r$ times hits every candidate whenever $M(1-2^{-d})^r<1$. Consequently the index cost is
+\[
+ \log_2 M_d(r,m)=\Theta\big(\max\{\log_2(r+1),\,r/2^d\}\big).
+\]
+This is an information bound for a guaranteed list. Its upper bound gives no procedure to identify the successful index from the certified range.
+
+\paragraph{Consequence for the manuscript's actual short programs.}
+Take $N=2^\ell\asymp\log n$ and $m=2N$ free coordinates. Suppose one fixed procedure, on the common conditional input, produces a list of $M$ nonzero polynomials of fixed degree $d$ in explicit multilinear form. The preceding greedy choices are deterministic and computable in polynomial time in the list encoding. If $2^d\log(M+1)=o(N)$ and the entire list construction, restriction, selector decoding, padding and output fit the same window $W$, every candidate fails on a genuine short-program output. Indeed a fixed interpreter needs only an index among $O(2^d\log(M+1))$ hitting points. For large $n$ these indices fit the $2^{\ell-D-1}$ selectors available after its fixed overhead $D$. Thus this list cannot contain a valid annihilator for the actual output set. In contrast, the degree-$\lceil\log_2 N\rceil$ cell construction gives $N$ explicit candidates with a guaranteed survivor by counting. Naming a successful cell in that list can consume all $\ell$ selector bits before charging the interpreter.
+\section{A CLOCK test for an annihilator of the actual range}
+Let $N=2^\ell$ and let $R_{n,j}$ denote the eligible suffixes on the common
+input $(1^n,j)$ at $W=n^j$. Encode suffix $y$ by the coordinate unit vector
+$e_y\in\mathbb F_2^N$ and nonproduction by zero. Then the actual output
+span $V$ has dimension $|R_{n,j}|<N$, and $V^\perp$ consists exactly of
+the masks supported on omitted suffixes. Reading any nonzero coordinate of
+a valid annihilator therefore solves the original avoidance problem.
+
+Let $F$ be the total transition of the clocked system, with absorbing
+termination, and $I$ its eligible initial states. Fix computable features
+$\phi(s)\in\mathbb F_2^d$ and a linear readout $P$ such that
+$P\phi(F^W i)$ is the specified terminal encoding for every $i\in I$.
+A constant feature permits affine coordinates. Form the subspaces
+\[
+ U=\operatorname{span}\{\phi(i):i\in I\},\qquad
+ D=\operatorname{span}\{(\phi(s),\phi(Fs)):s\text{ a state}\}.
+\]
+For a linear relation $D$, write $D[X]=\{v:\exists u\in X,\ (u,v)\in D\}$.
+\begin{theorem}[Observable transition test]
+Suppose the two generating sets above have uniform NP membership tests
+with polynomially bounded witnesses in a charged presentation of length $M$.
+Then $B_W=P(D^{\circ W}[U])$ is computable in
+$\mathrm{FP}^{\mathrm{NP}}$ in $\operatorname{poly}(M,d,N,\log(W+1))$ time.
+It contains $V$. If $\dim B_W<N$, the algorithm returns an omitted suffix.
+If $\phi(Fs)=A\phi(s)$ for some linear map $A$ on the feature span, then
+$B_W=V$, even for a nonlinear $F$.
+\end{theorem}
+\begin{proof}
+To acquire either span, ask for a generating vector outside the current
+span. Gaussian elimination tests the latter condition, so the existence
+query is in NP. Recover a vector by prefix search and adjoin it. After at
+most $d$ or $2d$ successful searches, respectively, the next negative
+answer certifies completeness. This is a finite-field instance of
+SAT-based affine abstraction \cite{affine}. Compose two linear relations
+by equating the middle coordinates and projecting them out using Gaussian
+elimination. Binary powering uses $O(\log(W+1))$ such compositions.
+Every actual step belongs to $D$, so every actual terminal readout lies
+in $B_W$. A nonzero vector in $B_W^\perp$ therefore supplies an omission.
+Under the displayed condition, $D$ is the graph of $A$ on the feature span.
+Hence $B_W=PA^WU=\operatorname{span}\{P\phi(F^Wi):i\in I\}=V$.
+\end{proof}
+
+For a local-write tape machine, a feature presentation may track finite
+control, bounded head addresses, and the symbols at a fixed list of cells.
+Guess the scanned symbols, enforce equality on coincident addresses, and
+update the tracked cells and control by the transition rule. Each
+consistent guess extends to a full tape. This gives a one-step test
+polynomial in the tracked description and $\log W$. On an append-only
+output tape, a bounded counter, a prefix-validity flag, and a suffix register
+can recognize $0^{n-\ell}y$ with the required final length. The sizes of the
+monitor, readout, and initial-state test enter $M$.
+
+Precision can fail even at one step. Take two state bits $(u,v)$, initial
+state $(0,0)$, transition $F(u,v)=(v,v)$, and features
+$\phi(u,v)=(1,e_u)$, with $P$ reading $e_u\in\mathbb F_2^2$.
+The sole actual output is $e_0$. Both states $(0,0)$ and $(0,1)$ have
+the same initial feature value, so the abstract image contains both $e_0$
+and $e_1$. Its span has full rank. Adding $v$ to the features makes their
+dynamics linear in the homogeneous coordinates and recovers the omission.
+Under $P=NP$ the test has a fixed polynomial implementation. To cross the
+FWLD clock it must retain positive codimension on the actual universal
+family and return the padded output within $n^j$, with the feature
+construction and total wrapper charged and the program shorter than $\ell$.
+
+\paragraph{What Big Theta can select.}
+Fix a syntactic class of feature descriptions for which the preceding one-step and initial-state presentations are uniform in the description and the terminal readout is correct by construction. With a unary bound $1^H$, one can guess a description of length at most $H$ and carry out the rank test above with an NP oracle. The resulting existence question is in $\Sigma_2^P$ when all charged widths are polynomial in the input. Under collapse, prefix search can recover a minimum-length successful description if one exists. This removes a separate search hypothesis for this class. Soundness of arbitrary user-supplied transition summaries cannot be inferred from their syntax unless the class actually guarantees it.
+
+In the amplified family with $2N$ suffixes and a unit coordinate for each suffix, the true rank is at most $N-1$. Even an upper span of dimension at most twice the true rank would retain an omitted suffix. If a successful description has size at most $n^a$ and the whole compiler on $(1^n,1^H,\operatorname{bin}W)$ costs $(n+H+\log W)^{q}$ including output, the crossing is $j>q\max(1,a)$ with fixed strict slack. Thus one can allow large overestimates of true rank. The two-bit example shows why a small true rank alone cannot prove this precision guarantee.
+
+\section{The outstanding implication}
+For the prefix route, it suffices to derive a compact predicate that chooses the empty side of a prefix with exactly one occupied child. For the mask route, it suffices to derive the pointwise bias in Theorem~\ref{thm:relative}, with its allowance for exceptions. For the observable route, it suffices to exhibit a cheap feature family whose computed span has positive codimension. All refer to actual outputs in their stated universe. The information result removes one loss in the retained-information bound. An alternative to the prefix and mask routes is to derive independent lower bounds for the same conditional blocks at the relaxed decoding clock, together with a shorter description producing the whole tuple inside the global clock.
+
+Known range-avoidance constructions furnish outputs of high fixed-time Kolmogorov complexity under specified hardness hypotheses \cite{korten}. Their construction times and exclusion times play different roles here. Likewise, a negative bounded-history audit is compatible with an actual halting computation whose history exceeds the cap. The twenty scoped forbidden regions in the earlier ledger \cite{squeeze} remain alternative sufficient contradictions only when their individual hypotheses are met. Neither general SAT time--space bounds nor an unrelated hard circuit family supplies the specific semantic prediction required above. An unconditional proof of one of the stated crossings remains open.
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
