@@ -1,5 +1,8 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## December 9, 2026 UTC: Bidirectional finite-window Levin diagonalization (B-FWLD / ETAD)
+[LaTeX manuscript](documents/bidirectional_finite_window_levin_2026-12-09/manuscript.tex). Integrates linear-size Levin annihilators, finite-clock time-information dichotomy, event-triggered audit, uniform threshold and oracle-Levin separation criteria, charged DOUBLE-WRAPPER and conditional self-history hardness. The YES branch of restricted avoidance contradicts self-inclusion; the NO branch gives a scoped representation lower bound, not an automatic contradiction. Includes quadratic sequential-input UNSAT cumulative-memory derivation and model-matched cross-resource ledger. Mandatory disjunctive forbidden-region entry remains open; no unrestricted separation or barrier bypass. Source-only LaTeX; independent review and compilation pending. P versus NP OPEN.
+
 ## December 6, 2026 Pacific: Multiport Boolean Letter-Linked Maze
 [Revised LaTeX proof and vector diagrams](boolean_letter_linked_maze.tex). Explicit reachability is NP-complete with two selectable ports, exactly one gated branch per bifurcating Y, doorless merging Ys, forward bypasses, and immediate same-letter opening/closing. Tunnels cross without adjacency. The reduction uses 4v+3q+1 doors and defeats the always-take-open-door policy. Physical clock charges one per bifurcation, including forced bypasses; merges and corridor distance are free. Perfect recall and unrestricted inference are retained. Conditional evidence-sufficiency under P=NP does not bound acquisition. Directed cycles are excluded from the theorem; no unrestricted lower bound or P-vs-NP separation is claimed. Older PNGs are historical; current diagrams are embedded TikZ.
 
