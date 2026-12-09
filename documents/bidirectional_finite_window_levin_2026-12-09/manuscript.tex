@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Open conjecture}
+\newcommand{\Kt}{\mathrm{Kt}}
+\newcommand{\PH}{\mathrm{PH}}
+\title{Bidirectional Finite-Window Levin Diagonalization\\\large Event-triggered auditing, charged DOUBLE-WRAPPER, and disjunctive forbidden regions}
+\author{Research working manuscript}
+\date{December 9, 2026 UTC}
+\begin{document}
+\maketitle
+\begin{center}\textbf{Status: conditional separation architecture; P versus NP remains open.}\\Independent mathematical review and compilation check pending.\end{center}
+\begin{abstract}
+We consolidate finite-window Levin diagonalization (FWLD), bidirectional FWLD (B-FWLD), event-triggered auditor diagonalization (ETAD), and the cross-resource squeeze program. Counting guarantees linear-size annihilators; self-inclusion forces a time--information dichotomy. Under P=NP ordinary NP-oracle descriptions incur constant-factor Levin overhead. Restricted succinct-history avoidance under PH collapse forces its own history outside a prescribed circuit budget. We formalize the conditional separation criteria, identify the remaining compatible branch, and distinguish resource exclusions from unrestricted SAT lower bounds. No ETH or SETH is assumed.
+\end{abstract}
+\tableofcontents
+\section{Finite model and quantifiers}
+Fix an efficient universal deterministic machine $U$ with binary programs and finite output. Define
+\[
+\Kt(z)=\min_{\pi:U(\pi)=z}(|\pi|+\lceil\log_2 T_\pi\rceil).
+\]
+Use the ceiling convention consistently; it changes the real-log measure by at most one bit. Times are charged on $U$, including simulation. The windowed measure $\Kt_W$ restricts computations to $T_\pi\le W$; an empty minimum is treated as the separate no-eligible-program outcome. All resources in an instance are finite. Asymptotics express selection of sufficiently large finite instances.
+
+Assume temporarily P=NP. Fix a correct SAT decider with bound $K(L+1)^p$, finite $K,p\ge1$, for encoded length $L$. PH collapse gives polynomial algorithms for each fixed-level language in its actual encoding, not a common exponent for every level or fixed-parameter slice. Explicit certificate caps are unary; time addresses may be binary. Charge all query construction, output, search, acquisition, simulation, and auxiliary advice.
+
+\section{Counting and linear annihilators}
+\begin{lemma}
+For integers $1\le h<n$, fewer than $2^h$ programs have length below $h$. Some $z\in\{0,1\}^n$ has $\Kt(z)\ge h$. Even the family $0^{n-h-1}y$, $|y|=h+1$, contains such a string. The same holds for $\Kt_W$.
+\end{lemma}
+\begin{proof}
+Each halting deterministic program produces at most one string. Both candidate sets have more than $2^h-1$ members.
+\end{proof}
+\begin{lemma}
+For any such $z$, the polynomial
+\[
+P_z(x)=\prod_{i:z_i=1}x_i\prod_{i:z_i=0}(1-x_i)
+\]
+is one at $z$ and zero elsewhere on the Boolean cube. It has $O(n)$ bounded-fan-in arithmetic or Boolean gates and annihilates every string of Levin complexity below $h$.
+\end{lemma}
+This is a circuit upper bound, not a SAT lower bound. Its construction hardwires $z$; efficient uniform acquisition is not implied. No claim concerning a general multilinear degree lower bound is required.
+
+\section{Forced time--information squeeze and ETAD}
+\begin{theorem}[Self-inclusion]
+If a program of length $D$ produces $z$ in $T$ universal-machine steps, then $\Kt(z)\le D+\lceil\log_2 T\rceil$. For windowed incompressibility $\Kt_W(z)\ge h$, necessarily
+\[
+T>W\quad\text{or}\quad D+\lceil\log_2 T\rceil\ge h.
+\]
+For unwindowed incompressibility, $T>2^{h-D-1}$.
+\end{theorem}
+\begin{proof}
+If $T\le W$, the generating program itself is eligible. Substitute its cost. In the unwindowed case it is always eligible.
+\end{proof}
+If a controller receives $I$ auxiliary bits, charge their encoding and delimiters. Avoiding the outputs of all programs of length at most $d$ by $W$ implies the exact disjunction $T>W$ or $D+I+\mathrm{overhead}>d$. This is a forced violation of the exclusion contract, not necessarily a violation of P=NP.
+
+Let a solver halt at its actual finite time $T$ and trigger its verifier at $T+1$. At that point the solver output, not the completed verdict, is available. For a short uniform polynomial-time generator, an exact auditor for $\Kt_T(z)\ge n/2$ must answer NO at sufficiently large $n$. NO is correct and does not violate totality or soundness. If the auditor produces the final output, include its time in the self-inclusion window.
+
+\begin{theorem}[Infinite PH subset criterion]
+If an infinite language $L\in\PH$ consists, at sufficiently large occupied lengths, of strings with $\Kt(z)\ge h(|z|)$ where $h(n)/\log n\to\infty$, then P$\ne$NP.
+\end{theorem}
+\begin{proof}
+Under collapse, membership is in P and prefix extension is in NP, hence P. On $1^n$ decide nonemptiness and recover a lexicographically first member in at most $n+1$ prefix queries. Its fixed generating program with parameter $n$ has length $O(\log n)$ and polynomial runtime, so $\Kt=O(\log n)$, a contradiction on sufficiently large occupied lengths.
+\end{proof}
+Even $h(n)=\log n\log^*n$ suffices; existence of such a PH subset is unproved.
+
+\section{Uniform thresholds and exact clock closure}
+For $h=r\lceil\log_2 n\rceil$, enumerate all programs of length $d<h$ and simulate up to $2^{h-d}$ steps. Total step caps are at most $h2^h$, before bookkeeping. Every fixed-$r$ threshold language is in P unconditionally, but the exponent depends on $r$. The uniform language
+\[
+\mathcal L=\{(x,1^r):\Kt(x)\ge r\lceil\log_2|x|\rceil\}
+\]
+is not known to lie in PH. If it does, collapse gives one polynomial prefix search in $n+r$. Fix its exponent and then choose a sufficiently large fixed $r$, obtaining $r\log n\le\Kt(z)=O(\log n)$ with an upper constant independent of $r$ except for additive fixed description costs. This contradicts the chosen threshold. The short-suffix construction requires only $h+1$ prefix queries.
+
+A uniform exact prefix-extension algorithm running in $n^a2^{(1-\epsilon)h}$ for fixed $\epsilon>0$ would itself contradict Levin diagonalization: choose fixed $r$ sufficiently large, charge output writing, simulation and prefix work, and obtain a generator with description plus log-runtime below $h$. The exponent must be measured on the defining universal machine or corrected for its overhead.
+
+Let $W=n^w$ and suppose a correct windowed avoidance reduction uses local work $O(n^\eta W^\theta)$, $O(n^\alpha)$ ordinary SAT queries of maximum length $O(n^\delta W^\beta)$. Substitution of the fixed hypothetical solver yields the pre-simulation budget
+\[
+T_G=O(n^\eta W^\theta+n^{\alpha+\delta p}W^{\beta p}).
+\]
+With simulation absorbed into the exponents, sufficient clock closure is
+\[
+\theta<1,\quad \beta p<1,\quad
+w>\max\left\{\frac{\eta}{1-\theta},\frac{\alpha+\delta p}{1-\beta p}\right\}.
+\]
+The constants must be independent of the subsequently chosen $w$. A family of exact reductions with $\beta=1/r$ for every fixed $r$, and $\theta<1$, would suffice by choosing $r>p$ then $w$ (with any simulation slack). No such reduction is established. Binary clocks alone do not shorten Cook--Levin histories.
+
+\section{B-FWLD: restricted avoidance and the YES/NO tree}
+Use a fixed local deterministic tableau encoding with binary time/cell addresses, head/control markers, and an absorbing halting convention. A circuit $H$ supplies each tableau symbol. Initialization, transitions, boundaries and final output are universally checked by a polynomial-time local predicate. Define
+\[
+C_B(z)\iff\exists\pi,H,t\ \forall i,j:
+\quad |\pi|<h,\ t\le W,\ |H|\le B,\
+\operatorname{Check}(\pi,H,t,z,i,j).
+\]
+Here $|H|$ denotes encoded bits, not gates. The predicate is sound: an accepted history proves that the specified program actually outputs $z$. The problem belongs to $\Sigma_2^P$ in the explicit encoding $(1^n,1^B,\operatorname{bin}W,z)$. Its complement is in $\Pi_2^P$, and prefix extension of that complement is in $\Sigma_3^P$.
+
+\begin{theorem}[Conditional self-history hardness]
+Assume P=NP. For every fixed integer $b\ge1$, a fixed deterministic polynomial-time generator exists whose own halted computation histories have no valid circuit description of length at most $n^b$ for all sufficiently large $n$.
+\end{theorem}
+\begin{proof}
+Set $h=\lfloor n/2\rfloor$, $B=n^b$. Counting gives $z$ with $\neg C_B(z)$. Collapse gives a uniform prefix search computing the first such $z$ in time $K(n+B+\log W)^q$, including simulation on $U$. The exponent is independent of $b,w$, since the encoded language is fixed. Choose fixed $w>q\max(1,b)+2$ and set $W=n^w$. The program with parameters $n,b,w$ has length $O(\log n)$ and halts within $W$ for large $n$. If its own history had an admitted description, the program, time and history would witness $C_B(z)$, contradicting construction.
+\end{proof}
+This is a fixed-polynomial conditional representation lower bound, not a superpolynomial SAT lower bound. Gate-size versions must separately account for description overhead.
+
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 10mm,every node/.style={draw,rounded corners,align=center,inner sep=5pt,font=\small},>=Latex]
+\node (a) {Assume P=NP; generate restricted\\avoidance output inside finite window};
+\node[below=of a] (b) {Theta: own history description $\le B$?};
+\node[below left=of b] (c) {YES: $C_B(z)$ and $\neg C_B(z)$\\contradiction};
+\node[below right=of b] (d) {NO: minimum history $>B$\\correct negative answer};
+\node[below=of d] (e) {Independent upper bound\\or another violation needed};
+\draw[->](a)--(b);\draw[->](b)--(c);\draw[->](b)--(d);\draw[->](d)--(e);
+\end{tikzpicture}
+\end{center}
+A polynomial certificate for the negative proposition is not a positive history. Under P=NP even an empty witness checked by the polynomial decision algorithm suffices for the former. Negative verdicts and timeouts are different outcomes.
+
+\begin{theorem}[Finite NO-branch closure]
+If P=NP implies for these same generators an independent history-description bound $Kn^{a+\lambda b}$ with constants independent of $b$ and $\lambda<1$, then P$\ne$NP.
+\end{theorem}
+\begin{proof}
+Choose fixed $b>a/(1-\lambda)$, then finite $n$ with $n^{b(1-\lambda)-a}>K$ and all hypotheses valid. The lower and upper bounds on the minimum history contradict each other.
+\end{proof}
+Direct enumeration costs polynomial in the runtime and does not supply $\lambda<1$. Enlarging the cap changes the generator. A recurrence $B_{j+1}\le K B_j^{q\mu}$ is not guaranteed to contract for $q\mu\ge1$. Minimum-size search and negative certificates do not establish successful contraction.
+
+\section{PH components and the charged DOUBLE-WRAPPER}
+For explicit truth tables of length $m=2^\ell$, MCSP belongs to NP by guessing a circuit and evaluating all $m$ positions. Its complement belongs to coNP; minimum extraction uses FP with NP queries; hard-table prefix extension is in $\Sigma_2^P$. Under collapse these are polynomial in $m$, not necessarily $\ell$. Counting gives circuit complexity $\Omega(m/\log m)$ for some table: there are at most $2^{O(s\log(s+\ell))}$ size-$s$ descriptions. The canonical hard table is then polynomial-time constructible under collapse and has $\Kt=O(\log m)$. Low Levin complexity and high random-access circuit complexity are compatible; the measures differ.
+
+For $\forall x\exists y\forall z\,V(x,y,z)$, the inner wrapper supplies strategy $C$ and the outer checks the SAT miter $\exists x,z:\neg V(x,C(x),z)$. Bounded strategy existence is $\Sigma_2^P$ in the explicit cap. In particular the game $\forall F\exists(b,w)\forall z$ with matrix $F(w)$ if $b=1$ and $\neg F(z)$ otherwise is true, and each winning strategy must decide SAT correctly. It need not have size below a chosen arbitrary cap. Big Theta minimizes admitted representations but cannot guarantee the minimum is small.
+
+A fixed number of quantifier eliminations has polynomial overhead under collapse, dependent on level. Function-valued quantification, exponential witnesses and growing-depth QBF are not fixed PH. A universal polynomial-size outcome certificate for arbitrary binary-clock deterministic computations would put EXP in NP, and under P=NP contradict the deterministic time hierarchy. It is not a routine collapse consequence.
+
+\section{Independent oracle-Levin upper bound}
+Let $\Kt^{NP}$ denote the analogous measure for a fixed universal machine with ordinary NP-complete oracle, explicit queries and charged output. Under P=NP replace the oracle by a fixed SAT decider. The number and length of queries are at most original time; total time increases polynomially, including universal simulation. Thus for a fixed finite constant $c_A$,
+\[
+\Kt(z)\le c_A(\Kt^{NP}(z)+1).
+\]
+This is the ordinary oracle model; it does not identify $\Kt^{NP}$ with KNt or KT.
+\begin{theorem}[Finite oracle gap]
+If for every finite $r$ some $z$ satisfies $\Kt(z)>r(\Kt^{NP}(z)+1)$, then P$\ne$NP.
+\end{theorem}
+\begin{proof}
+Fix the hypothetical solver and its $c_A$; choose finite $r>c_A$ and the corresponding finite string.
+\end{proof}
+A win-win proof needs this gap only on branches avoiding all other contradictions. No implication from a large history circuit to an oracle-Levin gap is established.
+
+\section{Cross-resource lower-bound ledger}
+The previous padded equality lemma gives cumulative memory $\Omega(n^2/\log^2 n)$ in a sequential-input model. For a strengthened UNSAT construction, encode functions $a,b:[k]\to[k]$ with fixed-width identifiers and set
+\[
+F_{a,b}=\bigwedge_i(y_i\leftrightarrow x_{a_i})\land P_k
+\land\bigvee_i(y_i\ne x_{b_i}),
+\]
+where $P_k$ is satisfiable on fresh variables, of encoded length $\Theta(k\log k)$. Tseitin-encode the two blocks separately in fixed layouts preserving the padding. The formula is UNSAT iff $a=b$: an unequal coordinate permits distinct corresponding $x$ values, and all $y_i=x_{a_i}$. Total encoding $n=\Theta(k\log k)$.
+
+On a deterministic machine with a single sequential read-only input head and fixed sequential work tapes, simulate across each padding cut by sending complete writable configurations. Rejecting diagonal transcripts must be distinct by the rectangle property. Prefix-free transcript coding gives average $\Omega(k\log k)$ communication at each cut. A configuration costs $O(1+S_t)$ bits, with visited footprint and head positions charged. Sum across $\Theta(n)$ cuts and average over diagonal inputs. Some UNSAT input has
+\[
+M=\sum_t\max(1,S_t)=\Omega(n^2),\qquad T\max(1,S)=\Omega(n^2).
+\]
+This strengthening awaits independent review. The same argument permits free local decision oracle calls with a materialized, charged query tape. It is not a random-access input bound; the constructed family is itself computationally easy.
+
+For bounded-growth footprint, $T\le M\le T\max(1,S)$, $S^2=O(M+1)$, and $S=O(T+1)$. Explicit retained information and materialized circuits yield related footprint floors only when physical retention is independently required. FLMV and alternation trading exclude certain model-matched time--space pairs \cite{flmv,buss}, not all polynomial exponents. For example $(T,S,M)=(n^{10},n^3,n^{13})$ satisfies the displayed coupling and quadratic floor. This is numerical compatibility, not construction of a SAT algorithm.
+
+Kannan fixed-exponent hardness \cite{kannan} gives a separate compiler test. A hard family with target exponent $d$ and compiled circuit exponent $u_d+pB_d$ requires $u_d+pB_d\ge d$. For $B_d>0$, crossing $R=(d-u_d)/B_d>p$ suffices. Under update $(d,u,B)\mapsto(d+\alpha,u+h-\delta,B-\beta)$ with $B-\beta>0$,
+\[
+R'-R=\frac{\alpha+R\beta+\delta-h}{B-\beta}.
+\]
+This is algebra, not proof of a realizable update. Explicit hard table creation may enlarge the source with the hardness target. Earlier repository MHT-1, SLC-1, APW-1 and FCP-1 investigations address related source expansion, actual-path coverage and fixed-depth admission.
+
+\section{Complete disjunctive proof and remaining escape}
+Let $F_1,\ldots,F_8$ denote respectively model-matched FLMV violation, cumulative-memory violation, information-transfer violation, Kannan compiler contradiction, Levin self-inclusion contradiction, oracle-Levin ratio violation, solver contract violation and auditor contract violation. Each requires its own independent prerequisites. Do not transfer a lower bound from a different task or model without a reduction. Define signed margins only for applicable inequalities; their maximum is positive iff at least one is violated.
+
+\begin{theorem}[Conditional disjunctive closure]
+If under P=NP a specified charged solver--auditor construction necessarily satisfies $\bigvee_{i=1}^8F_i$, and every applicable $F_i$ contradicts an independently established bound or guaranteed contract under that hypothesis, then P$\ne$NP.
+\end{theorem}
+\begin{proof}
+Fix the hypothetical solver and finite constants. Exhaust the finite disjunction; every branch contradicts an established premise.
+\end{proof}
+The substantive obligation is the disjunction itself. The omitted-output squeeze forces time or information above its own caps; PH collapse has not supplied matching smaller upper bounds on both. Restricted history avoidance forces a NO verdict, not necessarily an oracle-compression gap. A correct negative answer, a history above the chosen cap and finite polynomial time in the expanded input are compatible. Finite maximum bounds do not exclude this branch.
+
+\section{Proof ledger and next targets}
+\begin{center}\small
+\begin{tabular}{p{.63\linewidth}p{.27\linewidth}}
+\toprule Component & Status\\\midrule
+Counting, annihilator existence, self-inclusion & Proved\\
+Fixed-threshold verification and conditional uniformity criterion & Proved\\
+Event-triggered audit and restricted history hardness & Proved with stated scope\\
+Ordinary oracle-Levin upper bound under P=NP & Proved conditionally\\
+Quadratic sequential UNSAT bound & Scoped derivation; review pending\\
+Uniform PH verification of Levin thresholds & Open\\
+Subcritical exact SAT reduction & Open\\
+NO-branch independent contraction & Open\\
+Mandatory disjunctive forbidden-region entry & Open\\
+P versus NP separation & Not established\\\bottomrule
+\end{tabular}
+\end{center}
+Alternative sufficient targets are a uniform fixed-PH characterization of the threshold language or a superlogarithmic Levin-hard PH subset; an exact power-short SAT-query reduction; the specialized bound $Kn^{a+\lambda b}$ with $\lambda<1$; an oracle-Levin gap on the residual branch; or a model-matched compiler forcing another independently proved lower bound. The most direct continuation is to derive an independent P=NP upper bound contradicted by certified nonadmission when all other regions are avoided. The current manuscript formalizes the full proof attempt, not a completed separation.
+
+\begin{thebibliography}{9}
+\bibitem{abkmr} E. Allender, H. Buhrman, M. Kouck\'y, D. van Melkebeek, and D. Ronneburger. Power from random strings. SIAM J. Comput. 35 (2006), 1467--1493. \href{https://doi.org/10.1137/050628994}{DOI}.
+\bibitem{as} E. Allender and H. Spakowski. Avoiding Simplicity Is Complex. \href{https://eccc.weizmann.ac.il/report/2010/055/}{ECCC TR10-055}.
+\bibitem{ks} O. Korten and R. Santhanam. How to Construct Random Strings. CCC 2025. \href{https://doi.org/10.4230/LIPIcs.CCC.2025.35}{DOI}.
+\bibitem{hirahara} S. Hirahara. Unexpected Hardness Results for Kolmogorov Complexity Under Uniform Reductions. \href{https://eccc.weizmann.ac.il/report/2020/050/}{ECCC TR20-050}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek, and A. Viglas. Time-space lower bounds for satisfiability. J. ACM 52 (2005), 835--865. \href{https://doi.org/10.1145/1101821.1101822}{DOI}.
+\bibitem{buss} S. Buss and R. Williams. Limits on alternation-trading proofs for time-space lower bounds. Computational Complexity 24 (2015), 533--600.
+\bibitem{kannan} R. Kannan. Circuit-size lower bounds and non-reducibility to sparse sets. Information and Control 55 (1982), 40--56.
+\end{thebibliography}
+\end{document}
