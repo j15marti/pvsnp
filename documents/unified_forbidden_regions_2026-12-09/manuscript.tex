@@ -286,4 +286,126 @@ The weakest desired bridge is one finite, model-matched crossing; a universal co
 \bibitem{ks} O. Korten, R. Santhanam. How to Construct Random Strings. CCC 2025. \href{https://doi.org/10.4230/LIPIcs.CCC.2025.35}{DOI}.
 \bibitem{kk} V. Kabanets, A. Kolokolova. Kolmogorov's Approach to P vs. NP: Chain Rules for Time-Bounded Kolmogorov Complexity. \href{https://eccc.weizmann.ac.il/report/2025/089/}{ECCC TR25-089}.
 \end{thebibliography}
+
+\appendix
+\section{Conversation completeness audit (December 8, 2026)}
+This appendix preserves additional mechanisms discussed in the originating conversation and clarifies their proof status. It is a record of the research arguments, not verification of historical timestamps or of every earlier claim of retrieval. The companion B-FWLD manuscript remains part of the proof record. All parameters below are finite when a crossing is selected.
+
+\subsection{Original two seven-region inventories}
+The conversation recalled two overlapping lists. These are historical organizational schemes, not seven independent lower bounds on the same computation.
+\begin{longtable}{p{.30\linewidth}p{.60\linewidth}}
+\toprule Original category & Required qualification\\\midrule\endhead
+Lipton--Viglas & Small-space SAT time lower bound near $\sqrt2$.\\
+FLMV & Model-specific time--space tradeoff near the golden ratio.\\
+Williams & Alternation-trading bound near $2\cos(\pi/7)$ for the applicable small-space model.\\
+CM and pebbling & Sequential-input cumulative-memory bound; graph pebbling requires a matched computation DAG.\\
+Kannan & Fixed-exponent circuit hardness; uniform matched compiler needed.\\
+Information acquisition & Charged description, independent advice and regeneration.\\
+Communication/cell probe & Model-specific information-transfer costs; not an unrestricted RAM lower bound.\\
+\bottomrule
+\end{longtable}
+The second, construction-specific inventory recorded SAT small-space time, clock diagonalization ($p_b<b$), certificate recovery ($p\gamma<1$), information acquisition ($\max(a,b)<1$), joint recovery ($b+d<2$), cumulative memory ($\CM<L^{2-o(1)}$), and recursive contraction ($\lambda<c_*(1-\alpha)$ and $r<c_*$). The symbols in these last criteria are local to their original models; the inequalities alone are not general theorems. Preserve them as historical targets pending a matched source, definition and proof. The expanded fifteen-region ledger in the main text supersedes neither the prerequisites nor the scope of these lists.
+
+\subsection{Near-linear boundary, exact forbidden margins and reduction bases}
+From $TS\ge cn^2/(\ln n)^2$ and proposed budgets $T\le n^{1+\epsilon(n)}$, $S\le n^{1-\delta(n)}$, define
+\[
+ m_{\rm TS}=(\delta-\epsilon)\ln n-2\ln\ln n+\ln c.
+\]
+A positive margin is forbidden. The original proposed product upper bound $TS\le n^2e^{-\sqrt{\ln n}}$ is incompatible for all sufficiently large $n$, because $e^{\sqrt{\ln n}}/(\ln n)^2\to\infty$. This does not rule out all polynomial exponents. If a quadratic CM strengthening is independently validated, replace the logarithmic correction by zero. For $f(n)=n^{\delta(n)}$, the resulting lower bound is $T=\Omega(nf(n)/\ln^2n)$; $f(n)>n$ cannot be imposed to force a superpolynomial bound via subconstant workspace.
+For the baseline $2^k$ define residual polynomial and weakly superpolynomial times $T_P=k^p$ and $T_L=k^{g(k)}$. Then
+\[
+ a_P=2e^{-p\ln k/k},\qquad a_L=2e^{-g(k)\ln k/k},
+ \qquad T_L/T_P=k^{g(k)-p}.
+\]
+Both bases approach two if $g(k)\ln k=o(k)$. Their difference is asymptotic to $2(g(k)-p)\ln k/k$ for fixed $p$ and diverging $g(k)$ in this regime. The acceleration bound $F_{\max}\le2^k/k^{g(k)}$ is exactly the desired residual lower bound, not a consequence of the change of variables. Worst-case quantifiers and input length must match.
+
+\subsection{Full Overlapping Kernel CLOCK construction}
+For fixed $b>1$ and $N$ let $h_0=\lfloor N/2\rfloor$ and choose the lexicographically first $N$-bit string $Y$ with no description shorter than $h_0$ producing it within $N^b$. Counting ensures $Y=0^{N-h_0}z$. Let $Z$ be a contiguous block of $z$ of length $h$ and $A$ its complement. A replay description of length $D$ plus retained bits $I$ reconstructing $Z$ from $A$ can be wrapped with a literal copy of $A$ and $O(\log N)$ overhead. Therefore any such replay whose full wrapper finishes within $N^b$ obeys
+\[
+ D+I\ge h-O(\log N).
+\]
+This is unconditional. For an efficient near-linear simulation convention, a replay clock $N^{b-\varepsilon}$ provides the needed slack when $b-\varepsilon>1$. Under PH collapse, the lexicographically first valid completion can be acquired using prefix queries with unary clock padding, but this costs polynomial time in $N^b$, not merely in $h$. If $h=N^\alpha$, local query count $h^{u+o(1)}$, width $h^{v+o(1)}$, setup/access exponent $d_0$, and a fixed acquisition exponent $a$ were independently established, the ideal fully charged replay exponent would be
+\[
+ \tau=\max\{1,d_0,\alpha(u+av)\}.
+\]
+Choosing $\alpha<b/(u+av)$ and $d_0<b$ yields a crossing only if the proposed local algorithm exists with those bounds and its retained description saves more than the wrapper overhead. Full complement access must be charged.
+Positive CLOCK finds a bounded decoder; negative CLOCK excludes one. They are logical complements, not independent information sources. Minimum-length selection for a supplied target is different from recovering an unknown target. The exact earlier manuscript is \textit{Overlapping Conditional Kernels and Active CLOCKs}, December 1, 2026.
+
+\subsection{Two-clock sandwich, portfolio and fresh-work failure}
+A proposed conditional chain rule relates $K^t$ of a tuple to a sum of conditional complexities at a relaxed time $t^c$, with overhead. For a partition into $m$ blocks of length $h$, if all the terms are at least $h-\delta$, such a rule gives a global lower bound of the form
+\[
+ K^t(Y)\ge mh-m\delta-O(m\log t)-e(N,t).
+\]
+This is conditional on the particular chain rule and its assumptions, not asserted universally. A hard string at $W_2=N^b$ and a global description at $W_1=N^a$ require $ac<b$. Padded acquisition can instead give $a=a(b)$ proportional to $b$, leaving the clock gap.
+A portfolio of methods indexed by $r$ for kernels indexed by $i$ would suffice if some method satisfies both the information budget and
+\[
+ \min_{i,r}\max\{g_{i,r},v_{i,r}+(p-1)\beta_{i,r},d_{i,r}\}<b.
+\]
+This is a finite crossing criterion, not a guaranteed method. If individual kernel costs $T_i$ satisfy a fresh-work inequality $T_{\rm joint}\ge\rho\sum_iT_i$ for some fixed $\rho>0$, then $m=N^{1-\alpha}$ obligations of cost $N^b$ would imply $\Omega(N^{b+1-\alpha})$. Repeated amplification needs independent retention at each stage and matched total input size. Shared computation can invalidate this inequality, so it is not derived from incompressibility.
+The three-channel Boolean decomposition
+\[
+ U=A\lor B,\quad J=A\land B,\quad O=A\land\neg B
+\]
+is reversible: $A=J\lor O$, $B=U\land\neg O$. Hence for joint circuit complexity $C(A,B)$ at least one of $C(U),C(J),C(O)$ is at least $(C(A,B)-O(1))/3$. This only conserves joint hardness up to a constant factor; it does not imply additive fresh work or transfer to SAT.
+
+\subsection{Short lists, partial coverage and the NO distinction}
+If a list of $r$ candidates includes an omitted output, a program generating the list and selecting its correct element needs $\lceil\log_2 r\rceil$ additional index bits plus encoding overhead. A replay inside $W$ is impossible when this total description is below $\ell$. A full list of all $2^\ell$ candidates is not a contradiction. This is why short-list and hitting-set methods are relevant but require actual clock and description bounds. Korten--Santhanam~\cite{ks} does not by itself establish those bounds under collapse.
+For full covers a semantic existence query is always YES by counting. For a bounded certificate relation the correct answer may be NO. For a sound partial classifier, infinitely many accepted high-complexity strings can suffice via the immunity criterion, without universal coverage. A fixed uniform sound certificate extractor that outputs an omitted string whenever a certificate is admitted, runs in $f(j)n^q$, and has no independent advice, cannot admit any such certificate at sufficiently large $n$ for fixed $j>q$. Otherwise that actual output contradicts self-inclusion. This is eventual nonadmission, not a proof that the relation admits certificates.
+The aggregate authentication inequality can be written exactly as
+\[
+ A>K^{-1/q}n^{j/q}-n-\log W
+\]
+if the charged bound is $T_G\le K(n+A+\log W)^q$ and full self-inclusion applies. For fixed $j>q$ it yields $\Omega(n^{j/q})$. With $j(n)=\log^*n$ a superpolynomial requirement follows only for a genuinely uniform bound valid on that diagonal, with no unaccounted $j$-dependent constants. A family $f(j)$ need not be bounded along that diagonal. Choosing fixed $j$ first avoids that issue.
+
+\subsection{Detailed checkpoint and induction obligations}
+A backward safety separator consists of states from which no bad state is reachable; a forward separator consists of states reachable from the initial set. Both are finite when the clock and workspace are bounded. Neither has a guaranteed small ordinary circuit. For repeated doubling use $F_r=F^{2^r}$ and a safety predicate for a block of $2^r$ steps, with consistent endpoint convention. Its doubling combines the first and second blocks. Repeated use of one circuit description on different inputs still requires both evaluations. Compact recursive syntax is not an ordinary circuit size bound.
+Under the ideal checkpoint expression, the crossing $qv_d<j$ is equivalent to
+\[
+ qs<j,\qquad d>\frac{q-1}{1-qs/j}.
+\]
+If $\eta_j=s_j/j$ obeyed $\eta_{j+1}\le\eta_j/(1+1/(j\ln j\ln\ln j))$, it would yield $\eta_j=O(1/\ln\ln j)$. A common finite $q$ would then permit finite $j,d$ with $\eta_j<1/(2q)$ and $d+1>2q$. Both retention and common compilation exponent remain open. In particular $P=NP$ does not imply $P=PSPACE$, and restricting the excluded programs to small space is valid only if the actual compiled generator meets that same restriction.
+For invariant resource $B_j=n^{v(j)}$, hypothetical charged bounds $T_G\le B_j^a$ and $S_G\le B_j^b$ give $\CM_G=O(B_j^{a+b})$. FWLD then requires $(a+b)v(j)\ge j$, but the direct time bound already requires $av(j)\ge j$. CM supplies an additional constraint only when there is an independently stronger matched bound.
+
+\subsection{Series comparison and exact plateau crossing}
+For nonnegative gains $\alpha_i\to0$,
+\[
+ \ln\prod_i(1+\alpha_i)=\sum_i\ln(1+\alpha_i).
+\]
+The cumulative product is superpolynomial in stage count $m$ if the sum of gains divided by $\ln m$ tends to infinity; asymptotic equivalence of the logarithmic sum and the gain sum follows for divergent sums from $\alpha_i\to0$. In contrast, an exponent ratio need only become unbounded.
+\begin{center}
+\begin{tabular}{lll}
+\toprule Gain & Product growth & Ratio crossing\\\midrule
+$1/i^2$ & bounded & not guaranteed\\
+$1/i$ & $\Theta(m)$ & yes\\
+$1/(i\ln i)$ & $\Theta(\ln m)$ & yes\\
+$1/(i\ln i\ln\ln i)$ & $\Theta(\ln\ln m)$ & yes\\
+$\ln\ln i/i$ & $\Theta(m^{\ln\ln m-1})$ & yes\\
+$\ln i/i$ & $\Theta(e^{(\ln m)^2/2})$ & yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the Kannan plateau update the necessary retained increment would be
+\[
+ \frac{\alpha_j+R_j\beta_j+\delta_j-h_j}{B_j-\beta_j}
+ \ge\frac{R_j}{j\ln j\ln\ln j}.
+\]
+No computational construction is known here that guarantees it. The graph in the main text illustrates a finite crossing, not measured resource data.
+
+\subsection{Other bridges preserved in the companion manuscript}
+\begin{longtable}{p{.30\linewidth}p{.60\linewidth}}
+\toprule Mechanism & Precise limitation\\\midrule\endhead
+ETAD event-triggered auditor & Trigger at actual halt $T+1$ is not completion of audit. A correct NO does not violate a contract.\\
+Binary-clock hierarchy & EXP in PH under collapse would contradict P strictly contained in EXP. Compact binary time addresses do not establish fixed-PH membership.\\
+Uniform Levin thresholds & $h=r\lceil\log_2 n\rceil$ is decidable for each fixed $r$ by bounded enumeration of total step caps at most $h2^h$; common exponent is not implied.\\
+Power-short query reduction & Local $n^\eta W^\theta$, $n^\alpha$ queries of width $n^\delta W^\beta$ require $\theta<1$, $\beta p<1$ and a sufficiently large fixed $w$ for $W=n^w$ after simulation.\\
+Canonical NP-complete witnesses & Witness verification and selection under collapse are available; restricting generators requires actual self-inclusion and charged query width, not merely witness extraction.\\
+MCSP and canonical hard tables & Explicit truth-table minimization is in NP; collapse can produce tables with low Levin complexity and large random-access circuits without contradiction.\\
+Bounded strategy DOUBLE-WRAPPER & A supplied winning strategy can be checked by a universal miter; its existence below an arbitrary size cap is not implied.\\
+One-sided UNSAT clock & A correct SAT decider with a known polynomial time bound on all UNSAT instances yields a polynomial decider by accepting on timeout, so the UNSAT branch alone can suffice for a lower bound.\\
+Relativization sanity check & A generic argument valid in oracle worlds with P=NP cannot establish separation. Matching oracle and nonoracle exclusion classes is essential.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Final audit}
+Every distinct mechanism in the visible conversation is now represented either in this manuscript or its linked companion. Exact historical retrieval claims and timestamps from earlier assistant replies were not independently verified in this audit and should not be treated as provenance. Literature statements retain the cited source conventions; the bibliography and source compilation still need independent checking. The decisive open step is a model-matched transfer forcing a contradiction, not the existence of the forbidden regions themselves.
 \end{document}
