@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## December 9, 2026: Delta–LexSAT and bidirectional Levin squeeze
+
+[Formal LaTeX manuscript](documents/delta_lexsat_bidirectional_squeeze_2026-12-09/manuscript.tex). Integrates the original B-FWLD/ETAD manuscript with canonical Delta–LexSAT synthesis, symmetric circuit referees, rank completion, the sparse event-log transfer from nonadmission to ordinary Levin hardness, and the independent NP-oracle list squeeze. Includes TikZ logical diagrams, PGFPlots crossing graphs, and the full twenty-region applicability ledger. **Status: conditional separation only; P versus NP remains open.** The sublinear oracle-acquisition or compact semantic-referee premise remains unproved. Source verified; compilation and independent review pending.
+
 ## December 8, 2026 Pacific: Conditional chain rules and the multi-resource Lipschitz Squeeze
 [New standalone LaTeX manuscript](latex/chain_rule_lipschitz_squeeze.tex). Preserves the Kabanets–Kolokolova explicit-clock gap-to-chain-rule bridge under P=NP (including Theorem 8.11 conditional exponential circuit hardness and collective range avoidance), Big Theta inverse CLOCK, inductive annihilator and discrepancy-cover circuits, sparse rank deficit, oracle-Levin and list alternatives, the historical 17-variable inventory and five-channel residual-exponential reduction, Lipschitz Squeeze/Contraction, and a twenty-region ledger including solver/auditor contracts. Distinguishes time-bounded K from Levin Kt and charges relaxed clocks and all acquisition. **P versus NP remains OPEN:** subcritical acquisition, retained contraction, and same-function compiler transfer remain unproved. Source-only; compilation and independent review pending. Earlier manuscripts preserved.
 
