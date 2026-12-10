@@ -48,6 +48,15 @@ Under P=NP, first choose a finite J with gamma² kappa product(1−epsilon_j) < 
 
 The integration also reviews [CRF-1](research/time_indexing_agents/01_diagonal_reflection/2026-12-10_cylinder_reflection_single_slowdown.md) (compact cylinder proofs, single-slowdown deterministic-source frontier), [DSA-1](research/time_indexing_agents/02_epsilon_contraction/2026-12-10_discounted_separator_amplification.md) (discounted separator capacity), [SAC-1](research/time_indexing_agents/04_resource_barriers/2026-12-10_sequential_advice_cutoff_circuit_equivalence.md) (sequential advice cutoff and circuit equivalence), and [PSE-1](research/time_indexing_agents/05_magnification_witnesses/2026-12-10_periodic_splice_entropy_cm.md) (low-threshold streaming CM lower bound). All remain scoped to their specified models.
 
+
+### Effective-portfolio diagonalization (EPD-1), December 10, 2026
+
+[Consolidated synthesis and proofs](research/indexed_history_agents/12_synthesis_audit/2026-12-10_2001Z_EFFECTIVE_PORTFOLIO_DIAGONAL.md) · verified blob `60d31c65a37cb88a70cd5d9f933ac5e0cf9e532a`.
+
+**New scoped theorem:** a recursively enumerable, externally sound portfolio of ordinary admission machines (even partial recognizers) has a common eventual accepting diagonal prefix on which every fixed member fails to accept within `N^(d-1)/polylog(N)` for all sufficiently large lengths, with member-dependent thresholds. No common strict exponent gap is required. For deterministic D_d under P=NP this excludes each fixed two-block compact-source scheme with `c² a_R < d-1`; for the co-nondeterministic C_d under NP=coNP it excludes each with `gamma a_R < d-1` using one slowdown. The cylinder version gives positive-density failure, not just one compact string. A heterogeneous, effectively enumerable sound portfolio may select a different subcritical scheme on each accepting prefix; proving this coverage would suffice for separation, but it is open. Arbitrary noneffective per-prefix selection is vacuous and is not a substitute.
+
+The synthesis audits FCIC-SU/RIDC-2, IHD-9.1, DLU-1, and EDA-1: fixed-clock universal output indexing (including robust code evaluation) retains E-wide infinitely-often circuit-easiness content, joint binary-length semantic prediction can also inherit it, and the explicit low-degree subcube scheme has an unconditional coverage counterexample. Prioritize exact, source-bound **partial semantic acceptance/refutation** and prove coverage independently; no claim of a nonrelativizing closure or P versus NP resolution.
+
 ## Independent research tracks
 
 | Track | Research material and unresolved obligation |
