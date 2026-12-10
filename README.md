@@ -57,6 +57,14 @@ The integration also reviews [CRF-1](research/time_indexing_agents/01_diagonal_r
 
 The synthesis audits FCIC-SU/RIDC-2, IHD-9.1, DLU-1, and EDA-1: fixed-clock universal output indexing (including robust code evaluation) retains E-wide infinitely-often circuit-easiness content, joint binary-length semantic prediction can also inherit it, and the explicit low-degree subcube scheme has an unconditional coverage counterexample. Prioritize exact, source-bound **partial semantic acceptance/refutation** and prove coverage independently; no claim of a nonrelativizing closure or P versus NP resolution.
 
+### Paired-monomial refutation indices (PMR-1), December 10, 2026
+
+[Integrated proof and resource audit](research/time_indexing_agents/06_proof_integration/2026-12-10_2110Z_paired_monomial_refutation.md) · verified source blob `15e7a5eec90215245c27ead2222b0a80256c7e9a`.
+
+**New unconditional scoped constructions:** the actual PACD co-source has an on-demand constant-width Cook–Levin tableau accessor in near-linear original-input time, without materializing its quadratic-site tableau. A Boolean-quotient Nullstellensatz identity can be checked via one shared index of monomial-multiplier records and a fixed-point-free equal-monomial pairing, leaving exactly one constant occurrence unpaired. The verifier is exact, two-block, and does not need general PIT. For fixed degree and polynomially many virtual records, its charged exponent is `a=max(1,b,q)` on the ordinary local tableau. Under NP=coNP, `gamma*a<d-1` forces a missed PACD cylinder; vanishing missed coverage with `a=o(d)` would suffice for separation but is unproved.
+
+A constructive accessible Tseitin example has all vertex-row groups indispensable to every deletion-only UNSAT core yet a polylogarithmic pairing index on locally accessible graph families with a single odd charge. Exhaustive finite control: 771 connected simple graphs, 35,435 monomial occurrences, 55,894 assignments, 3,806 deleted-row witnesses, no discrepancies. This bypasses the SRC deletion-only obstacle on a structured family, not on the actual general diagonal computation. The note also audits CRF-2, SSC/SRC, HRI-1, RTA-1, and PLE-1. No general small-degree or succinct pairing coverage, nonrelativizing closure, or separation is claimed.
+
 ## Independent research tracks
 
 | Track | Research material and unresolved obligation |
