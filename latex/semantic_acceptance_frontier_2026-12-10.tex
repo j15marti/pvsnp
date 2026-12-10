@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\DT}{\mathsf{DTIME}}
+\newcommand{\NT}{\mathsf{NTIME}}
+\newcommand{\CC}{\operatorname{CC}}
+\newcommand{\bits}{\{0,1\}}
+\title{\textbf{Semantic Acceptance, Shared Indexing, and Density Diagonalization}\\
+\large An audited proof frontier for the time-indexed P versus NP program}
+\author{PNP Research Program}
+\date{December 10, 2026 (Pacific Time)\\Research draft, version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+This manuscript consolidates the strongest current time-indexing results and separates two possible separation routes. The first uses a clocked deterministic diagonal machine and sound, two-block admission certificates: under a uniform SAT slowdown assumption, any sufficiently fast admission algorithm misses a positive-density cylinder of accepting inputs at every sufficiently large length. The conclusion extends to finite coalitions of sound admissions. The second uses the nondeterministic time hierarchy and a single co-nondeterminism slowdown under $\NP=\coNP$; a shared boundary certificate with small local instances has an asymmetric slowdown bound. We derive exact conditional compression thresholds, prove a local partial-circuit acceptance verifier, and show why value-only certificates and exact boundary reconstructions can inherit exponential circuit-hardness obstructions even when the final decision is trivial. A retained-epsilon, relational acceptance coverage hypothesis would suffice for separation, but is unproved. This note is an audit and conditional research frontier, not a proof of $\PP\ne\NP$.
+\end{abstract}
+
+\section{Scope and relation to earlier manuscripts}
+This note complements \emph{Time-Indexed Computation and Uniform Exponent Scalability} \cite{tindex} and \emph{Indexed History Diagonalization} \cite{ihd}. Those manuscripts establish sparse event-history indexing, the exact forward-replay checkpoint tradeoff, systematic prefix-parity index/probe lower bounds, a universal charged indexing impossibility, and conditional diagonal/hierarchy obstructions to uniformly small indexes. The second manuscript also proves a circuit-upper-bound characterization of its output-preserving diagonal compression hypothesis. We preserve those results with their original model restrictions. We do not assume ETH, SETH, cryptographic hardness, or a known superpolynomial lower bound for unrestricted SAT. 
+
+Throughout, $N$ is the encoded input length. All exponents are fixed before the limit $N\to\infty$, and strict exponent inequalities absorb arbitrarily small fixed slack. We use ordinary fixed-tape multitape Turing machines and time-constructible rounded polynomial clocks. A random-access implementation must be translated to the chosen model with its actual overhead. Circuit size is measured in bounded-fan-in gates, and ordinary gate-list encodings incur logarithmic factors. For a fixed computational task, all preprocessing, source generation, certificate acquisition (unless explicitly existentially guessed), copying, lookup and verification are charged. Peak space is not cumulative memory: in the bit-footprint convention of \cite{clock}, $\mathrm{CM}=\sum_{t<T}\max(1,s_t)$. A resident $B$-bit index maintained over $R$ transitions costs at least $BR$ cumulative bit-space units. Communication and input-probe lower bounds require the specified access and cut model; arbitrary rereading may bypass them. 
+
+\section{Uniform slowdown and sound admission}
+\begin{lemma}[Model-independent polynomial slowdown parameter]\label{lem:slow}
+If $\PP=\NP$, there is a fixed $\gamma\ge1$ such that, for every fixed $a\ge1$, a nondeterministic computation of time $N^{a+o(1)}$ can be decided deterministically in time $N^{\gamma a+o(1)}$ (or with arbitrarily small fixed exponent slack). Under the weaker assumption $\NP=\coNP$, co-nondeterministic time $N^{a+o(1)}$ can instead be simulated nondeterministically with the same form of bound for some fixed $\gamma$.
+\end{lemma}
+\begin{proof}
+The language of accepting bounded nondeterministic computations on inputs $(M,x,1^t)$ with a unary time clock is a fixed NP language. Its complement is coNP. Under the respective collapse assumption, take a polynomial-time deterministic or nondeterministic decider for the required fixed language. The clock has size $N^{a+o(1)}$ for a fixed source machine; forming it and the complete instance is charged. The exponent of this fixed decider is independent of the source machine and $a$. Complementation of deterministic algorithms has no exponent cost. Rounded explicit clocks and fixed slack handle general exponent envelopes.
+\end{proof}
+Where a model-matched quasilinear Cook--Levin reduction is available \cite{schnorr,cook}, $\gamma$ may be replaced by the appropriate SAT exponent with strict slack. This numerical identification is not needed for the separation criteria below.
+
+\begin{definition}[Sound two-block admission]
+For a fixed source decision machine $M$, an admission predicate is
+\[
+ A_M(x)=1\iff\exists w,\ |w|\le N^{b+o(1)}\
+ \forall j,\ |j|\le O(\log N):V(M,x,w,j)=1 .
+\]
+It is sound if $A_M(x)=1$ implies that $M(x)$ accepts. The deterministic local test and its source-binding, decoding, and input-handling costs are charged within $N^{q+o(1)}$ time, including timeouts. Polynomially long universal addresses can also be used if their length and handling fit the declared exponent. Completeness may be partial. The verifier is fixed uniformly over input lengths and its code is not free input-dependent advice.
+\end{definition}
+Put $a=\max\{1,b,q\}$. Under $\PP=\NP$, the existence of a local violation for fixed $w$ can be decided deterministically in $N^{\gamma a+o(1)}$ time by Lemma~\ref{lem:slow}. Guessing $w$ and checking no violation, followed by a second slowdown, gives a deterministic admission decider in time
+\[
+ N^{\gamma^2 a+o(1)}.
+\]
+Under $\NP=\coNP$, the outer existential guess can remain, giving nondeterministic admission in $N^{\gamma a+o(1)}$ time. These are bounds on the admission language, not on the source decision problem unless completeness is separately proved. The original local-history authentication is an instance: all queried fields must agree with the initial input and every local transition, and the padded final state must accept. The deterministic case fixes a unique history; the nondeterministic case permits any locally consistent accepting path.
+
+\section{Positive-density diagonal obstruction}
+Fix a prefix-free effective machine coding $\pi_i$. For each integer $d\ge3$ let $D_d$ parse a valid coded prefix from an input $x$ of length $N$, simulate the described deterministic machine on the \emph{entire} $x$ for $N^{d-1}$ simulated steps, and negate its decision if it halts within this clock (accept on timeout). Reject malformed prefixes, and cap the permitted code length by $\lfloor\log_2 N\rfloor$. Common-tape universal simulation and parsing overhead can be bounded by a polylogarithmic factor per simulated step; alternatively reserve a larger fixed clock gap. Thus $D_d$ runs in $O(N^d)$, and each fixed machine code is permitted for all sufficiently large $N$.
+
+\begin{theorem}[Cylinder diagonalization]\label{thm:cylinder}
+Let $A$ be any uniform deterministic admission decider sound for $D_d$, with time $N^{a+o(1)}$ for fixed $a<d-1$. There is a fixed prefix $\pi_*$, depending on $A$, such that for every sufficiently large $N$,
+\[
+ \forall x\in X_N:=\{\pi_*y:|y|=N-|\pi_*|\},\quad
+ D_d(x)=1,\qquad A(x)=0 .
+\]
+In particular,
+\[
+ \frac{|\{x:D_d(x)=1,\ A(x)=0\}|}{2^N}\ge2^{-|\pi_*|}>0.
+\]
+\end{theorem}
+\begin{proof}
+Encode the fixed decider for $A$ as $\pi_*$. Its runtime on every $N$-bit input, including any common-tape simulation overhead, is below the diagonal clock for all sufficiently large $N$ by the strict exponent gap. Consequently on every $x$ in the cylinder $X_N$, $D_d(x)=1-A(x)$. Soundness rules out $A(x)=1$, since that would also imply $D_d(x)=1$. Thus $A=0$ and $D_d=1$ throughout $X_N$. The density calculation follows from the fixed prefix length.
+\end{proof}
+
+\begin{corollary}[Finite-coalition obstruction]\label{cor:coalition}
+For any fixed finite family of sound deterministic admission deciders for the same $D_d$, each with a fixed exponent strictly below $d-1$, there is a positive-density cylinder of accepting inputs missed by every member, for all sufficiently large lengths.
+\end{corollary}
+\begin{proof}
+Their disjunction is sound and can be decided sequentially in time with exponent at most the largest of their exponents, with a finite constant factor. Apply Theorem~\ref{thm:cylinder} to the disjunction.
+\end{proof}
+The density constant depends on the admission decider or fixed coalition. We do not claim a universal positive lower bound independent of its code, nor may a different verifier or a nonuniform coalition be selected at each input length without charging its uniform acquisition. Unlike the single eventually accepting input per length in \cite{ihd}, this construction excludes almost-everywhere coverage (missed fraction tending to zero) along any infinite sequence of lengths.
+
+\begin{corollary}[Conditional density coverage criterion]\label{cor:density}
+Assume $\PP=\NP$ and fix $\gamma$ as in Lemma~\ref{lem:slow}. A sound two-block admission system for $D_d$ with $\gamma^2\max(1,b,q)<d-1$ cannot have missed accepting-input density tending to zero along any infinite sequence of lengths. The denominator may be $2^N$ or the number of accepting $N$-bit inputs.
+\end{corollary}
+\begin{proof}
+Use the deterministic admission simulation and Theorem~\ref{thm:cylinder}. The absolute missed count is at least $2^{-|\pi_*|}2^N$; the number of accepting inputs is at most $2^N$.
+\end{proof}
+A compact acceptance proof based on the machine's own admission soundness cannot simply be added as an axiom: changing the admission verifier changes the diagonal prefix and its reflected soundness obligation. Bounded reflection is a separate proof-system question \cite{pudlak}. No self-soundness axiom or unproved reflection principle is used here.
+
+\section{One-slowdown hierarchy obstruction}
+\begin{theorem}[Nondeterministic-history variant]\label{thm:nd}
+Assume $\NP=\coNP$ with uniform slowdown $\gamma$. For every fixed integer $d>1$, choose a language in nondeterministic time $N^d$ outside $\NT(N^{d-\delta})$ for every fixed $\delta>0$, by nondeterministic time hierarchy (with a logarithmic clock gap). For a fixed deciding machine of this language, any sound two-block admission complete on all sufficiently large accepting inputs must satisfy
+\[
+ \gamma\max(1,b,q)\ge d.
+\]
+\end{theorem}
+\begin{proof}
+If the inequality failed, retain the existential certificate guess and use one co-nondeterminism-to-nondeterminism slowdown for the universal local checks, as in Lemma~\ref{lem:slow}. Completeness plus soundness would give a nondeterministic decider with exponent strictly below $d$, contradicting the selected hierarchy lower bound. Finite exceptions can be hardwired.
+\end{proof}
+The required clock-gap hierarchy statement can equally be replaced by choosing a hard language for a specified strict target exponent. This theorem concerns a nondeterministic source machine, unlike Theorem~\ref{thm:cylinder}; the density conclusion above does not automatically carry over with the single-slowdown exponent. A second collapse/complementation simulation would be needed for a direct nondeterministic self-negation construction.
+
+\section{Shared boundary indexing and asymmetric slowdown}
+Consider a uniform constraint encoding of a nondeterministic computation. A boundary assignment $A$ fixes variables whose removal leaves independent regions; every constraint is assigned to a local formula or checked as a boundary-only condition. A valid region selector $j$ determines its formula $F_j(x,A)$, with any malformed or unassigned constraint detected by the trusted source generator. Assume all region indices have length at most polylogarithmic in the original clock, $A$ uses $N^{b+o(1)}$ bits, local formula extraction (including all needed source and index scans) costs $N^{p+o(1)}$, and each explicit local formula has length $N^{\ell+o(1)}$. Boundary-only conditions may be treated as constant local formulas. 
+
+\begin{lemma}[Exact gluing]\label{lem:glue}
+Under the stated partition and coverage conditions, the original constraint system is satisfiable if and only if there exists one boundary assignment $A$ such that every local formula $F_j(x,A)$ is satisfiable.
+\end{lemma}
+\begin{proof}
+Restriction of a global solution proves one direction. Conversely, after fixing $A$, the remaining variable sets of distinct regions are disjoint. Choose one satisfying assignment for each region and combine them with $A$. All original constraints are covered and satisfied. If the source partition or coverage is not trusted, verifying it must be included in the resource budget.
+\end{proof}
+\begin{theorem}[Asymmetric verification bound]\label{thm:asym}
+Under $\NP=\coNP$ with uniform slowdown $\gamma$, the gluing representation of Lemma~\ref{lem:glue} has nondeterministic decision time
+\[
+ N^{\gamma\max\{1,b,p,\gamma\ell\}+o(1)} .
+\]
+Consequently a hierarchy-hard nondeterministic $N^d$-time computation cannot have such a complete representation whenever $\gamma\max\{1,b,p,\gamma\ell\}<d$.
+\end{theorem}
+\begin{proof}
+On the explicit local formula alone, satisfiability is in co-nondeterministic time $N^{\gamma\ell+o(1)}$: UNSAT is coNP and the collapse supplies the corresponding simulation, or equivalently SAT has a co-nondeterministic algorithm of the claimed exponent on its own input scale. Universal region selection can be merged with this universal verification. The outer boundary guess remains existential. The complete inner co-nondeterministic computation on $(x,A)$ has exponent $\max(1,b,p,\gamma\ell)$, after charging the index extraction and clock. Convert this co-nondeterministic computation to nondeterministic time by one application of Lemma~\ref{lem:slow}. The outer existential guess incurs no second slowdown. The hierarchy conclusion follows from completeness.
+\end{proof}
+Here the first slowdown is charged only on the local instance, not the whole boundary index. In the idealized raw chain-separator model with $H=N^d$ vertices, $B=N^b$ explicit boundary vertices and regions of at most $L=N^\ell$ vertices, $(B+1)(L+1)\ge H+1$, giving $b+\ell\ge d$ at exponent scale. Minimizing $\max(\gamma b,\gamma^2\ell)$ over this constraint yields
+\[
+ b^*=\frac{\gamma d}{1+\gamma},\quad
+ \ell^*=\frac{d}{1+\gamma},\quad
+ d_{\rm new}=\frac{\gamma^2}{1+\gamma}d.
+\]
+Thus this accounting can give a strict crossing only for $\gamma<\varphi=(1+\sqrt5)/2$, ignoring input and extraction floors. This is an optimization of a restricted chain model, not a proof of the FLMV theorem. Hypothetically, if a compressed interface has $B\le N^K H/L^\theta$ while all other charges fit, the optimum becomes $\gamma^2 d/(\gamma+\theta)$ up to additive exponent costs, with crossing possible when $\theta>\gamma^2-\gamma$. Existence of such an interface is unproved. Arbitrary dependency graphs need not admit small raw separators.
+
+\section{Partial local acceptance and its obstruction}
+\begin{definition}[Local forcing certificate]
+For an acyclic Boolean circuit with designated output and authenticated source inputs, a certificate assigns each gate $0,1,$ or $\bot$ (unassigned). The output must be assigned one; each assigned source input must be correct. For an assigned internal gate, its gate function must take the assigned output value on \emph{every independent completion of its unassigned predecessor ports}. The trusted source supplies gate type and predecessor IDs; no forged circuit may substitute for the source computation.
+\end{definition}
+\begin{lemma}[Sound partial gate indexing]\label{lem:partial}
+A local forcing certificate establishes that the source circuit accepts. If its ternary gate labels have an index with efficient lookup, and the source gate-description mechanism is itself efficient and authenticated, it admits sound existential-index/universal-gate verification with all costs charged.
+\end{lemma}
+\begin{proof}
+Induct on a topological ordering of gates. The assigned source values are correct. At each assigned internal gate, all assigned predecessor values are correct by induction, and the actual values of the unassigned ports form a possible completion. Therefore the assigned value is correct. In particular the output equals one. For bounded fan-in each local forcing check is finite; the gate index, source lookup, and label decoder are charged. 
+\end{proof}
+This is not a complete compression theorem: the trivial certificate assigns all actual gate values, and existence of a smaller indexed certificate is the issue. It also does not allow arbitrary relational identities involving unassigned internal signals.
+
+\begin{proposition}[Local-value obstruction]\label{prop:taut}
+For any circuit producing bits $g_1,\ldots,g_L$, append distinct negation and OR gates for each $g_i\lor\neg g_i$, then an AND tree of these OR outputs. The resulting acceptance function is constantly one. Every local forcing certificate as above must nonetheless assign each $g_i$ its actual bit.
+\end{proposition}
+\begin{proof}
+Every input of a certified-true AND gate must be certified true, hence each OR output is assigned one. For an OR to be forced true under independent completions, at least one input must be assigned one. If this is the negation gate, its input must be assigned zero; if it is the original gate, that gate is assigned one. Thus each $g_i$ is assigned. The source construction uses separate gate nodes and the stated port-completion rule, not an arbitrary semantic inference system that can recognize $g_i\lor\neg g_i$ as an identity.
+\end{proof}
+If the indexed $g_i$ encode a hard truth table, this local-value mechanism still forces its reconstruction, despite trivial acceptance. Relational reasoning could discharge such a tautology without computing $g_i$: over the Boolean quotient of $\mathbb F_2[x]$, $x(1+x)=0$ and $x\lor(1+x)=1$. This removes the particular obstruction but does not establish a small algebraic proof of arbitrary acceptance or a universal retained contraction. All proof lines, evaluation and source authentication must be charged.
+
+\section{Hard-table control of exact reconstruction}
+The output-preserving version of Indexed Diagonal Contraction in \cite{ihd} is characterized there by infinitely-often subexponential ordinary circuit upper bounds for every language in $E=\DT(2^{O(m)})$. Under $\PP=\NP$ there exists a single $f\in E$ with $\CC(f_m)=\Omega(2^m/m)$ at all sufficiently large lengths: by counting there is a table of length $2^m$ not generated by circuits below that size (for a small absolute constant in the threshold). A prefix-extension question for the lexicographically first such table is in fixed PH at explicit table length $2^m$. Under collapse, polynomial-time prefix selection constructs that table in $2^{O(m)}$ time. This is a conditional circuit-hardness result, not an unconditional ordinary circuit lower bound.
+
+\begin{proposition}[Exact shared-index reconstruction barrier]\label{prop:reconstruct}
+Suppose a deterministic source computation produces the truth table of this $f$ at $m=\lfloor r\log_2N\rfloor$, for fixed $r>0$. Its exact shared-boundary encoding satisfies the hypotheses of Lemma~\ref{lem:glue}, and it additionally permits charged location of the region containing any requested output bit (or retrieval of that bit directly if it is a boundary variable). Assume the complete computation constraint system has the unique genuine history. Under a model-matched deterministic SAT slowdown $\gamma$, let $a=\max(1,b,p,\gamma\ell)$ include the location and extraction costs. If the valid index exists for infinitely many $N$, then $a\ge r$.
+\end{proposition}
+\begin{proof}
+Hardwire the input and a valid boundary index for a good length. Locate the output bit corresponding to an $m$-bit query. If not already fixed by the index, test satisfiability of the corresponding local formula with that bit set to one. By exact gluing and uniqueness of the history, this determines its true value: any local solution extends by solutions of the other regions to the unique global history. The resulting deterministic decoder costs $N^{a+o(1)}$ on every address, including charged index handling. A standard multitape time-to-circuit simulation of cost $O(T\log T)$ \cite{pf} gives a Boolean circuit of size $N^{a+o(1)}$ after fixing the input and index. This violates the hard-table lower bound $\Omega(N^r/\log N)$ at sufficiently large good lengths if $a<r$. 
+\end{proof}
+The time-to-circuit transfer is for the selected ordinary multitape model, not for arbitrary unbounded-width RAM primitives. This proposition requires exact local reconstruction and a complete region location mechanism. It does not constrain a relational certificate of the final decision that deliberately discards unrelated intermediate outputs. Likewise the raw history entropy is at most the original input entropy for a fixed deterministic source; large time does not imply many independent input bits.
+
+\section{Retained epsilon as a sufficient separation contract}
+Write $a_j$ for the fully charged exponent of a sound semantic admission certificate and its verifier at stage $j$. Consider the following explicit research target, stronger than a mere algebraic recurrence.
+\begin{conjecture}[Retained semantic acceptance coverage, SACL]\label{conj:sacl}
+There are constants $\kappa,K_0$ independent of $d$, and a sequence $0\le\epsilon_j<1$ with $\sum_j\epsilon_j=\infty$, such that for every finite $J$ and every sufficiently large fixed $d$, a fixed uniform, sound, source-bound two-block admission for $D_d$ has effective exponent
+\[
+ a_J\le\kappa d\prod_{j=1}^J(1-\epsilon_j)+K_J,
+\]
+where $K_J$ is finite and independent of $d$. This bound must cover certificate size, all auxiliary data, local verification, decoding, source generation and input handling. Its missed accepting-input density tends to zero along an infinite sequence of lengths. The verifier may depend on $J,d$ but not nonuniformly on the input length.
+\end{conjecture}
+A uniform contraction $a_{j+1}\le(1-\epsilon_j)a_j+K'_j$ with independent additive exponents and jointly retained coverage at the final stage would imply the displayed bound for a finite number of iterations. Merely obtaining independently good subsequences at successive stages is insufficient. Neither extra quantifier blocks nor uncharged stored earlier indexes may be ignored.
+
+\begin{theorem}[Conditional separation]\label{thm:closing}
+SACL implies $\PP\ne\NP$.
+\end{theorem}
+\begin{proof}
+Assume $\PP=\NP$, take $\gamma$ from Lemma~\ref{lem:slow}, and choose a finite $J$ with $\gamma^2\kappa\prod_{j=1}^J(1-\epsilon_j)<1/2$. This exists because $\log(1-\epsilon_j)\le-\epsilon_j$ and the sum diverges. Now choose a sufficiently large fixed $d$ such that $\gamma^2 K_J+d/2<d-1$, absorbing the input floor if necessary. The resulting admission decider has exponent below $d-1$, contrary to Corollary~\ref{cor:density} and the SACL missed-density requirement.
+\end{proof}
+For the separate nondeterministic hierarchy route, universal completeness for suitable hierarchy-hard nondeterministic computations with an analogous fully charged retained exponent would imply $\NP\ne\coNP$ by Theorem~\ref{thm:nd}, with $\gamma$ in place of $\gamma^2$. Density alone is not substituted for hierarchy completeness.
+
+The numerical threshold is explicit. A fixed net $\epsilon>0$ requires a finite number of contractions with $(1-\epsilon)^J<1/(2\kappa\gamma^2)$ for the density route; a sufficiently large $d$ then absorbs additive costs. A composition recurrence with horizon increment $\eta a_j$ and size increment $\delta a_j$ has limiting normalized exponent $\delta/\eta$, if iterated with all hypotheses preserved. Easiness amplification gives a genuine precedent for conditional circuit-composition gains \cite{mw}, but its strong size premise and space constraints cannot be assumed away. Extra alternating blocks can multiply the slowdown, defeating small retained gains. The square-root-space simulation \cite{square} also does not give a matching fast history decoder.
+
+\section{Independent magnification route and next obligations}
+The companion proof-frontier manuscript \cite{frontier} records a separate route via the streaming compression results of McKay, Murray, and Williams \cite{mmw}. Its target is a time-sensitive lower bound at the correct small circuit threshold, on the exact streaming model to which the magnification theorem applies. A high-threshold MCSP lower bound or space-only obstruction cannot be transferred without a threshold- and model-preserving reduction. This is independent of SACL; it should remain a parallel research track. 
+
+The proven and unproved components are:
+\begin{center}
+\small
+\begin{tabular}{@{}p{.48\linewidth}p{.44\linewidth}@{}}
+\toprule
+Result or requirement & Status\\
+\midrule
+Sparse event indexing; parity query tradeoff; universal charged horizon obstruction & Proved in earlier manuscript, stated models\\
+Positive-density cylinder; finite-coalition diagonal obstruction & Proved conditional on the fast sound admission decider\\
+One-slowdown nondeterministic hierarchy; asymmetric gluing admission & Proved under specified collapse and representation assumptions\\
+Partial local forcing and tautology counterexample & Proved, fixed local certificate rules\\
+Exact shared-index hard-table transfer & Conditional on collapse, reconstruction, charged simulation\\
+Relational acceptance contraction and retained coverage & Open (SACL)\\
+Streaming low-threshold time lower bound; mandatory transfer to unrestricted SAT & Open\\
+Nonrelativizing and nonalgebrizing closure; P versus NP & Open\\
+\bottomrule
+\end{tabular}
+\end{center}
+The active target is a sound, source-bound relational proof system with a genuine net exponent gain and retained coverage, not proof compression of irrelevant output values. No automatic connection between a proof-system lower bound and all possible SAT algorithms is established. The diagonal argument itself cannot establish that the admission system is sufficiently complete. This draft has been mathematically audited for scope, but is not independently refereed or formally certified.
+
+\begin{thebibliography}{20}
+\bibitem{tindex} PNP Research Program. \emph{Time-Indexed Computation and Uniform Exponent Scalability}. 10 December 2026. \url{https://github.com/j15marti/pvsnp/blob/main/latex/time_indexing_scalability_2026-12-10.tex}.
+\bibitem{ihd} PNP Research Program. \emph{Indexed History Diagonalization}. 10 December 2026. \url{https://github.com/j15marti/pvsnp/blob/main/latex/indexed_history_diagonalization_2026-12-10.tex}.
+\bibitem{clock} PNP Research Program. \emph{Resource-Clock Adversarial Reference Model}. \url{https://github.com/j15marti/pvsnp/blob/main/latex/resource_clock_adversarial_model.tex}.
+\bibitem{frontier} PNP Research Program. \emph{Strengthened proof chains and the low-threshold MCSP target}. 9 December 2026. \url{https://github.com/j15marti/pvsnp/blob/main/latex/proof_frontier_2026-12-09.tex}.
+\bibitem{schnorr} C.-P. Schnorr. Satisfiability is quasilinear complete in NQL. \emph{JACM} 25 (1978), 136--145. \url{https://doi.org/10.1145/322047.322060}.
+\bibitem{cook} S. A. Cook. Short propositional formulas represent nondeterministic computations. \emph{Information Processing Letters} 26 (1988), 269--270.
+\bibitem{pf} N. Pippenger and M. J. Fischer. Relations among complexity measures. \emph{JACM} 26 (1979), 361--381. \url{https://doi.org/10.1145/322123.322138}.
+\bibitem{mw} C. D. Murray and R. Williams. Easiness amplification and uniform circuit lower bounds. CCC 2017. \url{https://doi.org/10.4230/LIPIcs.CCC.2017.8}.
+\bibitem{mmw} D. M. McKay, C. D. Murray, and R. R. Williams. Weak lower bounds on resource-bounded compression imply strong separations of complexity classes. STOC 2019. \url{https://people.csail.mit.edu/rrw/MCSP-MKTP-stoc19.pdf}.
+\bibitem{pudlak} P. Pudl\'ak. Reflection principles, propositional proof systems, and theories. 2020. \url{https://arxiv.org/abs/2007.14835}.
+\bibitem{square} R. R. Williams. Simulating Time With Square-Root Space. STOC 2025. \url{https://arxiv.org/abs/2502.17779}.
+\end{thebibliography}
+\end{document}
