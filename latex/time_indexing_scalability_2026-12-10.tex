@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\EXP}{\mathsf{EXP}}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\DTIME}{\mathsf{DTIME}}
+\newcommand{\NTIME}{\mathsf{NTIME}}
+\newcommand{\DTISP}{\mathsf{DTISP}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\polylog}{\operatorname{polylog}}
+\newcommand{\maxp}[1]{\left[#1\right]_+}
+\title{\textbf{Time-Indexed Computation and Uniform Exponent Scalability}\\[4pt]
+\large Charged space, information-transfer and conditional SAT lower bounds}
+\author{P versus NP research program}
+\date{December 10, 2026 (Pacific Time)\\Research manuscript, version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study an exact index for retrieving a selected bit of a deterministic computation history at a specified time. Index construction, stored bits, decoding, working space, communication, and cumulative memory are charged separately. A sparse event log gives a nearly linear-in-horizon index with logarithmic word-RAM queries for local-update machines. A full-checkpoint replay model has an optimal balanced exponent $(d+s)/2$ for horizon $N^d$ and configuration size $N^s$. For arbitrary systematic indexes of prefix parity we prove a tight, up to constants, index-size versus input-probe tradeoff $(B+1)(q+1)=\Omega(N)$. A universal index with polynomial construction and query bounds in the binary-encoded horizon is impossible by deterministic time hierarchy. Under $\PP=\NP$, even existentially supplied, locally verifiable history indexes must satisfy a quantitative index-or-decoding obstruction on suitable hierarchy-hard computations: $\gamma^2\max\{1,b,q\}\ge d$, with $N^\gamma$ a uniform nondeterminism-elimination exponent. An equivalent resource-transfer criterion identifies sufficient uniform subpower history compression for a separation. We audit the application of established SAT time-space bounds, the limits of spectral amplification, and the gap between a history-indexing problem and deciding SAT. These are scoped unconditional theorems and conditional separation criteria; no proof of $\PP\ne\NP$ is claimed.
+\end{abstract}
+
+\section{Problem and resource model}
+Let $z\in\bits^N$ be an explicit input to a fixed deterministic multitape Turing machine $M$. A horizon $H\ge N$ is specified in binary when it is part of the input. Machines are padded by an absorbing halting state, and a fixed acceptance bit can be queried after termination. The history function
+\[
+ G_{M,z,H}(t,i)=\text{the bit at address or field }i
+ \text{ of the configuration after step }t
+\]
+is defined for $0\le t\le H$. Addresses, time, head positions, and the finitely many control fields require $O(\log(N+H))$ bits. The initial configuration includes the explicit input, which remains separately available to a systematic decoder.
+
+An index builder $A$ outputs an auxiliary string $a=A(M,z,H)$. The fixed decoder $D$ receives the original input, the index, and the address $(t,i)$ and must return the exact historical bit. An index is instance-specific unless explicitly described as common advice. All relevant code, tables, and preprocessing must be accounted for. For a fixed machine and fixed polynomial horizon, constants may depend on that machine and horizon exponent; the distinction between these constants and a single exponent valid for all horizons is essential.
+
+We use the resource vector
+\[
+ (P_{\rm build},B,Q,S_{\rm peak},I,\CM,C),
+\]
+where $P_{\rm build}$ is construction time, $B$ is index length in bits, $Q$ is worst-case lookup time, $S_{\rm peak}$ is peak charged space, $I$ is communication in a specified cut model, $\CM$ is cumulative memory, and $C$ is bounded-fan-in Boolean circuit size when a circuit is used. In the local bit-write model, with footprint $s_t$ before transition $t$,
+\[
+ \CM=\sum_{t<T}\max\{1,s_t\}.
+\]
+This agrees with the resource-clock convention in the companion repository manuscript \cite{clock}. It is not a circuit-gate counter. Gate count $C$ and transition count $T$ are distinct. Word-RAM statements below use word sizes $\Theta(\log(N+H))$; bit versus word counts may differ by polylogarithmic factors for fixed polynomial horizons. No free arbitrary-width word operations are assumed.
+
+For a sequential schedule with $J$ queries, an achievable total time bound is
+\[
+ T_{\rm all}\le P_{\rm build}+JQ+T_{\rm other},
+\]
+where $T_{\rm other}$ accounts for interconnection, query generation, and any additional work. This is an upper bound, not a lower bound on an arbitrary solver. If $P_{\rm build},J,Q,T_{\rm other}$ have fixed polynomial exponents $p,j,q,o$, the total exponent is at most $\max\{p,j+q,o\}+o(1)$ (here the second $o(1)$ is an asymptotic error). A resident index costs at least $B$ bits of space; if it remains resident throughout $R$ charged steps, $\CM\ge BR$ in the bit-footprint convention. The general envelopes are $T\le\CM\le T\max\{1,S_{\rm peak}\}$. Peak quantities from different executions cannot be multiplied to assert a cumulative lower bound.
+
+\section{Constructive indexing and replay tradeoffs}
+\subsection{Sparse event indexing}
+\begin{theorem}[Sparse log upper bound]\label{thm:event}
+For a fixed local-update deterministic machine, an exact index of its first $H$ steps can be constructed in $\widetilde O(N+H)$ word operations, occupy $\widetilde O(N+H)$ bits, and answer an individual historical cell or control-field query in $O(\log(N+H))$ word operations.
+\end{theorem}
+\begin{proof}
+Simulate the machine once. Record the initial input, and at each step record the constant number of changed tape symbols, with their addresses and timestamps. Record control and head fields as needed, using $O(\log(N+H))$ bits per field. Pad a halted computation by its final configuration. Sort the records by address and time. The latest write to a given address no later than the query time is obtained by binary search; if none exists, the initial value is returned. The number of word records is $O(N+H)$, and comparison sorting takes $O((N+H)\log(N+H))$ word operations. Their bit size has the claimed bound. Each query is a predecessor search in the sorted log.
+\end{proof}
+This is a simple offline form of persistent indexing \cite{driscoll}. It improves the naive $O(HS_0)$ full snapshot budget when $S_0$ denotes the size of a configuration. It does not improve the cost of simulating the original run during construction. A bit-level sequential tape implementation has no free logarithmic-time random access to a distant index record; all stated lookup bounds use the specified word-RAM model.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\foreach \i in {0,...,7}{
+ \foreach \j in {0,...,3}{\draw[gray!40] (\i*.52,\j*.47) rectangle ++(.48,.42);}}
+\foreach \i/\j in {1/3,4/2,2/1,6/0}{\fill[blue!55] (\i*.52,\j*.47) rectangle ++(.48,.42);}
+\node at (1.9,2.2) {Cell addresses};
+\node[rotate=90] at (-.65,.9) {Time};
+\draw[->,thick] (4.2,.9)--(5.1,.9);
+\node[draw,rounded corners,align=center,text width=3.5cm] at (7,.9) {Sparse records\\ $(t,i,\mathrm{value})$\\ sort by $(i,t)$};
+\draw[->,thick] (8.9,.9)--(9.5,.9);
+\node[draw,rounded corners,align=center,text width=2.7cm] at (11,.9) {Predecessor\\ lookup};
+\end{tikzpicture}
+\caption{The event log records changes, not every cell of every configuration.}
+\end{figure}
+
+\subsection{Checkpoint storage}
+Consider the restricted model in which a query must start at a stored full configuration or the freely available initial state, then replay the original transitions forward. No algebraic fast-forwarding, sparse event lookup, or other shortcut is allowed. Count replay transitions; restoring a checkpoint may add cost.
+
+\begin{theorem}[Exact coverage inequality]\label{thm:checkpoint}
+If $K$ additional full checkpoints of $S_0$ bits are stored, and all time positions $0,\ldots,H$ are retrievable within $Q$ replay transitions, then
+\[
+ (K+1)(Q+1)\ge H+1,\qquad
+ \left(\frac{B}{S_0}+1\right)(Q+1)\ge H+1
+\]
+when $B=KS_0$. Conversely, equally spaced checkpoints achieve $Q\le \lceil(H+1)/(K+1)\rceil-1$ for $0\le K\le H$.
+\end{theorem}
+\begin{proof}
+Each stored starting state can reach at most $Q+1$ consecutive time positions with at most $Q$ forward transitions. There are $K+1$ starts including time zero. Covering the $H+1$ positions gives the first inequality. The second follows by substitution. For the converse partition the consecutive positions into $K+1$ intervals whose sizes differ by at most one, and store the first state of each interval after the first.
+\end{proof}
+For $H=N^d$, $S_0=N^s$, $B=N^b$, and $Q=N^q$, assume $0\le s\le d$, $s\le b\le d+s$, and fixed exponents. The replay restriction gives $b+q\ge d+s$ at the exponent scale. The storage/query minimax allocation is
+\[
+ \min \max\{b,q\}=\frac{d+s}{2},
+ \qquad b^*=q^*=\frac{d+s}{2}.
+\]
+The balanced value is feasible in the stated replay model up to rounding. If no checkpoints are stored, $Q$ is of order $H$. Neither expression accounts for building the checkpoints or copying full snapshots: construction by replay takes at least $H$ transitions and writing the full table can cost $B$ additional bit operations. With an explicitly materialized index that is kept resident across a query batch, the cumulative-memory charge also grows with its occupancy. Theorem~\ref{thm:checkpoint} cannot be transferred to arbitrary indexing, because Theorem~\ref{thm:event} is a counterexample to the required full-snapshot representation.
+
+\section{A tight information-transfer tradeoff}
+\subsection{Systematic prefix parity}
+Let $x=(x_1,\ldots,x_N)$ be an arbitrary binary string, and $y_t=\bigoplus_{i\le t}x_i$, with $y_0=0$. An arbitrary deterministic preprocessing map produces a $B$-bit index $a(x)$. Given $t$ and the entire index (free to read for this lower bound), a deterministic query procedure may adaptively inspect at most $q$ individual bits of $x$. The query must be correct for every input and every $t$. Independent invocations start from the same index and query input; any extra persistent state must be charged to the index. This deliberately generous model counts only original-input probes, not the time required to read or process the index.
+
+\begin{theorem}[Systematic indexing lower bound]\label{thm:parity}
+For exact prefix-parity indexing,
+\[
+ \boxed{(B+1)(q+1)\ge N/4.}
+\]
+There is an index with $B\le \lfloor N/(q+1)\rfloor$ for $0\le q\le N$, using at most $q$ original-input bit probes per query. Thus the product order is tight.
+\end{theorem}
+\begin{proof}
+First suppose $1\le q\le N/2$. Partition a prefix of the input into $K=\lfloor N/(2q)\rfloor$ disjoint blocks of length $2q$. Fix an arbitrary candidate index value $a$, without conditioning the input distribution on $a(x)=a$. Simulate the $K$ prefix queries at all block boundaries, using $a$ for every query. Their answers determine all block parities. Their joint adaptive decision tree reads at most $Kq$ input bits, so at most $\lfloor K/2\rfloor$ blocks can be fully read. At each leaf, under the uniform input distribution, the remaining unread bits are independent fair bits. At least $\lceil K/2\rceil$ blocks have an independent unknown parity. The probability that all the predicted block parities are correct, conditional on this leaf, is at most $2^{-\lceil K/2\rceil}$. Averaging over leaves gives the same bound for the fixed candidate index. Since every $x$ has a correct index, a union bound over the at most $2^B$ candidate values gives $B\ge K/2$. Hence $B+1\ge N/(4q)$, implying the displayed product bound. For $q=0$, the prefix answers determine all $N$ input bits, so $B\ge N$. For $q>N/2$, the displayed inequality is immediate.
+
+For the upper bound, store prefix parity at multiples of $q+1$. Answer a query by retrieving the preceding stored parity (or the public initial zero) and reading the at most $q$ bits after that boundary. This uses at most the claimed number of stored bits.
+\end{proof}
+The proof permits nonlinear preprocessing and adaptive probes. It is a special systematic data-structure bound, related to the study of redundancy and probing cost \cite{gal}. For $B=N^{b+o(1)}$ and $q=N^{v+o(1)}$ with nonnegative exponents, it implies $b+v\ge1$; the balanced point is $b=v=1/2$. This is not a bound on arbitrary word probes or on the cost of deciding a single output of an arbitrary SAT algorithm.
+
+\subsection{Cut rank and cumulative memory}
+\begin{lemma}[One-way cut]\label{lem:cut}
+Suppose a sender knows $x\in\bits^m$, a receiver must recover $F(x)$ exactly, and after a fixed boundary the receiver has no further access to $x$ except a message of at most $I$ fixed-length bits. If the range of $F$ has cardinality $2^r$, then $I\ge r$. For a linear map over $\mathbb F_2$, $r$ is its rank.
+\end{lemma}
+\begin{proof}
+Two inputs giving distinct required outputs cannot share the same message: the receiver's behavior would then be identical. Thus the $2^I$ possible messages must cover at least $2^r$ distinct outputs.
+\end{proof}
+For a variable-length message, a prefix-free convention or a length charge gives the analogous bound up to an additive constant. Side information and rereading may invalidate this cut. If the only channel is the resident memory at a cut, that memory must carry the relevant $r$ bits. In a single-bit local footprint-growth model starting with a constant charged footprint, reaching $r$ occupied cells costs $\Omega(r)$ transitions and $\Omega(r^2)$ cumulative memory on that execution, since the footprint must pass through all intermediate values. This inference is not available for a model with uncharged advice, bulk writes, or free external storage. Dynamic cell-probe partial-sums lower bounds \cite{patrascu} concern a different online problem and cannot be substituted for a static SAT lower bound.
+
+\subsection{Independent information cannot be multiplied by the clock}
+For fixed $M,H$, the complete deterministic history $\mathcal H$ is a function of $z$. If $Z$ is a random $N$-bit input, Shannon entropy satisfies
+\[
+ H_{\rm Sh}(\mathcal H\mid M,H)\le H_{\rm Sh}(Z)\le N.
+\]
+Consequently replacing $N$ by $H$ in Theorem~\ref{thm:parity} is invalid unless the computation has $H$ independently supplied input bits. Repeated access to the same input and deterministic generation of a long history cannot create independent Shannon information. The relevant missing notion is time-bounded accessibility, rather than the raw description length or entropy of a trace.
+
+\section{Uniform scalability and deterministic time hierarchy}
+Let the compact encoding length of a machine, input, and binary horizon be
+\[
+ L=|M|+N+\lceil\log_2(H+1)\rceil+O(\log(|M|+N+1)),
+\]
+using a self-delimiting encoding. We use standard multitape Turing time in this section. A RAM result is transferable only after charging the simulation costs in the relevant model.
+
+\begin{theorem}[Uniform charged indexing impossibility]\label{thm:charged}
+There is no fixed exact deterministic index builder and decoder which, on every compact input $(M,z,H)$, construct the index in time $L^{O(1)}$ and answer arbitrary historical-bit queries in time $L^{O(1)}$.
+\end{theorem}
+\begin{proof}
+By the deterministic time hierarchy, $\PP\subsetneq\EXP$ \cite{hierarchy}. Fix a machine $M_*$ deciding a language in $\EXP\setminus\PP$, with a padded time bound $H=2^{N^d}$ for a fixed integer $d$. The compact description has length polynomial in $N$, and can be produced in polynomial time without expanding $H$. Construct the proposed index and query the final acceptance bit of $M_*$. This would decide its language in polynomial time, a contradiction.
+\end{proof}
+A materialized index cannot have more bits than can be written in the charged construction time up to the fixed machine's write bandwidth. The theorem is about worst-case resources in the compact input length, not about a separate superpolynomial lower bound for each individual history.
+
+\begin{corollary}[No common polynomial exponent]\label{cor:fixed}
+There are no finite constants $p,q$ such that every fixed polynomial-time machine, including ones with arbitrarily large polynomial time exponents, admits a charged index with construction time $O(N^p)$ and final-bit decoding time $O(N^q)$ on all sufficiently large inputs. The builder and decoder may depend on the simulated machine.
+\end{corollary}
+\begin{proof}
+Let $a>\max\{p,q,1\}$. Deterministic time hierarchy supplies a language in $\DTIME(N^d)\setminus\DTIME(N^a)$ for some fixed integer $d>a$. For its fixed deciding machine, the hypothesized index procedure followed by a final-bit query decides this language in $\DTIME(N^a)$, a contradiction. Machine-dependent constants do not change this exponent inequality.
+\end{proof}
+This is an unconditional obstruction to \emph{uniform exponent scalability}. It does not assert that any fixed polynomial-time machine needs superpolynomial indexing space or time. For a fixed $d$, simulation and explicit storage remain polynomial, with an exponent depending on $d$.
+
+\section{Locally verifiable succinct histories}
+The central question is what happens if the index is supplied by an existential certificate, so its deterministic discovery cost need not be paid before verification. Define a locally verifiable history representation to be a string $a$ and a fixed deterministic decoder $D$ whose answers at all time/address positions encode a valid padded accepting history. It suffices to consider accepting inputs; for a rejecting input there must be no index passing all checks.
+
+For a fixed polynomial clock $H=N^d$, use a multitape history with symbol bits at each tape address, binary head coordinates for each tape, a finite-state field, and a final accept bit. A universal test index selects an initial condition, a transition check, a boundary condition, or the final accept condition. To check a selected transition, read the state and head fields (using $O(\log H)$ bit queries per coordinate), the symbols under the heads, and the symbol at the universally selected tape cell. Verify the state/head updates, the written symbol at the head, and preservation of any other selected cell. Check head ranges and alphabet/state encodings. Initial cells are compared with the original input or blank symbols, and the absorbing final state must accept. Out-of-range test indices are harmless. All fields have fixed finite or logarithmic width. If all tests pass, deterministic transition semantics force the decoded history to be the unique valid history, by induction on time. Conversely a correct accepting history passes every test.
+
+\begin{lemma}[Succinct verification]\label{lem:verify}
+Suppose that for every sufficiently large accepted input of a fixed deterministic $N^d$-time machine there exists an index of at most $N^{b+o(1)}$ bits, with a fixed decoder that runs in $N^{q+o(1)}$ time in the standard multitape model. Assume the decoder has access to the input and certificate on charged tapes; all copying, scanning and address work are charged. Then the language has an exact two-block description
+\[
+ z\in L(M)\iff \exists a\;\forall j\; V(M,z,a,j)=1
+\]
+with total deterministic branch time, including certificate handling, at most $N^{u+o(1)}$, where $u=\max\{1,b,q\}$. The finite number of exceptional input lengths can be hardwired into the deciding machine.
+\end{lemma}
+\begin{proof}
+Guess the index, padded to a fixed time-constructible polynomial ceiling; any unused length is encoded and checked. Universally choose the $O(\log H)$-bit local test index. Perform the checks just described using a polylogarithmic number of decoder calls. Input and certificate handling costs at most $N^{1+o(1)}+N^{b+o(1)}$ in addition to these calls. Use a clocked decoder on every candidate certificate, rejecting an invalid or timed-out response. Completeness follows from the assumed representation of accepting histories; soundness follows from uniqueness of deterministic transitions. For real exponents or nonconstructible $o(1)$ envelopes, choose an arbitrarily small fixed positive slack and use an explicit polynomial ceiling. All subsequent strict exponent gaps absorb that slack.
+\end{proof}
+An index is not necessarily a circuit. If it is a Boolean circuit of size $N^b$ over the time and location bits, a suitable random-access circuit evaluator takes $N^{b+o(1)}$ time; this time bound cannot simply be assumed for sequential tapes. One may use a model-compatible evaluator with its actual exponent, or construct a local error circuit of size $N^{\max(1,b)+o(1)}$ and apply the SAT reduction in a model with a quasilinear construction. In the general statement above the decoder time is independently charged.
+
+\section{Conditional index-or-computation lower bound}
+\subsection{A uniform slowdown parameter}
+\begin{lemma}[Uniform nondeterminism elimination]\label{lem:slow}
+If $\PP=\NP$, there exists a fixed $\gamma\ge1$, independent of the language and of $a\ge1$, such that
+\[
+ \NTIME(N^a)\subseteq\DTIME(N^{\gamma a+o(1)}).
+\]
+The analogous inclusion holds for complements. Here $\gamma$ is an effective slowdown exponent in a fixed standard multitape machine model.
+\end{lemma}
+\begin{proof}
+Use the NP language of bounded nondeterministic acceptance on input $(M,z,1^t)$, with a unary time bound. A fixed universal verifier simulates the described machine with at most polynomial overhead in the complete encoding. Under $\PP=\NP$, this fixed language has a deterministic polynomial-time algorithm, with some exponent $\gamma$. For any fixed $M$ using time $N^a$, form its bounded-acceptance instance with unary clock of size $O(N^{a+o(1)})$. Constructing the clock and encoding the input costs $N^{a+o(1)}$ for a fixed explicit polynomial ceiling; small fixed slack can replace a general real exponent. The decision algorithm then uses the stated time. Deterministic complementation has no exponent cost.
+\end{proof}
+When the SAT solver runs in $N^c$ time and the chosen model supports quasilinear-time reductions from bounded nondeterministic computations to SAT \cite{cook}, the slowdown exponent may be taken as $c$ up to arbitrarily small slack. Without model-matched reduction and encoding bounds, $\gamma$ must not be identified numerically with a RAM SAT exponent. The unary-clock proof suffices for the qualitative conclusion without that identification.
+
+\begin{theorem}[Quantitative verified-index barrier]\label{thm:conditional}
+Assume $\PP=\NP$, and fix a slowdown exponent $\gamma$ as in Lemma~\ref{lem:slow}. For every fixed integer $d>1$ there exists a deterministic $N^d$-time language and a fixed deciding machine for which any representation satisfying Lemma~\ref{lem:verify} must obey
+\[
+ \boxed{\gamma^2\max\{1,b,q\}\ge d.}
+\]
+In particular, if $d>\gamma^2$, then $\max\{b,q\}\ge d/\gamma^2$.
+\end{theorem}
+\begin{proof}
+Choose a hierarchy-hard language in $\DTIME(N^d)$ that is not in $\DTIME(N^d/\log^2N)$, using the deterministic time hierarchy and a time-constructible clock (or a standard equivalent rounded clock). The language is therefore not in $\DTIME(N^{d-\delta})$ for any fixed $\delta>0$. For its fixed machine, Lemma~\ref{lem:verify} gives an $\exists a\forall j$ verification with exponent $u=\max\{1,b,q\}$. For a given candidate $a$, failure of the universal test is a nondeterministic computation in time $N^{u+o(1)}$ on the complete input, including the index. By Lemma~\ref{lem:slow} and padding to that time scale, the failure predicate and its complement can be decided deterministically within $N^{\gamma u+o(1)}$. Guessing $a$ and performing that check gives a nondeterministic decider for the original input. A second application of Lemma~\ref{lem:slow} produces a deterministic decider in time $N^{\gamma^2u+o(1)}$. If $\gamma^2u<d$, choose fixed slack smaller than the strict gap. This contradicts the hierarchy-hardness of the language.
+\end{proof}
+The conclusion is about uniform ceilings across sufficiently large accepting inputs of the selected fixed machine. If the ceilings are below the threshold, at least infinitely many accepting inputs fail the representation guarantee for the chosen decoder. It is not a pointwise lower bound on every accepted history or every input length. It permits arbitrary index contents and does not require efficient deterministic index construction.
+
+\begin{conjecture}[Uniform subpower time indexing, USTI]\label{conj:usti}
+For each fixed $\epsilon>0$ there exists a finite $K_\epsilon$, independent of $d$ and of the simulated machine, such that every fixed polynomial-time deterministic machine of horizon $H=N^d$ admits exact, locally verifiable accepting-history indexes with
+\[
+ B,Q\le N^{K_\epsilon}H^\epsilon
+\]
+up to subpolynomial factors, in the model of Lemma~\ref{lem:verify}. The uniform decoder may depend on the machine and on $\epsilon$, but its exponent must satisfy the same bound.
+\end{conjecture}
+\begin{corollary}[Conditional separation]\label{cor:sep}
+USTI implies $\PP\ne\NP$.
+\end{corollary}
+\begin{proof}
+Assume $\PP=\NP$ and choose $\epsilon=1/(2\gamma^2)$. Then $u\le\max\{1,K_\epsilon+\epsilon d\}$. Choose an integer $d>2\gamma^2\max\{1,K_\epsilon\}$. Now
+\[
+ \gamma^2 u\le\max\{\gamma^2,\gamma^2 K_\epsilon+d/2\}<d,
+\]
+contradicting Theorem~\ref{thm:conditional}.
+\end{proof}
+The hypothesis is strong: it asks for arbitrarily small powers of the original horizon with a uniform additive input exponent. It does not follow from the existence of a short program describing the history. It is not the same as indexing all fixed polynomial runs with some machine-dependent polynomial resource envelope.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,node distance=5mm,font=\small,
+ stage/.style={draw,rounded corners,align=center,text width=10cm,minimum height=9mm,inner sep=4pt}]
+\node[stage] (a) {Hierarchy-hard deterministic run: $H=N^d$};
+\node[stage,below=of a,draw=orange!80!black] (b) {Hypothesis USTI: $B,Q\le N^{K_\epsilon+\epsilon d}$};
+\node[stage,below=of b] (c) {Locally verify: $\exists a\,\forall j$ in exponent $u=\max(1,b,q)$};
+\node[stage,below=of c] (e) {Assume $\PP=\NP$: two slowdowns, exponent at most $\gamma^2 u$};
+\node[stage,below=of e,draw=red!65!black] (f) {Choose $d>2\gamma^2\max(1,K_\epsilon)$: hierarchy contradiction};
+\foreach \x/\y in {a/b,b/c,c/e,e/f}{\draw[->,thick] (\x)--(\y);}
+\end{tikzpicture}
+\caption{The conditional closing chain. The unproved premise is the uniform subpower representation bound, not the final algebraic inequality.}
+\end{figure}
+
+\section{Connection with spectral amplification}
+The subpolynomial-space alternation-trading threshold
+\[
+ \lambda=2\cos(\pi/7)
+\]
+is the largest eigenvalue of the symmetric tridiagonal matrix $M_1$ below. Buss and Williams prove an optimality limitation for their specific inference rules \cite{bw}. An algebraic weighting gives
+\[
+ M_\eta=\begin{pmatrix}1&\sqrt\eta&0\\\sqrt\eta&0&\sqrt\eta\\0&\sqrt\eta&0\end{pmatrix},
+ \qquad
+ \det(cI-M_\eta)=c^3-c^2-2\eta c+\eta.
+\]
+Its largest eigenvalue satisfies $\rho(M_\eta)=\sqrt{2\eta}+O(1)$ as $\eta\to\infty$, by comparing the matrix with the weighted path matrix and using the operator norm of the diagonal perturbation. The characteristic-polynomial identity is exact. It does not imply an enhanced computational speedup or validate a generalization of the Buss--Williams proof rules. In particular, the proposed universal rule which replaces a deterministic $N^d$-time computation by a certificate of length $N^x$ and a branch cost $N^{d-\eta x}$ is false for $\eta>1$.
+
+\begin{proposition}[Parity obstruction to the universal speedup]\label{prop:spectral}
+Suppose odd parity on $N$ explicit input bits is represented exactly by $\exists w\in\bits^B\,\forall j\,D(x,w,j)$, with at most $V\ge1$ original-input bit probes on each deterministic branch. Then $(B+1)V\ge N$. The tradeoff is tight up to rounding.
+\end{proposition}
+\begin{proof}
+For a fixed $w$, express the complement of each rejecting decision-tree leaf as a clause of width at most $V$. Conjoin all such clauses over all universal branches. The accepted region is a width-$V$ CNF whose satisfying assignments, if any, have odd parity and are therefore isolated. The satisfiability coding lemma \cite{ppz} bounds their number by $2^{N-N/V}$. Covering the $2^{N-1}$ odd-parity inputs with $2^B$ such regions requires $2^{N-1}\le2^B2^{N-N/V}$, as claimed. For tightness, guess the parities of all but one of a partition into $B+1$ blocks and universally verify one block; the final parity is inferred from the required overall parity.
+\end{proof}
+Ordinary parity is computable in nearly linear time and logarithmic space. Substituting $B=N^{x+o(1)}$ and $V=N^{1-\eta x+o(1)}$, with fixed $0<x<1/\eta$, would violate Proposition~\ref{prop:spectral} for every $\eta>1$. This is an explicit-input counterexample, not merely a relativized obstruction. A proposed rule with an input-length floor, $d\mapsto\max(1,d-\eta x)$, survives this particular counterexample but is not proved. USTI replaces that false universal rule with a different, sufficiently strong hypothesis whose exact computational content is stated in Conjecture~\ref{conj:usti}.
+
+\section{Established forbidden regions and resource audit}
+For a completed ordinary random-access SAT algorithm of encoded input length $N$, write its time and space bounds as $N^{c+o(1)}$ and $N^{s+o(1)}$. Established results include the sufficient exclusion line of Fortnow--van Melkebeek \cite{fvm},
+\[
+ s<\beta(c):=\tfrac12\bigl((c+2)/c^2-c\bigr),\qquad
+ 1\le c<(1+\sqrt5)/2,
+\]
+and the stronger published FLMV and Williams bounds \cite{flmv,williams,bw}. In particular the Williams product necessary condition is $c+s\ge 2\cos(\pi/7)$, not merely $c+s\ge(1+\sqrt5)/2$; the former is reported in the overview of \cite{bw}. At subpolynomial space all fixed $c<\lambda$ are excluded. Representative published positive-space points are $(s,c)=(0.1,1.69618),(0.5,1.34070),(0.9,1.06011),(0.99,1.00583)$, in the authors' exponent conventions. These points are computer-assisted bounds in a proof system, not measurements of an optimal solver. The earlier local endpoint slope estimates are not needed for any theorem here.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{.25\linewidth}p{.31\linewidth}p{.36\linewidth}@{}}
+\toprule
+Resource mechanism & Necessary condition or exclusion & Scope and escape route\\
+\midrule
+Full checkpoints & $(K+1)(Q+1)\ge H+1$ & Forward replay only; sparse logs bypass.\\
+Systematic prefix parity & $(B+1)(q+1)\ge N/4$ & Exact bit probes with retained index; only $N$ independent bits.\\
+One-way cut & $I\ge r$ & Required output range $2^r$ and no source reread.\\
+Cumulative memory & $T\le\CM\le T\max(1,S)$; $\CM\ge BR$ when resident & Fixed footprint convention; local-growth bound only in local-write model.\\
+FLMV/Williams & $\beta(c)$ and published exclusion points; $c+s\ge\lambda$ & Completed SAT solver, ordinary matched random-access model.\\
+Time hierarchy & No universally fixed construction/query exponent & Arbitrary deterministic computations, not one SAT solver.\\
+Verified indexing & $\gamma^2\max(1,b,q)\ge d$ & Conditional on $\PP=\NP$, hierarchy-hard machine and local verification.\\
+Circuit size & Charge the actual gate and encoding cost & No known unrestricted superpolynomial SAT circuit lower bound.\\
+\bottomrule
+\end{tabular}
+\caption{Model-matched ledger. Conditions apply to their own specified realization; they cannot be combined without a transfer theorem.}
+\end{table}
+
+For comparison with the earlier recursive compiler research, consider the hypothetical exponent recurrence
+\[
+ c_{j+1}=\max\{1.1,p,0.6+g+c_j/2\},\quad
+ s_{j+1}=\max\{0.5,b,s_{\rm build},s_{\rm decode},s_j/2\},
+\]
+where $p,b$ charge index construction and size and $g$ is extra access overhead. Assume that the displayed bounds hold at every iteration with fixed parameters and a uniform, semantics-preserving compiler, including all original input encoding and inter-stage costs. The limiting upper ceilings are
+\[
+ c_*=\max\{1.1,p,1.2+2g\},\qquad
+ s_*=\max\{0.5,b,s_{\rm build},s_{\rm decode}\}.
+\]
+At $(1.2,0.5)$, $\beta(1.2)=23/45$ and the explicit Fortnow--van Melkebeek margin is $1/90$. The stronger Williams product condition gives a margin $\lambda-1.7\approx0.10194$. A strictly interior limiting point would imply entry after finitely many fixed iterations, without requiring an infinite computation. Neither recurrence is an established universal compiler, however. In particular a conventional explicit event log of a long run incurs construction and storage charges that may prevent the proposed contraction. No forbidden-region entry for every hypothetical SAT solver follows from this algebra.
+
+The square-root-space simulation of Williams \cite{square} proves a space upper bound $O(\sqrt{H\log H})$ for multitape time $H$. It does not provide the random-access time bound in USTI. A space-efficient replay may have substantial time overhead. Likewise, a short circuit for the transition map need not give a short circuit for its exponentially many iterates.
+
+\section{Why the transfer to SAT remains open}
+Let $F$ have $n$ variables and encoded length $N$. The $t$-th assignment in exhaustive lexicographic search has the binary representation of $t$. Even an exponential horizon does not require a large index for this portion of the history. For the cumulative acceptance bit,
+\[
+ G_F(t)=\bigvee_{i=0}^t F(\operatorname{bin}_n(i)),
+ \qquad
+ G_F(t)=1 \iff \exists x\, [F(x)=1\wedge x\le t].
+\]
+The right side is SAT with a binary comparator of size polynomial in $N+n$. Its Tseitin encoding is polynomial in the original input size. If $\PP=\NP$, a fixed polynomial-time algorithm can therefore evaluate this historical bit for every binary-encoded $t$, without an exponential table. This is a concrete counterexample to deriving a superpolynomial SAT index lower bound solely from the $2^n$ search horizon.
+
+The universal time-indexing problem in Theorem~\ref{thm:charged} is not a polynomial-size reduction to SAT: a binary horizon can describe an exponentially long run. Ordinary Cook--Levin encodings are polynomial in the running time, not its logarithm. Replacing the explicit input length by the clock length without paying the full reduction cost changes the problem. Similarly, a lower bound for the whole computation history is not automatically a lower bound on its final one-bit decision, since a different algorithm may compute that bit without materializing the original history.
+
+\begin{definition}[Time-bounded accessible description]
+For a fixed uniform decoder $D$ and a given computation history $G_z$, let
+\[
+ K_{D,Q}(G_z\mid z)=\min_a\{|a|:\ D(z,a,t,i)=G_z(t,i)
+ \text{ within time }Q\ \text{for all valid }(t,i)\},
+\]
+with value $\infty$ if no such index exists. The original input is available, and its access is charged. For a charged construction problem, add the time required to obtain $a$.
+\end{definition}
+This quantity separates short descriptions from efficient local access. An arbitrary decoder must be fixed across input lengths or have its description charged. Theorem~\ref{thm:conditional} bounds simultaneous exponent ceilings for this quantity and decoding cost on certain hierarchy-hard computations under collapse. It does not establish a lower bound of that kind for every SAT decision algorithm.
+
+\section{Research targets and status}
+The strongest unconditional conclusions are Theorems~\ref{thm:event}, \ref{thm:checkpoint}, \ref{thm:parity}, and \ref{thm:charged}, with Proposition~\ref{prop:spectral} ruling out the original universal enhanced speedup. Theorem~\ref{thm:conditional} supplies a divergent conditional frontier $d/\gamma^2$ without imposing subpolynomial space on the indexed machine. Corollary~\ref{cor:sep} reduces a possible separation to a specific uniform subpower indexing upper bound. This upper bound is not proved.
+
+A useful intermediate target is to characterize explicit nonlinear transition families that have time-efficient indexed histories. Linear transitions $x_{t+1}=Ax_t$ over a fixed finite field admit a circuit based on hardwired powers $A^{2^j}$ and binary exponentiation, with $O(S_0^2\log H)$ field-operation gates for an $S_0$-dimensional state; circuit encoding and evaluation costs must still be charged. The challenge is transferring this property to sufficiently hard arbitrary computations, not to easily simulated subclasses alone.
+
+A second target is a SAT-specific mandatory-recovery theorem: every correct solver would have to implement a sufficiently costly indexing or information-transfer task at the original encoded input scale. Such a theorem would have to survive arbitrary preprocessing, rereading, alternate representations, and solver redesign. Neither the information product nor the time hierarchy supplies that transfer. The locality of a history verifier is an ordinary non-oracle construction, but no general proof of nonrelativization or nonalgebrization of the proposed separation is established. No ETH or SETH assumption is used.
+
+\paragraph{Status.} $\PP$ versus $\NP$ remains open. These results specify model-dependent lower bounds, a proved obstruction to universal charged indexing, and an explicitly conditional separation route. The manuscript is a research draft, not an independently refereed or formally verified proof of separation.
+
+\IfFileExists{latex/time_indexing_scalability_2026-12-10.bib}
+{\bibliographystyle{plain}\bibliography{latex/time_indexing_scalability_2026-12-10}}
+{\bibliographystyle{plain}\bibliography{time_indexing_scalability_2026-12-10}}
+\end{document}
