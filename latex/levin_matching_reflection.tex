@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{contract}[theorem]{Open contract}
+\newcommand{\Pclass}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\FP}{\mathsf{FP}}
+\newcommand{\Kt}{\mathsf{Kt}}
+\newcommand{\bits}{\{0,1\}}
+\title{Levin-Bounded Canonical Matching, Algebraic Witnesses,\\ and Streaming Hardness Magnification}
+\author{Research memorandum: P versus NP program}
+\date{December 9, 2026 (Pacific Time)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We combine odd-cardinality matching, canonical circuit minimization, Levin avoidance, algebraic computation histories, Barrington words, and bounded reflection. We prove an exact matching formulation of streaming search-MCSP, a conditional canonical synthesis bound, and an ordinary-circuit-to-compressed-group-word construction. We isolate a weaker separation contract using short certificates of nonattainment rather than canonical hard functions. A universal succinct-history admission theorem would contradict the deterministic time hierarchy under collapse. The existing hardness-magnification theorem gives a second, independent route. Neither required new lower bound nor restricted certificate-admission theorem is established. P versus NP remains open.
+\end{abstract}
+\tableofcontents
+\section{Model and odd-cardinality matching}
+All circuits use a fixed finite Boolean basis of fan-in at most two, with constants and free input/output wires. Gate count is distinguished from encoded length, which includes arities, wiring, and outputs. Let $R$ describe a polynomial-time test of edges and membership in two sets $A,B$ of polynomial-length labels. A matching circuit $H:B\to A\cup\{\bot\}$ must respect edges and be injective on matched inputs. We use a promise of a unique admissible partner for every $b$, with distinct partners for distinct $b$. Assume $|A|=|B|+1$. Then the unique saturating function has deficit $d=1$; a nonsaturating matching has $d\ge3$, since $d=|A|+|B|-2m(H)$, where $m(H)$ is the number of matched inputs. No claim that odd cardinality itself creates computational hardness is made.
+
+\begin{theorem}[Canonical synthesis under collapse]\label{thm:synth}
+If $\Pclass=\NP$, there is a uniform polynomial-time algorithm producing the minimum-gate saturating matching circuit, with ties broken by a fixed encoding order, on the unique-partner promise. Its time is polynomial in the explicit relation description including label widths.
+\end{theorem}
+\begin{proof}
+For a supplied $b$, recover the unique partner bit by bit by asking whether an admissible partner extends the current prefix. The predicate is NP, and hence polynomial-time under the assumption. Hardwiring the relation into a Boolean simulation of this uniform algorithm yields a circuit of size polynomial in the relation length, including a polynomial bound $s_0$ on its encoding. Validity and saturation of a proposed circuit have a universal polynomial-time test (including a pairwise injectivity check). Existence of a valid circuit at a given unary gate bound, with a specified description prefix, is therefore in $\Sigma_2^P$. Under collapse, binary search for the gate bound followed by prefix search over a fixed padded encoding finds the canonical circuit in polynomial time. Padding is used only for search, not for the gate objective.
+\end{proof}
+For fixed polynomial bounds, $\Sigma_2^P$ suffices for circuit existence, $\mathrm{FP}^{\Sigma_2^P}$ for synthesis, and $\Pi_2^P$ for absence of smaller circuits. Searching for a bounded relation defeating every bounded matching circuit uses $\Sigma_3^P$ when the unique-partner promise is included (totality is $\forall b\exists a$); witness extraction uses $\mathrm{FP}^{\Sigma_3^P}$. A $\Delta_4^P$ decision oracle is thus sufficient; $\Delta_6^P$ does not remove polynomial witness bounds. General maximum matching of succinct graphs is not assumed to have the same upper bound.
+
+\section{Conditional Levin cost and avoidance}
+Fix an ordinary universal machine $U$ with standard polynomial simulation overhead. For input $z$ define
+\[
+\Kt(y\mid z)=\min_{p:U(p,z)=y}\bigl(|p|+\lceil\log_2\max(1,T_U(p,z))\rceil\bigr).
+\]
+The program includes any nonuniform advice. Let $w=(z,1^h)$, and define $E_h(w)$ as the set of outputs of length $h+2$ attained at cost at most $h$.
+\begin{lemma}[Annihilator]\label{lem:ann}
+$|E_h(w)|<2^{h+1}$. A missing output exists and is constructible in $2^{O(h)}\operatorname{poly}(|w|)$ time. Every missing output has conditional Levin cost greater than $h$.
+\end{lemma}
+\begin{proof}
+There are $2^j$ programs of length $j$, each with clock $2^{h-j}$. Summing over $0\le j\le h$ gives fewer than $2^{h+1}$ programs and at most $(h+1)2^h$ simulated steps. Enumerate their bounded executions and choose a missing string, charging polynomial simulation, storage and search overhead. There are $2^{h+2}$ candidates. The definition proves the hardness, including when the threshold is part of the conditioning input.
+\end{proof}
+By Theorem~\ref{thm:synth}, the canonical matching description has $\Kt(H^*(R)\mid R)=O(\log|R|)$ under collapse. This is a synthesis bound, not a bound for printing the exponential truth table. Conditioning on an acquired relation is not interchangeable with conditioning on $w$.
+
+\begin{theorem}[Charged compiler separation contract]\label{thm:compiler}
+Suppose a fixed uniform construction on $w$ produces a promised relation $R_w$, from whose canonical matching description a fixed decoder recovers any missing output of Lemma~\ref{lem:ann}. Suppose, on an unbounded sequence of $h$ with $|w|=\operatorname{poly}(h)$, the construction time, encoded relation size and decoding time are all $2^{o(h)}$. Then $\Pclass\ne\NP$.
+\end{theorem}
+\begin{proof}
+Under collapse the synthesis time is polynomial in $|R_w|$, hence $2^{o(h)}$. The composite fixed program, including all acquisition and decoding, has cost $o(h)$, contradicting Lemma~\ref{lem:ann}. The universal simulation overhead remains subexponential.
+\end{proof}
+More generally, if charged acquisition, synthesis and decoding have base-two time exponents $\beta h$, $k\gamma h$, $\delta h$ (including simulation overhead), a strict sufficient crossing is $\max(\beta,k\gamma,\delta)<1$, with fixed description overhead. The exact finite condition is $|p|+\lceil\log_2 T_U\rceil\le h$. A physical deadline $Q_u$ does not imply this condition; it is a separate clock, not an asymptotic complexity guarantee.
+
+\section{Weaken the witness requirement: nonattainment}
+We do not need the lexicographically first annihilator, nor an optimal circuit computing a canonical hard truth table. It suffices to recover \emph{any} certified missing output. Write $\mathrm{Hit}(w,p,y)$ for the assertion that $|p|\le h$ and $U(p,w)$ outputs $y$ within $2^{h-|p|}$ steps.
+\begin{contract}[Restricted nonhit admission]\label{con:nonhit}
+There are fixed polynomial bounds and a polynomial-time verifier $V(w,p,y,c)$ such that every accepted certificate implies $\neg\mathrm{Hit}(w,p,y)$. For every $w=(z,1^h)$ in a uniformly constructible family with $|w|=\operatorname{poly}(h)$ and unbounded $h$, at least one missing $y\in\bits^{h+2}$ has an admitted certificate for every $p$ of length at most $h$.
+\end{contract}
+\begin{theorem}
+Contract~\ref{con:nonhit} implies $\Pclass\ne\NP$. It is enough that the certificates be locally checked by any fixed PH predicate with polynomially bounded objects.
+\end{theorem}
+\begin{proof}
+The predicate $\exists y\,\forall p\,\exists c\ V(w,p,y,c)$, with bounded lengths and a specified prefix of $y$, is in fixed PH. Under collapse, use prefix search to recover an admitted $y$ in polynomial time in $|w|$. Soundness implies it is missing. Its Levin cost is $O(\log h)$, a contradiction. A fixed PH verifier merely adds a fixed number of blocks. No simultaneous circuit for the witnesses $c$ is required.
+\end{proof}
+This is a weaker admission target than a complete history circuit or full characterization of all missing outputs: only one output needs complete nonhit coverage. For any fixed $c>0$, programs with $h-|p|\le c\log_2 h$ can be handled by direct bounded simulation inside the verifier, without certificates; only the remaining long-clock programs need an admission mechanism. Thus the universal quantifier does not itself require exponential total verification time after collapse. A truthful NO remains possible if coverage fails. We have not proved the contract. Bounded clocks in binary cannot be silently treated as polynomial clocks. Brandt's MKtP lower bounds~\cite{brandt} are fixed-exponent results in specified models, not this conditional superlogarithmic bound.
+
+\section{Algebraic histories and a barrier to universal admission}
+Use a fixed ordinary deterministic machine simulated by a local cellular tableau with polynomial overhead. For a binary time bound $T$, index cells by time and position using $O(\log T+\log |z|)$ bits. A Boolean circuit $W(i,j)$ specifies the constant-size symbol at time $i$ and position $j$. A local transition predicate checks the next symbol from a constant-radius neighborhood. Initial, boundary and absorbing halting conditions are checked separately. For a fixed machine, $\exists W\forall i,j\,\mathrm{Local}(W,i,j,z,T)$ is in $\Sigma_2^P$ when the description bound for $W$ is polynomial in the short input. Include a designated output cell and a padded computation so that the final test is local. The accepting tableau is uniquely determined by initial data and transitions.
+
+\begin{theorem}[Universal admission barrier]
+If all accepting exponential-time computations of a fixed EXPTIME-complete decider admit polynomial-size random-access tableau circuits, then $\mathrm{EXP}\subseteq\Sigma_2^P$. In particular, universal admission and $\Pclass=\NP$ cannot both hold.
+\end{theorem}
+\begin{proof}
+Choose an EXPTIME-complete language with fixed deterministic time bound $2^{q(n)}$. The tableau indices have polynomial length. Guess the promised polynomial-size circuit and universally check the local constraints and final acceptance. Induction from the initial row proves soundness; admission proves completeness. Hence the language is in $\Sigma_2^P$. Under collapse this gives $\mathrm{EXP}=\Pclass$, contrary to the deterministic time hierarchy.
+\end{proof}
+This barrier does not establish admission for the restricted Levin nonhit task. It rules out a generic collapse-based promise of compact histories for arbitrary binary clocks. Arithmetize each Boolean local check over a finite field, using $a\land b=ab$ and $\neg a=1-a$ on Boolean inputs. A polynomial identity on the Boolean cube can be verified by a universal Boolean test; formal polynomial identity testing is a different problem (Boolean-ideal corrections may be required). Summing squares over a finite field is not a sound general zero-test because of cancellation. A sum of squares over the integers is sound but still has exponentially many terms if written explicitly. Algebraic syntax does not itself supply a compact $W$ or a short certificate of nonhit.
+
+\section{Barrington words with straight-line sharing}
+Barrington's theorem~\cite{barrington} gives width-five permutation branching programs of length at most $4^{O(d)}$ for depth-$d$ bounded-fan-in Boolean computations. Explicit length can be exponential in depth. There is, however, a useful sharing refinement.
+\begin{proposition}[Grammar-compressed Boolean circuits]\label{prop:grammar}
+For every explicit $s$-gate Boolean circuit, one can construct in polynomial time a straight-line grammar with $O(s+n)$ productions over input-dependent permutation letters in $A_5$, whose expanded word evaluates to the identity when the circuit is false and a fixed 5-cycle when it is true. Its group product at a given input is evaluable in $O(s+n)$ group operations.
+\end{proposition}
+\begin{proof}
+Use the standard Barrington commutator gadget: there are 5-cycles $a,b$ whose commutator is a 5-cycle; in $S_5$ all 5-cycles are conjugate. Maintain one grammar variable per gate for a word with output identity or a chosen 5-cycle, and one for its inverse. Conjugations by constant permutations convert the chosen cycle to $a$ or $b$ and the commutator back to the chosen cycle. For AND, form the commutator of the two conjugated child words. For NOT, multiply the inverse child word by the chosen constant cycle; for OR use De Morgan. A leaf is an input-controlled letter. Inverses of concatenations reverse and invert the factors, costing only a constant number of extra rules per gadget. Conjugation constants may lie in $S_5$; the words can equivalently be over $S_5$ with products in $A_5$, or the conjugation can be pushed into a constant-size family of grammar variants indexed by $S_5$ to keep letters in $A_5$. Shared child variables are reused rather than expanded. Evaluate each grammar production once in topological order in the fixed group. This proves both bounds.
+\end{proof}
+The refinement removes explicit word expansion for an already supplied circuit DAG. It is not a simulation of arbitrary exponential-time computations by polynomial-size grammars. For a succinct circuit of $S$ gates the direct construction has $O(S)$ rules, not $O(\log S)$. A compact grammar for its computation is a separate admission theorem. Compressed group evaluation charges construction as well as evaluation; it cannot provide a free Levin-hard answer.
+
+\section{Bounded reflection and UNSAT}
+A sound polynomial-time UNSAT verifier $V$ accepts only unsatisfiable circuits. If a circuit $C_\ell$ satisfies
+\[
+\mathrm{SAT}(C_\ell)\iff\exists\pi\ (|\pi|\le\ell\land V(C_\ell,\pi)),
+\]
+then soundness forces $C_\ell$ to be UNSAT with no proof of length at most $\ell$. This conditional fixed-point statement is elementary. The difficult part is constructing it at size $o(\ell^{1/k})$ for an arbitrary fixed polynomial proof bound $O(n^k)$. Standard explicit Cook-style encodings charge the proof bits and their verification. Merely writing $\ell$ in binary does not compress them. Cook--Reckhow~\cite{cook} relates polynomially bounded propositional proof systems to $\NP=\mathrm{coNP}$, not short proofs in every prescribed system. Iterated lower-bound formulas~\cite{st} provide a genuine diagonalization framework: their IPS result connects proof lower bounds to the algebraic VP versus VNP problem, and their resolution lower bounds are system-specific. Neither yields the general succinct fixed-point lemma here. For the Levin route, reflection can be used as a candidate nonhit certificate only if its soundness and polynomial-size coverage are independently established for Contract~\ref{con:nonhit}.
+
+\section{Exact streaming matching transfer}
+The second route uses an established magnification theorem rather than assuming an unrestricted circuit lower bound. McKay, Murray and Williams~\cite{mmw}, Theorems 1.2--1.3, give one-pass search-MCSP algorithms with small PH oracle queries; under $\Pclass=\NP$ the space and update time are polynomial in the target circuit size $s(n)\ge n$. The input is an explicit stream of $N=2^n$ truth-table bits, not a succinct verifier. The following gadget preserves that input model exactly.
+\begin{theorem}[Matching formulation of search-MCSP]\label{thm:stream}
+For a truth table $f:\bits^n\to\bits$, let $B=\bits^n\times\bits$ and $A=\{(x,b,f(x)):x\in\bits^n,b\in\bits\}\cup\{\star\}$. The only edges connect $(x,b)$ to $(x,b,f(x))$. With free wires and gate count, the minimum saturating matching size equals $\operatorname{CC}(f)$ exactly. The input is the truth-table stream, given in index order; the output is a matching circuit or NO at threshold $s$.
+\end{theorem}
+\begin{proof}
+The unique matching is $H(x,b)=(x,b,f(x))$, so an $s$-gate circuit for $f$ yields an $s$-gate circuit for $H$ by adding free wires. Conversely restrict $b=0$ and retain only the last output of $H$; constants and deleting unused gates do not increase size. The star remains unmatched and all other vertices are matched. The two transformations use only polynomial work in the circuit description and do not require rereading the truth-table stream. Thus the YES/NO threshold and the search outputs are preserved. This is an explicit-stream representation, not a claim that the edge circuit of a hard $f$ is small.
+\end{proof}
+\begin{theorem}[Magnified matching lower-bound target]
+Fix a time-constructible threshold $s(n)=n^2$ (round up for small $n$). If no deterministic one-pass algorithm for the task in Theorem~\ref{thm:stream} has both $\operatorname{poly}(s)$ workspace and $\operatorname{poly}(s)$ worst-case update time, then $\Pclass\ne\NP$. In particular, ruling out $O(N^{1.01})$ total time in a length-informed sequential streaming model supporting the published algorithm and its paid oracle simulation would suffice.
+\end{theorem}
+\begin{proof}
+Theorem 1.3 of~\cite{mmw} with an empty oracle gives the contrapositive. Under collapse, the per-update simulation and output conversion cost are polynomial in $n$, yielding total $N\operatorname{poly}(n)=O(N^{1.01})$. The model must allow the corresponding ordinary polynomial-time workspace computation and charged preprocessing/finalization. No fixed per-update exponent is assumed.
+\end{proof}
+\begin{proposition}[Why a space-only attack fails]
+There is an unconditional one-pass algorithm using polynomial space in $s+n$ for the same task, with possibly exponential update time.
+\end{proposition}
+\begin{proof}
+Maintain a circuit of at most $s$ gates consistent with the observed prefix, or a permanent NO flag. On receiving the next bit, enumerate all candidate circuits and test consistency with the old prefix by evaluating the stored circuit at every previous index. Test the new bit separately. If no candidate exists, no extension can be accepted. Otherwise retain a surviving candidate. Indices, circuits and evaluations need only polynomial space. The prefix is represented exactly by the retained circuit on the observed indices. Time can be exponential and is charged.
+\end{proof}
+The necessary lower bound is simultaneous time and space (or a compatible total-time lower bound); the number of changed associations, parity, and ordinary communication counting alone do not supply it. This also explains why transferring an explicit-table theorem to arbitrary succinct matching is not automatic. The MKtP analogues in~\cite{mmw} target EXP separations, whereas the MCSP theorem above targets P versus NP; the two should not be conflated.
+
+\section{Decision ledger and next proof obligations}
+\begin{center}\small
+\begin{tabular}{p{.39\linewidth}p{.49\linewidth}}\toprule
+Mechanism & Status and scope\\\midrule
+Odd deficit, exact canonical matching & Proved; unique-partner promise required\\
+Levin missing output & Proved; all acquisition and simulation charged\\
+Uniform subexponential compiler & Sufficient; not established\\
+Restricted nonhit admission & Sufficient; coverage unproved\\
+Universal history admission & Incompatible with collapse by time hierarchy\\
+Barrington grammar sharing & Proved for explicit Boolean DAGs only\\
+Bounded reflection & Scoped soundness argument; succinct fixed point unproved\\
+Streaming matching transfer & Exact, using explicit stream and free wires\\
+Low-threshold time/space bound & Sufficient via published magnification; unproved\\
+Finite physical deadline & No class-wide polynomial bound follows\\\bottomrule
+\end{tabular}
+\end{center}
+The most specific nonrelativizing research target is to exploit ordinary gate structure in low-threshold streaming synthesis while preserving the input order, threshold, output requirement and simultaneous time-space budget. A parallel target is one-output nonhit coverage using algebraic or group-word witnesses with bounded reflection, without assuming generic history admission. The two targets are logically independent sufficient routes; neither is implied by the other here. Kannan's fixed-exponent lower bounds~\cite{kannan} do not remove dependence on the hardness parameter. A collapsing PSPACE-complete oracle also warns against arguments using only PH collapse, bounded search and parity. No unrestricted lower bound, barrier bypass, or proof of $\Pclass\ne\NP$ is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{mmw} D. M. McKay, C. D. Murray, R. R. Williams. Weak Lower Bounds on Resource-Bounded Compression Imply Strong Separations of Complexity Classes. STOC 2019, 1215--1225. \href{https://doi.org/10.1145/3313276.3316396}{DOI}; \href{https://people.csail.mit.edu/rrw/MCSP-MKTP-stoc19.pdf}{author manuscript}.
+\bibitem{st} R. Santhanam, I. Tzameret. Iterated Lower Bound Formulas: A Diagonalization-Based Approach to Proof Complexity. STOC 2021, 234--247. \href{https://doi.org/10.1145/3406325.3451010}{DOI}; \href{https://eccc.weizmann.ac.il/report/2021/138/}{ECCC TR21-138}.
+\bibitem{barrington} D. A. Barrington. Bounded-width polynomial-size branching programs recognize exactly those languages in NC1. JCSS 38 (1989), 150--164. \href{https://doi.org/10.1016/0022-0000(89)90037-8}{DOI}.
+\bibitem{brandt} N. Brandt. Lower Bounds for Levin--Kolmogorov Complexity. Cryptology ePrint Archive 2024/687, revised 2025. \url{https://eprint.iacr.org/2024/687}.
+\bibitem{cook} S. A. Cook, R. R. Reckhow. The Relative Efficiency of Propositional Proof Systems. JSL 44 (1979), 36--50. \href{https://www.cs.utoronto.ca/~sacook/homepage/cook_reckhow.pdf}{paper}.
+\bibitem{kannan} R. Kannan. Circuit-size Lower Bounds and Non-reducibility to Sparse Sets. Information and Control 55 (1982), 40--56. \href{https://doi.org/10.1016/S0019-9958(82)90382-5}{DOI}.
+\end{thebibliography}
+\end{document}
