@@ -73,6 +73,12 @@ A constructive accessible Tseitin example has all vertex-row groups indispensabl
 
 **Status:** the charged compilation and gap-preservation argument are established for the stated model; the existence of short, fast, statistically sound certificates covering the diagonal sources is unproved. Raw history spot checks can miss a single altered final transition, and sampling rejecting branches cannot rule out a single accepting branch. These invalidate free gap amplification. The synthesis cross-reviews VAD-1, RIDC-3, SSC/SRC, CRF-2, HRI-1, TDQ-1, RTA-1 and the earlier FCIC-SU/DLU/EDA results. Classical covering/diagonalization alone does not bypass relativization or algebrization; **P versus NP remains open.**
 
+### Degree-independent incidence pairing (IPR-1), December 10, 2026
+
+[Proof, address barrier and Williams audit](research/time_indexing_agents/06_proof_integration/2026-12-10_2156Z_incidence_paired_refutation_address_barrier.md) · verified source blob `7461ae297d7acefc8bf548d737b60e9b28e050e5`.
+
+**New scoped construction and obstruction:** replace PMR's full monomial lists with a shared variable-incidence decoder and universally check one occurrence/variable pair. Exact two-block verification has charged time soft-O(N+B+Q+G+J+k), with complete metadata lookup Q, source access G, record-address length J and variable-address length k, independently of monomial degree. For polynomially many virtual records and the ordinary PACD tableau this retains a=max(1,b,q), with the same conditional crossing gamma*a<d−1. However, an extension-free R-record identity expands to an ordinary polynomial-calculus proof of size O_w(R²+Rn²). Mikša–Nordström's constant-width graph FPHP lower bound therefore forces R=2^{Omega(n)} and J=Omega(n) on some CNFs, even with free incidence evaluation. Polynomial-record coverage of arbitrary CNFs is false; the transfer to the actual co-diagonal and the escape via conservative extension rules remain open. The mandatory audit records the exact Buss–Williams achievable-triple criterion, general Circuit-SAT and ACC hypotheses, and the Williams 2025/Shalunov 2026 space bounds without combining separately optimized implementations. No separation claimed.
+
 ## Independent research tracks
 
 | Track | Research material and unresolved obligation |
