@@ -102,6 +102,13 @@ A constructive accessible Tseitin example has all vertex-row groups indispensabl
 
 **Challenge to completing the proof:** mixed relational refutations must avoid exposing this projected cut predicate and still authenticate all independent native nondeterministic branches. **Factor pushing an algorithm into a forbidden region:** RCA-1's separate joint work-CM/time inequality alpha*(mu-1)>=1 applies under its explicit compatible ordinary RAM hypotheses; ASL adds no unrestricted SAT resource crossing. The audit integrates CRF-4, SRI-1, SPI-1, RCA-1, FDR-1 and TCR-1; it checks the exact Buss-Williams master criterion, general Circuit-SAT and ACC implications, Williams 2025, Shalunov 2026 and newer RAM/range-avoidance work. No separation or nonrelativizing closure established.
 
+
+### Sampled-core refutation (SCR-1), December 10, 2026
+
+[Proof, linear-core counterexample, and Williams audit](research/indexed_history_agents/12_synthesis_audit/2026-12-10_2303Z_SAMPLED_CORE_REFUTATION.md) · verified report blob `2a113fc9dc65525aefe0efba6258971b58f51a35`.
+
+**New scoped result:** start from a fixed perfectly complete classical verifier of the complementary bounded nondeterministic source U_d. Guess k random seeds, and certify that no single causal strategy accepts all of them. TCR-style transcript consistency gives the inner NP predicate in charged time soft-O(M+k(Q+r+1)); NP=coNP converts its complement with one uniform unary-clock slowdown gamma. With compact descriptors, k=N^kappa, Q=N^q, r=N^tau, the resulting zero-randomness admission for C_d has exponent max(1,gamma*(kappa+max(q,tau))). Thus subcritical coverage on every eventually accepting compact prefix would contradict PACD when gamma*(kappa+max(q,tau))<d-1. Exact soundness holds for every guessed seed list; no strategy-size or seed-discovery premise. **New obstruction:** a probabilistically constructed 3-XOR family has constant gap, 12 proof queries and logarithmic randomness, yet every inconsistent seed core needs Omega(n) seeds. Thus gap amplification and polynomial deciders alone do not imply small cores for an arbitrary verifier. The example is explicit-input, not a compact PACD transfer. Source-specific algebraic aggregation of inconsistent seed constraints remains open; no nonrelativizing/nonalgebrizing closure. **P versus NP remains open.**
+
 ## Independent research tracks
 
 | Track | Research material and unresolved obligation |
