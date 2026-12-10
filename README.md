@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## December 9, 2026: Levin-bounded canonical matching, algebraic witnesses, and streaming magnification
+
+[Standalone LaTeX manuscript](latex/levin_matching_reflection.tex). Develops the odd-cardinality matching model and the conditional Levin synthesis bound; proves an exact gate-count and one-pass input-preserving transfer from search-MCSP to unique optimal matching, a grammar-shared Barrington representation for explicit circuit DAGs, and a universal succinct-history admission barrier under PH collapse. The weaker one-output nonhit certificate contract requires coverage only for one missing output, not a canonical hard function or a simultaneous witness circuit. The independent streaming target uses McKay, Murray and Williams (STOC 2019) at threshold n²; space alone cannot yield the needed lower bound. Includes bounded reflection, fully charged acquisition and the finite deadline caveat. **Status: conditional separation routes; P versus NP remains open.** The seven-page PDF was compiled locally with resolved references; independent mathematical review is pending. Build: `latexmk -pdf -interaction=nonstopmode -halt-on-error latex/levin_matching_reflection.tex`. Earlier manuscripts are preserved.
+
 ## December 9, 2026: Strengthened proof chains and the low-threshold MCSP target
 
 [Compiled PDF](documents/proof_frontier_2026-12-09/proof_frontier_2026-12-09.pdf) | [Main LaTeX](latex/proof_frontier_2026-12-09.tex) | [Proof sections and vector diagrams](latex/proof_frontier_2026-12-09/) | [BibTeX](latex/proof_frontier_2026-12-09.bib) | [Complete source package](documents/proof_frontier_2026-12-09/proof_frontier_2026-12-09_source.zip) | [Source audit](documents/proof_frontier_2026-12-09/source_audit.md).
