@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## December 10, 2026 Pacific: Indexed History Diagonalization (IHD)
+
+[Formal research manuscript (LaTeX)](latex/indexed_history_diagonalization_2026-12-10.tex) | [Canonical source in pnp](https://github.com/j15marti/pnp/blob/d8767b01f52bdaa406ff45a2102207f5d71c5fb2/research/main/2026-12-10_INDEXED_HISTORY_DIAGONALIZATION.tex).
+
+Combines the time-space frontier and history-compression program with charged time-indexed computation and fixed-prefix diagonalization. Assuming a model-matched deterministic SAT time exponent `c`, exact accepting-history index admission with description exponent `b` and lookup exponent `q` takes time `N^(c^2 max(1,b,q)+o(1))`. A clocked diagonal machine of time `O(N^d)` forces a fixed-prefix family of accepting inputs with no such index at all sufficiently large lengths whenever `c^2 max(1,b,q) < d-1`. The manuscript also proves sparse event-history and structured algebraic upper bounds, the tight parity certificate-query inequality `(B+1)V >= L` in its specified model, and an explicit-input obstruction to the universal enhanced checkpoint rule. It records a local Buss-Williams proof-framework endpoint bound, the conditional weighted spectral model, and a circuit-complexity characterization of the strengthened output-preserving compression conjecture. It distinguishes index size, lookup time, authentication and construction costs; the final index may be guessed and authenticated directly, without materializing intermediate contraction stages.
+
+**Status: proved scoped results and conditional separation theorem; P versus NP remains open.** The Indexed Diagonal Contraction Lemma (IDC-1), requiring jointly charged description and lookup exponents `g(d)=o(d)` on the relevant eventually accepting diagonal families infinitely often, is unproved. No general nonrelativizing closure or unrestricted SAT lower bound is established. The 10-page PDF was compiled for the companion `pnp` publication; this repository contains the identical self-contained LaTeX source with embedded references. Independent mathematical review remains pending. Build from the repository root: `latexmk -pdf -interaction=nonstopmode -halt-on-error latex/indexed_history_diagonalization_2026-12-10.tex`. Existing manuscripts and README entries are preserved.
+
 ## December 10, 2026 Pacific: Time-indexed computation and uniform exponent scalability
 
 [Research manuscript (LaTeX)](latex/time_indexing_scalability_2026-12-10.tex) | [BibTeX](latex/time_indexing_scalability_2026-12-10.bib).
