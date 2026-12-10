@@ -40,6 +40,14 @@ where the additive exponent K_J is independent of d for each fixed J, all resour
 
 Under P=NP, first choose a finite J with gamma² kappa product(1−epsilon_j) < 1/2, then choose a sufficiently large fixed d. This yields a fast sound admission decider that contradicts the positive-density diagonal obstruction. The implication **SACL ⇒ P ≠ NP** is conditional; the existence of the contracted certificates and retained coverage is unproved. Pure value indexing, ordinary replay, and invoking the verifier's own soundness without an independent proof do not establish SACL.
 
+## Integrated agent findings (December 10, 2026)
+
+[Polarity-aligned cylinder diagonalization (PACD-1)](research/time_indexing_agents/06_proof_integration/2026-12-10_polarity_aligned_cylinder_diagonal.md) · verified source blob `9b8e7b4f9a5a6635b3cbc3ad534c9c06dd4b37c1`.
+
+**New conditional frontier:** choose a clocked co-nondeterministic source (C_d) that accepts iff its encoded ordinary nondeterministic machine has no accepting branch. Any sound nondeterministic admission of exponent (u<d-1) unconditionally misses a fixed positive-density cylinder. Under NP=coNP, a sound two-block semantic refutation verifier of charged exponent (a) costs only one slowdown; (gamma a<d-1) now gives the density obstruction. **CO-SACL ⇒ NP ≠ coNP ⇒ P ≠ NP** if retained global contraction and vanishing missed coverage for this *co-source* are proved. Certifying one rejecting branch is unsound; the analogous one-block finite-proof contraction for the co-source is already ruled out unconditionally. The complementary diagonal itself relativizes; CO-SACL is open.
+
+The integration also reviews [CRF-1](research/time_indexing_agents/01_diagonal_reflection/2026-12-10_cylinder_reflection_single_slowdown.md) (compact cylinder proofs, single-slowdown deterministic-source frontier), [DSA-1](research/time_indexing_agents/02_epsilon_contraction/2026-12-10_discounted_separator_amplification.md) (discounted separator capacity), [SAC-1](research/time_indexing_agents/04_resource_barriers/2026-12-10_sequential_advice_cutoff_circuit_equivalence.md) (sequential advice cutoff and circuit equivalence), and [PSE-1](research/time_indexing_agents/05_magnification_witnesses/2026-12-10_periodic_splice_entropy_cm.md) (low-threshold streaming CM lower bound). All remain scoped to their specified models.
+
 ## Independent research tracks
 
 | Track | Research material and unresolved obligation |
