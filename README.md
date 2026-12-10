@@ -65,6 +65,14 @@ The synthesis audits FCIC-SU/RIDC-2, IHD-9.1, DLU-1, and EDA-1: fixed-clock univ
 
 A constructive accessible Tseitin example has all vertex-row groups indispensable to every deletion-only UNSAT core yet a polylogarithmic pairing index on locally accessible graph families with a single odd charge. Exhaustive finite control: 771 connected simple graphs, 35,435 monomial occurrences, 55,894 assignments, 3,806 deleted-row witnesses, no discrepancies. This bypasses the SRC deletion-only obstacle on a structured family, not on the actual general diagonal computation. The note also audits CRF-2, SSC/SRC, HRI-1, RTA-1, and PLE-1. No general small-degree or succinct pairing coverage, nonrelativizing closure, or separation is claimed.
 
+### Randomness-efficient semantic admission (RMA-1), December 10, 2026
+
+[Consolidated proof and resource audit](research/indexed_history_agents/12_synthesis_audit/2026-12-10_2111Z_ROBUST_SEMANTIC_RANDOMNESS_ADMISSION.md) · verified report blob `6769cf41078b5f73faf48ce92db205676c8d7d6b`.
+
+**New conditional frontier:** for a fixed statistically gap-sound semantic verifier with proof length B, native verification time Q, and r random bits, expander-walk amplification and Lautemann covering give exact two-block admission on the gap promise, with proof length B+O(r+1), universal seed length O(r+1), and charged sequential matrix time soft-O(M+B+(r+1)(Q+r+1)). M is the compact source description length or actual explicit input length. In the bounded-word RAM variant, a sorted rejecting-trace bundle inside the universal challenge preserves the same time exponent without claiming deterministic quasilinear RAM simulation. With B=N^b, Q=N^q, r+1=N^tau, let a=max(b,q+tau,2tau). The compact-source co-diagonal under NP=coNP excludes coverage by any fixed gap-sound scheme with gamma*a<d-1; D_d under P=NP uses c²*a<d-1. The fixed-clock RMA-FCIC premise would suffice using subpolynomial proof, time and randomness, without reconstructing the history. A correctly aligned gap on all but a vanishing fraction of explicit inputs also suffices for the two-sided density diagonal. Perfect completeness preserves max(b,q,tau) with no amplification.
+
+**Status:** the charged compilation and gap-preservation argument are established for the stated model; the existence of short, fast, statistically sound certificates covering the diagonal sources is unproved. Raw history spot checks can miss a single altered final transition, and sampling rejecting branches cannot rule out a single accepting branch. These invalidate free gap amplification. The synthesis cross-reviews VAD-1, RIDC-3, SSC/SRC, CRF-2, HRI-1, TDQ-1, RTA-1 and the earlier FCIC-SU/DLU/EDA results. Classical covering/diagonalization alone does not bypass relativization or algebrization; **P versus NP remains open.**
+
 ## Independent research tracks
 
 | Track | Research material and unresolved obligation |
