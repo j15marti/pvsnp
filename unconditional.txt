@@ -7448,3 +7448,13 @@ Location: Section 1
 For each fixed sound clocked PACD cold-ledger scheme and positive strict exponent gap, a fixed positive-density canonical self-cylinder excludes every subcritical independently checkable slice; warm coverage consequently forces the stated projected cold-cost mass and weighted cone-overlap tradeoff (actual work only under compulsory-load accounting).
 Proof: https://github.com/j15marti/pvsnp/blob/c9e41150c782cb450677d31fb9474f0c0499afe1/research/closure_expansion/12_source_coverage/2026-12-11_1933Z_cold_ledger_cone_coverage.md#2-cold-cone-projected-density-and-shared-core-tradeoff-proved
 Location: Section 2
+
+[U1473] Clock-sliced local-policy checkpoint tradeoff
+For the stated fixed ordinary nondeterministic UNSAT recognizer with one accepting path per UNSAT formula jointly having visited-work CM exponent m and a serialized SLP of state-local policy symbols of size exponent k, and a fixed complete sound nondeterministic UNSAT recognizer of accepting-time exponent alpha, necessarily alpha*max(k,m-1)>=1, using shared deterministic clock slices and charged virtual-input replay.
+Proof: https://github.com/j15marti/pvsnp/blob/6b9d554ebb44ea5de0cd53960a20745568ab1c93/research/closure_expansion/13_clock_and_wrapper/2026-12-11_1934Z_clock_sliced_policy_checkpoint.md
+Location: Sections 2–3
+
+[U1474] Native counter policy grammar versus actual-choice grammar
+For the specified native counter/mirror source, the unique accepting genuine-choice word containing every h-bit string requires at least 2^h/(h-1) SLP concatenation rules, while a repeated state-local policy admits O(log H) grammar rules over native clock H; the source-specific co-source covers its rejecting half-cylinder without implying universal source coverage or a lower bound on arbitrary decoders.
+Proof: https://github.com/j15marti/pvsnp/blob/6b9d554ebb44ea5de0cd53960a20745568ab1c93/research/closure_expansion/13_clock_and_wrapper/2026-12-11_1934Z_clock_sliced_policy_checkpoint.md
+Location: Section 4
