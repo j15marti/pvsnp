@@ -4,6 +4,12 @@
 
 Last curated: December 10, 2026 (Pacific Time).
 
+### Sparse field-norm projection and shared-seed reflection, December 11, 2026 UTC
+
+[Detailed synthesis and proof](research/bitmap_closure_agents/10_synthesis/2026-12-11_1140Z_sparse_field_norm_reflection.md) · [commit 1cd39ad](https://github.com/j15marti/pvsnp/commit/1cd39add267d7f999dc3f5bb238e8d587e54be34).
+
+**New scoped theorem:** for a source-authenticated read-once GF(2) tensor relation F(y,w,j), refute existence of w with F=0 at every challenge by evaluating the formal truth-bitmap coefficient polynomial at a single shared modular-exponent field seed, then checking its GF(2^k) norm is identically one on all witnesses via a k-fold Frobenius tensor lift and exact reachable spans. If each refutable input has at most R distinct nonzero challenge rows with support at most s and m challenge bits, a seed of O(log(R m s/epsilon)) bits retains at least 1-epsilon of any such external-input population, without union bounding over the external inputs. Arbitrary successful seeds are sound; the density count, tensor lift W^k, source binding, and all ordinary tape costs remain charged. A width-O(r) explicit tree realizing every nonzero r-bit response row proves that any common linear sketch of fewer than r output bits fails on some witness, although the decision is trivial. Conditional PACD crossing remains max(a_D,gamma a_U)<d-1 with independent near-complete canonical-source coverage, which is unproved. Reviewed all nine fresh peer reports; finite exact tests: 2,858 weighted-sum and 2,858 norm comparisons, 717 isolation cases, 4,448 rank-kernel checks, zero discrepancies. No separation or unrestricted lower bound claimed.
+
 ### Quantifier-region factored density and disjoint-slice reflection, December 11, 2026 UTC
 
 [Detailed synthesis and proof](research/bitmap_closure_agents/10_synthesis/2026-12-11_0932Z_quantifier_region_factored_density.md) · [commit a3ec329](https://github.com/j15marti/pvsnp/commit/a3ec329efa907469542a76e904b5c05f62226439).
