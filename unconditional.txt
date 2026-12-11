@@ -7857,3 +7857,21 @@ Location: Section 3
 For the specified m cyclic equality gate functions in an explicit O(m^2)-gate source with identically zero final output, every shared binary variable tree forces some intermediate truth-tensor cut rank at least 2^ceil(4m/9), while separate trees give width two for each equality; this limits exact all-gate common-tree formats only.
 Proof: https://github.com/j15marti/pvsnp/blob/9fa607254957d07e0701828806bfa070b2f3f01e/research/bitmap_closure_agents/01_observable_quotients/2026-12-11_2056Z_gate_local_quotient_receipts.md#4-counterexample-on-every-single-common-binary-tree-proved
 Location: Section 4
+
+
+[U1549] Common switching-frame quadratic row core
+For authentic indexed GF(2) quadratic successor rows in k shared label bits with a supplied common affine frame of switching rank rho, at most D=1+k+binom(rho,2)+rho(k-rho) actual rows preserve the full common zero set on every chart; one inconsistent core can be retrieved once and checked across all 2^rho charts, with rank, source and extraction costs charged.
+Proof: https://github.com/j15marti/pvsnp/blob/355a810657f22744598be76d5253c4f183b577e4/research/bitmap_closure_agents/02_semantic_rewrites/2026-12-11_2100Z_switching_frame_quadratic_cores.md
+Location: Section 2
+
+
+[U1550] Sharp quadratic row-subset bound
+For every 0<=rho<k the stated downward-closed Boolean interpolation basis gives an inconsistent D-row quadratic system of optimal common switching rank rho, every proper row subset satisfiable; this is a row-subset format limit, not a proof-size or SAT lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/355a810657f22744598be76d5253c4f183b577e4/research/bitmap_closure_agents/02_semantic_rewrites/2026-12-11_2100Z_switching_frame_quadratic_cores.md
+Location: Section 3
+
+
+[U1551] Pointwise rank-one core versus shared projected coverage
+On the specified fixed native PACD prefix with J=2^((d-2)floor(log2 N)) indexed constant-in-label rows, every accepted external input has a one-row inconsistent core but an input-independent fixed L-row subset covers exactly L/J of accepted external inputs; an adaptive source-bound row selector avoids this fixed-list cost.
+Proof: https://github.com/j15marti/pvsnp/blob/355a810657f22744598be76d5253c4f183b577e4/research/bitmap_closure_agents/02_semantic_rewrites/2026-12-11_2100Z_switching_frame_quadratic_cores.md
+Location: Section 3
