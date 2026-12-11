@@ -7246,3 +7246,13 @@ Location: Sections 2–3
 Every nonzero rational sum of s full quadratic phases on F2^k has support density at least 2^(-min(k,2(s-1))); on the specified native PACD fixed prefix, a single exact Boolean membership guard at the forced canonical slice therefore needs at least ceil(k/2) explicit phases, while distributed product guards and source-specific admission evade the format restriction.
 Proof: https://github.com/j15marti/pvsnp/blob/545ebe772ea839b315c668c6ba878997d1aa89c9/research/closure_expansion/16_nonrelativizing_transfer/2026-12-11_1845Z_sparse_quadratic_phase_reflection.md#4-proved-phase-count-support-bound-and-a-canonical-source-control
 Location: Section 4
+
+[U1433] Shared-table bounded-arity relational history moments
+For explicit affine-address jointly quadratic signed packets with one independent immutable table, fixed-arity product moments use at most 2^(r+b) quadratic phase sums per packet tuple after discovering joint collision rank r and total guard count b; exact Booleanity/one-hot moments and bounded-arity graph joins authenticate all-table native directed-neighbor histories under the stated source binding and unit-step hypotheses.
+Proof: https://github.com/j15marti/pvsnp/blob/4219ceee550723dab1b11eedb2fe6d30b98660d0/research/closure_expansion/17_history_compression/2026-12-11_1848Z_shared_table_relational_history_moments.md
+Location: Sections 2–3
+
+[U1434] Native running-OR all-table flat packet degree limit
+For the specified fixed native PACD source with L0 independent choice bits and an irrelevant running-OR accumulator, any exact all-table native-history flat signed packet graph (table-independent addresses, arbitrary local Boolean functions, even output-dependent addresses) requires a packet with at least L0 reads by real multilinear degree, excluding subcritical representation coverage on the accepting half-cylinder while a source-specific guarded semantic proof remains near-linear.
+Proof: https://github.com/j15marti/pvsnp/blob/4219ceee550723dab1b11eedb2fe6d30b98660d0/research/closure_expansion/17_history_compression/2026-12-11_1848Z_shared_table_relational_history_moments.md
+Location: Section 4
