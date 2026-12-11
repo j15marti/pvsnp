@@ -7412,3 +7412,13 @@ Location: STDE-1 sections 4
 For the U0176 two independent groups of m degree-t monomial blocks, every containing Boolean envelope of uniform mean at most 3/8 expressed as any Boolean function of h degree-(t-1) phases needs h=Omega_t(m), even with dense phases; this is a restricted format result.
 Proof: https://github.com/j15marti/pvsnp/blob/df8e49e56763d832f31cf529fce91beade0c6272/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_1913Z_sparse_threshold_dnf_envelopes.md#5-transfer-attempt-via-source-bound-guarded-projection-counterexample
 Location: STDE-1 sections 5
+
+[U1466] Mask-conditioned shared-label palette contraction
+For the explicit total reset/perfect-matching relational model with b=o(n log n) private scope size and a cheap address mask covering k<=c n^2 log n observed labels, arbitrary globally shared mask-positive labels are interpolated and promoted private labels conditioned jointly, so a sound hard-table acceptor obeys e+b(w+floor(ln(1/delta)))>h0, where e counts only uncovered shared addresses.
+Proof: https://github.com/j15marti/pvsnp/blob/d48c2c0dbe7619e89712af35d11f6cb7f7294ced/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_1916Z_mask_conditioned_shared_palette.md#L9
+Location: Sections 2–3
+
+[U1467] Small-support shared-mask capacity limit
+For N0=2^n observed addresses and a uniformly random set of n^2 shared addresses, with probability 1-2^-Omega(n^3) every <=n^2-gate mask with support O(n^2 log n) misses more than half the shared set, excluding universal cheap small-support mask coverage in this specific interface model.
+Proof: https://github.com/j15marti/pvsnp/blob/d48c2c0dbe7619e89712af35d11f6cb7f7294ced/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_1916Z_mask_conditioned_shared_palette.md
+Location: Section 3
