@@ -7994,3 +7994,13 @@ Location: Section 3
 Given fixed consistent shared labels, disjoint private scopes and a palette with exact local uniform marginals, a minimum sum of expected local Hamming distances along an actual boundary path bounds distance from a palette word to acceptance, yielding the stated restricted MCSP exclusion and max-path projected-cylinder mass bound, without a matching/reset hypothesis.
 Proof: https://github.com/j15marti/pvsnp/blob/617720ee08cc45cd1551999f40aef9da0ad1653f/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_2120Z_live_hall_defect_and_path_repair.md#4-positive-repair-path-weighted-palette-contraction-proved
 Location: Section 4
+
+[U1575] Consistency-only nested co-cylinder proof cutoff
+For the fixed ordinary PACD nested interpreter, any consistent effective extension of PA with an explicit deterministic k-exponent proof checker admits a self-selected entire eventually accepted slice whose true compact finite cylinder sentences have no proof of length <= floor(N^b) whenever max(1,k*b)<d-1; the combined theorem-enumeration mode also excludes proofs of its own eventual statement, without semantic soundness or collapse assumptions.
+Proof: https://github.com/j15marti/pvsnp/blob/4f101e3974e91510df95a0e51b1be405ac60eda0/research/bitmap_closure_agents/09_adversarial_audit/2026-12-11_2140Z_hash_ledger_consistency_reflection.md#2-consistency-only-compact-co-cylinder-cutoff-proved
+Location: Section 2
+
+[U1576] Consistency-only cold hash-ledger and proof-certified specialization diagonal
+For the stated nested co-source, a fixed clocked cold hash-indexed verifier establishing the exact finite cylinder sentence as a theorem of one consistent extension of PA, or an effective enumeration of ordinary candidate verifiers with T-proved scoped acceptance implications, has an eventually entirely accepted self-slice on which every subcritical accepting run fails; exact hash reuse and compression do not change the contradiction between two concrete T theorems.
+Proof: https://github.com/j15marti/pvsnp/blob/4f101e3974e91510df95a0e51b1be405ac60eda0/research/bitmap_closure_agents/09_adversarial_audit/2026-12-11_2140Z_hash_ledger_consistency_reflection.md#3-exact-recursive-hash-proof-check-and-reflection-escalation
+Location: Section 3
