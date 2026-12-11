@@ -7750,3 +7750,8 @@ Location: Section 3
 For one execution of an explicit fixed-address schedule of Boolean cells with one persistent Boolean control bit, constant-size hub-cell transition tables and input choices guessed once then retained, universal zero of the final rolling register is coNP-complete via a polynomial AND/NOT-circuit simulation; this is a source-class expressiveness result, not an unrestricted time lower bound or canonical subcritical coverage.
 Proof: https://github.com/j15marti/pvsnp/blob/main/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_canonical_source_hash_bridge.md
 Location: Section 4
+
+[U1528] Fixed-block quantified circuit hard-table padding
+For fixed k>=1 and q>=1, at all sufficiently large N a table on (k+1)ceil(log2 N) bits lies at Hamming distance at least one quarter of its length from every size-N^k q-block quantified bounded-fanin Boolean circuit, and padding by arbitrary irrelevant external bits preserves at least one-quarter error on every fixed padding fiber for any common size-N^k circuit; actual PACD source realization requires NP=coNP and is not registered as unconditional.
+Proof: https://github.com/j15marti/pvsnp/blob/a69f17c69840b5babefb36547232ac2a9289d919/research/closure_expansion/12_source_coverage/2026-12-11_2039Z_quantified_hard_table_cylinder.md#2-unconditional-quantified-table-counting-and-restriction
+Location: Section 2
