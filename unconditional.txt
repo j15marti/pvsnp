@@ -7382,3 +7382,13 @@ Location: resource:journal
 A deterministic sound verifier for an oracle vector promised zero or one-sparse must query every coordinate on every accepting zero-vector certificate, even if the certificate contains claimed exact hashes or indexes; the statement is restricted to coordinate-oracle access.
 Proof: https://github.com/j15marti/pvsnp/blob/main/latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/resource/resource_accounting.tex#L139
 Location: resource:query
+
+[U1460] Live-frontier partial checkpoint gluing
+For a fixed finite-tape local-head machine, an accepting branch of offline live-version area J_live admits a residue-selected partial checkpoint bank of soft-O(1+J_live/q) bits and q-step gaps; authentic partial replay with unknown-read rejection and exact endpoint pin persistence glues real paths, and deterministic comparison of untouched keys removes the individual endpoint-size cap from the local-window nonreachability instance.
+Proof: https://github.com/j15marti/pvsnp/blob/b94b55a7fb83d31f8fae98751b3401f991f2bda2/research/bitmap_closure_agents/06_williams_transfers/2026-12-11_1912Z_live_frontier_virtual_checkpoint.md
+Location: Sections 2–3
+
+[U1461] One-sided live-area resource exclusion
+For the stated explicit locally reducible SAT encoding and fixed local-head machine model, a sound UNSAT recognizer with accepting live-area exponent lambda on every UNSAT input, a sound complete nondeterministic UNSAT recognizer with accepting-time exponent alpha, and a sound complete local-window nonreachability recognizer of exponent eta must satisfy lambda>=1/eta+1/alpha; deterministic native replay permits eta=1, and general local reachability reduction permits eta=alpha, with all earlier witnesses and outer source/endpoint scans charged.
+Proof: https://github.com/j15marti/pvsnp/blob/b94b55a7fb83d31f8fae98751b3401f991f2bda2/research/bitmap_closure_agents/06_williams_transfers/2026-12-11_1912Z_live_frontier_virtual_checkpoint.md
+Location: Section 4
