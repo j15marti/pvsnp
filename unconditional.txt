@@ -7606,3 +7606,8 @@ Location: Sections 1–2
 The specified fixed native PACD prefix with independent masked forward writes and reversed reads has an exactly vanishing rolling register over F3 for every path, despite separated equality rank 2^m, and admits all accepted inputs on its own fixed source cylinder in near-linear source-specific time, not diagonal self-prefix coverage.
 Proof: https://github.com/j15marti/pvsnp/blob/c7209d9a3240dc7e1407919be7fad45334aad4b9/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_1957Z_relational_affine_hash_monoid.md#3-native-projected-cylinder-and-signed-dag-test-proved-scoped
 Location: Section 3
+
+[U1501] Affine-fiber Mobius projection for moving-image reflection
+For U1436's explicitly authenticated GF(2) affine-factor perturbation of width r, inversion over affine feasible-y fibers and linear image subspaces computes exact distinct accepting selector counts in 2^(r^2+O(r)) poly(L) bit time and polynomial peak workspace, improving the previous moment expansion; if im(VK) has authenticated minimum dimension w0 the exponent improves to r^2-w0^2/2+O(r), without general source conversion or unrestricted SAT bounds.
+Proof: https://github.com/j15marti/pvsnp/blob/d925263867a301b67670b94aded316485048ec9a/research/closure_expansion/19_proof_complexity/2026-12-11_1958Z_affine_fiber_mobius_projection.md#1-proved-exact-projected-counting-improvement
+Location: AFMP-1 Section 1
