@@ -7301,3 +7301,18 @@ Location: Section 1
 For arbitrary explicit 3CNF F the paired-channel identity (1,-1)(F,F)=0 has constant conditional projector packets at every occurrence-tree node, whereas universal polynomial exact Gram certificates even for this same identity family would imply PP subset NP intersect coNP by exact model counting; this is an implication, not an established collapse or lower bound.
 Proof: https://github.com/j15marti/pvsnp/blob/dcf29cb9f3c31d04f060cfb933c479c398e0ff4e/research/bitmap_closure_agents/03_algebraic_certificates/2026-12-11_1905Z_conditional_fixed_point_annihilators.md
 Location: Section 2
+
+[U1444] Indexed conditional guard junction updates
+For a supplied binary block tree with explicit GF(2) affine links and authenticated attainable-syndrome base tables at a fixed checkpoint, exact extendibility of partial pins on u blocks is computed by updating only their at most u(height+1) ancestors/leaf tables, with O((u+1)(height+1)Delta) local operations and separately charged access, ranks and serialization; independently extendible distant pins need not extend jointly.
+Proof: https://github.com/j15marti/pvsnp/blob/a2ac0bcbadb2f6cd9ba117d89cd8a3a82820fed5/research/bitmap_closure_agents/02_semantic_rewrites/2026-12-11_1903Z_indexed_guard_replay_delta.md#2-indexed-conditional-junction-update-proved
+Location: Section 2
+
+[U1445] Sparse-delta universal guard replay
+For an authenticated bounded local-machine replay between linked guard checkpoints sharing the same affine equations, joint initial-pin extendibility plus sorted read/write consistency and the affine change-vector identity certify preservation of all endpoint constraints without full snapshot recovery, yielding the stated one-universal-block charged per-violation bound under the total symbol, source and access contracts.
+Proof: https://github.com/j15marti/pvsnp/blob/a2ac0bcbadb2f6cd9ba117d89cd8a3a82820fed5/research/bitmap_closure_agents/02_semantic_rewrites/2026-12-11_1903Z_indexed_guard_replay_delta.md#3-sparse-delta-universal-replay-proved-under-explicit-source-and-interface-contract
+Location: Section 3
+
+[U1446] Local independent-set updates with retained native work occupancy
+The specified fixed native PACD prefix performs repeated sparse nondeterministic updates of linked path guard blocks, preserving their shared affine and nonlinear constraints on all branches; its native visited-work CM is N^(d-1+o(1)) while direct prefix-specific admission covers exactly the accepted half-cylinder, and each conditional local guard query changes only O(log N) junction tables, not a general admission or algorithmic lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/a2ac0bcbadb2f6cd9ba117d89cd8a3a82820fed5/research/bitmap_closure_agents/02_semantic_rewrites/2026-12-11_1903Z_indexed_guard_replay_delta.md#4-native-pacd-example-and-finite-controls
+Location: Section 4
