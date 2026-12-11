@@ -7596,3 +7596,13 @@ Location: Section 2
 For the stated native PACD prefix with L=N^(d-2+o(1)) independent immutable choices, exact midpoint extraction forces L table-bit probes on the zero table and at least L-1 bounded-fan-in binary gates in a direct strategy (or (L-1)/log H for transcript-fed calls), despite a near-linear acceptance-only rejection proof and half projected cylinder density.
 Proof: https://github.com/j15marti/pvsnp/blob/104d2964eff720c3972bf2f85c9ff8cef8ccf530/research/closure_expansion/18_adversarial_machine_game/2026-12-11_1956Z_dyadic_strategy_trace_equivalence.md
 Location: Section 3
+
+[U1499] Endpoint-conditioned relational affine hash monoid
+For an authenticated explicit zero-drift periodic independent-cell finite-symbol schedule with fixed phase-dependent homogeneous field matrices and edge-dependent additive weights, exact endpoint-conditioned affine hulls of reachable rolling registers compose and power in polynomial bit work in the explicit period and binary repetition length; affine terminal rejection is exact, not arbitrary support equality or a sequential-work lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/c7209d9a3240dc7e1407919be7fad45334aad4b9/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_1957Z_relational_affine_hash_monoid.md#1-exact-endpoint-conditioned-affine-summary-proved
+Location: Sections 1–2
+
+[U1500] Periodic mirrored native co-source contraction
+The specified fixed native PACD prefix with independent masked forward writes and reversed reads has an exactly vanishing rolling register over F3 for every path, despite separated equality rank 2^m, and admits all accepted inputs on its own fixed source cylinder in near-linear source-specific time, not diagonal self-prefix coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/c7209d9a3240dc7e1407919be7fad45334aad4b9/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_1957Z_relational_affine_hash_monoid.md#3-native-projected-cylinder-and-signed-dag-test-proved-scoped
+Location: Section 3
