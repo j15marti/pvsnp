@@ -1,0 +1,52 @@
+{
+  "status": "all finite controls passed",
+  "P(T)=T_Gf7_passing_seeds": [
+    0
+  ],
+  "P(T)=T_Gf7_failing_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "four_by_four_relations_checked": 65536,
+  "exists_proof_forall_challenge_true": 14911,
+  "forall_challenge_exists_proof_true": 50625,
+  "strict_quantifier_difference_count": 35714,
+  "quadratic_Gf7_polynomials": 343,
+  "three_point_tuples_checked": 343,
+  "hitting_tuples": 210,
+  "L": 9,
+  "conditional_construction_h": 10,
+  "union_bound_upper_fraction": [
+    524288,
+    282475249
+  ],
+  "explicit_hitting_set": [
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "cubic_Gf7_polynomials_including_zero": 2401,
+  "cubic_exists_zero_count": 1597,
+  "cubic_forall_zero_count": 1,
+  "cubic_exists_nonzero_count": 2400,
+  "four_point_hitting_sets_checked": 35,
+  "nonzero_cubic_hitting_checks": 84000,
+  "adaptive_linear_forall_r_exists_a_passes": true,
+  "fixed_linear_exists_a_forall_r_passes": false,
+  "limitations": [
+    "Finite truth-table computations do not establish asymptotic lower bounds.",
+    "No implementation of a PH-collapse oracle is claimed.",
+    "Source coverage, runtime exponents and field descriptions still require their stated proofs."
+  ]
+}
