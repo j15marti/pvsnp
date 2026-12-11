@@ -7688,3 +7688,13 @@ Location: Section 4
 On the specified native fixed PACD cylinders an alternating live tape has quadratic physical and cellwise live area but near-linear degree-one interval area, while a copied arbitrary external word requires Omega(N^2/polylog N) fixed-degree absolute-address area on a 1-o(1) fraction of its rejecting half-cylinder; neither source-specific result supplies canonical self-prefix coverage or a general solver lower bound.
 Proof: https://github.com/j15marti/pvsnp/blob/e9819042e9a0f2d9482f912bcbb257bd96ec7a57/research/bitmap_closure_agents/06_williams_transfers/2026-12-11_2013Z_polynomial_address_live_checkpoints.md
 Location: Section 5
+
+[U1516] Overlap-sensitive phase-union gap admission
+For U1463's source-bound gap protocol, a union of b width-k fixed-degree GF(2) phase cells of uniform union mass at most 3/8 and pointwise multiplicity at most D admits O(b(1+k)log(2P+2)) common samples with O_t(log(r+2)+sqrt(D)log(2+b/D)) addressed seed bits via Chebyshev phase-weight approximation, including arbitrary overlap D=b and exact HIGH rejection, without a canonical coverage theorem.
+Proof: https://github.com/j15marti/pvsnp/blob/4cfe2c6bed6137ae8a6b21e3b82b295eefa104fc/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_2017Z_overlap_sensitive_phase_union.md#2-arbitrary-overlap-phase-union-admission-proved
+Location: OSPU-1 section 2
+
+[U1517] Dense signed overlapping partition control
+The stated native fixed PACD prefix with two affine partitions of a shared guard has distinct projected external acceptance density 1/2+2^(-r-1), LOW guard-union mass 1/4 and summed cell mass 1/2 at exact overlap two, with identically zero XOR of cells despite nonzero support; not canonical self-prefix coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/4cfe2c6bed6137ae8a6b21e3b82b295eefa104fc/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_2017Z_overlap_sensitive_phase_union.md#3-native-signed-source-control-two-overlapping-partitions-proved-construction
+Location: OSPU-1 section 3
