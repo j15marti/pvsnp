@@ -1,0 +1,44 @@
+{
+  "limitations": [
+    "Hashes identify retained bytes; no collision assumption authorizes proof reuse.",
+    "Small source schema only; canonical PACD interpreter not run.",
+    "No general PIT implementation or measured asymptotic GCCM bound."
+  ],
+  "runs": [
+    {
+      "exact_stored_output_match": true,
+      "result": "pit_source_scope_results.json",
+      "script": "pit_source_scope_audit.py",
+      "script_sha256": "64082e60c8b3c7a85759c3d721705cb8f36ba83bda1109815a9a3b72d32c537f"
+    },
+    {
+      "exact_stored_output_match": true,
+      "result": "hash_pit_quantifier_results.json",
+      "script": "hash_pit_quantifier_audit.py",
+      "script_sha256": "e340c4669f413c47571e3ed559149d1ec11d2dfcfeaf9b90e83fa62102c12f32"
+    },
+    {
+      "exact_stored_output_match": true,
+      "result": "partial_commutation_lift_results.json",
+      "script": "partial_commutation_lift_audit.py",
+      "script_sha256": "56aa3d5b7003e0286acf17ab44541f3bb92ba5303ebfd3f96a7a8f329321e5f2"
+    }
+  ],
+  "source_commit": "cb4521bf90293cdc9d7bf030db12321800126d0d",
+  "source_hashes": {
+    "AGENTS.md": "365d7e83ac3101e4198df63bc0032067bf1922209fb20d0135d18a1b656e1e19",
+    "README.md": "a5b44e23427b062f3cf21900b5b36d4c20d3875a454ca4e006338b9bfc71fcc4",
+    "boolean_ideal_lifting.md": "79f4751995782fa0219da209d5daa2e5cfe96e6b4e05b46b706aecd454e27b56",
+    "hash_index_section.tex": "ae29376a01472b9f4a8571f85987feaa214fde7080d4f15c6433ad91d246854e",
+    "indexed_algebraic_closure_original.txt": "5b90dee3156fad22023a100b5aebcda773ff37706d531a4b24fab6dbf13bd886",
+    "latex__exact_hashes_and_indexed_proof_authentication_2026-12-11__hash__hash_section.tex": "1c60bab5fab3b847c431ee06ed029900f518016ce57d1cd644b8d534f5cf2dd0",
+    "latex__exact_hashes_and_indexed_proof_authentication_2026-12-11__index__index_section.tex": "ae29376a01472b9f4a8571f85987feaa214fde7080d4f15c6433ad91d246854e",
+    "latex__exact_hashes_and_indexed_proof_authentication_2026-12-11__polynomial_index_section.tex": "c147fbd4da16978108d7f4b4f0063cda77e91bb8deabdd1952aee7b7c208d72f",
+    "research__bitmap_closure_agents__05_retained_epsilon__2026-12-11_2111Z_pathwise_affine_hash_admission.md": "104e44761d968aa49fee424187daccc33ceba209d1526892abbb3f93cbba7bf2",
+    "research__closure_expansion__20_formal_closure_synthesis__2026-12-11_canonical_source_hash_bridge.md": "95b917751d0e7928b63f324f715dc5c5ae2298c376e75e5b6e04bc8b157fee93",
+    "research__unconditional_registry_audit_2026-12-11.json": "6554cb6783cc9dfa6005ed945cc0a23c9fd1c9c5d5a565178bd7b4d31e0831f4",
+    "unconditional.txt": "56e588c4d65c2cdd26d9fa3757bf0a827dc1ad5d48af1fd533d946448d5fabb5",
+    "witness_checked_completeness.md": "d8b17744c5d0d8c8e165854db125ed850383747b8018da1d08104d144b472675"
+  },
+  "status": "finite audits independently rerun; no new general theorem"
+}

@@ -1,0 +1,96 @@
+{
+  "ring": "GF(2), free or two-bucket partially commutative as specified",
+  "xy_plus_yx_nonzero_in_same_bucket": true,
+  "xy_plus_yx_zero_in_different_buckets": true,
+  "two_bucket_colorings_of_three_variables": [
+    {
+      "buckets": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "nonzero_commutators": [
+        "xy",
+        "xz",
+        "yz"
+      ]
+    },
+    {
+      "buckets": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "nonzero_commutators": [
+        "xy"
+      ]
+    },
+    {
+      "buckets": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "nonzero_commutators": [
+        "xz"
+      ]
+    },
+    {
+      "buckets": {
+        "x": 0,
+        "y": 1,
+        "z": 1
+      },
+      "nonzero_commutators": [
+        "yz"
+      ]
+    },
+    {
+      "buckets": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "nonzero_commutators": [
+        "yz"
+      ]
+    },
+    {
+      "buckets": {
+        "x": 1,
+        "y": 0,
+        "z": 1
+      },
+      "nonzero_commutators": [
+        "xz"
+      ]
+    },
+    {
+      "buckets": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "nonzero_commutators": [
+        "xy"
+      ]
+    },
+    {
+      "buckets": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "nonzero_commutators": [
+        "xy",
+        "xz",
+        "yz"
+      ]
+    }
+  ],
+  "u1577_ordered_local_identity_zero_in_free_ring": true,
+  "repeated_squaring_multiplication_gates": 100,
+  "repeated_squaring_output_degree": 1267650600228229401496703205376,
+  "minimum_linear_edge_abp_depth_for_this_polynomial": 1267650600228229401496703205376,
+  "status": "finite symbolic controls passed; no general lift or source coverage proved"
+}

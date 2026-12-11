@@ -1,0 +1,32 @@
+{
+  "field": "GF(7)",
+  "nonzero_polynomials_degree_at_most_three": 2400,
+  "ordered_two_challenge_checks": 117600,
+  "root_histogram": {
+    "degree_0_roots_0": 6,
+    "degree_1_roots_1": 42,
+    "degree_2_roots_0": 126,
+    "degree_2_roots_1": 42,
+    "degree_2_roots_2": 126,
+    "degree_3_roots_0": 672,
+    "degree_3_roots_1": 924,
+    "degree_3_roots_2": 252,
+    "degree_3_roots_3": 210
+  },
+  "fixed_nonzero_polynomial_passing_seed_count": 1,
+  "postchallenge_nonzero_polynomial_passing_seed_count": 7,
+  "all_field_false_identity_without_degree_cap": [
+    0,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "fixed_small_sample_set_counterexamples": 400,
+  "forced_digest_bucket_count": 1,
+  "retained_exact_statement_count": 3,
+  "status": "all finite controls passed; no source-coverage inference"
+}

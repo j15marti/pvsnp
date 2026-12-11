@@ -1,0 +1,117 @@
+{
+  "Boolean_zero_but_formally_nonzero": [
+    [
+      [
+        "x",
+        1
+      ]
+    ],
+    [
+      [
+        "x",
+        2
+      ]
+    ]
+  ],
+  "constant_hash_exact_source_scope_rejections": [
+    "terminal_polarity",
+    "field",
+    "encoder",
+    "challenge_alias",
+    "response_extraction_scope",
+    "unreachable_configurations",
+    "inference"
+  ],
+  "explicit_Boolean_ideal_lift_checked": true,
+  "formal_U1577_identities": 2,
+  "forward_product_consistency_Boolean_controls": 21,
+  "forward_product_endpoint_controls": 6,
+  "limitations": [
+    "No general deterministic PIT algorithm implemented.",
+    "No proof of source-wide compact IPS coverage.",
+    "No canonical PACD bytecode interpreter simulated.",
+    "Exact equality, not a hash collision assumption, authorizes reuse.",
+    "Ordinary machine, bit-cost and cumulative-memory bounds are not benchmarked by this finite Python audit."
+  ],
+  "scope": "U1577 formal polynomial and exact source/scope lookup controls; no new theorem",
+  "scope_sha256_for_integrity_only": "27fb4efdbb8dbf74fa4a97a0d5e5fd8ce142a4cc843c1eef514912b048379e95",
+  "source_mutation_nonzero_residuals": {
+    "independent_challenges": [
+      [
+        [
+          "h1",
+          1
+        ],
+        [
+          "h2",
+          1
+        ],
+        [
+          "y",
+          1
+        ]
+      ],
+      [
+        [
+          "h1",
+          1
+        ],
+        [
+          "h2",
+          1
+        ],
+        [
+          "yp",
+          1
+        ]
+      ],
+      [
+        [
+          "y",
+          1
+        ],
+        [
+          "z",
+          1
+        ]
+      ],
+      [
+        [
+          "yp",
+          1
+        ],
+        [
+          "z",
+          1
+        ]
+      ]
+    ],
+    "removed_decoder_nonlinearity": [
+      [
+        [
+          "h1",
+          1
+        ],
+        [
+          "h2",
+          1
+        ]
+      ]
+    ],
+    "removed_encoder_nonlinearity": [
+      [
+        [
+          "x1",
+          1
+        ],
+        [
+          "x2",
+          1
+        ]
+      ]
+    ]
+  },
+  "source_sha256_for_integrity_only": "ea58ff07aa14e50b12c61f606917c5cceebfe1c3cb619e8c5c24db181f8364d3",
+  "status": "all exact controls passed",
+  "terminal_flip_preserves_PIT_but_accepts": true
+}
