@@ -7057,6 +7057,21 @@ For abstract affine-bijunctive F and relaxation R with the same retained guard; 
 Proof: https://github.com/j15marti/pnp/blob/1e0c15a2c4c360dfa27c2c3e66a19bfe46e0486d/research/specialized/affine-bijunctive/2026-11-25_1325_AB03.md
 Location: Theorem 1: exact cooperative affine/quadratic normalization
 
+[U1398] Order-separated Boolean vanishing residual verification
+For source-authenticated GF(2) local vanishing-feature residuals supplied as s additive groups of common-order ROABP products, deterministic white-box PIT checks the complete Boolean identity at W^{O(2^s)} m^{O(s)} arithmetic cost with all factor, emission and source-binding costs charged; different groups need not share an order.
+Proof: https://github.com/j15marti/pvsnp/blob/2cab56a22555afbe625dc72ee88286b0348456d2/research/bitmap_closure_agents/01_observable_quotients/2026-12-11_1758Z_order_separated_vanishing_modules.md
+Location: Section 1
+
+[U1399] Simultaneous-order cyclic equality bank rank separation
+The m cyclic matching equality predicates on two m-bit blocks admit a separate-order width-two bank with O(m^2 log m) explicit bits, while every single shared order forces some predicate's aggregate linear-program width to be at least 2^{ceil(m/2)}.
+Proof: https://github.com/j15marti/pvsnp/blob/2cab56a22555afbe625dc72ee88286b0348456d2/research/bitmap_closure_agents/01_observable_quotients/2026-12-11_1758Z_order_separated_vanishing_modules.md
+Location: Section 2
+
+[U1400] Cyclic equality PACD cylinder coverage
+For the specified fixed native source machine and d>=6, a sound prefix-specific ordinary sequential checker admits every complementary accepting payload in that cylinder with density (1/2)(1-2^{-2m} sum_u |Orb(u)|) and charged polynomial time independent of d in exponent, not canonical self-code coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/2cab56a22555afbe625dc72ee88286b0348456d2/research/bitmap_closure_agents/01_observable_quotients/2026-12-11_1758Z_order_separated_vanishing_modules.md
+Location: Section 3
+
 END OF INDEX
 New results should be appended with new stable IDs after their written proof is available.
 
