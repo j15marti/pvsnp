@@ -7199,3 +7199,14 @@ Location: Sections 2–3
 For a fixed local-input-head nondeterministic UNSAT recognizer with an accepting branch of work-CM exponent m on every UNSAT input and fixed local/final UNSAT recognizers with accepting-time exponents alpha,beta in the stated locally reducible encoding, necessarily alpha*m>=2 or beta*(m-1/alpha)>=1; the matched single-recognizer consequence is m>=sqrt(2), without a SAT-side resource bound or random-access transfer.
 Proof: https://github.com/j15marti/pvsnp/blob/8de62a5b5d2a495f11effd020b35543482fb665e/research/closure_expansion/13_clock_and_wrapper/2026-12-11_1833Z_local_window_checkpoint_reflection.md
 Location: Sections 1–3
+
+
+[U1424] Rank-loss amortized sparse matrix words
+For source-authenticated independent-choice GF(2) width-q matrix words at fixed common immutable labels, with invertible frames and identity in every normalized regular span, e exceptional occurrences of nullity bounds nu_j need at most q-1+sum nu_j selected regular factors plus all e exceptions for a sparse virtual word detecting any nonzero terminal readout; the bound is tight in that word format.
+Proof: https://github.com/j15marti/pvsnp/blob/7f39c6d1d056b6a657ac771651240487288ff96e/research/closure_expansion/11_indexed_matrix_grammar/2026-12-11_1832Z_rank_loss_sparse_word_grammar.md
+Location: Section 2
+
+[U1425] Sparse common-label counterexample reduction
+For the preceding matrix grammar valid pointwise on the independent Boolean label cube, authenticated normalized factor degree delta and endpoint degrees delta_in,delta_out suffice to test nonrejection with shared labels of Hamming weight at most min(k,delta*(q-1+e+sum nu_j)+delta_in+delta_out), without materializing the full labels; source and access costs remain charged.
+Proof: https://github.com/j15marti/pvsnp/blob/7f39c6d1d056b6a657ac771651240487288ff96e/research/closure_expansion/11_indexed_matrix_grammar/2026-12-11_1832Z_rank_loss_sparse_word_grammar.md
+Location: Section 3
