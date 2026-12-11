@@ -7432,3 +7432,9 @@ Location: Section 2
 Scalar commuting repeated-label factors x and 1+x refute independent occurrence choices and admit a width-one grouped contraction on the stated fixed native PACD cylinder, while universal zero testing of explicit width-five repeated-label permutation words with per-step quadratic switching rank at most one is coNP-complete by constructive Barrington compilation.
 Proof: https://github.com/j15marti/pvsnp/blob/a94d78a5567a32c9952035d6c7ed31446de888c7/research/bitmap_closure_agents/09_adversarial_audit/2026-12-11_1927Z_observable_commutation_live_label.md
 Location: Section 3
+
+
+[U1470] Translated trace exact repeat authentication
+For a fixed finite-alphabet local-head machine and supplied cyclic block with fixed writes/no-change actions, authenticated read sets and control effects, exact default-plus-exception initial tapes, and binary repeat count, nearest-writer arithmetic progressions decide consistency and provide exact post-state point queries in polynomial time in the explicit block, input and logarithmic horizon, without expanding repetitions; universal rejection additionally requires all choices have the authenticated effect and a rejecting suffix.
+Proof: https://github.com/j15marti/pvsnp/blob/8909fff7be43feb62499174e383cf9d9c9eb683f/research/bitmap_closure_agents/10_synthesis/2026-12-11_1931Z_translated_trace_exact_reuse.md#2-exact-translated-repeat-guard-theorem
+Location: Section 2
