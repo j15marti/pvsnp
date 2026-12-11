@@ -7127,3 +7127,13 @@ Location: Section 1
 For disjoint private module scopes of size b=o(n log n) in the actual total reset/perfect-matching relational model, the sound hard-table acceptor density satisfies delta<=min(1,exp(W-(h0-r)/b)), and the stated extraction avoids full palette-seed enumeration in charged O(2^(r+b) poly(L)) ordinary multitape time.
 Proof: https://github.com/j15marti/pvsnp/blob/0ece422ba961e42bd3ae7f7461fdb733f04ae20c/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_1821Z_isolating_hash_module_palette.md
 Location: Section 2
+
+[U1410] Exact Boolean homomorphic matrix hashes are restricted evaluations
+For a fixed field-linear multiplicative map from the Boolean function algebra on m bits into w-by-w matrices, the nonzero point idempotents have disjoint ranges, so exact zero detection even on all singleton-support predicates requires w>=2^m; this constrains the stated hash representation only.
+Proof: https://github.com/j15marti/pvsnp/blob/0bbcd6ddaa1781c030172a3a1e4bb1059eb4f839/research/bitmap_closure_agents/09_adversarial_audit/2026-12-11_1825Z_boolean_hash_algebra_audit.md
+Location: Section 1
+
+[U1411] Sparse formal truncated-series hash and indexed verification
+The substitution x_i=(1+t)^((D+1)^(i-1)) modulo t^s over Q is multiplicative and detects every nonzero formal polynomial with at most s monomials and individual degree at most D, enabling exact shared-index local arithmetic verification with authenticated sparsity, degree, coefficient and source bounds; it does not descend to the Boolean quotient.
+Proof: https://github.com/j15marti/pvsnp/blob/0bbcd6ddaa1781c030172a3a1e4bb1059eb4f839/research/bitmap_closure_agents/09_adversarial_audit/2026-12-11_1825Z_boolean_hash_algebra_audit.md
+Location: Section 2
