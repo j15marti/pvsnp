@@ -7954,3 +7954,19 @@ Location: Equation (11) and Theorem 3
 For complete native cost bounded by K N^a H^rho polylog(NH), replacing H=N^h by H=N^h g(N) at a+rho h=h gives cost/clock bounded by O(g(N)^(rho-1) polylog(N)), so subpolynomial superpolylog g yields eventual clock fit when rho<1, while source validity, certificate existence, and any additional native simulation powers remain separately required.
 Proof: https://github.com/j15marti/pvsnp/blob/main/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_affine_order_and_exact_source_clocks.md#the-cost-of-extending-a-horizon
 Location: Equations (16) through (19)
+
+[U1567] Rank-one random path-span gap compiler
+For U1552's authenticated immutable-key GF(2) transfer grammar with conditionally fresh private choices, m=2k^2+ceil(log2(12P)) independent GF(4) rank-one combination slots per production give exact zero for every seed on rejecting keys and nonzero with probability at least 11/12 on each accepting key, with charged residual size soft-O(B+E k^4+P k^6) and no separate LOW envelope premise.
+Proof: https://github.com/j15marti/pvsnp/blob/ca33e321967fc52ce6326312470f451f6cbd8afe/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_2115Z_rank_one_span_gap.md#2-rank-one-random-span-compiler-proved
+Location: RSG-1 Section 2
+
+[U1568] Batched selector path-span residual
+Under the same authenticated grammar hypotheses, k^2 universally variable selector slots per production preserve actual existential path support exactly using batched sorting-network table lookup, yielding explicit residual encoding length soft-O(B+E k^2+P k^5), excluding separately charged source construction/authentication.
+Proof: https://github.com/j15marti/pvsnp/blob/ca33e321967fc52ce6326312470f451f6cbd8afe/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_2115Z_rank_one_span_gap.md#3-exact-batched-selector-residual-proved-strongest-exponent
+Location: RSG-1 Section 3
+
+[U1569] Repeated leaf common-slot limitation
+For the specified commuting square-zero generator grammar on k=2^ell states, any common leaf array of fewer than ell linear-combination slots has identically zero ell-fold product, despite a genuinely accepting path; the native fixed PACD prefix has half projected co-source acceptance, not canonical self-prefix coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/ca33e321967fc52ce6326312470f451f6cbd8afe/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_2115Z_rank_one_span_gap.md#4-shared-slot-limit-and-native-projected-control-proved
+Location: RSG-1 Section 4
+
