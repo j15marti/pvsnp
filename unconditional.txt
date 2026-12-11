@@ -7291,3 +7291,13 @@ Location: Sections 1–2
 The explicit pair-equality residual bank has per-cut summed bond dimension at most twice its term count despite a quadratic complete-graph union cut, and the specified two-order native PACD prefix has constant bond dimension and exact three-quarter projected acceptance with prefix-specific polynomial admission, not canonical self-prefix coverage.
 Proof: https://github.com/j15marti/pvsnp/blob/e6002ad3c43dab99427d9184f055e8a620bc3d66/research/bitmap_closure_agents/01_observable_quotients/2026-12-11_1859Z_bond_cut_shared_label_quotients.md
 Location: Section 3
+
+[U1442] Symbolic conditional fixed-point annihilator certificates
+For explicit rational bilinear occurrence trees with genuine shared GF(2) observation labels and affine-guarded quadratic-phase leaf and conditional matrix packets, pointwise fixed-point junction identities give a deterministic exact verifier polynomial in total explicit encoding for universal zero targets, complete with unrestricted finite boundary tables but not necessarily compact packets, without computing Gram counts or requiring idempotence.
+Proof: https://github.com/j15marti/pvsnp/blob/dcf29cb9f3c31d04f060cfb933c479c398e0ff4e/research/bitmap_closure_agents/03_algebraic_certificates/2026-12-11_1905Z_conditional_fixed_point_annihilators.md
+Location: Section 1
+
+[U1443] Counting-free paired CNF identity certificates
+For arbitrary explicit 3CNF F the paired-channel identity (1,-1)(F,F)=0 has constant conditional projector packets at every occurrence-tree node, whereas universal polynomial exact Gram certificates even for this same identity family would imply PP subset NP intersect coNP by exact model counting; this is an implication, not an established collapse or lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/dcf29cb9f3c31d04f060cfb933c479c398e0ff4e/research/bitmap_closure_agents/03_algebraic_certificates/2026-12-11_1905Z_conditional_fixed_point_annihilators.md
+Location: Section 2
