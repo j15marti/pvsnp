@@ -7256,3 +7256,8 @@ Location: Sections 2–3
 For the specified fixed native PACD source with L0 independent choice bits and an irrelevant running-OR accumulator, any exact all-table native-history flat signed packet graph (table-independent addresses, arbitrary local Boolean functions, even output-dependent addresses) requires a packet with at least L0 reads by real multilinear degree, excluding subcritical representation coverage on the accepting half-cylinder while a source-specific guarded semantic proof remains near-linear.
 Proof: https://github.com/j15marti/pvsnp/blob/4219ceee550723dab1b11eedb2fe6d30b98660d0/research/closure_expansion/17_history_compression/2026-12-11_1848Z_shared_table_relational_history_moments.md
 Location: Section 4
+
+[U1435] Fixed-port rank-one affine game PSPACE-completeness
+For explicit polynomial-horizon chronological full-information Boolean games on a zero initial state and one-bit terminal payoff, PSPACE-completeness persists when every gate is a local rank-one affine involution on augmented GF(2) states and every player choice is identity versus the same physical two-coordinate swap, with deterministic routing charged.
+Proof: https://github.com/j15marti/pvsnp/blob/85577ae8eaffbb7a226f2ad0e28aaaba412fbade/research/closure_expansion/18_adversarial_machine_game/2026-12-11_1851Z_fixed_port_rank_one_affine_games.md
+Location: Section 1
