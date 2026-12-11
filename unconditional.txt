@@ -7488,3 +7488,58 @@ Location: Section 2
 On the stated three-chart family with weight 2^(h+k), every explicit rational degree-one subunit certificate has common denominator exceeding 2^((h+k)/2), forcing Omega(k) encoded coefficient bits; a fixed native PACD prefix with k=N^(d-2+o(1)) has half projected acceptance and an independent near-linear guarded rejection proof, not general coverage.
 Proof: https://github.com/j15marti/pvsnp/blob/5b416885939028dc65efe2c0448bea3d7b7d9e44/research/closure_expansion/14_moment_gap/2026-12-11_1938Z_three_chart_fibonacci_moment_precision.md
 Location: Section 3
+
+[U1481] Uncapped fixed-ID PC grammar identity checking
+For explicitly authenticated integer source axioms and a fixed-ID polynomial-calculus instruction grammar, failed formal terminal equality has a polynomial-length integer-point and composite-modulus witness evaluated through the grammar, yielding coNP membership and an explicit Circuit-UNSAT residual without sparse-support or numerical intermediate-height caps.
+Proof: https://chatgpt.com/library?file_id=libfile_d64ed2fb5e78819186a4316054845c7d&account_id=personal
+Location: Sections 2–3, Theorem 3.2
+Source package: https://chatgpt.com/library?file_id=libfile_d312f315c8288191b6ce03a559f2f25f&account_id=personal
+
+
+[U1482] Shared division-free difference decomposition
+A fan-in-two arithmetic DAG C(X,Y) over a commutative ring admits C(X,Y)-C(X,0)=sum_i Y_i W_i(X,Y) with O(edges) shared additional arithmetic gates by reverse difference-weight propagation, preserving original constants and requiring no degree or sparsity bound.
+Proof: https://chatgpt.com/library?file_id=libfile_d64ed2fb5e78819186a4316054845c7d&account_id=personal
+Location: Section 4.2, Lemma 4.1
+Source package: https://chatgpt.com/library?file_id=libfile_d312f315c8288191b6ce03a559f2f25f&account_id=personal
+
+
+[U1483] Source-preserving compressed PC and integer IPS equivalence
+Fixed-ID compressed polynomial-calculus refutations and general division-free integer IPS refutations of the same explicit source are polynomially intertranslatable, with five formal polynomial registers sufficient from IPS to grammar and all source, constant and ID encodings charged.
+Proof: https://chatgpt.com/library?file_id=libfile_d64ed2fb5e78819186a4316054845c7d&account_id=personal
+Location: Section 4.3, Theorem 4.2
+Source package: https://chatgpt.com/library?file_id=libfile_d312f315c8288191b6ce03a559f2f25f&account_id=personal
+
+
+[U1484] PIT equivalence for fixed-source grammar checking
+Formal terminal-identity checking for source-bound fixed-ID PC grammars is polynomially equivalent to integer PIT, with PIT hardness already using five registers and the fixed contradictory source Z and 1-Z; this is not a coNP-completeness claim.
+Proof: https://chatgpt.com/library?file_id=libfile_d64ed2fb5e78819186a4316054845c7d&account_id=personal
+Location: Section 4.4, Corollary 4.3
+Source package: https://chatgpt.com/library?file_id=libfile_d312f315c8288191b6ce03a559f2f25f&account_id=personal
+
+
+[U1485] Universal template and grammar reuse with exact source binding
+Universally certified ring consequences permit arbitrary circuit substitutions, and acyclic grammar productions with verified universal boundary/source/scope contracts authenticate their expansions at explicit matching cost plus distinct template-certification costs, without a separate expansion-length factor.
+Proof: https://chatgpt.com/library?file_id=libfile_d64ed2fb5e78819186a4316054845c7d&account_id=personal
+Location: Section 5 and the package's template_ledger_grammar_audit.md
+Source package: https://chatgpt.com/library?file_id=libfile_d312f315c8288191b6ce03a559f2f25f&account_id=personal
+
+
+[U1486] Quadratic collision-rank signed-energy contraction
+For explicit jointly quadratic signed packets with authenticated quadratic read-address equality equations over one independent immutable Boolean table, exact energy requires at most sum_ij 2^(r_ij+2t_ij+b_i+b_j) quadratic Gauss sums with polynomial bit overhead, including unattainable observation-label cancellation without a feasibility oracle.
+Proof: https://chatgpt.com/library?file_id=libfile_d64ed2fb5e78819186a4316054845c7d&account_id=personal
+Location: Section 6, Theorem 6.1; full normalization and exact audit in quadratic_alias_theorem.md
+Source package: https://chatgpt.com/library?file_id=libfile_d312f315c8288191b6ce03a559f2f25f&account_id=personal
+
+
+[U1487] Triangular affine-quadratic address-chart DAG summaries
+The table-independent reversible maps g_a(u,v)=(Au+Fa+c,Bv+q(u,a)), with constant invertible binary A,B and quadratic q, are closed under composition and inversion and admit polynomial-size exact summaries of shared composition DAGs, yielding quadratic effective addresses after affine bases and a common injective outer map.
+Proof: https://chatgpt.com/library?file_id=libfile_d64ed2fb5e78819186a4316054845c7d&account_id=personal
+Location: Section 7, Proposition 7.1
+Source package: https://chatgpt.com/library?file_id=libfile_d312f315c8288191b6ce03a559f2f25f&account_id=personal
+
+
+[U1488] Independent reversible charts retain Circuit-UNSAT
+Two independently reversible full-register address charts with clean work bits restored can encode any Boolean circuit C so that E[(V(A0)-V(A1))^2]=#SAT(C)/2^(m+1), showing that reversibility alone does not supply the restricted quadratic-chart source conversion.
+Proof: https://chatgpt.com/library?file_id=libfile_d64ed2fb5e78819186a4316054845c7d&account_id=personal
+Location: Section 7, final construction
+Source package: https://chatgpt.com/library?file_id=libfile_d312f315c8288191b6ce03a559f2f25f&account_id=personal
