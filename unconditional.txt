@@ -7770,3 +7770,13 @@ Location: Sections 2–3
 Disjoint n-bit nonzero-test modules on a 2^n-bit input have width two, inclusive live overlap n, density >=1-1/n, and minimum accepting Hamming weight floor(2^n/n), refuting an unrestricted unary-style distance bound for multi-label resets.
 Proof: https://github.com/j15marti/pvsnp/blob/2e681aa25dd08f7f7a430e5bf1b74966da396f0e/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_2042Z_live_interval_color_contraction.md#2-singleton-reset-theorem-proved
 Location: Section 2
+
+[U1532] Constructive phase-indexed guarded affine policy receipts
+For a source-authenticated explicit periodic GF(2) affine edge schedule with guards of listed affine observations, least phase-wise guard-row pullback closure is polynomially constructible and its exact quotient path compatibility enables homogeneous matrix-span composition and binary clock powering for universal affine terminal rejection with charged rank-sensitive cost.
+Proof: https://github.com/j15marti/pvsnp/blob/56e78463a9ec8dd320cc0a1e8704af5ddf3977c8/research/closure_expansion/13_clock_and_wrapper/2026-12-11_2040Z_phase_guard_policy_quotient.md#2-constructive-phase-guard-bank-proved
+Location: Sections 2–3 and 5
+
+[U1533] Moving-guard phase rank separation
+The specified cyclic swap-and-toggle native guarded affine schedule has rank-one least phase-wise banks but rank k for any common bank containing all listed guard rows, with exact three-quarter projected co-source acceptance and prefix-specific near-linear admission, not general canonical coverage or a lower bound on arbitrary representations.
+Proof: https://github.com/j15marti/pvsnp/blob/56e78463a9ec8dd320cc0a1e8704af5ddf3977c8/research/closure_expansion/13_clock_and_wrapper/2026-12-11_2040Z_phase_guard_policy_quotient.md#4-phase-specific-rank-separation-and-native-source-proved
+Location: Section 4
