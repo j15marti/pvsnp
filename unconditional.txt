@@ -7422,3 +7422,13 @@ Location: Sections 2–3
 For N0=2^n observed addresses and a uniformly random set of n^2 shared addresses, with probability 1-2^-Omega(n^3) every <=n^2-gate mask with support O(n^2 log n) misses more than half the shared set, excluding universal cheap small-support mask coverage in this specific interface model.
 Proof: https://github.com/j15marti/pvsnp/blob/d48c2c0dbe7619e89712af35d11f6cb7f7294ced/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_1916Z_mask_conditioned_shared_palette.md
 Location: Section 3
+
+[U1468] Observable-quotient commuting reorder and exact live-label spans
+For an explicit GF(2) repeated-label matrix word with fixed terminal functional, the least all-word invariant column span authenticates distinct-label swaps modulo its annihilator, and any certified topological order with live-label width w admits exact universal-zero checking by conditional spans in 2^(O(w)) times polynomial explicit length, with source binding and order acquisition charged.
+Proof: https://github.com/j15marti/pvsnp/blob/a94d78a5567a32c9952035d6c7ed31446de888c7/research/bitmap_closure_agents/09_adversarial_audit/2026-12-11_1927Z_observable_commutation_live_label.md
+Location: Section 2
+
+[U1469] Commuting repeated-label alias counterexample and width-five boundary
+Scalar commuting repeated-label factors x and 1+x refute independent occurrence choices and admit a width-one grouped contraction on the stated fixed native PACD cylinder, while universal zero testing of explicit width-five repeated-label permutation words with per-step quadratic switching rank at most one is coNP-complete by constructive Barrington compilation.
+Proof: https://github.com/j15marti/pvsnp/blob/a94d78a5567a32c9952035d6c7ed31446de888c7/research/bitmap_closure_agents/09_adversarial_audit/2026-12-11_1927Z_observable_commutation_live_label.md
+Location: Section 3
