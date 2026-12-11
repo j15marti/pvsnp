@@ -7554,3 +7554,8 @@ Location: Section 1
 For the same domain and an optimized fixed k-bit linear sketch, the exact worst-fiber rational weight degree is ceil(s/(2(k+1)))-1, attainable by a common block-parity scheme with nonnegative weights; acquisition and source binding separately charged.
 Proof: https://github.com/j15marti/pvsnp/blob/30174ed9c51265125fcf948239e701c4b1c12102/research/closure_expansion/15_functional_synthesis/2026-12-11_1940Z_affine_selector_weight_degree.md#2-optimal-fixed-linear-sketch-tradeoff
 Location: Section 2
+
+[U1491] Translated relational cell history index
+For a source-authenticated cyclic single-writable-tape schedule with fixed control and motion, fresh per-cell nondeterministic total symbol relations, explicit initial default/exceptions and binary horizon, exact all-repeat read-guard validity, reachable cell symbol sets and directed-neighbor predecessor queries have polynomial cost in the explicit schedule/source and logarithmic horizon, with no expanded history enumeration.
+Proof: https://github.com/j15marti/pvsnp/blob/7b2ecab63c35125a24b2a227333eadc5be64e790/research/closure_expansion/17_history_compression/2026-12-11_1944Z_translated_relational_cell_index.md
+Location: Sections 2–3
