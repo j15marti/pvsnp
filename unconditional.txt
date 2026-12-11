@@ -7733,3 +7733,13 @@ Location: Section 1
 For the explicit total perfect-matching/reset relational model with independent private scopes and authenticated repeated labels, a sound hard-table acceptor satisfies e+b(w+floor(ln(1/delta)))>h0=Theta(n log n), where e counts shared addresses outside an arbitrary subset of at most c n^2 log n addresses; no shared-address geometry restriction is required.
 Proof: https://github.com/j15marti/pvsnp/blob/0da002cad0f5bfc772f7137f1e8e105ed7a919e4/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_2033Z_selector_projected_hash_palette.md
 Location: Section 2
+
+[U1525] Polynomial endpoint-conditioned relational receipt monoid
+For U1499's explicit GF(2) independent-cell affine register schedule with authenticated edges and binary repetition, square-free degree-q feature spans compose exactly via a bilinear sumset map, deciding all degree-at-most-q terminal vanishing predicates in polynomial work in the explicit encoding and D=sum_{i<=q} binom(k,i), without expanding the horizon.
+Proof: https://github.com/j15marti/pvsnp/blob/f97fb4da38cc0013ccb331c512d2516f9d0b517b/research/bitmap_closure_agents/10_synthesis/2026-12-11_2038Z_polynomial_relational_receipt_monoid.md#2-polynomial-endpoint-conditioned-monoid-proved
+Location: Section 2
+
+[U1526] Exact missing-point degree boundary
+For the stated explicit two-symbol-cell affine schedule, the full k-bit cube and cube missing one target have identical degree-q evaluation spans for every q<k but different degree-k terminal equality reachability, a limitation of the explicit feature format rather than a general algorithmic lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/f97fb4da38cc0013ccb331c512d2516f9d0b517b/research/bitmap_closure_agents/10_synthesis/2026-12-11_2038Z_polynomial_relational_receipt_monoid.md#3-exact-degree-boundary-proved
+Location: Section 3
