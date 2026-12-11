@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+### Relational affine hash monoid (RAHM-1), December 11, 2026 UTC
+[Proof, charged model and dependency audit](research/closure_expansion/20_formal_closure_synthesis/2026-12-11_1957Z_relational_affine_hash_monoid.md) · [commit c7209d9](https://github.com/j15marti/pvsnp/commit/c7209d9a3240dc7e1407919be7fad45334aad4b9) · U1499–U1500.
+**Proved scoped synthesis:** endpoint-conditioned affine hulls of weighted local paths compose exactly under chronological phase matrices for independent-cell zero-drift periodic schedules. Binary powering verifies all affine terminal predicates, with no expanded history, even with singular matrices and genuine local nondeterminism. A mirrored native PACD prefix has vanishing rolling register on every path and exactly half projected co-source acceptance; near-linear specialized admission does not cover the canonical self-prefix. Exact tests: 350 systems, 1,020 global hulls, 3,320 endpoint-conditioned hulls, 96,126 affine tests, binary repeat 2^100, zero discrepancies. Hash summaries establish recurrence semantics, not unavoidable sequential work. ABRM's original-scale crossing and independent canonical coverage remain unproved; no separation claimed.
+
 ### Indexed algebraic proofs and quadratic address contraction, December 11, 2026 (Pacific Time)
 
 [15-page proof and closure audit](https://chatgpt.com/library?file_id=libfile_d64ed2fb5e78819186a4316054845c7d&account_id=personal) · [Complete LaTeX, three audit suites and results](https://chatgpt.com/library?file_id=libfile_d312f315c8288191b6ce03a559f2f25f&account_id=personal) · unconditional index U1481–U1488.
