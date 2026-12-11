@@ -1,5 +1,10 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+### Translated trace authentication and exact reuse (TTAR-1), December 11, 2026 UTC
+[Proof and audit](research/bitmap_closure_agents/10_synthesis/2026-12-11_1931Z_translated_trace_exact_reuse.md) · [commit 8909fff](https://github.com/j15marti/pvsnp/commit/8909fff7be43feb62499174e383cf9d9c9eb683f) · U1470.
+**Scoped result:** for authenticated cyclic finite-tape traces with fixed writes, read guards and net head translations, exact nearest-writer arithmetic progressions verify all repeats and post-state point queries without expanding the binary horizon. Universal rejection requires all choices have the verified effect and a rejecting suffix. 10,000 random traces / 4,092 distinct external payloads tested, zero discrepancies. **Williams correction:** the established general polynomial time-space product exponent is phi (Theorem 4.11), not 2cos(pi/7); the latter applies at subpolynomial space (see Section 4.5 footnote 9, [original paper](https://people.csail.mit.edu/rrw/automated-lbs.pdf)). Exact positive-space certificate at c=1.246, eps=.623 reproduced independently. Mandatory canonical self-prefix coverage remains open. No P versus NP separation.
+
+
 ### Exact hashes and indexed proof authentication, December 11, 2026 (Pacific Time)
 
 The revised paper records each reuse as a separately hashed ledger event and checks the exact referenced derivation and assumption scope.
