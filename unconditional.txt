@@ -7543,3 +7543,14 @@ Two independently reversible full-register address charts with clean work bits r
 Proof: https://chatgpt.com/library?file_id=libfile_d64ed2fb5e78819186a4316054845c7d&account_id=personal
 Location: Section 7, final construction
 Source package: https://chatgpt.com/library?file_id=libfile_d312f315c8288191b6ce03a559f2f25f&account_id=personal
+
+
+[U1489] Exact affine weighted-selector degree
+For a nonempty affine Boolean domain excluding zero and minimum constant-one dual weight s, rational coordinate weights with sum z_i w_i=1 on the domain have exact minimum maximum degree ceil(s/2)-1 even with nonnegativity on the whole Boolean cube, while GF(2) admits constant weights; degree statement is not a general circuit-size bound.
+Proof: https://github.com/j15marti/pvsnp/blob/30174ed9c51265125fcf948239e701c4b1c12102/research/closure_expansion/15_functional_synthesis/2026-12-11_1940Z_affine_selector_weight_degree.md#1-exact-minimum-degree-theorem
+Location: Section 1
+
+[U1490] Exact affine weighted-selector linear sketch tradeoff
+For the same domain and an optimized fixed k-bit linear sketch, the exact worst-fiber rational weight degree is ceil(s/(2(k+1)))-1, attainable by a common block-parity scheme with nonnegative weights; acquisition and source binding separately charged.
+Proof: https://github.com/j15marti/pvsnp/blob/30174ed9c51265125fcf948239e701c4b1c12102/research/closure_expansion/15_functional_synthesis/2026-12-11_1940Z_affine_selector_weight_degree.md#2-optimal-fixed-linear-sketch-tradeoff
+Location: Section 2
