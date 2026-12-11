@@ -7059,3 +7059,8 @@ Location: Theorem 1: exact cooperative affine/quadratic normalization
 
 END OF INDEX
 New results should be appended with new stable IDs after their written proof is available.
+
+[U1397] Rank-adaptive dual reflection and guarded affine interpolation (RADI-1)
+Explicit selector-parametrized GF(2) linear systems, including cyclic and rank-varying systems, admit a uniform polynomial-size pointwise exact inconsistency flag and dual multiplier circuit with local formal ideal transport; combined split systems yield a separator affine in shared linear variables on inconsistent selector fibers. Universal residual validity remains coNP-complete even for independent three-bit private blocks with affine shared-selector coefficients.
+Proof: https://github.com/j15marti/pvsnp/blob/45e1adee84ad7cdc783bf50f8bfa2f041a51ccc6/research/closure_expansion/19_proof_complexity/2026-12-11_1757Z_rank_adaptive_dual_interpolation.md
+Location: Sections 1–3
