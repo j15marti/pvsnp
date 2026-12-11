@@ -7116,3 +7116,14 @@ Location: Section 1
 For the stated fixed-tape visited-work-footprint or compatible bounded-word model and explicit locally reducible SAT encoding, a sound deterministic partial UNSAT recognizer complete on UNSAT with accepting cumulative-memory exponent m and a sound complete nondeterministic UNSAT recognizer with accepting-time exponent alpha necessarily satisfy alpha(m-1)>=1, even without SAT-side resource bounds or deterministic simulation of the virtual reduction; in particular a single such deterministic recognizer has m>=phi.
 Proof: https://github.com/j15marti/pvsnp/blob/a2a9a3ed5b1344d88a58b42198e482719f579cc2/research/bitmap_closure_agents/06_williams_transfers/2026-12-11_1825Z_one_sided_virtual_checkpoint_CM.md
 Location: Sections 1–3
+
+
+[U1408] Isolating-hash low-circuit module palettes
+For any explicitly listed polynomial-in-2^n family of address scopes of size b=o(n log n), a deterministic scope-dependent bank of linear hashes yields exactly uniform local Boolean marginals from a palette of o(n^2)-gate functions, without any residue or affine-independence geometry requirement.
+Proof: https://github.com/j15marti/pvsnp/blob/0ece422ba961e42bd3ae7f7461fdb733f04ae20c/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_1821Z_isolating_hash_module_palette.md
+Location: Section 1
+
+[U1409] Arbitrary-scope guarded MCSP density and deterministic seed extraction
+For disjoint private module scopes of size b=o(n log n) in the actual total reset/perfect-matching relational model, the sound hard-table acceptor density satisfies delta<=min(1,exp(W-(h0-r)/b)), and the stated extraction avoids full palette-seed enumeration in charged O(2^(r+b) poly(L)) ordinary multitape time.
+Proof: https://github.com/j15marti/pvsnp/blob/0ece422ba961e42bd3ae7f7461fdb733f04ae20c/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_1821Z_isolating_hash_module_palette.md
+Location: Section 2
