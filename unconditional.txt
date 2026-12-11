@@ -7755,3 +7755,18 @@ Location: Section 4
 For fixed k>=1 and q>=1, at all sufficiently large N a table on (k+1)ceil(log2 N) bits lies at Hamming distance at least one quarter of its length from every size-N^k q-block quantified bounded-fanin Boolean circuit, and padding by arbitrary irrelevant external bits preserves at least one-quarter error on every fixed padding fiber for any common size-N^k circuit; actual PACD source realization requires NP=coNP and is not registered as unconditional.
 Proof: https://github.com/j15marti/pvsnp/blob/a69f17c69840b5babefb36547232ac2a9289d919/research/closure_expansion/12_source_coverage/2026-12-11_2039Z_quantified_hard_table_cylinder.md#2-unconditional-quantified-table-counting-and-restriction
 Location: Section 2
+
+[U1529] Live-interval color contraction for matching relations
+In an explicit layered relational program where every assignment's transition contains a perfect matching, any nonempty accepting set contains a word within Hamming distance lambda(w-1) of every baseline, with lambda the maximum inclusive label-lifetime overlap and w boundary width, regardless of the total number of repeated labels.
+Proof: https://github.com/j15marti/pvsnp/blob/2e681aa25dd08f7f7a430e5bf1b74966da396f0e/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_2042Z_live_interval_color_contraction.md#1-model-and-live-color-theorem-proved
+Location: Section 1
+
+[U1530] Unary reset live-label density contraction
+For the stated total matching-or-state-independent-reset format with at most one external label per primitive transition, projected acceptance density delta>0 guarantees distance <=lambda(w-1)+1+floor(log2(1/delta)) from every baseline, giving the scoped low-threshold MCSP density exclusion in Section 3.
+Proof: https://github.com/j15marti/pvsnp/blob/2e681aa25dd08f7f7a430e5bf1b74966da396f0e/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_2042Z_live_interval_color_contraction.md#2-singleton-reset-theorem-proved
+Location: Sections 2–3
+
+[U1531] Multi-label reset live-width counterexample
+Disjoint n-bit nonzero-test modules on a 2^n-bit input have width two, inclusive live overlap n, density >=1-1/n, and minimum accepting Hamming weight floor(2^n/n), refuting an unrestricted unary-style distance bound for multi-label resets.
+Proof: https://github.com/j15marti/pvsnp/blob/2e681aa25dd08f7f7a430e5bf1b74966da396f0e/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_2042Z_live_interval_color_contraction.md#2-singleton-reset-theorem-proved
+Location: Section 2
