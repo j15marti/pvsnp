@@ -7193,3 +7193,9 @@ Location: Section 2
 The specified fixed native PACD prefix has projected acceptance density 1/2+2^(-h-1) and complete prefix-specific gap admission with O(log h) compact samples despite rank-h common linear features; all codimension-two slice commitments instead require at least r common sample points, not an unrestricted algorithmic lower bound.
 Proof: https://github.com/j15marti/pvsnp/blob/879db233f32678e1b9e745290ccfe68a443e96cc/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_1831Z_dense_linear_phase_orbit_admission.md
 Location: Sections 2–3
+
+
+[U1423] Local-head window checkpoint amplification
+For a fixed local-input-head nondeterministic UNSAT recognizer with an accepting branch of work-CM exponent m on every UNSAT input and fixed local/final UNSAT recognizers with accepting-time exponents alpha,beta in the stated locally reducible encoding, necessarily alpha*m>=2 or beta*(m-1/alpha)>=1; the matched single-recognizer consequence is m>=sqrt(2), without a SAT-side resource bound or random-access transfer.
+Proof: https://github.com/j15marti/pvsnp/blob/8de62a5b5d2a495f11effd020b35543482fb665e/research/closure_expansion/13_clock_and_wrapper/2026-12-11_1833Z_local_window_checkpoint_reflection.md
+Location: Sections 1–3
