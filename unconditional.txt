@@ -7178,3 +7178,18 @@ Location: Sections 2,4
 The specified tagged independent-selector family has 2^s global nonempty collision flats but pair-local rank at most one even for growing quadratic packet supports; its fixed native PACD cylinder has exactly half projected acceptance and complete prefix-specific admission, not canonical self-prefix coverage.
 Proof: https://github.com/j15marti/pvsnp/blob/a902a1229b727ed4d3a8d18eff68f3c57834b901/research/bitmap_closure_agents/10_synthesis/2026-12-11_1830Z_pair_local_address_rank_energy.md
 Location: Section 3
+
+[U1420] Dense-linear phase-orbit gap admission
+For the stated uniform public-coin HIGH/covered-LOW protocol, a common bank of J fixed-degree phases across commitments, each on at most s arbitrary binary linear forms, gives exact HIGH rejection and covered-LOW acceptance by a guessed compact list of O(W^2(1+s+log(J+1))) seeds and a universally authenticated common translation, with fully charged local access.
+Proof: https://github.com/j15marti/pvsnp/blob/879db233f32678e1b9e745290ccfe68a443e96cc/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_1831Z_dense_linear_phase_orbit_admission.md
+Location: Section 1
+
+[U1421] Single-point field projection for finite banks of dense linear spaces
+For J binary linear-form subspaces of rank at most s on r bits, one field point of O(s+log(J+1)+log(r+1)) bits yields a common projection preserving each subspace marginal exactly, supporting the stated source-bound quadratic-majorant sampler with charged field operations and exact HIGH rejection for every guessed point.
+Proof: https://github.com/j15marti/pvsnp/blob/879db233f32678e1b9e745290ccfe68a443e96cc/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_1831Z_dense_linear_phase_orbit_admission.md
+Location: Section 2
+
+[U1422] Dense shared-parity native projected cylinder and common-sample limitation
+The specified fixed native PACD prefix has projected acceptance density 1/2+2^(-h-1) and complete prefix-specific gap admission with O(log h) compact samples despite rank-h common linear features; all codimension-two slice commitments instead require at least r common sample points, not an unrestricted algorithmic lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/879db233f32678e1b9e745290ccfe68a443e96cc/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_1831Z_dense_linear_phase_orbit_admission.md
+Location: Sections 2–3
