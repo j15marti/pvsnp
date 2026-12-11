@@ -7621,3 +7621,21 @@ Location: Section 2
 Under the authenticated trace, joint-pin and row-decomposition hypotheses, H'=PH+J gives H'z_end+c'=Jz_start+Pc+H'delta+c' and the sparse projected moment procedure checks universal endpoint identities without complete snapshot recovery; old trimmed tables may be invalid even when an unchanged subtree's columns are identical.
 Proof: https://github.com/j15marti/pvsnp/blob/5b0a88cd9603b08285ef9b24b03f337f83093718/research/bitmap_closure_agents/02_semantic_rewrites/2026-12-11_2005Z_sparse_projected_guard_transport.md
 Location: Section 3
+
+
+[U1504] Periodic causal transcript authentication
+For a fixed authenticated common periodic affine transcript schedule with homogeneous pair-state dimension D, all causal conflicts between two seed pieces appear within the first min(H,D) periods; disjoint pieces with bounded quadratic guards admit exact nonnegative conflict and threshold mass tests by signed quadratic sums, without seed or horizon expansion.
+Proof: https://github.com/j15marti/pvsnp/blob/9f4189a1f1d5388cd944feeea494b602fa16f013/research/bitmap_closure_agents/04_diagonal_reflection/2026-12-11_2006Z_periodic_causal_guard_reflection.md
+Location: Sections 2–3
+
+
+[U1505] Periodic quadratic source residual authentication
+For an explicitly source-bound periodic affine generator on k Boolean state coordinates whose phase residuals have authenticated degree at most two, checking universal zero on the fixed seed domain for the first min(H,1+k+binom(k,2)) periods suffices for every period; quadratic seed guards are checked exactly and arbitrary source conversion is not implied.
+Proof: https://github.com/j15marti/pvsnp/blob/9f4189a1f1d5388cd944feeea494b602fa16f013/research/bitmap_closure_agents/04_diagonal_reflection/2026-12-11_2006Z_periodic_causal_guard_reflection.md
+Location: Section 3
+
+
+[U1506] Affine successful-seed piece limit and quadratic guard repair
+For the specified two independent m-by-m inner-product seed tests with success unless both are one, every wholly successful affine piece has codimension at least m-1, so threshold mass theta requires at least theta*2^(m-1) affine pieces, whereas two quadratic-guard pieces suffice; a native fixed PACD cylinder has half projected external acceptance, not self-prefix coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/9f4189a1f1d5388cd944feeea494b602fa16f013/research/bitmap_closure_agents/04_diagonal_reflection/2026-12-11_2006Z_periodic_causal_guard_reflection.md
+Location: Section 4
