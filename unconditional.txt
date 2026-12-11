@@ -7326,3 +7326,14 @@ Location: Section 1
 For the specified explicit jointly quadratic map with an ordered triangular mixed block, no right-right terms, a diagonal basis of the retained character annihilator, and retained combinations independent of selected pivot coordinates, greedy determinant tests and linear solving attain every compatible output for each fixed residual witness without switching branches; dropping triangularity can fail even on two outputs.
 Proof: https://github.com/j15marti/pvsnp/blob/1f92d58a05b3775ae2829824a57cab7711c4c91c/research/bitmap_closure_agents/05_retained_epsilon/2026-12-11_1907Z_triangular_fractional_character_support.md
 Location: Sections 2–3
+
+
+[U1449] Threshold-subset transcript checkpoint reflection
+For a fixed classical bounded-clock verifier with logarithmic random seed length and statistical soundness for the actual PACD co-source, a distinct accepting-seed subset above the soundness threshold with jointly consistent causal transcripts, encoded length E and aggregate native visited-work CM M admits sound exact two-block source-bound checking in soft-O(N+E+K+M/L+L) local violation time with full snapshot restoration and charged source access; completeness holds under the stated sufficient caps, not universally.
+Proof: https://github.com/j15marti/pvsnp/blob/e1e6c06364cb345038a2cc0b30b7f9071bf32887/research/bitmap_closure_agents/04_diagonal_reflection/2026-12-11_1910Z_threshold_transcript_checkpoint_reflection.md
+Location: Sections 1–2
+
+[U1450] Successful-seed aggregate-time diagonal exclusion
+For the same protocol, ordinary nondeterministic exact checking of a threshold subset with charged aggregate successful-run time and transcripts gives an unconditional positive-density PACD self-code cylinder excluding all such subsets below the strict native clock exponent, without a worst-seed runtime bound.
+Proof: https://github.com/j15marti/pvsnp/blob/e1e6c06364cb345038a2cc0b30b7f9071bf32887/research/bitmap_closure_agents/04_diagonal_reflection/2026-12-11_1910Z_threshold_transcript_checkpoint_reflection.md
+Location: Section 3
