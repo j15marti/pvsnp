@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+### Static-key symbolic span synthesis (SKSS-1), December 11, 2026 UTC
+
+[Proof and resource audit](research/closure_expansion/20_formal_closure_synthesis/2026-12-11_2100Z_static_key_symbolic_span.md) · U1552–U1553.
+
+**Proved scoped compiler:** immutable shared Boolean keys with arbitrary explicit key-only guard and matrix-entry circuits admit constructive pointwise echelon bases of exact chronological transfer spans, using a shared Boolean circuit DAG rather than 2^r boundary tables. One equivalent Circuit-UNSAT residual retains actual correlations and collapse sensitivity; a full-rank mirror sweep has half projected native co-source acceptance and prefix-specific coverage, not self-prefix coverage. 120 random grammars, 5,484 exact key-span checks, 16,452 linear tests, 510 projected payloads and 87,380 branch paths passed. Actual source conversion, key size, cold verification and subcritical coverage remain open. No separation claimed.
+
 ### Canonical source guarantee audit, December 11, 2026 (Pacific Time)
 
 [Proof and source-coverage audit](research/closure_expansion/20_formal_closure_synthesis/2026-12-11_canonical_source_hash_bridge.md) · [Complete Python audit](verification/canonical_source_hash_bridge_2026-12-11.py) · [Exact results](verification/canonical_source_hash_bridge_2026-12-11_results.json) · U1527.

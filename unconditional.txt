@@ -7875,3 +7875,13 @@ Location: Section 3
 On the specified fixed native PACD prefix with J=2^((d-2)floor(log2 N)) indexed constant-in-label rows, every accepted external input has a one-row inconsistent core but an input-independent fixed L-row subset covers exactly L/J of accepted external inputs; an adaptive source-bound row selector avoids this fixed-list cost.
 Proof: https://github.com/j15marti/pvsnp/blob/355a810657f22744598be76d5253c4f183b577e4/research/bitmap_closure_agents/02_semantic_rewrites/2026-12-11_2100Z_switching_frame_quadratic_cores.md
 Location: Section 3
+
+[U1552] Static-key symbolic span circuit contraction
+For a source-authenticated explicit GF(2) transfer grammar with immutable shared Boolean key, arbitrary explicit key-only guards and matrix-entry circuits, and conditionally fresh private choices, uniform pointwise echelon elimination constructs exact path-product span circuits and a single equivalent accepting-path residual without enumerating key assignments, with charged polynomial size in grammar, key encoding and matrix dimension.
+Proof: https://github.com/j15marti/pvsnp/blob/main/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_2100Z_static_key_symbolic_span.md#2-static-key-symbolic-matrix-span-compiler-proved
+Location: Section 2
+
+[U1553] Static-key full-guard-rank mirror separation
+The specified native immutable-label mirror sweeps have full phase guard-bank rank n but a polynomial-size symbolic matrix grammar, exact half projected co-source acceptance and prefix-specific near-linear admission; this does not imply canonical self-prefix coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/main/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_2100Z_static_key_symbolic_span.md#3-native-rank-separation-and-transfer-failure-proved-controls
+Location: Section 3
