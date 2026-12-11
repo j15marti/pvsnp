@@ -7458,3 +7458,18 @@ Location: Sections 2–3
 For the specified native counter/mirror source, the unique accepting genuine-choice word containing every h-bit string requires at least 2^h/(h-1) SLP concatenation rules, while a repeated state-local policy admits O(log H) grammar rules over native clock H; the source-specific co-source covers its rejecting half-cylinder without implying universal source coverage or a lower bound on arbitrary decoders.
 Proof: https://github.com/j15marti/pvsnp/blob/6b9d554ebb44ea5de0cd53960a20745568ab1c93/research/closure_expansion/13_clock_and_wrapper/2026-12-11_1934Z_clock_sliced_policy_checkpoint.md
 Location: Section 4
+
+[U1475] Rank-free shared-slot mask identity
+For a Boolean residual of certified degree D0 with Q table-independent bounded-degree address maps into one immutable Boolean table, independent separating masks enforce exact extendability of shared slot values, giving a zero test on affine index charts with degree at most D0+(delta_a+2)binom(Q,2), without enumerating all label addresses or collision-rank sectors.
+Proof: https://github.com/j15marti/pvsnp/blob/59d7129693eb45c093e12413a6b0cb5637eec89a/research/closure_expansion/11_indexed_matrix_grammar/2026-12-11_1930Z_mask_assisted_sparse_word_fingerprints.md#2-rank-free-shared-slot-consistency-proved
+Location: MSWF-1 Section 2
+
+[U1476] Chronologically ordered sparse-word fingerprint
+For U1424's authenticated GF(2) matrix system with shared bounded-degree address/entry templates, first-difference affine order charts and the mask test decide universal rejection using the stated K, Q, n, D evaluation bound, with all source authentication separate and charged.
+Proof: https://github.com/j15marti/pvsnp/blob/59d7129693eb45c093e12413a6b0cb5637eec89a/research/closure_expansion/11_indexed_matrix_grammar/2026-12-11_1930Z_mask_assisted_sparse_word_fingerprints.md#3-ordered-sparse-word-contraction-proved
+Location: MSWF-1 Section 3
+
+[U1477] Carry-indexed backward shared-label fixed points
+For exact independently legal linear transitions, pointwise backward row annotations satisfying the three displayed identities certify universal rejection without idempotence or rank monotonicity, and bounded-degree shared-address templates permit exact local checking on binary carry charts without expanding the horizon.
+Proof: https://github.com/j15marti/pvsnp/blob/59d7129693eb45c093e12413a6b0cb5637eec89a/research/closure_expansion/11_indexed_matrix_grammar/2026-12-11_1930Z_mask_assisted_sparse_word_fingerprints.md#4-indexed-backward-fixed-point-certificate-with-binary-carries-proved
+Location: MSWF-1 Section 4
