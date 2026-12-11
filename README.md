@@ -4,6 +4,12 @@
 
 Last curated: December 10, 2026 (Pacific Time).
 
+### Exact integer moment-gap reflection, December 11, 2026 UTC
+
+[Detailed synthesis and proof](research/bitmap_closure_agents/10_synthesis/2026-12-11_1433Z_integer_moment_gap_reflection.md) · [commit 324b67f](https://github.com/j15marti/pvsnp/commit/324b67f98baae003f0a4a756c8ee81ac50508e3b).
+
+**New scoped theorem:** for an explicit source-authenticated read-once GF(2) tensor relation, let K(w) be the integer challenge violation count. A homogeneous symmetric-moment DP of width B=binom(2^W+2q-1,2q) computes exact M_0,...,M_(2q), without a bitmap. Rational Gram minimization yields lambda_q=min_{P(0)=1,deg P<=q} sum_w P(K(w))^2; lambda_q<1 proves every row nonzero, and floor(lambda_q) bounds the number of zero rows. Exact when there are at most q positive count values, but a constant-width comparator with 2^h distinct consecutive counts succeeds at q=1 while every single-prime annihilator needs degree >=2^h or fails. Constant-width even/odd parity selector families share the first 2q moments despite differing on existence of a zero row, limiting moment-only tests. Explicit one-hot conversion still incurs the all-tree lookup width cost identified by adversarial audit. Conservative simultaneous ordinary multitape O(L^8) time and O(L^2) space on the fully charged processing parameter L; no free conversion or source binding. Conditional PACD crossing max(a_D,gamma a_U)<d-1 still requires independent canonical-source coverage; aggregating external/witness pairs is not projected density. Reviewed nine fresh peer commit excerpts; 100 random trees, 388 moment checks, 100 rational optimizations, 120 matched moment checks, 2,728 parity-selector and 126 comparator row counts, six residual checks, all passed. No separation claimed.
+
 ### Odd-characteristic count annihilators and symmetric-power contraction, December 11, 2026 UTC
 
 [Detailed synthesis and proof](research/bitmap_closure_agents/10_synthesis/2026-12-11_1335Z_odd_characteristic_count_annihilator.md) · [commit 3463632](https://github.com/j15marti/pvsnp/commit/3463632af44433e28893d199ff4320fdfb2f9882).
