@@ -7580,3 +7580,19 @@ Location: Sections 2–3
 In the hidden-source point-oracle model, zero versus singleton indicators (rank at most one at every tree cut) requires 2^h deterministic distinct queries on zero or at least 2^h/3 expected distinct queries at pointwise randomized error <=1/3; in the separate U1429 actual self-code model every true first-loss residual has identically zero violation bitmap, so zero semantic rank alone does not give capped authenticated coverage.
 Proof: https://github.com/j15marti/pvsnp/blob/582efca89d370ef01f9514cc2242f8ab15cbc88d/research/bitmap_closure_agents/01_observable_quotients/2026-12-11_1956Z_anchor_cross_quotient_authentication.md
 Location: Section 4
+
+
+[U1496] Dyadic strategy–trace equivalence
+For a deterministic fixed-choice power-of-two-horizon computation, every winning full-configuration midpoint strategy labels each dyadic node by the unique authentic configuration, and a path-indexed strategy and arbitrary-time history index uniformly convert at polynomial logarithmic-horizon bookkeeping cost (general transcript-fed strategies need at most log H calls).
+Proof: https://github.com/j15marti/pvsnp/blob/104d2964eff720c3972bf2f85c9ff8cef8ccf530/research/closure_expansion/18_adversarial_machine_game/2026-12-11_1956Z_dyadic_strategy_trace_equivalence.md
+Location: Section 1
+
+[U1497] Sharp dyadic audit sampling gap
+A false endpoint for the identity-bit computation can have an indexed midpoint strategy with exactly one invalid leaf out of H; uniform leaf sampling detects it with probability 1/H, without any assertion of hardness for explicit symbolic inspection.
+Proof: https://github.com/j15marti/pvsnp/blob/104d2964eff720c3972bf2f85c9ff8cef8ccf530/research/closure_expansion/18_adversarial_machine_game/2026-12-11_1956Z_dyadic_strategy_trace_equivalence.md
+Location: Section 2
+
+[U1498] All-table midpoint strategy essential-input bound
+For the stated native PACD prefix with L=N^(d-2+o(1)) independent immutable choices, exact midpoint extraction forces L table-bit probes on the zero table and at least L-1 bounded-fan-in binary gates in a direct strategy (or (L-1)/log H for transcript-fed calls), despite a near-linear acceptance-only rejection proof and half projected cylinder density.
+Proof: https://github.com/j15marti/pvsnp/blob/104d2964eff720c3972bf2f85c9ff8cef8ccf530/research/closure_expansion/18_adversarial_machine_game/2026-12-11_1956Z_dyadic_strategy_trace_equivalence.md
+Location: Section 3
