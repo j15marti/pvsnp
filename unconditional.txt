@@ -7842,3 +7842,18 @@ Location: Sections 2 and 4
 Any decidable two-party relation admits the stated exact private-copy existential/universal protocol with a full remote-input private witness and one communicated data bit per common coordinate challenge (local computation, selector and coordination charged separately), while inner product needs 2^m distinct possible joint receipts; conceptual all-challenge cost is not a compulsory single-branch information-transfer charge.
 Proof: https://github.com/j15marti/pvsnp/blob/e11a85ad09510db67f469607d155533b427e31f3/research/closure_expansion/19_proof_complexity/2026-12-11_2052Z_dynamic_team_challenge_receipts.md#3-exact-counterexample-do-not-charge-conceptual-joint-receipts-as-branch-work-proved
 Location: Section 3
+
+[U1546] Exact gate-local minimum tensor compilation
+For an explicit GF(2) bounded-fan-in Boolean circuit on a supplied common binary variable tree, synchronized AND products, XOR direct sums and exact reachable/observable minimization after each gate compute all minimum gate cut ranks and output zero in polynomial explicit length and cap r whenever every gate satisfies the cap (otherwise unresolved), with no equivalence oracle.
+Proof: https://github.com/j15marti/pvsnp/blob/9fa607254957d07e0701828806bfa070b2f3f01e/research/bitmap_closure_agents/01_observable_quotients/2026-12-11_2056Z_gate_local_quotient_receipts.md#2-gate-local-exact-tensor-compilation-proved
+Location: Section 2
+
+[U1547] Block-local pointwise tensor receipts
+For an explicit source-bound acyclic partition of a Boolean gate DAG, pointwise tensor claims at shared interblock wires are exactly authenticated by local OR-of-discrepancy residuals on the same named input cube, of encoded size soft-O(g_i+B_i+1) per block including supplied boundary tensors, with full partition, source and cold validation costs charged.
+Proof: https://github.com/j15marti/pvsnp/blob/9fa607254957d07e0701828806bfa070b2f3f01e/research/bitmap_closure_agents/01_observable_quotients/2026-12-11_2056Z_gate_local_quotient_receipts.md#3-block-local-hybrid-admission-proved-compiler-conditional-coverage
+Location: Section 3
+
+[U1548] Every-common-tree intermediate rank of a zero-output gate DAG
+For the specified m cyclic equality gate functions in an explicit O(m^2)-gate source with identically zero final output, every shared binary variable tree forces some intermediate truth-tensor cut rank at least 2^ceil(4m/9), while separate trees give width two for each equality; this limits exact all-gate common-tree formats only.
+Proof: https://github.com/j15marti/pvsnp/blob/9fa607254957d07e0701828806bfa070b2f3f01e/research/bitmap_closure_agents/01_observable_quotients/2026-12-11_2056Z_gate_local_quotient_receipts.md#4-counterexample-on-every-single-common-binary-tree-proved
+Location: Section 4
