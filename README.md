@@ -1,5 +1,14 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+### Affine coordinate bounds and exact source clocks, December 11, 2026 (Pacific Time)
+
+[Complete proof and scope audit](research/closure_expansion/20_formal_closure_synthesis/2026-12-11_affine_order_and_exact_source_clocks.md) · [12-page PDF](https://chatgpt.com/library?file_id=libfile_faad7d1915088191badd4ba7e05ff2d1&account_id=personal) · [LaTeX and complete audit package](https://chatgpt.com/library?file_id=libfile_3321c121b3b0819191e40c6658d9d02d&account_id=personal) · U1564, U1565, U1566; encoding-specific proof added to U0029.
+
+**Proved scoped results:** a compact modular permutation forces exponential coordinate capacity for every injective fixed affine lift over any finite field, yet admits polynomial-time modular jumps and a universal binary-horizon identity test. A succinct one-hot representation and a phase-sensitive chart explicitly delimit the lower bound. Fully charged logarithmic savings can satisfy the original diagonal clock at equal polynomial exponents; a longer source clock helps only with the stated dependence on that actual longer horizon. Making the source exponent an input yields a coNEXP-complete compact language, without contradicting fixed-exponent PH collapse.
+
+**Closure status:** the existing accepting-branch diagonal is credited to U0028; canonical coverage for the final admission within its native source clock remains unproved. Exact audits passed 10,040 jump comparisons, 2,040 chart checks, 414 universal tests, 527 divisibility checks, small matrix enumerations, and 21,874 cost-accounting controls. No unrestricted SAT lower bound or P versus NP separation is claimed.
+
+
 ### Static-key symbolic span synthesis (SKSS-1), December 11, 2026 UTC
 
 [Proof and resource audit](research/closure_expansion/20_formal_closure_synthesis/2026-12-11_2100Z_static_key_symbolic_span.md) · U1552–U1553.

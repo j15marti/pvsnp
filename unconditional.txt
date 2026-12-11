@@ -181,6 +181,7 @@ Location: Part I, Section 3, PDF page 2
 The stated bounded-source prefix-safety predicate is coNP-complete for unary horizons, coNEXP-complete for binary horizons and co-computably-enumerable-complete when safety is required at all extension lengths.
 Proof: https://chatgpt.com/library?file_id=libfile_bb24725bda588191b16eeb4044274a6a&account_id=personal
 Location: Part I, Sections 1-2, PDF pages 1-2
+Additional proof (unary source exponent and logarithmically capped native code, preserving the whole external input): https://github.com/j15marti/pvsnp/blob/main/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_affine_order_and_exact_source_clocks.md#making-the-source-exponent-an-input
 
 
 02 BITMAP, SIGNED REPRESENTATIONS AND CERTIFICATE METHODS
@@ -7938,3 +7939,18 @@ Location: Section 2
 For the explicit independent-alternative grammar with affine key observations, existence of a structural path exceeding a supplied rank cap or colliding under an arbitrary supplied linear hash is NP-complete; native one-coordinate and full-equality controls separate pathwise hash capacity from global catalogue rank and canonical coverage.
 Proof: https://github.com/j15marti/pvsnp/blob/9e7dc26bbcfdfbe9e11b471c753bf4ab1b653db5/research/bitmap_closure_agents/05_retained_epsilon/2026-12-11_2111Z_pathwise_affine_hash_admission.md
 Location: Section 3
+
+[U1564] Fixed finite-field affine coordinate lower bound
+For the compact 2k-bit modular-cycle permutation F_k with cycles of every length through 2^k-1, every injective fixed affine lift into F_q^r over any finite field obeys r log2(q) >= log2(lcm(1,...,2^k-1)+1) > 2^k-1-k, bounding explicit coordinate capacity only and allowing succinct one-hot, time-dependent, and phase-sensitive representations.
+Proof: https://github.com/j15marti/pvsnp/blob/main/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_affine_order_and_exact_source_clocks.md#the-fixed-affine-lift-theorem
+Location: Theorem 2 and the explicit symbolic escape
+
+[U1565] Exact modular jump and universal identity certificates
+For the same modular-cycle permutation, binary-horizon jumps and the universal test F_k^H=id are computable in time polynomial in k+bitlength(H), with the latter using at most 2 bitlength(H)+1 divisibility tests for positive H and producing an explicit counterexample state on failure.
+Proof: https://github.com/j15marti/pvsnp/blob/main/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_affine_order_and_exact_source_clocks.md#a-constructive-modular-repair
+Location: Equation (11) and Theorem 3
+
+[U1566] Native horizon dependence at critical clock equality
+For complete native cost bounded by K N^a H^rho polylog(NH), replacing H=N^h by H=N^h g(N) at a+rho h=h gives cost/clock bounded by O(g(N)^(rho-1) polylog(N)), so subpolynomial superpolylog g yields eventual clock fit when rho<1, while source validity, certificate existence, and any additional native simulation powers remain separately required.
+Proof: https://github.com/j15marti/pvsnp/blob/main/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_affine_order_and_exact_source_clocks.md#the-cost-of-extending-a-horizon
+Location: Equations (16) through (19)

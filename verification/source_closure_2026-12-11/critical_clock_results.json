@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "total_checks": 21874,
+  "groups": {
+    "residual_moment_inequality": {
+      "checks": 19525,
+      "equalities": 4005,
+      "strict_inequalities": 15520,
+      "gamma_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "scope": "Finite integer-gamma controls; the written proof covers real gamma >= 1"
+    },
+    "horizon_substitution_and_native_cost": {
+      "checks": 1944,
+      "critical_native_exponent_cases": 43,
+      "beneficial_factor_cases": 576,
+      "neutral_factor_cases": 144,
+      "worsening_factor_cases": 1224,
+      "scope": "Exact monomial-envelope factors, not lower bounds on actual computation"
+    },
+    "critical_envelope_control": {
+      "checks": 400,
+      "first_tested_k_below_one": 28,
+      "example": {
+        "k": 200,
+        "log2_N": 1960000,
+        "log2_g": 1400,
+        "ratio_bound_is_less_than_one": true,
+        "ratio_bound_is_less_than_2_to_minus_300": true
+      },
+      "scope": "Illustrative envelope only; no source compiler is constructed"
+    },
+    "rejected_inferences": {
+      "checks": 5,
+      "linear_horizon_factor_cancels": true,
+      "native_overhead_cannot_be_omitted": true,
+      "superlinear_horizon_envelope_worsens": true,
+      "unrestricted_subpolynomial_factor_need_not_fit": true,
+      "scope": "Failures of proposed upper-bound arguments, not computation lower bounds"
+    }
+  },
+  "script_sha256": "e1ef3fb0f0e44047f0588f3fb1bacc89a9c94f1f6d28e1f17276ab1509b8684a",
+  "limitations": [
+    "No canonical source interpreter was implemented",
+    "No source-coverage theorem was established",
+    "Finite controls do not prove asymptotic complexity separation"
+  ]
+}
