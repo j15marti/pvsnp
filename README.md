@@ -384,3 +384,7 @@ The new semantic acceptance manuscript has been checked for matching labels, cit
 ## Research and publication standard
 
 Keep claims scoped to the computational model and source input length. Explicitly label conjectures and conditional implications. Charge all preprocessing, admission, decoding, circuit representation, cumulative memory and information transfer; do not combine unrelated worst-case resource bounds without a transfer theorem. Preserve independent counterexamples and prior versions. No ETH/SETH premise, uncharged oracle, or unverified claim of a P-versus-NP separation is used in the current frontier.
+
+### NHR-1: nonlinear recursive hash reuse (2026-12-11)
+
+[Research note](research/closure_expansion/20_formal_closure_synthesis/2026-12-11_2020Z_nonlinear_hash_reuse.md) (U1518–U1519): a genuinely nonlinear, clock-tagged hash-of-hash recurrence incorporating authenticated reused digests has an exact compact endpoint shortcut; independent persistent shared labels admit exact nonlinear endpoint support by conjugated affine spans. Restricted source model only; no general sequentiality, canonical self-cylinder coverage, or P versus NP separation. Executed finite controls passed.
