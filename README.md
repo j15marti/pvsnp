@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+### Pair-local address-rank energy contraction (PARE-1), December 11, 2026 UTC
+[Proof, GCCM-1 and dependency audit](research/bitmap_closure_agents/10_synthesis/2026-12-11_1830Z_pair_local_address_rank_energy.md) · [commit a902a12](https://github.com/j15marti/pvsnp/commit/a902a1229b727ed4d3a8d18eff68f3c57834b901) · unconditional index U1418–U1419.
+**New scoped theorem:** explicit affine-address, jointly quadratic signed packet pairs can be integrated exactly over a shared immutable table by conditioning only on a basis of feasible pair-local collision-equation linear parts. At most sum_ij 2^(r_ij+b_i+b_j) quadratic phase sums, with no dependence exponential in pair occurrence count at fixed rank and guard count, no global collision lattice, and polynomial peak working storage on the complete explicit processing length. Complementary to PLAM's occurrence-support parameter. Tagged independent selector groups force 2^s global collision flats yet pair-local rank at most one with growing quadratic support; a fixed native PACD cylinder has exact half projected acceptance and complete prefix-specific coverage, not self-prefix coverage. Exact rational tests: 180 random energies / 1620 pair checks, 672 projected payloads, zero discrepancies. Reproduced Buss–Williams c=1.246, eps=.623 exact certificate and audited U1407's one-sided virtual-input golden-ratio CM exclusion (not implied by collapse). ABRM crossing and independent canonical source coverage remain open; no P versus NP separation or unrestricted lower bound claimed.
+
 ### Indexed signed certificates and reversible address maps, December 11, 2026 Pacific
 
 [Complete proof note](https://chatgpt.com/library?file_id=libfile_43dbc22d88fc81919dfda005d2245b27&account_id=personal) · [LaTeX, bibliography, complete Python audit and exact results](https://chatgpt.com/library?file_id=libfile_2595445b19cc8191bf0097263c3922ae&account_id=personal).
