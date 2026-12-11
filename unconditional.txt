@@ -7907,3 +7907,19 @@ Location: Sections 2–3
 For the same fixed-key affine charts, guard substitutions and successor chart constraints have explicit ordinary GF(2)-ring ideal corrections with shared gatewise multipliers; the specified selected-cell source has pointwise guard rank one but key-independent guard-bank rank h and exact prefix-specific projected co-source coverage, not canonical self-prefix coverage.
 Proof: https://github.com/j15marti/pvsnp/blob/5dd60fb424078d3782682def34343a68eca6a788/research/bitmap_closure_agents/03_algebraic_certificates/2026-12-11_2106Z_symbolic_key_guard_quotient.md#4-formal-chart-ideal-transport-proved
 Location: Sections 4–5
+
+
+[U1558] Source-relative point-challenge checkpoint gluing
+For the stated finite local-head model with exact clocked polylog-cost source-relative interval decoders, a live-piece area J_r admits residue-selected partial checkpoint banks of soft-O(1+J_r/q) bits and q-step gaps, with far-pin persistence authenticated by absence of a genuine source-bound point violation and only soft-O(q+1) explicit local replay length, without deterministic full-range equality or materializing virtual Cook-Levin input.
+Proof: https://github.com/j15marti/pvsnp/blob/a51134a9aedbb021021b52e8e16e642b8e9f207e/research/bitmap_closure_agents/06_williams_transfers/2026-12-11_2112Z_source_relative_point_checkpoint.md
+Location: Section 2
+
+[U1559] One-sided source-relative live-area resource exclusion
+For the stated locally reducible explicit SAT encoding and fixed local-head model, a sound complete UNSAT recognizer with accepting source-relative live-area exponent lambda and sound complete UNSAT-time and local-nonreachability exponents alpha, eta necessarily satisfy lambda>=1/eta+1/alpha, with exact point challenges and retained prior banks charged.
+Proof: https://github.com/j15marti/pvsnp/blob/a51134a9aedbb021021b52e8e16e642b8e9f207e/research/bitmap_closure_agents/06_williams_transfers/2026-12-11_2112Z_source_relative_point_checkpoint.md
+Location: Section 3
+
+[U1560] Fixed-probe source-relative live-area separation
+For p independent groups of r+1 fair source bits, a fixed descriptor with at most rp total adaptive probes recovers all p group parities with probability at most 2^(-ceil(p/(r+1))); counting descriptor bits yields the stated native wait-and-read control with quadratic-up-to-polylogs r-probe live-piece area and near-linear (r+1)-probe area on almost all rejecting payloads at fixed r, not an unrestricted solver lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/a51134a9aedbb021021b52e8e16e642b8e9f207e/research/bitmap_closure_agents/06_williams_transfers/2026-12-11_2112Z_source_relative_point_checkpoint.md
+Location: Section 4
