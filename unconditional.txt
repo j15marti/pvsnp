@@ -7970,3 +7970,12 @@ For the specified commuting square-zero generator grammar on k=2^ell states, any
 Proof: https://github.com/j15marti/pvsnp/blob/ca33e321967fc52ce6326312470f451f6cbd8afe/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_2115Z_rank_one_span_gap.md#4-shared-slot-limit-and-native-projected-control-proved
 Location: RSG-1 Section 4
 
+[U1570] Fixed nested-interpreter all-length projected error
+For the stated ordinary PACD model one fixed outer interpreter code independent of d admits an inner self-code slice on which every subcritical nondeterministic classifier is pointwise opposite to the co-source at every sufficiently large length, forcing constant projected error relative to the fixed outer cylinder even without soundness.
+Proof: https://github.com/j15marti/pvsnp/blob/47cf6a3e0e5cd3d0aaea88db7ad0ca0dfd38dd4c/research/bitmap_closure_agents/09_adversarial_audit/2026-12-11_2119Z_nested_prefix_effective_specialization.md#2-one-fixed-interpreter-prefix-all-length-exact-error-proved
+Location: Section 2
+
+[U1571] Effective per-code specialization diagonal
+For any effective enumeration of slice-sound ordinary recognizers with explicit soundness onsets, one fixed nested self-code slice is eventually entirely accepted by the PACD co-source and every fixed enumerated candidate for that slice lacks any subcritical accepting run there eventually, even with arbitrary finite enumeration delays and different verifier formats.
+Proof: https://github.com/j15marti/pvsnp/blob/47cf6a3e0e5cd3d0aaea88db7ad0ca0dfd38dd4c/research/bitmap_closure_agents/09_adversarial_audit/2026-12-11_2119Z_nested_prefix_effective_specialization.md#3-effective-per-program-specialization-theorem-proved
+Location: Section 3
