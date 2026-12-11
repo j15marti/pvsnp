@@ -7271,3 +7271,13 @@ Location: Section 2
 For the specified native PACD source whose declared coefficient block is diag(s) on k0 independent selector bits, every constant-baseline factor representation of that exact block has width at least ceil(k0/2) by comparing s=0 and s=1, although a guarded acceptance-only proof has near-linear admission on its fixed accepted half-cylinder; not a bound for arbitrary encodings or algorithms.
 Proof: https://github.com/j15marti/pvsnp/blob/d9425a22c32b9e431cae92215fe1006a6a57b779/research/closure_expansion/19_proof_complexity/2026-12-11_1857Z_moving_image_projected_reflection.md#3-native-counterexample-to-mandatory-low-rank-coverage
 Location: Section 3
+
+[U1438] Guarded module greatest fixed-point synthesis
+For a fixed explicitly authenticated finite graph and finite feature and multiplier dictionaries over GF(2) or Q, descending coefficient-space iteration terminates within the total dictionary dimension and produces the greatest inductive vanishing family, deciding template-relative terminal certificate existence by exact linear kernels, with source acquisition and rational bit growth charged.
+Proof: https://github.com/j15marti/pvsnp/blob/2271ad47c5f4728ef0ded34d8ad25fb009a0171d/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_1901Z_guarded_module_fixed_point.md
+Location: Sections 1–2
+
+[U1439] Mandatory parity-cut real-degree limit
+On the specified fixed native PACD prefix, every real polynomial of degree below k/2 vanishing on all even-parity checkpoint states vanishes also on all odd states after mirror substitution; such a mandatory-cut dictionary cannot prove rejection even with arbitrary multipliers, while source-specific parity induction gives complete cylinder-specific coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/2271ad47c5f4728ef0ded34d8ad25fb009a0171d/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_1901Z_guarded_module_fixed_point.md
+Location: Section 3
