@@ -7885,3 +7885,14 @@ Location: Section 2
 The specified native immutable-label mirror sweeps have full phase guard-bank rank n but a polynomial-size symbolic matrix grammar, exact half projected co-source acceptance and prefix-specific near-linear admission; this does not imply canonical self-prefix coverage.
 Proof: https://github.com/j15marti/pvsnp/blob/main/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_2100Z_static_key_symbolic_span.md#3-native-rank-separation-and-transfer-failure-proved-controls
 Location: Section 3
+
+
+[U1554] Ordered causal grammar reflection
+For an authenticated nonperiodic GF(2) affine transcript grammar with D-dimensional homogeneous pair state, chronological greedy original-row bases compose exactly under matrix pullbacks and preserve the first differing observation and its tag for every initial state using at most D rows per block, even for singular transitions and binary horizons; static-key Boolean circuits allow polynomial-size symbolic residual compilation with all source and access costs charged.
+Proof: https://github.com/j15marti/pvsnp/blob/c386a74046a8820dcf1cc95f4863b9f0faaff538/research/bitmap_closure_agents/04_diagonal_reflection/2026-12-11_2107Z_ordered_causal_grammar_reflection.md
+Location: Sections 2–3
+
+[U1555] Static-key causal consistency classification
+For explicit arbitrary key-controlled transcript generators, deciding whole-family causal consistency is coNP-complete even for a fixed verifier that ignores a single reply and accepts every conversation; this classifies the supplied certificate's validation, not the search for some successful causal strategy or general SAT runtime.
+Proof: https://github.com/j15marti/pvsnp/blob/c386a74046a8820dcf1cc95f4863b9f0faaff538/research/bitmap_closure_agents/04_diagonal_reflection/2026-12-11_2107Z_ordered_causal_grammar_reflection.md
+Location: Section 4
