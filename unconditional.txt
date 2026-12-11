@@ -7231,3 +7231,8 @@ Location: Sections 3–4
 For fixed sound partial UNSAT recognizers and an ordinary source-bound capped checkpoint compiler with a_0=d, a_(j+1)=max(b,m*a_j-b) and final accepting-time exponent alpha*a_J<d-1, one actual PACD self-code cylinder loses at least 1/(J+1) of its distinct external inputs at a fixed stage along infinitely many lengths, where every valid prior history lacks a capped continuation (including all registered sound signed modes); no completeness or collapse assumption is needed.
 Proof: https://github.com/j15marti/pvsnp/blob/5303f3fb8e79b6acb407246b77203bb95a7748ce/research/closure_expansion/12_source_coverage/2026-12-11_1836Z_projected_checkpoint_first_loss.md
 Location: Sections 1-2
+
+[U1430] Exact bounded-support adaptive parity selector tradeoff
+For a nonempty explicit affine Boolean domain excluding zero, minimum constant-one dual weight s, fixed k-bit linear sketch and adaptive parity probes of support at most B, the exact optimal worst-case deterministic query depth is min{q:(k+1)f_B(q)>=s}, f_B(0)=1, f_B(q+1)=min(2f_B(q),f_B(q)+B); query-only model, all native acquisition separately charged.
+Proof: https://github.com/j15marti/pvsnp/blob/6c17822a62a1fb1f11b1b4a08962b35cd79d1a75/research/closure_expansion/15_functional_synthesis/2026-12-11_1838Z_bounded_parity_selector.md
+Location: Section 2
