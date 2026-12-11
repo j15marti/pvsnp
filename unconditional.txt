@@ -7438,3 +7438,13 @@ Location: Section 3
 For a fixed finite-alphabet local-head machine and supplied cyclic block with fixed writes/no-change actions, authenticated read sets and control effects, exact default-plus-exception initial tapes, and binary repeat count, nearest-writer arithmetic progressions decide consistency and provide exact post-state point queries in polynomial time in the explicit block, input and logarithmic horizon, without expanding repetitions; universal rejection additionally requires all choices have the authenticated effect and a rejecting suffix.
 Proof: https://github.com/j15marti/pvsnp/blob/8909fff7be43feb62499174e383cf9d9c9eb683f/research/bitmap_closure_agents/10_synthesis/2026-12-11_1931Z_translated_trace_exact_reuse.md#2-exact-translated-repeat-guard-theorem
 Location: Section 2
+
+[U1471] Source-scoped violation-transport DAG admission
+In the stated explicit typed uniform proof kernel, a parent-closed slice of a shared ledger with exact scoped Boolean substitution implications and genuine source binding admits cold ordinary nondeterministic verification in soft-O(Q+sum v_j) over distinct paid validation obligations, using sorted adaptive-read authentication without trusting old receipts.
+Proof: https://github.com/j15marti/pvsnp/blob/c9e41150c782cb450677d31fb9474f0c0499afe1/research/closure_expansion/12_source_coverage/2026-12-11_1933Z_cold_ledger_cone_coverage.md#1-source-scoped-violation-transport-and-cold-dag-verification-proved
+Location: Section 1
+
+[U1472] Projected cold-cone density and shared-core incidence bound
+For each fixed sound clocked PACD cold-ledger scheme and positive strict exponent gap, a fixed positive-density canonical self-cylinder excludes every subcritical independently checkable slice; warm coverage consequently forces the stated projected cold-cost mass and weighted cone-overlap tradeoff (actual work only under compulsory-load accounting).
+Proof: https://github.com/j15marti/pvsnp/blob/c9e41150c782cb450677d31fb9474f0c0499afe1/research/closure_expansion/12_source_coverage/2026-12-11_1933Z_cold_ledger_cone_coverage.md#2-cold-cone-projected-density-and-shared-core-tradeoff-proved
+Location: Section 2
