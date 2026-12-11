@@ -4,6 +4,12 @@
 
 Last curated: December 10, 2026 (Pacific Time).
 
+### Mixed-constraint bridge synthesis (MCB-1), December 10, 2026 Pacific
+
+[Detailed synthesis and proofs](research/bitmap_closure_agents/10_synthesis/2026-12-11_0531Z_mixed_constraint_bridge_synthesis.md) · commit [631ff6a](https://github.com/j15marti/pvsnp/commit/631ff6aca746c5f1eb6df09417dc78ef7dc745f8).
+
+**New scoped result:** pure-leaf adaptive splitting between a bijunctive module of m equality pairs and an inconsistent global affine parity row requires exactly 3*2^m-2 leaves; authenticated equality-to-affine bridge inference instead gives O(m log m) explicit proof bits. A six-variable inconsistent system defeats exhaustive binary consequence exchange, so neither bridge inference nor adaptive splitting establishes universal coverage. The actual source 3-CNF tableau has a constant-row-overhead mixed extension with disjoint three-variable affine selector rows. Exact shared indexed bridge verification uses one existential index and universal local implication-path and equal-coordinate mate checks, with charged exponent a=max(1,b,q,g). PACD under NP=coNP excludes vanishing missed coverage if gamma*a<d-1. A separate two-sided partial-complement diagonal theorem permits incomplete complement recognizers if both missed densities vanish along the same length sequence; it does not derive either coverage condition from collapse. The report reconciles OQD, RPA, BCS, ECR, IIC, LCP, RPP and AFM and records the mandatory Williams audit and executed finite controls. **P versus NP remains open.**
+
 ## Active proof frontier
 
 The following manuscripts are the recommended starting points. They are prioritized by relevance to the current research program, precision of the remaining hypotheses, and strength of the established intermediate results, not by a claim that a separation has been achieved.
