@@ -7281,3 +7281,13 @@ Location: Sections 1–2
 On the specified fixed native PACD prefix, every real polynomial of degree below k/2 vanishing on all even-parity checkpoint states vanishes also on all odd states after mirror substitution; such a mandatory-cut dictionary cannot prove rejection even with arbitrary multipliers, while source-specific parity induction gives complete cylinder-specific coverage.
 Proof: https://github.com/j15marti/pvsnp/blob/2271ad47c5f4728ef0ded34d8ad25fb009a0171d/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_1901Z_guarded_module_fixed_point.md
 Location: Section 3
+
+[U1440] Mixed-order bond-cut shared-label quotient compiler
+For explicit GF(2) sums of products of independently ordered two-value matrix chains with common Boolean labels and a supplied binary variable tree, the maximum over cuts of the sum of per-term crossing-bond dimension products gives a polynomial charged construction and identity checker, with exact forward spans and simultaneous minimum pointwise observable quotient ranks on that tree.
+Proof: https://github.com/j15marti/pvsnp/blob/e6002ad3c43dab99427d9184f055e8a620bc3d66/research/bitmap_closure_agents/01_observable_quotients/2026-12-11_1859Z_bond_cut_shared_label_quotients.md
+Location: Sections 1–2
+
+[U1441] Additive bond allocation and projected mixed-order native cylinder
+The explicit pair-equality residual bank has per-cut summed bond dimension at most twice its term count despite a quadratic complete-graph union cut, and the specified two-order native PACD prefix has constant bond dimension and exact three-quarter projected acceptance with prefix-specific polynomial admission, not canonical self-prefix coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/e6002ad3c43dab99427d9184f055e8a620bc3d66/research/bitmap_closure_agents/01_observable_quotients/2026-12-11_1859Z_bond_cut_shared_label_quotients.md
+Location: Section 3
