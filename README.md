@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+### Canonical source guarantee audit, December 11, 2026 (Pacific Time)
+
+[Proof and source-coverage audit](research/closure_expansion/20_formal_closure_synthesis/2026-12-11_canonical_source_hash_bridge.md) · [Complete Python audit](verification/canonical_source_hash_bridge_2026-12-11.py) · [Exact results](verification/canonical_source_hash_bridge_2026-12-11_results.json) · U1527.
+
+**Integration:** U0051's complete shared-boundary matrix rule combines with U1499's affine relations and U1518's nonlinear charts to verify source-authenticated universal endpoint equalities, including branch-dependent affine matrices. The composition principle is credited to the existing result. A new scoped reduction shows that one persistent Boolean controller with stored cells and a fixed address schedule already makes universal endpoint zero coNP-complete. Exact finite refinement can enforce source semantics, but its original-scale cost is unbounded by the current proof. Both supplied scripts and new matrix, nonlinear-chart, shared-label and circuit-to-controller checks passed. The strongest applicable spine remains ABRM plus PACD/CO-SACL: canonical coverage for the final verifier and alpha(d)+(gamma-1)lambda(d)<d-1 are still unproved. No P versus NP separation claimed.
+
 ### Polynomial relational receipt monoid (PRRM-1), December 11, 2026 UTC
 
 [Proof and resource audit](research/bitmap_closure_agents/10_synthesis/2026-12-11_2038Z_polynomial_relational_receipt_monoid.md) · [commit f97fb4d](https://github.com/j15marti/pvsnp/commit/f97fb4da38cc0013ccb331c512d2516f9d0b517b) · U1525–U1526.

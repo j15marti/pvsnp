@@ -1,0 +1,44 @@
+{
+  "affine_fixed_point_counts": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "affine_fixed_point_maps": 4096,
+  "all_checks_passed": true,
+  "binary_horizon": "2**100",
+  "binary_power_comparisons": 58,
+  "circuit_to_hub_assignments": 4804,
+  "circuit_universal_zero_equivalences": 240,
+  "composition_associativity": 180,
+  "endpoint_matrix_hulls": 898,
+  "missing_boundary_counterexamples": 1,
+  "nonlinear_conjugacy_paths": 140,
+  "provided_scripts": {
+    "nonlinear_hash_reuse_audit.py": {
+      "all_checks_passed": true,
+      "bijections": 1232,
+      "bytes": 2554,
+      "endpoint_comparisons": 1114112,
+      "random_comparisons": 300,
+      "sha256": "b528d05c577a4a9ba18aa4e45cd13470bf66846c6d1363e93cbecf6444ff5979"
+    },
+    "relational_affine_hash_audit.py": {
+      "affine_predicates": 96126,
+      "all_checks_passed": true,
+      "bytes": 7111,
+      "conditional_endpoint_hulls": 3320,
+      "distinct_projected_payloads": 120,
+      "global_hulls": 1020,
+      "logical_paths": 1360,
+      "random_cases": 350,
+      "sha256": "c539ace0e583cd3bad6747d8eaa13818b772e3330331e63633196ce1736134f8"
+    }
+  },
+  "random_matrix_systems": 180,
+  "scope": "Finite algebraic and circuit-simulation checks; no native PACD source-coverage implementation or formal proof assistant certification.",
+  "script_sha256": "984860686d8af0f35c79565d264f5794f221de48b19bc8a9a0f97354a72108d3",
+  "terminal_affine_predicates": 26468
+}

@@ -294,6 +294,8 @@ Location: §§2-3, lines 18-28
 Acyclic transfer grammars with explicit shared boundary labels and independent private choices admit exact matrix-span contraction and compressed acceptance provenance without unfolding repeated productions.
 Proof: https://github.com/j15marti/pvsnp/blob/a96ac60ac83259cb1903fb8373760c5cf00742ee/research/bitmap_closure_agents/01_observable_quotients/2026-12-11_1601Z_scoped_signed_transfer_grammars.md#L8
 Location: §1, lines 8-16
+Additional affine-hull specialization, nonlinear-chart integration and canonical-source audit: https://github.com/j15marti/pvsnp/blob/main/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_canonical_source_hash_bridge.md (Section 3).
+
 
 [U0052] Shared-label Boolean module rank
 For finite immutable Boolean labels, the minimum number of generators of a pointwise transfer module equals its maximum fiber dimension, and compatible concatenation and safe label forgetting preserve its exact semantics.
@@ -7743,3 +7745,8 @@ Location: Section 2
 For the stated explicit two-symbol-cell affine schedule, the full k-bit cube and cube missing one target have identical degree-q evaluation spans for every q<k but different degree-k terminal equality reachability, a limitation of the explicit feature format rather than a general algorithmic lower bound.
 Proof: https://github.com/j15marti/pvsnp/blob/f97fb4da38cc0013ccb331c512d2516f9d0b517b/research/bitmap_closure_agents/10_synthesis/2026-12-11_2038Z_polynomial_relational_receipt_monoid.md#3-exact-degree-boundary-proved
 Location: Section 3
+
+[U1527] One-bit shared-control universal-zero hardness
+For one execution of an explicit fixed-address schedule of Boolean cells with one persistent Boolean control bit, constant-size hub-cell transition tables and input choices guessed once then retained, universal zero of the final rolling register is coNP-complete via a polynomial AND/NOT-circuit simulation; this is a source-class expressiveness result, not an unrestricted time lower bound or canonical subcritical coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/main/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_canonical_source_hash_bridge.md
+Location: Section 4
