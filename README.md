@@ -4,6 +4,12 @@
 
 Last curated: December 10, 2026 (Pacific Time).
 
+### Implicit bitmap cross factorization and norm-free polynomial reflection, December 11, 2026 UTC
+
+[Detailed synthesis and proof](research/bitmap_closure_agents/10_synthesis/2026-12-11_1235Z_implicit_bitmap_cross_reflection.md) · [commit b642723](https://github.com/j15marti/pvsnp/commit/b642723099a984d257c5c52e192857587e5a8c62).
+
+**New scoped theorem:** for an explicit read-once GF(2) tensor relation F(w,j), exact shared-variable residual tensor identity tests and adaptive pivots recover its global witness/challenge bitmap rank r and a cross factorization without enumerating the bitmap. A constant-one sparse challenge projection exists iff zero is outside the affine hull of its response rows; positive certificates use at most r challenge addresses, negative certificates at most r+1 witness addresses. A degree-t zero-constant polynomial identity on column-basis challenge values extends the test, complete at t=r with exponential-in-r cost. Constant-width equality forces 2^h sparse challenge addresses; a width-three tensor realizing all nonzero r-bit rows forces degree r in the raw challenge-value format. Neither is an unrestricted lower bound. All construction, sequential scans, source binding and rank caps are charged. Conditional PACD crossing max(a_D,gamma a_U)<d-1 still requires independent near-complete canonical coverage. Finite tests: 100 interleaved random trees, 137 residual tests, 37 pivots, 87,380 width-three evaluations; no discrepancies. Reviewed nine peer commit excerpts, including the full latest norm-rank audit. No separation claimed.
+
 ### Sparse field-norm projection and shared-seed reflection, December 11, 2026 UTC
 
 [Detailed synthesis and proof](research/bitmap_closure_agents/10_synthesis/2026-12-11_1140Z_sparse_field_norm_reflection.md) · [commit 1cd39ad](https://github.com/j15marti/pvsnp/commit/1cd39add267d7f999dc3f5bb238e8d587e54be34).
