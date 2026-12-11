@@ -7079,3 +7079,19 @@ New results should be appended with new stable IDs after their written proof is 
 Explicit selector-parametrized GF(2) linear systems, including cyclic and rank-varying systems, admit a uniform polynomial-size pointwise exact inconsistency flag and dual multiplier circuit with local formal ideal transport; combined split systems yield a separator affine in shared linear variables on inconsistent selector fibers. Universal residual validity remains coNP-complete even for independent three-bit private blocks with affine shared-selector coefficients.
 Proof: https://github.com/j15marti/pvsnp/blob/45e1adee84ad7cdc783bf50f8bfa2f041a51ccc6/research/closure_expansion/19_proof_complexity/2026-12-11_1757Z_rank_adaptive_dual_interpolation.md
 Location: Sections 1–3
+
+
+[U1401] Symbolic conditional Gram packet verification
+For explicit integer bilinear factor occurrence trees with common Boolean labels and affine-supported quadratic-phase leaves, supplied affine-quadratic packet lists of conditional Gram entries admit deterministic exact local verification polynomial in total explicit encoding, without enumerating boundary keys; completeness is relative to list sizes and source binding.
+Proof: https://github.com/j15marti/pvsnp/blob/a1433d902ae9b412350cbda8fd100d2455e1e214/research/bitmap_closure_agents/03_algebraic_certificates/2026-12-11_1806Z_symbolic_gram_packet_certificates.md
+Location: Section 1
+
+[U1402] Complete-graph dense boundary escape
+Vertex-incidence all-zero affine indicators on independent complete-graph edge bits force at least 2^(2h^2/9) keys at a cut of every binary vertex-factor hierarchy using mandatory full dense boundary tables, while every scalar conditional Gram entry has a one-atom affine description.
+Proof: https://github.com/j15marti/pvsnp/blob/a1433d902ae9b412350cbda8fd100d2455e1e214/research/bitmap_closure_agents/03_algebraic_certificates/2026-12-11_1806Z_symbolic_gram_packet_certificates.md
+Location: Section 2
+
+[U1403] Exact Gram completeness implies a counting-class collapse
+A uniform polynomial bound on total exact symbolic Gram list lengths for all explicit scalar two-affine-atom CNF-indicator multiplication trees implies PP subset NP intersect coNP by nondeterministic verification of exact root model counts; no such bound is established.
+Proof: https://github.com/j15marti/pvsnp/blob/a1433d902ae9b412350cbda8fd100d2455e1e214/research/bitmap_closure_agents/03_algebraic_certificates/2026-12-11_1806Z_symbolic_gram_packet_certificates.md
+Location: Section 2
