@@ -7236,3 +7236,13 @@ Location: Sections 1-2
 For a nonempty explicit affine Boolean domain excluding zero, minimum constant-one dual weight s, fixed k-bit linear sketch and adaptive parity probes of support at most B, the exact optimal worst-case deterministic query depth is min{q:(k+1)f_B(q)>=s}, f_B(0)=1, f_B(q+1)=min(2f_B(q),f_B(q)+B); query-only model, all native acquisition separately charged.
 Proof: https://github.com/j15marti/pvsnp/blob/6c17822a62a1fb1f11b1b4a08962b35cd79d1a75/research/closure_expansion/15_functional_synthesis/2026-12-11_1838Z_bounded_parity_selector.md
 Location: Section 2
+
+[U1431] Sparse quadratic phase rank-neighbor reflection
+For explicit rational sums of s full quadratic Boolean phases on one common cube, every nontrivial zero identity has a pair of relative polar half-rank at most floor(log2(s-1)); recursive affine restriction and merging gives a formal Boolean-ideal identity certificate with shared arithmetic circuits of size poly(L) times O(s*2^(s-1)(s-1)!) on the charged explicit encoding length L, without general PIT.
+Proof: https://github.com/j15marti/pvsnp/blob/545ebe772ea839b315c668c6ba878997d1aa89c9/research/closure_expansion/16_nonrelativizing_transfer/2026-12-11_1845Z_sparse_quadratic_phase_reflection.md#2-proved-rank-neighbor-branching-certificate
+Location: Sections 2–3
+
+[U1432] Sparse quadratic phase support bound and native guard-count limit
+Every nonzero rational sum of s full quadratic phases on F2^k has support density at least 2^(-min(k,2(s-1))); on the specified native PACD fixed prefix, a single exact Boolean membership guard at the forced canonical slice therefore needs at least ceil(k/2) explicit phases, while distributed product guards and source-specific admission evade the format restriction.
+Proof: https://github.com/j15marti/pvsnp/blob/545ebe772ea839b315c668c6ba878997d1aa89c9/research/closure_expansion/16_nonrelativizing_transfer/2026-12-11_1845Z_sparse_quadratic_phase_reflection.md#4-proved-phase-count-support-bound-and-a-canonical-source-control
+Location: Section 4
