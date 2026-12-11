@@ -8015,3 +8015,8 @@ Location: Section 2; complete nonlinear identities and ordinary source construct
 For the ordinary PACD source and any consistent effective T extending PA, a uniform cold checker whose accepted exact pointwise source conclusions are T-provable and whose paid branch exponent is below d-1 misses its eventually accepted self-prefix cylinder, with the same conclusion for the stated effective portfolios of pointwise T-proved scoped implications.
 Proof: https://github.com/j15marti/pvsnp/blob/main/research/bitmap_closure_agents/04_diagonal_reflection/2026-12-11_2215Z_bitstream_all_cut_reflection.md#4-pointwise-consistency-reflection-a-useful-strengthening-in-the-assigned-lane
 Location: Section 4 and companion pointwise_reflection.md; pointwise conclusion-interface extension of U1576 with full-input checking cost max(k,k*b).
+
+[U1579] Exact committed sum-check strategy and order-sensitive counting reduction
+For the stated finite-field degree-bounded all-challenge sum-check interface every valid deterministic strategy equals the honest partial sums, and the zero-sum signed CNF family (1-2b)C(z) yields exact #SAT via first-message residues and CRT in b-first order but admits a polynomial-size explicit strategy in z-first order; no unrestricted strategy or algorithm lower bound follows.
+Proof: https://github.com/j15marti/pvsnp/blob/5d864ca20d337e90ae408f161047f72e7ba05fc7/research/bitmap_closure_agents/09_adversarial_audit/2026-12-11_2243Z_exact_sumcheck_strategy_reflection.md
+Location: Exact strategy uniqueness and signed counting trap
