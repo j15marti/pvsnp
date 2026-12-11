@@ -7392,3 +7392,23 @@ Location: Sections 2–3
 For the stated explicit locally reducible SAT encoding and fixed local-head machine model, a sound UNSAT recognizer with accepting live-area exponent lambda on every UNSAT input, a sound complete nondeterministic UNSAT recognizer with accepting-time exponent alpha, and a sound complete local-window nonreachability recognizer of exponent eta must satisfy lambda>=1/eta+1/alpha; deterministic native replay permits eta=1, and general local reachability reduction permits eta=alpha, with all earlier witnesses and outer source/endpoint scans charged.
 Proof: https://github.com/j15marti/pvsnp/blob/b94b55a7fb83d31f8fae98751b3401f991f2bda2/research/bitmap_closure_agents/06_williams_transfers/2026-12-11_1912Z_live_frontier_virtual_checkpoint.md
 Location: Section 4
+
+[U1462] Sparse threshold phase-envelope admission
+In the stated source-bound classical gap protocol, containing LOW threshold events on at most h fixed-degree Boolean phases from a common translated bank of P phases admit exact HIGH rejection and covered-LOW acceptance using O(h(1+log(P+1))) compact guessed seeds of O_t(h+log r) bits, with no coefficient-weight premise and charged local generation.
+Proof: https://github.com/j15marti/pvsnp/blob/df8e49e56763d832f31cf529fce91beade0c6272/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_1913Z_sparse_threshold_dnf_envelopes.md#2-sparse-threshold-envelope-admission-proved
+Location: STDE-1 sections 2
+
+[U1463] Sparse phase-DNF gap admission
+For the same protocol, LOW envelopes of at most b conjunctions of at most k fixed-degree phase equalities with summed uniform cell mass at most 3/8 admit O(b(1+k)log(2P+2)) compact samples with O_t(log r+k+log(b+1)) bits per seed, preserving exact HIGH rejection.
+Proof: https://github.com/j15marti/pvsnp/blob/df8e49e56763d832f31cf529fce91beade0c6272/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_1913Z_sparse_threshold_dnf_envelopes.md#3-phase-dnf-version-proved
+Location: STDE-1 sections 3
+
+[U1464] Dense rotating guard common-list minimum
+For the stated native fixed PACD prefix with an even-dimensional invertible shared dense parity transform and rotating k-bit block-erasure guards, the exact minimum common translated sample count is 2m+1 for all rotations, and projected accepting density is 1/2+2^(-mk-1); no canonical self-prefix coverage follows.
+Proof: https://github.com/j15marti/pvsnp/blob/df8e49e56763d832f31cf529fce91beade0c6272/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_1913Z_sparse_threshold_dnf_envelopes.md#4-native-shared-dense-guard-cylinder-and-exact-common-sample-count-proved
+Location: STDE-1 sections 4
+
+[U1465] Lower-degree Boolean envelope phase-count limit
+For the U0176 two independent groups of m degree-t monomial blocks, every containing Boolean envelope of uniform mean at most 3/8 expressed as any Boolean function of h degree-(t-1) phases needs h=Omega_t(m), even with dense phases; this is a restricted format result.
+Proof: https://github.com/j15marti/pvsnp/blob/df8e49e56763d832f31cf529fce91beade0c6272/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_1913Z_sparse_threshold_dnf_envelopes.md#5-transfer-attempt-via-source-bound-guarded-projection-counterexample
+Location: STDE-1 sections 5
