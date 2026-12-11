@@ -7225,3 +7225,9 @@ Location: Section 3
 On the specified native two-chart PACD path family, freely guessed irrelevant bits preserve the exact counter support and signed graph but multiply the unnormalized anchored gap by their multiplicity, defeating the degree-one subunit criterion while leaving chart-specific guarded rejection sound and complete on that fixed accepted cylinder.
 Proof: https://github.com/j15marti/pvsnp/blob/1290fa4125239d16a18455f528f07ff6900d12f3/research/closure_expansion/14_moment_gap/2026-12-11_1834Z_two_chart_signed_incidence_moments.md
 Location: Sections 3–4
+
+
+[U1429] Projected first-loss localization for recursive virtual checkpoints
+For fixed sound partial UNSAT recognizers and an ordinary source-bound capped checkpoint compiler with a_0=d, a_(j+1)=max(b,m*a_j-b) and final accepting-time exponent alpha*a_J<d-1, one actual PACD self-code cylinder loses at least 1/(J+1) of its distinct external inputs at a fixed stage along infinitely many lengths, where every valid prior history lacks a capped continuation (including all registered sound signed modes); no completeness or collapse assumption is needed.
+Proof: https://github.com/j15marti/pvsnp/blob/5303f3fb8e79b6acb407246b77203bb95a7748ce/research/closure_expansion/12_source_coverage/2026-12-11_1836Z_projected_checkpoint_first_loss.md
+Location: Sections 1-2
