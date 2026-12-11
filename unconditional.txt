@@ -7979,3 +7979,18 @@ Location: Section 2
 For any effective enumeration of slice-sound ordinary recognizers with explicit soundness onsets, one fixed nested self-code slice is eventually entirely accepted by the PACD co-source and every fixed enumerated candidate for that slice lacks any subcritical accepting run there eventually, even with arbitrary finite enumeration delays and different verifier formats.
 Proof: https://github.com/j15marti/pvsnp/blob/47cf6a3e0e5cd3d0aaea88db7ad0ca0dfd38dd4c/research/bitmap_closure_agents/09_adversarial_audit/2026-12-11_2119Z_nested_prefix_effective_specialization.md#3-effective-per-program-specialization-theorem-proved
 Location: Section 3
+
+[U1572] Live-color Hall-defect contraction
+For the stated arbitrary explicit layered Boolean relational program with fixed authentic occurrence schedule, inclusive live overlap lambda, nonempty accepting set and sum D* of per-layer maximum Hall deficiencies, every baseline is within lambda(w-max(|S0|,|F|)+D*) of an actual accepted external word; per-color baseline hybrids give a sharper scoped bound.
+Proof: https://github.com/j15marti/pvsnp/blob/617720ee08cc45cd1551999f40aef9da0ad1653f/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_2120Z_live_hall_defect_and_path_repair.md#2-general-live-color-hall-defect-theorem-proved
+Location: Section 2
+
+[U1573] Dense Barrington-block additive defect counterexample
+The stated width-six unary-permutation program with fixed state-dependent irreversible maps has D*=4q, lambda<=k, projected density >=1-q exp(-k/16), and minimum accepting weight qk/4; the native near-linear, low-work-CM threshold cylinder also forces large live-width product in any nonempty sound all-matching format, not an ordinary machine lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/617720ee08cc45cd1551999f40aef9da0ad1653f/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_2120Z_live_hall_defect_and_path_repair.md#3-additive-defect-conjecture-is-false-even-on-a-dense-native-source-proved
+Location: Section 3
+
+[U1574] Path-weighted palette repair for arbitrary guarded modules
+Given fixed consistent shared labels, disjoint private scopes and a palette with exact local uniform marginals, a minimum sum of expected local Hamming distances along an actual boundary path bounds distance from a palette word to acceptance, yielding the stated restricted MCSP exclusion and max-path projected-cylinder mass bound, without a matching/reset hypothesis.
+Proof: https://github.com/j15marti/pvsnp/blob/617720ee08cc45cd1551999f40aef9da0ad1653f/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_2120Z_live_hall_defect_and_path_repair.md#4-positive-repair-path-weighted-palette-contraction-proved
+Location: Section 4
