@@ -7095,3 +7095,13 @@ Location: Section 2
 A uniform polynomial bound on total exact symbolic Gram list lengths for all explicit scalar two-affine-atom CNF-indicator multiplication trees implies PP subset NP intersect coNP by nondeterministic verification of exact root model counts; no such bound is established.
 Proof: https://github.com/j15marti/pvsnp/blob/a1433d902ae9b412350cbda8fd100d2455e1e214/research/bitmap_closure_agents/03_algebraic_certificates/2026-12-11_1806Z_symbolic_gram_packet_certificates.md
 Location: Section 2
+
+[U1404] Affine-linked guard junction interpolation and compilation
+For explicit GF(2) affine-linked nonlinear Boolean block lists on a supplied binary tree, syndrome-conditioned actual degree-D moment bases yield an optimal legal-point identity test set and deterministic decomposable guard compilation with charged cost polynomial in explicit length and moment dimension times the sum of cut and junction table sizes.
+Proof: https://github.com/j15marti/pvsnp/blob/594ddd265cbc5efb7f08bf7c1a925866a55b5ba4/research/bitmap_closure_agents/02_semantic_rewrites/2026-12-11_1807Z_linked_guard_junction_moments.md
+Location: Sections 1–2
+
+[U1405] Cyclic linked guard affine-cover separation
+The cycle independent-set guard in duplicated-label Boolean block encoding has global affine link rank h but interval-tree junction dimension at most three, exact degree-two test dimension 1+binom(h,2), and requires Omega((phi/sqrt(2))^h) charts in any explicit affine cover, not in unrestricted representations.
+Proof: https://github.com/j15marti/pvsnp/blob/594ddd265cbc5efb7f08bf7c1a925866a55b5ba4/research/bitmap_closure_agents/02_semantic_rewrites/2026-12-11_1807Z_linked_guard_junction_moments.md
+Location: Section 3
