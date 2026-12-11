@@ -7832,3 +7832,13 @@ Location: Section 2
 When current invariant membership is an arbitrary succinct universal circuit conjunction and the next fiber is fixed inconsistent, local closure failure is Sigma_2^P-complete, so the sparse affine successor check alone does not remove this extra alternation.
 Proof: https://github.com/j15marti/pvsnp/blob/64b02238697c42eaa5467372f172cf2b60fe13c5/research/closure_expansion/18_adversarial_machine_game/2026-12-11_2052Z_indexed_affine_relational_lift.md#3-succinct-current-guard-polarity-boundary-proved-classification
 Location: Section 3
+
+[U1544] Dynamic-team joint-challenge receipt conservation (DTCR-1)
+For the stated two-sided locally factorized sound exists-private-witness forall-common-challenge admission of a Boolean quadratic-crossing relation, with fully charged cross-cut migration/coordination, common prefix-free headers and injectively encoded joint challenge receipts, projected coverage is at most sum_h P_h 2^(-r_h), hence at most 2^(L-r_min) at total header/receipt cap L; the native hypercube b=Q fixed PACD cylinder is half accepted and all balanced cuts have r_min>=n/(3 log2^2 n), not a single-branch work or unrestricted lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/e11a85ad09510db67f469607d155533b427e31f3/research/closure_expansion/19_proof_complexity/2026-12-11_2052Z_dynamic_team_challenge_receipts.md#2-quantifier-aware-dynamic-team-rectangle-theorem-proved
+Location: Sections 2 and 4
+
+[U1545] Private-copy universal challenge transfer counterexample (DTCR-1)
+Any decidable two-party relation admits the stated exact private-copy existential/universal protocol with a full remote-input private witness and one communicated data bit per common coordinate challenge (local computation, selector and coordination charged separately), while inner product needs 2^m distinct possible joint receipts; conceptual all-challenge cost is not a compulsory single-branch information-transfer charge.
+Proof: https://github.com/j15marti/pvsnp/blob/e11a85ad09510db67f469607d155533b427e31f3/research/closure_expansion/19_proof_complexity/2026-12-11_2052Z_dynamic_team_challenge_receipts.md#3-exact-counterexample-do-not-charge-conceptual-joint-receipts-as-branch-work-proved
+Location: Section 3
