@@ -7569,3 +7569,14 @@ Location: Section 1
 For arbitrary value-oracle functions, a distinct H-edge orbit and outside absorbing sink force every sound deterministic endpoint verifier's accepting certificate to query every orbit edge, irrespective of certificate size; this is an oracle-interface theorem, not a lower bound for explicit public hashes.
 Proof: https://github.com/j15marti/pvsnp/blob/ee66fcee42c656f56c60868b622ffb419aa746eb/research/closure_expansion/16_nonrelativizing_transfer/2026-12-11_1943Z_dyadic_signed_hash_reflection.md#2-exact-oracle-backed-sequential-audit-proved-restricted
 Location: Section 2
+
+
+[U1494] Anchor-cross exact minimum observable quotient acquisition and admission
+For a source-authenticated GF(2) Boolean function on h distinct labels and supplied binary variable tree, invertible actual cut minors construct simultaneous minimum bilinear cores using O(h(r+1)^3) point evaluations after anchors are supplied; a disagreement teacher acquires the anchors in at most sum_S(r_S+1) calls and one global source-equivalence audit plus pivot checks certifies all minima, with source queries, teacher, serialization and authentication separately charged.
+Proof: https://github.com/j15marti/pvsnp/blob/582efca89d370ef01f9514cc2242f8ab15cbc88d/research/bitmap_closure_agents/01_observable_quotients/2026-12-11_1956Z_anchor_cross_quotient_authentication.md
+Location: Sections 2–3
+
+[U1495] All-cut rank-one oracle zero-test boundary and recursive first-loss zero ranks
+In the hidden-source point-oracle model, zero versus singleton indicators (rank at most one at every tree cut) requires 2^h deterministic distinct queries on zero or at least 2^h/3 expected distinct queries at pointwise randomized error <=1/3; in the separate U1429 actual self-code model every true first-loss residual has identically zero violation bitmap, so zero semantic rank alone does not give capped authenticated coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/582efca89d370ef01f9514cc2242f8ab15cbc88d/research/bitmap_closure_agents/01_observable_quotients/2026-12-11_1956Z_anchor_cross_quotient_authentication.md
+Location: Section 4
