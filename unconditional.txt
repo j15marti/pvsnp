@@ -7639,3 +7639,13 @@ Location: Section 3
 For the specified two independent m-by-m inner-product seed tests with success unless both are one, every wholly successful affine piece has codimension at least m-1, so threshold mass theta requires at least theta*2^(m-1) affine pieces, whereas two quadratic-guard pieces suffice; a native fixed PACD cylinder has half projected external acceptance, not self-prefix coverage.
 Proof: https://github.com/j15marti/pvsnp/blob/9f4189a1f1d5388cd944feeea494b602fa16f013/research/bitmap_closure_agents/04_diagonal_reflection/2026-12-11_2006Z_periodic_causal_guard_reflection.md
 Location: Section 4
+
+[U1507] Forced conditional projector and quadratic packet weight
+For the explicit width-two rational paired cubic-sign factor tree with shared GF(2) labels, U1442's scalar child projectors are forced to equal complementary Boolean functions; any flat affine-guarded quadratic-phase representation of the plus projector has coefficient l1 weight at least (32/11)^(h/8)/2, and nonnegative packets require at least that many terms, not an unrestricted binary-encoding or SAT lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/f9ad281a82c50b75145de1ca8b3bf64805f5f9aa/research/bitmap_closure_agents/03_algebraic_certificates/2026-12-11_2008Z_forced_separator_quadratic_packet_weight.md#2-exponential-coefficient-weight-and-nonnegative-guard-count-proved
+Location: Sections 1–2
+
+[U1508] Linear formal repair for forced cubic-sign separators
+For the same authenticated shared-triple family, the complementary factors have an O(h)-gate ordinary-ring Boolean-axiom multiplier identity over GF(2), or a rational factored telescoping identity, avoiding forced flat packet expansion without general PIT or a universal source conversion.
+Proof: https://github.com/j15marti/pvsnp/blob/f9ad281a82c50b75145de1ca8b3bf64805f5f9aa/research/bitmap_closure_agents/03_algebraic_certificates/2026-12-11_2008Z_forced_separator_quadratic_packet_weight.md#3-formal-factored-repair-proved
+Location: Section 3
