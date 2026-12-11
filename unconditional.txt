@@ -7723,3 +7723,13 @@ Location: Section 3
 Deciding pointwise safety of one adjacent swap in arbitrary explicit repeated-label GF(2) width-five matrix words is coNP-complete via constructive Barrington compilation and a rank-one bridge, without a permutation-only claim.
 Proof: https://github.com/j15marti/pvsnp/blob/b4e00b820344d3d5f848ef2a1e899542a002d867/research/bitmap_closure_agents/09_adversarial_audit/2026-12-11_2024Z_contextual_hybrid_swap_authentication.md
 Location: Section 3
+
+[U1523] Selector-projected shared-label hash palette
+For explicitly listed polynomial-in-2^n address scopes of size b=o(n log n), arbitrary shared sets R disjoint from private scopes with |R|<=c n^2 log n admit, for every prescribed shared labeling, a uniformly constructible seed-indexed palette of size<=n^2/2 Boolean circuits having exactly uniform local private marginals, without a small-support membership mask.
+Proof: https://github.com/j15marti/pvsnp/blob/0da002cad0f5bfc772f7137f1e8e105ed7a919e4/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_2033Z_selector_projected_hash_palette.md
+Location: Section 1
+
+[U1524] Mask-free shared-label relational MCSP density exclusion
+For the explicit total perfect-matching/reset relational model with independent private scopes and authenticated repeated labels, a sound hard-table acceptor satisfies e+b(w+floor(ln(1/delta)))>h0=Theta(n log n), where e counts shared addresses outside an arbitrary subset of at most c n^2 log n addresses; no shared-address geometry restriction is required.
+Proof: https://github.com/j15marti/pvsnp/blob/0da002cad0f5bfc772f7137f1e8e105ed7a919e4/research/bitmap_closure_agents/08_witness_magnification/2026-12-11_2033Z_selector_projected_hash_palette.md
+Location: Section 2
