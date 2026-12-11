@@ -1,5 +1,12 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+### Polynomial relational receipt monoid (PRRM-1), December 11, 2026 UTC
+
+[Proof and resource audit](research/bitmap_closure_agents/10_synthesis/2026-12-11_2038Z_polynomial_relational_receipt_monoid.md) · [commit f97fb4d](https://github.com/j15marti/pvsnp/commit/f97fb4da38cc0013ccb331c512d2516f9d0b517b) · U1525–U1526.
+
+**Proved scoped extension:** U1499's authenticated independent-cell GF(2) periodic affine register schedules admit exact degree-q terminal testing by endpoint-conditioned square-free monomial spans and bilinear sumset composition, using binary powering without expanding the repeat horizon. D=sum_{i<=q} binom(k,i) features; identical spans for a full k-bit cube and cube missing one point at every q<k show an exact representation limit. 240 random systems, 2,946 endpoint spans, 11,784 polynomial tests, 44 missing-point controls, 4,088 native projected external payloads and a 2^100+1 repeat control, zero discrepancies. Exact hash indexing does not authenticate state equality. Williams general product correction retained (phi, not 2cos(pi/7)); exact positive-space certificate reevaluated. No canonical self-prefix coverage, unrestricted lower bound, or P versus NP separation claimed.
+
+
 ### Relational affine hash monoid (RAHM-1), December 11, 2026 UTC
 [Proof, charged model and dependency audit](research/closure_expansion/20_formal_closure_synthesis/2026-12-11_1957Z_relational_affine_hash_monoid.md) · [commit c7209d9](https://github.com/j15marti/pvsnp/commit/c7209d9a3240dc7e1407919be7fad45334aad4b9) · U1499–U1500.
 **Proved scoped synthesis:** endpoint-conditioned affine hulls of weighted local paths compose exactly under chronological phase matrices for independent-cell zero-drift periodic schedules. Binary powering verifies all affine terminal predicates, with no expanded history, even with singular matrices and genuine local nondeterminism. A mirrored native PACD prefix has vanishing rolling register on every path and exactly half projected co-source acceptance; near-linear specialized admission does not cover the canonical self-prefix. Exact tests: 350 systems, 1,020 global hulls, 3,320 endpoint-conditioned hulls, 96,126 affine tests, binary repeat 2^100, zero discrepancies. Hash summaries establish recurrence semantics, not unavoidable sequential work. ABRM's original-scale crossing and independent canonical coverage remain unproved; no separation claimed.
