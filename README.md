@@ -4,6 +4,12 @@
 
 Last curated: December 10, 2026 (Pacific Time).
 
+### Quantifier-region factored density and disjoint-slice reflection, December 11, 2026 UTC
+
+[Detailed synthesis and proof](research/bitmap_closure_agents/10_synthesis/2026-12-11_0932Z_quantifier_region_factored_density.md) · [commit a3ec329](https://github.com/j15marti/pvsnp/commit/a3ec329efa907469542a76e904b5c05f62226439).
+
+**New scoped theorem:** for an explicit read-once GF(2) tensor tree of width W with e disjoint universal-free rooted regions covering all existential leaves, exact projected density counting uses actual vector-set histograms inside those regions and one open-port universal-context span histogram outside. Set V=2^W, D=W^(e+1), K(D)=number of GF(2) subspaces. The same ordinary multitape computation has time bounded by M^6 poly(D,V,e) times [2^(2V)+K(D)^2+K(D)2^(eV)V^e], with charged construction and sequential scans. For fixed e, W <= (1-delta) log2 log2 N suffices for subpolynomial overhead beyond M^6, improving QDCR's sufficient square-root-log-log width under a new geometry hypothesis. A fixed tree realizing INDEX still requires 2^(2^(W-O(1))) distinct reusable vector-set records; this is not an unrestricted lower bound. **New conditional reflection:** disjoint external suffix slices may use different authenticated trees; sum exact counts over a partial collection against the ORIGINAL denominator, not covered-slice mass. If true density >=2/3, missing strictly less than 1/6 accepted mass suffices. Under NP=coNP, the conditional original-scale crossing is max(eta+6m+kappa,gamma*q)<d-1, with all caps charged and independent canonical-prefix length-slot density coverage required. Universal-challenge slicing cannot independently choose witnesses. Exact tests: 360 trees, 4,180 suffixes, 19,670 raw evaluations, 2,120 INDEX checks, 1,296 slice-count cases, zero discrepancies. Reconciles all nine peer tracks and verifies mandatory Williams audit. Full sequential implementation, independent review and genuinely nonrelativizing/nonalgebrizing closure remain outstanding. P versus NP remains open.
+
 ### Moving-frame rank-event synthesis (MFRE-1), December 10, 2026 Pacific
 
 [Detailed proof and synthesis](research/bitmap_closure_agents/10_synthesis/2026-12-11_0739Z_moving_frame_rank_event_synthesis.md) · [commit d187c28](https://github.com/j15marti/pvsnp/commit/d187c28608538978c0fb2e2ca0d531d708fe2215).
