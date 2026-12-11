@@ -61,7 +61,7 @@ Exact Python (seed 1211): 512 exhaustive 3x3 Boolean matrices, 300 signed matric
 Next: carry a four-replica signed contraction through an actual input-adaptive source-bound grammar with shared variable occurrences. Measure the expanded interface rank and total authentication cost on additional canonical prefixes; require one sound uniform compiler, quantify missed mass over original external inputs (not accepted witness pairs). The exact inequality control rejects approximate Gram-based coverage shortcuts, so pivot from rank-one coverage to guarded unions/ideal provenance. Independent general coverage remains the precise missing lemma; no closure.
 
 References:
-- Agrawal, Kayal, Saxena, PRIMES is in P, Annals 160 (2004), https://doi.org/10.4007/annals.2004.160.2.12 (journal landing https://annals.math.princeton.edu/2004/160-2/p12).
+- Agrawal, Kayal, Saxena, PRIMES is in P, Annals 160 (2004), https://doi.org/10.4007/annals.2004.160.781 (journal landing https://annals.math.princeton.edu/2004/160-2/p12).
 - Plaisted, TCS 31 (1984), https://doi.org/10.1016/0304-3975(84)90130-0.
 - Boolean AND decomposition complexity, https://persons.iis.nsk.su/files/persons/pages/and-decomp-full.pdf (search excerpt accessible, full fetch failed; independently proved reduction above).
 - Buss/Williams, https://mathweb.ucsd.edu/~sbuss/ResearchWeb/npProofLimits/paper-journal.pdf (rules and composition checked against text and page images; ABE condition cross-checked with prior 1530Z audit).
