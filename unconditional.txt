@@ -7780,3 +7780,13 @@ Location: Sections 2–3 and 5
 The specified cyclic swap-and-toggle native guarded affine schedule has rank-one least phase-wise banks but rank k for any common bank containing all listed guard rows, with exact three-quarter projected co-source acceptance and prefix-specific near-linear admission, not general canonical coverage or a lower bound on arbitrary representations.
 Proof: https://github.com/j15marti/pvsnp/blob/56e78463a9ec8dd320cc0a1e8704af5ddf3977c8/research/closure_expansion/13_clock_and_wrapper/2026-12-11_2040Z_phase_guard_policy_quotient.md#4-phase-specific-rank-separation-and-native-source-proved
 Location: Section 4
+
+[U1534] Symbolic integer Fibonacci Gram receipt
+For the exact U1479 three-chart affine counter generator, an authenticated parameterized integer coefficient recurrence certifies anchored energy below one for k=2^j, j>=10, using binary exponent comparisons without emitting the expanded coefficient vector or evaluating Fibonacci integers; covers the fixed native prefix only.
+Proof: https://github.com/j15marti/pvsnp/blob/ca0a625865a0626a105859a898216153d8d0f30b/research/closure_expansion/14_moment_gap/2026-12-11_2043Z_symbolic_integer_gram_receipts.md#2-succinct-receipt-for-u1479u1480-proved
+Location: Section 2
+
+[U1535] PosSLP-complete compressed homogeneous Gram receipt checking
+Deciding the strict homogeneous Gram certificate inequality for explicit integer incidence data and division-free integer SLP coefficient descriptions is polynomial-time equivalent to PosSLP, with hardness already for a fixed one-point rejecting affine chart; this is not a lower bound for deciding source rejection.
+Proof: https://github.com/j15marti/pvsnp/blob/ca0a625865a0626a105859a898216153d8d0f30b/research/closure_expansion/14_moment_gap/2026-12-11_2043Z_symbolic_integer_gram_receipts.md#3-general-compressed-receipt-sign-verification-is-posslp-complete-proved
+Location: Section 3
