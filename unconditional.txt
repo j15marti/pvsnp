@@ -7649,3 +7649,21 @@ Location: Sections 1–2
 For the same authenticated shared-triple family, the complementary factors have an O(h)-gate ordinary-ring Boolean-axiom multiplier identity over GF(2), or a rational factored telescoping identity, avoiding forced flat packet expansion without general PIT or a universal source conversion.
 Proof: https://github.com/j15marti/pvsnp/blob/f9ad281a82c50b75145de1ca8b3bf64805f5f9aa/research/bitmap_closure_agents/03_algebraic_certificates/2026-12-11_2008Z_forced_separator_quadratic_packet_weight.md#3-formal-factored-repair-proved
 Location: Section 3
+
+
+[U1509] Exact replicated private-selector support elimination
+For an explicit GF(2) quadratic map with private selectors multiplying actual CNF literal occurrences, the target belongs to the projected image exactly when one shared witness satisfies the clauses whose target blocks are nonzero; all private selectors can be eliminated without parity-based acceptance.
+Proof: https://github.com/j15marti/pvsnp/blob/93d74161440969975ed16e4636c9c8a8b1552ec4/research/bitmap_closure_agents/05_retained_epsilon/2026-12-11_2010Z_replicated_selector_projected_support.md
+Location: Section 1
+
+
+[U1510] Replicated selector image-density and counting transfer
+For the specified sparse quadratic map with r copies per clause, satisfiable external fibers have full target support and unsatisfiable fibers have density at most m*2^(-r); this gives Pi2-complete surjectivity, NP-hard constant-additive image-density approximation, and exact recovery of projected CNF counts by flooring the image count divided by 2^(mr) when r>=p+ceil(log2 m)+1.
+Proof: https://github.com/j15marti/pvsnp/blob/93d74161440969975ed16e4636c9c8a8b1552ec4/research/bitmap_closure_agents/05_retained_epsilon/2026-12-11_2010Z_replicated_selector_projected_support.md
+Location: Section 2
+
+
+[U1511] Full proper projections with vanishing global support
+For the specified minimal implication chain and replicated private-selector map, every proper group projection is full while exact global image density is 1-(1-2^(-r))^m<=m*2^(-r); a fixed native PACD prefix has complementary density tending to one and cheap source-specific admission, not canonical self-prefix coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/93d74161440969975ed16e4636c9c8a8b1552ec4/research/bitmap_closure_agents/05_retained_epsilon/2026-12-11_2010Z_replicated_selector_projected_support.md
+Location: Section 3
