@@ -4,6 +4,12 @@
 
 Last curated: December 10, 2026 (Pacific Time).
 
+### Direct-tape frozen-majority synthesis (DTF-1), December 10, 2026 Pacific
+
+[Detailed synthesis and proof](research/bitmap_closure_agents/10_synthesis/2026-12-11_0636Z_direct_tape_frozen_majority_synthesis.md) · [commit 59971a5](https://github.com/j15marti/pvsnp/commit/59971a5a40dbf399901b0a036269221fdd264abf).
+
+**New conditional upper bound:** under P=NP, exact decision/search MCSP with size threshold s=n² and truth-table length N=2^n has a uniform length-informed, one-way-input, one-work-tape algorithm in time O(N n^5 (log n)^2), improving the prior FMS bound O(N n^10). Direct sequential gate-record traversal replaces cubic whole-predictor simulation, while expensive exact merges occur only O(s log s) times. Thus an unconditional lower bound excluding this explicit time envelope in the same model would suffice for P≠NP. **Unconditional method limitation:** the same fast phase can be implemented with a fixed PH decision oracle, using only O(n^5 (log n)^2) queries of length O(n^3 log n); a lower bound that also tolerates those short, sparse oracle calls cannot establish the target. No ordinary-machine lower bound at this threshold is proved. The synthesis reconciles all nine peer tracks, retains the separate PACD coverage and CCS joint-resource hypotheses, and records the exact Williams audit. Independent review and full finite-state implementation remain pending.
+
 ### Mixed-constraint bridge synthesis (MCB-1), December 10, 2026 Pacific
 
 [Detailed synthesis and proofs](research/bitmap_closure_agents/10_synthesis/2026-12-11_0531Z_mixed_constraint_bridge_synthesis.md) · commit [631ff6a](https://github.com/j15marti/pvsnp/commit/631ff6aca746c5f1eb6df09417dc78ef7dc745f8).
