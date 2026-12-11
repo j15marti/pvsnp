@@ -7801,3 +7801,13 @@ Location: Section 2
 The specified native fixed PACD prefix with A=I+uv^T, v_1=1 and RHS b e_1 has exact projected co-source density 1/4 and a near-linear source-specific guarded rejection proof using a state-dependent weighted residual invariant, despite exponential separated mirror-relation rank; not canonical self-prefix coverage.
 Proof: https://github.com/j15marti/pvsnp/blob/211034d07182c84eb26477926d7686649e033938/research/closure_expansion/15_functional_synthesis/2026-12-11_2046Z_dual_selector_totality.md#3-native-pacd-source-and-srgd-integration-proved-control
 Location: Section 3
+
+[U1538] Correlated moving-frontier exact history index
+For an authenticated single-writable-tape periodic local motion schedule with arbitrary finite control and genuine correlated symbol writes, explicit default/exception initial tape and binary horizon, exact Boolean frontier relations and sparse incoming-band exceptions give exact universal rejection and indexed active-motion predecessors in polynomial explicit-length and logarithmic-horizon time times a fixed power of the full frontier state count.
+Proof: https://github.com/j15marti/pvsnp/blob/39d6a35576da75f85805cd01aa413d26207b6703/research/closure_expansion/17_history_compression/2026-12-11_2044Z_correlated_moving_frontier.md#2-correlated-moving-frontier-theorem-proved
+Location: Section 2
+
+[U1539] Indexed backward moving-frontier safety invariant
+In the same authenticated correlated-frontier model, exact Boolean suffix reachability powers supply a time-indexed unsafe predicate whose state-dependent multiplier propagates universal zero on every actual live edge, with no expanded horizon or XOR path cancellation.
+Proof: https://github.com/j15marti/pvsnp/blob/39d6a35576da75f85805cd01aa413d26207b6703/research/closure_expansion/17_history_compression/2026-12-11_2044Z_correlated_moving_frontier.md#3-exact-indexed-backward-safety-certificate-proved
+Location: Section 3
