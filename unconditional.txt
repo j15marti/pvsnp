@@ -7110,3 +7110,9 @@ Location: Section 3
 For explicit GF(2) jointly quadratic maps with a supplied disjoint polar pair catalogue and g groups each forming a basis of the annihilator of an h-dimensional character subspace, the checkable inequality (1+2^(-g))^(m-h)-1<2^(-2h) ensures exact shared-witness support saturation on each quotient fiber without enumerating the discarded characters.
 Proof: https://github.com/j15marti/pvsnp/blob/7a22a1a28c023a597ad94f2ad4529c46c28dc2d3/research/bitmap_closure_agents/05_retained_epsilon/2026-12-11_1813Z_disjoint_basis_character_tail.md
 Location: Section 1
+
+
+[U1407] One-sided virtual-input checkpoint amplification
+For the stated fixed-tape visited-work-footprint or compatible bounded-word model and explicit locally reducible SAT encoding, a sound deterministic partial UNSAT recognizer complete on UNSAT with accepting cumulative-memory exponent m and a sound complete nondeterministic UNSAT recognizer with accepting-time exponent alpha necessarily satisfy alpha(m-1)>=1, even without SAT-side resource bounds or deterministic simulation of the virtual reduction; in particular a single such deterministic recognizer has m>=phi.
+Proof: https://github.com/j15marti/pvsnp/blob/a2a9a3ed5b1344d88a58b42198e482719f579cc2/research/bitmap_closure_agents/06_williams_transfers/2026-12-11_1825Z_one_sided_virtual_checkpoint_CM.md
+Location: Sections 1–3
