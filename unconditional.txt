@@ -7611,3 +7611,13 @@ Location: Section 3
 For U1436's explicitly authenticated GF(2) affine-factor perturbation of width r, inversion over affine feasible-y fibers and linear image subspaces computes exact distinct accepting selector counts in 2^(r^2+O(r)) poly(L) bit time and polynomial peak workspace, improving the previous moment expansion; if im(VK) has authenticated minimum dimension w0 the exponent improves to r^2-w0^2/2+O(r), without general source conversion or unrestricted SAT bounds.
 Proof: https://github.com/j15marti/pvsnp/blob/d925263867a301b67670b94aded316485048ec9a/research/closure_expansion/19_proof_complexity/2026-12-11_1958Z_affine_fiber_mobius_projection.md#1-proved-exact-projected-counting-improvement
 Location: AFMP-1 Section 1
+
+[U1502] Sparse conditional projected quadratic moment transport
+For explicit GF(2) linked local block domains with authenticated syndrome support, pins on u blocks and a linear projection supported on w blocks require at most (u+w)(height+1) recomputed junction nodes and bases of dimension 1+r+binom(r,2) to check every degree-two identity of the r projected bits on actual legal completions, with all base-table, rank, access and representation costs charged.
+Proof: https://github.com/j15marti/pvsnp/blob/5b0a88cd9603b08285ef9b24b03f337f83093718/research/bitmap_closure_agents/02_semantic_rewrites/2026-12-11_2005Z_sparse_projected_guard_transport.md
+Location: Section 2
+
+[U1503] Sparse endpoint replay with changing affine rows
+Under the authenticated trace, joint-pin and row-decomposition hypotheses, H'=PH+J gives H'z_end+c'=Jz_start+Pc+H'delta+c' and the sparse projected moment procedure checks universal endpoint identities without complete snapshot recovery; old trimmed tables may be invalid even when an unchanged subtree's columns are identical.
+Proof: https://github.com/j15marti/pvsnp/blob/5b0a88cd9603b08285ef9b24b03f337f83093718/research/bitmap_closure_agents/02_semantic_rewrites/2026-12-11_2005Z_sparse_projected_guard_transport.md
+Location: Section 3
