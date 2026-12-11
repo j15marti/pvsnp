@@ -7667,3 +7667,24 @@ Location: Section 2
 For the specified minimal implication chain and replicated private-selector map, every proper group projection is full while exact global image density is 1-(1-2^(-r))^m<=m*2^(-r); a fixed native PACD prefix has complementary density tending to one and cheap source-specific admission, not canonical self-prefix coverage.
 Proof: https://github.com/j15marti/pvsnp/blob/93d74161440969975ed16e4636c9c8a8b1552ec4/research/bitmap_closure_agents/05_retained_epsilon/2026-12-11_2010Z_replicated_selector_projected_support.md
 Location: Section 3
+
+
+[U1512] Fixed-degree polynomial-address interval containment
+For sorted disjoint exact GF(2) degree-D address-polynomial partial pin maps at fixed D and polynomial local-head clock, dyadic interval identity checks and a sorted overlap merge verify all required untouched endpoint pins in near-linear serialized-map work, without expanding the address range; arbitrary circuit-valued interval comparison contains Circuit-UNSAT.
+Proof: https://github.com/j15marti/pvsnp/blob/e9819042e9a0f2d9482f912bcbb257bd96ec7a57/research/bitmap_closure_agents/06_williams_transfers/2026-12-11_2013Z_polynomial_address_live_checkpoints.md
+Location: Section 2
+
+[U1513] Polynomial-address live checkpoint replay
+For a fixed finite-tape local-head accepting branch, J_D=sum_t(1+p_D(t)) for the minimum exact live-set degree-D interval piece count admits a residue-selected bank of soft-O(1+J_D/q) bits and q-step gaps, with sound unknown-read-rejecting local replay and exact outside-window pin containment, and only soft-O(q+1) explicit local-window reachability length.
+Proof: https://github.com/j15marti/pvsnp/blob/e9819042e9a0f2d9482f912bcbb257bd96ec7a57/research/bitmap_closure_agents/06_williams_transfers/2026-12-11_2013Z_polynomial_address_live_checkpoints.md
+Location: Section 3
+
+[U1514] One-sided polynomial-address area resource exclusion
+For the stated locally reducible explicit SAT encoding and fixed local-head model, a sound all-UNSAT complete recognizer with accepting J_D exponent lambda at fixed D, a sound complete nondeterministic UNSAT recognizer of accepting-time exponent alpha, and a sound complete local-window nonreachability recognizer of exponent eta satisfy lambda>=1/eta+1/alpha; deterministic replay permits eta=1, with all source, prior bank, and local verification costs charged.
+Proof: https://github.com/j15marti/pvsnp/blob/e9819042e9a0f2d9482f912bcbb257bd96ec7a57/research/bitmap_closure_agents/06_williams_transfers/2026-12-11_2013Z_polynomial_address_live_checkpoints.md
+Location: Section 4
+
+[U1515] Polynomial-address live-area native separation and counting limit
+On the specified native fixed PACD cylinders an alternating live tape has quadratic physical and cellwise live area but near-linear degree-one interval area, while a copied arbitrary external word requires Omega(N^2/polylog N) fixed-degree absolute-address area on a 1-o(1) fraction of its rejecting half-cylinder; neither source-specific result supplies canonical self-prefix coverage or a general solver lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/e9819042e9a0f2d9482f912bcbb257bd96ec7a57/research/bitmap_closure_agents/06_williams_transfers/2026-12-11_2013Z_polynomial_address_live_checkpoints.md
+Location: Section 5
