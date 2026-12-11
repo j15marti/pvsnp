@@ -7821,3 +7821,14 @@ Location: Section 2
 With the public polynomial-basis representation of F_(p^r), the specified block midpoint/basis-power queries decide hidden Boolean-table zero with 2^(k-a-b) exact evaluations, a=min(k,floor(log2 r)), b=min(k-a,floor(log2(p-1))), within factor four of the restricted lower bound; no source extension computation supplied.
 Proof: https://github.com/j15marti/pvsnp/blob/afb6b7a59f203963fa96f4535ed3552a2a8e2d22/research/closure_expansion/16_nonrelativizing_transfer/2026-12-11_2047Z_finite_characteristic_extension_audit.md#3-near-matching-explicit-query-plan
 Location: Section 3
+
+
+[U1542] Sparse dual challenge for indexed affine relational lifts
+For an authenticated GF(2) successor-label system with k shared unknowns, binary-indexed rows and explicitly evaluated current invariant, failure of existential extension has an exact certificate of at most k+1 rows (sharp), giving a single universal local check without enumerating rows, or one such certificate per exhaustive affine chart.
+Proof: https://github.com/j15marti/pvsnp/blob/64b02238697c42eaa5467372f172cf2b60fe13c5/research/closure_expansion/18_adversarial_machine_game/2026-12-11_2052Z_indexed_affine_relational_lift.md#2-sparse-dual-challenge-for-indexed-affine-successor-fibers-proved
+Location: Section 2
+
+[U1543] Succinct current-guard polarity boundary
+When current invariant membership is an arbitrary succinct universal circuit conjunction and the next fiber is fixed inconsistent, local closure failure is Sigma_2^P-complete, so the sparse affine successor check alone does not remove this extra alternation.
+Proof: https://github.com/j15marti/pvsnp/blob/64b02238697c42eaa5467372f172cf2b60fe13c5/research/closure_expansion/18_adversarial_machine_game/2026-12-11_2052Z_indexed_affine_relational_lift.md#3-succinct-current-guard-polarity-boundary-proved-classification
+Location: Section 3
