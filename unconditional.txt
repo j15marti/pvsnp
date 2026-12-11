@@ -7210,3 +7210,18 @@ Location: Section 2
 For the preceding matrix grammar valid pointwise on the independent Boolean label cube, authenticated normalized factor degree delta and endpoint degrees delta_in,delta_out suffice to test nonrejection with shared labels of Hamming weight at most min(k,delta*(q-1+e+sum nu_j)+delta_in+delta_out), without materializing the full labels; source and access costs remain charged.
 Proof: https://github.com/j15marti/pvsnp/blob/7f39c6d1d056b6a657ac771651240487288ff96e/research/closure_expansion/11_indexed_matrix_grammar/2026-12-11_1832Z_rank_loss_sparse_word_grammar.md
 Location: Section 3
+
+[U1426] Two-chart signed-incidence moment reflection
+For two full affine Boolean counter charts with actual integer witness multiplicities and an explicit character dictionary, the exact rational anchored squared Gram gap is zero iff the signed incidence potential system is inconsistent, otherwise its reciprocal is the minimum weighted vertex-potential norm, computable componentwise without a dense Gram matrix.
+Proof: https://github.com/j15marti/pvsnp/blob/1290fa4125239d16a18455f528f07ff6900d12f3/research/closure_expansion/14_moment_gap/2026-12-11_1834Z_two_chart_signed_incidence_moments.md
+Location: Section 2
+
+[U1427] Two-chart positive-gap potential bound and path family
+For the specified two-chart dictionary graph with v incident vertices and minimum chart multiplicity M_min, a strictly positive gap is at least M_min/(4v^3), and the explicit alternating signed path family realizes order M_min/v^3 with degree-one subunit gap but no exact degree-one vanishing polynomial.
+Proof: https://github.com/j15marti/pvsnp/blob/1290fa4125239d16a18455f528f07ff6900d12f3/research/closure_expansion/14_moment_gap/2026-12-11_1834Z_two_chart_signed_incidence_moments.md
+Location: Section 3
+
+[U1428] Authentic witness replication changes positive Gram-gap completeness
+On the specified native two-chart PACD path family, freely guessed irrelevant bits preserve the exact counter support and signed graph but multiply the unnormalized anchored gap by their multiplicity, defeating the degree-one subunit criterion while leaving chart-specific guarded rejection sound and complete on that fixed accepted cylinder.
+Proof: https://github.com/j15marti/pvsnp/blob/1290fa4125239d16a18455f528f07ff6900d12f3/research/closure_expansion/14_moment_gap/2026-12-11_1834Z_two_chart_signed_incidence_moments.md
+Location: Sections 3–4
