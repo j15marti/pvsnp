@@ -7923,3 +7923,18 @@ Location: Section 3
 For p independent groups of r+1 fair source bits, a fixed descriptor with at most rp total adaptive probes recovers all p group parities with probability at most 2^(-ceil(p/(r+1))); counting descriptor bits yields the stated native wait-and-read control with quadratic-up-to-polylogs r-probe live-piece area and near-linear (r+1)-probe area on almost all rejecting payloads at fixed r, not an unrestricted solver lower bound.
 Proof: https://github.com/j15marti/pvsnp/blob/a51134a9aedbb021021b52e8e16e642b8e9f207e/research/bitmap_closure_agents/06_williams_transfers/2026-12-11_2112Z_source_relative_point_checkpoint.md
 Location: Section 4
+
+[U1561] Pathwise affine hash support and short collision certificates
+For the stated source-authenticated immutable-key GF(2) transfer grammar, one linear hash preserves every structural path's observations iff it is injective on each path row span; a violation has at most h+1 catalogue rows whose distinct alternatives fit the actual leaf-type multiplicities, and one original nonzero coordinate, without expanding the chronological word.
+Proof: https://github.com/j15marti/pvsnp/blob/9e7dc26bbcfdfbe9e11b471c753bf4ab1b653db5/research/bitmap_closure_agents/05_retained_epsilon/2026-12-11_2111Z_pathwise_affine_hash_admission.md
+Location: Section 2
+
+[U1562] Pathwise polynomial-evaluation hash existence
+For the stated finite sparse row catalogue and maximum pathwise rank q, a single field-evaluation hash exists with O(1+log(r+1)+q log(K+2)) bits, or a shared-in-each-path variable field seed of O(1+log(r+1)+q) bits per field element preserves existential accepting support given an independently verified rank cap.
+Proof: https://github.com/j15marti/pvsnp/blob/9e7dc26bbcfdfbe9e11b471c753bf4ab1b653db5/research/bitmap_closure_agents/05_retained_epsilon/2026-12-11_2111Z_pathwise_affine_hash_admission.md
+Location: Section 2
+
+[U1563] Structural path rank and arbitrary linear hash collision hardness
+For the explicit independent-alternative grammar with affine key observations, existence of a structural path exceeding a supplied rank cap or colliding under an arbitrary supplied linear hash is NP-complete; native one-coordinate and full-equality controls separate pathwise hash capacity from global catalogue rank and canonical coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/9e7dc26bbcfdfbe9e11b471c753bf4ab1b653db5/research/bitmap_closure_agents/05_retained_epsilon/2026-12-11_2111Z_pathwise_affine_hash_admission.md
+Location: Section 3
