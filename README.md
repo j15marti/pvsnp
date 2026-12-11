@@ -4,6 +4,12 @@
 
 Last curated: December 10, 2026 (Pacific Time).
 
+### Moving-frame rank-event synthesis (MFRE-1), December 10, 2026 Pacific
+
+[Detailed proof and synthesis](research/bitmap_closure_agents/10_synthesis/2026-12-11_0739Z_moving_frame_rank_event_synthesis.md) · [commit d187c28](https://github.com/j15marti/pvsnp/commit/d187c28608538978c0fb2e2ca0d531d708fe2215).
+
+**New scoped theorem:** in a source-bound linear branching system with independently allowed matrices, an invertible element of each local operator span makes the reachable spans nested after baseline transport. At most s birth records replace the whole history, even if every individual branch matrix is singular. A balanced authenticated baseline grammar of K productions gives index size O(K(s²+log H+log K)+s(s+log H)) and sequential local time soft-O(N+B+G+s³); all sector and source-binding costs remain charged. Under NP=coNP, PACD crossing requires gamma*max(1,kappa+2sigma,3sigma,g)<d-1 and independent vanishing missed coverage. A common linear observable lift for all reversible monomial toggles has dimension at least 2^h+1, excluding a free universal lift, not unrestricted algorithms. Reconciles all nine peer tracks, including SSL's distinct smaller MCSP threshold and FAOC's joint-resource accounting. Exact finite tests: 900 systems, 51,893 comparisons, 500 singular-pair tests, 10,114 grammar-prefix comparisons, zero discrepancies. **Challenge to completing the proof:** source-bound acceptance-conditioned changing quotients with retained cost and coverage. No nonrelativizing/nonalgebrizing closure established; independent review and full implementation pending. P versus NP remains open.
+
 ### Direct-tape frozen-majority synthesis (DTF-1), December 10, 2026 Pacific
 
 [Detailed synthesis and proof](research/bitmap_closure_agents/10_synthesis/2026-12-11_0636Z_direct_tape_frozen_majority_synthesis.md) · [commit 59971a5](https://github.com/j15marti/pvsnp/commit/59971a5a40dbf399901b0a036269221fdd264abf).
