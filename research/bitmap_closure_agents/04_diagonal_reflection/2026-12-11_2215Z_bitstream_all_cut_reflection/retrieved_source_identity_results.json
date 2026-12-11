@@ -1,0 +1,70 @@
+{
+  "scope": "Eight exact source texts retrieved at commit d093e85da5ec24817fd1f433e1d3c647d885d28c are checked against their reported Git blob identity. Exact inspected source, inference and scope authorize mathematical reuse; no adversarial collision-resistance assumption is used.",
+  "checks": [
+    {
+      "source": "AGENTS.md",
+      "reported_git_blob": "256265ffc4481674c49cc07fc1d5cd67cd3898d9",
+      "computed_git_blob": "256265ffc4481674c49cc07fc1d5cd67cd3898d9",
+      "match": true,
+      "sha256": "19476364a098e3c5c62ecc82dd284da889cd19dccd5ce49eb0c8600062dfb412",
+      "utf8_bytes": 1922
+    },
+    {
+      "source": "README.md",
+      "reported_git_blob": "828be0435e6fbb28b54dc78516d307c5c1900920",
+      "computed_git_blob": "828be0435e6fbb28b54dc78516d307c5c1900920",
+      "match": true,
+      "sha256": "34d60a86c7d7ef534eb2b5320f115e6d4f5290c17721f6bb85d3f0f0e01b1604",
+      "utf8_bytes": 100403
+    },
+    {
+      "source": "latex/time_indexing_scalability_2026-12-10.tex",
+      "reported_git_blob": "9adda406d3e199c095258ccfcbb69630498dfd5f",
+      "computed_git_blob": "9adda406d3e199c095258ccfcbb69630498dfd5f",
+      "match": true,
+      "sha256": "d76e7f64b65d4f433585a703bded0c1b02f1f11e36900a3618329f01c094a599",
+      "utf8_bytes": 38302
+    },
+    {
+      "source": "latex/semantic_acceptance_frontier_2026-12-10.tex",
+      "reported_git_blob": "5ca88c6ea5ae1b86ac5105be2a741a54d194249f",
+      "computed_git_blob": "5ca88c6ea5ae1b86ac5105be2a741a54d194249f",
+      "match": true,
+      "sha256": "71e264b4a2e6f4daa737007f9844ae0950523bf510bd0268c97a2164ca6ba559",
+      "utf8_bytes": 29016
+    },
+    {
+      "source": "research/time_indexing_agents/03_algebraic_certificates/2026-12-11_0311Z_bitmap_coefficient_span_contraction.md",
+      "reported_git_blob": "d7f74fdf08cd945dc00a1e66c603014a8fdaa081",
+      "computed_git_blob": "d7f74fdf08cd945dc00a1e66c603014a8fdaa081",
+      "match": true,
+      "sha256": "419d8bd87674f1158b54093916a9ee61255fc420c26f6384dea07af66713fd60",
+      "utf8_bytes": 22689
+    },
+    {
+      "source": "research/time_indexing_agents/03_algebraic_certificates/2026-12-11_0426Z_hierarchical_tensor_contraction.md",
+      "reported_git_blob": "beb0321e6fb7f83ff67775efd7735505f2cf02f0",
+      "computed_git_blob": "beb0321e6fb7f83ff67775efd7735505f2cf02f0",
+      "match": true,
+      "sha256": "e771d5318f38e6875aadab34961b35aab1a466388ed414dbda02a224bcaeaf49",
+      "utf8_bytes": 13282
+    },
+    {
+      "source": "research/bitmap_closure_agents/06_williams_transfers/2026-12-11_1525Z_signed_relational_quadratic_guards.md",
+      "reported_git_blob": "9bb13f347b235568b55a5e9f16e83500e83e199e",
+      "computed_git_blob": "9bb13f347b235568b55a5e9f16e83500e83e199e",
+      "match": true,
+      "sha256": "f0ccfe6d73de6d7e5db2c98a1497bee5d2142d3a1a1b2c87e2a9ccbe61d099ad",
+      "utf8_bytes": 8348
+    },
+    {
+      "source": "research/bitmap_closure_agents/06_williams_transfers/2026-12-11_1528Z_backward_sparse_signed_observables.md",
+      "reported_git_blob": "ec039e620e5aaf430e66d09ff0ae8f7eb4fb359c",
+      "computed_git_blob": "ec039e620e5aaf430e66d09ff0ae8f7eb4fb359c",
+      "match": true,
+      "sha256": "64d5d462182e6a09cddab024659e71deceb03b8eb22ec9b22e75dc7d374f4689",
+      "utf8_bytes": 9108
+    }
+  ],
+  "all_match": true
+}

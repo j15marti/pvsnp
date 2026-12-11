@@ -18,6 +18,7 @@ KNOWN CORRECTIONS
 The older SPARSEEX1 product-span statement is included only for h>=3; h=2 admits the counterexample f(x)=x. The original boundary error is recorded in the audit.
 The TSR auxiliary test is not AND-free; its stated polynomial gate bound is unchanged, and its projection examples are componentwise rather than a shared-witness projection.
 The general signed-positivity entry asserts an equivalence only for the CNF-indicator subfamily; the unrestricted engine inherits the SAT-hard direction.
+The general polynomial SAT time-space product exponent is phi in Williams (2013), Theorem 4.11; 2cos(pi/7) is the subpolynomial-space time threshold. Older audit paragraphs accompanying U1407 and U1461 retain the earlier general-product claim. This corrects those literature-audit statements, not their separate one-sided checkpoint conclusions. Audit: https://github.com/j15marti/pvsnp/blob/main/research/bitmap_closure_agents/04_diagonal_reflection/2026-12-11_2215Z_bitstream_all_cut_reflection.md#6-gccm-1-and-williams-audit
 
 CONTENTS
 01 Recent signed DAG, factorization and saved proof notes: 29 entries
@@ -8004,3 +8005,13 @@ Location: Section 2
 For the stated nested co-source, a fixed clocked cold hash-indexed verifier establishing the exact finite cylinder sentence as a theorem of one consistent extension of PA, or an effective enumeration of ordinary candidate verifiers with T-proved scoped acceptance implications, has an eventually entirely accepted self-slice on which every subcritical accepting run fails; exact hash reuse and compression do not change the contradiction between two concrete T theorems.
 Proof: https://github.com/j15marti/pvsnp/blob/4f101e3974e91510df95a0e51b1be405ac60eda0/research/bitmap_closure_agents/09_adversarial_audit/2026-12-11_2140Z_hash_ledger_consistency_reflection.md#3-exact-recursive-hash-proof-check-and-reflection-escalation
 Location: Section 3
+
+[U1577] All-cut source proofs need not reconstruct causal responses
+For the stated ordinary GF(2) triangular-stream source with authenticated generation and shared challenge labels, one fixed invariant proves universal rejection at every reachable cut while exact no-reread parity-response summaries still need m bits, so postcommit all-cut proof validity alone does not imply a history-value extractor or canonical source coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/main/research/bitmap_closure_agents/04_diagonal_reflection/2026-12-11_2215Z_bitstream_all_cut_reflection.md#2-a-nonlinear-counterexample-to-compulsory-recovery-from-all-cut-verification
+Location: Section 2; complete nonlinear identities and ordinary source construction in companion all_cut_proof.md; extends the observation-interface audit of U0164/U0376 and reuses U0473.
+
+[U1578] Pointwise consistency reflection for exact source admissions
+For the ordinary PACD source and any consistent effective T extending PA, a uniform cold checker whose accepted exact pointwise source conclusions are T-provable and whose paid branch exponent is below d-1 misses its eventually accepted self-prefix cylinder, with the same conclusion for the stated effective portfolios of pointwise T-proved scoped implications.
+Proof: https://github.com/j15marti/pvsnp/blob/main/research/bitmap_closure_agents/04_diagonal_reflection/2026-12-11_2215Z_bitstream_all_cut_reflection.md#4-pointwise-consistency-reflection-a-useful-strengthening-in-the-assigned-lane
+Location: Section 4 and companion pointwise_reflection.md; pointwise conclusion-interface extension of U1576 with full-input checking cost max(k,k*b).

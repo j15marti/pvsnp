@@ -20596,5 +20596,36 @@
       "repository_path": "research/unconditional_registry_sources/signed_dag_completeness_2026-12-11.md",
       "original_url": "https://chatgpt.com/library?file_id=libfile_3ab12daf454881919d755b4c27728bfd&account_id=personal"
     }
-  ]
+  ],
+  "incremental_diagonal_reflection_2026_12_11_2215Z": {
+    "date_utc": "2026-12-11T22:15:00Z",
+    "source_parent_commit": "d093e85da5ec24817fd1f433e1d3c647d885d28c",
+    "added_ids": [
+      "U1577",
+      "U1578"
+    ],
+    "proof": "https://github.com/j15marti/pvsnp/blob/main/research/bitmap_closure_agents/04_diagonal_reflection/2026-12-11_2215Z_bitstream_all_cut_reflection.md",
+    "status": "Two scoped written results, reviewed in this iteration; finite checks support the proofs and are not asymptotic or arithmetic-consistency proofs.",
+    "new_result_scope": [
+      "Explicit nonlinear all-cut consequence of prior relational invariants, refuting a mandatory response-extraction inference; previous parity lower bounds are credited, not re-registered.",
+      "Pointwise exact-source conclusion extension of the consistency-reflection interface, including effective portfolio quantifiers and full-input proof-checking costs."
+    ],
+    "corrections": [
+      {
+        "claim": "General polynomial SAT time-space product exponent",
+        "action": "Use t+s>=phi from Williams (2013) Theorem 4.11; 2cos(pi/7) applies at subpolynomial space. Section 4.5 footnote 9 corrects the earlier general-product statement.",
+        "affected_literature_audits": [
+          "U1407 original Section 6",
+          "U1461 original 1912Z literature audit"
+        ],
+        "unchanged_claim_scope": "No failure of the separate one-sided conceptual-run checkpoint proof is asserted by this correction.",
+        "primary_source": "https://people.csail.mit.edu/rrw/automated-lbs.pdf"
+      }
+    ],
+    "limitations": [
+      "No executable canonical interpreter was available or run.",
+      "No PA consistency proof or Lean formalization was produced.",
+      "No independent canonical self-prefix coverage or unrestricted SAT resource crossing was proved."
+    ]
+  }
 }

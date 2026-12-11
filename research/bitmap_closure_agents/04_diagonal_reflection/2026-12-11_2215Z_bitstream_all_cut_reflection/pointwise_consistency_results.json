@@ -1,0 +1,82 @@
+{
+  "examined_pairs": 87380,
+  "rows": [
+    {
+      "consistent_diagonal_pairs": 1,
+      "points": 1,
+      "pointwise_admissible_pairs": 3,
+      "strict_example_source_and_admission": null,
+      "whole_slice_admissible_pairs": 3
+    },
+    {
+      "consistent_diagonal_pairs": 1,
+      "points": 2,
+      "pointwise_admissible_pairs": 9,
+      "strict_example_source_and_admission": [
+        1,
+        1
+      ],
+      "whole_slice_admissible_pairs": 7
+    },
+    {
+      "consistent_diagonal_pairs": 1,
+      "points": 3,
+      "pointwise_admissible_pairs": 27,
+      "strict_example_source_and_admission": [
+        1,
+        1
+      ],
+      "whole_slice_admissible_pairs": 15
+    },
+    {
+      "consistent_diagonal_pairs": 1,
+      "points": 4,
+      "pointwise_admissible_pairs": 81,
+      "strict_example_source_and_admission": [
+        1,
+        1
+      ],
+      "whole_slice_admissible_pairs": 31
+    },
+    {
+      "consistent_diagonal_pairs": 1,
+      "points": 5,
+      "pointwise_admissible_pairs": 243,
+      "strict_example_source_and_admission": [
+        1,
+        1
+      ],
+      "whole_slice_admissible_pairs": 63
+    },
+    {
+      "consistent_diagonal_pairs": 1,
+      "points": 6,
+      "pointwise_admissible_pairs": 729,
+      "strict_example_source_and_admission": [
+        1,
+        1
+      ],
+      "whole_slice_admissible_pairs": 127
+    },
+    {
+      "consistent_diagonal_pairs": 1,
+      "points": 7,
+      "pointwise_admissible_pairs": 2187,
+      "strict_example_source_and_admission": [
+        1,
+        1
+      ],
+      "whole_slice_admissible_pairs": 255
+    },
+    {
+      "consistent_diagonal_pairs": 1,
+      "points": 8,
+      "pointwise_admissible_pairs": 6561,
+      "strict_example_source_and_admission": [
+        1,
+        1
+      ],
+      "whole_slice_admissible_pairs": 511
+    }
+  ]
+}

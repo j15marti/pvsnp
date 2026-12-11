@@ -1,0 +1,196 @@
+{
+  "all_cuts_and_challenges": {
+    "failures": 0,
+    "rows": [
+      {
+        "cut_challenge_branches": 1,
+        "distinct_encoded_histories": 1,
+        "m": 0,
+        "reachable_accepting_branches": 0,
+        "source_histories": 1
+      },
+      {
+        "cut_challenge_branches": 6,
+        "distinct_encoded_histories": 2,
+        "m": 1,
+        "reachable_accepting_branches": 0,
+        "source_histories": 2
+      },
+      {
+        "cut_challenge_branches": 28,
+        "distinct_encoded_histories": 4,
+        "m": 2,
+        "reachable_accepting_branches": 0,
+        "source_histories": 4
+      },
+      {
+        "cut_challenge_branches": 120,
+        "distinct_encoded_histories": 8,
+        "m": 3,
+        "reachable_accepting_branches": 0,
+        "source_histories": 8
+      },
+      {
+        "cut_challenge_branches": 496,
+        "distinct_encoded_histories": 16,
+        "m": 4,
+        "reachable_accepting_branches": 0,
+        "source_histories": 16
+      },
+      {
+        "cut_challenge_branches": 2016,
+        "distinct_encoded_histories": 32,
+        "m": 5,
+        "reachable_accepting_branches": 0,
+        "source_histories": 32
+      },
+      {
+        "cut_challenge_branches": 8128,
+        "distinct_encoded_histories": 64,
+        "m": 6,
+        "reachable_accepting_branches": 0,
+        "source_histories": 64
+      },
+      {
+        "cut_challenge_branches": 32640,
+        "distinct_encoded_histories": 128,
+        "m": 7,
+        "reachable_accepting_branches": 0,
+        "source_histories": 128
+      },
+      {
+        "cut_challenge_branches": 130816,
+        "distinct_encoded_histories": 256,
+        "m": 8,
+        "reachable_accepting_branches": 0,
+        "source_histories": 256
+      }
+    ],
+    "total_actual_branches_checked": 174251
+  },
+  "exact_scope_sha256": "ce65325e98ddbdf3661d55c88ab18b5e339d990bae5ffcfff16f34c73158835f",
+  "exact_source_dag": {
+    "append_only_event_count": 104,
+    "append_only_reuse_event_count": 100,
+    "comparison_bytes_upper": 1914500,
+    "digest_buckets": 1,
+    "distinct_concrete_width8_receipts_retained_if_requested": 256,
+    "event_mutation_rejections": [
+      "previous_event_identity",
+      "referenced_node_identity",
+      "event_scope"
+    ],
+    "exact_checked_nodes": 4,
+    "exact_event_serialization_bytes": 83725,
+    "exact_stored_serialization_bytes": 8862,
+    "failures": 0,
+    "lookup_exact_comparisons": 426,
+    "mutation_rejections": [
+      "source_opcode",
+      "scope",
+      "inference",
+      "parent_role",
+      "missing_parent"
+    ],
+    "retention_note": "every successful reuse appends and retains its own exact event",
+    "successful_reuses": 100
+  },
+  "external_input_projection": {
+    "distinct_co_source_yes_inputs": 64,
+    "distinct_external_inputs": 128,
+    "external_flag_bits": 1,
+    "external_payload_bits": 6,
+    "fixed_source_prefix": true,
+    "not_claimed": "coverage on the final admission's own code prefix",
+    "projected_fraction_within_this_prefix": 0.5
+  },
+  "hostile_controls": {
+    "mutated_sources_detected": 5,
+    "tests": {
+      "independently_chosen_challenge_copies": {
+        "a": 1,
+        "accepting": true,
+        "b": 0,
+        "trace": [
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "removed_encoder_nonlinearity_m3": {
+        "accepting_branches": 8,
+        "first": {
+          "cut": 3,
+          "x": [
+            1,
+            1,
+            0
+          ],
+          "y": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "removed_encoder_nonlinearity_m4": {
+        "accepting_branches": 64,
+        "first": {
+          "cut": 3,
+          "x": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "removed_encoder_nonlinearity_m5": {
+        "accepting_branches": 384,
+        "first": {
+          "cut": 3,
+          "x": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "reversed_terminal_test": {
+        "a": 0,
+        "accepting": true,
+        "b": 0,
+        "trace": []
+      }
+    }
+  },
+  "local_algebra": {
+    "accumulator_identity_assignments": 32,
+    "decode_identity_assignments": 64,
+    "failures": 0
+  },
+  "response_distinguishability": {
+    "distinct_history_pairs_separated": 43435,
+    "failures": 0,
+    "maximum_width": 8,
+    "queries": "a unit-vector challenge at any differing coordinate"
+  },
+  "source_bytes": 668,
+  "source_sha256": "a93776573b12fa12226b6cbc5beec09706ebec9a5e0026af2c4341e57c8e1aca",
+  "status": "finite checks passed; proof in accompanying Markdown; P versus NP open"
+}

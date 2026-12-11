@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-11",
+  "intake_last_registry_id": "U1576",
+  "scope": "Targeted proof-source snapshots; hashes identify candidates, exact contents were read for relevant statements. No full registry certification.",
+  "sources": [
+    {
+      "local_snapshot_name": "AGENTS.md",
+      "size_bytes": 1923,
+      "sha256": "365d7e83ac3101e4198df63bc0032067bf1922209fb20d0135d18a1b656e1e19"
+    },
+    {
+      "local_snapshot_name": "README.md",
+      "size_bytes": 100404,
+      "sha256": "a5b44e23427b062f3cf21900b5b36d4c20d3875a454ca4e006338b9bfc71fcc4"
+    },
+    {
+      "local_snapshot_name": "backward_sparse_signed_observables.md",
+      "size_bytes": 9109,
+      "sha256": "1bd18ad907123566d4bbd8513a1d3d9976db9a258f0ecb0d049e5147ebee2ccc"
+    },
+    {
+      "local_snapshot_name": "dynamic_team_challenge_receipts.md",
+      "size_bytes": 22396,
+      "sha256": "6997d21f8d0031f385a68f7c3039cf5dc436bf649bc1cdb2963b3cfb1fd46e67"
+    },
+    {
+      "local_snapshot_name": "latex__semantic_acceptance_frontier_2026-12-10.tex",
+      "size_bytes": 29017,
+      "sha256": "5130ea758130b8ca98c13f807ac6174531392f65381c87cdbb7b526694784df8"
+    },
+    {
+      "local_snapshot_name": "latex__time_indexing_scalability_2026-12-10.tex",
+      "size_bytes": 38303,
+      "sha256": "ed11cd1d67905f9e4a9253fdaf7b2a8b0cfaa8644225fd4fc06ad5cc21e73434"
+    },
+    {
+      "local_snapshot_name": "pnp_BD13.md",
+      "size_bytes": 14567,
+      "sha256": "e8fde62098fe73e99560886c6918d52247fb351bc8e3e8b02ac06ed9b3e89f82"
+    },
+    {
+      "local_snapshot_name": "research__bitmap_closure_agents__04_diagonal_reflection__2026-12-11_2107Z_ordered_causal_grammar_reflection.md",
+      "size_bytes": 20417,
+      "sha256": "5f201066e70d6a3fe029ac39754ae5c3699bd90c60eb4ba6f414c765f6049b04"
+    },
+    {
+      "local_snapshot_name": "research__bitmap_closure_agents__06_williams_transfers__2026-12-11_1525Z_signed_relational_quadratic_guards.md",
+      "size_bytes": 8349,
+      "sha256": "c20e7f0871802d30f2223efb131b9d4222607a6a2e4ae580833c06d7e0e4f05a"
+    },
+    {
+      "local_snapshot_name": "research__bitmap_closure_agents__06_williams_transfers__2026-12-11_1528Z_backward_sparse_signed_observables.md",
+      "size_bytes": 9109,
+      "sha256": "1bd18ad907123566d4bbd8513a1d3d9976db9a258f0ecb0d049e5147ebee2ccc"
+    },
+    {
+      "local_snapshot_name": "research__bitmap_closure_agents__09_adversarial_audit__2026-12-11_2119Z_nested_prefix_effective_specialization.md",
+      "size_bytes": 18849,
+      "sha256": "b240fadca1aaa366ef2dceb597845c3f2c8fb1de9658620e0393e52e10eede9c"
+    },
+    {
+      "local_snapshot_name": "research__bitmap_closure_agents__09_adversarial_audit__2026-12-11_2140Z_hash_ledger_consistency_reflection.md",
+      "size_bytes": 15248,
+      "sha256": "aa5ffba749bb0a6cef156b4772fb4dd8aee24bf9ac0e9787e75f2b608592ada5"
+    },
+    {
+      "local_snapshot_name": "research__closure_expansion__12_source_coverage__2026-12-11_1933Z_cold_ledger_cone_coverage.md",
+      "size_bytes": 20893,
+      "sha256": "5dda3112af0deb8c8abab5b7f793da1c85cfc1e08ee468830b80e9359c8c8f23"
+    },
+    {
+      "local_snapshot_name": "research__closure_expansion__19_proof_complexity__2026-12-11_2052Z_dynamic_team_challenge_receipts.md",
+      "size_bytes": 22396,
+      "sha256": "6997d21f8d0031f385a68f7c3039cf5dc436bf649bc1cdb2963b3cfb1fd46e67"
+    },
+    {
+      "local_snapshot_name": "research__closure_expansion__20_formal_closure_synthesis__2026-12-11_1600Z_adaptive_batched_residual_moment.md",
+      "size_bytes": 18785,
+      "sha256": "aa16bd4df121950e5a4c02ac9c7a584c75ee406fe271a5ce22955f90efede107"
+    },
+    {
+      "local_snapshot_name": "research__closure_expansion__20_formal_closure_synthesis__2026-12-11_canonical_source_hash_bridge.md",
+      "size_bytes": 28153,
+      "sha256": "95b917751d0e7928b63f324f715dc5c5ae2298c376e75e5b6e04bc8b157fee93"
+    },
+    {
+      "local_snapshot_name": "research__indexed_history_agents__12_synthesis_audit__2026-12-10_2001Z_EFFECTIVE_PORTFOLIO_DIAGONAL.md",
+      "size_bytes": 22554,
+      "sha256": "089669ee6bdd06ee8d46ceb2f0a6d9b8c993afab1b91c940541cb01451fee2b3"
+    },
+    {
+      "local_snapshot_name": "research__time_indexing_agents__03_algebraic_certificates__2026-12-11_0311Z_bitmap_coefficient_span_contraction.md",
+      "size_bytes": 22690,
+      "sha256": "d84bb88312a93cb14271bd9ad3fb44676699af8ca7857a29c5e35471b52e8448"
+    },
+    {
+      "local_snapshot_name": "research__time_indexing_agents__03_algebraic_certificates__2026-12-11_0426Z_hierarchical_tensor_contraction.md",
+      "size_bytes": 13283,
+      "sha256": "1243b57af58e4ed71e0ecfcca5f32a2d3c2fad1b78cd037e1c51354590bb6525"
+    },
+    {
+      "local_snapshot_name": "research__time_indexing_agents__06_proof_integration__2026-12-10_polarity_aligned_cylinder_diagonal.md",
+      "size_bytes": 22147,
+      "sha256": "0ceb9093dbf08565e7cde6c6704a8314d392dea1b9d00562ff10487b4ef64380"
+    },
+    {
+      "local_snapshot_name": "research__time_indexing_agents__06_proof_integration__2026-12-11_0310Z_causal_sparse_reread_covering_radius.md",
+      "size_bytes": 28519,
+      "sha256": "f70727b977132c0bccb2b4e7f9aa25ba2027582435a81b11f8bcbe5f20f77f98"
+    },
+    {
+      "local_snapshot_name": "research__unconditional_registry_audit_2026-12-11.json",
+      "size_bytes": 1139791,
+      "sha256": "4aef7d42db1a14dc2e6605b0f8deaee2844ee580cabecf6938f13401b40abc36"
+    },
+    {
+      "local_snapshot_name": "synchronized_relational_index.md",
+      "size_bytes": 22672,
+      "sha256": "3479af47690c706eca3eed8ae10cf1709603d2c62e9299abc16312c4ce200d3e"
+    },
+    {
+      "local_snapshot_name": "unconditional.txt",
+      "size_bytes": 827764,
+      "sha256": "8e1f493fc6361764580583d9334632526a6a8aa91737d4772b7fc312a9e29c0f"
+    },
+    {
+      "local_snapshot_name": "virtual_separator_interpolation.md",
+      "size_bytes": 17629,
+      "sha256": "ff76e9ef10c1cefc7e8f7769ca95b0784536759e626e070a35008c6dfadd70e6"
+    },
+    {
+      "local_snapshot_name": "williams_finite_window_levin_forbidden_regions.tex",
+      "size_bytes": 54272,
+      "sha256": "61ce989fb7c9f1c1ba239ace136f73580f7331771cc08d9f878c984ce41b9731"
+    },
+    {
+      "local_snapshot_name": "williams_live_frontier_virtual_checkpoint.md",
+      "size_bytes": 26209,
+      "sha256": "ba48c3e80856fec0d96a269893fd6aa7c5b41c8f71da0c206c9d4b9b281f76fe"
+    },
+    {
+      "local_snapshot_name": "williams_one_sided_virtual_checkpoint_CM.md",
+      "size_bytes": 22081,
+      "sha256": "b7ff3a0ef6f151c443fc37e971b39ecf9435a7bb237e41fa6edc9b70199f89a8"
+    },
+    {
+      "local_snapshot_name": "williams_one_tape_article.txt",
+      "size_bytes": 64404,
+      "sha256": "ac916911d535f12d64f1c7f03c92d14e4779413ae499ca66e252a2762ceef3e5"
+    },
+    {
+      "local_snapshot_name": "williams_source_relative_point_checkpoint.md",
+      "size_bytes": 19657,
+      "sha256": "3165c64314d763cd5be37f659b07b136d3a187c819e03c55f00e5676da050497"
+    }
+  ],
+  "supplied_ordered_causal_audit": {
+    "file_id": "file_00000000e90481f6b370f7a6b92de4b7",
+    "size_bytes": 5124,
+    "sha256": "0e92e59556e83f19551b0cfb53c755da54df827ba16e440f4772d759d6e226af"
+  },
+  "native_encoder_executed": false,
+  "intake_repository_parent": "d093e85da5ec24817fd1f433e1d3c647d885d28c"
+}
