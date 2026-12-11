@@ -179,6 +179,12 @@ A constructive accessible Tseitin example has all vertex-row groups indispensabl
 
 **Challenge to completing the proof:** derive source-bound coverage of small quadratic envelopes for actual projected good-seed predicates, not merely quadratize an arbitrary computation using existential gate variables. Retained contraction, exact underlying transition authentication and a genuinely nonrelativizing/nonalgebrizing closing transfer remain unproved. Twelve tracks cross-reviewed, mandatory Williams audit included; 65,880 finite bias comparisons with zero violations. Independent review pending. **P versus NP remains open.**
 
+### Causal sparse rereading and covering-radius recovery (CSR-1), December 10, 2026 Pacific
+
+[Proof, exact state/probe tradeoff, constructive coding example and Williams audit](research/time_indexing_agents/06_proof_integration/2026-12-11_0310Z_causal_sparse_reread_covering_radius.md) · verified source blob `c9d17a58f99a0a118d285caef0a0fd214d49440d`.
+
+**New scoped theorem:** augment CDW with causal universal reread slots and charged optional memoization. Indexed refutation of consistency AND abstract payoff AND NOT actual payoff authenticates dominance; one shared index and local winning labels preserve two blocks with matrix time soft-O(N+B0+B+Q+G+k+J). A p-bit array selector now needs O(log p) retained bits and one read. For arbitrary parity queries of a p-bit adversarial array, any k-bit nonlinear cut summary and q adaptive raw bit probes satisfy `2^k sum_{i<=q} binom(p,i) >= 2^p`; for linear summaries the optimal worst-case probe count equals the covering radius of the row-span code. A [7,4,3] Hamming block achieves four summary bits and one probe, verified on 16,384 pairs. **Factor pushing an algorithm into a forbidden region:** max(k,q)=Omega(p) for full charged replay of these parity queries, but a locally indexed parity-chain dominance proof admits O(log p) state and cheap individual checks despite p total rereads. Thus no mandatory crossing for the local verifier or unrestricted SAT follows. **Challenge to completing the proof:** authenticate affordable live-key/consistency controllers and indexed dominance/label coverage for actual PACD sources with retained subpower costs. MCR single-branch diversity does not ensure all-adversarial-path consistency. Mandatory Williams audit included, independent review/full compiler implementation pending. P versus NP remains open.
+
 ## Independent research tracks
 
 | Track | Research material and unresolved obligation |
