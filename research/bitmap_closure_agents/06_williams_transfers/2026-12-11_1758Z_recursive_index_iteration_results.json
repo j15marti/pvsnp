@@ -1,0 +1,122 @@
+{
+  "buss_williams": {
+    "R": "342112053259/376018913000",
+    "both_strict_tests": true,
+    "c": "17/10",
+    "c_mu_epsilon": "78544131/1000000000",
+    "epsilon": "3/100",
+    "novelty": "verification of a published rule, not a new bound",
+    "triple": [
+      "1540081/1000000",
+      "19449682949/37601891300",
+      3
+    ]
+  },
+  "exact_energy_dimensions": {
+    "binary_width_controls": [
+      {
+        "exact_accumulator_bits": 3,
+        "h": 1,
+        "width": 2
+      },
+      {
+        "exact_accumulator_bits": 5,
+        "h": 2,
+        "width": 4
+      },
+      {
+        "exact_accumulator_bits": 9,
+        "h": 3,
+        "width": 8
+      },
+      {
+        "exact_accumulator_bits": 17,
+        "h": 4,
+        "width": 16
+      },
+      {
+        "exact_accumulator_bits": 33,
+        "h": 5,
+        "width": 32
+      },
+      {
+        "exact_accumulator_bits": 65,
+        "h": 6,
+        "width": 64
+      },
+      {
+        "exact_accumulator_bits": 129,
+        "h": 7,
+        "width": 128
+      },
+      {
+        "exact_accumulator_bits": 257,
+        "h": 8,
+        "width": 256
+      },
+      {
+        "exact_accumulator_bits": 513,
+        "h": 9,
+        "width": 512
+      },
+      {
+        "exact_accumulator_bits": 1025,
+        "h": 10,
+        "width": 1024
+      }
+    ],
+    "normalized_moment": "1/2"
+  },
+  "index_validation": {
+    "address_records": 2122,
+    "ancestor_matches": 278,
+    "functions": 278,
+    "ordered_semantic_matches": 278,
+    "rank_matches": 278
+  },
+  "macro_addresses": {
+    "descendant_checks": 306,
+    "ordered_sibling_checks": 6834,
+    "paths": 120,
+    "small_end_marker_fails": true
+  },
+  "ranked_derivations": {
+    "counts": {
+      "graph_valuations": 259384,
+      "graphs": 8476,
+      "ranked_false_roots": 0,
+      "unranked_false_roots": 21022,
+      "valid_ranked": 153
+    },
+    "first_bad": {
+      "parents": [
+        0
+      ],
+      "values": [
+        false
+      ]
+    }
+  },
+  "scope": "No native PACD interpreter, full macro compiler, coverage experiment, or measured resource bound.",
+  "signed_controls": {
+    "accepting_paths": 2,
+    "common_constant_witness_exists": false,
+    "consistent_repeated_label_assignments": 2,
+    "cubic_nonzero_point": [
+      1,
+      1,
+      1
+    ],
+    "cubic_zero_probes": 7,
+    "incorrectly_independent_product": 1,
+    "merged_extension_models": 0,
+    "per_address_witness_exists": true,
+    "repeated_native_products": [
+      0,
+      0
+    ],
+    "scoped_extension_models": 1,
+    "xor_parity": 0
+  },
+  "status": "all exact finite controls passed"
+}
