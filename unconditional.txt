@@ -7473,3 +7473,18 @@ Location: MSWF-1 Section 3
 For exact independently legal linear transitions, pointwise backward row annotations satisfying the three displayed identities certify universal rejection without idempotence or rank monotonicity, and bounded-degree shared-address templates permit exact local checking on binary carry charts without expanding the horizon.
 Proof: https://github.com/j15marti/pvsnp/blob/59d7129693eb45c093e12413a6b0cb5637eec89a/research/closure_expansion/11_indexed_matrix_grammar/2026-12-11_1930Z_mask_assisted_sparse_word_fingerprints.md#4-indexed-backward-fixed-point-certificate-with-binary-carries-proved
 Location: MSWF-1 Section 4
+
+[U1478] General affine-chart positive Gram gap bound
+For t explicitly listed full affine Boolean counter charts with authentic positive integer chart weights and an explicit character dictionary, the signed incidence Gram factorization and dual potential formula extend to t charts, and every positive gap satisfies lambda >= M_min/[r(t+1)^r] for incidence rank r.
+Proof: https://github.com/j15marti/pvsnp/blob/5b416885939028dc65efe2c0448bea3d7b7d9e44/research/closure_expansion/14_moment_gap/2026-12-11_1938Z_three_chart_fibonacci_moment_precision.md
+Location: Section 1
+
+[U1479] Three-chart Fibonacci positive-gap family
+An explicit three-part signed incidence system realized by three full affine Boolean counter charts has a strictly positive degree-one anchored gap Theta(M phi^(-2k)) with k+4 vertices; even k extra independent witness bits preserve an eventual subunit gap, unlike a generalization of the two-chart polynomial lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/5b416885939028dc65efe2c0448bea3d7b7d9e44/research/closure_expansion/14_moment_gap/2026-12-11_1938Z_three_chart_fibonacci_moment_precision.md
+Location: Section 2
+
+[U1480] Explicit rational moment coefficient precision on native sources
+On the stated three-chart family with weight 2^(h+k), every explicit rational degree-one subunit certificate has common denominator exceeding 2^((h+k)/2), forcing Omega(k) encoded coefficient bits; a fixed native PACD prefix with k=N^(d-2+o(1)) has half projected acceptance and an independent near-linear guarded rejection proof, not general coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/5b416885939028dc65efe2c0448bea3d7b7d9e44/research/closure_expansion/14_moment_gap/2026-12-11_1938Z_three_chart_fibonacci_moment_precision.md
+Location: Section 3
