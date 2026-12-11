@@ -7559,3 +7559,13 @@ Location: Section 2
 For a source-authenticated cyclic single-writable-tape schedule with fixed control and motion, fresh per-cell nondeterministic total symbol relations, explicit initial default/exceptions and binary horizon, exact all-repeat read-guard validity, reachable cell symbol sets and directed-neighbor predecessor queries have polynomial cost in the explicit schedule/source and logarithmic horizon, with no expanded history enumeration.
 Proof: https://github.com/j15marti/pvsnp/blob/7b2ecab63c35125a24b2a227333eadc5be64e790/research/closure_expansion/17_history_compression/2026-12-11_1944Z_translated_relational_cell_index.md
 Location: Sections 2–3
+
+[U1492] Dyadic signed affine hash recurrence contraction
+For an explicit odd-prime-field fixed matrix recurrence with source-bound quadratic Boolean clock packets, affine guard ranks a_j and supplied switching ranks rho_j, exact prefix hashes are computable using at most (k+1) sum_j 2^(a_j+2rho_j) polynomial-cost matrix products on dyadic address intervals, including singular matrices, without scanning the binary horizon.
+Proof: https://github.com/j15marti/pvsnp/blob/ee66fcee42c656f56c60868b622ffb419aa746eb/research/closure_expansion/16_nonrelativizing_transfer/2026-12-11_1943Z_dyadic_signed_hash_reflection.md#1-dyadic-signed-matrix-hash-contraction-proved
+Location: Section 1
+
+[U1493] Exact oracle-backed endpoint audit query bound
+For arbitrary value-oracle functions, a distinct H-edge orbit and outside absorbing sink force every sound deterministic endpoint verifier's accepting certificate to query every orbit edge, irrespective of certificate size; this is an oracle-interface theorem, not a lower bound for explicit public hashes.
+Proof: https://github.com/j15marti/pvsnp/blob/ee66fcee42c656f56c60868b622ffb419aa746eb/research/closure_expansion/16_nonrelativizing_transfer/2026-12-11_1943Z_dyadic_signed_hash_reflection.md#2-exact-oracle-backed-sequential-audit-proved-restricted
+Location: Section 2
