@@ -7316,3 +7316,13 @@ Location: Section 3
 The specified fixed native PACD prefix performs repeated sparse nondeterministic updates of linked path guard blocks, preserving their shared affine and nonlinear constraints on all branches; its native visited-work CM is N^(d-1+o(1)) while direct prefix-specific admission covers exactly the accepted half-cylinder, and each conditional local guard query changes only O(log N) junction tables, not a general admission or algorithmic lower bound.
 Proof: https://github.com/j15marti/pvsnp/blob/a2ac0bcbadb2f6cd9ba117d89cd8a3a82820fed5/research/bitmap_closure_agents/02_semantic_rewrites/2026-12-11_1903Z_indexed_guard_replay_delta.md#4-native-pacd-example-and-finite-controls
 Location: Section 4
+
+[U1447] Triangular polar fractional-basis character-tail certificate
+For explicit jointly quadratic GF(2) maps, a supplied triangular mixed polar block with zero right-right block and fractional basis lists of the retained character annihilator obeying unit capacity per distinct diagonal slot gives exact support saturation when (1+2^(-g))^(m-h)-1<2^(-2h), including a strict fractional versus integral certificate example; construction and source binding are charged.
+Proof: https://github.com/j15marti/pvsnp/blob/1f92d58a05b3775ae2829824a57cab7711c4c91c/research/bitmap_closure_agents/05_retained_epsilon/2026-12-11_1907Z_triangular_fractional_character_support.md
+Location: Section 1
+
+[U1448] Constructive triangular pivot support contraction
+For the specified explicit jointly quadratic map with an ordered triangular mixed block, no right-right terms, a diagonal basis of the retained character annihilator, and retained combinations independent of selected pivot coordinates, greedy determinant tests and linear solving attain every compatible output for each fixed residual witness without switching branches; dropping triangularity can fail even on two outputs.
+Proof: https://github.com/j15marti/pvsnp/blob/1f92d58a05b3775ae2829824a57cab7711c4c91c/research/bitmap_closure_agents/05_retained_epsilon/2026-12-11_1907Z_triangular_fractional_character_support.md
+Location: Sections 2–3
