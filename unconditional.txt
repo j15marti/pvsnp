@@ -7896,3 +7896,14 @@ Location: Sections 2–3
 For explicit arbitrary key-controlled transcript generators, deciding whole-family causal consistency is coNP-complete even for a fixed verifier that ignores a single reply and accepts every conversation; this classifies the supplied certificate's validation, not the search for some successful causal strategy or general SAT runtime.
 Proof: https://github.com/j15marti/pvsnp/blob/c386a74046a8820dcf1cc95f4863b9f0faaff538/research/bitmap_closure_agents/04_diagonal_reflection/2026-12-11_2107Z_ordered_causal_grammar_reflection.md
 Location: Section 4
+
+
+[U1556] Key-parametric guarded affine quotient compiler
+For an authenticated explicit periodic GF(2) affine schedule with immutable shared key and key-dependent affine guard observations, pointwise fixed-schedule row-space closure and padded quotient endpoint matrix spans construct an exact universal rejection residual on legal keys of rank at most r without enumerating immutable keys; overflow is explicitly rejected, and source binding and the 2^(3r) join cost are charged.
+Proof: https://github.com/j15marti/pvsnp/blob/5dd60fb424078d3782682def34343a68eca6a788/research/bitmap_closure_agents/03_algebraic_certificates/2026-12-11_2106Z_symbolic_key_guard_quotient.md#2-symbolic-key-parametric-phase-closure-proved
+Location: Sections 2–3
+
+[U1557] Formal chart transport and pooled versus pointwise guard rank
+For the same fixed-key affine charts, guard substitutions and successor chart constraints have explicit ordinary GF(2)-ring ideal corrections with shared gatewise multipliers; the specified selected-cell source has pointwise guard rank one but key-independent guard-bank rank h and exact prefix-specific projected co-source coverage, not canonical self-prefix coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/5dd60fb424078d3782682def34343a68eca6a788/research/bitmap_closure_agents/03_algebraic_certificates/2026-12-11_2106Z_symbolic_key_guard_quotient.md#4-formal-chart-ideal-transport-proved
+Location: Sections 4–5
