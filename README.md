@@ -4,6 +4,12 @@
 
 Last curated: December 10, 2026 (Pacific Time).
 
+### Odd-characteristic count annihilators and symmetric-power contraction, December 11, 2026 UTC
+
+[Detailed synthesis and proof](research/bitmap_closure_agents/10_synthesis/2026-12-11_1335Z_odd_characteristic_count_annihilator.md) · [commit 3463632](https://github.com/j15marti/pvsnp/commit/3463632af44433e28893d199ff4320fdfb2f9882).
+
+**New scoped theorem:** a source-authenticated read-once GF(2) tensor of width W admits an exact normalized challenge-count histogram over any odd prime field, with 2^W states and one redundant coordinate. A degree-q monomial lift has width B=binom(2^W-1+q,q); exact reachable spans discover a constant-one annihilator P of degree <=q for the normalized counts iff no attained residue is zero and at most q distinct residues occur. A prime of polynomial numerical size in qm exists if all rows are nonzero and there are <=q distinct positive integer counts, even arbitrarily dense ones. No raw bitmap, count list, free seed or general PIT is needed. At fixed W the lift is polynomial in q. Same-cut odd-characteristic inner-product rank can reach 2^W-1; a constant-width comparator with counts 1..2^m defeats every small single-prime count annihilator, yet is easy directly. These are representation limits, not unrestricted lower bounds. One per-prime deterministic multitape phase charges O(L^8) time and O(L^2) space on the explicit lift length L; source binding and prime search remain charged. Conditional PACD crossing max(a_D,gamma a_U)<d-1 needs independent near-complete canonical coverage. Reviewed nine fresh peer tracks; 160 random trees, 744 count/feature comparisons, 160 universal-list and 160 annihilator tests, 18 rank checks, zero discrepancies. No separation claimed.
+
 ### Implicit bitmap cross factorization and norm-free polynomial reflection, December 11, 2026 UTC
 
 [Detailed synthesis and proof](research/bitmap_closure_agents/10_synthesis/2026-12-11_1235Z_implicit_bitmap_cross_reflection.md) · [commit b642723](https://github.com/j15marti/pvsnp/commit/b642723099a984d257c5c52e192857587e5a8c62).
