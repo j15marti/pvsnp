@@ -1,0 +1,194 @@
+\section{Attempted closure and the remaining construction theorem}
+\label{sec:closure}
+
+The present checks can be inserted into the existing source-bound admission
+scheme. To make the separation claim reviewable, we restate the exact source
+and quantitative implication rather than calling a polynomial verifier a
+completed lower-bound argument. The self-cylinder and batched-residual
+frameworks are prior project results, U0465 and the cited original PACD/ABRM
+notes \cite{pacd2026,abrm2026}.
+
+\subsection{Canonical source and authentic clause access}
+
+Fix an integer $d\ge3$ before taking input length $N$ to infinity. On a valid
+$N$-bit input $x$, read a prefix-free code $p$ with
+$|p|\le\lfloor\log_2N\rfloor$. Interpret $p$ as an ordinary nondeterministic
+machine running on the whole input $x$, with a fixed native time horizon
+$H=N^{d-1}$. Let $C_d$ contain precisely the valid inputs for which no branch
+accepts within that horizon. Malformed inputs lie outside $C_d$. A fixed
+finite-alphabet tape encoding and charged simulation convention are used,
+with at most quasilinear normalization into that common native model.
+For each fixed $d$, $C_d\in\coNP$.
+
+The source-clause construction is already available. Jahanjou, Miles, and
+Viola's general local-reduction theorem constructs a clause-address circuit
+in $\operatorname{poly}(N,\log T)$ time, without explicitly emitting all the
+clauses \cite{jmv2015}. Applied to the fixed source interpreter, the previous
+source-interface note produces authentic signed variable names for a 3CNF
+$\Psi_{d,x}$ with
+\[
+ x\in C_d\quad\Longleftrightarrow\quad\Psi_{d,x}\in\UNSAT,
+\]
+and an $N^{c_0+o(1)}$ source-access cost for a fixed $c_0$ independent of $d$
+\cite{indexedsource2026}. This settles access to an individual genuine axiom.
+It does not construct a short refutation index or certify that index's
+coverage. The general $T\ge N$ theorem is used here, not only its
+exponential-time special case.
+
+\begin{lemma}[Prior self-cylinder requirement]
+\label{thm:cylinder}
+Let $A$ be a fixed nondeterministic machine with $L(A)\subseteq C_d$, all of
+whose branches run in time $N^{u+o(1)}$ for $u<d-1$. At every sufficiently
+large input length there is a fixed positive fraction of $N$-bit strings
+belonging to $C_d$ that $A$ fails to accept.
+\end{lemma}
+\begin{proof}
+Use the prefix-free code $p_A$ of the normalized machine $A$. Its constant
+length eventually meets the parser cap, and the strict exponent gap absorbs
+fixed constants and polylogarithmic normalization overhead. If $A$ accepts an input beginning with $p_A$,
+it accepts within the source horizon. That input then lies outside $C_d$,
+contrary to soundness. Therefore every such input is rejected on every
+branch, lies in $C_d$, and is missed by $A$. The cylinder has fraction
+$2^{-|p_A|}$ of all $N$-bit inputs.
+\end{proof}
+
+This is an unconditional restriction on the combination of time and coverage.
+It does not rule out all polynomial-time deciders for $C_d$, whose exponents
+may be at least $d-1$.
+
+\subsection{Where the new exact checks enter}
+
+An admitted certificate must identify authentic source leaves, preserve
+variable names, and prove legal deductions reaching a trusted terminal
+contradiction. It may use Taylor templates, affine-label templates,
+linear-factor templates, or the explicit register grammar proved above.
+All declarations are shared across its checks. Source data or predecessor
+values cannot be silently reselected at different challenges.
+
+Let $Q$ bound all work and representation length charged to construction,
+certificate parsing, source lookup, exact arithmetic, template verification,
+grammar composition, and emitted residuals. Let the remaining explicit
+residual circuits have lengths $L_1,\ldots,L_K$, with
+$\sum_i(L_i+1)\le Q$. If there are no residuals set $L_{\max}=1$; otherwise
+set $L_{\max}=\max_iL_i$. A valid soundness assertion is
+\[
+ \exists w\,[\text{paid exact checks pass and all residuals are UNSAT}]
+ \quad\Longrightarrow\quad x\in C_d.
+\]
+Nondeterministically guessing an index still pays for its description and
+authentication. If a deterministic constructor is claimed, its entire
+computation is additionally included.
+
+Under $\NP=\coNP$, one fixed nondeterministic verifier for explicit
+Circuit-UNSAT has time $O(L^\gamma)$ for a constant $\gamma\ge1$.
+Fix this verifier and exponent before choosing $d$. All its certificate costs
+and all rejecting branches are part of that bound. Consequently the admission
+scheme has time
+\[
+ T_A=\widetilde O\!\left(Q+\sum_iL_i^\gamma\right)
+ \le\widetilde O\!\left(Q L_{\max}^{\gamma-1}\right).
+\]
+If $Q\le N^{\alpha(d)+o(1)}$ and
+$L_{\max}\le N^{\lambda(d)+o(1)}$, the required strict inequality is
+\begin{equation}
+ \boxed{\alpha(d)+(\gamma-1)\lambda(d)<d-1.}
+ \label{eq:closing-bound}
+\end{equation}
+An exact polynomial-index identity test replaces an applicable universal
+residual by its explicit deterministic cost. It can therefore lower a real
+term in this ledger. If every residual is eliminated, the condition becomes
+$\alpha(d)<d-1$. Merely calling a cost polynomial supplies no comparison of
+these exponents.
+
+The admission machine enforces all declared certificate-length, arithmetic,
+and total-time caps on every branch, including malformed certificates and
+rejecting checks. Choose a fixed rational clock exponent strictly between
+$\alpha(d)+(\gamma-1)\lambda(d)$ and $d-1$. A counter implements that
+cutoff with polylogarithmic overhead. For sufficiently large $N$, valid
+within-budget certificates finish before the cutoff, so this enforcement
+preserves the claimed eventual coverage while supplying the all-branch
+bound required by Lemma~\ref{thm:cylinder}.
+
+\begin{theorem}[Precise conditional closing statement]
+\label{thm:conditional-close}
+Suppose that under $\NP=\coNP$ there is a fixed $d$ and a uniform source-bound
+admission scheme as above satisfying \eqref{eq:closing-bound}, soundness, and
+\begin{equation}
+ \frac{|(C_d\cap\{0,1\}^N)\setminus L(A)|}{2^N}\longrightarrow0
+ \quad\text{along an unbounded sequence of lengths}.
+ \label{eq:needed-coverage}
+\end{equation}
+Then $\NP\ne\coNP$, and therefore $\mathsf P\ne\NP$.
+\end{theorem}
+\begin{proof}
+Assume $\NP=\coNP$. The fixed residual verifier and the claimed source
+construction give a fixed sound nondeterministic $A$ with exponent below
+$d-1$. Lemma~\ref{thm:cylinder} supplies a fixed positive missed fraction
+at every sufficiently large length, contradicting \eqref{eq:needed-coverage}.
+Finally $\mathsf P=\NP$ would imply $\NP=\coNP$.
+\end{proof}
+
+The denominator in \eqref{eq:needed-coverage} counts distinct original inputs.
+It cannot be replaced by certificate multiplicities, expanded addresses,
+or inputs inside a selected easy cylinder. The present iteration proves
+several exact checkers that may be used in this theorem. It does not prove
+the theorem's uniform construction and coverage hypothesis.
+
+\subsection{Three attempted automatic transfers}
+
+\paragraph{Hash every step of a hypothetical fast solver.}
+Proposition~\ref{resource:journal} does supply this transfer, but it preserves
+the original running time up to polylogarithmic overhead. If the input formula
+is the fully expanded $\Psi_{d,x}$, then writing it may already cost the source
+horizon or more. If the formula is supplied by a small clause-address circuit,
+its succinct UNSAT question is not automatically an ordinary explicit UNSAT
+instance of the circuit's description length. Local source access and global
+source truth are different tasks.
+
+\paragraph{Use a compact address circuit for all local hashes.}
+The one-term reduction in Proposition~\ref{thm:one-term-index-hard} shows
+that this retains an arbitrary Circuit-UNSAT question. Under the collapse
+hypothesis that question becomes polynomial, but its fixed exponent must
+still be applied to the actual residual length. It cannot be replaced by the
+small finite sampling bound proved only for explicit polynomial templates.
+The low-bit example in Proposition~\ref{prop:bit-index-degree} makes the
+format distinction concrete: a tiny bitwise index may require exponentially
+large degree or many contiguous pieces in the scalar polynomial format.
+
+\paragraph{Ask the collapse hypothesis to find the short index.}
+Bounded search is useful once existence inside a declared cap is proved.
+For a deterministic exact checker and a polynomial length cap, the existence
+of an accepted certificate is an NP question. Under $\mathsf P=\NP$, standard
+prefix search can recover an accepted certificate within that cap. This proves
+searchability of existing short certificates. It gives no bound on the
+shortest accepted index, no near-complete source coverage, and no automatic
+improvement of \eqref{eq:closing-bound}.
+
+The earlier signed-decision/reflection note further explains why tracing a
+solver is insufficient to obtain short proofs in a preselected system.
+Under its stated substitution-closure assumptions, polynomially bounded
+proofs of a fixed correct solver's one-sided reflection family are equivalent
+to polynomial boundedness of the selected system for all UNSAT instances
+\cite{reflection2026}. That prior equivalence is not established anew here.
+The current polynomial-calculus grammar is sound and explicit, but no
+uniform simulation of arbitrary hypothetical polynomial solvers into its
+small-cap representations has been proved.
+
+\subsection{The next mathematically specific target}
+
+For the native source $\Psi_{d,x}$, the remaining target is a compiler or
+certificate-existence theorem giving source-bound indexes from one of the
+proved classes, on a population satisfying \eqref{eq:needed-coverage}.
+Its parameters must control the number of lanes, support, address degree,
+active variable slots or numerical total degree, coefficient heights,
+grammar registers, retained matrices, and all source/predecessor checks.
+The resulting bit cost must meet \eqref{eq:closing-bound} on the original
+$N$ scale. A restriction on one proof language or on a prescribed dependency
+graph cannot substitute for a transfer from all algorithms relevant to the
+claim.
+
+This formulation identifies a narrower open lemma than ``verify an
+exponentially long proof.'' We can now perform that verification for several
+precisely specified representations. What remains is showing that the required
+source proofs have an affordable representation of that kind with sufficient
+coverage.

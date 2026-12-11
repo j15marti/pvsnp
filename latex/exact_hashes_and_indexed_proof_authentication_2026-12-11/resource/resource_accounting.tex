@@ -1,0 +1,233 @@
+\section{What hashes and indexes imply for the same charged execution}
+\label{resource:section}
+
+The current charged model defines cumulative memory by
+$\mathrm{CM}=\sum_{t<T}(1+s_t)$, in bit-rounds. It does not define CM as circuit
+moves. This agrees up to constant factors with the earlier project convention
+$\sum_t\max(1,s_t)$ and with the cumulative-memory literature
+\cite{chargedmodel2026,beamekornerup2023}. All claims below refer to one fixed
+execution, one input encoding, and one storage convention.
+
+The relevant existing project results were checked against their original
+proofs: U0499 gives bounded-growth cumulative accounting; U0536 gives a sparse
+event-log index; U0537 gives a systematic prefix-parity tradeoff; and U0538
+excludes a universally cheap builder and decoder for compact arbitrary
+histories \cite{levinclock2026,indexscalability2026}. These are retained with
+their original interface restrictions.
+
+\subsection{Correcting the emitted-hash resource claim}
+
+Suppose an implementation explicitly emits $R$ records containing $h$ bits
+each, and one primitive writes at most a constant number of bits. It has
+$T=\Omega(Rh)$. This is an output-size statement. It does not apply when the
+output is instead an index that answers selected record queries.
+
+If all $B=Rh$ bits are simultaneously retained in the charged memory tier,
+then $S\ge B$. If they remain resident for $D$ further rounds, then
+$\mathrm{CM}\ge BD$. Neither premise follows solely from having produced
+$R$ records at different times.
+
+\begin{proposition}[Exact growth envelope]
+\label{resource:growth}
+Let $s_0=0$, $s_t\ge0$, and $s_{t+1}\le s_t+b$ for an integer $b\ge1$.
+Let $S=\max_{0\le t\le T}s_t$, and set
+$q=\max\{0,\lfloor(S-1)/b\rfloor\}$. Then
+\[
+ \mathrm{CM}\ge T+qS-\frac{bq(q+1)}2.
+\]
+For every feasible $S\le bT$, equality is attained by a suitable delayed-growth
+schedule. In particular, for unit growth,
+\[
+ \mathrm{CM}\ge T+\frac{S(S-1)}2.
+\]
+\end{proposition}
+\begin{proof}
+Let $t_*$ attain the peak. For every $1\le j\le q$,
+$s_{t_*-j}\ge S-bj>0$. These times exist because reaching $S$ from zero needs
+at least $\lceil S/b\rceil$ transitions. Sum those occupancies and add the
+baseline $T$. For equality, stay at zero until the final
+$\lceil S/b\rceil$ transitions, then use the smallest positive first increment
+followed by increments of size $b$, reaching $S$ only in the final state.
+The final state's occupancy is excluded from $\sum_{t<T}s_t$, as required.
+\end{proof}
+
+Thus the previously suggested $\Omega((Rh)^2)$ cumulative charge is valid
+when simultaneous retention and bounded physical growth are established.
+It is not a generic charge for hashing each step. For example, emit the
+distinct $h$-bit labels of the integers $0,\ldots,R-1$, where
+$h=\lceil\log_2(R+1)\rceil$, using a counter and a sequential output stream.
+The construction has $T=O(Rh)$, workspace $O(h)$, and cumulative workspace
+$O(Rh^2)$, including initialization. The ratio to $(Rh)^2$ tends to zero.
+If the environment retains every output bit in a counted external tier, that
+tier must be charged separately; the claim then concerns that retention
+contract.
+
+Published pebbling-to-memory transfers also state their model assumptions.
+For example, Blocki and Zhou discuss transfers for graph-based functions in
+the parallel random-oracle model \cite{blockizhou2016}. A hash-dependency graph
+alone does not make its prescribed pebbling cost mandatory for every exact
+SAT algorithm.
+
+\subsection{A constructive transfer that preserves polynomiality}
+
+The event-log result U0536 already gives an exact historical index with
+$\widetilde O(N+H)$ construction and description size for a local-update run,
+with logarithmic predecessor lookup in its declared bounded-word RAM model.
+The cost of simulating the $H$ original steps is included. The following
+adaptation explains what stepwise hashing adds.
+
+\begin{proposition}[Explicit hashed journals of a fixed solver]
+\label{resource:journal}
+Fix a deterministic finite-alphabet multitape machine $D$ with time bound
+$T(N)\ge N+2$ and workspace bound $S(N)$. Let a record-label algorithm use
+$\operatorname{polylog}T$ time and space on the timestamp, local transition
+record, and previous label, with output length $\operatorname{polylog}T$.
+There is an explicit journal of the first $T$ steps, with labels, constructible
+and verifiable in $\widetilde O(T)$ time. Its length is $\widetilde O(T)$,
+and its generation or replay requires $O(S+\operatorname{polylog}T)$
+workspace when journal storage is counted separately from workspace
+(write-only during generation and read-only during checking).
+Under that convention, the cumulative-memory workspace charge is
+$\widetilde O(\mathrm{CM}_D)$, where $\mathrm{CM}_D$ is the charge of the
+original execution.
+
+If $D$ is a correct SAT decider, its rejecting journals form a sound and
+complete proof system for UNSAT. If $T$ is polynomial, this particular proof
+system is polynomially bounded.
+\end{proposition}
+\begin{proof}
+Simulate $D$ and record each timestamp, finite control, the constantly many
+read and written symbols, head movements, and optional binary head positions.
+A record has $O(\log T)$ bits. Produce its prescribed label and append both
+to a sequential output stream. A verifier replays the same fixed machine
+from the actual input, compares each local record, recomputes the label, and
+checks the terminal result. Repeated labels or collisions cannot make an
+incorrect transition pass because the full record is compared with the
+simulated transition. The finite tape count, timestamps, comparisons, and
+labeling cost give the stated bounds. Only the current simulation state and
+local counters and label workspace need be retained.
+During the polylogarithmically many journal operations associated with one
+original step, the retained workspace is $O(s_t+\operatorname{polylog}T)$.
+Summing over steps and using $\mathrm{CM}_D\ge T$ proves the cumulative bound.
+
+For the final assertion, accepting a rejecting journal means that the fixed
+correct $D$ rejects its actual input, so the input is UNSAT. Every UNSAT input
+has the unique rejecting computation and therefore a journal. Generation is
+the same simulation. The correctness of $D$ is a hypothesis on the fixed proof
+system, not a property inferred from a root hash.
+\end{proof}
+
+This proposition is useful because it precisely separates two transfers.
+Authenticating a proposed execution of a fixed correct solver preserves
+polynomiality. Translating every such execution into short deductions of one
+preselected algebraic or propositional system requires a separate simulation
+or reflection theorem. Cook--Reckhow's characterization concerns existence
+of some polynomially bounded proof system under $\mathrm{NP}=\mathrm{coNP}$;
+it does not identify an arbitrary preselected system as that system
+\cite{cookreckhow1979}. Under $\mathrm P=\mathrm{NP}$, a correct polynomial
+decider can even serve as a verifier that ignores its proof string and decides
+the instance itself. Demanding a polynomial journal in addition does not
+create a contradiction.
+
+\subsection{A precise requirement for authenticating an indexed sparse hash}
+
+A sparse fingerprint can be short while computing or authenticating it is
+expensive in the available access model. The following statement isolates that
+distinction and allows an arbitrary prover-supplied certificate.
+
+\begin{theorem}[Certificate-assisted exact query requirement]
+\label{resource:query}
+Let $v\in\{0,1\}^M$ be supplied only through coordinate queries, promised to
+be either zero or to have exactly one nonzero coordinate. A deterministic
+verifier receives an arbitrary finite certificate $\pi$. Suppose it is sound
+for the assertion $v=0$ and has at least one accepting certificate when $v=0$.
+On every accepting certificate for $v=0$, it must query all $M$ coordinates.
+This holds even if $\pi$ contains claimed hashes or an index.
+\end{theorem}
+\begin{proof}
+Fix an accepting certificate on the zero vector. If coordinate $j$ is never
+queried, replace the oracle by the unit vector $e_j$ while keeping that same
+certificate. By induction on the adaptive query sequence, every answer and
+every subsequent action is unchanged. The verifier therefore accepts $e_j$,
+contradicting soundness.
+\end{proof}
+
+For this promise, the single global value $\sum_i v_i$ is already an exact
+zero fingerprint. The theorem shows that a claimed value zero cannot be
+authenticated through fewer than $M$ coordinate queries, even with an
+arbitrary nondeterministic certificate. Thus the issue can persist at sparsity
+one and hash length one bit.
+
+The theorem is deliberately an oracle-access statement. It does not apply
+when the verifier reads an explicit algebraic program for $v$ and exploits its
+structure. For example, a constant-zero program and a program for $e_j$ have
+different descriptions. A proved grammar contraction or symbolic identity
+test can inspect that difference and avoid an expanded scan. This is exactly
+the positive role that the structured indexing constructions must supply.
+
+\subsection{Source-dependent information and the closing inequality}
+
+The counting bound for a standalone exact signature of all relations
+$y=Ax$, with $A\in\mathbb F_2^{m\times m}$, is indeed $m^2$ bits: there are
+$2^{m^2}$ distinct relations. It requires the signature to distinguish those
+relations without uncharged side information. If the source already contains
+$A$ and can be reread, an auxiliary index need not contain another $m^2$ bits.
+Similarly, a deterministic history is a function of its source input. For a
+random $N$-bit input $X$ and fixed program and horizon,
+\[
+ H_{\rm Sh}(\text{history}\mid D,H)\le H_{\rm Sh}(X)\le N.
+\]
+The input does not acquire $H$ independent bits merely because its computation
+lasts $H$ steps. The original U0537 prefix-parity theorem concerns an arbitrary
+$N$-bit source with independently varying coordinates, and does not justify
+substituting the execution horizon for $N$.
+
+For the indexed certificate now proposed, let $B$ be its explicit bit length,
+$G$ its construction and authentication work, and $A_{\rm hash}$ the work of
+the exact all-step hash test, including source binding, field arithmetic,
+support guarantees, and all claimed index relations. Let residual circuits
+have actual lengths $L_i$. A valid same-run accounting is
+\[
+ Q\ge N+B+G+A_{\rm hash}+\sum_i(L_i+1),
+ \qquad
+ T=\widetilde O\!\left(Q+\sum_iL_i^\gamma\right)
+\]
+under the fixed residual-UNSAT verifier supplied by the collapse hypothesis.
+The new hashes may reduce $A_{\rm hash}$ or residual lengths for a proved
+structured class. They do not make either quantity vanish.
+
+With $Q\le N^{\alpha(d)+o(1)}$ and
+$L_{\max}\le N^{\lambda(d)+o(1)}$, the retained sufficient crossing remains
+\[
+ \alpha(d)+(\gamma-1)\lambda(d)<d-1.
+\]
+A source-authenticated near-complete family meeting this inequality would
+contradict the existing self-cylinder theorem. The explicit journal upper
+bound gives no exponent contraction: its construction pays the original run.
+The sparse-query theorem gives no unrestricted lower bound: it fixes an
+oracle interface. A closing argument still needs an independently proved
+construction and coverage theorem for the original source, with these costs
+included.
+
+\subsection{Role of the Williams time--space bound}
+
+The published SAT time--space lower bound excludes deterministic random-access
+algorithms using $n^c$ time and $n^{o(1)}$ space simultaneously when
+$c<2\cos(\pi/7)$, on its stated SAT-input scale
+\cite{mudigondawilliams2021}. It remains a possible endpoint for a resource
+transfer, but a compact hash or index does not supply either resource bound
+for a complete SAT decider. In particular, the current source admission is
+nondeterministic under $\NP=\coNP$, and the source length $N$ need not be the
+length $n$ of an explicitly expanded SAT instance. Applying the Williams bound
+would require a separate same-machine deterministic simulation preserving both
+the input scale and subpolynomial workspace. The present work proves no such
+simulation. Its valid quantitative endpoint is the source-clock condition
+stated above.
+
+\subsection{Finite resource controls}
+
+The accompanying exact script checks $536$ bounded-growth optimization cases
+against dynamic programming, $945$ adaptive hidden-defect transcript controls,
+and nine streamed-label profiles. All $1{,}490$ comparisons pass. The profile
+numbers describe declared footprint schedules, not measured Python memory or
+SAT running times. They check the scope distinctions used in this section.

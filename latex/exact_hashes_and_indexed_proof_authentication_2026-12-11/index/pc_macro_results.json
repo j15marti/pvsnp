@@ -1,0 +1,25 @@
+{
+  "seed": 20261211,
+  "arithmetic": "exact integer Taylor coefficients",
+  "checks": {
+    "small_grammar_cases": 160,
+    "register_jet_comparisons": 480,
+    "support_envelopes": 480,
+    "degree_envelopes": 480,
+    "sound_acceptances": 0,
+    "proper_precision_rejections": 160,
+    "huge_word_macro": 1,
+    "taylor_collision_rejected_by_support": 1,
+    "explicit_refutation_macros": 32,
+    "invalid_terminal_macros": 32
+  },
+  "failures": 0,
+  "huge_example": {
+    "grammar_rules": 111,
+    "expanded_steps": "3802951800684688204490109616131",
+    "max_stored_coefficient_bits": 1,
+    "hash_width": 4,
+    "degree_bound": 1
+  },
+  "scope": "Verifies the specified grammar and authenticated syntactic envelopes; no universal grammar-size or sparse-proof claim."
+}

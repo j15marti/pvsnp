@@ -1,0 +1,95 @@
+{
+  "arithmetic": "exact integer",
+  "seed": 20261211,
+  "counts": {
+    "exact_growth_minima": 536,
+    "sparse_hidden_defect_controls": 945,
+    "streaming_profile_controls": 9
+  },
+  "total_controls": 1490,
+  "examples": [
+    {
+      "records": 16,
+      "label_bits": 5,
+      "output_bits": 80,
+      "time": 85,
+      "peak_workspace": 5,
+      "cumulative_workspace": 495,
+      "minimum_if_all_output_bits_retained": 3240
+    },
+    {
+      "records": 32,
+      "label_bits": 6,
+      "output_bits": 192,
+      "time": 198,
+      "peak_workspace": 6,
+      "cumulative_workspace": 1365,
+      "minimum_if_all_output_bits_retained": 18528
+    },
+    {
+      "records": 64,
+      "label_bits": 7,
+      "output_bits": 448,
+      "time": 455,
+      "peak_workspace": 7,
+      "cumulative_workspace": 3612,
+      "minimum_if_all_output_bits_retained": 100576
+    },
+    {
+      "records": 128,
+      "label_bits": 8,
+      "output_bits": 1024,
+      "time": 1032,
+      "peak_workspace": 8,
+      "cumulative_workspace": 9252,
+      "minimum_if_all_output_bits_retained": 524800
+    },
+    {
+      "records": 256,
+      "label_bits": 9,
+      "output_bits": 2304,
+      "time": 2313,
+      "peak_workspace": 9,
+      "cumulative_workspace": 23085,
+      "minimum_if_all_output_bits_retained": 2655360
+    },
+    {
+      "records": 512,
+      "label_bits": 10,
+      "output_bits": 5120,
+      "time": 5130,
+      "peak_workspace": 10,
+      "cumulative_workspace": 56375,
+      "minimum_if_all_output_bits_retained": 13109760
+    },
+    {
+      "records": 1024,
+      "label_bits": 11,
+      "output_bits": 11264,
+      "time": 11275,
+      "peak_workspace": 11,
+      "cumulative_workspace": 135234,
+      "minimum_if_all_output_bits_retained": 63444480
+    },
+    {
+      "records": 2048,
+      "label_bits": 12,
+      "output_bits": 24576,
+      "time": 24588,
+      "peak_workspace": 12,
+      "cumulative_workspace": 319566,
+      "minimum_if_all_output_bits_retained": 302002176
+    },
+    {
+      "records": 4096,
+      "label_bits": 13,
+      "output_bits": 53248,
+      "time": 53261,
+      "peak_workspace": 13,
+      "cumulative_workspace": 745563,
+      "minimum_if_all_output_bits_retained": 1417701376
+    }
+  ],
+  "discrepancies": 0,
+  "scope": "Growth is bounded; CM counts workspace. Oracle controls do not apply to white-box algebraic index code."
+}

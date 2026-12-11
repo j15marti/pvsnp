@@ -1,0 +1,200 @@
+\section{Exact compositional fingerprints with charged sparsity}
+\label{sec:jet-hash}
+
+The earlier proposed Vandermonde fingerprint is a sound starting point only
+after its field, monomial labels, residual sparsity, and coefficient lengths
+are fixed. Arbitrary labels do not make multiplication of fingerprints agree
+with multiplication of polynomials. We give a characteristic-zero alternative
+that is a genuine ring homomorphism and therefore composes along an explicit
+arithmetic DAG or indexed product grammar. Its sparse zero test is classical
+in content: sparse interpolation uses Vandermonde systems
+\cite{benortiwari1988}, and a nonzero root of a characteristic-zero polynomial
+has multiplicity strictly smaller than its number of nonzero terms
+\cite{mattarei2007}. The contribution here is an explicit interface, bit ledger,
+and compatible indexing construction for this research program. No priority
+claim is made for sparse identity testing.
+
+\subsection{A characteristic-zero ring fingerprint}
+
+Let $n,D,s\ge1$, set $B=D+1$ and $M=B^n$, and work in
+\[
+ \mathcal R_s=\mathbb Z[z]/(z^s).
+\]
+Define the fingerprint of a formal integer polynomial by
+\begin{equation}
+ \mathcal J_{s,D}(P)
+ =P\big((1+z)^{B^0},(1+z)^{B^1},\ldots,(1+z)^{B^{n-1}}\big)
+ \pmod {z^s}.
+ \label{eq:jet-map}
+\end{equation}
+The result is the explicit vector of its $s$ integer coefficients.
+Substitution and reduction modulo an ideal are ring homomorphisms, so
+\[
+ \mathcal J(P+Q)=\mathcal J(P)+\mathcal J(Q),\qquad
+ \mathcal J(PQ)=\mathcal J(P)\mathcal J(Q)\pmod {z^s}.
+\]
+These identities hold without sparsity or degree assumptions. Those
+assumptions enter only when inferring formal equality from a fingerprint.
+
+\begin{theorem}[Exact sparse residual fingerprint]
+\label{thm:jet-sparse}
+Suppose $P\in\mathbb Z[X_1,\ldots,X_n]$ has individual degree at most $D$
+and at most $s$ nonzero monomials. Then
+\[
+ \mathcal J_{s,D}(P)=0\quad\Longleftrightarrow\quad P=0.
+\]
+Consequently equality of two polynomials is certified with a budget for the
+sparsity of their difference. Two polynomials having at most $t$ terms each
+are safely compared with $s=2t$.
+\end{theorem}
+\begin{proof}
+Write the distinct nonzero terms as $P=\sum_{a=1}^r c_aX^{e_a}$, where
+$r\le s$ and $e_a\in\{0,\ldots,D\}^n$. Define the Kronecker labels
+\[
+ E_a=\sum_{i=0}^{n-1}e_{a,i+1}B^i.
+\]
+They are distinct integers in $\{0,\ldots,M-1\}$. The $k$th fingerprint
+coefficient is
+\[
+ [z^k]\mathcal J_{s,D}(P)=\sum_{a=1}^r c_a\binom{E_a}{k}.
+\]
+The polynomials $\binom{E}{k}$ have degree $k$ and leading coefficient
+$1/k!$. Hence the first $r$ equations have coefficient determinant
+\[
+ \det\!\left[\binom{E_a}{k}\right]_{
+     \substack{0\le k<r\\1\le a\le r}}
+ =\frac{\prod_{a<b}(E_b-E_a)}{\prod_{k=0}^{r-1}k!}\ne0.
+\]
+They force every $c_a$ to vanish, a contradiction unless $P=0$.
+The reverse implication follows from the definition.
+\end{proof}
+
+The $s$-coordinate requirement is optimal among linear fingerprints that must
+detect every nonzero $s$-sparse coefficient vector in a universe of at least
+$s$ monomials. Fewer than $s$ output coordinates make some $s$ columns linearly
+dependent. Over the rationals, clearing denominators gives a nonzero integer
+kernel vector with at most $s$ terms. This is a lower bound for this fixed
+linear observation model, not a lower bound for arbitrary SAT solvers.
+
+\subsection{DAG evaluation and actual bit costs}
+
+For an explicit source-bound arithmetic DAG of $G$ gates, evaluate each gate
+once in $\mathcal R_s$, using truncated convolution at multiplication gates.
+No intermediate monomial support is expanded. The arithmetic work is
+$O(Gs^2)$ integer additions and multiplications, plus generation of the
+$n$ variable fingerprints. The latter coefficients are
+$\binom{B^i}{k}$ and can be generated exactly by the usual binomial recurrence.
+
+To convert this to bit cost, suppose the individual degrees of every gate
+are at most $D$ and
+\[
+ \max_g\|P_g\|_1\le2^\beta,
+\]
+where $\|P_g\|_1$ denotes the sum of the absolute values of its formal
+coefficients. Each fingerprint coefficient then has
+\[
+ U=O\bigl(\beta+s\log(M+1)+\log(s+1)\bigr)
+\]
+bits, since $\binom{E}{k}\le M^k$ for $E<M$.
+The retained fingerprint per gate occupies $O(sU)$ bits.
+Schoolbook arithmetic gives $O((G+n)s^2U^2)$ bit work once the operands
+are available. An ordinary fixed-tape implementation can conservatively
+retrieve each gate's two parents by scanning the retained table, giving
+polynomial total time, for example
+$O((G+n)^2s^2U^2)$ plus input parsing. A better indexed implementation must
+charge its access mechanism explicitly. Keeping all values uses
+$O((G+n)sU)$ bits; liveness-based deletion can reduce this only with a
+specified schedule.
+
+Degree and support caps can be validated syntactically: at addition gates
+take the maximum degree and sum the term caps; at multiplication gates add
+degrees and multiply the term caps. A coefficient-norm upper bound satisfies
+$A_{P+Q}\le A_P+A_Q$ and $A_{PQ}\le A_PA_Q$. All cap computations and
+bit lengths are charged. Repeated squaring can make these bounds exponential
+in the grammar length. One cannot declare a small cap merely because the
+desired final identity, if true, would have zero support.
+
+The fingerprint is not claimed to use fewer bits than an explicit sparse
+coefficient list. Its utility is compositional checking from an existing
+shared representation while avoiding dense intermediate expansion. It does
+not merge semantically distinct states. This respects the exact-cache and
+semantic-class conclusions in U0985 and U0987, whose original proofs in
+\texttt{main7.tex} establish that exact verification leaves one representative
+per semantic class \cite{projectmain7}.
+
+\subsection{Indexed repetition in the truncated ring}
+
+The ring interface admits an explicit use of a binary repetition index.
+If $a\in\mathcal R_s$ has constant coefficient one, write $a=1+u$.
+Since $u^s=0$, for every nonnegative integer $H$,
+\begin{equation}
+ a^H=\sum_{k=0}^{s-1}\binom Hk u^k.
+ \label{eq:jet-indexed-power}
+\end{equation}
+Thus a supplied repeated-product block can be evaluated without visiting its
+$H$ individual occurrences. If the entries of $a$ have at most $b$ bits,
+the coefficients during this calculation have
+$O(s(b+\log(H+1)+\log(s+1)))$ bits. Computing successive powers of $u$
+and adding the scaled vectors takes $O(s^3)$ elementary integer operations,
+with polynomial bit cost in $s,b,\log(H+1)$. Binary powering gives an
+alternative $O(s^2\log(H+1))$ ring-arithmetic bound.
+
+For example, $\mathcal J_{s,D}(X_1^H)$ is the vector
+$\bigl(\binom H0,\ldots,\binom H{s-1}\bigr)$. An index for an exponentially
+long repeated multiplication can therefore have a small exactly evaluable
+fingerprint. The constant-coefficient condition is material: even a
+degree-zero block $a=2$ has $a^H=2^H$, whose exact output needs $H+1$ bits.
+The index theorem authenticates the stated repetition grammar. It does not
+prove that an arbitrary solver history has such a grammar or that a
+dense final residual falls inside the sparse zero-test class.
+
+\subsection{Limits that the verifier must enforce}
+
+Without a certified sparsity bound, the method is unsound as a zero test:
+$(X-1)^s$ has $s+1$ nonzero terms and zero fingerprint of length $s$.
+A short repeated-squaring grammar for $(X-1)^{2^m}$ makes this failure
+especially explicit. A short grammar is not a sparsity certificate.
+
+The characteristic-zero hypothesis also matters. Over $\mathbb F_2$,
+$X^{2^m}-1$ has two terms but all Taylor coefficients below order $2^m$
+vanish at one. The univariate characteristic issue is classical
+\cite{mattarei2007}. Integer evaluation cannot silently replace a source's
+GF(2) arithmetic. A Boolean-output source needs an authenticated integer
+lift and the correct Boolean-ideal certificate semantics if this verifier
+is used.
+
+Likewise, \eqref{eq:jet-map} does not descend to the Boolean quotient:
+$\mathcal J_{3,D}(X_1^2-X_1)=z+z^2\ne0$. It is a formal identity test,
+not a test of equality restricted to Boolean assignments. The same distinction
+and the scoped dimension lower bound for source-independent homomorphic
+Boolean fingerprints were already recorded in U1266; the original
+countercurrent Barrington--PIT note is the relevant source
+\cite{projectcbpa}. Scalar fingerprints also commute, so they cannot
+authenticate arbitrary noncommutative word order: the formal commutator
+$XY-YX$ always maps to zero. The noncommutative formula verifier from the
+previous iteration remains a different valid mechanism.
+
+Finally, the degree box is mandatory. Using base $B=2$ identifies $X_1^2$
+and $X_2$, since both get label two. Choosing $D\ge2$ separates them.
+All tests in this section preserve a single source variable dictionary and
+a single common degree box. The number $n$ of active variables is charged
+explicitly: the largest Kronecker weight has $O(n\log(D+1))$ bits.
+An exponentially large variable universe is not made cheap merely by giving
+each variable a short binary name. An index using only finitely many fixed
+variables can first authenticate and rename its active dictionary, charging
+the original identifiers and the dictionary construction.
+
+\subsection{Executed exact controls}
+
+The accompanying standard-library Python audit records $5{,}722$ exact
+checks with no discrepancies. These include $500$ sparse zero tests,
+$500$ comparisons with the difference support budget, $1{,}000$ additive
+and multiplicative homomorphism checks, $240$ binomial-Vandermonde
+determinants, and $120$ shared arithmetic DAGs containing $1{,}615$ tested
+nodes. It independently checks their syntactic support caps and exercises
+the degree, characteristic, sparsity, Boolean-quotient, and noncommutative
+failure cases above. Two hundred unit-jet powering tests agree with binary
+powering. For $H=2^{100}$ and $s=12$, the indexed monomial example returns
+the exact twelve coefficients, the largest having $1{,}075$ bits.
+These are finite controls for the implementation and stated identities;
+they establish no universal solver-to-index transfer.

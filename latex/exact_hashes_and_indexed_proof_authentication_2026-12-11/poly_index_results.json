@@ -1,0 +1,75 @@
+{
+  "seed": 20261211,
+  "arithmetic": "exact integers",
+  "checks": {
+    "small_families": 420,
+    "true_families": 144,
+    "pointwise_jet_equivalence": 4047,
+    "finite_difference_degree_checks": 1749,
+    "false_families": 276,
+    "last_sample_controls": 12,
+    "outside_sparsity_cap_controls": 8,
+    "degree_box_control": 1,
+    "boolean_quotient_control": 1,
+    "finite_characteristic_controls": 8,
+    "arbitrary_index_scope_control": 1,
+    "huge_indexed_family": 1,
+    "indexed_pc_lanes": 3,
+    "small_pc_transition_controls": 24,
+    "indexed_pc_final_identity": 1
+  },
+  "huge_family": {
+    "sparsity_cap": 4,
+    "eta": 2,
+    "delta": 2,
+    "degree_bound": 8,
+    "sample_bound": 9,
+    "samples_used": 9,
+    "degree_box_bits": 120,
+    "largest_sample_jet_bits": 0,
+    "expanded_records": 1152921504606846976,
+    "all_records_valid": true
+  },
+  "indexed_pc_example": {
+    "source": "Unit clauses (x) and (not x)",
+    "H": 1267650600228229401496703205376,
+    "transition_count": 3802951800684688204490109616125,
+    "sampled_transition_records": 12,
+    "lanes": [
+      {
+        "sparsity_cap": 2,
+        "eta": 0,
+        "delta": 1,
+        "degree_bound": 1,
+        "sample_bound": 2,
+        "samples_used": 2,
+        "degree_box_bits": 101,
+        "largest_sample_jet_bits": 0
+      },
+      {
+        "sparsity_cap": 4,
+        "eta": 0,
+        "delta": 1,
+        "degree_bound": 3,
+        "sample_bound": 4,
+        "samples_used": 4,
+        "degree_box_bits": 101,
+        "largest_sample_jet_bits": 0
+      },
+      {
+        "sparsity_cap": 6,
+        "eta": 0,
+        "delta": 1,
+        "degree_bound": 5,
+        "sample_bound": 6,
+        "samples_used": 6,
+        "degree_box_bits": 101,
+        "largest_sample_jet_bits": 0
+      }
+    ],
+    "terminal_identity_verified": true,
+    "scope": "Exponential structured proof control on an easy UNSAT source; not a hard-family lower bound."
+  },
+  "discrepancies": 0,
+  "scope": "Explicit polynomial index templates only. The huge family is a structural control, not a hard SAT instance."
+}

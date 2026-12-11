@@ -1,0 +1,159 @@
+\section{Exact checking across a polynomially indexed proof family}
+\label{sec:polynomial-index}
+
+The hash primitive becomes more useful when the index itself has a proved
+algebraic form. We now give an all-record theorem whose work depends on the
+description of an indexed family and on $\log H$, rather than requiring a scan
+of its $H$ expanded records. This theorem concerns a declared polynomial
+template. An arbitrary small circuit returning a record is not such a template.
+
+\subsection{The index format and the finite test}
+
+Let $H\ge1$ be encoded in binary. A family of formal residual polynomials is
+specified by
+\begin{equation}
+ F_j(X)=\sum_{a=1}^{s}c_a(j)
+        \prod_{i=0}^{n-1}X_i^{e_{ai}(j)},
+ \qquad 0\le j<H.
+ \label{eq:polynomial-index-template}
+\end{equation}
+The coefficient templates $c_a\in\mathbb Z[j]$ have degree at most $\eta$.
+The exponent templates $e_{ai}\in\mathbb N[j]$ have degree at most $\delta$.
+They are supplied as explicit dense coefficient arrays, so the declared degrees
+and nonnegative exponent coefficients can be checked syntactically. Zero
+coefficients and coincident exponent vectors are allowed. The displayed list
+proves that each individual residual has at most $s$ nonzero monomials; the
+verifier does not accept an unsupported sparsity declaration.
+
+Nonnegative exponent-template coefficients are a convenient sufficient input
+contract, not a necessary mathematical condition. More general templates can
+be used with separately verified nonnegativity and degree-box bounds throughout
+the address range. Their verification cost must be included.
+
+Set
+\[
+ D=\max_{a,i}e_{ai}(H-1),\qquad B=\max(2,D+1),\qquad
+ E_a(j)=\sum_{i=0}^{n-1}B^i e_{ai}(j).
+\]
+All exponent coordinates lie between zero and $D$. The Kronecker labels
+$E_a(j)$ therefore distinguish different monomials at each address.
+For $0\le k<s$, the $k$th Taylor hash coordinate is
+\begin{equation}
+ h_k(j)=\sum_{a=1}^{s}c_a(j)\binom{E_a(j)}{k}.
+ \label{eq:indexed-jet-coordinate}
+\end{equation}
+The binomial is interpreted as its rational polynomial in $E_a(j)$; its
+values at nonnegative integer exponents are integers.
+
+\begin{theorem}[Polynomial-index finite authentication]
+\label{thm:polynomial-index}
+For the input format above, let
+\[
+ d_* = \eta+(s-1)\delta,
+ \qquad q=\min\{H,d_*+1\}.
+\]
+Then all $H$ formal identities $F_j=0$ hold if and only if
+\begin{equation}
+ h_k(j)=0\quad
+ (0\le j<q,\ 0\le k<s).
+ \label{eq:indexed-finite-test}
+\end{equation}
+The test is deterministic and uses exact integer arithmetic. Its bit cost is
+polynomial in the full template description, $s,n,\eta,\delta$, and $\log(H+1)$.
+It does not require $H$ individual records or $H$ hashes to be emitted.
+\end{theorem}
+\begin{proof}
+For each fixed address $j$, the sparse Taylor-hash theorem applies to $F_j$,
+including any cancellation caused by coincident monomials. Consequently $F_j=0$
+if and only if all of its $s$ hash coordinates vanish.
+
+The polynomial $E_a(j)$ has degree at most $\delta$. The $k$th binomial
+polynomial has degree $k$, so
+\[
+ \deg h_k\le\eta+k\delta\le d_*.
+\]
+If $H\le d_*+1$, the test examines every address. Otherwise it verifies each
+polynomial $h_k$ at $d_*+1$ distinct rational points. A polynomial of degree at
+most $d_*$ with that many roots is identically zero. Hence every hash coordinate
+vanishes at all $0\le j<H$, and the pointwise sparse theorem gives every formal
+identity. The reverse implication is immediate.
+\end{proof}
+
+This is a deterministic finite test, not random spot checking. Its conclusion
+depends on the independently authenticated polynomial degree in the address.
+For two expressions, apply it to their difference and count the terms on both
+sides in $s$.
+
+\subsection{Bit costs and shared namespaces}
+
+Suppose every template coefficient has at most $b$ bits in magnitude. A safe
+upper bound for the bit length of $D$ is
+\[
+ O\bigl(b+\log(\delta+1)+\delta\log(H+1)\bigr),
+\]
+and each Kronecker label has $O(n\log B)$ bits. The sum of the absolute
+coefficients of an instantiated residual is at most
+\[
+ s(\eta+1)2^b(H+1)^\eta.
+\]
+Thus every computed hash coordinate has bit length
+\[
+ O\bigl(b+\log(s(\eta+1))+\eta\log(H+1)+s n\log B\bigr).
+\]
+These quantities are polynomial in the listed parameters. Horner evaluation
+of the templates and the recurrence
+\[
+ \binom E{k+1}=\binom Ek\frac{E-k}{k+1}
+\]
+compute the coordinates with exact integer operations of the stated bit sizes.
+The number of tested addresses is at most $\eta+(s-1)\delta+1$.
+Ordinary sequential scans of the explicitly stored arrays and integer
+arithmetic give a conservative polynomial bit-time implementation. No
+unit-cost huge integer or lookup oracle is used.
+
+A piecewise index with $K$ explicitly declared intervals or lanes is checked
+one family at a time, charging the sum of the displayed bounds. The theorem
+checks algebraic residuals. Authentic source leaves, fixed global variable
+names, legal predecessor addresses, and the final conclusion remain part of
+the proof format. An index that changes those semantics with a challenged
+assignment is not licensed by this theorem.
+
+\subsection{An exponentially long, source-bound proof control}
+
+The companion indexed-proof section applies the theorem to a concrete
+polynomial-calculus derivation from the contradictory unit clauses $(x)$ and
+$(\neg x)$. For $1\le t\le H$, write
+\[
+ R_t=x^t,\qquad Q_t=x^{t-1}-x^t,\qquad P_t=1-x^t.
+\]
+The initial lines are authentic clause polynomials, and the transitions are
+\[
+ R_{t+1}=xR_t,\qquad Q_{t+1}=xQ_t,\qquad
+ P_{t+1}=P_t+Q_{t+1}.
+\]
+The terminal rule is $R_H+P_H=1$. The three transition residuals have at most
+$2,4,6$ displayed terms, constant coefficients, and affine exponents in
+$j=t-1$. Therefore $2+4+6=12$ sampled transition records suffice for the
+entire family, followed by the source and terminal checks. All other addresses
+are covered by the theorem rather than assumed correct.
+
+The audit sets $H=2^{100}$ and checks this family exactly without expanding its
+$3(H-1)$ transition records. This is an easy UNSAT source chosen to exhibit the
+compression mechanism. It establishes that there can be a real benefit from
+hashes and indexing together; it is not evidence that arbitrary hard instances
+admit the same template.
+
+\subsection{Exact implementation checks}
+
+The independent script checks $420$ small template families against all their
+expanded addresses, including $144$ valid families and $276$ invalid ones.
+It checks $4{,}047$ pointwise hash equivalences and $1{,}749$ finite-difference
+degree identities. Twelve coefficient families force the final permitted test
+address to be reached. Further controls cover excessive sparsity, an invalid
+degree box, characteristic-two failure, Boolean rather than formal equality,
+and an arbitrary small index hiding a defect at its last address.
+
+A separate $H=2^{60}$ template with exponent degree two uses nine sampled
+addresses. The $H=2^{100}$ polynomial-calculus example uses the twelve transition
+samples above and a terminal identity check. The logs explicitly distinguish
+these structured controls from general SAT instances. All comparisons passed.

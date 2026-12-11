@@ -1,0 +1,29 @@
+{
+  "seed": 20261211,
+  "arithmetic": "exact integers and fractions",
+  "checks": {
+    "sparse_exact_zero": 500,
+    "difference_budget_identity": 500,
+    "addition_homomorphism": 500,
+    "multiplication_homomorphism": 500,
+    "binomial_vandermonde_determinants": 240,
+    "uncertified_sparsity_failure": 16,
+    "positive_characteristic_failure": 16,
+    "succinct_degree_positive_control": 16,
+    "boolean_quotient_failure": 1,
+    "degree_box_failure": 1,
+    "noncommutative_order_failure": 1,
+    "shared_dag_node_hashes": 1615,
+    "syntactic_support_caps": 1615,
+    "unit_jet_power_identity": 200,
+    "huge_index_unit_power": 1
+  },
+  "total_checks": 5722,
+  "failures": 0,
+  "large_index_example": {
+    "H": "2^100",
+    "jet_length": 12,
+    "largest_coefficient_bits": 1075
+  },
+  "scope": "Formal characteristic-zero polynomials; source support and degree bounds are mandatory. No general SAT or compressed-history theorem."
+}

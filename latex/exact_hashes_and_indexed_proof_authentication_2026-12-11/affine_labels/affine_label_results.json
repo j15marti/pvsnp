@@ -1,0 +1,94 @@
+{
+  "arithmetic": "exact integer",
+  "seed": 20261211,
+  "counts": {
+    "alternate_distinct_sample_controls": 420,
+    "canonical_global_hash_equivalences": 3800,
+    "common_frame_controls": 1,
+    "exact_sample_count_controls": 420,
+    "exception_set_comparisons": 420,
+    "exceptional_partition_completeness_controls": 12,
+    "expanded_records": 3800,
+    "finite_family_equivalences": 420,
+    "globally_merged_degree_controls": 1,
+    "hidden_alias_sample_controls": 12,
+    "huge_family_controls": 2,
+    "huge_pointwise_expansion_controls": 12,
+    "invalid_small_families": 260,
+    "label_endpoint_and_root_controls": 7,
+    "merged_degree_box_failure_controls": 1,
+    "necessary_exception_controls": 12,
+    "pointwise_local_hash_equivalences": 3800,
+    "regular_hash_degree_controls": 1340,
+    "rejected_invalid_template_controls": 12,
+    "sharp_exception_count_controls": 7,
+    "simultaneous_alias_controls": 7,
+    "valid_small_families": 160
+  },
+  "discrepancies": 0,
+  "sharp_event_examples": [
+    {
+      "slots": 2,
+      "events": 1,
+      "horizon": 5
+    },
+    {
+      "slots": 3,
+      "events": 3,
+      "horizon": 9
+    },
+    {
+      "slots": 4,
+      "events": 6,
+      "horizon": 17
+    },
+    {
+      "slots": 5,
+      "events": 10,
+      "horizon": 33
+    },
+    {
+      "slots": 6,
+      "events": 15,
+      "horizon": 65
+    },
+    {
+      "slots": 7,
+      "events": 21,
+      "horizon": 129
+    },
+    {
+      "slots": 8,
+      "events": 28,
+      "horizon": 257
+    }
+  ],
+  "huge_control": {
+    "horizon": "1532495540865888858358347027150309183618739122183602176",
+    "horizon_bits": 181,
+    "original_slots": 4,
+    "globally_merged_slots": 3,
+    "displayed_terms": 4,
+    "eta": 2,
+    "delta": 2,
+    "global_ID_bits": 769,
+    "common_degree_box_bits": 361,
+    "exceptional_addresses": [
+      "1329227995784915872903807060280344579",
+      "1329227995784915872903807060280344580"
+    ],
+    "regular_sample_count": 9,
+    "exceptional_sample_count": 2,
+    "address_tests": 11,
+    "jet_coordinates": 44,
+    "metrics": {
+      "largest_kronecker_bits": 724,
+      "largest_hash_summand_bits": 2173,
+      "largest_hash_output_bits": 0
+    },
+    "valid_cancellation_template_accepted": true,
+    "single_coefficient_corruption_rejected": true,
+    "expanded_horizon": false
+  },
+  "scope": "Declared commutative integer polynomial templates, authenticated affine global IDs, and common local residual frames. No general source-binding, solver-history conversion, or lower-bound claim."
+}

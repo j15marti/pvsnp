@@ -7337,3 +7337,48 @@ Location: Sections 1–2
 For the same protocol, ordinary nondeterministic exact checking of a threshold subset with charged aggregate successful-run time and transcripts gives an unconditional positive-density PACD self-code cylinder excluding all such subsets below the strict native clock exponent, without a worst-seed runtime bound.
 Proof: https://github.com/j15marti/pvsnp/blob/e1e6c06364cb345038a2cc0b30b7f9071bf32887/research/bitmap_closure_agents/04_diagonal_reflection/2026-12-11_1910Z_threshold_transcript_checkpoint_reflection.md
 Location: Section 3
+
+[U1451] Characteristic-zero sparse Taylor verification
+For a formal integer residual with authenticated support at most s and individual degree at most D, the truncated Taylor substitution is an exact zero test and a ring homomorphism, with active-variable, precision and access costs charged.
+Proof: https://github.com/j15marti/pvsnp/blob/main/latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/hash/hash_section.tex#L40
+Location: thm:jet-sparse
+
+[U1452] Finite authentication of polynomially indexed residuals
+Explicit integer coefficient and nonnegative exponent templates of address degrees eta and delta authenticate all H formal residuals using min(H,eta+(s-1)delta+1) exact sampled records, with the common degree box, source binding and bit arithmetic charged.
+Proof: https://github.com/j15marti/pvsnp/blob/main/latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/polynomial_index_section.tex#L49
+Location: thm:polynomial-index
+
+[U1453] Affine-name authentication with exact alias events
+For k authenticated affine global-name templates and explicit sparse polynomial residuals, a common local frame plus actual-alias checks verifies the entire horizon using at most eta+(s-1)delta+1+binom(k,2) addresses, with merged degrees and every source/predecessor name relation charged.
+Proof: https://github.com/j15marti/pvsnp/blob/main/latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/affine_labels/affine_label_section.tex#L98
+Location: thm:affine-label-index
+
+[U1454] Root-factor sparse fingerprints over binary variable identifiers
+Substituting Xi=(Y-i)^t for t=0,...,s-1 exactly detects zero formal integer residuals with at most s monomials, while bounded numerical total degree gives the stated polynomial bit costs and finite sampling bounds for explicit polynomial identifier templates.
+Proof: https://github.com/j15marti/pvsnp/blob/main/latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/hash/root_factor_section.tex#L28
+Location: thm:root-factor
+
+[U1455] Source-bound polynomial-calculus register grammar verification
+An authenticated grammar of source-axiom loads, integer linear combinations and variable multiplications has an exact nonexpanding UNSAT verifier when computed support and degree envelopes and charged intermediate precision and access budgets pass, without asserting short grammars for arbitrary UNSAT sources.
+Proof: https://github.com/j15marti/pvsnp/blob/main/latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/index/index_section.tex#L92
+Location: thm:pc-grammar
+
+[U1456] One-term circuit-index universal zero checking is coNP-complete
+For arbitrary Boolean address circuits, deciding that every indexed formal residual is zero is coNP-complete even with one variable, degree one, at most one monomial per residual and an exact width-one local fingerprint.
+Proof: https://github.com/j15marti/pvsnp/blob/main/latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/index/index_section.tex#L203
+Location: thm:one-term-index-hard
+
+[U1457] Numerical-polynomial template degree limits for small bitwise indexes
+The last-address indicator on H=2^m addresses has an O(m)-size Boolean circuit but numerical interpolation degree at least H-1, and a K-piece contiguous polynomial representation of the low bit with degree at most delta satisfies K(delta+1)>=H; these are format-specific bounds.
+Proof: https://github.com/j15marti/pvsnp/blob/main/latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/index/index_section.tex#L227
+Location: prop:bit-index-degree
+
+[U1458] Exact hashed execution journals preserve polynomiality
+Every fixed deterministic finite-alphabet T-step computation admits a locally replayable journal with prescribed polylogarithmic-cost labels in soft-O(T) construction, size and verification time and soft-O(original cumulative workspace), when persistent journal storage is charged separately.
+Proof: https://github.com/j15marti/pvsnp/blob/main/latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/resource/resource_accounting.tex#L80
+Location: resource:journal
+
+[U1459] Certificate-assisted exact sparse-oracle zero queries
+A deterministic sound verifier for an oracle vector promised zero or one-sparse must query every coordinate on every accepting zero-vector certificate, even if the certificate contains claimed exact hashes or indexes; the statement is restricted to coordinate-oracle access.
+Proof: https://github.com/j15marti/pvsnp/blob/main/latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/resource/resource_accounting.tex#L139
+Location: resource:query

@@ -1,0 +1,51 @@
+\section{Reproducible verification and provenance}
+\label{sec:validation}
+
+The source bundle includes the complete Python programs and their exact JSON
+results, the complete \LaTeX{} source, and the bibliography. The scripts use
+integer or rational arithmetic; they do not infer exact identities from
+floating-point proximity. Each reported large horizon is a declared structured
+example processed symbolically. None is a benchmark claiming to solve a hard
+SAT instance of that expanded size.
+
+The Taylor audit checks $5{,}722$ exact comparisons and failure controls.
+The polynomial-index audit compares $420$ families against their fully
+expanded small domains, including $144$ true and $276$ false families,
+$4{,}047$ pointwise identities, and $1{,}749$ degree checks.
+The register-grammar audit compares $160$ small grammars with explicit
+polynomials, checks $480$ register hashes and matching degree and support
+bounds, tests $160$ precision rejections, and includes $32$ valid and $32$
+invalid terminal macros. The resource audit checks $536$ exact growth
+optimizations, $945$ certificate-assisted hidden-defect controls, and nine
+streaming schedules. All these checks report zero discrepancies.
+
+The two large controls address different representations. The sparse-line
+family at $H=2^{100}$ has $3(H-1)$ transitions and is certified with twelve
+transition samples, base checks, and one terminal identity. The register-word
+example has $111$ grammar rules and $3\cdot2^{100}+3$ legal instructions.
+It uses a width-four Taylor representation with one-bit stored coefficients.
+Its repeated block exchanges source-derived registers, so it is a deliberately
+simple source-bound grammar control.
+
+The affine-name and linear-factor audits are described in their corresponding
+sections and retained separately in the source bundle. They check exact alias
+semantics, finite sampling, integer coefficient sizes, and their declared
+boundary cases. There is no statistical extrapolation from these tests to
+unrestricted certificate existence.
+
+The current project registry was consulted before developing the additions.
+The original proofs of U0985--U0987 and U1266 were read for the exact-hashing
+scope; U0590 was read for guarded grammar composition; U0499 and U0536--U0538
+were read for cumulative memory and indexing. The current charged-model,
+signed-decision/reflection, and signed-DAG closure notes were also read.
+The table of scoped results at the start of the report records what this
+iteration actually establishes. Existing U identifiers are citations, not
+new identifiers assigned to the present constructions. No repository registry
+was modified.
+
+The sparse-root criterion is established literature. The exact elementary
+proofs in this report are provided to make the interfaces and costs auditable,
+without asserting that an application has no predecessor in the literature.
+The cited older project results remain restricted to their original models.
+No small-space SAT time lower bound is transferred to the new certificate
+checkers without a same-machine resource theorem.

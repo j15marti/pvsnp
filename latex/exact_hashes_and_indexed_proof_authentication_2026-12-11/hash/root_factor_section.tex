@@ -1,0 +1,218 @@
+\section{Exact fingerprints for large variable-name universes}
+\label{sec:root-factor}
+
+The Taylor construction pays for the number of active variables in its
+Kronecker weights. A complementary construction pays instead for numerical
+total degree and the bit length of each variable identifier. It uses the
+classical sparse-interpolation Vandermonde argument \cite{benortiwari1988}
+over a rational-function field. We make no general novelty claim for this
+algebraic device. Its use here is an explicit interface for globally named,
+polynomially indexed residuals.
+
+\subsection{Root-factor fingerprints}
+
+Let $\{X_i:i\in\mathbb Z\}$ be formal commuting variables. Every polynomial
+uses finitely many of them; no enumeration of the ambient name universe is
+required. For $s\ge1$ define
+\[
+ \mathcal F_s(P)=\bigl(F_0(P),\ldots,F_{s-1}(P)\bigr),
+ \qquad
+ F_k(P)=P\bigl(X_i=(Y-i)^k\bigr)\in\mathbb Z[Y].
+\]
+Each coordinate is a ring homomorphism. Thus $\mathcal F_s$ is a ring
+homomorphism into the direct product $\mathbb Z[Y]^s$, with coordinatewise
+addition and multiplication. These are explicit univariate polynomials,
+not unit-cost field elements or a single numerical evaluation at $Y$.
+
+\begin{theorem}[Exact root-factor sparse fingerprint]
+\label{thm:root-factor}
+If $P$ has at most $s$ nonzero formal monomials, then
+\[
+ \mathcal F_s(P)=0\quad\Longleftrightarrow\quad P=0.
+\]
+No degree bound is needed for this algebraic equivalence.
+\end{theorem}
+\begin{proof}
+Write $P=\sum_{a=1}^r c_a m_a$, where $r\le s$ and the $m_a$ are distinct
+monomials with nonzero integer coefficients. Set
+\[
+ A_a(Y)=\prod_i(Y-i)^{e_{a,i}},\qquad
+ m_a=\prod_iX_i^{e_{a,i}}.
+\]
+The factors $Y-i$ are distinct monic irreducibles in $\mathbb Q[Y]$.
+Unique factorization therefore makes the $A_a$ pairwise distinct, including
+the label one of the constant monomial. If all fingerprint coordinates
+vanish, their first $r$ equations are
+\[
+ \sum_{a=1}^r c_a A_a(Y)^k=0,\qquad 0\le k<r.
+\]
+Their Vandermonde determinant over $\mathbb Q(Y)$ is
+$\prod_{a<b}(A_b(Y)-A_a(Y))\ne0$. Hence every $c_a=0$.
+The reverse implication follows from substitution.
+\end{proof}
+
+Two $t$-sparse polynomials can be compared using $s=2t$; the required
+promise concerns their difference. Distinct slots with the same global
+identifier represent the same variable and must share that identifier
+throughout the source and its checks.
+
+\subsection{Degree, coefficient lengths, and computation}
+
+Suppose $P$ has total degree at most $d$, all identifiers satisfy $|i|\le U$
+with $U\ge1$, and $\|P\|_1\le A$ with $A\ge1$. Then
+\begin{equation}
+ \deg_Y F_k(P)\le dk,\qquad
+ \|F_k(P)\|_1\le A(U+1)^{dk}.
+ \label{eq:root-factor-bits}
+\end{equation}
+Indeed, $\|Y-i\|_1=1+|i|$, and coefficient $\ell_1$ norms are
+submultiplicative. With
+\[
+ L=\lceil\log_2(U+1)\rceil,\qquad
+ W=O\bigl(1+\log_2 A+dsL+\log(ds+2)\bigr),
+\]
+the fingerprint has at most $s(d(s-1)+1)$ coefficient positions of
+$O(W)$ bits each. This cost depends on $\log U$, not on $U$ or on the
+number of possible names.
+
+For a supplied source-bound arithmetic DAG of $G$ gates, evaluate every
+coordinate once at each gate. If the degree and norm bounds hold at every
+gate, ordinary dense univariate arithmetic takes
+$O(Gs(ds+1)^2)$ integer operations. Schoolbook coefficient arithmetic gives
+$O(Gs(ds+1)^2W^2)$ bit work once operands are available, plus input parsing
+and identifier processing. A conservative fixed-tape implementation that
+scans the retained table for parent accesses adds at most a factor $O(G+1)$.
+All bounds and the source-to-DAG or source-to-index construction are charged.
+Syntactic upper bounds propagate by maximum and addition for degree and by
+addition and multiplication for coefficient norms and term counts, as in
+Section~\ref{sec:jet-hash}.
+
+The dependence on numerical $d$ is essential for this explicit output
+format. Already $F_1(X_i^{2^m})=(Y-i)^{2^m}$ has degree $2^m$.
+This regime complements the Taylor regime, which can tolerate large
+binary-encoded degree when its active dictionary and other bounds are small.
+
+\subsection{Polynomially indexed global identifiers}
+
+Let $H\ge1$ be supplied in binary. Consider the source-bound family
+\begin{equation}
+ P_j=\sum_{a=1}^s c_a(j)
+       \prod_{r=1}^{q_a}X_{\lambda_{a,r}(j)}^{e_{a,r}},
+ \qquad 0\le j<H,
+ \label{eq:root-index-family}
+\end{equation}
+where $c_a,\lambda_{a,r}\in\mathbb Z[J]$ are explicitly encoded,
+$\deg c_a\le\eta$, $\deg\lambda_{a,r}\le\delta$, and the exponents are
+fixed nonnegative integers satisfying $\sum_r e_{a,r}\le d$.
+All names are interpreted in one common global source dictionary.
+
+\begin{theorem}[Finite check of polynomially indexed residuals]
+\label{thm:root-index}
+All $H$ formal residuals in \eqref{eq:root-index-family} vanish if and only
+if the fingerprints vanish at the first
+\[
+ T=\min\{H,\eta+d(s-1)\delta+1\}
+\]
+addresses. The verifier evaluates those addresses directly. It does not
+enumerate the other addresses or the global variable-name universe.
+\end{theorem}
+\begin{proof}
+For each $k<s$ form, for the proof only, the bivariate polynomial
+\[
+ Q_k(J,Y)=\sum_a c_a(J)
+     \prod_r\bigl(Y-\lambda_{a,r}(J)\bigr)^{k e_{a,r}}.
+\]
+It has $Y$-degree at most $dk$ and $J$-degree at most $\eta+dk\delta$.
+Its specialization at address $j$ is exactly $F_k(P_j)$, even when
+different identifier polynomials coincide there. If $H\le T$, every
+address is checked. Otherwise the $T$ tested addresses give more roots
+than the degree of every coefficient of $Q_k$ as a polynomial in $Y$.
+Consequently $Q_k=0$ and every address has zero fingerprint. At each
+address, merging equal names and equal monomials leaves at most $s$
+nonzero terms, so Theorem~\ref{thm:root-factor} gives $P_j=0$.
+\end{proof}
+
+For explicit height bounds, choose $C,\Lambda\ge1$ such that
+$\sum_a\|c_a\|_1\le C$ and $\max_{a,r}\|\lambda_{a,r}\|_1\le\Lambda$,
+then throughout the address range one may take
+\[
+ A=C(H+1)^\eta,\qquad U=\max\{1,\Lambda(H+1)^\delta\}.
+\]
+Their logarithms are polynomial in the coefficient heights, $\eta,\delta$,
+and $\log(H+1)$. Horner evaluation of the supplied index polynomials,
+integer exponentiation, and the univariate products give polynomial bit
+cost in the input length, $s,d,\eta,\delta,\log(H+1)$, and these heights.
+The degree and support promises follow from the explicit templates; source
+authentication remains a separate charged requirement.
+
+\subsection{Optional bounded-exponent extension}
+
+The same method permits exponent polynomials
+$e_{a,r}(J)\in\mathbb Z[J]$ of degree at most $\rho$, provided the source
+also certifies, for every address, that their values are nonnegative
+integers and $\sum_r e_{a,r}(j)\le d$. Let $q=\max_a q_a$. Then
+\[
+ T'=\min\{H,\eta+qd\rho+d(s-1)\delta+1\}
+\]
+addresses suffice. This assertion does not supply free verification of the
+range condition. Nonnegative exponent-polynomial coefficients with their
+sum at $H-1$ bounded by $d$ are one directly checkable sufficient encoding.
+Other encodings must supply and charge their own range verification.
+
+To prove the bound, for $0\le t\le d$ let
+\[
+ \ell_t(E)=\prod_{\substack{0\le u\le d\\u\ne t}}
+                    \frac{E-u}{t-u}\in\mathbb Q[E].
+\]
+Replace the $a$th indexed monomial's image by the formal surrogate
+\[
+ \sum_{\substack{t_1,\ldots,t_{q_a}\ge0\\\sum_r t_r\le d}}
+ \prod_{r=1}^{q_a}
+ \ell_{t_r}\bigl(e_{a,r}(J)\bigr)
+ \bigl(Y-\lambda_{a,r}(J)\bigr)^{kt_r}.
+\]
+At every certified address precisely the actual exponent vector survives.
+The surrogate has $Y$-degree at most $dk$ and $J$-degree at most
+$q_ad\rho+dk\delta$. Multiplication by $c_a$ and the same coefficientwise
+root argument prove the stated bound. This potentially large pattern sum
+is used only to prove a degree bound. The verifier never constructs it:
+at each of the $T'$ addresses it evaluates the supplied exponents and
+computes the actual root-factor fingerprint, with numerical degree $d$.
+Thus its work remains polynomial in the stated parameters, $q,\rho$, and
+the supplied coefficient heights, in addition to range certification.
+
+\subsection{Required semantic limits}
+
+Without a valid support bound, the fingerprint can vanish on a nonzero
+polynomial. For example,
+\[
+ P=\sum_{i=0}^s(-1)^i\binom si X_i
+\]
+has $s+1$ terms and $F_k(P)=0$ for $k<s$, by the finite-difference identity,
+while $F_s(P)=s!$. A short index does not establish the support promise.
+
+No numerical value of $Y$ is substituted in the theorem. Such a substitution
+can make distinct root products coincide and requires its own exact test.
+Likewise, reduction modulo a prime can identify distinct integer names and
+erase nonzero coefficients. This section keeps integer arithmetic.
+The fingerprints are formal polynomial tests: they do not descend to the
+Boolean quotient and do not preserve noncommutative word order. A valid
+SAT proof application still needs the correct proof-system semantics and
+source-bound identities. None of these constructions proves that every
+solver history has a small authenticated index or a small sparse residual.
+
+\subsection{Executed exact controls}
+
+The accompanying audit records $3{,}700$ exact checks with no discrepancies.
+It includes $300$ sparse zero tests, $300$ comparisons with the difference
+support budget, $600$ homomorphism checks, and $927$ degree and coefficient
+norm checks. Ninety polynomial-index families are checked against direct
+formal specialization, including $985$ address evaluations. A separate
+rational-arithmetic control verifies the bounded-exponent surrogate and
+its degree limits. The explicit alias family $X_j-X_{j^2}$ vanishes at
+addresses zero and one but is detected at the required third address.
+An identifier with $1{,}025$ bits is hashed directly; the largest retained
+coefficient in that example has $2{,}050$ bits. The audit also exercises
+the support, numerical-specialization, modular-label, and Boolean-quotient
+failure cases. These finite controls do not establish a universal
+solver-to-index transfer.

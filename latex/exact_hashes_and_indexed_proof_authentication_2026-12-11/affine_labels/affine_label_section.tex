@@ -1,0 +1,246 @@
+\section{Affine variable labels without a scan of the global universe}
+\label{sec:affine-labels}
+
+The polynomial-index test extends to records whose variables have changing
+global names. The useful restriction is that a record uses only a declared
+number of affine name templates. Their possible coincidences can be located
+exactly. The proof combines the two preceding finite tests; no new general
+sparse-identity-testing result or unrestricted lower bound is claimed.
+
+\subsection{The authenticated format and its exceptional addresses}
+
+Let $H\ge1$ be given in binary. Work with formal commutative polynomials over
+the integers and the family
+\begin{equation}
+ F_j=\sum_{a=1}^{s}c_a(j)
+       \prod_{i=0}^{k-1}X_{\ell_i(j)}^{e_{ai}(j)},
+ \qquad 0\le j<H,
+ \qquad \ell_i(j)=A_i j+B_i.
+ \label{eq:affine-label-template}
+\end{equation}
+Here $s,k\ge1$, the $c_a$ have integer coefficients and degree at most $\eta$,
+and the $e_{ai}$ have nonnegative integer coefficients and degree at most
+$\delta$. Their dense coefficient arrays are explicit. The integers $A_i,B_i$
+are explicit, and both endpoints
+\[
+ B_i\ge0,\qquad A_i(H-1)+B_i\ge0
+\]
+are checked. An affine function attains its minimum on the interval at an
+endpoint, so these two inequalities prove that every global identifier is
+nonnegative. Negative slopes are permitted.
+
+First merge globally identical affine functions. Let their classes be
+$C_0,\ldots,C_{r-1}$, where $r\le k$, and write their distinct representatives
+as $\lambda_g$. Set
+\[
+ \widetilde e_{ag}(j)=\sum_{i\in C_g}e_{ai}(j).
+\]
+Define the exceptional set
+\[
+ \mathcal E=
+ \{j\in\{0,\ldots,H-1\}:
+       \lambda_g(j)=\lambda_h(j)\text{ for some }g\ne h\}.
+\]
+For nonidentical representatives, equality requires
+\[
+ (A_g-A_h)j=B_h-B_g.
+\]
+If their slopes agree there is no solution. Otherwise there is at most one
+integer solution, found by exact division and tested for membership in the
+address range. Therefore
+\begin{equation}
+ |\mathcal E|\le {r\choose2}\le {k\choose2}.
+ \label{eq:affine-event-bound}
+\end{equation}
+Duplicate event addresses are retained only once. No scan of the $H$ addresses
+is needed to construct this set.
+
+Use one degree box that remains valid under every further alias merger:
+\begin{equation}
+ D=\max_{1\le a\le s}\sum_{i=0}^{k-1}e_{ai}(H-1),
+ \qquad B=\max\{2,D+1\}.
+ \label{eq:affine-common-box}
+\end{equation}
+For any address and any actual alias class, the exponent of the merged
+variable is at most $D$. This follows from nonnegative exponent coefficients.
+In particular, a bound on each unmerged occurrence alone would be insufficient.
+
+\subsection{The exact all-address test}
+
+For a regular address $j\notin\mathcal E$, use the same local slots
+$Y_0,\ldots,Y_{r-1}$ and form
+\[
+ \widetilde F_j(Y)=
+ \sum_{a=1}^{s}c_a(j)\prod_{g=0}^{r-1}Y_g^{\widetilde e_{ag}(j)}.
+\]
+The substitution $Y_g\mapsto X_{\lambda_g(j)}$ is injective on variables at
+every such address. Consequently $F_j=0$ if and only if
+$\widetilde F_j=0$. The regular-frame hash coordinates are
+\[
+ E_a(j)=\sum_{g=0}^{r-1}B^g\widetilde e_{ag}(j),
+ \qquad
+ h_t(j)=\sum_{a=1}^{s}c_a(j){E_a(j)\choose t},
+ \quad 0\le t<s.
+\]
+They are fixed rational polynomials in $j$, although their integer values are
+computed directly. Their degrees satisfy
+\[
+ \deg h_t\le\eta+t\delta.
+\]
+
+At an exceptional address, instead partition the representatives by their
+actual equal global identifiers at that address. Sum the exponents within
+each resulting class, assign distinct local slots to the classes, and compute
+the $s$-coordinate sparse hash using the same base $B$. This is a pointwise
+test in the actual alias partition.
+
+\begin{theorem}[Affine-label finite authentication]
+\label{thm:affine-label-index}
+For the format above, put
+\[
+ d_*=\eta+(s-1)\delta,
+ \qquad
+ q=\min\{H-|\mathcal E|,d_*+1\}.
+\]
+Choose any $q$ distinct addresses outside $\mathcal E$. Then all $H$ formal
+identities $F_j=0$ hold if and only if the regular-frame hashes vanish at the
+chosen addresses and the actual-alias hashes vanish at every address in
+$\mathcal E$.
+
+The number of tested addresses is exactly
+\[
+ q+|\mathcal E|
+ \le d_*+1+|\mathcal E|
+ \le \eta+(s-1)\delta+1+{k\choose2}.
+\]
+Each tested address uses $s$ integer hash coordinates. The deterministic bit
+cost is polynomial in the full template description, $k,s,\eta,\delta$,
+$\log(H+1)$, and the bit lengths of the affine identifiers. It has no dependence
+on the size of the global variable universe beyond these identifier lengths.
+\end{theorem}
+\begin{proof}
+At each regular address, distinct global names give an injective renaming,
+and the common degree box makes the Kronecker labels distinguish distinct
+monomials. Theorem~\ref{thm:jet-sparse} therefore gives the exact zero criterion
+using the displayed budget of $s$ terms.
+
+If there are at most $d_*+1$ regular addresses, all of them are tested.
+Otherwise, each polynomial $h_t$ is tested at $d_*+1$ distinct rational
+points and has degree at most $d_*$. It must be identically zero. Its
+pointwise zero criterion then proves every regular identity, as in
+Theorem~\ref{thm:polynomial-index}. The argument needs distinct points; it does
+not require consecutive points.
+
+At each exceptional address, merging equal variables gives the actual
+polynomial, still with at most $s$ terms and individual degree at most $D$.
+The sparse theorem therefore proves that exceptional identity exactly.
+Together the two address sets exhaust the horizon. Conversely, if every
+actual identity holds, each chosen regular hash and each actual-alias
+exceptional hash vanishes.
+\end{proof}
+
+The exceptional checks can be logically redundant when $d_*+1$ regular roots
+already make every regular-frame hash identically zero. Keeping all of them
+gives the uniform test and exact count above, including short horizons with
+too few regular addresses.
+
+\subsection{Construction and bit accounting}
+
+Sorting and merging equal affine pairs, solving the at most $\binom{k}{2}$
+pair equations, and sorting the resulting exceptional addresses all have
+polynomial bit cost. To choose sample addresses, take the first $q$
+nonexceptional integers. This touches at most $q+|\mathcal E|$ candidate
+addresses. In particular, a single exceptional address near $H-1$ does not
+force a traversal of the preceding interval.
+
+If template coefficients have magnitude at most $2^b$, then
+\[
+ D\le k(\delta+1)2^b(H+1)^\delta,
+ \qquad
+ \log B=O\bigl(
+ 1+b+\log(k(\delta+1))+\delta\log(H+1)\bigr).
+\]
+Every frame has at most $k$ slots, so every Kronecker exponent has
+$O(k\log B)$ bits. A safe bit bound for a hash coordinate, its summands,
+and the exact binomial calculation is
+\[
+ U=O\bigl(
+ 1+b+\log(s(\eta+1))+\eta\log(H+1)+s k\log B
+ \bigr).
+\]
+Horner evaluation and the exact binomial recurrence compute these integers
+using polynomial bit work. The affine arithmetic uses its own explicit
+parameter and endpoint bit lengths. Ordinary sequential scans of the small
+stored arrays suffice. The procedure does not use a unit-cost operation on
+an enormous integer or an implicit global-variable dictionary.
+
+The common box is material. At an exceptional address, two degree-one
+occurrences may become the square of one variable. The residual
+$X_u^2-X_v$ would have equal Kronecker exponents under the invalid base two;
+the correct merged degree bound gives base at least three and separates them.
+This issue also occurs when the two affine label functions are globally
+identical.
+
+\subsection{One local frame for every residual}
+
+The theorem permits a changing local frame between independently checked
+records. It requires a single consistent frame within each residual.
+Source terms, predecessor terms, and the proposed conclusion must first be
+placed in the union of their actual global identifiers, with equal names
+identified. Their displayed term budget and merged degree box must be taken
+after assembling that comparison.
+
+Hashes independently cached in different local frames cannot simply be
+reused as though they belonged to one global homomorphism. For example,
+$X_u$ and $X_v$ each have the same singleton-frame hash
+$(1,1,0,\ldots)$, even when $u\ne v$. In their common two-variable frame,
+$X_u-X_v$ has a nonzero sparse hash. Likewise, independently normalizing
+$X_j$ and $X_{j+1}$ to the first local slot would falsely authenticate a
+claimed copy transition. The combined residual with labels $j$ and $j+1$
+is correctly rejected.
+
+An exceptional address must also use its actual partition. For instance,
+$X_j-X_0$ is zero at $j=0$ and nonzero at every positive address. Checking that
+one actual record as an ordinary degree-zero sample would give the wrong
+answer. The theorem excludes that address from the regular root test.
+Conversely, it does not demand that the distinct-slot polynomial vanish at an
+exception where two genuine variables become equal.
+
+Authentication of these affine templates against the actual source and its
+predecessor relation remains a separate obligation. If bringing the source
+and predecessors into one frame increases $k$, the term count, or the
+degree, those increases are charged. Arbitrary compact programs for variable
+names do not satisfy the affine format merely because their descriptions
+are short. No solver-to-template conversion or canonical-source coverage
+theorem follows from this local test.
+
+\subsection{Exact implementation controls}
+
+The complete standard-library script compares $420$ small families with full
+expansion over their actual global identifiers. Of these, $160$ satisfy all
+identities and $260$ do not. It checks $3{,}800$ expanded records against
+both the verifier's local hash and an independently ordered global-ID hash,
+and checks $1{,}340$ finite-difference degree identities. Each small family
+also passes the comparison using an alternative set of distinct regular
+sample addresses.
+
+Targeted controls cover hidden aliases at a sampled address, exceptional
+addresses that must be checked separately, valid identities created by actual
+aliasing, globally identical labels, decreasing nonnegative labels, noninteger
+or out-of-range intersections, invalid template bounds, and the common-frame
+failure above. Seven examples attain $|\mathcal E|={k\choose2}$, and seven
+others make many pairs collide at one address. All comparisons pass.
+
+One additional exact control has $H=2^{180}$, four original occurrence slots,
+three slots after global merging, and $769$-bit global identifiers. Let
+$A=2^{256}$, $C=2^{768}$, and $J=2^{120}+3$. Its labels are
+\[
+ Aj+C,\qquad (A+1)j+C-J,\qquad Aj+C,\qquad Aj+C+1.
+\]
+Its only exceptional addresses are $J$ and $J+1$. A four-term cancellation
+template has $\eta=\delta=2$, hence $d_*=8$. The verifier tests nine regular
+addresses and those two exceptions, using exactly $44$ integer coordinates.
+Its common degree box has $361$ bits, and the largest hash summand in this
+execution has $2{,}173$ bits. The correct template is accepted and a
+one-coefficient corruption is rejected. The horizon is never expanded.
+This is a structured algebraic control, not a general SAT benchmark.

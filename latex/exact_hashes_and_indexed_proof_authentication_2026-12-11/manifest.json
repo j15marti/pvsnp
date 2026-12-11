@@ -1,0 +1,140 @@
+{
+  "title": "Exact hashes and indexed proof authentication",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "status": "Scoped verification theorems; no P versus NP separation",
+  "pdf_pages": 27,
+  "all_six_audits_passed": true,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5259,
+      "sha256": "18b05a45ff9e49646748247c2bfddb8e8acbe1e364386a2b3a8c62d98a6acca6"
+    },
+    {
+      "path": "exact_hashes_and_indexed_proof_authentication_2026-12-11.pdf",
+      "bytes": 195517,
+      "sha256": "7d282d885e23446478bd7d150d359c06dd028fe80a075453f3a40c8632a4a3ce"
+    },
+    {
+      "path": "exact_hashes_and_indexed_proof_authentication_2026-12-11.tex",
+      "bytes": 7151,
+      "sha256": "0543fcd5db5a3266df1d5312136d0fe27488d034fad92033ef36e985e5072f61"
+    },
+    {
+      "path": "references.bib",
+      "bytes": 6958,
+      "sha256": "b9d3c0737c629b78571d2f18ff945218981489804ec9c36bd098241b6ecbf88c"
+    },
+    {
+      "path": "run_audits.py",
+      "bytes": 2318,
+      "sha256": "65236efc1b534ed55b937613386d0795c30a1c89c880eba2fcf0604c899d9a85"
+    },
+    {
+      "path": "audit_manifest.json",
+      "bytes": 1753,
+      "sha256": "1204fa9aadcdf9caa3833ce88ab8d6ec6be9243028cd7cdad0beae14236d0469"
+    },
+    {
+      "path": "polynomial_index_section.tex",
+      "bytes": 7144,
+      "sha256": "a47132772fec40f107622e9045526c9328b67e7efcdef2c6b7cd4e7698d3d60b"
+    },
+    {
+      "path": "poly_index_audit.py",
+      "bytes": 8132,
+      "sha256": "bb0ceb5d38ee3127e2912b987bbaca559bc7615fe6cf236d087f11a8a700debd"
+    },
+    {
+      "path": "poly_index_results.json",
+      "bytes": 2095,
+      "sha256": "d2d5954de3ca76aa05b7e808bdd9edcb8f515096af072c5eec112b01434b4161"
+    },
+    {
+      "path": "closure_section.tex",
+      "bytes": 10404,
+      "sha256": "d485dac60ea3d1a323db344df00ab63bd0cac921d0dfaa4a4118f31acdd7b200"
+    },
+    {
+      "path": "validation_section.tex",
+      "bytes": 3086,
+      "sha256": "36dfa4bc50cf46c8d2612354999559cdd036bb1887f07b298d57069bfb8823c2"
+    },
+    {
+      "path": "hash/hash_section.tex",
+      "bytes": 10070,
+      "sha256": "d7124b08c3e5d4e920ab35f36a14308b31cd36638158eeb1bd68982838379e6f"
+    },
+    {
+      "path": "hash/exact_jet_audit.py",
+      "bytes": 7166,
+      "sha256": "c35a4b6a1f69a0831e678275a48c749e997feef8946724155df3e0688499d2a8"
+    },
+    {
+      "path": "hash/exact_jet_results.json",
+      "bytes": 946,
+      "sha256": "ab1037ef6b1c2945437b10db47a204b2451a6013d447057d30bb32f4353b6515"
+    },
+    {
+      "path": "hash/root_factor_section.tex",
+      "bytes": 9975,
+      "sha256": "db8d979fb3d9cf34c0c219bcb455922ab8e90b8ce52622eaab1dc8438e42454e"
+    },
+    {
+      "path": "hash/root_factor_audit.py",
+      "bytes": 10891,
+      "sha256": "da2daea8a76d97bc94be70bfb6e894eebca2ab9d324c101f0d008e2f53b46f24"
+    },
+    {
+      "path": "hash/root_factor_audit.json",
+      "bytes": 1203,
+      "sha256": "6bf6e9657497be7fdf8a4f20565e53881c989314b93631b2dfa6e93b222e384e"
+    },
+    {
+      "path": "index/index_section.tex",
+      "bytes": 13662,
+      "sha256": "ba0cdc7eec41c42299fef7f305c4533b2db90248e3b41a6d5468cdd0e860d222"
+    },
+    {
+      "path": "index/pc_macro_audit.py",
+      "bytes": 9325,
+      "sha256": "662ff501dee538d44cf802cd72e89ccc288403f50bfc939337117af71603515a"
+    },
+    {
+      "path": "index/pc_macro_results.json",
+      "bytes": 775,
+      "sha256": "c25e9296ce00f0da0aef77d09ee370e6bc6dac7fa1a75fe33141620584ea8c8b"
+    },
+    {
+      "path": "affine_labels/affine_label_section.tex",
+      "bytes": 11069,
+      "sha256": "68cedf0a6fca973e831cf4b1875a77e18cc35fe66c906e18b0b29755b19148b6"
+    },
+    {
+      "path": "affine_labels/affine_label_audit.py",
+      "bytes": 22439,
+      "sha256": "a4ab9c1b8a57b27db7cf21f8a9bfa4afdddad26904c33d76ac4b6a1d572117dc"
+    },
+    {
+      "path": "affine_labels/affine_label_results.json",
+      "bytes": 2545,
+      "sha256": "cd943e3921464fb7513f07168b531657fa77bc3df6c769d00b514c03926ac684"
+    },
+    {
+      "path": "resource/resource_accounting.tex",
+      "bytes": 12604,
+      "sha256": "d7cd0734b9e9271a418ffc4857680a3a0abcd9ff1fad4fad07dffd9a0fcf0ac1"
+    },
+    {
+      "path": "resource/resource_hash_audit.py",
+      "bytes": 3668,
+      "sha256": "1cf505d2fc68cae139a9cd1c9a874367484a593030e0797f0c54c088772155c5"
+    },
+    {
+      "path": "resource/resource_hash_audit.json",
+      "bytes": 2373,
+      "sha256": "a69e52602f812160b9636c219e025930ae8c691b0adcf9cd74fb4f7a3dbb48f8"
+    }
+  ]
+}

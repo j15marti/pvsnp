@@ -1,0 +1,33 @@
+{
+  "seed": 20261212,
+  "arithmetic": "exact integers and rational numbers",
+  "checks": {
+    "sparse_zero_equivalence": 300,
+    "difference_support_budget": 300,
+    "addition_homomorphism": 300,
+    "multiplication_homomorphism": 300,
+    "degree_and_l1_bound": 927,
+    "monomial_label_injection": 126,
+    "uncertified_support_failure": 12,
+    "fixed_index_symbolic_degrees": 247,
+    "fixed_index_specializations": 985,
+    "fixed_index_sample_theorem": 90,
+    "changing_identifier_alias_control": 1,
+    "bounded_exponent_symbolic_degrees": 24,
+    "bounded_exponent_specializations": 84,
+    "huge_identifier_direct_hash": 1,
+    "unjustified_y_specialization_failure": 1,
+    "boolean_quotient_failure": 1,
+    "modular_identifier_collision_failure": 1
+  },
+  "total_checks": 3700,
+  "failures": 0,
+  "huge_identifier_example": {
+    "identifier_bits": 1025,
+    "term_count": 2,
+    "total_degree": 3,
+    "hash_coordinate_count": 2,
+    "largest_hash_coefficient_bits": 2050
+  },
+  "scope": "Formal integer polynomials. Support, total degree, common source identifiers, and all-index range conditions remain mandatory. Finite controls do not prove a universal solver-to-index transfer."
+}

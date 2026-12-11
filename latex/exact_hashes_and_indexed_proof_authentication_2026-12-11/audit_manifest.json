@@ -1,0 +1,49 @@
+{
+  "arithmetic": "exact integers and rational numbers",
+  "audits": [
+    {
+      "script": "hash/exact_jet_audit.py",
+      "result": "hash/exact_jet_results.json",
+      "returncode": 0,
+      "discrepancies": 0,
+      "result_sha256": "ab1037ef6b1c2945437b10db47a204b2451a6013d447057d30bb32f4353b6515"
+    },
+    {
+      "script": "poly_index_audit.py",
+      "result": "poly_index_results.json",
+      "returncode": 0,
+      "discrepancies": 0,
+      "result_sha256": "d2d5954de3ca76aa05b7e808bdd9edcb8f515096af072c5eec112b01434b4161"
+    },
+    {
+      "script": "affine_labels/affine_label_audit.py",
+      "result": "affine_labels/affine_label_results.json",
+      "returncode": 0,
+      "discrepancies": 0,
+      "result_sha256": "cd943e3921464fb7513f07168b531657fa77bc3df6c769d00b514c03926ac684"
+    },
+    {
+      "script": "hash/root_factor_audit.py",
+      "result": "hash/root_factor_audit.json",
+      "returncode": 0,
+      "discrepancies": 0,
+      "result_sha256": "6bf6e9657497be7fdf8a4f20565e53881c989314b93631b2dfa6e93b222e384e"
+    },
+    {
+      "script": "index/pc_macro_audit.py",
+      "result": "index/pc_macro_results.json",
+      "returncode": 0,
+      "discrepancies": 0,
+      "result_sha256": "c25e9296ce00f0da0aef77d09ee370e6bc6dac7fa1a75fe33141620584ea8c8b"
+    },
+    {
+      "script": "resource/resource_hash_audit.py",
+      "result": "resource/resource_hash_audit.json",
+      "returncode": 0,
+      "discrepancies": 0,
+      "result_sha256": "a69e52602f812160b9636c219e025930ae8c691b0adcf9cd74fb4f7a3dbb48f8"
+    }
+  ],
+  "all_passed": true,
+  "scope": "Exact finite implementation controls for the stated mathematical interfaces. No inference of universal solver-to-index conversion or P versus NP separation."
+}

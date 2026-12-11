@@ -1,0 +1,147 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref,fancyhdr,titlesec}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,
+ urlcolor=MidnightBlue,pdftitle={Exact hashes and indexed proof authentication},
+ pdfauthor={P versus NP research iteration}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Exact hashes and authenticated proof indexes}
+\fancyhead[R]{\small 11 December 2026}
+\fancyfoot[C]{\thepage}
+\titleformat{\section}{\large\bfseries\color{MidnightBlue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\UNSAT}{\mathsf{UNSAT}}
+
+\title{\vspace{-1.2em}\textbf{Exact hashes and indexed\\ proof authentication}\\[0.45em]
+\large Compositional algebra, shared variable names, and the quantitative closing condition}
+\author{P versus NP research iteration}
+\date{December 11, 2026, Pacific Time}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We investigate the requirement that an UNSAT solver authenticate the
+relationships proved at every step, and combine exact algebraic fingerprints
+with the project's indexing methods. A truncated characteristic-zero Taylor
+map is compositional and is an exact zero test for a certified sparse formal
+residual. For a family whose coefficients and exponents have bounded polynomial
+degree in its numerical step index, finitely many exact samples authenticate
+all expanded steps. An affine-label refinement handles shared variable names;
+a second construction using distinct linear factors handles a huge global
+variable namespace when total degree is bounded. A source-bound register grammar
+certifies legal polynomial-calculus deductions without expanding its instruction
+word, with support, degree, precision, and access costs explicitly checked.
+An example with $3(2^{100}-1)$ transitions needs twelve transition samples,
+plus base and terminal checks. We also prove that an arbitrary circuit index
+retains coNP-complete universal checking even for one-term residuals, and that
+logging the actual steps of a polynomial-time solver preserves polynomiality.
+The constructions give exact verification algorithms on specified classes.
+The uniform source conversion, near-complete coverage, and strict exponent
+contraction needed for the P versus NP separation remain unproved.
+\end{abstract}
+
+\section{The result of this iteration}
+
+Hashing and indexing have a proved joint role: an authenticated algebraic
+description can certify a very long family of deduction identities without
+visiting every expanded step. The useful structure is not merely a short
+address circuit. It is a checkable algebraic template or a grammar whose
+composition can be evaluated with controlled integer precision.
+
+The literature supplies the sparse interpolation and root-multiplicity
+ingredients, established algebraic proof rules, and compressed-word context
+\cite{benortiwari1988,mattarei2007,koiranskomra2020,clegg1996,lohrey2012}.
+This report derives the interfaces, index bounds, source bindings, and charged
+bit costs used here. It makes no claim of priority for these general areas.
+The proofs are mathematical arguments checked by independent finite exact
+implementations; they have not been formalized in a proof assistant.
+
+\paragraph{Encoding convention.}
+Polynomial-time bounds below are in the explicitly listed numerical resource
+parameters as well as the input bit length. To obtain a polynomially checkable
+certificate format, numerical work parameters such as hash width, register
+count, coefficient-precision cap, and the linear-factor method's total-degree
+cap must be written in unary or restricted by a fixed polynomial in the actual
+certificate and source length. Binary encoding of an exponentially large work
+cap is not a polynomial verification guarantee. The horizon and Taylor
+degree box may remain binary where the proved costs depend only on their bit
+lengths. The final source ledger always charges the actual bit operations.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.24\textwidth}Xp{0.27\textwidth}@{}}
+\toprule
+Mechanism & Proved benefit & Required condition\\
+\midrule
+Truncated Taylor hash & Composes under addition and multiplication; exact
+sparse residual test. & Correct degree box, integer arithmetic, certified
+residual support and precision.\\
+Polynomial step index & Certifies all $H$ residuals from
+$\eta+(s-1)\delta+1$ records. & Explicit coefficient and exponent templates
+with those address degrees.\\
+Affine variable labels & Preserves shared names without listing a huge global
+universe. & One common local frame per residual and exact alias handling.\\
+Linear-factor hash & Uses binary variable IDs with storage polynomial in
+$\log U$. & Bounded numerical total degree and sparse residuals.\\
+Proof-program grammar & Certifies a legal expanded algebraic derivation from
+a short grammar. & Authentic source axioms, checked caps, paid matrix products.\\
+Hashed execution journal & Adds only polynomial overhead to a polynomial
+solver. & Fixed correct solver; actual replay rather than hash-only acceptance.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Three corrections to the preceding proposal are essential. Distinct monomial
+labels do not by themselves preserve multiplication. The support of a
+\emph{difference}, rather than just either operand, controls an equality test.
+An emitted stream of hashes does not force simultaneous retention of every
+hash, so it does not imply a quadratic cumulative-memory charge.
+
+This iteration uses no ETH, SETH, collision-resistance assumption, or random
+oracle. Cryptographic commitments can authenticate which bytes were opened,
+but their binding property is not a substitute for checking an inference.
+The exact algebraic checks here establish stated formal identities. They do
+not assert that every solver has a compact proof in the chosen algebraic
+system or that an algebraic construction alone proves a nonrelativizing
+separation.
+
+\input{hash/hash_section}
+\input{polynomial_index_section}
+\input{affine_labels/affine_label_section}
+\input{hash/root_factor_section}
+\input{index/index_section}
+\input{resource/resource_accounting}
+\input{closure_section}
+\input{validation_section}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
