@@ -7261,3 +7261,13 @@ Location: Section 4
 For explicit polynomial-horizon chronological full-information Boolean games on a zero initial state and one-bit terminal payoff, PSPACE-completeness persists when every gate is a local rank-one affine involution on augmented GF(2) states and every player choice is identity versus the same physical two-coordinate swap, with deterministic routing charged.
 Proof: https://github.com/j15marti/pvsnp/blob/85577ae8eaffbb7a226f2ad0e28aaaba412fbade/research/closure_expansion/18_adversarial_machine_game/2026-12-11_1851Z_fixed_port_rank_one_affine_games.md
 Location: Section 1
+
+[U1436] Moving-image low-rank projected reflection (MIPR-1)
+For explicit authenticated GF(2) systems A(s)=A0+U(s)V(s), with constant rectangular baseline and affine selector-dependent factors of width r and affine RHS, exact universal inconsistency uses at most 2^(2r) affine-restricted quadratic phase sums and exact distinct-selector acceptance count uses at most (2r+1)2^(4r^2+2r) such sums by normalized rank-spectrum interpolation; all explicit factor, elimination and bit arithmetic costs charged, no fixed-image assumption.
+Proof: https://github.com/j15marti/pvsnp/blob/d9425a22c32b9e431cae92215fe1006a6a57b779/research/closure_expansion/19_proof_complexity/2026-12-11_1857Z_moving_image_projected_reflection.md#2-proved-moving-image-moment-theorem
+Location: Section 2
+
+[U1437] Constant-baseline width limit on a native diagonal witness block
+For the specified native PACD source whose declared coefficient block is diag(s) on k0 independent selector bits, every constant-baseline factor representation of that exact block has width at least ceil(k0/2) by comparing s=0 and s=1, although a guarded acceptance-only proof has near-linear admission on its fixed accepted half-cylinder; not a bound for arbitrary encodings or algorithms.
+Proof: https://github.com/j15marti/pvsnp/blob/d9425a22c32b9e431cae92215fe1006a6a57b779/research/closure_expansion/19_proof_complexity/2026-12-11_1857Z_moving_image_projected_reflection.md#3-native-counterexample-to-mandatory-low-rank-coverage
+Location: Section 3
