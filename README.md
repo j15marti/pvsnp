@@ -123,6 +123,15 @@ A constructive accessible Tseitin example has all vertex-row groups indispensabl
 
 **Challenge to completing the proof:** establish genuinely subpower source-bound refutation admission without forcing a small interface, shallow proof and bounded polarity runs simultaneously. **Factor pushing an algorithm into a forbidden region:** the above inequality is conditional and applies to the specified proof extraction only; it does not charge path traversal to a local admission checker or establish an unrestricted SAT crossing. PURC's independent joint CM/time condition remains scoped to its own RAM hypotheses. No separation or nonrelativizing closure. Independent review pending.
 
+
+### Affine dual rank admission (ADRA-1/2), December 10, 2026 Pacific
+
+[Proof, compact-source complexity characterization, reproducible check and Williams audit](research/indexed_history_agents/12_synthesis_audit/2026-12-11_0002Z_AFFINE_DUAL_RANK_ADMISSION.md) · verified report blob `4e6b60282bb937466e933fa282412473af937b93`.
+
+**New scoped theorem:** an inconsistent GF(2) system of coefficient rank rho has a contradiction obtained from at most rho+1 actual rows. With authenticated complete-row retrieval time Q, row address length r, and K guessed rows, explicit XOR checking via sorted labels takes nondeterministic ordinary multitape time soft-O(N+K(Q+r+1)). For compact PACD co-source C_d, the coverage exclusion `kappa+max(q,tau)<d-1` is unconditional when K=N^kappa, Q=N^q, r+1=N^tau; no NP=coNP slowdown is needed for the explicit affine witness. A clocked version on its own fixed prefix forces either failed coverage or a rank/retrieval budget above the subcritical threshold, with polylog slack. Dense coefficient-wise pairing avoids full-row retrieval with two-block authentication, so rank alone does not bound compressed dual indices (the odd cycle has linear minimum explicit support and polylogarithmic local pairing).
+
+**Challenge to completing the proof:** the compact co-source is coNEXP-complete on binary descriptors. Succinct GF(2) inconsistency is PSPACE-complete; an explicit weighted-determinant identity and uniform circuit coefficient recursion establish membership. A globally sound, all-input complete polylogarithmic-description affine compiler, even with an existential index and polylogarithmic address lengths, is equivalent to PSPACE=EXP=NEXP. NP=coNP does not establish that equality; weaker infinitely-often prefix coverage is not equivalent by this argument. Pure affine local gadgets, even with existential auxiliary variables, cannot express AND, whereas mixed nonlinear extensions may escape. No unrestricted SAT resource crossing or nonrelativizing/nonalgebrizing closure is established. Exhaustive finite checks: 682 matrices, 5,036 augmented systems, 1,905 inconsistent systems, zero discrepancies. Independent review pending. **P versus NP remains open.**
+
 ## Independent research tracks
 
 | Track | Research material and unresolved obligation |
