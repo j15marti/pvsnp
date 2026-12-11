@@ -4,6 +4,13 @@
 
 Last curated: December 10, 2026 (Pacific Time).
 
+
+### Adaptive batched residual-moment admission (ABRM-1), December 11, 2026 UTC
+
+[Proof, resource audit and finite controls](research/closure_expansion/20_formal_closure_synthesis/2026-12-11_1600Z_adaptive_batched_residual_moment.md) · [commit 11dad8f](https://github.com/j15marti/pvsnp/commit/11dad8f080bdb8573de5a53f83233577020bfeb0).
+
+**New scoped synthesis:** a fixed source-bound scheme may guess one shared index and authenticate adaptive addressed reads in a single ordinary multitape run by sorting the read logs against immutable source/index tables. For Q including full index, preprocessing, all local extraction and emitted residual circuit sizes, the under-NP=coNP nondeterministic time is soft-O(Q + sum_i min(D_i, 2^r_i L_i, L_i^gamma)), where deterministic structured checks D_i and exhaustive assignment checking with authenticated gate traces are unconditional, and only the last mode uses collapse. A weaker sufficient PACD target is near-complete projected canonical coverage with Q<=N^((1-delta)d+o(1)), fixed delta>0, and maximal explicit residual length N^lambda(d) with lambda(d)=o(d): alpha+(gamma-1)lambda<d-1 for large fixed d. Deterministic costs need not all be o(d). This is a conditional implication; independent canonical coverage is unproved. A fixed subcritical scheme using only unconditional modes necessarily misses its own positive-density accepting cylinder. Verified adaptive logs, parity cylinder coverage and quantifier counterexamples in finite tests; no Lean runtime available. No separation or unrestricted resource lower bound claimed.
+
 ### Exact integer moment-gap reflection, December 11, 2026 UTC
 
 [Detailed synthesis and proof](research/bitmap_closure_agents/10_synthesis/2026-12-11_1433Z_integer_moment_gap_reflection.md) · [commit 324b67f](https://github.com/j15marti/pvsnp/commit/324b67f98baae003f0a4a756c8ee81ac50508e3b).
