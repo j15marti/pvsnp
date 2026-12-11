@@ -3,23 +3,23 @@
   "date": "2026-12-11",
   "timezone": "America/Los_Angeles",
   "status": "Scoped verification theorems; no P versus NP separation",
-  "pdf_pages": 27,
+  "pdf_pages": 28,
   "all_six_audits_passed": true,
   "files": [
     {
       "path": "README.md",
-      "bytes": 5259,
-      "sha256": "18b05a45ff9e49646748247c2bfddb8e8acbe1e364386a2b3a8c62d98a6acca6"
+      "bytes": 5076,
+      "sha256": "3864c39f21e3ea95d6797e31073b6f5a67c99fb1ef7d0ee7f55bda6b6fb7b29f"
     },
     {
       "path": "exact_hashes_and_indexed_proof_authentication_2026-12-11.pdf",
-      "bytes": 195517,
-      "sha256": "7d282d885e23446478bd7d150d359c06dd028fe80a075453f3a40c8632a4a3ce"
+      "bytes": 198756,
+      "sha256": "7c492f4f24352b49e75405c2d250e41332cd68e49ef8b0c6696b48d286186d79"
     },
     {
       "path": "exact_hashes_and_indexed_proof_authentication_2026-12-11.tex",
-      "bytes": 7151,
-      "sha256": "0543fcd5db5a3266df1d5312136d0fe27488d034fad92033ef36e985e5072f61"
+      "bytes": 9766,
+      "sha256": "fe4000b18b25c5b8dd5d86b9d021a56b86ef792042282095bbf93b8eea8c3c37"
     },
     {
       "path": "references.bib",
@@ -34,7 +34,7 @@
     {
       "path": "audit_manifest.json",
       "bytes": 1753,
-      "sha256": "1204fa9aadcdf9caa3833ce88ab8d6ec6be9243028cd7cdad0beae14236d0469"
+      "sha256": "800c016c6b9aefb719aaeb7537250bb4f2d2469438949641603d845ebac6dd89"
     },
     {
       "path": "polynomial_index_section.tex",

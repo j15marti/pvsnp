@@ -2,7 +2,9 @@
 
 ### Exact hashes and indexed proof authentication, December 11, 2026 (Pacific Time)
 
-[27-page PDF](latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/exact_hashes_and_indexed_proof_authentication_2026-12-11.pdf) · [Complete LaTeX and audit package](latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/exact_hashes_and_indexed_proof_authentication_2026-12-11_source.zip) · [Editable sources and build instructions](latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/README.md) · [Exact audit runner](latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/run_audits.py).
+The revised paper records each reuse as a separately hashed ledger event and checks the exact referenced derivation and assumption scope.
+
+[28-page PDF](latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/exact_hashes_and_indexed_proof_authentication_2026-12-11.pdf) · [Complete LaTeX and audit package](latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/exact_hashes_and_indexed_proof_authentication_2026-12-11_source.zip) · [Editable sources and build instructions](latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/README.md) · [Exact audit runner](latex/exact_hashes_and_indexed_proof_authentication_2026-12-11/run_audits.py).
 
 **Proved scoped mechanisms:** exact characteristic-zero sparse fingerprints; finite authentication of polynomially indexed deduction residuals; shared affine variable names with exact alias handling; bounded-degree root-factor fingerprints over binary variable identifiers; and source-bound grammar verification of polynomial-calculus programs. The package includes the full bibliography, six complete Python audits, exact results and verified checksum manifests. A structured source-bound family with 3(2^100-1) transitions is checked using twelve transition samples plus its bases and endpoint. All six audit suites pass with zero discrepancies; the source formula is deliberately easy, so this is a verification control rather than a hard-SAT benchmark.
 

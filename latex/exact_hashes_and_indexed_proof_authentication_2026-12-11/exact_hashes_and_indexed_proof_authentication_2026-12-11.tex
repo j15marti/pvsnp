@@ -133,6 +133,22 @@ not assert that every solver has a compact proof in the chosen algebraic
 system or that an algebraic construction alone proves a nonrelativizing
 separation.
 
+
+\subsection{Hashing each step and rehashing each reuse}
+Fix a deterministic lookup function $H$, an unambiguous length-delimited encoding $E$, and a distinguished initial value $h_0$. Number ledger events from 1. The verifier retains the exact ordered records in a ledger whose source and previous checkpoint it controls. Each ordinary step at position $i$ receives the following label after the verifier checks the inference or machine transition:
+\[
+ h_i=H(E(\texttt{step},i,h_{i-1},K_i)).
+\]
+Here $K_i$ identifies the exact source, rule version, inference and arguments, and verified parent identities. A proof fact retains its conclusion and assumption scope. An execution step instead binds the program and its configurations. A new occurrence at position $i$ that cites an earlier verified step at row $j<i$ receives the label
+\[
+ h_i=H(E(\texttt{reuse},i,h_{i-1},j,h_j)).
+\]
+Thus the input to the outer hash includes the hash of the step being reused. Two citations of row 17 at rows 42 and 68 have distinct encoded event records, even if their labels collide. Plain $H(h_{17})$ would give both citations the same input. The predecessor label records event order, while the exact earlier row identifies the derivation. These row numbers refer to the verifier's ledger. On import, proof-local references must first be resolved in their own proof.
+
+\paragraph{Acceptance rule.} Resolve $j$ in the retained ledger, check its stored label and exact source and rule context, and use its verified fact with all assumptions carried forward. For example, citing a clause derived under $x$ leaves it conditional on $x$ until a sound rule discharges the assumption. For a cached machine transition the current program and starting configuration must agree exactly, and the verifier still accounts for the executed transition. A fresh verifier replays from an independently supplied source and a trusted starting point. A party presenting only the final label supplies insufficient evidence for these checks.
+
+\paragraph{Collision and work accounting.} If $H(A)=H(B)$, determinism gives $H(H(A))=H(H(B))$. Exact retained records and semantic checks therefore decide acceptance for every choice of $H$, including a constant function. One derivation cited $k$ times incurs its original derivation check plus $k$ reference checks in an explicit ledger. Charge source and scope checks, lookup, retention or replay, and the bytes read and written. The count measures the submitted computation. Transferring it to an unrestricted SAT lower bound requires a separate proof that every correct solver incurs the claimed work.
+
 \input{hash/hash_section}
 \input{polynomial_index_section}
 \input{affine_labels/affine_label_section}
