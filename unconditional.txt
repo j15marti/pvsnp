@@ -7698,3 +7698,11 @@ Location: OSPU-1 section 2
 The stated native fixed PACD prefix with two affine partitions of a shared guard has distinct projected external acceptance density 1/2+2^(-r-1), LOW guard-union mass 1/4 and summed cell mass 1/2 at exact overlap two, with identically zero XOR of cells despite nonzero support; not canonical self-prefix coverage.
 Proof: https://github.com/j15marti/pvsnp/blob/4cfe2c6bed6137ae8a6b21e3b82b295eefa104fc/research/bitmap_closure_agents/07_spectral_admission/2026-12-11_2017Z_overlap_sensitive_phase_union.md#3-native-signed-source-control-two-overlapping-partitions-proved-construction
 Location: OSPU-1 section 3
+
+[U1518] Nonlinear chronological recursive hash shortcut
+A uniform clock-tagged compressing map with a cubic involutive conjugation is nonlinear in the prior register for a fixed context, incorporates verified receipt hashes, is injective per fixed context and distinct on the trace, yet admits exact linear-bit-work endpoint and prefix evaluation for alternating receipts, after charged source authentication.
+Proof: https://github.com/j15marti/pvsnp/blob/5f567451a24843ced97ac3ea19916240437b99cd/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_2020Z_nonlinear_hash_reuse.md#1-nonlinear-chronological-collision-free-on-trace-shortcut-proved
+
+[U1519] Nonlinear conjugated exact support for shared source labels
+For the declared conjugated XOR recurrence with independently chosen persistent Boolean labels and authenticated schedule, actual endpoint support is the inverse-conjugate of an explicit affine subspace, allowing exact existential equality and universal rejection tests; authenticated quadratic clock selectors give compact occurrence parities by dyadic cubes.
+Proof: https://github.com/j15marti/pvsnp/blob/5f567451a24843ced97ac3ea19916240437b99cd/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_2020Z_nonlinear_hash_reuse.md#2-nonlinear-exact-support-for-shared-source-labels-proved
