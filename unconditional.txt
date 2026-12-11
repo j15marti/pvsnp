@@ -7167,3 +7167,14 @@ Location: Section 5, Proposition 5.2 and following paragraph
 The disjointness matrix has rational rank 2^n while its n-factor signed product uses O(n) arithmetic operations and its complete sum equals 3^n, separating fixed-cut separable-rank requirements from arbitrary product-DAG work.
 Proof: https://chatgpt.com/library?file_id=libfile_43dbc22d88fc81919dfda005d2245b27&account_id=personal
 Location: Section 6.1
+
+
+[U1418] Pair-local address-rank energy contraction
+For explicit jointly quadratic signed guard packets with affine addresses into one common immutable Boolean table, exact normalized squared-residual identity testing needs at most sum_ij 2^(r_ij+b_i+b_j) quadratic phase sums, where r_ij is the discovered row rank of feasible pair-local collision equations and all explicit construction, source binding and rational arithmetic are charged.
+Proof: https://github.com/j15marti/pvsnp/blob/a902a1229b727ed4d3a8d18eff68f3c57834b901/research/bitmap_closure_agents/10_synthesis/2026-12-11_1830Z_pair_local_address_rank_energy.md
+Location: Sections 2,4
+
+[U1419] Pair-local collision rank versus global lattice and projected native coverage
+The specified tagged independent-selector family has 2^s global nonempty collision flats but pair-local rank at most one even for growing quadratic packet supports; its fixed native PACD cylinder has exactly half projected acceptance and complete prefix-specific admission, not canonical self-prefix coverage.
+Proof: https://github.com/j15marti/pvsnp/blob/a902a1229b727ed4d3a8d18eff68f3c57834b901/research/bitmap_closure_agents/10_synthesis/2026-12-11_1830Z_pair_local_address_rank_energy.md
+Location: Section 3
