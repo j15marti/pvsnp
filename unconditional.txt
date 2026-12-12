@@ -8327,3 +8327,8 @@ Location: Section 2; QR+ explicitly permits existential tautologies and weakenin
 For U1636's fixed PH hereditary authentic-sample relation with rank below D, additional finite extendibility and unary sample cap H>=ceil(4(1+D ln(M+1)))+2D permit exact canonical recovery by O(log M) rank-zero anchor predictors and ordinary majority, with polynomial charge in descriptor, H and address widths and no 2^D rank-query term; no compact relation existence or efficient uniform anchor acquisition established.
 Proof: https://github.com/j15marti/pvsnp/blob/3c2f6c7badfb2f491f74ec2ba09573920be63629/research/three_spine_agents/B3_PH_adversarial_game/2026-12-12_042854Z_shared_guarded_refutation_tree.md#3-rank-free-exact-canonical-ensemble-unconditional
 Location: Sections 3–4; scoped canonical extension of U1636 using U0210-style finite weighting.
+
+[U1641] Alias-aware sparse-support residual compiler
+For one immutable freely varying Boolean table with table-independent computed addresses, an authenticated read-degree-r Boolean residual has a nonzero evaluation iff it has one supported on at most r table addresses, yielding an exact Circuit-UNSAT compiler with r(beta+1) table bits and O(Qr(beta+1)) additional gates; all source and guard costs remain charged.
+Proof: https://github.com/j15marti/pvsnp/blob/4cba7f1a4257b3053626df47cfaaabcd496cb43f/research/closure_expansion/11_indexed_matrix_grammar/2026-12-12_0436Z_sparse_support_residual_compiler.md
+Location: Exact lemma; no unrestricted coverage claim.
