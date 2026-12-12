@@ -8110,3 +8110,20 @@ Location: Section 5
 For the fixed canonical log-star hard function's degree-r multilinear extension over prime q between s² and 2s², one fixed PH value-admission relation with unary cap h, average distinct-value ambiguity ell and true inclusion density delta yields an exact charged fixed-PH-oracle Boolean circuit of size poly(m+h+n+r log q) using O(r) genuine nonuniform anchor values whenever D=2r, max(64/delta,128D ell/delta²)<=n<=q-1 and q-1>=512D ell/delta; individual admissions need not be sound and no lists need be enumerated. Subpower h, ell and inverse delta along a common infinite subsequence suffice for the separation criterion, not established by this theorem.
 Proof: https://github.com/j15marti/pvsnp/blob/f509ca1363969799a072dc1b6996c286cf381796/research/three_spine_agents/B2_levin_mcsp/2026-12-12_022628Z_anchor_list_admission.md#3-anchor-assisted-ph-list-admission-proved-implication
 Location: Sections 2–3; extends U1592 from mostly-correct symbols to average ambiguity, using classical list packing and charged anchor advice.
+
+[U1598] Nested-face differential hardness and hybrid oracle correction
+For any ordered partition into k base coordinates and t derivative coordinates, Boolean telescoping gives CC(f)<=B(k)+6t+sum_j CC(d_j), B(k)=(k+1)2^k+k; for the fixed hard canonical source, B(k)+6t<=s/2 forces some restricted derivative to have CC>s/(2t), and sparse subpower predictors for the nested-face field differences yield exact derivative oracle circuits via U1592 while the ordinary base lookup remains unexpanded by oracle substitution.
+Proof: https://github.com/j15marti/pvsnp/blob/9b680b43ede61a1cc7eec38e4ff7198e61687fab/research/three_spine_agents/B4_compact_circuit_algebra/2026-12-12_022913Z_nested_face_differential_transfer.md#2-main-theorem-nested-face-differential-hardness-and-hybrid-correction-proved
+Location: Section 2; conditional separation only, almost half the active coordinates can be omitted from differential prediction.
+
+
+[U1599] Compact signed-path and bounded-diameter potential admission
+For one fixed PH edge relation, source-sound relative field labels and unary bounded paths from charged true anchors give exact partial symbol access on the reachable vertices; on Boolean vertices, bounded-reach transitivity and zero parity of all closed walks of length at most 2L+1 are fixed PH checks that ensure the lex-root potential satisfies all edges and has a charged fixed-PH-oracle circuit polynomial in descriptor length, r and L.
+Proof: https://github.com/j15marti/pvsnp/blob/9b680b43ede61a1cc7eec38e4ff7198e61687fab/research/three_spine_agents/B4_compact_circuit_algebra/2026-12-12_022913Z_nested_face_differential_transfer.md#3-signed-relative-field-paths-and-noncanonical-potentials-proved
+Location: Section 3; includes coordinate-resampling error/erasure score transfer; neither canonical coverage nor all-potential hardness established.
+
+
+[U1600] Full-support coordinate-difference bit inspection
+For a nontrivial change of one field coordinate with every other coordinate outside {0,1}, each truth-table bit has nonzero coefficient in the relative multilinear symbol, forcing at least (1-2epsilon)2^r expected distinct trusted bit probes under the all-tables soundness and access assumptions of U1593.
+Proof: https://github.com/j15marti/pvsnp/blob/9b680b43ede61a1cc7eec38e4ff7198e61687fab/research/three_spine_agents/B4_compact_circuit_algebra/2026-12-12_022913Z_nested_face_differential_transfer.md#4-full-support-relative-evaluation-limit-proved-scoped
+Location: Section 4; extends U1593 to relative differences, no canonical singleton lower bound.
