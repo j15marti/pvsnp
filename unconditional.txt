@@ -8399,3 +8399,9 @@ Location: Sections 2–3; scoped extension of U0341–42 and U1633; collapse ver
 For U1652's actual ordinary native co-source with supplied affine charts, exact indexed identities DA=0 and AB+ED=I authenticate chart membership; a sparse pulled-back next-dual row K=D_next A and offset together with exact local write deltas give one explicit residual of length/build time soft-O(1+N+B+X+(L+h+1)Q), with h the pulled-back row width rather than the full dual support, using shared U1634 parity-pairing certificates, including dense-cycle and full-pullback counterexamples; no compact source coverage or moment guarantee established.
 Proof: https://github.com/j15marti/pvsnp/blob/2e714d45c9c47c6154b9d17c2923b6af447f7775/research/three_spine_agents/A3_residual_algebra/2026-12-12_051010Z_dual_delta_checkpoint_residual.md#2-indexed-dual-delta-compiler-unconditional
 Location: Sections 2–4; scoped composition of U1634 and U1652, not general PIT or unrestricted SAT lower bound.
+
+
+[U1655] Sparse stage-ray effective-portfolio exclusion
+On U1632's same actual geometric selector, restricting to one designated original-scale point per fixed stage preserves eventual truth at each fixed stage, yet every fixed eventually ray-sound subcritical admission has a uniform finite stage ceiling; the same ceiling excludes each fixed member of any effective ray-sound onset-bearing portfolio with individual strict exponent gaps via U0629-style discounted union, so recurring coverage at unbounded fixed stages is impossible without requiring density or whole-stage certificates.
+Proof: https://github.com/j15marti/pvsnp/blob/e3a2bb2fe27c16a84bbe40c655346623b7e28481/research/three_spine_agents/A5_diagonal_proof_audit/2026-12-12_051117Z_sparse_stage_ray_portfolio.md
+Location: Sections 2–3; scoped corollary/refinement of U1632 and U0629, not a new general hierarchy theorem or a proof of affordable canonical admission.
