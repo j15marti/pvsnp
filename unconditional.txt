@@ -9046,3 +9046,9 @@ Location: Sections 2–3; scoped extension of U1753/U1739, classical prefix sear
 For U1757's same ordinary bounded-growth deterministic tail with time exponent c and per-tier thresholds N^s_j and above-threshold streak bounds N^h_j, one fully metered either-polarity (r+1)-block simulation has branch exponent arbitrarily close to max(max_j s_j,(c+sum_j s_j)/(r+1),max_j (h_j+sum_{i>j}s_i)/(r-j+1)); descending h order minimizes the stated max-plus recurrence, and U1711 excludes eventual sound FALSE-QBF_k admission when w and this exponent are below one for r=k-b, allowing long coarse-tier excursions without compact canonical acquisition or separation established.
 Proof: https://github.com/j15marti/pvsnp/blob/c04f54ea5b29b906e84b2cb421f04f3d5712f7e9/research/three_spine_agents/C5_contraction_proof_audit/2026-12-12_125634Z_multitier_return_gap_frontier.md#2-multitier-theorem-unconditional
 Location: Sections 2–4; scoped extension of U1757/U1742/U1711 and FLMV (11)–(13), elementary recurrence, no priority claim.
+
+
+[U1772] Affine-form implication feedback frontier
+For U1768's actual explicit read-only 3-CNF and capped ordered affine quotient, exact support-mask projection onto canonical GF(2) form nodes yields source-entailed unary/binary clauses, and charged SCC/complement reachability plus capped affine-hull feedback on actual free coordinates rejects additional mixed inconsistencies at simultaneous local exponents (1.26,.54,1.80), including a repair of a projection-only failure but not U1298's five-variable fixed point, without universal coverage or separation established.
+Proof: https://github.com/j15marti/pvsnp/blob/e6916bf1f0d045c98eb650a47a19abb605950bf2/research/three_spine_agents/C4_algebraic_self_improvement/2026-12-12_125412Z_affine_form_implication_feedback.md#2-affine-form-implication-feedback-theorem-unconditional
+Location: Sections 2–4; scoped charged composition of U1768/U1298 and classical 2-SAT, no priority claim.
