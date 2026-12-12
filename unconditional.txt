@@ -8479,3 +8479,9 @@ Location: Sections 2–4; scoped composition/refinement of U0341–42, U1583, U1
 For an authenticated finite Boolean feature dictionary of dimension m, at most m independent evaluation rows and one exact universal span check determine its entire GF(2) identity kernel; under U1641's shared-table and masked read-degree-r conditions the rows can each use at most r active addresses, without any compact dictionary or canonical coverage guarantee.
 Proof: https://github.com/j15marti/pvsnp/blob/0905f09eed29aa50104da5a340dd6228886b1efb/research/closure_expansion/11_indexed_matrix_grammar/2026-12-12_0614Z_sparse_counterexample_kernel_synthesis.md
 Location: Exact adaptive evaluation kernel; elementary linear algebra composition, no priority claim.
+
+
+[U1670] Trace-conditioned dual infeasibility replay residual
+For U1654's actual native affine checkpoint charts with authenticated static dual/pullback identities and separate paid legality and initialization checks, locally consistent accepting or endpoint-violating traces reduce exactly to infeasibility of one indexed GF(2) system of initial read equations plus the selected endpoint syndrome when applicable; one common trace-dependent but seed-column-independent dual selector with support cap r yields an explicit ordinary replay residual of charged length/build time soft-O(1+N+B+X+L+Q_P+(L+r+1)Q) without full dense chart/pullback row or seed emission, with counterexamples to column-dependent or automatically sparse multipliers and no compact source coverage or separation proved.
+Proof: https://github.com/j15marti/pvsnp/blob/12c0b27068210da66acae003a6f2d5c8162cb16e/research/three_spine_agents/A3_residual_algebra/2026-12-12_061226Z_trace_dual_infeasibility_residual.md#2-trace-dual-replay-compiler-unconditional
+Location: Sections 2–4; scoped extension of U1654 and U0341–42; no priority claim for linear dual certificates or general PIT.
