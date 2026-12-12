@@ -9116,3 +9116,9 @@ Location: Sections 2–4; scoped composition of U1702/U1763/U1779 and classical 
 For U1768's actual immutable explicit width-at-most-three CNF and genuine signed quotient, at most four source block witnesses per original affine row give an exact component-specific merge directory, supporting serial elimination in soft-O(N+sum_j(1+Z_j+a_j*m_j^2)) time and soft-O(P+V+M+max_j m_j^2+1) space with same-run product CM, replacing simultaneous summed basis space by maximum basis size plus charged incidence M; explicit dense-incidence sources delimit this restricted improvement and no universal coverage or separation is established.
 Proof: https://github.com/j15marti/pvsnp/blob/f6c55c5708232b9ba6ec484fb9f1d34a6a9c296f/research/three_spine_agents/C1_resource_contraction/2026-12-12_133748Z_witness_block_component_routing.md#2-witness-block-routing-theorem-unconditional
 Location: Sections 2–4; scoped extension of U1768/U1770, classical block indexing and elimination, no priority claim.
+
+
+[U1784] Innovation-charged affine batches
+For U1768's actual immutable explicit width-at-most-three CNF and signed quotient, next-fit batches of quadratic component bank weights and exact affine substitution charge O(m_j) per sparse row and O(m_j^2) only per rank innovation, yielding soft-O(N(1+sum_selected m_j^2/W)+sum_selected(a_j m_j+(1+r_j)m_j^2)) time and soft-O(R0+V0+W) space with r_j<=m_j and same-run product CM, doubling the sufficient component exponent from .135 to .270 at the same (1.270,.565) local profile without U1783's incidence cap; no universal coverage or separation established.
+Proof: https://github.com/j15marti/pvsnp/blob/92719d6898f4208d1e8ea14dbcf38cf67910195f/research/three_spine_agents/C2_williams_time_space/2026-12-12_134822Z_innovation_charged_affine_batches.md#2-innovation-charged-affine-batch-theorem-unconditional
+Location: Sections 2–4; scoped composition of U1768/U1783 and classical substitution/next-fit packing, no priority claim.
