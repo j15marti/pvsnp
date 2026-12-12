@@ -9058,3 +9058,9 @@ Location: Sections 2–4; scoped charged composition of U1768/U1298 and classica
 For U1582/U1758's actual fixed ordinary native clocked source, rectangular address-indexed partial tape concretizations admit exact local MAY/MUST edge characterizations separating remote frame conditions from finitely many scanned-symbol transition choices, and a charged forward selector plus MUST-verified lower graph transfers U1758 ordered acceptance implications without materializing native work tapes or choosing one label for all reads; compact canonical self-selector coverage and separation remain unproved.
 Proof: https://github.com/j15marti/pvsnp/blob/806a052344da68a473eb016e7d3533dcde607386/research/three_spine_agents/A1_canonical_source/2026-12-12_130652Z_indexed_partial_tape_may_must.md#2-indexed-partial-tape-maymust-theorem-unconditional
 Location: Sections 2–5; scoped composition of U1758/U1760/U0341–42 and classical simulation/abstraction, no priority claim.
+
+
+[U1774] Native parity tuple-capacity frontier and aggregate repair
+For U1760's actual bounded-clock ordinary NTM, a single fixed safe generate-even-parity/rewind/check source has Theta(H) binary cells at one native header; every inductive k-tuple invariant with b explicit shared ghost bits must satisfy k(b+1)>=m=Theta(H) by PPZ's isolated-solution bound, with static sharpness, whereas two exactly interpreted global/suffix XOR scalars and independently proved tape shape give a constructive polylogarithmic local certificate for the same source without materializing the trace; no canonical self-prefix coverage or separation established.
+Proof: https://github.com/j15marti/pvsnp/blob/14347c92bc51c8d98df9f05726165c867425d9c4/research/three_spine_agents/A2_authenticated_history/2026-12-12_130553Z_parity_tuple_capacity_aggregate_repair.md#2-native-tuple-capacity-theorem-unconditional
+Location: Sections 2–3; scoped extension of U1760/U0480, classical PPZ and parity identities, no priority claim.
