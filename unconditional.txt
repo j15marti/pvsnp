@@ -8893,3 +8893,9 @@ Location: Sections 2–4; scoped composition of U0465/U1582/U1681/U0341–42 and
 For U0462–63's genuine native PACD auxiliary invariant with a paid running-intersection decomposition of next-ghost factors, a shared bank of one-sided separator feasibility messages and authenticated local implications suffices for joint existential successor lifting without a new quantifier block or emitted global Skolem update, with exact symbolic message DAG size soft-O(2^w A) and U0341–42 local residual costs including all copies and source binding; no compact canonical self-prefix acquisition or separation proved.
 Proof: https://github.com/j15marti/pvsnp/blob/82ccec73739c085d827346afbd486113b806d4e6/research/three_spine_agents/A2_authenticated_history/2026-12-12_110237Z_separator_message_relational_lift.md#2-separator-message-theorem-unconditional
 Location: Sections 2–4; scoped composition of U0462–63/U0583/U0341–42 and classical tree decomposition, no priority claim for dynamic programming.
+
+
+[U1745] Sparse dual-rail gate binding and heavy-bank residual moment
+For U0341–42/U1733's actual source-bound Boolean gate obligations represented by one shared bank of sparse parameterized GF(2) feasibility systems, existential primal/dual counterexample rails yield exact block Circuit-UNSAT checks with encoded size soft-O(m+|J|+sum of distinct bank charges), and sequential heavy-star batching yields total emitted size soft-O(H+A) and fixed-gamma moment soft-O(H^gamma+A H^(gamma-1)), without canonical compact acquisition or separation established.
+Proof: https://github.com/j15marti/pvsnp/blob/d2a9ad84f3779581cb27ba12f1d30807551c1d42/research/three_spine_agents/A3_residual_algebra/2026-12-12_110325Z_sparse_dual_rail_moment.md#2-sparse-dual-rail-moment-theorem-unconditional
+Location: Sections 2–3; scoped extension of U1397/U1733/U0341–42, elementary linear duality and batching, no priority claim.
