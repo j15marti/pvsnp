@@ -8796,3 +8796,9 @@ Location: Sections 2–4; scoped composition of U1711 with classical expander am
 For U1582's actual full-input PACD suffix promise, any subcritical ordinary NTM implementing a shared-witness max-min family of local probability-gap separators forces pointwise absolute confidence error greater than 1/2-eta throughout its own fixed positive-density selector even without global soundness; a fixed Sigma2 unary-precision separator preserves ABRM's local residual moment under a separately fixed collapse exponent, with a raw-coordinate adaptive gap floor and no independent compact canonical risk acquisition or separation established.
 Proof: https://github.com/j15marti/pvsnp/blob/5682c57900fc3963b74c6ad4a41be0ae5b0b4a1b/research/three_spine_agents/A1_canonical_source/2026-12-12_100057Z_gap_bitmap_self_selector.md#2-gap-bitmap-self-selector-theorem-unconditional
 Location: Sections 2–4; scoped composition of U1582/U0341–42 and classical Lautemann threshold covers; no priority claim for gap amplification or query coupling.
+
+
+[U1728] Read-once coin recycling for quantified gap admissions
+In U1726's ordinary fixed-level quantified probability-gap interface, Nisan's unconditional space PRG with charged exact convolution hashing removes the original sublinear coin cap for read-once polynomial random streams: sublinear mutable space s and immutable prefix w suffice to force arbitrarily large false exceptions under c+(k-b)*s<k-b, with a sharper polarity-aligned one-sided variant via U1711, no unrestricted compact acquisition or separation proved.
+Proof: https://github.com/j15marti/pvsnp/blob/54fa4b68d76d0c4353f189f8ea6ee008e7aaadec/research/three_spine_agents/C5_contraction_proof_audit/2026-12-12_100827Z_read_once_coin_recycling.md#2-read-once-recycling-theorem-unconditional
+Location: Sections 2–3; scoped composition of U1726/U1711 and classical space-bounded PRG, no literature priority claim.
