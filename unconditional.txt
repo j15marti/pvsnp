@@ -8167,3 +8167,8 @@ Location: Section 3.
 For the stated fixed deterministic UNSAT machine with one common K=n^(k+o(1)) baseline description, word decoder time n^(q+o(1)) and native deviation mass n^(nu+o(1)) on every sufficiently large UNSAT formula, and one fixed complete sound co-SAT machine with genuine rejection time exponent beta, necessarily beta*max(k,q,nu+q-1)>=1; no implication from collapse to those joint guarantees is proved.
 Proof: https://github.com/j15marti/pvsnp/blob/177231ad3e2788b39d80faf73f06f404a723408d/research/three_spine_agents/C3_index_CM_transfer/2026-12-12_024717Z_baseline_delta_checkpoint_transfer.md#4-retained-cascade-exclusion-proved-under-joint-resource-promises
 Location: Section 4; extends U0425 and complements U0433.
+
+[U1609] Streamed affine-interface rescue for CHEF-1
+For the explicitly checked native 3-CNF grammar with disjoint ordered private blocks, at most three shared core bits per block, O(log n) retained private bits and n^.09 live affine frontier, exact existential affine projection and local boundary enumeration yield one equisatisfiable child of length n^(.48+o(1)) in local time n^(1.18+o(1)) and simultaneous space n^(.48+o(1)), including source scan and rejected acquisition; a complete positive binary clause graph refutes universal reordering-only grammar coverage. Scoped U1601 rescue mode, not unrestricted contraction.
+Proof: https://github.com/j15marti/pvsnp/blob/e87c55037c91280e8b628efe58574714ac29ef00/research/three_spine_agents/C4_algebraic_self_improvement/2026-12-12_025005Z_streamed_affine_interface_rescue.md
+Location: Sections 1–3; source authentication and existential semantics, distinct from U0065 parity elimination.
