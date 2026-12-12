@@ -8961,3 +8961,9 @@ Location: Sections 2–4; scoped extension of U1740/U1725/U0426, elementary dyna
 For U1741's genuine read-only explicit 3-CNF, two-pass capped opposite-parity pattern banks recover all actual entailed affine rows in qualifying incident classes, and independent seed searches with incremental GF(2) bases reject small inconsistent affine components even inside unbounded raw components and raw incident degrees when the rare-anchor cap holds, at simultaneous local exponents (1.277,.544,1.821), without universal coverage or separation established.
 Proof: https://github.com/j15marti/pvsnp/blob/1c7b789a1ffa8f101bef7689bd8f4c00c6950ffd/research/three_spine_agents/C4_algebraic_self_improvement/2026-12-12_115400Z_rare_anchor_affine_component_frontier.md#2-rare-anchor-acquisition-theorem-unconditional
 Location: Sections 2–4; scoped extension of U1741/U1710/U1605, no priority claim.
+
+
+[U1757] Low-state return-gap checkpoint frontier
+For U1742's ordinary bounded-growth live-state tail with time exponent c, baseline occupancy N^s and longest consecutive above-baseline excursion exponent h, exact low-state checkpoint lists and a metered complete endpoint universe give either-polarity r+1-block simulation at any exponent eta>max(s,h,(c+r*s)/(r+1)) independent of cumulative excess and excursion count; U1711 then excludes eventual sound FALSE-QBF_k admission when w,s,h<1 and c+(k-b)s<k-b+1, without canonical acquisition or separation established.
+Proof: https://github.com/j15marti/pvsnp/blob/cd0a2fc59f67957ba7917a501823b1376ef1246b/research/three_spine_agents/C5_contraction_proof_audit/2026-12-12_115547Z_low_state_return_gap_frontier.md#2-low-state-return-gap-theorem-unconditional
+Location: Sections 2–4; scoped extension of U1742/U1711 and FLMV (11)-(13), elementary checkpoint placement, no priority claim.
