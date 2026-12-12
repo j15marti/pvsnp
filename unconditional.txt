@@ -9378,3 +9378,9 @@ Location: Sections 2–5; scoped composition of U1814/U1787/U1605 and classical 
 For U1829/U1814's actual authenticated mixed bank and running-intersection bag tree, at most (k+1)^2 ordinary one-sided SAT queries acquire an affine upper hull on k separator bits (exact for exact replies) even with fictitious positive samples, and intersecting the width-two hull preserves the charged soft-O(D^2) child volume and heterogeneous q-moment at D<=n^(.54+o(1)), repairing opposite-parity separators while OR-type interfaces refute general exactness; universal source acquisition and separation remain unproved.
 Proof: https://github.com/j15marti/pvsnp/blob/ddd7d0c60b41975587cb802448a2d5f79d9cbc47/research/three_spine_agents/C2_williams_time_space/2026-12-12_164515Z_affine_bijunctive_adhesion_moment.md#2-affine-bijunctive-adhesion-theorem-unconditional
 Location: Sections 2–5; scoped composition of U1829/U1814/U1605 and classical symbolic abstraction, no priority claim.
+
+
+[U1831] Persistent signed-forest relay
+For a fixed genuine bounded-word signed union-by-rank and path-halving native binary-XOR phase, one final potential bank and rank-charged historical parent/rank records give soft-O(V+1) physical advice bits and polylog(n) full state point access (including bounded local micro-replay), J=0 and B=soft-O(L+1) for U1740, with paid soft-O(e+V+X+1) deterministic acquisition, direct PURC floor transfer on covered small-vertex descendants only, and canonical all-input acquisition and separation unproved.
+Proof: https://github.com/j15marti/pvsnp/blob/3ed311c22bbfa06b30fdfdee1913bdcdf2afd6df/research/three_spine_agents/C3_index_CM_transfer/2026-12-12_165326Z_persistent_signed_forest_relay.md#2-persistent-signed-forest-theorem-unconditional
+Location: Sections 2–4; scoped U1816/U1740/U1724 composition and classical persistence, weighted union-find; no priority claim.
