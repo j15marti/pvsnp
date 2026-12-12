@@ -8995,3 +8995,9 @@ Location: Sections 2–4; scoped algebraic extension of U1758/U1681/U0341–42, 
 For U1582/U1747's actual ordinary native selector, an explicit sparse rank-r linear quotient of q acceptance bits maps one fixed prefix-ones chain onto a degree-k Reed–Muller information set exactly when sum_{j<=min(k,r)} binom(r,j)<=q+1 (necessary even for nonlinear decoding), so every authenticated nonconstant degree-k quotient fact has a direct chain activation and subcritical ordinary admission excludes all such affordable facts on its own eventual co-positive selector; actual canonical acquisition and separation remain unproved.
 Proof: https://github.com/j15marti/pvsnp/blob/db2d218d52de7a8bd12364921e05e0c78dd939b3/research/three_spine_agents/A5_diagonal_proof_audit/2026-12-12_121552Z_low_degree_information_set_chain.md#2-information-set-chain-theorem-unconditional
 Location: Sections 2–3; scoped composition of U1582/U1747/U0341–42 and classical information-set interpolation; no priority claim.
+
+
+[U1763] All symmetric rank-two parity admission
+For U1748/U1702's unchanged canonical incidence-chart interface, every explicit symmetric GF(2) determinant pencil with rank-at-most-two symmetric directions, including tied nonalternating rank-two updates, has Boolean-cube XOR given by one ordinary bordered determinant with one or two added rows per nonzero direction, via inverse-permutation cancellation and Schur complements; a fixed symmetric three-row border cannot handle the rank-three identity direction uniformly on diagonal bases, and canonical compact acquisition and separation remain unproved.
+Proof: https://github.com/j15marti/pvsnp/blob/72fc9ff2ec8c5a82c8a2ac18579ac1929c04fa0a/research/three_spine_agents/B1_canonical_hard_function/2026-12-12_122233Z_all_symmetric_rank_two_parity.md#2-all-symmetric-rank-two-parity-theorem-unconditional
+Location: Sections 2–4; scoped extension of U1748/U1732/U1702/U1673, elementary determinant identities, no priority claim.
