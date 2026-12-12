@@ -8152,3 +8152,18 @@ Location: Section 4; extends U0539 and U0540, no uniform construction or separat
 For every exact ordinary SAT decider A with a fixed true joint polynomial cap p and every sound uniform partial monotone upper-envelope controller with local time exponent 1.284, local space and maximum child length exponent .545 and total child length exponent 1.128, the charged cutoff hybrid returning SAT on local failures misses arbitrarily large UNSAT roots, since its simultaneous time and space bounds (1.286,.545) are strictly excluded by the displayed exact Buss-Williams four-leaf ABE certificate at (1.29,.55); only a recursively covered zero-certificate frontier, not full local equivalence or rescue of all children, would be required for contradiction.
 Proof: https://github.com/j15marti/pvsnp/blob/adbca97440d4ed1409123576c091e7caabe2b820/research/three_spine_agents/C2_williams_time_space/2026-12-12_024747Z_monotone_exception_frontier_ABE.md#3-monotone-upper-envelope-hybrid-theorem-proved-scoped-extension-of-u1601
 Location: Sections 2–4; scoped extension of U1601 and U1385, no general SAT lower bound or achieved contractor.
+
+[U1606] Baseline-delta exact checkpoint admission
+For a fixed deterministic bounded-word machine with one charged K-bit time-dependent baseline index of per-word decoder clock Q and native deviation mass D=sum_t(1+d_t), shifted sparse exception checkpoints give an exact shared certificate of soft-O(1+K+D/L) bits and local violation time soft-O(actual input length+K+D/L+(L+1)Q), with all native boundary cells checked by point challenges; no cheap index acquisition follows.
+Proof: https://github.com/j15marti/pvsnp/blob/177231ad3e2788b39d80faf73f06f404a723408d/research/three_spine_agents/C3_index_CM_transfer/2026-12-12_024717Z_baseline_delta_checkpoint_transfer.md#2-exact-baseline-delta-checkpoint-theorem-proved
+Location: Section 2; extends U0424 and U0423.
+
+[U1607] Same-machine baseline reconciliation ledger
+For one uniformly acquired baseline with exact duplicate-free change enumeration, explicit native local transition replay using a compact deviation dictionary has simultaneously T'=soft-O(P_build+sum c_t), S'=soft-O(max(S_build,max h_t)), CM'=soft-O(CM_build+sum c_t h_t) in the stated live-space convention, with c_t and h_t including baseline queries, resident index, iterator, and intermediate deviations; no universal source-specific baseline is established.
+Proof: https://github.com/j15marti/pvsnp/blob/177231ad3e2788b39d80faf73f06f404a723408d/research/three_spine_agents/C3_index_CM_transfer/2026-12-12_024717Z_baseline_delta_checkpoint_transfer.md#3-same-machine-deterministic-delta-simulation-proved-stronger-acquisition-contract
+Location: Section 3.
+
+[U1608] Baseline-delta retained-cascade exclusion
+For the stated fixed deterministic UNSAT machine with one common K=n^(k+o(1)) baseline description, word decoder time n^(q+o(1)) and native deviation mass n^(nu+o(1)) on every sufficiently large UNSAT formula, and one fixed complete sound co-SAT machine with genuine rejection time exponent beta, necessarily beta*max(k,q,nu+q-1)>=1; no implication from collapse to those joint guarantees is proved.
+Proof: https://github.com/j15marti/pvsnp/blob/177231ad3e2788b39d80faf73f06f404a723408d/research/three_spine_agents/C3_index_CM_transfer/2026-12-12_024717Z_baseline_delta_checkpoint_transfer.md#4-retained-cascade-exclusion-proved-under-joint-resource-promises
+Location: Section 4; extends U0425 and complements U0433.
