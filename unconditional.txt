@@ -9052,3 +9052,9 @@ Location: Sections 2–4; scoped extension of U1757/U1742/U1711 and FLMV (11)–
 For U1768's actual explicit read-only 3-CNF and capped ordered affine quotient, exact support-mask projection onto canonical GF(2) form nodes yields source-entailed unary/binary clauses, and charged SCC/complement reachability plus capped affine-hull feedback on actual free coordinates rejects additional mixed inconsistencies at simultaneous local exponents (1.26,.54,1.80), including a repair of a projection-only failure but not U1298's five-variable fixed point, without universal coverage or separation established.
 Proof: https://github.com/j15marti/pvsnp/blob/e6916bf1f0d045c98eb650a47a19abb605950bf2/research/three_spine_agents/C4_algebraic_self_improvement/2026-12-12_125412Z_affine_form_implication_feedback.md#2-affine-form-implication-feedback-theorem-unconditional
 Location: Sections 2–4; scoped charged composition of U1768/U1298 and classical 2-SAT, no priority claim.
+
+
+[U1773] Indexed partial-tape may/must cut frontier
+For U1582/U1758's actual fixed ordinary native clocked source, rectangular address-indexed partial tape concretizations admit exact local MAY/MUST edge characterizations separating remote frame conditions from finitely many scanned-symbol transition choices, and a charged forward selector plus MUST-verified lower graph transfers U1758 ordered acceptance implications without materializing native work tapes or choosing one label for all reads; compact canonical self-selector coverage and separation remain unproved.
+Proof: https://github.com/j15marti/pvsnp/blob/806a052344da68a473eb016e7d3533dcde607386/research/three_spine_agents/A1_canonical_source/2026-12-12_130652Z_indexed_partial_tape_may_must.md#2-indexed-partial-tape-maymust-theorem-unconditional
+Location: Sections 2–5; scoped composition of U1758/U1760/U0341–42 and classical simulation/abstraction, no priority claim.
