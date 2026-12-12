@@ -8105,3 +8105,8 @@ Location: Section 4
 For the same locally decodable canonical circuit ordering, lower-count and first-differing-record prefix splices cover every earlier legal circuit and only earlier circuits, eliminating the explicit comparison-mode requirement while preserving exact local game soundness and unrestricted completeness; no subpower strategy size or access bound follows.
 Proof: https://github.com/j15marti/pvsnp/blob/3071c687606c47bdacaa527cb7b0ac629fa7950e/research/three_spine_agents/B3_PH_adversarial_game/2026-12-12_022347Z_prefix_forced_compact_judge.md
 Location: Section 5
+
+[U1597] Anchor-assisted ambiguous PH semantic admission
+For the fixed canonical log-star hard function's degree-r multilinear extension over prime q between s² and 2s², one fixed PH value-admission relation with unary cap h, average distinct-value ambiguity ell and true inclusion density delta yields an exact charged fixed-PH-oracle Boolean circuit of size poly(m+h+n+r log q) using O(r) genuine nonuniform anchor values whenever D=2r, max(64/delta,128D ell/delta²)<=n<=q-1 and q-1>=512D ell/delta; individual admissions need not be sound and no lists need be enumerated. Subpower h, ell and inverse delta along a common infinite subsequence suffice for the separation criterion, not established by this theorem.
+Proof: https://github.com/j15marti/pvsnp/blob/f509ca1363969799a072dc1b6996c286cf381796/research/three_spine_agents/B2_levin_mcsp/2026-12-12_022628Z_anchor_list_admission.md#3-anchor-assisted-ph-list-admission-proved-implication
+Location: Sections 2–3; extends U1592 from mostly-correct symbols to average ambiguity, using classical list packing and charged anchor advice.
