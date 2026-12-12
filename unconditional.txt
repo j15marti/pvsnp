@@ -8127,3 +8127,8 @@ Location: Section 3; includes coordinate-resampling error/erasure score transfer
 For a nontrivial change of one field coordinate with every other coordinate outside {0,1}, each truth-table bit has nonzero coefficient in the relative multilinear symbol, forcing at least (1-2epsilon)2^r expected distinct trusted bit probes under the all-tables soundness and access assumptions of U1593.
 Proof: https://github.com/j15marti/pvsnp/blob/9b680b43ede61a1cc7eec38e4ff7198e61687fab/research/three_spine_agents/B4_compact_circuit_algebra/2026-12-12_022913Z_nested_face_differential_transfer.md#4-full-support-relative-evaluation-limit-proved-scoped
 Location: Section 4; extends U1593 to relative differences, no canonical singleton lower bound.
+
+[U1601] Clocked hybrid exception frontier (CHEF-1)
+For any exact ordinary SAT decider A and sound uniform partial controller W (possibly root-dependent), the stated capped depth-first hybrid trial with q=1.201, r=1.2001, v=1.1001, h=.5001 must fail on arbitrarily large root lengths at a local A timeout followed by W contract failure, above log-log root cutoff unconditionally and above floor(N^(1/(1000p))) when A has a fixed joint polynomial exponent p; this follows from the charged U1385-style moment ledger and FLMV's positive-space exclusion, not from unrestricted SAT time hardness.
+Proof: https://github.com/j15marti/pvsnp/blob/49d75d243a9f1e50200da25631873299f4c3eaa0/research/three_spine_agents/C1_resource_contraction/2026-12-12_023631Z_clocked_hybrid_exception_frontier.md
+Location: Sections 1-2; scoped extension of U1385, not a new general recurrence principle.
