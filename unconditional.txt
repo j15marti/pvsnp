@@ -8070,3 +8070,13 @@ Location: Section 4.
 For the specified fixed decoded ordinary program within U1582's universal prefix, a shared binary linear class label and fresh implicitly indexed elementary matrix choices give exactly half co-source acceptance on its selector block; O(log H) repeated productions have O(log N)-gate exact projection accessors and soft-O(N^3) local residual length, with no final self-suffix coverage claim.
 Proof: https://github.com/j15marti/pvsnp/blob/18780efd9a4d73558e51c29a72daecca08f77ae5/research/three_spine_agents/A3_residual_algebra/2026-12-12_020847Z_indexed_projector_residual_decomposition.md#5-actual-suffix-promise-family-with-implicit-alternatives-proved-scoped-example
 Location: Section 5.
+
+[U1590] NLS-1 nested length-cluster selector diagonal
+In the stated ordinary PACD/SSUP model one fixed outer source with one fixed tail interpreter and one designated input x_N per original length has, for every eventually sound fixed admission and strict subcritical exponent, at least 2^(g(m)-k) accepted representatives without timely accepting branches in every sufficiently large cluster N=2^(m-1)+j, 0<=j<2^g(m), for unbounded g(m)<=m-1 and constant k; clocked two-sided admissions have the same lower error fraction.
+Proof: https://github.com/j15marti/pvsnp/blob/94f02141125ca16560fe23a67bfb5cd903ea183c/research/three_spine_agents/A5_diagonal_proof_audit/2026-12-12_021156Z_nested_length_selector_and_compact_cone.md#3-sparse-nested-length-cluster-diagonal-proved
+Location: Section 3, Theorem 1; extends U0103 and U1582, with a different coverage domain.
+
+[U1591] Fixed-selector compact coNE completeness
+For the stated fixed two-interpreter source and every fixed d>=3, the exact co-source membership language of one representative x_N on arbitrary binary N is coNE-complete under deterministic polynomial-time many-one reductions of linear output length, with dilation at most a n+O(log(n+2)) for a>=1 and a(d-1)>c for complement-machine exponent c; the same language is outside NTIME(2^((d-1-epsilon)m)) for every fixed positive epsilon with nonnegative exponent.
+Proof: https://github.com/j15marti/pvsnp/blob/94f02141125ca16560fe23a67bfb5cd903ea183c/research/three_spine_agents/A5_diagonal_proof_audit/2026-12-12_021156Z_nested_length_selector_and_compact_cone.md#4-fixed-selector-compact-cone-completeness-proved
+Location: Section 4; compact length scale only, extends U0029 and U0103; no P versus NP separation.
