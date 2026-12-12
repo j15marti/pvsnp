@@ -1,5 +1,14 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+### Bidirectional time-space squeeze with retained semantic rank (BTSR-1), December 11, 2026 (Pacific Time)
+
+[Research note and proof audit](research/closure_expansion/20_formal_closure_synthesis/2026-12-11_bidirectional_time_space_squeeze.md) · U1580–U1581.
+
+**Proved scoped results:** indexed GF(2) constraints retain effective semantic rank rho=rank[U V]-rank(V); simultaneous counting constructs a canonical source with superpolynomial circuit complexity and a rank cap for compatible small ordinary generators. A fixed padded universal checkpoint auditor with simultaneous time/space exponents c,e induces a rank-one squeeze matrix with spectral radius (c+e)/2. In the stated virtual-input model c+e<2 contradicts the deterministic time hierarchy, independently of PH collapse. Williams and Shalunov space reductions do not guarantee retention of the original time bound.
+
+**Closure status:** a source-specific repeatable bidirectional contraction using one fixed PH oracle, shrinking fully charged size while retaining authenticated rank, would imply NP is not contained in P/poly. Its existence and transfer to PACD/ABRM remain unproved. No P versus NP separation is claimed.
+
+
 ### Affine coordinate bounds and exact source clocks, December 11, 2026 (Pacific Time)
 
 [Complete proof and scope audit](research/closure_expansion/20_formal_closure_synthesis/2026-12-11_affine_order_and_exact_source_clocks.md) · [12-page PDF](https://chatgpt.com/library?file_id=libfile_faad7d1915088191badd4ba7e05ff2d1&account_id=personal) · [LaTeX and complete audit package](https://chatgpt.com/library?file_id=libfile_3321c121b3b0819191e40c6658d9d02d&account_id=personal) · U1564, U1565, U1566; encoding-specific proof added to U0029.
