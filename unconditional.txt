@@ -8090,3 +8090,18 @@ Location: Section 2; project-specific application of classical local correction,
 For any Boolean truth table of length M=2^r and field address in (F_q minus {0,1})^r, every single-bit flip changes the multilinear extension symbol, forcing at least (1-2epsilon)M expected distinct trusted individual bit probes in bounded-error evaluation or interactive verification sound on all tables with no correlated trusted advice; this does not exclude source-specific structural verifiers of a singleton canonical table.
 Proof: https://github.com/j15marti/pvsnp/blob/60fe5907cbec7e2dde699d9edbbc541e1b8921d0/research/three_spine_agents/B1_canonical_hard_function/2026-12-12_022039Z_sparse_algebraic_symbol_coverage.md#4-counterexamples-failed-routes-and-a-scoped-unconditional-lower-bound
 Location: Section 4, item 3; extends the coupling technique of U1064 to a different semantic task.
+
+[U1594] Lazy universal-opponent indexed strategy checker
+For the stated fixed local exists-Z forall-W exists-Y forall-j game, a shared deterministic capped indexed program pair with read-only access to the same W is exactly checked by one fixed Sigma2^P language on the compact input and unary cap, via consistent adaptive reply transcripts, without enumerating the long universal string; witness existence is not implied.
+Proof: https://github.com/j15marti/pvsnp/blob/3071c687606c47bdacaa527cb7b0ac629fa7950e/research/three_spine_agents/B3_PH_adversarial_game/2026-12-12_022347Z_prefix_forced_compact_judge.md
+Location: Sections 2–3
+
+[U1595] Canonical minimality mode bit probe floor
+For the stated gate-count-first lexicographic canonical minimum hard circuit with least legal constant-zero record, any deterministic explicit-opponent bit-access strategy that chooses comparison versus easy-equivalence mode before the final local challenge must probe at least one bit of each of G>s gate records on E=C; zero-record replacement tests alone admit noncanonical minimum hard circuits at G=s+1.
+Proof: https://github.com/j15marti/pvsnp/blob/3071c687606c47bdacaa527cb7b0ac629fa7950e/research/three_spine_agents/B3_PH_adversarial_game/2026-12-12_022347Z_prefix_forced_compact_judge.md
+Location: Section 4
+
+[U1596] Prefix-forced canonical minimality adversary
+For the same locally decodable canonical circuit ordering, lower-count and first-differing-record prefix splices cover every earlier legal circuit and only earlier circuits, eliminating the explicit comparison-mode requirement while preserving exact local game soundness and unrestricted completeness; no subpower strategy size or access bound follows.
+Proof: https://github.com/j15marti/pvsnp/blob/3071c687606c47bdacaa527cb7b0ac629fa7950e/research/three_spine_agents/B3_PH_adversarial_game/2026-12-12_022347Z_prefix_forced_compact_judge.md
+Location: Section 5
