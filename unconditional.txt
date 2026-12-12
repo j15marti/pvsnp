@@ -8132,3 +8132,18 @@ Location: Section 4; extends U1593 to relative differences, no canonical singlet
 For any exact ordinary SAT decider A and sound uniform partial controller W (possibly root-dependent), the stated capped depth-first hybrid trial with q=1.201, r=1.2001, v=1.1001, h=.5001 must fail on arbitrarily large root lengths at a local A timeout followed by W contract failure, above log-log root cutoff unconditionally and above floor(N^(1/(1000p))) when A has a fixed joint polynomial exponent p; this follows from the charged U1385-style moment ledger and FLMV's positive-space exclusion, not from unrestricted SAT time hardness.
 Proof: https://github.com/j15marti/pvsnp/blob/49d75d243a9f1e50200da25631873299f4c3eaa0/research/three_spine_agents/C1_resource_contraction/2026-12-12_023631Z_clocked_hybrid_exception_frontier.md
 Location: Sections 1-2; scoped extension of U1385, not a new general recurrence principle.
+
+[U1602] Explicit-opponent hardness response probe floor
+In U1594 and U1596's deterministic reset-per-bit raw-opponent game, legal s-gate constant OR chains with single-record mutations force at least s record probes for the required final evaluation bit, and at least s/r per-bit cap for a shared r-bit disagreement assignment even without evaluation tables; this rules out subpower indexed strategies for that exact interface, not arbitrary PH verifiers.
+Proof: https://github.com/j15marti/pvsnp/blob/0b2de29f57620d17ab1665bcf3b89e7d9bc78703/research/three_spine_agents/B5_circuit_proof_audit/2026-12-12_023719Z_hardness_response_floor_and_weighted_patch.md#2-hardness-response-floor-survives-prefix-forcing-proved
+Location: Section 2; randomized joint-response coupling also gives expected distinct-record floor (1-2epsilon)s.
+
+[U1603] Three-block sparse correction and semantic opponent count
+For any r-bit Boolean predictor with e incorrect points, shared three-block equality dictionaries patch its output using at most 3e+O(r+2^(r/3)) additional ordinary gates; at the canonical active scale 2^r=Theta(s^2), the overhead is o(s), and weight-floor(s/4) easy functions force Omega(s log s) worst-case description bits for any deterministic semantic decoder covering every size-s competitor.
+Proof: https://github.com/j15marti/pvsnp/blob/0b2de29f57620d17ab1665bcf3b89e7d9bc78703/research/three_spine_agents/B5_circuit_proof_audit/2026-12-12_023719Z_hardness_response_floor_and_weighted_patch.md#3-sparse-patch-circuit-and-semantic-adversary-count-proved
+Location: Section 3; gate-count correction, with explicit description and nonuniform acquisition qualifications; sharpens U0540.
+
+[U1604] Weighted oracle substitution with sparse canonical correction
+For one fixed A with ordinary size bound b(l), an approximate A-oracle circuit with a ordinary gates, query arities l_i and e active-cube errors gives CC(f_m)<=a+sum_i b(l_i)+3e+O(s^(2/3)+log s); under the marked collapse, o(s) charged nonoracle overhead and every fixed query-length moment o(s), with e<=(1/3-epsilon)s on a common infinite subsequence, suffice for separation, but attainment is unproved.
+Proof: https://github.com/j15marti/pvsnp/blob/0b2de29f57620d17ab1665bcf3b89e7d9bc78703/research/three_spine_agents/B5_circuit_proof_audit/2026-12-12_023719Z_hardness_response_floor_and_weighted_patch.md#4-weighted-oracle-substitution-plus-sparse-correction-proved-implication-new-relaxed-target
+Location: Section 4; extends U0539 and U0540, no uniform construction or separation claimed.
