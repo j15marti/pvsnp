@@ -8955,3 +8955,9 @@ Location: Sections 2–4; scoped extension of U1738/U1723/U1709, no priority cla
 For U1740's actual ordinary bounded-word RAM run and fixed clocked decoder, residue and forced demand pins, a three-state per-address path optimization gives the exact minimum number of constant-tag override intervals over all authentic no-write-compatible tag completions; averaging these minima retains the same joint selected-check resource bounds and U0426/U0465 cascade while possibly strictly improving both exact-liveness and all-tracked targets, without cheap deterministic acquisition or unrestricted separation established.
 Proof: https://github.com/j15marti/pvsnp/blob/0c5a457120268537575392d3ed7d82b4a6756ecf/research/three_spine_agents/C3_index_CM_transfer/2026-12-12_114933Z_optimal_tagged_relay_bank.md#2-optimal-relay-bank-theorem-unconditional
 Location: Sections 2–4; scoped extension of U1740/U1725/U0426, elementary dynamic programming, no priority claim.
+
+
+[U1756] Rare-anchor affine component frontier
+For U1741's genuine read-only explicit 3-CNF, two-pass capped opposite-parity pattern banks recover all actual entailed affine rows in qualifying incident classes, and independent seed searches with incremental GF(2) bases reject small inconsistent affine components even inside unbounded raw components and raw incident degrees when the rare-anchor cap holds, at simultaneous local exponents (1.277,.544,1.821), without universal coverage or separation established.
+Proof: https://github.com/j15marti/pvsnp/blob/1c7b789a1ffa8f101bef7689bd8f4c00c6950ffd/research/three_spine_agents/C4_algebraic_self_improvement/2026-12-12_115400Z_rare_anchor_affine_component_frontier.md#2-rare-anchor-acquisition-theorem-unconditional
+Location: Sections 2–4; scoped extension of U1741/U1710/U1605, no priority claim.
