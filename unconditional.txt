@@ -9701,3 +9701,13 @@ Location: Section 2; scoped source normalization, no priority claim.
 For U1887's genuine factored falsifier and a checked affine partition of its common universal cube, one jointly witnessed row per chart per factor and thresholded Walsh XOR convolution on w=sum_j(dim_j+1) bits exactly detect simultaneous empty chartwise affine-hull intersections for the same outer choices, hence solve affine-or-empty chart profiles with soft-O(2^(w+c)(M+P+mJ)+V) local work and soft-O(2^w+J+P+log M) live bits plus charged acquisition scratch; punctured-cube profiles force w=2^b in this specific interface even under adaptive partition selection, without a general computational lower bound or separation.
 Proof: https://github.com/j15marti/pvsnp/blob/45a4f603b3935d54f61ca0ee9057ec088f85c49f/research/three_spine_agents/A1_cas_microscopic_decomposition/2026-12-12_230504Z_consistency_tags_chart_moment.md#3-joint-affine-chart-convolution-theorem-unconditional
 Location: Sections 3–4; extension of U1887 with classical affine duality and Walsh convolution, no priority claim.
+
+[U1891] Reusable constant-counterexample bank gap on false CAS sources
+For each fixed B>=1, a length-regular quasi-linear bit-local transformation of arbitrary QBF2 to a false two-block CAS source with a supplied trivial winning fallback produces minimum constant counterexample bank size 1 on YES and >B on NO, so exact or gap-B bank optimization is Sigma2-hard even on this promise and inherits the matched ordinary t+s<2 exclusion by U1886, not an unrestricted policy or SAT lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/e25d77dca48640f2ff939d345f1afb5f8bf418ce/research/three_spine_agents/A3_cas_reusable_certificates/2026-12-12_231209Z_reusable_counterexample_bank_gap.md#2-reusable-constant-bank-gap-theorem-unconditional
+Location: Section 2; scoped reduction using U1885/86, no priority claim.
+
+[U1892] Affine counterexample policy cover exponent
+The explicit width-three CNF relation y_i=x_i z_i has a unique m-AND defeating policy, yet arbitrary piecewise-affine policy banks need at least (4/3)^m pieces even with free branch selection and admit O(m(4/3)^m) pieces by finite probabilistic covering, while constant banks require 2^m; this is an exact representation exponent, not an unrestricted resource lower bound or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/e25d77dca48640f2ff939d345f1afb5f8bf418ce/research/three_spine_agents/A3_cas_reusable_certificates/2026-12-12_231209Z_reusable_counterexample_bank_gap.md#3-affine-policy-cover-theorem-unconditional-restricted-representation
+Location: Section 3; classical Walsh orthogonality and covering, no priority claim.
