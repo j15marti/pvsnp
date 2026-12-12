@@ -8030,3 +8030,8 @@ Location: Lemmas 1–2 and Corollary 3; expanded-scale PH-oracle time only, not 
 For the fixed universally reusable padded deterministic checkpoint auditor with sequential virtual padding and simultaneous ordinary time and work-space exponents c,e, the rank-one exponent envelope has spectral radius (c+e)/2 and c+e<2 would contradict the deterministic time hierarchy; this excludes universal contraction only, not a source-specific compiler.
 Proof: https://github.com/j15marti/pvsnp/blob/eb679804617a2e4ad5b66e96c20b85a46184b81a/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_bidirectional_time_space_squeeze.md#5-squeeze-matrix-and-universal-restriction
 Location: Sections 4–5, Theorem 4; no complexity-class collapse premise.
+
+[U1582] Suffix-selected universal promise diagonal
+One fixed ordinary native PACD prefix independent of d and the final admission decodes a reversed machine code from the full input suffix; on any promise with an arbitrary fixed left body and b(N) unbounded free tail bits, every fixed promise-sound admission misses a fraction at least 2^(-|p_A|) of external inputs at every sufficiently large length under any fixed subcritical accepting-time budget, and every subcritical clocked admission incurs at least that much total two-sided error; only the actual native complementary source is concerned.
+Proof: https://github.com/j15marti/pvsnp/blob/ce49e0f06d10a40f46175c817bcacf39f60a2942/research/three_spine_agents/A1_canonical_source/2026-12-12_015705Z_suffix_selected_universal_promise.md#2-fixed-universal-source-inside-the-unmodified-pacd-language-proved
+Location: Section 2, Theorem 1 and Corollary 1.
