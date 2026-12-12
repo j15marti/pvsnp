@@ -8020,3 +8020,13 @@ Location: Section 4 and companion pointwise_reflection.md; pointwise conclusion-
 For the stated finite-field degree-bounded all-challenge sum-check interface every valid deterministic strategy equals the honest partial sums, and the zero-sum signed CNF family (1-2b)C(z) yields exact #SAT via first-message residues and CRT in b-first order but admits a polynomial-size explicit strategy in z-first order; no unrestricted strategy or algorithm lower bound follows.
 Proof: https://github.com/j15marti/pvsnp/blob/5d864ca20d337e90ae408f161047f72e7ba05fc7/research/bitmap_closure_agents/09_adversarial_audit/2026-12-11_2243Z_exact_sumcheck_strategy_reflection.md
 Location: Exact strategy uniqueness and signed counting trap
+
+[U1580] BTSR-1 relational counting and effective semantic rank
+For the stated indexed GF(2) source-constraint generator, compatibility leaves exactly 2^(N-rho) truth tables with rho=rank[U V]-rank(V), and a canonical source selected by simultaneous counting excludes compatible size-t ordinary generators with rank above O((t+1)log(t+r+2)), giving CC(D4 at length m)>m^log*m at all sufficiently large lengths.
+Proof: https://github.com/j15marti/pvsnp/blob/eb679804617a2e4ad5b66e96c20b85a46184b81a/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_bidirectional_time_space_squeeze.md#2-canonical-relational-hard-source
+Location: Lemmas 1–2 and Corollary 3; expanded-scale PH-oracle time only, not compact PH membership.
+
+[U1581] BTSR-1 universal checkpoint auditor spectral restriction
+For the fixed universally reusable padded deterministic checkpoint auditor with sequential virtual padding and simultaneous ordinary time and work-space exponents c,e, the rank-one exponent envelope has spectral radius (c+e)/2 and c+e<2 would contradict the deterministic time hierarchy; this excludes universal contraction only, not a source-specific compiler.
+Proof: https://github.com/j15marti/pvsnp/blob/eb679804617a2e4ad5b66e96c20b85a46184b81a/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_bidirectional_time_space_squeeze.md#5-squeeze-matrix-and-universal-restriction
+Location: Sections 4–5, Theorem 4; no complexity-class collapse premise.
