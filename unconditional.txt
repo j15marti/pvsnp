@@ -8055,3 +8055,18 @@ Location: Theorem 1
 For fixed gamma>=1 and positive declared row weights, the minimum partition proxy sum_B(S+sum_{i in B}p_i)^gamma lies between W/3 and 2^(gamma+1)W, where W=S^gamma+S^(gamma-1)sum p_i+sum_{p_i>S}p_i^gamma, with a next-fit construction attaining the upper bound; this is an accounting-proxy theorem, not a lower bound on actual computation or other representations.
 Proof: https://github.com/j15marti/pvsnp/blob/f9e36347f35c9ca8f25fc39607d62b8e1a971971/research/three_spine_agents/A4_charged_admission/2026-12-12_021200Z_sparse_selector_residual_moment.md#3-near-optimal-variable-weight-batching-unconditional-accounting-theorem
 Location: Theorem 2
+
+[U1587] Indexed linear-map upper-span closure with implicit alternatives
+For an authenticated acyclic GF(2) transfer grammar with actual shared boundary slot maps and implicitly indexed private leaf choices, a single family of Boolean entry-accessors for linear maps certifies universal rejection by local fixed-point inclusions and root image annihilation, without inverse, rank, idempotence or key-table tests; exact spans give semantic completeness without a size cap, and explicit local concat residual length is soft-O(h+k^2(a_A+a_B+a_C+1)+k^3).
+Proof: https://github.com/j15marti/pvsnp/blob/18780efd9a4d73558e51c29a72daecca08f77ae5/research/three_spine_agents/A3_residual_algebra/2026-12-12_020847Z_indexed_projector_residual_decomposition.md#2-indexed-linear-map-closure-theorem-proved
+Location: Sections 2–3; charged compilation, no canonical coverage.
+
+[U1588] Scalar indexed-map certificate and separator equivalence
+For the specified two-leaf scalar grammar with shared key and independent private variables, passing indexed-map rejection certificates are exactly constrained by Boolean separators of the disjoint leaf projections, with minimum certificate gate size between minimum separator gate size and twice that size plus constant overhead, apart from encoding and port costs; this is a transfer of the existing interpolation characterization into the indexed-map format, not a general circuit lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/18780efd9a4d73558e51c29a72daecca08f77ae5/research/three_spine_agents/A3_residual_algebra/2026-12-12_020847Z_indexed_projector_residual_decomposition.md#4-exact-scalar-separator-characterization-proved
+Location: Section 4.
+
+[U1589] Implicit elementary-transfer suffix cylinder
+For the specified fixed decoded ordinary program within U1582's universal prefix, a shared binary linear class label and fresh implicitly indexed elementary matrix choices give exactly half co-source acceptance on its selector block; O(log H) repeated productions have O(log N)-gate exact projection accessors and soft-O(N^3) local residual length, with no final self-suffix coverage claim.
+Proof: https://github.com/j15marti/pvsnp/blob/18780efd9a4d73558e51c29a72daecca08f77ae5/research/three_spine_agents/A3_residual_algebra/2026-12-12_020847Z_indexed_projector_residual_decomposition.md#5-actual-suffix-promise-family-with-implicit-alternatives-proved-scoped-example
+Location: Section 5.
