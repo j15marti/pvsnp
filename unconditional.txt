@@ -8045,3 +8045,13 @@ Location: Section 1, Theorem 1; horizon-free closure variant included.
 For the fixed clocked horizon-free persistent graph verifier A on U1582's suffix-selected promise and fixed 1<rho<beta<d-1 with slack, its own positive-density decoded-A block consists of true co-source inputs whose entire rejecting A computation graph has more than N^rho distinct native configurations despite every individual branch being clocked at O(N^beta); this is scoped to that verifier and not an unrestricted SAT lower bound.
 Proof: https://github.com/j15marti/pvsnp/blob/c162ce130f208a77445047975f6be416b0fea3a2/research/three_spine_agents/A2_authenticated_history/2026-12-12_020820Z_persistent_reachable_configuration_ledger.md#2-actual-self-selector-branch-state-diversity-proved
 Location: Section 2, corollary.
+
+[U1585] Sparse-selector residual compiler
+For an explicitly authenticated bounded-fan-in Boolean template of length S and duplicate-free parameter flip rows of weights p_i=1+|J_i|, a single common valid selector compiles the OR of the row residuals into one ordinary circuit in soft-O(S+sum p_i) encoded length and sequential construction time, preserving exact joint UNSAT without independent coordinate choices; source conversion and authentication remain charged.
+Proof: https://github.com/j15marti/pvsnp/blob/f9e36347f35c9ca8f25fc39607d62b8e1a971971/research/three_spine_agents/A4_charged_admission/2026-12-12_021200Z_sparse_selector_residual_moment.md#2-sparse-selector-compiler-unconditional
+Location: Theorem 1
+
+[U1586] Variable-weight residual moment batching
+For fixed gamma>=1 and positive declared row weights, the minimum partition proxy sum_B(S+sum_{i in B}p_i)^gamma lies between W/3 and 2^(gamma+1)W, where W=S^gamma+S^(gamma-1)sum p_i+sum_{p_i>S}p_i^gamma, with a next-fit construction attaining the upper bound; this is an accounting-proxy theorem, not a lower bound on actual computation or other representations.
+Proof: https://github.com/j15marti/pvsnp/blob/f9e36347f35c9ca8f25fc39607d62b8e1a971971/research/three_spine_agents/A4_charged_admission/2026-12-12_021200Z_sparse_selector_residual_moment.md#3-near-optimal-variable-weight-batching-unconditional-accounting-theorem
+Location: Theorem 2
