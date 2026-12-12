@@ -8938,3 +8938,9 @@ Location: Sections 2–3; scoped counterexample and converse to U1737/U1722 with
 For U1736/U1604's actual acyclic canonical oracle predictor, independent exact joint cofactor classes on three balanced original-coordinate blocks with total code width D give a shared ordinary reply-and-error bank of size O(s^(2/3)+(t+1)2^D/(D+1)); subcritical product width permits dense high-rank correction and charged mixed substitution, and the unchanged hard source itself requires product class count Omega(s log s) on every such partition, without compact canonical acquisition or separation proved.
 Proof: https://github.com/j15marti/pvsnp/blob/a51c61294b425cac1c6c35ef684b628ddab302aa/research/three_spine_agents/B5_circuit_proof_audit/2026-12-12_113417Z_product_cofactor_quotient_substitution.md#2-product-cofactor-quotient-theorem-unconditional
 Location: Sections 2–4; scoped composition of U1736/U1603–04 and elementary cofactor equivalence, no literature priority claim.
+
+
+[U1753] Seed-weighted radial saturation and common hard-root sequence
+For U1739's actual ordinary self-envelope containing a fixed finite-return-sound seeded interpreter, the telescoping weight D_l=2^l(l+1)(l+2) gives a fully charged pointwise simultaneous radial upper bound max(log2(D_l T)/a,log2(S)/b,log2(D_l CM_work)/c)+o(log N) for every successful polynomial-cost seed; hence one near-worst UNSAT sequence excludes all strictly improving seed-adjusted profiles in that interpreter, including paid genuine equivalent-source variants, without universal near-hard-layer acquisition or separation established.
+Proof: https://github.com/j15marti/pvsnp/blob/452c893dd0e46cf029a8f7b5b1470482e8f6df92/research/three_spine_agents/C1_resource_contraction/2026-12-12_113559Z_seed_weighted_radial_saturation.md#2-seed-weighted-radial-theorem-unconditional-implication
+Location: Sections 2–3; scoped extension of U1739/U1682/U1677, elementary universal-search weighting, no priority claim.
