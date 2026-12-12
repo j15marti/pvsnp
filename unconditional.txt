@@ -8817,3 +8817,9 @@ Location: Sections 2–4; scoped composition of U0341–42/U1726/U1727, classica
 For U0921's explicit XOR-affine bitmap, one nested Toeplitz bank with 3v+1 independent seed bits detects every fixed nonempty v-bit support with probability at least 3/16 and never detects zero, while each chart contributes one contiguous parity interval computable by incremental rank, giving a uniform ordinary charged circuit residual and O((n+1)(v+1)) simultaneous-context seed length; exact source binding and subcritical native coverage remain unproved.
 Proof: https://github.com/j15marti/pvsnp/blob/c46a2d825a7e97671dd48d9244c01a8ad624a7ea/research/three_spine_agents/A3_residual_algebra/2026-12-12_101031Z_nested_toeplitz_parity_intervals.md#2-nested-short-coin-parity-interval-theorem-unconditional
 Location: Sections 2–4; scoped resource refinement of U0921 and ABRM, no priority claim for affine isolation or Toeplitz hashing.
+
+
+[U1732] Bordered determinant parity admission and rank-three affine pencil limitation
+For U1673/U1702/U1717's unchanged canonical parity judge, Boolean-cube determinant parity of a square rank-one-direction affine pencil equals one ordinary bordered determinant even with singular base, allowing paid invertible coordinate-basis changes, bounded bad-direction conditioning and XOR-affine charts within the same fixed Sigma4 positive-only admission; rank-three affine directions already encode parity-3SAT by parsimonious occurrence copies and a path-sum pencil, with no compact canonical acquisition or separation established.
+Proof: https://github.com/j15marti/pvsnp/blob/4d4f41ea7a4a54d5fa2a4362f00eab2d699b2711/research/three_spine_agents/B1_canonical_hard_function/2026-12-12_101800Z_bordered_determinant_parity_admission.md#2-bordered-determinant-parity-theorem-unconditional
+Location: Sections 2–4; scoped extension of U1702/U1717/U1673, classical determinant and path-sum identities, no priority claim.
