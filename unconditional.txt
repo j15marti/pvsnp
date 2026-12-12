@@ -8972,3 +8972,9 @@ Location: Sections 2–4; scoped extension of U1742/U1711 and FLMV (11)-(13), el
 For U1582/U1681's genuine ordered same-selector native pair, an ordinary symbolic cut map querying bounded right-vertex supports, verified by endpoint/edge residuals with exact local closure and duplicate-ID constraints, proves acceptance implication without materializing a global rejecting cut; projected reachability exactly characterizes partial-cut extendibility, and asymmetric left-over/right-under window truncation preserves soundness without a global space promise, with all physical adjacency/circuit copies charged and compact canonical coverage unproved.
 Proof: https://github.com/j15marti/pvsnp/blob/89ba4fdb1af82a3ec43af3f6f50e7b64719669c7/research/three_spine_agents/A1_canonical_source/2026-12-12_115607Z_indexed_cut_pullback.md#2-indexed-cut-pullback-theorem-unconditional
 Location: Sections 2–4; scoped composition of U1681/U0341–42 and elementary cut duality, no priority claim.
+
+
+[U1759] Guarded differential factor moment
+For U1743/GD11's genuine injectively encoded member predicates on a common object domain with authenticated common-factor and boundary-patch factorizations, guard-relative GF(2) bucket messages and exact early-zero checks certify a nonzero native parity row without individual counts or a full common marginal, at the actual U0341–42 mixed residual moment with all factor occurrences, copied guards, source binding and failed work charged; no compact canonical acquisition or separation established.
+Proof: https://github.com/j15marti/pvsnp/blob/2b6a85eb5518586815220dff99d025609bea4fc7/research/three_spine_agents/A4_charged_admission/2026-12-12_121230Z_guarded_differential_factor_moment.md#2-guarded-differential-factor-theorem-unconditional
+Location: Sections 2–3; scoped composition of U1743/U1746/U0341–42 and classical bucket elimination, no priority claim.
