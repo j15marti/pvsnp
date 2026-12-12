@@ -96,6 +96,21 @@ assert checks==12266
 ```
 Finite tests use exact truth sets and parity arithmetic; floating log comparisons only for numerical inequality checks. They are not exact rational proofs of the logarithmic inequality; the proof is Section 2.
 
+### Integer-only rerun
+Replaced each logarithmic comparison in the single-fiber and union controls with an equivalent integer inequality. For C>0 multiply (1) by k*C and exponentiate:
+    (L*2^n)^(k*C) >= C^(k*C)*2^(n*(C-e)).
+Move the power of two to the left when C-e<0. Python arbitrary-precision integers eliminate all rounding tolerances:
+```python
+def bound(n,k,C,e,L):
+    if C==0:return True
+    t=k*C; d=n*(C-e)
+    lhs=(L<<n)**t; rhs=C**t
+    if d>=0:rhs <<= d
+    else:lhs <<= -d
+    return lhs>=rhs
+```
+Repeat the single-fiber and union loops with this function (L=1 or the number of selected fibers). Executed: all 113,414 single-fiber cases and 20,000 union cases passed again, using a fresh same-seed stream interleaved by (n,k). The 12,266 parity-transition comparisons were already integer-exact. No additional asymptotic inference.
+
 ## 6. Literature, barriers, next target
 Paturi, Pudlak, Zane, [Satisfiability Coding Lemma](https://cseweb.ucsd.edu/~paturi/myPapers/pubs/PaturiPudlakZane_1997_focs.pdf), FOCS 1997, printed pp. 567–569, Section 2, Lemma 2, visually checked p.569; published [CJTCS 1999 version](https://cjtcs.cs.uchicago.edu/articles/1999/11/contents.html). The frozen-fiber proof is an application and extension of their prefix-code argument, not a new PPZ theorem. Abadi and Lamport, [The Existence of Refinement Mappings](https://www.microsoft.com/en-us/research/publication/the-existence-of-refinement-mappings/), LICS 1988, and Lamport/Merz [Auxiliary Variables in TLA+](https://arxiv.org/abs/1703.05121), give the established refinement/auxiliary-state context; retrieved author publication and abstract, not a full verification of their completeness theorem. Here the lift is explicit and its soundness is elementary induction.
 
