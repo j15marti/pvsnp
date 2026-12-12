@@ -8080,3 +8080,13 @@ Location: Section 3, Theorem 1; extends U0103 and U1582, with a different covera
 For the stated fixed two-interpreter source and every fixed d>=3, the exact co-source membership language of one representative x_N on arbitrary binary N is coNE-complete under deterministic polynomial-time many-one reductions of linear output length, with dilation at most a n+O(log(n+2)) for a>=1 and a(d-1)>c for complement-machine exponent c; the same language is outside NTIME(2^((d-1-epsilon)m)) for every fixed positive epsilon with nonnegative exponent.
 Proof: https://github.com/j15marti/pvsnp/blob/94f02141125ca16560fe23a67bfb5cd903ea183c/research/three_spine_agents/A5_diagonal_proof_audit/2026-12-12_021156Z_nested_length_selector_and_compact_cone.md#4-fixed-selector-compact-cone-completeness-proved
 Location: Section 4; compact length scale only, extends U0029 and U0103; no P versus NP separation.
+
+[U1592] Sparse semantic-symbol local correction for canonical hard functions
+For a degree-r multilinear extension over a prime field q and deterministic charged A-oracle symbol predictor of size h with coverage c and erroneous mass e, if mu=c-2e>0 and n<=q-1 satisfies n*mu>=4r+2 and n*mu^2>=16c, quadratic-curve error/erasure correction gives an exact A-oracle circuit on the Boolean cube of charged size poly(r,n,log q)(h+1); in particular subpower h and inverse coverage with e<=c/4 suffice for the fixed log-star hard source when q is between s^2 and 2s^2.
+Proof: https://github.com/j15marti/pvsnp/blob/60fe5907cbec7e2dde699d9edbbc541e1b8921d0/research/three_spine_agents/B1_canonical_hard_function/2026-12-12_022039Z_sparse_algebraic_symbol_coverage.md#2-theorem-sparse-noisy-semantic-coverage-suffices-unconditional-transfer
+Location: Section 2; project-specific application of classical local correction, no literature-priority claim or established compact PH predictor.
+
+[U1593] Full-support multilinear symbol bit-inspection bound
+For any Boolean truth table of length M=2^r and field address in (F_q minus {0,1})^r, every single-bit flip changes the multilinear extension symbol, forcing at least (1-2epsilon)M expected distinct trusted individual bit probes in bounded-error evaluation or interactive verification sound on all tables with no correlated trusted advice; this does not exclude source-specific structural verifiers of a singleton canonical table.
+Proof: https://github.com/j15marti/pvsnp/blob/60fe5907cbec7e2dde699d9edbbc541e1b8921d0/research/three_spine_agents/B1_canonical_hard_function/2026-12-12_022039Z_sparse_algebraic_symbol_coverage.md#4-counterexamples-failed-routes-and-a-scoped-unconditional-lower-bound
+Location: Section 4, item 3; extends the coupling technique of U1064 to a different semantic task.
