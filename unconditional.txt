@@ -8927,3 +8927,9 @@ Location: Sections 2–3; scoped extension of U1619/U1734, classical set-system 
 For an actual gate-minimum ordinary Boolean circuit and a topological prefix, the conditional joint complexity of any selected frontier signals given all genuinely retained ancestor signals equals the exclusive deletable gate count; a suffix of k gates has at most k+1 frontier gates, and a fixed Sigma2 indexed wrong-bit proof judge for one paid authentic source descriptor gives a local per-port subpower replacement criterion whenever deletable volume per port is polynomial in the original hardness threshold, without compact canonical acquisition or separation established.
 Proof: https://github.com/j15marti/pvsnp/blob/708c2e5050069c323fc3ae194b73ac2bb35f1150/research/three_spine_agents/B3_PH_adversarial_game/2026-12-12_112458Z_relative_cut_minimality_judge.md#2-relative-cut-minimality-theorem-unconditional
 Location: Sections 2–4; scoped composition of elementary minimum-circuit splicing and U1703/U1622, no priority claim.
+
+
+[U1751] Canonical run-quotient robustness frontier
+For the unchanged canonical log-star hard function, a truth-run star/path tree has full incidence rank and only the hard function and its complement as exact completions, yet a mixture of at-most-r-gate ordinary threshold circuits bounds worst-edge error on every L-hop graph power by 2L/(R-1) where R>s/(2r+3); conversely a paid ordinary component-root map of radius D and a logarithmic majority size gap force a robustness value >1/(4D), with no compact canonical graph acquisition or separation established.
+Proof: https://github.com/j15marti/pvsnp/blob/c682d29f95b4b7bdc6602f99bd7a8cfa30b7993d/research/three_spine_agents/B4_compact_circuit_algebra/2026-12-12_113034Z_run_quotient_robustness_frontier.md#2-canonical-run-quotient-counterexample-unconditional
+Location: Sections 2–3; scoped counterexample and converse to U1737/U1722 with U0444-style minimax amplification, no priority claim.
