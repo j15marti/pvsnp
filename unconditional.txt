@@ -10479,3 +10479,9 @@ Location: Sections 2–3; U2029/U2030, Cook–Levin and FLMV/Williams credited.
 For an ordinary quasi-linear-size two-sided pair-selector source with r private outer bits per side, exact per-history completeness against the actual reachable prefix family still requires 2^r distinct sound dominance-context records, even though the global decision is easy and a symbolic family is compact; an empty-catalog general missing-coverage predicate already includes raw QBF2. Restricted interface only, no unrestricted lower bound or separation.
 Proof: https://github.com/j15marti/pvsnp/blob/0203911959a9512ddc4a8f91c43fb0a06bf14fe8/research/three_spine_agents/C2_cas_high_ph_amplification/2026-12-13_054220Z_iterated_log_bootstrap_catalog_audit.md#4-actual-prefix-catalog-red-team-unconditional
 Location: Section 4; U1969/U2014 and elementary set containment credited.
+
+
+[U2037] Two-scale atomic checkpoint hybrid NO replay exclusion
+For U2003's genuine-NO shared source-bound reply replay, a total ordinary microstep implementation of maximum atomic work V with complete in-flight space Q allows a of h checkpoint levels inside the last atom and d=h-a>=2 outer levels on native persistent S, giving ordinary Sigma_h branch time soft-O(H+P+S'+Q'+(U(S')^(d-1))^(1/d)+(V(Q')^a)^(1/(a+1))) for h>=b0+1, with physical caps and exact query/reply sticky authentication; U2003's independent low-mode tail test excludes strictly more declared profiles than indivisible-atom or flat worst-scratch checkpointing. No all-input replay acquisition or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/92120d72b2486441af32c593dea7efcacafde0eb/research/three_spine_agents/C3_cas_speedup_space/2026-12-13_054844Z_two_scale_atomic_checkpoint.md#2-two-scale-atomic-checkpoint-theorem-unconditional-implication
+Location: Sections 2–3; U1978/U2003/U2022/U2025 and classical nested deterministic checkpointing credited.
