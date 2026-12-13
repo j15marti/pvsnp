@@ -10340,3 +10340,14 @@ Location: Sections 2–3; U1988/U1995 and classical modular decomposition credit
 For ordinary complete lex cap-n tables emitted by a deterministic restartable generator, paid pair-filtered replay plus exact unsigned aggregate quotient enumeration gives a sound minimum-synthesis sieve in poly(n)(T_G+2^n+1) time and O(S_G+poly(n)) bits, complete for residual gate cap <=floor(n/(16 log2(n+2))), including all cap-n YESs with n-C(f)+1<=n/(128 ceil(log2(n+2))) or smaller raw support <=2^floor(n/(256 ceil(log2(n+2)))) for sufficiently large n; excludes matched low-resource SAT generator subclasses via FLMV, not unrestricted reductions or separation.
 Proof: https://github.com/j15marti/pvsnp/blob/6f0b03f81c68c934a578c076a2d814753c08e50f/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-13_042947Z_certificate_defect_aggregate_quotient.md#4-exact-paid-replay-synthesis-and-larger-support-regime-unconditional
 Location: Sections 4–5; U1989/U1995/U2006 and FLMV credited.
+
+
+[U2011] Exact one-tripled-leaf cofactor synthesis
+For two supplied ordered monotone read-once cofactors, exact minimum positive formula synthesis with each private variable once and one distinguished variable at most three times takes polynomial time and space in the arity, by splitting a two-copy AND-rooted child into its unique nonpure component and pure components without increasing occurrence budget (and duality). No two-distinct-repeated-variable or general circuit claim.
+Proof: https://github.com/j15marti/pvsnp/blob/2626c753848bbe0a921f436e516c9eaacda27263/research/three_spine_agents/B5_circuit_proof_audit/2026-12-13_043503Z_triply_shared_monotone_cofactor.md#2-exact-one-tripled-leaf-synthesis-unconditional
+Location: Sections 2 and 4; U1965/U1951 credited; 121489 exact finite pair controls, not asymptotic evidence.
+
+[U2012] Triply shared monotone one-slack exact replay sieve
+For complete ordinary cap-n tables with e=n-1 essential inputs and a positive <=e+1-gate implementation with at most one shared cone vertex, maximal read-once modules and exact three-copy cofactor synthesis give a genuine minimum circuit via poly(n)(T_G+2^n+1) paid work and O(S_G+poly(n)) live bits for a deterministic restartable generator; outside the covered YES domain the sieve may return UNKNOWN. Excludes matched low-resource SAT generators restricted to the union of these and earlier easy YES domains, not unrestricted reductions or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/2626c753848bbe0a921f436e516c9eaacda27263/research/three_spine_agents/B5_circuit_proof_audit/2026-12-13_043503Z_triply_shared_monotone_cofactor.md#3-one-shared-vertex-monotone-one-slack-replay-sieve-unconditional
+Location: Sections 3–5; U1994/U1995/U1966 and FLMV credited; majority gives a genuine two-shared-vertex countercontrol.
