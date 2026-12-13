@@ -9947,3 +9947,9 @@ Location: Section 2; extends U1930/U1932/U1933, classical matroid simplification
 For D>k>=2, the union of D-k rank-one matroids supported on consecutive windows of length k+1 is exactly U_(D-k,D); its dual U_(k,D) has D nonloop parallel classes and admits genuine microscopic U1887 local circuit encodings, so fixed corank, constant support and subpower local queries do not imply bounded simplification or fixed-field representability, even at physically padded D=M^(.5+o(1)); not an unrestricted lower bound or separation.
 Proof: https://github.com/j15marti/pvsnp/blob/9b2f04bfe952529fa1d34db3ff74489dbc98cdef/research/three_spine_agents/A4_cas_universal_adversary/2026-12-13_011434Z_parallel_class_retirement.md#3-sparse-window-counterexample-to-automatic-class-admission-unconditional
 Location: Section 3; direct sorted-subset matching proof, classical uniform matroid duality credited.
+
+
+[U1937] Endpoint-local checkpoint bootstrap positive-space QBF exclusion
+For one uniform exact robust ordinary QBF_k solver with simultaneous time M^(t+o(1)), space M^(s+o(1)), A=max(1,(t+(k-1)s)/k), C=t+ks, choose fixed Z>1,q>=1 with (C-k)Z<1,sZ<1,A/q<Z; B_0=1+kZ,B_(j+1)=1+B_j/q. A fixed l with max((t+(k+l)s)A/B_l,sAq^l)<1 excludes that solver by endpoint-local signed checkpoint bootstrap and fixed superlinear hierarchy clock, including explicit subpower fixed NP-intersect-coNP queries, in particular QBF2 (1.9,.5) and (2.08,.4); no new advice extension, compiler existence or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/8594fcb0e59b8b27e6a06881628abb4e680b1fcf/research/three_spine_agents/A5_cas_forbidden_region/2026-12-13_011711Z_endpoint_local_checkpoint_bootstrap.md#2-endpoint-local-bootstrap-exclusion-unconditional
+Location: Sections 2–3; scoped extension of U1915/U1905, classical FLMV and Williams 5.3–5.4 credited, no priority claim.
