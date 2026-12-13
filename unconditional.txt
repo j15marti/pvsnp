@@ -10192,3 +10192,21 @@ Location: Section 2; classical gate elimination and U1922/U1960 credited.
 For each fixed d, one uniform all-input-correct exact minimum final synthesizer on complete lexicographic cap-n ordinary truth tables uses poly(n) bits and O(2^n) charged time whenever at most n^d positive (or negative) addresses vary across at most floor(n/(8 log2(n+2))) coordinates, by exact signed-shell minimization on the projected core, with polynomial final updates only at the smaller O(log n/loglog n) core bound; its sound fast sieve excludes the matched M^(1.5+o(1))-time M^o(1)-space exact SAT generator subclass whose YES images all satisfy that promise. Not a general fast solver or separation.
 Proof: https://github.com/j15marti/pvsnp/blob/be6c2d3ca9fff1a50e806c66d0186c968a52d506/research/three_spine_agents/B2_lsc_direct_lower_bound/2026-12-13_032431Z_signed_literal_shell_synthesis.md#3-sparse-signed-shell-exact-streaming-unconditional
 Location: Sections 3–5; U1922/U1960 and Williams 2006 credited.
+
+
+[U1983] Improper-template longest-prefix minimum-stratum compiler
+For ordinary complete lexicographic cap-n synthesis, an arbitrary charged compact template policy (not required viable) with E actual prediction errors and W voluntary switches permits exact minimum-prefix synthesis with at most 1+E+W+n nonterminal selections, using one fixed Sigma2 language with O(L+n)-bit queries, O(N+poly(n)(E+W+n+1)+T_policy) local work and polynomial charged state apart from policy costs; reset on every template error, even when the proper predictor was correct, and use authenticated U1895 fallback if budget exhausted. No all-input low-error policy or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/7a339cefc115179560f98b619c780a636630764b/research/three_spine_agents/B1_lsc_conditional_synthesis/2026-12-13_032928Z_improper_template_epoch_compiler.md#2-exact-improper-template-epoch-compiler-unconditional-fixed-oracle-theorem
+Location: Section 2; extension of U1938, U1895, and classical prediction bounds credited.
+
+
+[U1984] Static Hamming-template coverage floor for actual cap-n functions
+The U1896 family on the first k=floor(log2 n+log2 log2 n)-O(1) variables has 2^(2^k) actual YES tables at pairwise Hamming distance at least 2^(n-k), forcing any static bank covering all of them within radius strictly less than 2^(n-k-1) to contain at least 2^(2^k) templates, even arbitrary nonuniform templates; the adaptive latest-bit policy escapes with O(n log n) errors. Not an arbitrary solver lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/7a339cefc115179560f98b619c780a636630764b/research/three_spine_agents/B1_lsc_conditional_synthesis/2026-12-13_032928Z_improper_template_epoch_compiler.md#3-static-template-bank-covering-floor-unconditional
+Location: Section 3; U1896 constructive circuit cap, U1917 and elementary packing credited.
+
+
+[U1985] Direct affine semantic-order key length floor
+Any shared affine binary map of full truth tables into h-bit explicit lexicographic keys that strictly preserves the semantic order of distinct ordinary cap-n functions requires h>=2^(n-1)+1, already on zero, singleton and aligned adjacent doubleton tables; cancellation of a shared leading difference position forces the bound. Nonlinear decoding of short unordered sketches and arbitrary source-aware selection not excluded.
+Proof: https://github.com/j15marti/pvsnp/blob/7a339cefc115179560f98b619c780a636630764b/research/three_spine_agents/B1_lsc_conditional_synthesis/2026-12-13_032928Z_improper_template_epoch_compiler.md#4-affine-direct-semantic-order-key-floor-unconditional
+Location: Section 4; elementary affine cancellation; U1959/U1855 context.
