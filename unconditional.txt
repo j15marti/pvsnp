@@ -10252,3 +10252,18 @@ Location: Sections 2–4; U1950/U1969, U1884/U1894 and classical preimage/subset
 For an explicit chronological QBF2 source with private outer filter choices, inner-only routers after fixing a shared header, W inner port states and at most D distinct complete filter-observation traces, Boolean gap composition and saturated midpoint unranking stream all D trace iterators with shared matrix scratch; applying U1975 retains at most D filters and yields an ordinary child of soft-O(Dq+D^2 log(W+1)+1) bits, with local time soft-O((D+1)(M+mW^3+mW^2(J+1))+mD(J+1)+m(D+1)^2+H), live soft-O(W^2+Dq+D^2 log(W+1)+J+H+c), and explicitly charged local NP/Sigma2 and child execution. Checked-domain quotient and compiler only; no all-input admission, no separation.
 Proof: https://github.com/j15marti/pvsnp/blob/42eb76aa8310ef92ba667ebe0f2ca4209772c54a/research/three_spine_agents/C3_cas_speedup_space/2026-12-13_034908Z_observed_trajectory_kernel.md#2-observed-trajectory-quotient-and-midpoint-unranking-unconditional
 Location: Sections 2–5; U1950/U1968 and U1975 credited.
+
+[U1994] Exact read-once modular closure by monotone aggregate replay
+For an ordinary complete monotone truth-table generator, a genuine active read-once row and two nonnegative exact aggregate discrepancies test arbitrary anchor subcubes without random table access, so inclusion-minimal bad-context difference coordinates are forced in every supermodule and pair-seed closure recovers the unique maximal read-once module partition in poly(n)(T_G+N+1) paid work and O(S_G+poly(n)) bits. Restartable source only, no universal arity shrink or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/1e100b14c27ddce8987eb0fabf36f91176149c1a/research/three_spine_agents/C4_cas_diagonal_magnification/2026-12-13_040200Z_readonce_module_closure.md#2-exact-forced-coordinate-modular-closure-unconditional
+Location: Sections 2–3; U1951/U1966 and classical Bioch/Singer/Ashenhurst module theory credited.
+
+[U1995] Exact positive read-once module gate additivity and residual-cap synthesis
+For the all-essential monotone support partition into r disjoint positive read-once modules, ordinary counted AND/OR/NOT size satisfies CC(f)=CC(quotient)+e-r by restriction and nonincreasing undirected cone cycle rank; exact residual-cap enumeration when n-e+r<=n/(16 log2(n+2)) gives poly(n)(T_G+N+1) work and O(S_G+poly(n)) live bits and excludes the matched low-resource SAT generator subclass whose YESs satisfy that promise. No all-input solver or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/1e100b14c27ddce8987eb0fabf36f91176149c1a/research/three_spine_agents/C4_cas_diagonal_magnification/2026-12-13_040200Z_readonce_module_closure.md#3-maximal-read-once-modules-and-exact-gate-additivity-unconditional
+Location: Sections 3–4; U1896/U0202, U1951 and classical gate elimination credited.
+
+[U1996] Alternating shared-chain maximal-module contraction counterfamily
+An explicit all-essential e-input monotone alternating chain with one shared variable has exact ordinary complexity e and every read-once module singleton, as proved by AND/OR pair-restriction flags, so even one-excess-edge cap-n YES tables (n=e or e+1) need not shrink under maximal read-once contraction; easy family, no unrestricted lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/1e100b14c27ddce8987eb0fabf36f91176149c1a/research/three_spine_agents/C4_cas_diagonal_magnification/2026-12-13_040200Z_readonce_module_closure.md#5-counterfamily-maximal-modules-can-leave-the-entire-low-surplus-core-unconditional
+Location: Sections 5–6; U1963/U1966 and elementary pair restrictions credited.
