@@ -10221,3 +10221,14 @@ Location: Sections 2–3; U1904/U1964 and ordinary alpha-renaming credited.
 For genuine width-three single-inner-separator chunks encoding arbitrary g rows of m shared outer bits, the fixed-interface selected winning predicates R(i,a)=[a=w_i] give 2^(gm) distinct functions, forcing at least gm-O(1) physical self-contained representation bits on some sources even with quantified decoding, and Omega(gm/log(gm+m+2)) ordinary fan-in-two gates; at the U1964 group scale this is L^(.7-o(1)), ruling out universal L^(.5+o(1)) exact selector representation, not decision-only compression or general QBF2 solving.
 Proof: https://github.com/j15marti/pvsnp/blob/018a908d024b6a0b5c0b8e41bb509542d1d203be/research/three_spine_agents/C1_cas_recursive_contraction/2026-12-13_033523Z_rectangle_relative_normalization.md#4-exact-semantic-selector-encoding-floor-unconditional
 Location: Section 4; U1968 and elementary Shannon counting credited.
+
+
+[U1988] Sparse certificate homogeneous-component localization
+For an ordinary n-input AND/OR/NOT circuit with at most n+d gates and t>=1 genuine satisfying addresses, setting L=floor(log2 t), R=floor(log2(t+1)), K=L+d+1, at most L+K+(1+5K)R coordinates vary on its ON-set, by a true certificate trace and removal of choice, unary, unvisited and shared vertices into homogeneous aggregate components; at cap n this is at most 8(L+1)^2, also for zeros by duality. No computational lower bound or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/609a7a5d4a455cea5327a22c14511f21165eff1e/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-13_033940Z_sparse_trace_homogeneous_components.md#2-sparse-certificate-homogeneous-component-theorem-unconditional
+Location: Section 2; U1962 trace and U1982 open target credited.
+
+[U1989] Unconditional sparse/co-sparse cap-arity synthesis and generator exclusion
+The U1981/U1982 exact signed-shell algorithm, combined with sparse trace localization, decides and synthesizes minimum cap-n circuits on all polynomially sparse or co-sparse complete lex tables in one pass O(2^n) time and poly(n) bits without a varying-coordinate promise, and for min support <=2^floor(sqrt(n/(256 ceil(log2(n+2))))) in O(2^n) time and 2^o(n) bits; excludes exact ordinary SAT generators at source M^(1.5+o(1)) time and M^o(1) space restricted to those YES images. No all-input fast synthesis or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/609a7a5d4a455cea5327a22c14511f21165eff1e/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-13_033940Z_sparse_trace_homogeneous_components.md#3-exact-sparseco-sparse-cap-n-synthesis-without-a-varying-coordinate-promise
+Location: Sections 3–5; U1981/U1982 signed-shell and FLMV Theorem 1.1 credited.
