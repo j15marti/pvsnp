@@ -10361,3 +10361,14 @@ Location: Sections 2–4; U1904/U1986/U1987 and classical representative familie
 For checked chronological ordinary QBF2 with private outer choices per chunk and genuine inner ports, inclusion-minimal suffix preimages represented by capped ordinary circuit codes admit exact Sigma2 missing-coverage and Sigma3 minimal-code acquisition, using at most D+m completion queries and (g+1)D synthesis queries of soft-O(q+B+g+1) physical bits, local soft-O(mM+(D+m)(g+1)(q+B+g+1)) work and soft-O(q+B+g+1) space, with actual query evaluation charged separately; parity gives a succinct middle-cardinality context, and a reverse pair-selector yields 2^(2^(b-1)) necessary records for prefix-independent dominance coverage even with small individual circuits. Checked domain only, no all-input normalization or separation.
 Proof: https://github.com/j15marti/pvsnp/blob/7f44b98c9112a46dfb798b983a5a055afda87d65/research/three_spine_agents/C2_cas_high_ph_amplification/2026-12-13_043937Z_symbolic_minimal_suffix_catalog.md#2-exact-symbolic-minimal-suffix-catalog-unconditional-on-checked-domain
 Location: Sections 2–4; U1969/U1992, classical antichains and robust QBF reduction credited.
+
+
+[U2015] Dual affine syndrome boundary lifting
+For checked chronological ordinary QBF2 with private outer choices per block, one common header and b-bit genuine inner ports, a 2^(b+1)-bit dual coefficient/parity table and at most m(2^(b+1)+1) ordinary Sigma2 queries of soft-O(q+c+2^b+1) bits decide affine-hull-chain infeasibility exactly, sound for original YES and complete on locally checked affine projected relations, with paid source scan, query writing and actual evaluation; neither trace count nor complete boundary-mask catalogs are needed. Checked domain only, no separation.
+Proof: https://github.com/j15marti/pvsnp/blob/a6dd1f58c7b5c62d79c54101671741360821aa25/research/three_spine_agents/C3_cas_speedup_space/2026-12-13_044743Z_dual_affine_syndrome_lifting.md#2-dual-syndrome-lifting-theorem-unconditional-on-checked-domain
+Location: Sections 2–4; U1950/U1993/U2000/U2014 and classical affine inconsistency credited.
+
+[U2016] Fixed-feature dimension floor for affine-hull quantified joins
+Any source-independent feature map on a b-bit port allowing affine-hull separation of every singleton/complement pair requires dimension at least 2^b-1 by affine independence; a failed pair has ordinary O(b)-gate predicates, while a source-adaptive singleton indicator repairs it. Restricted representation result, not a computational lower bound or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/a6dd1f58c7b5c62d79c54101671741360821aa25/research/three_spine_agents/C3_cas_speedup_space/2026-12-13_044743Z_dual_affine_syndrome_lifting.md#3-feature-lift-refinement-and-fixed-feature-floor-unconditional
+Location: Section 3; elementary affine dependence, U1950 credited.
