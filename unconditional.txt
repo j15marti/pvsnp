@@ -9844,3 +9844,14 @@ Location: Sections 2–3; improves U1895 for minimum-prefix output; no separatio
 U1896's cap-n family containing every function on the first floor(log2 n+log2 log2 n)-O(1) variables permits an adaptive deterministic next-bit adversary to force Omega(n log n) prediction mistakes on one genuine complete YES table, even for improper predictors with fixed advice, matching the preceding upper bound in order for maintained circuit predictors but not excluding final-only synthesis or proving any time lower bound beyond input reading.
 Proof: https://github.com/j15marti/pvsnp/blob/dd24f9330ec6981a7878d23dd7f0f3840cffb529/research/three_spine_agents/B1_lsc_conditional_synthesis/2026-12-13_002026Z_global_anchor_minimum_prefix.md#4-optimal-mismatch-order-for-predicting-algorithms-unconditional
 Location: Section 4; classical Shannon synthesis and adversarial online prediction credited, no priority claim.
+
+
+[U1918] Joint mask and completion semantic synthesis
+For exact ternary lexicographic streams on n addresses with separate ordinary circuit caps k<=n and a<=n^d for completion and genuine specified-position mask, one fixed Sigma3 language synthesizes both or rejects in one pass with polynomial(n) charged bits, O(ell^2) short queries for ell-bit joint codes and O(2^n(1+(a+k)/n)+poly(n)) ordinary word work by semantic median; a source reduction needs small mask only on YES, not supplied in advance, and ordinary near-linear synthesis is conditional on collapse, not a general partial-MCSP algorithm or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/fb74c86054c3cdc5b6376d3307a5afaebe08271a/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-13_003109Z_joint_mask_and_gap_transfer.md#2-joint-mask-synthesis-unconditional-fixed-oracle-theorem
+Location: Section 2; scoped adaptation of U1895/U1916 and classical MMW streaming synthesis, no priority claim.
+
+[U1919] Zero-fill cap-arity gap transfer and exact small-variable partial control
+For partial table with YES completion cap k and exact mask cap a, NO minimum completion >n'=max(n,k+a+1), ordinary zero-fill and dummy-address padding maps exactly to complete cap-n' MCSP with charged 2^n' output volume; both global fills can exceed cap even with a two-gate completion and one-gate mask at n=3, while a paired-literal width-three SAT gadget admits exact variable-cap partial synthesis with n=2v, k=v and poly(v)-size mask, fitting target work only for logarithmically few variables, not a general SAT reduction or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/fb74c86054c3cdc5b6376d3307a5afaebe08271a/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-13_003109Z_joint_mask_and_gap_transfer.md#3-zero-fill-gap-transfer-to-complete-cap-arity-mcsp-unconditional
+Location: Sections 3–4; elementary gap conversion and classical selection gadget credited, no priority claim.
