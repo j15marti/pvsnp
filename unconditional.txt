@@ -9925,3 +9925,14 @@ Location: Sections 2–4; scoped extension of U1908/09 and U1910, classical game
 For checked U1887 factored QBF2 with disjoint private blocks, each fixed-header factor's potential exclusion support at most g, and corank at most two of the union of its exactly classified matroid factors, arbitrary remaining nonmatroid factors can be composed exactly via the dual basis criterion, paid parallel-class acquisition and a two-label relay, with O(m(g+1)(b+1)+D^2(g+1)) explicit fixed-level queries and soft-O(D(g+1)+J+log M) live bits per header (D=2^b, actual query length J), not all-input acquisition or separation.
 Proof: https://github.com/j15marti/pvsnp/blob/e07aea3313711717f124a338fc983f9ee76ffd9c/research/three_spine_agents/A2_cas_quantified_consistency/2026-12-13_010112Z_dual_corank_two_exception_relay.md#2-dual-corank-two-exception-relay-unconditional-on-a-checked-domain
 Location: Sections 2–4; scoped extension of U1930/U1912/13; classical duality and matroid partition credited, no priority claim.
+
+
+[U1933] Dual-corank-three source-local nonlinear certificate relay
+For checked U1887 factored QBF2 with disjoint private blocks, potential support cap g and exactly classified matroid-core union corank at most three, charged deletion/augmentation tests and deterministic ordinal-separated singleton bases solve arbitrary remaining exceptional profiles with soft-O(m(g+1)(b+1)+D^2(g+1)+mD(g+1)^4) fixed-level explicit queries and soft-O(D(g+1)+J+log M) live bits per header (D=2^b, actual query length J), not all-input acquisition or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/e3c28364fd0b3475e31b1c4d4f9602033e54237d/research/three_spine_agents/A3_cas_reusable_certificates/2026-12-13_010711Z_dual_corank_three_source_relay.md#2-corank-three-certificate-relay-unconditional-on-checked-structural-domain
+Location: Sections 2–4; extends U1930/U1932, classical matroid duality and augmentation credited.
+
+[U1934] Rank-four pair representative-family limit
+For each L>=2 a rank-four matroid on 4L points has independent pairs A_i and disjoint pair extensions B_j with A_i union B_j a basis exactly when i=j, forcing any representative subfamily of the A_i preserving all such extension answers to contain all L pairs; restricted interface result, not arbitrary runtime, binary representability or sparse-core realization claim.
+Proof: https://github.com/j15marti/pvsnp/blob/e3c28364fd0b3475e31b1c4d4f9602033e54237d/research/three_spine_agents/A3_cas_reusable_certificates/2026-12-13_010711Z_dual_corank_three_source_relay.md#3-rank-four-counterexample-to-constant-pair-representatives-unconditional-restricted-interface
+Location: Section 3; classical sparse-paving construction with direct basis-exchange proof.
