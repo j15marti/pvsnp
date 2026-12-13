@@ -10267,3 +10267,9 @@ Location: Sections 3–4; U1896/U0202, U1951 and classical gate elimination cred
 An explicit all-essential e-input monotone alternating chain with one shared variable has exact ordinary complexity e and every read-once module singleton, as proved by AND/OR pair-restriction flags, so even one-excess-edge cap-n YES tables (n=e or e+1) need not shrink under maximal read-once contraction; easy family, no unrestricted lower bound.
 Proof: https://github.com/j15marti/pvsnp/blob/1e100b14c27ddce8987eb0fabf36f91176149c1a/research/three_spine_agents/C4_cas_diagonal_magnification/2026-12-13_040200Z_readonce_module_closure.md#5-counterfamily-maximal-modules-can-leave-the-entire-low-surplus-core-unconditional
 Location: Sections 5–6; U1963/U1966 and elementary pair restrictions credited.
+
+
+[U1997] Implicit singleton-rank quantified trajectory kernel without trace enumeration
+For checked U1993 chronological QBF2 with W inner states and private outer filter choices, a cap R on actual filter-to-complete-observation singleton matching rank (not trace count) permits exact online U1975 retirement by keeping R+1 implicitly unranked supported traces per active row and deduplicating by genuine replay; Boolean projection to retained observations gives one ordinary child of soft-O(1+(R+1)(q+W^2(log(W+1))+log M)) physical bits, local soft-O(m(R+1)^4(M+mW^3+mW^2(J+1))+mW(J+1)+H+M) work and soft-O(W^2+(R+1)W+(R+1)^2+J+H+c+log M) live bits per header, plus actual query and child evaluation. The checked domain includes exponentially many distinct traces; no all-input normalization or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/e73d53c8f5278d019fa21b82c6ce0b7021ad8ec3/research/three_spine_agents/C5_cas_lsc_integration/2026-12-13_040034Z_implicit_support_rank_kernel.md#2-implicit-singleton-rank-kernel-theorem-unconditional
+Location: Sections 2–6; U1975/U1993, classical matching and saturated path counting credited.
