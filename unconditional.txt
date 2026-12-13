@@ -9974,3 +9974,14 @@ Location: Sections 2–4; scoped composition of U1898/U1921, classical fingerpri
 Exact coordinate evaluation of the characteristic-two polynomial mask fingerprint for ordinary circuit input with supplied field and nonzero seed is oplusP-complete by inverse-power basis cancellation (not hardness at the original fixed cap); fixed bitwise-OR feature sketches distinguishing all co-singleton masks, even with counts, require at least 2^n-1 bits despite O(n)-gate masks and compact prefixes, not a general sketch lower bound or separation.
 Proof: https://github.com/j15marti/pvsnp/blob/ec766826e3e74c6125f6a09dcb3fd74d25bda6cd/research/three_spine_agents/B3_lsc_compact_mask/2026-12-13_012617Z_exact_mask_fingerprint_acquisition.md#5-exact-weighted-evaluator-parity-completeness-unconditional
 Location: Section 5; classical finite-field arithmetic credited, exact interface limitations.
+
+
+[U1942] Symbolic interval merge with physically charged descriptors
+For exact consecutive lexicographic complete or joint-mask ternary circuit-described intervals, B actual records and maximum charged descriptor plus candidate-code length H admit one fixed Sigma2 search-merge language with O(B(H+1)+1) short decisions, (B+1)poly(H) ordinary work and poly(H) live bits without materializing 2^n entries; this weakens the conditional source-reduction target to subpower arity and descriptors, not an all-input SAT generator or ordinary complete-table separation.
+Proof: https://github.com/j15marti/pvsnp/blob/be26ae25c885144be4bbfca5ed7d179e116b3a06/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-13_012839Z_symbolic_block_and_witness_readout.md#2-symbolic-interval-merge-theorem-unconditional-fixed-ph-algorithm
+Location: Section 2; scoped extension of U1918 and MMW Stream-Merge, no priority claim.
+
+[U1943] Exact paired-literal hitting-set optimum and local witness readout exclusion
+For U1919's normalized CNF partial gadget opt equals literal hitting-set number; every tight v-gate full extension is exactly a satisfying-assignment NOR and its singleton values reveal that witness, while v+g gates give at most Dg violated clauses at occurrence cap D; ordinary per-singleton local evaluation with charged exponent tau and workspace sigma must satisfy 1+tau+sigma>=phi on robust width-three SAT, and zero-fill always yields the same 2v-input NOR with mask complexity >=2v for v>=2, excluding that gap-filling route, not general complete MCSP reductions or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/be26ae25c885144be4bbfca5ed7d179e116b3a06/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-13_012839Z_symbolic_block_and_witness_readout.md#3-exact-paired-literal-optimum-witness-readout-and-gap-filling-exclusion-unconditional
+Location: Section 3; elementary gate dependency, hitting set and Williams 4.11 credited, no priority claim.
