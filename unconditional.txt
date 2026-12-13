@@ -9936,3 +9936,14 @@ Location: Sections 2–4; extends U1930/U1932, classical matroid duality and aug
 For each L>=2 a rank-four matroid on 4L points has independent pairs A_i and disjoint pair extensions B_j with A_i union B_j a basis exactly when i=j, forcing any representative subfamily of the A_i preserving all such extension answers to contain all L pairs; restricted interface result, not arbitrary runtime, binary representability or sparse-core realization claim.
 Proof: https://github.com/j15marti/pvsnp/blob/e3c28364fd0b3475e31b1c4d4f9602033e54237d/research/three_spine_agents/A3_cas_reusable_certificates/2026-12-13_010711Z_dual_corank_three_source_relay.md#3-rank-four-counterexample-to-constant-pair-representatives-unconditional-restricted-interface
 Location: Section 3; classical sparse-paving construction with direct basis-exchange proof.
+
+
+[U1935] Exact parallel-class retirement and bounded-simplification controller
+For checked U1887 factored QBF2 with U1930 sparse matroid core, exact authenticated dual parallel-class acquisition, arbitrary exceptional downward profile projection, and capped distinct-factor singleton counts preserve the entire reachable class family while retaining at most p^2 expensive exceptional factors, with O(m(g+1)(b+1)+D^2(g+1)+(p+1)2^p D(g+1)+p^2 2^p) actual fixed-level queries and soft-O(D(g+1)+2^p+J+log M) writable bits per header for p=O(log M) nonloop classes; subpower query implementation and beta=kappa=.5, chi<=.4 give simultaneous (1.4,.5) on the checked domain, not all-input admission or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/9b2f04bfe952529fa1d34db3ff74489dbc98cdef/research/three_spine_agents/A4_cas_universal_adversary/2026-12-13_011434Z_parallel_class_retirement.md#2-exact-parallel-class-retirement-theorem-unconditional-on-a-checked-domain
+Location: Section 2; extends U1930/U1932/U1933, classical matroid simplification and finite set transforms credited.
+
+[U1936] Sparse-window core with unbounded dual simplification
+For D>k>=2, the union of D-k rank-one matroids supported on consecutive windows of length k+1 is exactly U_(D-k,D); its dual U_(k,D) has D nonloop parallel classes and admits genuine microscopic U1887 local circuit encodings, so fixed corank, constant support and subpower local queries do not imply bounded simplification or fixed-field representability, even at physically padded D=M^(.5+o(1)); not an unrestricted lower bound or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/9b2f04bfe952529fa1d34db3ff74489dbc98cdef/research/three_spine_agents/A4_cas_universal_adversary/2026-12-13_011434Z_parallel_class_retirement.md#3-sparse-window-counterexample-to-automatic-class-admission-unconditional
+Location: Section 3; direct sorted-subset matching proof, classical uniform matroid duality credited.
