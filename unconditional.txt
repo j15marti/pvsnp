@@ -10210,3 +10210,14 @@ Location: Section 3; U1896 constructive circuit cap, U1917 and elementary packin
 Any shared affine binary map of full truth tables into h-bit explicit lexicographic keys that strictly preserves the semantic order of distinct ordinary cap-n functions requires h>=2^(n-1)+1, already on zero, singleton and aligned adjacent doubleton tables; cancellation of a shared leading difference position forces the bound. Nonlinear decoding of short unordered sketches and arbitrary source-aware selection not excluded.
 Proof: https://github.com/j15marti/pvsnp/blob/7a339cefc115179560f98b619c780a636630764b/research/three_spine_agents/B1_lsc_conditional_synthesis/2026-12-13_032928Z_improper_template_epoch_compiler.md#4-affine-direct-semantic-order-key-floor-unconditional
 Location: Section 4; elementary affine cancellation; U1959/U1855 context.
+
+
+[U1986] Rectangle-relative outer normalization and off-diagonal template contraction
+For checked U1904 single-inner-separator QBF2 chunks, preserve only outer IDs occurring on both sides of each disjoint selector rectangle, canonically rename remaining outer variables with separate private banks, cover off-diagonal pairs by ordered group and sibling rectangles plus exact diagonals, and achieve O(P^2+B) children of soft-O(H) length with H=q+g(d+1)+1, indexed local soft-O(L+PBq+Bq log(B+1)+(P^2+B)H), raw soft-O(BL+B^2q+Bq log(B+1)+(P^2+B)H), live soft-O(B+H); repairs U1964 distinct-ID same-shape counterfamily, not all-input admission or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/018a908d024b6a0b5c0b8e41bb509542d1d203be/research/three_spine_agents/C1_cas_recursive_contraction/2026-12-13_033523Z_rectangle_relative_normalization.md#2-rectangle-relative-normalization-theorem-unconditional-on-checked-domain
+Location: Sections 2–3; U1904/U1964 and ordinary alpha-renaming credited.
+
+[U1987] Exact parameter-preserving quantified selector encoding floor
+For genuine width-three single-inner-separator chunks encoding arbitrary g rows of m shared outer bits, the fixed-interface selected winning predicates R(i,a)=[a=w_i] give 2^(gm) distinct functions, forcing at least gm-O(1) physical self-contained representation bits on some sources even with quantified decoding, and Omega(gm/log(gm+m+2)) ordinary fan-in-two gates; at the U1964 group scale this is L^(.7-o(1)), ruling out universal L^(.5+o(1)) exact selector representation, not decision-only compression or general QBF2 solving.
+Proof: https://github.com/j15marti/pvsnp/blob/018a908d024b6a0b5c0b8e41bb509542d1d203be/research/three_spine_agents/C1_cas_recursive_contraction/2026-12-13_033523Z_rectangle_relative_normalization.md#4-exact-semantic-selector-encoding-floor-unconditional
+Location: Section 4; U1968 and elementary Shannon counting credited.
