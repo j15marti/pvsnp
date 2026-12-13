@@ -10383,3 +10383,9 @@ Location: Sections 2–3; U1998/U2013/U2003 and classical independent quantifier
 For an ordinary near-linear-size factored YES permutation family with D shared-inner points and D microscopic slots, the unique owner map ranges over D! inverses, requiring Omega(D log D) bits in any universally covering source-independent fixed decoder description system, without excluding paid source-aware decoding or general decision procedures.
 Proof: https://github.com/j15marti/pvsnp/blob/e88bf119f33ebcc1726edbdf5d9ec530f8fba0b6/research/three_spine_agents/A2_cas_quantified_consistency/2026-12-13_045927Z_owner_challenge_no_verifier.md#4-explicit-failed-approaches-and-owner-map-representation-floor-unconditional
 Location: Section 4(d); elementary counting; no unrestricted lower bound.
+
+[U2019] Source-authenticated virtual semantic read challenges
+For a fixed signed alternating terminal game on a source-bound virtual query descriptor with a total ordinary bit decoder of cost B, R adaptive reads and ideal branch work P0, polarity-aligned transcript quantification gives exact ordinary branch work soft-O(P0+D+R+B+1) instead of the direct product RB with one additional block (none under the proved final-move-independent genuine trace condition); exact descriptor matching transfers this to U2003's NO-only weighted checkpoint exclusion, with the independent low-block verifier still required. No all-input coverage or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/613d126b2871d0439bda6a3b7e4dc717efbe1a68/research/three_spine_agents/C5_cas_lsc_integration/2026-12-13_045938Z_authenticated_virtual_semantic_reads.md
+Totalization clarification: https://github.com/j15marti/pvsnp/blob/4fc47c3e1e79642225c70beebb2c5f882c715a0f/research/three_spine_agents/C5_cas_lsc_integration/2026-12-13_045938Z_virtual_read_totalization_note.md
+Location: Sections 2–3; U0341/U1978/U2003 and classical deterministic transcript verification credited.
