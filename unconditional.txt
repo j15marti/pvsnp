@@ -10431,3 +10431,19 @@ For ordinary source-partitioned controllers with S charged state bits, clock T, 
 Proof: https://github.com/j15marti/pvsnp/blob/13e35c95802464d9efa4c808ad636f3e5711c309/research/three_spine_agents/B3_lsc_compact_mask/2026-12-13_053040Z_complete_query_cut_simulation.md#2-complete-query-cut-simulation-theorem-unconditional
 Statement clarification (use exact final form): https://github.com/j15marti/pvsnp/blob/d938cdbaac7709652ebaa8a9ba83c41ec5c5eae9/research/three_spine_agents/B3_lsc_compact_mask/2026-12-13_053040Z_complete_query_cut_statement_clarification.md
 Location: Sections 2–4; U0527/U1875/U1961 and classical randomized communication credited.
+
+
+[U2028] All-image quasipolynomial bootstrap exclusion of low-resource complete compression reductions
+Any uniform exact SAT (or robust fixed QBF_k) ordinary adaptive append-only complete MCSP decision/canonical search controller with polylog(M) gate caps, polynomial explicit table volume, charged time M^(t+o(1)) and space M^(s+o(1)), and serialized or subpower-concurrent streams, admits ordinary elimination at the same exponent bounds: slow enumeration derives SAT in QP, fixed PH then lies in QP by padding, and genuine prefix merge uses physical polylog queries at subpower cost; hence the matched FLMV forbidden profiles are excluded for all YES-image structures and both reply polarities, including the assigned SAT (1.5,0) target, without assuming P=NP or proving separation.
+Proof: https://github.com/j15marti/pvsnp/blob/8653a5aa8a156bf8f3992d8c83d983943001134c/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-13_053403Z_quasipolynomial_self_bootstrap_exclusion.md
+Location: Sections 2–3; MMW 2019, Cook–Levin, QP composition, FLMV, U1895/U1918 credited.
+
+[U2029] Fixed-PH polylog query self-bootstrap exclusion
+Any ordinary uniform exact SAT or robust fixed QBF_k controller with fixed-PH auxiliary decision queries of physical polylog(M) length admits ordinary same-exponent elimination by brute-force QP bootstrap followed by fixed PH in QP; hence the matched ordinary forbidden profiles, including CAS-10 log-squared QBF2 at (1.4,.5), are unconditionally excluded, not a derivation of such controllers from collapse or a separation.
+Proof: https://github.com/j15marti/pvsnp/blob/8653a5aa8a156bf8f3992d8c83d983943001134c/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-13_053403Z_quasipolynomial_self_bootstrap_exclusion.md
+Location: Sections 2 and 4; classical quantified enumeration, Cook–Levin, FLMV and U1886 credited.
+
+[U2030] Same-source polynomial-reducible subpower query elimination
+For a uniform exact ordinary bounded-resource controller for L using fixed auxiliary decision languages polynomial-time many-one reducible to L or its complement, explicit M^o(1)-length queries admit a well-founded charged recursive ordinary simulation within any fixed positive slack in the original time and space exponents, hence exclude matched strict forbidden profiles for SAT with NP/coNP queries or robust QBF_k with levels at most k; no arbitrary higher-PH superpolylog elimination or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/8653a5aa8a156bf8f3992d8c83d983943001134c/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-13_053403Z_quasipolynomial_self_bootstrap_exclusion.md
+Location: Section 5; ordinary recursive substitution and FLMV credited.
