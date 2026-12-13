@@ -10389,3 +10389,8 @@ For a fixed signed alternating terminal game on a source-bound virtual query des
 Proof: https://github.com/j15marti/pvsnp/blob/613d126b2871d0439bda6a3b7e4dc717efbe1a68/research/three_spine_agents/C5_cas_lsc_integration/2026-12-13_045938Z_authenticated_virtual_semantic_reads.md
 Totalization clarification: https://github.com/j15marti/pvsnp/blob/4fc47c3e1e79642225c70beebb2c5f882c715a0f/research/three_spine_agents/C5_cas_lsc_integration/2026-12-13_045938Z_virtual_read_totalization_note.md
 Location: Sections 2–3; U0341/U1978/U2003 and classical deterministic transcript verification credited.
+
+[U2020] Conditional global native self-soundness reflection and sound proof-extension gap
+For any fixed sound ordinary explicit arithmetic proof checker of exponent k and true fixed arithmetic antecedent (in particular 0=0), the actual native prefix admission A guessing N^b-bit proofs of finite global soundness implications has, when max(1,kb)<d-1, true individually provable self-code instances requiring >N^b proof bits at every sufficiently large N, while adding the single true conditional uniform soundness axiom for that old code gives poly(log N)-length proofs; no polynomial translation of those succinct arithmetic instances into the old checker, no unrestricted SAT lower bound or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/33ee1524457f7f4a6eb435a0c9e259da862d7610/research/three_spine_agents/C4_cas_diagonal_magnification/2026-12-13_045536Z_conditional_soundness_reflection.md
+Location: Sections 2–4; U0028/U0465/U0943 and classical reflection credited; no new claim about propositional proof systems.
