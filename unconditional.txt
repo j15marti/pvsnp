@@ -10106,3 +10106,14 @@ Location: Section 2; classical cotree decomposition and U1951 credited.
 Combining U1951 and U1963 with the two-cofactor theorem removes the small-quotient restriction for full-essential cap-n complete MCSP: deterministic charged replays of a source generator suffice in poly(n)(T_G+N+1) time and O(S_G+poly(n)) bits, sound positives on arbitrary tables, thereby excluding exact ordinary SAT generators in the stated subpolynomial-space M^(1.5+o(1)) profile whose YES images are all full-essential; not a one-pass algorithm or unrestricted separation.
 Proof: https://github.com/j15marti/pvsnp/blob/57d78454274debfc4f2821124cb0314e8aadd341/research/three_spine_agents/B5_circuit_proof_audit/2026-12-13_023907Z_full_essential_cofactor_replay.md#3-full-essential-cap-n-exact-replay-synthesis-unconditional
 Location: Sections 3–4; scoped extension of U1963.
+
+
+[U1967] Sparse minimal-mask boundary lifting with charged lexicographic enumeration
+For U1950's ordinary checked contiguous QBF2 chunks, exact minimal-mask banks of at most K rows per cut and w=1+A+2^b permit O(m(1+Kw)) sequential same-contract queries of soft-O(q+Kw) encoded length, raw local time soft-O(mM+m(1+Kw)(q+Kw)), live bits soft-O(q+Kw); the indexed (.5,.5,.05,.15) chunk/count/bank/address schedule gives fanout .7, length .5, local 1.2, and allows logarithmic inner cuts on the checked sparse domain. No universal admission or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/74e3bd1d69f0f0cd413929383ac0b21c131ff540/research/three_spine_agents/C3_cas_speedup_space/2026-12-13_024342Z_sparse_symbolic_boundary_lifting.md#2-sparse-antichain-lifting-theorem-unconditional-on-checked-domain
+Location: Section 2; U1950, ordinary lexicographic self-reduction and antichain representation credited.
+
+[U1968] Symbolic boundary synthesis and microscopic-chunk circuit-size counterfamily
+Exact U1950 upward predicates admit source-bound symbolic gate-list replacement through explicit Sigma4 synthesis queries of polynomial size in local chunk, retained circuit and boundary-mask encoding, but fixed-layout width-three QBF2 sources with microscopic chunks, zero outer cut width and loglog M+O(1) inner cut width induce 2^K distinct boundary functions with K=M^(1-o(1)), forcing M^(1-o(1)) ordinary gates on some actual sources at the designated cut. The family is decision-easy; excludes universal small exact boundary representation, not arbitrary solvers or a separation.
+Proof: https://github.com/j15marti/pvsnp/blob/74e3bd1d69f0f0cd413929383ac0b21c131ff540/research/three_spine_agents/C3_cas_speedup_space/2026-12-13_024342Z_sparse_symbolic_boundary_lifting.md#3-symbolic-boundary-synthesis-with-explicit-fixed-level-queries-unconditional-query-equivalence
+Location: Sections 3–4; U1950/U1926 and elementary circuit counting credited.
