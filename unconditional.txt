@@ -10468,3 +10468,14 @@ Location: Section 2; U1884/U2029/U2030 and pnp U1063 credited, FLMV robust trans
 For a valid one-inner-separator QBF2 family with B,q=L^(1/2+o(1)) and complementary scenario unions encoding N independent truth-table bits, L=soft-Theta(N), universal self-contained source-adaptive d-output feature separation requires H+1+2^d>=N for H-bit fixed-decoder codes, and every accepted fixed certificate of a sound deterministic explicit-source NO checker requires Omega(N) sensitive source bits inspected (even with explicit PH calls); source-aware features and alternating selected challenges evade the respective restricted floors, no unrestricted lower bound or separation.
 Proof: https://github.com/j15marti/pvsnp/blob/a1b50e226115826d13bc28b004e0aa6d5ed6892f/research/three_spine_agents/C1_cas_recursive_contraction/2026-12-13_054031Z_hereditary_bootstrap_and_adaptive_separator_floor.md#3-adaptive-feature-separator-floor-and-deterministic-source-authentication-floor-unconditional
 Location: Section 3; U2013/U2016/U1987, elementary code counting and certificate complexity credited.
+
+
+[U2035] Iterated-log fixed-PH self-bootstrap exclusion
+For an exact ordinary uniform SAT or robust fixed QBF_k controller with finitely many fixed-PH auxiliary decision languages and physical query cap H_j(M)=E_{j-1}((log_j M)^a) for fixed j>=1 and a>=1 (E_j and log_j iterated binary exponentials/logarithms), exhaustive slow simulation and finite-composition-closed iterated-log deterministic time classes yield ordinary elimination preserving the charged joint exponents t,s, hence exclude strict matched ordinary forbidden profiles even for the specified superpolylog query scales; no arbitrary subpower extension, collapse-derived controller or separation proved.
+Proof: https://github.com/j15marti/pvsnp/blob/0203911959a9512ddc4a8f91c43fb0a06bf14fe8/research/three_spine_agents/C2_cas_high_ph_amplification/2026-12-13_054220Z_iterated_log_bootstrap_catalog_audit.md#2-iterated-log-self-bootstrap-unconditional
+Location: Sections 2–3; U2029/U2030, Cook–Levin and FLMV/Williams credited.
+
+[U2036] Actual-prefix-relative explicit suffix catalog floor
+For an ordinary quasi-linear-size two-sided pair-selector source with r private outer bits per side, exact per-history completeness against the actual reachable prefix family still requires 2^r distinct sound dominance-context records, even though the global decision is easy and a symbolic family is compact; an empty-catalog general missing-coverage predicate already includes raw QBF2. Restricted interface only, no unrestricted lower bound or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/0203911959a9512ddc4a8f91c43fb0a06bf14fe8/research/three_spine_agents/C2_cas_high_ph_amplification/2026-12-13_054220Z_iterated_log_bootstrap_catalog_audit.md#4-actual-prefix-catalog-red-team-unconditional
+Location: Section 4; U1969/U2014 and elementary set containment credited.
