@@ -10232,3 +10232,13 @@ Location: Section 2; U1962 trace and U1982 open target credited.
 The U1981/U1982 exact signed-shell algorithm, combined with sparse trace localization, decides and synthesizes minimum cap-n circuits on all polynomially sparse or co-sparse complete lex tables in one pass O(2^n) time and poly(n) bits without a varying-coordinate promise, and for min support <=2^floor(sqrt(n/(256 ceil(log2(n+2))))) in O(2^n) time and 2^o(n) bits; excludes exact ordinary SAT generators at source M^(1.5+o(1)) time and M^o(1) space restricted to those YES images. No all-input fast synthesis or separation.
 Proof: https://github.com/j15marti/pvsnp/blob/609a7a5d4a455cea5327a22c14511f21165eff1e/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-13_033940Z_sparse_trace_homogeneous_components.md#3-exact-sparseco-sparse-cap-n-synthesis-without-a-varying-coordinate-promise
 Location: Sections 3–5; U1981/U1982 signed-shell and FLMV Theorem 1.1 credited.
+
+[U1990] Exact two-NOT read-once sign grouping
+For a signed read-once function with negative leaf set D, an ordinary read-once formula uses at most two NOTs iff D is groupable, has a disjoint two-group cover, or the smallest groupable hull H of D has nonempty groupable difference H minus D; canonical tree tests and synthesis are polynomial, including nested NOTs, no arbitrary-circuit minimization claim.
+Proof: https://github.com/j15marti/pvsnp/blob/f59d464aed6f3d718189f3a256327380c86011d6/research/three_spine_agents/B5_circuit_proof_audit/2026-12-13_033447Z_unate_one_slack_module.md#2-two-not-read-once-synthesis-unconditional
+Location: Section 2; U1951 and elementary De Morgan normalization credited.
+
+[U1991] Unate one-slack negative-support module and exact replay synthesis
+Every nonmonotone unate e-essential function of ordinary circuit size <=e+1 either has a tree with at most two NOTs or admits a disjoint negative-support monotone module and quotient with one charged NOT and total <=e+1 gates; exact minimum cap-n synthesis for e=n-1 via raw-oriented charged generator replays takes poly(n)(T_G+N+1) work and O(S_G+poly(n)) bits. Together with U1966/U1970 excludes the matched ordinary restartable SAT generator subclass whose YES tables are full-essential or one-slack nonmonotone; no single-pass or unrestricted separation.
+Proof: https://github.com/j15marti/pvsnp/blob/f59d464aed6f3d718189f3a256327380c86011d6/research/three_spine_agents/B5_circuit_proof_audit/2026-12-13_033447Z_unate_one_slack_module.md#3-one-not-unate-circuit-module-dichotomy-unconditional
+Location: Sections 3–5; U1951/U1963/U1965/U1966/U1970 credited.
