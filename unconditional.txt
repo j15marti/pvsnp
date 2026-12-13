@@ -10372,3 +10372,14 @@ Location: Sections 2–4; U1950/U1993/U2000/U2014 and classical affine inconsist
 Any source-independent feature map on a b-bit port allowing affine-hull separation of every singleton/complement pair requires dimension at least 2^b-1 by affine independence; a failed pair has ordinary O(b)-gate predicates, while a source-adaptive singleton indicator repairs it. Restricted representation result, not a computational lower bound or separation.
 Proof: https://github.com/j15marti/pvsnp/blob/a6dd1f58c7b5c62d79c54101671741360821aa25/research/three_spine_agents/C3_cas_speedup_space/2026-12-13_044743Z_dual_affine_syndrome_lifting.md#3-feature-lift-refinement-and-fixed-feature-floor-unconditional
 Location: Section 3; elementary affine dependence, U1950 credited.
+
+
+[U2017] Universal owner challenge for arbitrarily shared outer assignments
+For a valid fixed-slot ordinary factored QBF2 source with D shared-inner scenarios and q-bit local circuits, one universal owner/occurrence assignment challenge plus exact global ID consistency and one existential local SAT witness gives an ordinary Pi2 (padded Sigma3) NO verifier in soft-O(D(q+log M)) branch time and bits, without cube/catalog or private-outer independence requirements; under a separately marked collapse assumption an actual fixed SAT decider supplies the low-block mode, but no general bit-local source normalization or separation is proved.
+Proof: https://github.com/j15marti/pvsnp/blob/e88bf119f33ebcc1726edbdf5d9ec530f8fba0b6/research/three_spine_agents/A2_cas_quantified_consistency/2026-12-13_045927Z_owner_challenge_no_verifier.md#2-exact-owner-challenge-verifier-unconditional
+Location: Sections 2–3; U1998/U2013/U2003 and classical independent quantifier partitioning credited.
+
+[U2018] Source-independent owner-map description floor
+For an ordinary near-linear-size factored YES permutation family with D shared-inner points and D microscopic slots, the unique owner map ranges over D! inverses, requiring Omega(D log D) bits in any universally covering source-independent fixed decoder description system, without excluding paid source-aware decoding or general decision procedures.
+Proof: https://github.com/j15marti/pvsnp/blob/e88bf119f33ebcc1726edbdf5d9ec530f8fba0b6/research/three_spine_agents/A2_cas_quantified_consistency/2026-12-13_045927Z_owner_challenge_no_verifier.md#4-explicit-failed-approaches-and-owner-map-representation-floor-unconditional
+Location: Section 4(d); elementary counting; no unrestricted lower bound.
