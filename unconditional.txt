@@ -10309,3 +10309,13 @@ Location: Sections 2–4; U1931/U1978/U1905 and classical alternating games cred
 For a genuine complete lexicographic n-input stream with polynomial total distinct leveled cofactors D, a capped ordinary one-pass direct-address parser and median-over-known-blocks policy acquire exact prefix state and make O((D+1)log(P+1)) mistakes/switches with O(2^n) word operations and poly(n) live bits at fixed polynomial cap P; U1983 gives exact cap-n minimum-prefix synthesis with polynomially many physically poly(n)-length fixed Sigma2 queries, and a charged Sigma3 fallback on overflow; cap-n equality with separated variable order has D>=2^floor((n+1)/5), excluding universal literal dictionary admission, not general synthesis or separation.
 Proof: https://github.com/j15marti/pvsnp/blob/4c7b385633c65b5622ec9692fd6c8655e27690b2/research/three_spine_agents/B1_lsc_conditional_synthesis/2026-12-13_041939Z_dyadic_cofactor_dictionary_templates.md#2-exact-one-pass-dictionary-and-sparse-template-errors-unconditional
 Location: Sections 2–4; U1983/U1895/U1938 and classical Bryant ordered DAG reduction credited.
+
+[U2005] Quadratic sparse-support localization sharpness
+Ordinary cap-n YES functions built from at-most-one-failed conjunction group, positive shell and charged dummy-variable slack have polynomial positive support t<=n^4 yet k=Theta((log t)^2)=Theta(log^2 n) varying coordinates, making U1988's quadratic order sharp without a full-essentiality promise; no computational lower bound.
+Proof: https://github.com/j15marti/pvsnp/blob/224cfdd977ab1e66be6dd6d3b7ee164d5f9dc6d4/research/three_spine_agents/B2_lsc_direct_lower_bound/2026-12-13_042043Z_projected_sparse_and_sharp_localization.md#2-quadratic-sparse-localization-is-sharp-in-order-unconditional
+Location: Section 2; U1988 credited.
+
+[U2006] Essential-projected sparse parser and exact minimum synthesis
+For genuine complete lex n-input tables, canonical aligned cofactor merges recover unknown essential coordinates and projected support up to n^a in one pass O(2^n) work and poly(n) bits for fixed a; with d=n-ess(f)<=n/(128(a+1)log2(n+2)^2), U1988 and U1981 yield exact cap-n final minimum or NO in the same bounds when either projected polarity is sparse, excluding the matched SAT generator subclass at M^(1.5+o(1)) time and M^o(1) space. No all-input fast synthesis or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/224cfdd977ab1e66be6dd6d3b7ee164d5f9dc6d4/research/three_spine_agents/B2_lsc_direct_lower_bound/2026-12-13_042043Z_projected_sparse_and_sharp_localization.md#3-essential-projected-sparse-cofactor-parser-unconditional
+Location: Sections 3–5; U1981/U1982/U1988/U1989 and U2004 credited.
