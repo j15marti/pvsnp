@@ -1,0 +1,8 @@
+# Totalization clarification to C5 authenticated virtual semantic reads
+Companion to [the main report](2026-12-13_045938Z_authenticated_virtual_semantic_reads.md), same UTC iteration. No separate theorem registration.
+
+In section 2 the genuine terminal trace must have an admissible transcript for every tuple of original quantified moves, including moves for which the semantic convention is rejection. Distinguish a genuine rejecting terminal state from a malformed *claimed transcript*. A genuine rejecting terminal state has A=0 and all E_i=1. For the universal-log identity this is essential: if every log is deemed invalid, forall l exists i (A(l) OR NOT E_i(l)) would be vacuously true even for a genuinely rejecting computation.
+
+Implement this by making the bit decoder total on the padded address domain (return the declared canonical dummy bit for out-of-range positions, or have the terminal algorithm halt with the prescribed output before reading such positions). Apply traps only to illegal transcript encodings, overrun of its promised fixed clock/read budget, or inconsistent claimed accesses. Genuine computations within the semantic game bounds always have a valid padded trace; invalid original moves are processed by the ordinary prescribed terminal algorithm. No transcript-validity condition rejects a trace merely because the terminal semantic answer is zero. The main proof then holds for all original move tuples, including the no-extra-block version, and the stated time bounds are unchanged.
+
+The semantic game and this totalization must be fixed uniformly and verified for actual admitted descriptors. No full-input solver or canonical coverage follows.
