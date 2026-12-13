@@ -10329,3 +10329,14 @@ Location: Section 2; U1897/U1920/U1941 and elementary semilattice algebra credit
 For a frozen uniformly accessible polynomial-size parameter and polynomial-time nonzero binary feature vectors, exact additive fingerprint coordinate evaluation on unrestricted ordinary circuit descriptions is parity-Circuit-SAT equivalent under polynomial-time Turing reductions via first-active-coordinate partition; a globally authentic polynomial-code fixed-PH inverse also yields forward evaluation and thus parity in PH, provided explicit same-parameter code slack or uncapped evaluation, but a promise-only inverse may return arbitrary off-image outputs and does not justify the implication. No parity separation or original coupled-cap hardness claimed.
 Proof: https://github.com/j15marti/pvsnp/blob/f573fca3e9f72764b3cb44a2e2ee45872121d978/research/three_spine_agents/B3_lsc_compact_mask/2026-12-13_042759Z_mergeable_mask_state_and_parity.md#3-binary-feature-parity-equivalence-and-global-inverse-audit-unconditional-implication
 Location: Section 3; U1940/U1941/U1979 credited.
+
+
+[U2009] Unsigned aggregate quotient and maximum-certificate-defect bound
+For any ordinary AND/OR/NOT Boolean function with e essential inputs, homogeneous AND/OR pair-cofactor equalities give an exact coarsest unsigned aggregate partition with r groups and CC(f)=CC(quotient)+e-r even without monotonicity; for any g-gate implementation, r<=1+6(g-C(f)+1), with C(f) maximum ordinary certificate complexity, hence at cap n residual gate cap n-e+r<=7(n-C(f)+1). No all-input synthesis or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/6f0b03f81c68c934a578c076a2d814753c08e50f/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-13_042947Z_certificate_defect_aggregate_quotient.md#2-exact-unsigned-aggregate-partition-unconditional
+Location: Sections 2–3; U1988/U1995 and classical modular decomposition credited.
+
+[U2010] High-certificate and expanded sparse replay synthesis
+For ordinary complete lex cap-n tables emitted by a deterministic restartable generator, paid pair-filtered replay plus exact unsigned aggregate quotient enumeration gives a sound minimum-synthesis sieve in poly(n)(T_G+2^n+1) time and O(S_G+poly(n)) bits, complete for residual gate cap <=floor(n/(16 log2(n+2))), including all cap-n YESs with n-C(f)+1<=n/(128 ceil(log2(n+2))) or smaller raw support <=2^floor(n/(256 ceil(log2(n+2)))) for sufficiently large n; excludes matched low-resource SAT generator subclasses via FLMV, not unrestricted reductions or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/6f0b03f81c68c934a578c076a2d814753c08e50f/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-13_042947Z_certificate_defect_aggregate_quotient.md#4-exact-paid-replay-synthesis-and-larger-support-regime-unconditional
+Location: Sections 4–5; U1989/U1995/U2006 and FLMV credited.
