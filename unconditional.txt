@@ -9953,3 +9953,14 @@ Location: Section 3; direct sorted-subset matching proof, classical uniform matr
 For one uniform exact robust ordinary QBF_k solver with simultaneous time M^(t+o(1)), space M^(s+o(1)), A=max(1,(t+(k-1)s)/k), C=t+ks, choose fixed Z>1,q>=1 with (C-k)Z<1,sZ<1,A/q<Z; B_0=1+kZ,B_(j+1)=1+B_j/q. A fixed l with max((t+(k+l)s)A/B_l,sAq^l)<1 excludes that solver by endpoint-local signed checkpoint bootstrap and fixed superlinear hierarchy clock, including explicit subpower fixed NP-intersect-coNP queries, in particular QBF2 (1.9,.5) and (2.08,.4); no new advice extension, compiler existence or separation.
 Proof: https://github.com/j15marti/pvsnp/blob/8594fcb0e59b8b27e6a06881628abb4e680b1fcf/research/three_spine_agents/A5_cas_forbidden_region/2026-12-13_011711Z_endpoint_local_checkpoint_bootstrap.md#2-endpoint-local-bootstrap-exclusion-unconditional
 Location: Sections 2–3; scoped extension of U1915/U1905, classical FLMV and Williams 5.3–5.4 credited, no priority claim.
+
+
+[U1938] Longest-prefix global-anchor minimum-stratum retirement
+For U1916's genuine lexicographic cap-n version space, a minimum-stratum predictor maximizing semantic common-prefix length with the current viable anchor forces every anchor-preserving mismatch to empty that entire stratum, giving at most H+n+1 selections/failure events for H anchors, with predictor acquisition via O(L+n) fixed Sigma2 decisions of length O(L+n); deterministic U1895 median acquisition still uses Sigma3, not a separation.
+Proof: https://github.com/j15marti/pvsnp/blob/cdf8cce064e1134750d282c14018a1ab2a5a3f79/research/three_spine_agents/B1_lsc_conditional_synthesis/2026-12-13_012820Z_longest_prefix_isolated_anchors.md#2-longest-prefix-replacement-lemma-unconditional
+Location: Section 2; scoped improvement to U1916.
+
+[U1939] Short affine isolation anchors and charged common advice
+For U1916 cap-n lexicographic minimum-prefix synthesis, descending independently sampled affine Toeplitz hash buckets give constant conditional probability of a .75-balanced viable anchor, yielding a uniform always-correct randomized one-pass algorithm with one fixed Sigma2 oracle, expected O(L^2) O(L+n)-bit queries and O(2^n+poly(n)) expected ordinary work, poly(n) peak bits and polynomial worst-case local updates on every tape; one charged nonuniform polynomial-length advice tape also suffices for worst-case linear ordinary work plus additive polynomial with the same oracle, without uniform advice acquisition, deterministic Sigma2 improvement, or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/cdf8cce064e1134750d282c14018a1ab2a5a3f79/research/three_spine_agents/B1_lsc_conditional_synthesis/2026-12-13_012820Z_longest_prefix_isolated_anchors.md#3-short-isolation-anchor-and-uniform-randomized-exact-synthesis-unconditional
+Location: Sections 3–4; classical pairwise hashing and witness sampling credited, no priority claim.
