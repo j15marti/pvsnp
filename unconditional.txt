@@ -10603,3 +10603,14 @@ Location: Sections 2–5; U2003/U2042/U2045/U2052, Baker–Gill–Solovay and Dr
 For fixed ordinary sound partial Sigma_k/Sigma_h NO verifiers of robust QBF_k with branch exponents e,f, charged existential local truth-preserving seed normalization of exponents tau_L,tau_H preserves the U2053 self-prefix diagonal when max(1,e,tau_L)^(h-k)*max(f,tau_H)<1, forcing a whole seed orbit of genuine FALSE targets missed on every diagnostic self-prefix source, with disjoint source-tagged orbits yielding at least 2^(m-|p|+b_i)/(h-k+1) missed strings at one fixed site length and, for h=k+1 and D=true, every winning first-block branch missed in low mode. No target-space density, efficient locator, collapse-derived coverage or separation.
 Proof: https://github.com/j15marti/pvsnp/blob/d7a29a863c9ad5aa05e67d2e5006965ba552654c/research/three_spine_agents/A5_cas_forbidden_region/2026-12-13_071222Z_orbit_saturated_hybrid_coverage.md#2-orbit-saturated-missed-no-theorem-unconditional
 Location: Sections 2–4; U2053/U2003/U1886 and classical complementary diagonal credited.
+
+
+[U2060] Exact bit-local three-occurrence quantified normalizer and robust missed-NO transfer
+Fixed-layout explicit QBF2 admits a length-regular quasilinear bit-local reduction with pointwise unique satisfying extensions, every inner variable occurring at most three times and each occurring outer variable in two adjacent opposite-sign clauses, by charged oblivious record sorting and locally indexed implication cycles; the FLMV simultaneous exclusion and U2053 hybrid missed-NO diagnostic transfer to the normalized image without materialization. No universal admission or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/557f83e87fecb7270c21577514bc5fda12a711df/research/three_spine_agents/A4_cas_universal_adversary/2026-12-13_071455Z_bit_local_three_occurrence_frontier.md#2-exact-bit-local-three-occurrence-normalizer-unconditional
+Location: Sections 2,4; U1886/U1949/U2003/U2053/U2059, Tovey, Batcher and Haviv–Regev–Ta-Shma credited.
+
+[U2061] Exact read-twice inner projection and shared-outer fallback
+For explicit QBF2 CNF falsifiers with every inner variable occurring at most twice, the existential projection onto all common outer bits equals the conjunction of outer-literal disjunctions of unmarked tree components of the opposite-sign inner occurrence multigraph; genuine NO iff every such disjunction contains complementary outer literals, decidable in soft-linear time and soft-linear writable space on the same implementation. No subcritical space transfer or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/557f83e87fecb7270c21577514bc5fda12a711df/research/three_spine_agents/A4_cas_universal_adversary/2026-12-13_071455Z_bit_local_three_occurrence_frontier.md#3-exact-two-occurrence-fallback-unconditional
+Location: Section 3; classical read-twice SAT and graph orientation credited.
