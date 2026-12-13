@@ -1,0 +1,78 @@
+# CAS-A2: Sample-minimum winning-domain transport
+UTC identifier 2026-12-13 20:02:34. P versus NP OPEN. Scoped unconditional implication and counterexample; no priority claim for classical teaching-set or minimum-witness arguments.
+
+## 1. Intake and target
+Read AGENTS.md, targeted current README and registry through U2258, original U1998/99, U2013, U2014, U2003, U2184, U2244, U2247, U2256 and pnp U1063. Recent U2245–58 reviewed in registry, not independently recertified. Relevant original links:
+- U1998/99 https://github.com/j15marti/pvsnp/blob/08c432e1a74eba104b1304d36eb829a5c037cdc2/research/three_spine_agents/A2_cas_quantified_consistency/2026-12-13_040607Z_forced_owner_profile_propagation.md
+- U2013 https://github.com/j15marti/pvsnp/blob/c66a874195b80435c7bd8cda3753d86dd1e11624/research/three_spine_agents/C1_cas_recursive_contraction/2026-12-13_043709Z_representative_cube_decision_separator.md
+- U2014 https://github.com/j15marti/pvsnp/blob/7f44b98c9112a46dfb798b983a5a055afda87d65/research/three_spine_agents/C2_cas_high_ph_amplification/2026-12-13_043937Z_symbolic_minimal_suffix_catalog.md
+- U2003 https://github.com/j15marti/pvsnp/blob/c9383b627f34e2b112f7415454c23f89ac3b1fd7/research/three_spine_agents/A5_cas_forbidden_region/2026-12-13_041537Z_hybrid_semantic_challenge_tail_trading.md
+- U2184 https://github.com/j15marti/pvsnp/blob/4da02adfb15609a84ec58ee2a564627ad5416fb3/research/three_spine_agents/A1_cas_microscopic_decomposition/2026-12-13_150154Z_fixed_descriptor_diagnostic_families.md
+- U2244 https://github.com/j15marti/pvsnp/blob/55cce144d33c743b197501c35e9e73dd07499b9f/research/three_spine_agents/A2_cas_quantified_consistency/2026-12-13_190009Z_winning_domain_guard_and_sparse_root.md
+- U2247 https://github.com/j15marti/pvsnp/blob/faf6e964d5ebac8d334292bdd0b5cd8302091405/research/three_spine_agents/A5_cas_forbidden_region/2026-12-13_191410Z_downward_boundary_rank_sparse_root.md
+- U2256 https://github.com/j15marti/pvsnp/blob/e0f4a43c43ff883b07aaca6eb750b66eee97d7d8/research/three_spine_agents/C3_cas_speedup_space/2026-12-13_195305Z_authenticated_oracle_generator_guard.md
+- pnp U1063 https://github.com/j15marti/pnp/blob/1e0c15a2c4c360dfa27c2c3e66a19bfe46e0486d/research/agents/lspv-3/2026-10-04_1635_LSPV-3_MULTICHANNEL1.tex (charged fractional recurrence only; historical SAT product frontier not reused).
+
+U2256 needs one exact SAT-transducer replay with charged cumulative configuration and YES-witness mass. Can a small fixed seed specify just a few authentic universal challenges, and the low guard directly verify their canonical feasible root without running any root search? This would retain one common leading root while permitting independent response witnesses, as required by U1998/99. It need not recover a whole selector as in U2013/14.
+
+Primary literature verified: FLMV https://lance.fortnow.com/papers/files/tst.pdf printed pp.5,27 (screenshots; use Corollary 7.12 and proof, not reversed printed antecedent of 7.11), Williams https://people.csail.mit.edu/rrw/automated-lbs.pdf p.A:21 Theorem 5.2 (screenshot). Classical counterexample-guided synthesis and teaching dimension credited to Jha and Seshia, Acta Informatica 54:693–726 (2017), https://doi.org/10.1007/s00236-017-0294-5 (author abstract at https://people.eecs.berkeley.edu/~sseshia/pubs/b2hd-jha-acta17.html). The following proof is independent of any synthesis algorithm runtime theorem.
+
+## 2. Sample-minimum guard theorem (unconditional implication)
+Retain exact U2184 fixed decoders and rational A,delta,beta, b=floor(m^delta), M0=m^(1+o(1)), M1=m^(A+o(1)). Let the actual high game, including legality, padding and all source checks, be H=exists w forall u exists z R(m,w,u,z), w padded to b. Denote P_u(w)=exists z R(m,w,u,z) and W=intersection over actual u of P_u^{-1}(1).
+
+Predeclare one fixed ordinary deterministic bounded-word interpreter for terminal checker codes, and one fixed sample decoder. A fixed-length h-bit seed d includes the checker code, normalized tape widths, and challenge-list encoding; it determines a list J_d of at most q legal physical challenge tapes for that checker. It may use the actual fixed Q1 via paid local decoder but never read candidate v or quantified response banks. It generates the same list regardless of v, including malformed/timeout behavior. Enforce deterministic validation and totalized bounded checker simulation. Fixed rational caps before candidate codes and m varies: h=m^(rho+o(1)), q=m^(ell+o(1)) (or fixed q), total sample decoding/validation m^(g+o(1)); per selected checker invocation INCLUDING actual challenge/response width, initial mutable state, full ordinary matrix evaluation, reads of Q1 and failures at most m^(t+o(1)). Full padded root compare costs soft-O(b). On conforming actual high code, t can be Af plus fixed slack, provided tape writing and universal interpreter overhead fit. Other seed codes are capped, malformed ones rejected. Fixed lengths or canonical explicit padding avoid ambiguity.
+
+For seed d define C_d={v: every u in J_d has a genuine z satisfying its coded terminal checker}. Define K_m to consist of lexicographic minima of NONEMPTY C_d over legal seeds. This K is fixed before eventual L,H codes: the high code is only a possible value in a predeclared capped seed, not a later change of K. In particular K can contain losing roots; U2244 does not require membership to imply truth. Claim:
+(i) K has a uniform ordinary Sigma2 membership guard with exponent a=max(delta,rho,g,ell+t).
+(ii) |K_m|<=2^h regardless of auxiliary response bank sizes.
+(iii) For the actual H with W nonempty, let w*=min_lex W. For any correctly coded seed whose checker is exactly the actual R, w* is the sample minimum iff the bad sets of its selected challenges cover EVERY root strictly preceding w*. Thus a small predecessor cover suffices for U2244 winning-root intersection, without a compressed root program, exact strategy circuit, deterministic acquisition or any oracle query.
+
+Proof. Existentially guess d and one full response tuple Z=(z_u:u in J_d) with actual fixed slots. Universally guess w' (b bits) and a full alternative response tuple Z'. The deterministic terminal predicate checks d legality, checks ALL selected R(m,v,u,z_u), and rejects if w'<v AND ALL selected R(m,w',u,z'_u). A malformed alternative response tuple cannot establish feasibility, but malformed d or own responses reject independently of universal choices. Universal choices cover all real alternative tuples. Both sides replay the same decoded list, using two independent response banks but one common root within each bank. Thus acceptance means v in C_d and no smaller v' in C_d. No assumption on full-game truth. Each d has at most one such minimum. For an actual H code, w* passes every sampled challenge; a smaller root is feasible iff it has no sampled failure. Equivalence follows, including empty sample (minimum all zeros). No adaptive sample selection from universal choices; choices fixed by d. Costs: both full response banks, actual root, sample generation, q exact terminal evaluations on both sides, comparisons, source bit decoding, all failures and all buffers are soft-O(b+h+G+qT). This yields (i)-(iii). QED.
+
+Two checkable mathematical sufficient conditions for existence of a small predecessor cover, NOT acquisition claims:
+(a) Define each failure row f_u(v)=1-P_u(v) restricted ONLY to v<w*. The GF(2) rank r of these rows implies a cover by at most r actual challenges: choose a row basis; each nonzero column in the original matrix must be nonzero on a basis row. Every predecessor column is nonzero by minimality. Unlike U2247, no degree bound on any response predicate, no global rank bound and no sparse-root conclusion required. If these basis challenges have legal short encodings, they constitute the seed.
+(b) On a finite decodable pool of genuine challenges, assume each predecessor fails on at least epsilon fraction (uniform or a declared fixed distribution). Let P be number of DISTINCT predecessor failure patterns on that pool. For q independent sampled challenges, a fixed pattern escapes with probability <=exp(-epsilon q). Union bound yields existence of a cover if q>(ln P)/epsilon (empty predecessor domain needs no sample). A fixed seed must still encode the actual sampled list; no random oracle or free pseudorandom seed compression. Neither full truth-table rank nor pattern density needs to be checked in the guard, but they are load-bearing existence premises for transport.
+
+## 3. Transfer to U2244 and charged margins
+Keep the exact U2184 diagnostic grammar unchanged; apply U2244 with the fixed K just constructed. Conditions are max(1,e,a)<A, Af<beta, A*kappa<delta. If exact high coverage and sample-minimum intersection hold on each required accepted FALSE high instance, then on the original positive-density code progression there is a missed genuine FALSE low descriptor IN K. Proof: L'=L AND K remains Sigma2; on selected code progression D=H and D'=exists v L', Q1 TRUE iff D', Q0 FALSE iff T(m,v). Soundness D'<=D=H<=1-D', hence D'=0. If H=0, genuine FALSE high miss; if H=1 and winning w* in K, it supplies actual low miss. No need for all high winners in K, no high-side root search, no change to high clock.
+
+Numerical prospective profile A=1.21, beta=.98, delta=.61, e=1.20, f=.80, kappa=.50, t=.968+small slack, ell=.20, rho=.25, g=1.168+small slack. For example a list of m^.20 challenges each encoded with at most m^.04 bits plus polylogs and fixed code fits seed m^.25. Actual tape expansion and checker work fully charged at exponent <=1.168+slack. Then a=1.168+slack<1.20, max(1,e,a)=1.20<1.21, Af=.968<.98, A*kappa=.605<.61. Domain cardinality <=2^ceil(m^.25) vs 2^floor(m^.61). Contrast naive bit-pinning of b root bits with q matrix checks per candidate and a SAT decider: no exponent bound on that serial search follows here. The new guard avoids paying deterministic search at all, not a claim that every such search is slow. This is an alternate sufficient transport contract, not a demonstrated general algorithm or an achieved actual diagnostic profile.
+
+## 4. Exponential sample counterexample on actual ordinary high games
+Given any conforming high game, append a first-tape filler s of N bits and a universal challenge a of N bits. Conjoin to the terminal predicate the deterministic condition (a=1^N) OR (s!=a). Independent quantifier strings merge. This extra game is true for exactly s=1^N, so it preserves the high decision and every original soundness/completeness property. Choose N=m^theta with 0<theta<min(A*kappa,Af,delta) when positive slack is available. The appended physical first tape, universal challenge, comparisons and bounds fit the same exponents up to subpower factors; original first tape cap and fixed diagnostic source are not changed except the verifier's permitted padding. If necessary require explicit slack for physical tape layout. The original unused padded suffix remains ignored and lexicographically zero at a minimum.
+
+In ANY sample of q<2^N-1 actual combined challenges for this padded checker, some a0!=1^N is absent. For every winning full root (w,1^N), the root (w,a0) is lexicographically earlier (same original prefix, lex order 0<1), and passes every sampled constraint: original successful replies still work, every selected filler constraint holds. Consequently NO sample minimum is winning. Even each failure row on the filler can exclude only a single point, and checking a filler challenge costs soft-O(N). The exact high decision has not changed; an alternative guard explicitly generating the all-one filler can avoid this counterexample. This rules out automatic bounded-sample acquisition for every high implementation, not arbitrary guards, unrestricted lower bounds, or a fixed diagnostic compiler coverage theorem. It also shows why low terminal branch time or low individual support is not a bound on predecessor-cover size. With an alternate prescribed root order the example must be adapted; no all-order exclusion asserted.
+
+## 5. Marked contradiction and barriers
+Assume P=NP solely here. Fix ordinary polynomial decision/search implementations for a finite collection of fixed PH languages before selecting fractional parameters. On an independently exact high verifier, prefix search can obtain w*. Finding a sample of q legal short descriptors that excludes all earlier roots is itself a fixed-PH search at the fully materialized physical scale (with explicit bounded evaluator and padded clock). Collapse does NOT imply existence of such a sample: Section 4 gives a semantic counterexample independent of search power. Nor does it supply fractional tape descriptions or predecessor failure rank/density for the actual high grammar. If an actual redesigned high mode plus low coverage satisfies Sections 2-3, the U2184 diagonal contradicts it; no such derivation is established. End marked contradiction.
+
+All exponents in guard on m, original high on M1. Indexed actual Q1 accesses only through fixed paid decoder; no source-as-pointer SAT query, oracle, exact counting oracle, assumed hardness or free witness acquisition. Uniform interpreter, fixed rational caps, logarithmic words, physical response lengths, all malformed branches and failed work charged. For the very same alternating realization peak workspace is at most branch time up to indexing overhead; cumulative mutable bit-time is at most (T+1)(S+1), not a circuit-move bound or a separate deterministic space simulation. The sample and guard arguments relativize given the same paid checker interface. Ordinary local reductions do not automatically handle arbitrary oracle gates. No natural-proofs usefulness/largeness assertion or demonstrated algebrization bypass. No proof of P vs NP.
+
+## 6. Executed exact finite tests and next smallest target
+Python audit: all 4096 families of three projected constraints on four roots, 32768 sample comparisons (13560 with nonempty full winning set), 1695 GF(2) rank/cover comparisons, 1600 explicit exists/forall comparisons with randomly generated literal two-choice responses, 32906 exhaustive singleton-exclusion padding sample checks. Zero discrepancies. Test code:
+```python
+from itertools import product
+def rank(rows):
+    piv={}
+    for x in rows:
+        while x:
+            j=x.bit_length()-1
+            if j in piv: x ^= piv[j]
+            else: piv[j]=x; break
+    return len(piv)
+for rows in product(range(16),repeat=3):
+    W=rows[0]&rows[1]&rows[2]
+    if not W: continue
+    w=(W&-W).bit_length()-1
+    E=(1<<w)-1
+    failures=[(~p)&E for p in rows]
+    best=4
+    for mask in range(8):
+        C,hit=15,0
+        for j in range(3):
+            if mask>>j&1: C &= rows[j]; hit |= failures[j]
+        assert ((C&-C).bit_length()-1==w)==(hit==E)
+        if hit==E: best=min(best,mask.bit_count())
+    assert best<=rank(failures)
+```
+Full executed script available in task output. Tests finite only, not actual universal compiler execution. Next smallest target: analyze the actual candidate high checker's PREDECESSOR failure rows or a small fixed pool of real compressed challenges, especially whether U2245 directional guards or U2255 pinned-cut verification yield a small cover after removing gratuitous padding. Prove source-bound sample intersection and complementary low coverage on the resulting fixed K, not an independent SAT solver. Repository review targeted, not full corpus audit.
