@@ -1,0 +1,80 @@
+# B1: Pigeonhole receipt admission on the exact certified high
+UTC iteration identifier 2026-12-14 04:21:36. P versus NP OPEN. Scoped unconditional same-H implication and oracle-interface countertest, not a general lower bound or priority claim.
+
+## 1. Intake and target
+Read AGENTS.md, targeted current README, shared directive, relevant unconditional entries and latest tail through U2383; original U2184, U2260, U2268, U2271, U2366, U2370, U2373, U2381, U2382, U2383 (targeted sections), registry diagnostics U2275/U2276/U2284. Reviewed pnp U1063 original and latest commit 4f01d905ae630fecc022340e96c02a4e78e51117; free GANN allowance not transferred. This iteration preserves literal U2373 H_C (including its U2366 fixed-graph case). U2381 supplies actual receipts by programs; U2382 uses ordinary selected SAT/affine reduction. Test whether universal finite-cardinality checks can certify the *existence* of an actual parent receipt without computing it, a different paid low mode for precisely the same frozen tail.
+Sources:
+- U2184 https://github.com/j15marti/pvsnp/blob/4da02adfb15609a84ec58ee2a564627ad5416fb3/research/three_spine_agents/A1_cas_microscopic_decomposition/2026-12-13_150154Z_fixed_descriptor_diagnostic_families.md
+- U2260 https://github.com/j15marti/pvsnp/blob/2d991db3ba7af6a497964e908003bd67b7dba265/research/three_spine_agents/A1_cas_microscopic_decomposition/2026-12-13_200444Z_self_induced_frozen_tail_portfolio.md
+- U2268 https://github.com/j15marti/pvsnp/blob/a45028e338330f343c71024f991490550969664c/research/three_spine_agents/B5_circuit_proof_audit/2026-12-13_203746Z_positive_envelope_frozen_tail.md
+- U2271 https://github.com/j15marti/pvsnp/blob/e611977e7d66d6b00850c40f9a75e8abcbef26fd/research/three_spine_agents/C1_cas_recursive_contraction/2026-12-13_204138Z_directional_owner_residual_blocks.md
+- U2366 https://github.com/j15marti/pvsnp/blob/df069ce658772cbce0f0168691f2db7dcf92c0df/research/three_spine_agents/A2_cas_quantified_consistency/2026-12-14_030445Z_output_directed_support_high.md
+- U2370 https://github.com/j15marti/pvsnp/blob/48b05a89a00ad7393b92c5bb612fbb444611c58d/research/three_spine_agents/B1_lsc_conditional_synthesis/2026-12-14_031843Z_guarded_root_hardness_and_coverage_transfer.md
+- U2373 https://github.com/j15marti/pvsnp/blob/e040e632393813df44f19936f956ba1d591d5baf/research/three_spine_agents/B5_circuit_proof_audit/2026-12-14_033348Z_certified_graph_selection_common_progression.md
+- U2381 https://github.com/j15marti/pvsnp/blob/6edf5b2ee710ad29bcf18dad645fc6f39c180d7c/research/three_spine_agents/A2_cas_quantified_consistency/2026-12-14_035949Z_split_receipt_fractional_cover.md
+- U2382 https://github.com/j15marti/pvsnp/blob/7a7eaf34cbacc59c5a0a134942a39369792b7828/research/three_spine_agents/A3_cas_reusable_certificates/2026-12-14_040925Z_address_conditioned_operand_rank_receipts.md
+- U2383 https://github.com/j15marti/pvsnp/blob/ea8c32568fc24809a35d72b150b39a88c7ce7c1e/research/three_spine_agents/A4_cas_universal_adversary/2026-12-14_041400Z_all_field_rate_collapse_countermodel.md
+- pnp U1063 https://github.com/j15marti/pnp/blob/1e0c15a2c4c360dfa27c2c3e66a19bfe46e0486d/research/agents/lspv-3/2026-10-04_1635_LSPV-3_MULTICHANNEL1.tex
+Primary literature: Papadimitriou, On the Complexity of the Parity Argument and Other Inefficient Proofs of Existence, JCSS 48 (1994) 498–532, p.529 PIGEONHOLE CIRCUIT and Proposition 3 (original PDF p.31 screenshot verified) https://kam.mff.cuni.cz/~matousek/cla/papadimitriou-parityarguments-complexity.pdf . Classical finite pigeonhole and U2260 finite distributivity credited. No assumption of one-way functions/permutations or inversion hardness.
+
+## 2. Exact pigeonhole receipt theorem (unconditional implication)
+Fix unchanged U2184 Q1, physical M=m^(A+o(1)), literal U2373 H_C=exists v forall u exists z R_C, v=(g,pi,B,w_o), exact certified accessor, its proof checker, bounded graph arity d, legal root/receipt widths, mandatory checks and clocks. Its actual high caps f=kappa=alpha=r up to fixed slack, A*r<delta<beta<1<A. No new high is defined. For every supported internal challenge u=(j,b,w), the actual R_C permits one forcing pattern on the genuine distinct parents and independent private B receipts. The actual witness width W is physically encoded in B and may be zero; use the entire legal Boolean port cube {0,1}^W with the original padding convention. If a port encoding excludes malformed strings, treat them as invalid receipts in the predicate below.
+
+For actual target signed parent s, write Good_s(x)=1 iff x is a legal complete receipt and B(s,x)=1. A common ordinary serialized circuit F supplied in c BEFORE u takes actual u, s, x and returns exactly W bits. Input widths, including any actual child-witness context used, and output wires all counted. Fix actual u,s and let F_s be that section of F. Define
+   J_s(x,y) =
+     (Good_s(x) OR F_s(x)!=0^W)
+     AND (Good_s(y) OR F_s(y)!=0^W)
+     AND (Good_s(x) OR Good_s(y) OR x=y OR F_s(x)!=F_s(y)).
+Then [forall x,y J_s(x,y)] => exists x Good_s(x). Proof: the complement of Good_s would otherwise be the entire cube of size 2^W, and F_s would inject it into the nonzero cube of size 2^W-1, impossible. The argument also holds at W=0. No map inversion, witness acquisition, counting algorithm or oracle occurs on the low branch. Equivalently every zero preimage or collision must expose a genuine receipt among its participating inputs; the classical PIGEONHOLE CIRCUIT total search existence is sufficient. F need not be injective on valid receipts or across distinct s. Conversely, for every nonempty receipt fiber a chosen valid a_s gives F_s(x)=x XOR a_s; its zero preimage is valid and it is injective. This proves exact finite existence of a section, not a common small circuit for all sections.
+
+For the actual forcing patterns P_i, of which there are at most 3^d, use tests T_i(t) selecting one assigned parent and a pair x,y, returning J_s(x,y). A legal empty pattern passes all tests, a nonforcing/invalid row fails all tests. If no pattern exists, reject. Real tests never disappear through padding. All tests use the literal B, genuine parent IDs and actual receipt legality; no guessed surrogate. Then
+   exists i forall t T_i(t)=1 => exists z R_C(m,v,u,z)=1,
+by pigeonhole for each selected parent, gluing their actual private witnesses only AFTER the same pattern is selected. Sound for all malicious v,c,u with mandatory checks. A common F covering one genuine pattern on each supported internal u suffices. Direct high cases use the exact immediate bit, including mandatory failures; common certificate malformation or timeout always declines.
+
+Eliminate row choice after u using U2260:
+   exists i forall t T_i(t) iff forall(t_1,...,t_K) OR_i T_i(t_i).
+Independent per-row tests are essential. Low matrix deterministic on (m,v,c,u,table): check common circuit format/caps and literal high-complement identity, repeat mandatory high checks and direct cases, generate actual finite forcing patterns, evaluate selected tests for every row, return OR. The universal table is physically padded with at most constant many parent indices and 2W-bit pairs. No new existential block after u; no choice of F after a challenged pair. This is one common c and pointwise sound U2260 row gluing on actual R_C, not an alternative high.
+
+If encoded F has length <=M^(lambda+o(1)), complete ordinary branch work soft-O(M^(max(r,lambda)+o(1))) by full B and F parsing and topological evaluation, constant number of rows/parents and witness comparisons, original certified access/proof checks and all failure work. Word width O(log M); any wide field uses actual words. All B/F ports, output bits, buffers, advice, selector table, copies and routing are charged. Thus q=max(r,lambda). No p*r term and no deterministic witness recovery required. The padded v copy costs m^delta separately. One may use a single fixed moving cap D=2^max(0,floor(A(n-1))-ceil(n^(2/3))) with n=bitlength(m), exactly as in U2381: bound c length by D and allow soft-O(D+m^delta+M^(r+o(1))+2^ceil(sqrt(n))) branch work, with explicit caps on every failure. This is o(m^A) including fixed interpreter overhead. Every fixed lambda<1 fits eventually, so the *same* L covers all such fixed profiles. Alternatively fix lambda<1 and apply U2260 verbatim with e=max(delta,A*q).
+
+Define one ordinary L declining off literal complement code of H_C and a fixed initial finite range. On its actual final pair progression, D'=exists v L<=H_C<=1-D', so Q1 is genuinely FALSE and L admits no v. If H_C accepts there, every winning padded root and every admitted common F has some genuine supported internal u for which every forcing pattern contains a parent failing the universal pigeonhole test. The exact same progression applies to all fixed strict F size profiles for moving cap. No assertion that H_C accepts there. No deterministic FLMV/Williams crossing. This is an unconditional exclusion of joint acquisition and a concrete low interface on the existing high.
+
+## 3. Acquisition attempt and a black-box countertest
+A compact shared witness selector a(u,s) gives F_s(x)=x XOR a(u,s) at near-linear overhead including width W. Thus this mode is never harder to instantiate than an already acquired subunit selector. It does not require inversion or a decoder for arbitrary admitted F. If the actual receipt is B(s,x)=B_base(s) AND [P_s(x)=0] with an explicitly described address-conditioned permutation P_s, use F_s=P_s, without knowing its inverse. On an actual legal U2366/U2373 guard-calibration root, replacing nonoutput receipts by such permutation tags preserves the original support; use identity at output or supply one legal output preimage. For supported parents, a zero preimage is automatically valid and no collision exists. Root and common map serialization and B_base framing are paid. This is an actual same-H coverage transfer on the calibration family, not a claim of hard inversion, not coverage on the final progression and not a strict improvement over every prior mode.
+
+There is no generic inexpensive construction of these maps merely from black-box receipt evaluation. Precise countertest: let N=2^W and an unknown singleton Good_a(x)=[x=a]. Suppose deterministic setup makes at most Q0 membership queries and produces a bank of at most K map evaluators; each evaluator is deterministic total with at most Q queries per input (no external advice depending on hidden a, and same caps on the all-zero oracle). Suppose for every singleton at least one map in the bank passes all J tests. Then
+   Q0 + K(2Q+2) >= N.
+Proof: run setup on the empty predicate. For each resulting map F, choose either a zero preimage x or collision x!=y (pigeonhole); it violates J with all-zero Good. Record every queried address in setup and the at most two evaluations for each selected violation, plus the selected inputs themselves. At most Q0+K(2Q+2) addresses. If this is <N choose a outside the set. On singleton a all these deterministic transcripts are identical, including setup and every selected violation; all selected inputs still invalid. Thus every map fails, contradiction. If the setup produces no maps the conclusion of coverage already fails. One can totalize budget failures before applying this argument. For K=1 and Q0=0 it gives Q>=2^(W-1)-1. This is an ordinary finite oracle-interface query bound ONLY, not an explicit circuit lower bound or a lower bound on existential common c. The explicit singleton circuit can expose a syntactically, and c can store it. The countertest refutes obtaining the map from a mere few membership probes, not from source-aware ordinary code analysis or a paid PH solver. Omitting either zero avoidance or collision avoidance is unsound even for W=1 with empty Good (identity or constant nonzero map respectively).
+
+MARKED CONTRADICTION: Assume P=NP. Fix one actual polynomial Circuit-SAT witness-search algorithm and fixed finite circuit-compilation exponent k including explicit instance materialization, output and search overhead BEFORE selecting fractional scales. For fixed B, a parent-pinned actual query has length soft-O(M^r) and a common selector can be obtained nonuniformly by specializing the fixed search circuit to the B code, with size at most M^(k*r+o(1)), outputting a default on unsatisfiable inputs. On a winning root there is a supported pattern for every actual u, so the XOR map provides coverage IF k*r<1. This regime is already covered by paid residual evaluation when the direct SAT exponent fits. Neither P=NP nor finite cardinality yields k*r<1 for the actual required root size, or a smaller source-aware map. In particular choosing a separately generated map for each parent after u does not supply the common physical F. Constructing a table of all parent witnesses might be much larger than M. High acquisition itself remains U2284's missing strict-rate implication; U2383 gives an oracle model countertest to treating qualitative bounded alternating completion as such an implication. END MARKED CONTRADICTION.
+
+## 4. Executed finite audit
+Python exhaustive check: W=0,1,2, every map F on the cube and every Boolean receipt subset. 4,114 map/subset cases; zero false admissions. Every nonempty subset admitted by the XOR map using its first witness. On empty subsets dropping zero avoidance caused 27 false admissions, dropping collision avoidance caused 82. Independently tested all 16 two-parent Boolean truth tables, two target signs, 16 support masks; all 512 forcing-pattern/independent universal row transpose checks agreed. Reproduction:
+```python
+from itertools import product
+for w in range(3):
+    N=1<<w
+    for F in product(range(N),repeat=N):
+        for mask in range(1<<N):
+            bad=[x for x in range(N) if not(mask>>x&1)]
+            ok=all(F[x]!=0 for x in bad) and len({F[x] for x in bad})==len(bad)
+            assert not(ok and mask==0)
+    for mask in range(1,1<<N):
+        a=(mask&-mask).bit_length()-1
+        bad=[x for x in range(N) if not(mask>>x&1)]
+        assert all(x^a for x in bad) and len({x^a for x in bad})==len(bad)
+for phi in range(16):
+    for b in range(2):
+        rows=[]
+        for pat in product((-1,0,1),repeat=2):
+            if all((phi>>(2*x[0]+x[1])&1)==b for x in product(range(2),repeat=2)
+                   if all(t==-1 or t==z for t,z in zip(pat,x))):
+                rows.append(tuple(2*i+t for i,t in enumerate(pat) if t!=-1))
+        for mask in range(16):
+            good=[all(mask>>s&1 for s in row) for row in rows]
+            assert any(good)==all(any(t) for t in product(*[(1,) if v else (0,1) for v in good]))
+```
+These are finite checks of combinatorial identities, not tests of the entire U2184 interpreter, actual high-controller acquisition or asymptotic budgets.
+
+## 5. Barrier and remaining edge
+Finite pigeonhole/distributivity reasoning works for arbitrary finite receipt predicates; it provides no nonrelativizing hinge. The black-box countertest explicitly uses a restricted membership interface and cannot be transferred to ordinary explicit B. No natural-proofs largeness/usefulness property for all Boolean functions or strong circuit lower bound is supplied; no claimed bypass. No low-degree extension changes the finite argument into an ordinary high-acquisition theorem; U2383's stronger oracle setting is diagnostic, not a transfer to ordinary Q1. Aaronson–Wigderson primary abstract https://eccc.weizmann.ac.il/reports/2008/005/ reviewed. The next smallest target is one actual strict collapse-derived high root on the final U2373 progression and a common forward map of encoded size M^(lambda+o(1)), lambda<1, covering one actual forcing pattern per u. A map independently verifiable on invalid receipts is weaker as a checking contract than computing every inverse, but no strict representational separation or acquisition theorem is proved. Stop optimizing special-case residuals absent such a transfer. Review targeted rather than exhaustive. No separation.
