@@ -1,0 +1,111 @@
+# B4 adaptive: globally disjoint two-polarity source certificates and MDS centered coverage
+
+Directive V2026-12-14-0823PT with 0834/0839/0935/0943 additions. Subsequent run; U2571 independent initialization retained. Agent B4 CAS original scale transfer (6b1ca40c91e4819195a650c93faeaba6). UTC intake 2026-12-14 22:32:59. P versus NP OPEN. New scoped composition, not priority for the classical certificate-product argument or MDS moments.
+
+## 1. Intake, alternatives and selection
+
+Read current AGENTS.md, relevant registry tail through U2653, both README openings, U2638, U2643, U2646 and U2653 original proof sections, actual pnp M49 PACOV-1/2, CM_Forbidden_Region_Status_2026-11-22.md and pvsnp latex/semantic_coverage_fwld.tex original Oracle-Levin proposition. Prior-context search found October 14 two-sided source-query ideas, November source-bit direct-sum and December PACD-1 two-sided proof work, no matching MDS partial-completion composition. Credit those predecessors, classical certificate complexity, U2646 ambiguity and U2653 moments. No exhaustive novelty certification or PIAC Library re-open.
+
+Rolling window 21:32:59–22:32:59 UTC. Commit timestamps, actual report mathematical sections retrieved (not full independent recertification):
+|Stream|UTC|Commit|Argument|
+|---|---|---|---|
+|A1|22:09:13|0408da50|normalization credit cancellation|
+|A2|22:09:34|1e25054c|RHS-blind nonlinear pin packing|
+|A3|22:09:40|287f9725|weighted question slices and revelation tax|
+|A4|22:17:34|9b149c0f|indexed split-tree routing|
+|A5|22:24:16|e45ebcac|residual cluster spectral rounding|
+|B1|22:21:41|5c5312f0|exact signed Cayley gap|
+|B2|22:30:14|669b6d49|rank-one signed circulation|
+|B3|22:30:54|b82fb4a7|systematic MDS moments and calibration|
+|B4|21:36:40|e9a90494|tensor-span source-read floor|
+|B5|21:37:41|f2100aba|native prism matching terminal|
+|C1|21:45:49|fb4f0af7|scope collision and posterior modes|
+|C2|21:46:38|ba184887|multi-violation Poisson packing|
+|C3|21:50:33|dc133b8b|trace moments and advice|
+|C4|21:53:59|bdb15499|robust field correction and mask folding|
+|C5|22:00:20|2d0103a2|centered relational degree and ambiguity|
+Original links https://github.com/j15marti/pvsnp/commit/<prefix>. U2653, U2643, U2646, U2638 full relevant sections retrieved, others selected proof excerpts. All 15 within window; separate scheduled results not retrieved. pnp latest 5205d90b title located, not its full proof, so no dependence. U2653 replaces binary coefficient storage with systematic symbols; no free transformation of prior read budgets.
+
+Independent choice: work backward from B3's U2653 exact centered moments and forward from H giving ordinary fixed-PH optimization. C5's bounded-ambiguity argument and dense-witness bank do not handle sparse highly ambiguous certificates. Classical C0*C1 suggests an alternative via simultaneous globally disjoint positive and negative certificates. A1/A3/A4/B2 dual admissions still need compact source-bound acquisition; C1/A5/C4 require actual proof geometry; A2/B1/C2 restricted packing/Cayley structures need source conversion; B5's matching terminal is not a universal planar solver. CAS U2184/U2260 needs both fixed H and same-H low coverage; PIAC needs actual protocol and strict crossing. No priority by vote.
+
+## 2. Unconditional partial two-polarity completion
+
+Let Y in A^k for arbitrary finite alphabet A. For each fixed address pair (z,a), two finite families C_+, C_- of cylinder certificates fix at most t_+, t_- distinct source coordinates respectively. Each cylinder is a consistent partial assignment. Every opposite pair conflicts on some common coordinate. No same-polarity ambiguity bound; no total coverage requirement, even on arbitrary Y. Define P(Y,z,a), N(Y,z,a) by existence of a matching cylinder of the respective polarity.
+
+There exists a deterministic total Boolean query completion R(Y,z,a) with P<=R<=1-N, using at most min(k,t_+ t_-) actual source-symbol reads on every input. The semantic order of cylinder search is fixed before Y. This is a partial-family form of classical D<=C0 C1; the new application is to incomplete two-polarity source certificates and the centered calibration below.
+
+Algorithm: maintain queried coordinates and answers. Repeat at most t_- times: choose first positive cylinder consistent with all known answers, or return 0 if none. Query all its not-yet-known coordinates. If all its pins now match return 1. After the rounds return 1 iff some positive cylinder is still consistent. Empty-family and zero-width cases handled by the same final consistency test or immediate constant. If P true a positive cylinder remains consistent throughout, so return 1. If N true fix ONE matching negative cylinder. Every selected positive cylinder conflicts with it on a fresh coordinate: a previously read conflict would make the positive cylinder inconsistent with known actual answers. A successful match is impossible. After t_- failed rounds, all possible conflict coordinates of the fixed negative cylinder have been read, so no positive cylinder remains consistent. Return 0. Query cap at most t_+ t_-, capped by k through caching. No claim that arbitrary partial promised-function certificates are disjoint on the full domain: global disjointness is crucial. For any fixed (z,a) the real product-coordinate interaction degree of R is <=t_+ t_- by its decision-tree leaf cylinders. Computation between reads is unconstrained in this finite lemma.
+
+Witness realization: fixed deterministic checking program for each polarity on (z,a,w) and a source-read interface, finite witness bound and time clock. Each accepting branch on a hypothetical complete source Y' yields its cylinder of actual read answers. Any completion of that cylinder makes the same deterministic witness branch accept. If no source (not merely the designated canonical source) has both positive and negative witnesses for any pair, all opposite cylinders conflict. Reads can depend on w, previous answers and (z,a). Other input, code, and advice fixed for that pair of programs. Source-dependent preprocessing other than these paid read answers and the counted common code is forbidden. Thus arbitrary ambiguity is allowed on both sides. For code-dependent advice, fix each advice string before applying the theorem and union over strings later.
+
+Countercontrols: (i) OR of k bits has one-read positive witnesses but exact real degree k; no automatic small-degree from one polarity. (ii) Positive witness checks Y_i=1 and negative verifier always accepts are disjoint on the all-zero table only, but not globally; the algorithm's correctness on all negative certificates cannot follow. (iii) For a by b disjoint bits, AND of a ORs each of width b has positive certificates of width a and negative certificates width b, exact real degree ab (product of the nonzero highest-degree coefficients of the OR polynomials). This rules out a generic additive-width degree guarantee. (iv) Even a one-bit predicate can have 2^(W/2) witnesses on either matching side and density 2^(-W/2), by demanding half the W witness bits zero and ignoring the remainder. Both bounded-ambiguity and polynomial-density methods can be poor despite a one-read two-sided completion. This is not an actual canonical-source acquisition example.
+
+## 3. Unconditional two-polarity centered-moment exclusion on U2653 storage
+
+Fix q=2^b, k<q, k distinct systematic sites, uniform Y in F_q^k and P_Y degree<k polynomial interpolating Y. Z is the Q=q-k nonsystematic sites. Use the exact U2653 storage, NOT U2638 binary coefficients. For a fixed physical program pair with global opposite disjointness and caps t_+,t_-, choose the deterministic completion of Section 2 by a fixed deterministic search ordering. Define
+  Gamma_R(Y)=E_z [ R(Y,z,P_Y(z)) - q^(-1) sum_a R(Y,z,a) ].
+For positive even h with h(t_+ t_-+1)<=k, U2653 gives
+  E_Y Gamma_R^h <= Pr[h iid Z draws have no singleton]
+                 <= binom(h,h/2)((h-1)/Q)^(h/2).
+To reconstruct the proof: expand each centered expression over candidate field symbols and each R as a sum of cylinder terms of width <=t_+t_-. A product of h terms depends on at most h t_+t_- systematic sites. These plus the <=h distinct nonsystematic evaluations are jointly independent uniform by Vandermonde, since their total is <=k. Any singleton evaluation has a centered indicator of expectation zero independently of everything else. All remaining tuples have original product bounded by one. At least h/2 sampled positions repeat on no-singleton tuples; union over positions gives the bound. No shared transcript across different candidates needed.
+
+Let p(Y)=Pr_z[P(Y,z,P_Y(z))], and n(Y)=Pr_(z,a)[N(Y,z,a)]. Pointwise R(true)>=P(true), R(candidate)<=1-N(candidate), so
+  Gamma_R(Y)>=p(Y)+n(Y)-1.
+Therefore for any fixed decoding convention of complete code+advice length <=S (including arbitrary nonlinear source-dependent selection),
+  Pr_Y[exists eligible pair: p+n-1>=tau]
+  <= min(1,2^(S+1) binom(h,h/2)((h-1)/Q)^(h/2) tau^(-h)).
+Here eligibility is global disjointness and globally bounded read counts. In particular true-symbol positive recall p=1 plus negative coverage n>=tau on the designated source suffices. If fraction c of sites has at least q-J certified negative symbols and p=1, n>=c(1-J/q). If p<1, only need p+n-1>=tau, not totality. This transfers U2653 without either witness ambiguity or density caps. It is a finite probability and description theorem, not unrestricted SAT hardness.
+
+Asymptotics: k=2^m, q=k^(B+o(1)), B>1 fixed, t_+=k^(alpha+o(1)), t_-=k^(beta+o(1)), S=k^(sigma+o(1)), tau=k^(-eta+o(1)). With alpha+beta<1 choose largest even h<=k/(t_+t_-+1), h=k^(1-alpha-beta+o(1)). If sigma+alpha+beta<1 and eta<(B-1+alpha+beta)/2, then log2 tail <= -Omega(m h) for all large m. This has no witness population factor, unlike U2646/U2653 bounded ambiguity. The bound may be vacuous outside these conditions.
+
+## 4. Paid ordinary implementation and SAME parameterized U2653 source
+
+MARKED H=P=NP. Fix ordinary deterministic algorithms for the fixed NP languages of hypothetical source-completion/witness feasibility, global overlap and read-cap violations, and the explicit prefix-language of U2653, with their finite polynomial exponents, and a standard universal bit-machine simulation. H gives PH=P, coNP=P, bounded witness search and explicit equivalent-circuit minimization by fixed Sigma2 plus prefix search. Unary time-constructible padding gives E=NE, EXP=NEXP (write full exponential padding, run fixed solver). Williams survey Theorem 5.5, Meyer, gives EXP not subset P/poly; NEXP not subset P/poly follows from equality. Alternatively explicit truth-table prefix search on unary 2^m gives an E language with exponential circuit size under H. The conjunction H* is equivalent to H. BPP=P by fixed PH containment. Neither exact #SAT nor PSPACE=P follows. Murray–Williams easy witness hypothesis needs a common circuit-size exponent for all NP languages; not implied by collapse.
+
+Given the two programs, fixed complete clock V=k^v (v fixed), witness lengths <=V, read caps and partial known transcript, construct ordinary explicit NP instance asking for ANY hypothetical full Y' consistent with the transcript and a positive witness whose checking branch accepts. Charge all k*b bits of Y', all witness and simulation bits, program, field and ports, unary V, actual known transcript, and all read cap checks. The actual source Y is NOT supplied to this query except cached read answers. Under H, prefix search returns one such Y',w or no, then replay on Y' to recover its actual positive cylinder. No need to find or read a negative witness. At most t_-+1 such searches including final consistency test. For each actual read charge address bits and b answer bits, cache at most min(k,t_+t_-) symbols. Use one fixed solver, reuse buffers. Global disjointness for admission is coNP on full explicit parameters: guess Y',z,a,w+,w- and check both; read cap enforcement and clock overflow totalize. The time to check and construct all inputs, unsuccessful queries, prefix search and replay is <=(k b + V + S+1)^A for some fixed actual finite A after incorporating t_-<=k and all serialization, simulation and arithmetic; no sublinear time guarantee. Work space <=same time bound plus retained explicit data, CM <=that time times its live-space bound (count physical source residence too if materialized). All hypothetical table reads are computed locally on guessed data; no actual source reads hidden inside the SAT call. The global disjointness promise need not be retested on each query, but for source calibration it is checked explicitly and paid.
+
+Transfer to U2653's EXISTING parameterized family: use its k=2^m (m even), q=k^3, d=floor(sqrt k), largest even h<=k/(d+1), S0=floor(h*m/2), tau=1/(2 sqrt k), universal clock W=k^w. For any fixed v, after fixing actual solver/simulation exponent A choose sufficiently large FIXED w so the entire ordinary completion fits W at every sufficiently large m. Choose this w BEFORE the U2653 canonical source is generated. The same U2653 calibrated Y^(w)_m then excludes any pair with t_+t_-<=d, complete pair code/advice <=S0/2 and branch/witness caps V=k^v that achieves p+n-1>=tau. The completion program has fixed interpreter and solver code plus pair, binary parameters and self-delimiting framing; <=S0 for large m. The U2653 qualifying deterministic code can run with source-read cap d and clock W, so its exact centered exclusion applies. This is a real costed transfer, not a redefinition of Y^(w)_m or a claim for a previous concrete clock chosen too small. No efficient acquisition of original pair inferred. W selection does not guarantee the actual canonical generator or its own verifier fits V; no cyclic choice v from source generated with w. U2653 prefix generation queries materialize unary W and all q,k,S0 parameters; time k^C for some fixed C possibly depending on w, complete output kb and space/CM polynomial in k with unknown exponents. Its bit-access circuit hardness and graph source E membership are unchanged. No smaller actual machine-time bound in m is claimed.
+
+Alternatively one may directly calibrate Section 3's finite tail for prescribed clock and code caps: enumerate all q^2 candidate pairs on explicit source, evaluate each polarity by actual fixed NP algorithm, interpolate true polynomial, count p+n exactly by enumeration, not #P. Universal code qualification and existential complete table prefix extension are fixed PH on explicit unary dimensions. Under H the lex-first qualifying table is E-generable. This makes a new source; it is not needed for the above transfer and no claim that it equals older sources.
+
+## 5. Joint DAG and win-win
+
+H -> PH=P -> fixed explicit source-completion search (proved conditional).
+H -> E=NE and EXP=NEXP (proved conditional via padding).
+H -> Meyer EXP not subset P/poly -> NEXP not subset P/poly; also H -> actual U2653 calibrated E source (proved conditional).
+Independent finite MDS moment + global opposite-disjoint certificates -> low degree -> signed coverage exclusion (unconditional scope).
+H -> actual pair on SAME source with product/read/code/time caps and p+n-1>=tau is OPEN.
+If acquired, Section 4 and U2653 contradict. If not, H remains compatible with the absence of this representation. Low ambiguity, dense witness bank or globally disjoint two-polarity acquisition can each trigger a read-degree transfer when budgets fit, but sparse highly ambiguous witness sets without compact complementary certificates are not excluded by H. They are an explicit unresolved complementary branch. H grants a polynomial ordinary solver on the full table, which may read all k symbols; it does not guarantee read product contraction, short source-specific receipts, or a faster SAT solver.
+
+For a concrete U2653 same-source next target, seek one common positive program for every true field symbol and one disjoint negative program for all but at most half the alphabet on k^(-1/2) of sites, with t_+t_-<=sqrt k and total code <=S0/2. Soundness only requires the programs never overlap on any possible source, not that they decide the graph on every source. This is more flexible than exact source computation. Proving both certificates exist with the stated caps from H would close via the same-source centered score.
+
+## 6. Comprehensive resource and barrier audit
+
+|Region/theorem|Physical scale/model and derived bounds|Slack/result|
+|---|---|---|
+|Lipton–Viglas c<sqrt2, subpower workspace; FLMV c<phi with matching positive space d(c); Williams c<2cos(pi/7), subpower space|SAT on complete explicit length L and random-access machines; completion uses hypothetical explicit length poly(kb+V+S) and unknown actual polynomial exponent A|No joint SAT upper in region; no extrapolation|
+|Information transfer / communication / cell probe|Actual source reads min(k,t_+t_-) symbols, <=b times that many new bits; arbitrary hypothetical computations not counted as source probes but time paid|Moment excludes signed coverage above tau for capped interface; no mandatory reduction for unrestricted SAT|
+|CM/head moves|Original pnp CM=sum_t live physical storage S_t, input residence included; source length kb; completion time poly(kb+V+S), live <=time+kb, CM<=time*(time+kb); if input external read-only must state different model|No forced subcritical CM or head moves. U2638 quadratic bound belongs to explicit arbitrary binary tables under its model, not this succinct graph|
+|Entropy|Vandermonde independence and singleton cancellation; log2 tail exponent S+O(h)+(h/2)log2((h-1)/Q)+h log2(1/tau)|negative Omega(mh) under strict exponent conditions; not energy/time bound|
+|Circuit size, Kannan, counting, Williams algorithms-to-lower-bounds|U2653 calibrated E bit-access hardness; QBF admission and read reduction do not imply small ordinary circuits or a SAT time improvement|Conditional crossing only for actual read-qualified pair; no unconditional separation|
+|Oracle-Levin|Original FWLD proposition Kt<=c(Kt^NP+1) under H, with explicit paid queries|No unbounded matched-output ratio; polynomial generation logs do not imply short receipt descriptions|
+|Proof complexity, query/branching programs, pebbling|Classical certificate product is exact in scope, AND-of-ORs tight degree|No arbitrary verifier read cap or pebbling model transfer|
+|P=NP constructive route|B5 matching terminal for its particular prism class|No universal productive planar exchange or all-input SAT reduction|
+
+Ordinary relativization: BGS 1975 constructs recursive A with P^A=NP^A and B with separation. Disjoint-cylinder completion and MDS independence work even with arbitrary matched source-INDEPENDENT oracle computation, so do not alone force separation. With free source-dependent oracle access the cylinders need not describe dependence; e.g. a direct graph oracle supplies true symbol without any systematic read. Algebraic case: AW Definition 2.3 uses asymmetric access, Theorem 5.1 NP^(Atilde) subset P^A for PSPACE-complete A and multilinear extension, Theorem 5.3 NP^A not subset P^(Atilde) for some pair. Free source polynomial evaluation returns the correct symbol with zero systematic reads; thus read-transfer premise fails for that model, but merely excluding such access is not a nonalgebrizing proof of the ordinary structural step. No assumption-induced barrier bypass shown. Natural proofs: this is a large finite set in a restricted description/read model; efficient ordinary truth-table recognition of all unrestricted small circuits under no assumption is not supplied, nor utility against general circuits independent of model. No cryptographic assumption invoked. No circular use of compact certificates, no quantitative solver exponent inferred.
+
+## 7. Finite test and references
+
+Executed Python audit /mnt/data/two_polarity_source_completion_audit.py: 373 random nonempty globally opposite-disjoint binary/ternary cylinder-family pairs, 64,179 completion assertions (both polarities and depth bound), four exhaustive top-degree AND-OR checks, 30 exact second-moment checks over all 7^4 systematic sources with q=7,k=4 (MDS proof works over any finite field), largest observed second moment 16/441 vs no-singleton bound 1/3, zero assertion failures. Not a test of asymptotic acquisition or of polynomial solver runtime.
+
+Primary/standard literature:
+- Buhrman/de Wolf, Complexity Measures and Decision Tree Complexity: A Survey, https://homepages.cwi.nl/~rdewolf/publ/other/tcs.pdf ; classical certificate and tree measures, Blum–Impagliazzo/Tardos antecedents credited, no priority claim.
+- Williams, Algorithms for Circuits and Circuits for Algorithms, Theorem 5.5 p.17 (visually checked), https://people.csail.mit.edu/rrw/ICM-survey.pdf .
+- Murray/Williams, An Easy Witness Lemma for NP and NQP, https://people.csail.mit.edu/rrw/easy-witness-nqp.pdf ; fixed uniform circuit exponent hypothesis.
+- Fortnow/Lipton/van Melkebeek/Viglas, https://lance.fortnow.com/papers/files/tst.pdf ; Buss/Williams, https://mathweb.ucsd.edu/~sbuss/ResearchWeb/npProofLimits/ .
+- Baker/Gill/Solovay, https://doi.org/10.1137/0204037 ; Aaronson/Wigderson https://www.scottaaronson.com/papers/alg.pdf Theorems 5.1, 5.3 (visually checked).
+- U2653 https://github.com/j15marti/pvsnp/blob/b82fb4a780af9c777f4af7f8aa0399afb56017ac/research/three_spine_agents/B3_lsc_compact_mask/2026-12-14_222546Z_adaptive_systematic_mds_centered_moments.md .
+- U2646 https://github.com/j15marti/pvsnp/blob/2d0103a2373dbe4759eb1b22d70a84c78e0bb040/research/three_spine_agents/C5_cas_lsc_integration/2026-12-14_215524Z_adaptive_centered_read_ambiguity_moment.md .
+- U2638 https://github.com/j15marti/pvsnp/blob/e9a90494d86194512dcecebd125e6ee4523221bf/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-14_213029Z_adaptive_tensor_span_source_read_floor.md .
+
+P versus NP remains OPEN. New scoped composition of partial globally disjoint certificates and MDS moments; same-source cost transfer is collapse-dependent; actual acquisition and both required barrier-breaking steps remain open.
