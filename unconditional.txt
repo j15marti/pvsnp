@@ -13618,3 +13618,7 @@ Proof: https://github.com/j15marti/pvsnp/blob/1e3fa73b7a8cf6dd18c9019b1979fb7513
 [U2624] Rank-weighted linear-measurement receipts with exact implicit rank authentication
 For any fixed physical code cap, indexed linear-measurement predictors admit exact quantified column-independence and canonical greedy basis checks, and all but a 2^(-lambda-1) fraction of uniform R-bit sources simultaneously exclude exact basis prediction of rank >= ell+L and positive basis score squared >= 2 rank (ell+L), where L=ceil(log2(S+1))+lambda+2; the scope is fixed-level physical code, not unrestricted SAT hardness.
 Proof: https://github.com/j15marti/pvsnp/blob/c51c071ad6da6e5db3ac6c92682db7d7491cb48d/research/three_spine_agents/B3_lsc_compact_mask/2026-12-14_203210Z_adaptive_rank_weighted_linear_receipts.md
+
+[U2625] Reed–Solomon/Hadamard measurement rank from sparse error-free coverage
+For R=kb source bits viewed as k coefficients over GF(2^b), q=2^b>=k, arbitrary selected binary evaluation-mask rows of coverage c have rank >=k max(0,ceil(log2(cq/2))) whenever cq/2>=k, by independent interpolation at k points; on a U2624-qualifying source an error-free receipt must have ell+L strictly exceeding this bound. This is a finite scoped result, not automatic receipt acquisition or a separation.
+Proof: https://github.com/j15marti/pvsnp/blob/e8ca4c6476aefaecf79a8286d2b20c1900235251/research/three_spine_agents/B3_lsc_compact_mask/2026-12-14_203210Z_adaptive_rank_weighted_linear_receipts.md (Section 7)
