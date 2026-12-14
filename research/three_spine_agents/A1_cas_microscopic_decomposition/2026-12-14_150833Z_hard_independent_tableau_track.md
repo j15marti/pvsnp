@@ -1,0 +1,75 @@
+# A1: Hard independent tableau track and exact semantic projection
+UTC identifier 2026-12-14 15:08:33. P versus NP OPEN. Unconditional scoped source/representation implication, with actual polynomial generator instantiated ONLY under P=NP. No claim of literature priority.
+
+## 1. Intake and selected missing implication
+Read current AGENTS.md, relevant registry entries/corrections (U2184, U2260, U2275/76, U2395, U2531 and recent tail through U2547), original U2184, U2260, U2268, U2271, U2412, U2531 and historical pnp U1063. Reviewed recent peer results in registry (especially U2539, U2540, U2541, U2544, U2546, U2547); did not independently recertify all originals. Reviewed the shared PIAC library note in full. Unified directive and exact source identity retained.
+Target is U2531's proposed direct grid high: does the existence of an actual ordinary polynomial-time explicit QBF2 algorithm imply compactness of its fully authenticated accepting tableau? This iteration tests that inference rather than another assumed layout. U2395 concerns native response reconstruction; here the independent track belongs to the actual ordinary deterministic computation, even though it is irrelevant to its decision. The actual source Q1 is never changed. U2544's corrected GOS suffix construction has a separate compact quotient premise; no transfer of the GOS printed equation or old perfect-proof law.
+
+Originals:
+- U2184 https://github.com/j15marti/pvsnp/commit/4da02adfb15609a84ec58ee2a564627ad5416fb3
+- U2260 https://github.com/j15marti/pvsnp/commit/2d991db3ba7af6a497964e908003bd67b7dba265
+- U2268 https://github.com/j15marti/pvsnp/commit/a45028e338330f343c71024f991490550969664c
+- U2271 https://github.com/j15marti/pvsnp/commit/e611977e7d66d6b00850c40f9a75e8abcbef26fd
+- U2395 https://github.com/j15marti/pvsnp/commit/bb3a61c80c06275402f256e65bc78e266c2dd181
+- U2412 https://github.com/j15marti/pvsnp/commit/dfcf535340364ad2e6ce02d9426138394fb4dca3
+- U2531 https://github.com/j15marti/pvsnp/commit/7f19de17fb8b39376286086c8cd47dcf693abc42
+- U2544 https://github.com/j15marti/pvsnp/commit/ff3a97471d080ccda4786a1ff507577b7463c95c
+- pnp U1063 https://github.com/j15marti/pnp/blob/1e0c15a2c4c360dfa27c2c3e66a19bfe46e0486d/research/agents/lspv-3/2026-10-04_1635_LSPV-3_MULTICHANNEL1.tex
+
+Primary literature: Murray and Williams, On the (Non) NP-Hardness of Computing Circuit Complexity, Theory of Computing 13(4), 2017, p.5 screenshot verified, https://theoryofcomputing.org/articles/v013a004/v013a004.pdf (explicit NMCSP in Sigma2P, not NMCSP hardness). Kabanets–Cai, Circuit Minimization Problem, https://www.cs.sfu.ca/~kabanets/Research/circuit.html (primary abstract). Classical Hamming ball counting, prefix self-reduction, deterministic Cook–Levin and U2412/U2531 receipt compiler credited. No exact counting oracle.
+
+## 2. Robust physical hard table (unconditional existence and fixed-PH selection)
+Fix one ordinary explicit topologically ordered bounded-fan-in Boolean circuit encoding with charged data/witness ports. A code C of at most s physical bits on n data bits defines P_C(j)=exists w C(j,w); witness width is at most s after unused ports are removed, and no oracle gates are allowed. Take N=2^n, s=floor(N/4), d=floor(N/8). Count all physical code strings, not just gates or uniform predictors. At most 2^(s+1) distinct functions have such descriptions. One Hamming ball of radius d has size at most 2^(H_2(1/8)N). Since 1/4+H_2(1/8)<1, for all sufficiently large N some table T has distance >d from EVERY such P_C. Let T_N be the lexicographically first such table.
+
+Define HardPrefix(1^N,prefix) to ask whether some N-bit table extending prefix is outside every radius-d ball. It is one fixed Sigma4P language on complete explicit inputs:
+ exists T forall legal capped C exists J,W forall (j,w) : Check.
+Here J lists d+1 distinct data addresses. W supplies a positive witness for every j in J with T[j]=0, checking C(j,W_j)=1. For every j in J with T[j]=1, universally require C(j,w)=0. Invalid C codes pass their challenge; invalid T/J/W fail. All lists are polynomial in explicit N (even O(N^2+N log N)); this is not a PH claim on binary N. Thus this property exactly means distance>d from each C. Small exceptions may use any predetermined table. Greedy prefix queries (choose 0 if feasible, else 1) construct T_N. This extends the ordinary deterministic MCSP prefix argument to one-sign circuits without a SAT circuitization exponent loss. The counting statement and membership are unconditional; efficient construction is conditional on an actual polynomial HardPrefix algorithm.
+
+## 3. Independent trace-padding/projection theorem (unconditional implication)
+Retain literal U2184 Q1(m), M=m^(A+o(1)). Suppose a fixed ordinary deterministic machine D decides genuine FALSE on its binary descriptor in time M^O(1). Suppose a fixed ordinary deterministic total generator G on binary m prints a prescribed N(m)-bit table T, N=2^floor(log2 M)=Theta(M), in time M^O(1). The exact M and N are computed from the fixed length-regular decoder. Choose a fixed sufficiently large integer clock exponent K, with all initialization, output relocation, and one-tape simulation paid. Two separate deterministic machines have indexed Boolean tableau constraints F_D(m), F_G(m), with actual input m hardwired in initial rows, deterministic local transition rules, fixed boundaries and accepting final condition. G writes T to a fixed contiguous output-bit track and enters an absorbing successful state before the fixed clock, retaining the output. A fixed ordinary TM simulation can relocate the complete table at polynomial cost, and its final output cells are addressed by simple (track, time, base+j, slot) arithmetic. D accepts exactly FALSE. G always accepts. Use a rectangular local deterministic update format (fixed finite alphabet, a constant number of bits per cell, ordinary local consistency, no unknown initial tape). The full constraints force each legal trajectory by induction. All indices have O(log M) bits, all local checks and genuine addressed constraint generation cost polylog M; physical source materialization happens inside D, not inside an individual local check. The original physical source is not padded or replaced.
+
+Define the new exact proof system F_plus=F_D AND F_G with distinct variable IDs. This is a separate source-correct verifier implementation. Every satisfying assignment projects to an accepting D history. Conversely every accepting D history extends with the actual unique G history, so F_plus is satisfiable iff Q1 FALSE. The G output bit at the designated final address j is exactly T[j] in every satisfying assignment.
+
+If a capped one-sign root C(a,w) induces a satisfying full table, restriction of its address to the final G track yields a one-sign circuit C'(j,w) for T. Complete physical encoding after adding address routing, constants and reindexing is at most soft-O(|C|+polylog M) (ordinary binary address arithmetic, topological circuit serialization); no external oracle and no new witness dependencies. For a root of size M^(rho+o(1)), rho<1, this is o(N). In particular, when T=T_N from Section 2, every such root disagrees with T on >N/8 final output bits. No such root satisfies F_plus. In fact the extracted code cap gives a near-linear root-size floor up to the explicitly charged polylog routing/encoding overhead. This is not a gate-size or native algorithm-time lower bound.
+
+Exact erasure repair: because G is an independent total always-successful computation, existential projection of F_plus onto the D variables equals F_D's satisfying relation. This is a source-authenticated semantic deletion, not an arbitrary removal of constraints. The unique hard track can be completely omitted for deciding source validity, even though it cannot be cheaply reconstructed by any allowed capped circuit. If a compact D-only proof exists, the original U2531 direct-grid high may use it, without the hard G track. No compact D-only proof follows. Therefore full trace acquisition is evaluator/representation dependent; even genuinely local, exact, polynomial-time-generated accepting tableaux are not guaranteed to be compact by the mere existence of a polynomial-time evaluator.
+
+## 4. Actual H_plus matrix and exact low; marked contradiction
+ASSUME P=NP. First fix actual ordinary explicit QBF2, HardPrefix and Circuit-SAT polynomial-time algorithms, with finite complete physical exponents h_Q,h_HP,p. Construct D by materializing actual Q1 and running QBF2; G constructs the canonical robust T_N using N physical prefix queries, cost N^(h_HP+1+o(1)) plus paid output, padding and simulations. D has time M^O(1). G uses no binary-length PH shortcut. Fix both machines and tableau clock/layout BEFORE choosing rho. The original rational family constants are fixed. Choose 0<rho<min(delta/A,beta/A,1/p) with strict slack.
+
+The actual ordinary H_plus(m)=exists v forall u exists z R_plus(m,v,u,z) uses literal U2531 one-sign receipt checks for the combined F_plus. Root v is a complete physical legal capped C(a,w); address/witness widths and encodings counted. The universal tape supplies one indexed genuine constraint (tag D or G), its hypothetical bits, and one legal C witness per claimed one. Last z supplies a selected zero occurrence and its actual C witness. All legal domain values selectable and padded.
+
+R_plus:
+  validate root and genuine source descriptor; reject mandatory failures.
+  if optional malformed challenge, accept only after root validation.
+  generate selected actual local constraint of D or G and its addressed IDs.
+  if hypothetical tuple satisfies actual constraint: accept.
+  if any claimed-one receipt fails at its genuine address: accept.
+  otherwise require z to select an actual claimed-zero occurrence
+    and verify its positive C receipt. Reject if no such occurrence.
+  return that verification result.
+
+If induced table satisfies every genuine constraint, a rejecting hypothetical tuple either has a false-one receipt or a false zero admitting z. Conversely a genuinely violated constraint admits universal true bits with genuine one receipts, and no last receipt can pass. Hence H_plus exactly detects existence of a capped table circuit, and is family-sound including all malicious roots. It is not complete: the canonical hard output row rules out ALL capped roots for every sufficiently large m, even on genuine FALSE sources.
+
+Each branch parses the whole C and checks a constant number of actual calls on physical inputs, plus polylog indexing; witness port widths are paid. The complete first tape, universal tape, and branch time fit kappa=alpha=f=rho (as sufficient exponent bounds with strict slack). The fixed exact SAME-H_plus low, with empty common c, performs identical checks, and if needed ORs actual explicitly encoded pinned Circuit-SAT queries C(a,w) for each genuine claimed-zero address. Each query length M^(rho+o(1)); all queries and failed attempts charged. It exactly decides exists z R_plus for every actual u and malicious root, with q=p*rho, e=max(delta,Aq). U2260 L rejects off exact complement B code and finite nonconforming lengths. Fix H_plus,L before selecting their actual enumeration index. The required Af<beta, A*kappa<delta and q<1 hold. On that actual pair's progression D'=0 and Q1 FALSE, and H_plus=0, as independently forced by the hard track. Neither positive envelopes nor directional gluing can make H_plus complete: no winning root exists there. This is an explicit countertest to deriving high coverage from arbitrary actual polynomial evaluator acquisition, not a claim that no other H can succeed. New H_plus and L have their own progression; do not use old H_grid's progression. END marked contradiction.
+
+## 5. Finite controls executed
+Exhaustively enumerated 84 descriptions with at most one AND/OR/NOT gate or a direct source on three data bits plus one existential bit and constants; 14 distinct one-sign tables. For all 256 eight-bit tables, minimum Hamming distances to this bank had histogram [14,76,112,52,2,0,0,0,0] at distances 0..8. Lex-first distance >=2 was 00000110; max distance 4 attained first by 01101001. This is a tiny explicitly restricted bank, not the asymptotic code cap or an execution of HardPrefix.
+
+Exhaustively enumerated 16 possible positive-receipt banks on two queried addresses (two possible witnesses each), and all 16 Boolean local predicates on those addresses. For all 256 pairs checked the exact forall hypothetical bits/one-witnesses exists zero receipt game against actual induced bits, totaling 16,384 last-response branch checks. Zero discrepancies. Reproduction:
+ for bank in 0..15, predicate in 0..15:
+   bit(j,w)=(bank>>(2*j+w))&1
+   actual[j]=OR_w bit(j,w)
+   good(a)=(predicate>>(2*a[0]+a[1]))&1
+   for each a in {0,1}^2 and W in {0,1}^2:
+     immediate=good(a) OR any(a[j] AND NOT bit(j,W[j]))
+     response=OR_(j,w)(immediate OR (NOT a[j] AND bit(j,w)))
+   assert AND_all(a,W) response == good(actual)
+For the first test evaluate each direct/one-gate function on (0,1,x0,x1,x2,w), existentially OR the two w values; compare Hamming distances against all 2^8 tables. These tests validate finite polarity and counting illustrations, not complete native compiler runtime or asymptotic coverage.
+
+## 6. PIAC transfer, remaining edge and audit
+The robust table uses exactly the explicit-prefix principle from the audited PIAC note (stronger one-sign cap, Sigma4 rather than Sigma2). It does not imply the canonical source's short causal protocol. A protocol that first supplies a complete representation of this deliberately padded accepting trace needs near-linear physical root mass, but this does not constrain an alternative decision-only protocol. The exact grid verifier has no constant PCP soundness gap by itself; a single violated local constraint can be rare. No transfer of nonuniform sample advice or actual PIAC E(k)/k crossing.
+
+Next target: prove a source-authenticated *decision-only* quotient for the genuine D computation that discards semantically unnecessary state without assuming a compact full native history. The precise sufficient acquisition remains one actual compact accepting-table predicate for the D-only H_grid, or one score-good compact proof for literal U2412, with its own complete fixed code pair and strict resource caps. Independence erasure is exact for this constructed track, not an automatic program-analysis or general semantic pruning theorem.
+
+No ETH/SETH, cryptographic hardness, exact #SAT, free oracle, or deterministic FLMV/Williams lower bound claimed. Counting and local trace extraction are classical and apply to appropriately charged representation models; no demonstrated relativization/algebrization bypass. Ordinary PH language membership is on explicit unary-length queries only. This is a deliberately adversarial evaluator modification preserving the decision and the source; it does not establish a trace lower bound for U2531's original unmodified D or forbid arbitrary high verifiers. P versus NP OPEN.
