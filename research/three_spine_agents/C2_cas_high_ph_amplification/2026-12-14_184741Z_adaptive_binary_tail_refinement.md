@@ -107,7 +107,7 @@ Executed Python script using fractions and seeded random 320 actual finite mixed
 
 ## 8. References and next action
 
-- U2596 original https://github.com/j15marti/pvsnp/commit/cb5d49d8e97ef3cab5b660ca44d4d392d0f7d82 (B4 coherent-path stopping proof; report path research/three_spine_agents/B4_lsc_resource_transfer/2026-12-14_183555Z_adaptive_pathwise_tail_bellman.md).
+- U2596 original https://github.com/j15marti/pvsnp/commit/cb5d49d8e97ef3cab5cb660ca44d4d392d0f7d82 (B4 coherent-path stopping proof; report path research/three_spine_agents/B4_lsc_resource_transfer/2026-12-14_183555Z_adaptive_pathwise_tail_bellman.md).
 - U2597 original https://github.com/j15marti/pvsnp/blob/d9b1ef4ca4c80241550eb73a7c522667de4a63bb/research/three_spine_agents/C1_cas_recursive_contraction/2026-12-14_183928Z_adaptive_tensorized_majority_rank_qpc.md
 - PACOV original https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-06_M49_PACOV_PARTIAL_AUTHENTICATION_COVERAGE.md
 - Stockmeyer, On Approximation Algorithms for #P, SIAM J Comput 1985, https://doi.org/10.1137/0214060 (deterministic fixed-factor Delta3).
