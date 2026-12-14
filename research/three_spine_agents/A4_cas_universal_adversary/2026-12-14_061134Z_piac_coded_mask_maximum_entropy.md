@@ -1,0 +1,84 @@
+# A4 CACC/PIAC: low-rank candidate maximum can have linear optimized entropy
+UTC iteration identifier 2026-12-14 06:11:34. P versus NP OPEN. Unconditional finite-game theorem, uniform explicit construction and sufficient cover rule. No claim of literature priority or arbitrary-circuit lower bound.
+
+## 1. Intake and exact target
+Read AGENTS.md, README opening, relevant unconditional.txt entries and tail through U2411, the complete shared PIAC library note, originals U2401/U2408/U2410/U2411, and pnp AQW-1 (charged query discipline only). Review targeted, not archive-wide recertification. U2184/U2260 retained in their original scope. U2401 proves exact residual-coefficient congruence for all histories, U2408 excludes smaller literal joint support in a bilinear game, U2410 gives local original-value receipt verification, and U2411 shares exact labelled states. The shared PIAC note explicitly warns that two rank-2 matrices can have a full-rank maximum, but that example does not imply large constant-scale covering entropy. This iteration closes that gap: an actual ordinary two-challenge game realizes a logarithmic-rank candidate class with exponentially many constant-separated optimized continuation rows, even with all legality gates included before the max. It also gives a sufficient shattering-based refinement of the positive max-cover rule. No actual canonical hard-source protocol is acquired.
+
+Sources:
+- Shared PIAC: https://chatgpt.com/library?file_id=libfile_f2dc972e8d588191b8bdcb1d757ba404&account_id=personal
+- U2401: https://github.com/j15marti/pvsnp/blob/3fbc2cbdd242c246f658b326a0e39a707d83a9f6/research/three_spine_agents/B2_lsc_direct_lower_bound/2026-12-14_052510Z_cacc_piac_coefficient_congruence.md
+- U2408: https://github.com/j15marti/pvsnp/blob/7825472a60286dc34fd3bf2b693ca97516476e79/research/three_spine_agents/C3_cas_speedup_space/2026-12-14_055142Z_piac_causal_leaf_support_floor.md
+- U2410: https://github.com/j15marti/pvsnp/blob/e957e2e1245b00001cd1c81c3fd8972eb57084e1/research/three_spine_agents/A1_cas_microscopic_decomposition/2026-12-14_060145Z_piac_original_continuation_receipts.md
+- U2411: https://github.com/j15marti/pvsnp/blob/7ca8ab85cd809c35c716a2815751e980945457b5/research/three_spine_agents/A2_cas_quantified_consistency/2026-12-14_060325Z_piac_causal_cut_value_sharing.md
+- pnp AQW-1: https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-03_010246Z_KANNAN_ADAPTIVE_QUERY_VOLUME.md
+Primary RRR revision 2, Theorem 7, Corollary 8, Remark 5.1 on printed p38 visually checked: https://eccc.weizmann.ac.il/report/2016/061/revision/2/download/ . These retain simultaneous T,S and round tradeoffs; they do not prove small adversarial optimized entropy. Sauer, On the Density of Families of Sets (1972), DOI https://doi.org/10.1016/0097-3165(72)90019-2 bibliographic verification only; publisher text retrieval failed, so the elementary finite shattering bound is proved below rather than assumed. Classical conditional expectation, linear-code agreement and normed-space packing credited.
+
+## 2. Explicit coded-mask game (unconditional)
+Let l>=3, W=2^l, d the least power of two >=16l. Construct d binary matrices A_t of shape 5 by l such that for each nonzero e in F2^l,
+  c(e)=#{t:A_t e=0}<d/8.
+Set c(0)=d. The matrices can be constructed uniformly in soft-O(W) bit work, with polylog(W) writable bits by streaming, not using SAT or any free codebook.
+
+Proof of construction: independently random uniform matrices have Pr[A_t e=0]=1/32 for each e!=0. Define potential P=sum_(e!=0) 2^c(e). Its expectation is (W-1)(33/32)^d < 2^(d/8): (33/32)^16<2 and W<=2^(d/16). Fix each matrix bit successively to the value giving no larger conditional expectation (evaluate both candidate bits; ties choose zero). For a partial matrix, for each row dot e, its parity is either already fixed or uniform if some participating bit remains unset. The probability p_(t,e) that all 5 row parities vanish is 0 if any fixed row is nonzero, else 2^(-u) with u the number of undetermined rows. Distinct matrix bits are independent under the partial assignment, hence exact conditional expectation is sum_(e!=0) prod_t(1+p_(t,e)). Each denominator divides 32^d; all integers have O(d+log W)=O(log W) bits. Recompute both sums by streaming all W-1 differences and d matrices per assignment of a bit. There are 5dl=O(log^2 W) bits, each operation costs polylog W, including exact arithmetic, memory access, failed alternatives and writing the output. Thus total time soft-O(W), space polylog(W) using the same streaming implementation. Final P<2^(d/8) implies every c(e)<d/8. No independent uncharged code search.
+
+Game (all widths fixed; full invalidity checks included):
+  P sends W-bit mask S.
+  V sends uniform z in F2^l.
+  P sends j in F2^l.
+  V sends independent uniform t in [d].
+  Accept iff |S|<=W/8, j in S, and A_t(j+z)=0.
+No final reply. Invalid masks and nonmember replies always reject. This is an ordinary public-coin protocol for the constant-NO function, with two challenge rounds and true optimum <=1/4. For a legal S, its first true optimized continuation row is
+  F_S(z)=max_(j in S) g_j(z), g_j(z)=c(j+z)/d,
+with empty maximum defined as zero. If z in S then F_S(z)=1; otherwise F_S(z)<1/8 (or zero). Hence its average <= |S|/W+1/8<=1/4. The proof optimizes over ALL causal dishonest messages; j is selected after z but before t. The fully encoded leaf verifier counts the mask bits, popcount, membership lookup, j+z, all matrices, t selection, parity checks, source parameters, validation and output. It uses soft-O(W) ordinary gates/bits; for example W additions of log W-bit words, W-way mask mux, d explicit 5-by-l maps and a mux. Uniform gate-list construction including matrix generation costs soft-O(W) bit work; no huge advice array is assumed. At n scale W may be chosen a power of two within factor 2 of n^lambda for fixed lambda>0, with l=Theta_lambda(log n); this is uniform in physical W, not time polynomial in binary log n.
+
+## 3. Sharp maximum entropy separation (unconditional)
+Before maximization over j, the FULL candidate matrix on rows (S,j), columns z is either zero or g_j(z), incorporating the actual mask legality. Put Phi_j(t,b)=1[A_t j=b] for b in F2^5. Then g_j(z)=(Phi_j dot Phi_z)/d. Its real rank is <=32d=O(log W); it has at most W+1 distinct rows. The final challenge's full continuation rows (S,z,j) -> acceptance as function of t are likewise at most W+1 distinct rows, since valid rows depend only on e=j+z. The terminal verifier is exactly Boolean, not a free real-valued oracle.
+
+After the first max, any different legal masks S,S' give F_S,F_S' separated by >7/8 in sup norm, using a position of their symmetric difference. Thus for every epsilon<=1/4, the full optimized continuation class needs at least sum_(j<=W/8) binom(W,j) >= 2^(W/8) centers. Conversely it has at most that many plus one (invalid masks duplicate the empty row), so log_2 K=Theta(W) at this scale. In particular the exponential-in-K penalty of the shared max-cover rule is attained up to constants in its exponent, despite logarithmic pre-max real rank.
+
+Even real approximate rank is large: if a real matrix Q approximates every optimized entry within 1/8, its rows have norm <=9/8 and mutual distance >5/8 on the distinct legal mask rows. In its D-dimensional row space, pack disjoint sup-norm balls of radius 1/4 into the ball of radius 11/8. This gives at most (11/2)^D<=6^D rows. Therefore D>=W/(8 log_2 6). This is a constant-precision rank statement, not merely full exact rank.
+
+Direct sampling counterexample: for ANY weighted first challenge list with <=W/8 distinct z, send the mask of precisely that support. Reply j=z. Every later t accepts; the sampled optimum is 1 irrespective of the second list or its correlations. Original optimum <=1/4. No uniform additive error <3/4 is possible for the optimum on such a list. For W=n^(lambda+o(1)) the first sampling/cover exponent is at least lambda for this literal game, despite raw-rank exponent zero and last-round log-cover exponent zero. This is not a lower bound on a semantic compiler or an ordinary SAT solver. U2408 supplies the complementary multiround joint-support floor; this theorem addresses the stronger low-rank hypothesis missing there.
+
+## 4. Exact source preservation and escape
+Take ANY actual source-correct padded public-coin gap protocol for the exact PIAC f_(k,n), with completeness >=2/3 and soundness <=1/12 (or first obtain such a gap by a fully paid constant repetition). Append the independent coded-mask module after its last response; terminal decision is OR of original actual verifier bit and module bit. Fresh uniform z,t are independent of the complete original transcript. Completeness unchanged or improved. For each NO, any causal prover has probability of original acceptance <=1/12 and conditional module acceptance <=1/4 for every prefix. Hence total <=1/3. No canonical truth-table evaluator was assumed free or replaced. All original physical costs remain; additive new circuit/transcript/constructor cost soft-O(W), plus two challenges. At a fixed genuine NO source there is an original rejecting history (otherwise soundness fails). Extending that history with every allowed mask realizes exactly the separated rows. Other histories with base accept give the constant-one row, increasing the candidate rank by at most one; invalid base histories are governed by the actual base verifier. Consequently even source correctness on the unchanged hard family cannot justify a general implication from low raw candidate rank to low optimized entropy.
+
+Repair on this specific reencoding: omit the known independently bounded OR module; the original protocol remains source-correct. This is a source-language repair, not exact numerical game-value preservation. No claim that all correct source protocols contain such removable padding, or that the underlying base protocol is acquired or cheap. The module alone has constant decision complexity. This is an adversarial audit of the claimed generic transformation, not an unrestricted lower bound.
+
+## 5. Positive maximum-cover repair with admissible-subset VC bound
+Let the full family of candidate functions g_(h,w):Z->[0,1] (all input and dishonest prefixes h and every fixed padded reply w, including invalid replies with actual zero value where appropriate) admit a common epsilon-net of K centers. Fix any one approximant per candidate, independent of the realized z; include sentinel zero if needed. For each h let A_h be the subset of net indices used by its candidates. Candidate legality that varies with z MUST already be part of each function, not an uncharged z-dependent selection of indices. Suppose the family A={A_h} has VC dimension D. Then the optimized class max_w g_(h,w) has an epsilon-cover with
+  K_max <= |A| <= sum_(j=0)^D binom(K,j).
+Indeed sup norm nonexpansiveness of pointwise max gives one center max_(i in A_h) g_i for each realized subset. The combinatorial bound follows by induction on K: split traces according to inclusion of the last index; count union plus intersection of the two projected families. The union has VC dimension <=D and intersection <=D-1, since shattering D points in both realizes all traces with or without the last index and would shatter D+1. Pascal recurrence yields the bound (D=0 and empty ground set immediate). For 1<=D<=K, log K_max <= D log(eK/D) (standard binomial sum via (1+x)^K with x=D/K). D=0 gives at most one realized subset. The proof applies to real-valued candidates and preserves the full adversarial history quantifier.
+
+At stage i of the original PIAC sampling proof choose epsilon=delta_i/4. Hoeffding and union over these optimized centers gives sufficient
+  B_i=O(delta_i^-2 [D_i log(eK_i/D_i)+log(r/eta)+1])
+with the D_i=0 convention. It is an existence bound for the SAME fixed source protocol; no free effective construction of centers/VC witnesses, no uniform FPT claim. If the base candidate net has log K_i=n^(c_i+o(1)), D_i+1<=n^(d_i+o(1)), then the optimized log-cover exponent is at most c_i+d_i; fixed k,r and parameter-only gap permit E<=v+sum_i(c_i+d_i), using exact PIAC full transcript and causal tree costs. A smaller direct optimized cover can always replace this sufficient bound. Repeated max stages require new full-class net and subset-family premises; cannot reuse a single raw low-rank matrix without verifying intervening optimization. In the coded-mask example the distinct g_j and zero centers can be taken exactly; realized subsets (with zero sentinel) shatter W/8 indices, so this rule correctly retains linear entropy. Low VC dimension is sufficient, not necessary: many differently indexed centers can have equal or dominated maxima.
+
+## 6. Marked contradiction attempt and remaining edge
+BEGIN MARKED CONTRADICTION: Assume P=NP. Fix one actual ordinary Circuit-SAT circuit exponent a on complete encoded bit length, including circuitization, before choosing k. The PIAC canonical f_(k,n) on m=ceil((k+2)log2 n) input bits has CC>n^k for all sufficiently large n at fixed k. If a source-correct protocol is acquired with N<=n^(v(k)+o(1)), and full optimized continuation covers through Section 5 or another valid bound with exponent sum e(k), then hardwired good samples, causal strategy and physically encoded threshold Circuit-SAT give CC<=n^(a(v(k)+e(k))+o(1)). Fix k only after proving bounds, then take n large. One strict crossing a(v+e)<k suffices; liminf (v+e)/k=0 is enough. No uniform algorithm for finding successful lists needed for this circuit endpoint, but all constants wired and all encoding bits counted. The canonical explicit table construction is n^O(k); it is not free. No collapse-derived acquisition of low admissible-subset VC dimension, or of a source-correct sufficiently cheap base protocol. The coded-mask game shows even a fully explicit uniform verifier with logarithmic raw rank and correct source semantics can fail that proposed inference. END MARKED CONTRADICTION.
+
+Next smallest target: for a PARTICULAR actual canonical-source protocol, identify and prove a bound on the full family of feasible candidate-center subsets (or directly on the optimized row cover), including every cheating prefix and all source legality. A source-preserving compiler must remove any irrelevant high-entropy modules or supply a different exact/approximate causal quotient. U2411 exact labelled state routing is a distinct stronger premise; this result does not convert covers to state IDs. U2410 nonfunctional receipt acquisition likewise remains open. Do not assume low rank of raw arithmetization or choose prover-dependent future sample lists.
+
+Barrier audit: the counterexample is an ordinary explicit Boolean game; the combinatorics and union bounds apply to finite games under corresponding oracle conventions. U2383 already limits generic algebraic-oracle rate reasoning; no new oracle collapse construction or algebrization bypass is claimed. No large useful constructive property separating general polynomial circuits is produced; natural-proofs bypass not established. No independent time-space/CM lower bound or P versus NP separation. All resources claimed for the same explicit game and constructor; no ETH/SETH, cryptographic binding or exact #SAT.
+
+## 7. Executed exact finite tests
+Exact Python integer conditional-expectation implementation (common denominator 32^d). At each of 18,880 fixed bits, tested that the sum of two branch potentials equals twice the previous numerator; checked final nonzero differences for W=8,16,32,64,128,256. d=64,64,128,128,128,128 and max off-diagonal agreements 0,0,0,4,4,4 respectively. Exhaustively enumerated all legal masks for W<=32: 9+137+41449=41595, computed exact optimized rows, verified recovery of each mask by threshold 1/2, true mean <=1/4, and acceptance one at every support coordinate (160008 position checks). For these small cases max original mean was exactly 1/8. No discrepancies. The test implementation retains arrays, unlike the streaming-space proof; finite checks are not asymptotic benchmarks or evidence of general hardness.
+
+Reproduction pseudocode:
+  for each matrix bit:
+    for b=0,1:
+      set bit to b, numerator=0
+      for e=1..W-1:
+        product=1
+        for each matrix:
+          if some fully determined row has odd dot(e,row): factor=32
+          else: factor=32+(32 >> number_of_undetermined_rows)
+          product *= factor
+        numerator += product
+    assert sum(two numerators)==2*previous
+    keep lower (tie zero)
+  compute c(e) by exact parity
+  for all S of size <=W/8 when W<=32:
+    row[z]=max(c(j xor z) for j in S), default 0
+    assert {z:2*row[z]>d}==S
+    assert 4*sum(row)<=W*d
+    assert all(row[z]==d for z in S)
