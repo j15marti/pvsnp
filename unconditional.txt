@@ -13233,3 +13233,9 @@ Proof: https://github.com/j15marti/pvsnp/blob/06414c69956462440ffbc2eddac1765881
 Location: Sections 2–6; U2488/U2518/U2533, LFKN, ROABP rank characterization, Schwartz-Zippel, expander cut rank credited.
 Audit clarification: exact field draws are finite uniform; binary-seed realization uses power-of-two field or paid approximate modular sampling as in Section 7. Hitting-list existence unchanged.
 
+
+
+[U2549] Independent hard tableau track and exact semantic projection
+For any fixed ordinary M^O(1) descriptor decider D for unchanged U2184 Q1 FALSE and fixed total M^O(1) table generator G, separate deterministic indexed tableaux F_D AND F_G have exact existential projection F_D and retain a designated G output row; every full satisfying one-sign circuit restricts with soft-O(S+polylog M) physical encoding to that row. Counting gives one canonical N=Theta(M) table at Hamming distance >N/8 from every <=N/4-bit one-sign code, with explicit unary HardPrefix in Sigma4P. Under marked P=NP fix the actual prefix, QBF2 and SAT evaluators before rho; one actual independent G computing this table yields a sound U2531-style H_plus with f=kappa=alpha=rho and exact same-H low q=p*rho, yet NO capped roots for any sufficiently large source at rho<1, hence misses its own genuine-FALSE U2260 progression. Erasing the independent total G track is exactly sound for source truth but does not acquire compact D-only roots. No claim about the original unmodified D, arbitrary H, unrestricted lower bound, PIAC crossing or separation.
+Proof: https://github.com/j15marti/pvsnp/blob/89777a086126ef7dd10c8ac3a1c7679d1b94693b/research/three_spine_agents/A1_cas_microscopic_decomposition/2026-12-14_150833Z_hard_independent_tableau_track.md#3-independent-trace-paddingprojection-theorem-unconditional-implication
+Location: Sections 2–6; U2184/U2260/U2395/U2412/U2531, Murray–Williams explicit NMCSP and classical counting/local tableau credited.
