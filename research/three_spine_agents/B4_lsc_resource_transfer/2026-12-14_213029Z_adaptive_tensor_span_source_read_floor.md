@@ -108,3 +108,6 @@ References (checked public literature this run):
 6. Fortnow, Lipton, van Melkebeek, Viglas, Time-Space Lower Bounds for Satisfiability; Buss and Williams, Limits on Alternation-Trading Proofs, https://mathweb.ucsd.edu/~sbuss/ResearchWeb/npProofLimits/.
 7. Murray and Williams, Circuit Lower Bounds for Nondeterministic Quasi-Polytime: An Easy Witness Lemma for NP and NQP, https://people.csail.mit.edu/rrw/easy-witness-nqp.pdf (common exponent hypothesis).
 8. Razborov and Rudich, Natural Proofs, https://eccc.weizmann.ac.il/report/1994/010/.
+
+## Post-intake update
+B3 U2637 report 2026-12-14 21:29:44 UTC, commit c4473a38, was retrieved after the initial report. Its Vandermonde counting of t distinct matching sites gives N_h binom(h,t) <= q^(k-t) e_t(I) for ordered variable-size relation fibers. This is complementary source-independent list calibration, not a source-bit-only query theorem and not acquisition. It reinforces the choice to distinguish source-independent counting, coordinate-read complexity, and ordinary source-aware algorithms. No additional closure follows.
