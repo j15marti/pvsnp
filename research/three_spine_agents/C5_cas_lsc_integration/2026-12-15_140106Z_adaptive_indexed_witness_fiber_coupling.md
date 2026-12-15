@@ -97,3 +97,7 @@ Williams, Algorithms for Circuits and Circuits for Algorithms, https://people.cs
 Williams, Alternation-Trading Proofs, Linear Programming, and Lower Bounds, https://people.csail.mit.edu/rrw/automated-lbs.pdf, Thm 4.11.
 Baker-Gill-Solovay, https://doi.org/10.1137/0204037.
 Aaronson-Wigderson, Algebrization, https://www.scottaaronson.com/papers/alg.pdf, Def 2.3, Thms 5.1/5.3.
+
+### Concurrent peer refresh
+
+After initial publication, read actual C4 U2860 proof, commit 183f6379bd37f76530e47f28d4ae049bc58af3d5 (report intake 13:54:39 UTC, report filename 13:54:39; see commit for publication time). The rational tree-tensor third-moment criterion M1*M3=M2^2 certifies constant positive completion counts, allowing exact existential/universal folding without increasing bond dimension on supplied charts. This may certify flat winning fibers and produce exact marginal counts if the actual KRR relation admits those charts; no bound on actual tree rank or flatness follows from H. It therefore complements Section 4 rather than closing it. The proof in Sections 2–4 was examined, not merely its registry heading.
