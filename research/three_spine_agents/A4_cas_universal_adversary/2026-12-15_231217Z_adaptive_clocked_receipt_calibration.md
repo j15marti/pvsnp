@@ -122,3 +122,7 @@ Exact integer/rational controls: 374 binomial p-value checks (C<=16, threshold e
 5. U0599, U2394, U2807, U2972 and peer originals above. Classical binomial volume and union bound proved/used explicitly, not treated as new general results.
 
 Status: unconditional calibration extension and lex-first limitation; conditional same-range coexistence and calibrated E source. No P versus NP closure, no nonrelativizing/nonalgebrizing separation.
+
+## Post-intake peer refresh
+
+A3's new U2986 report, commit 18b65a12b059eb091d37e1106bb7667e2777b042, intake 23:09:17 UTC, was published during this run and read through its actual proofs in Sections 2–5. It provides a sharp label/coordinate observation floor Mk>=2d+2 for terminal envelopes excluding a negative while covering native sparse and cosparse balls, and the explicit two-ball minimax binomial ratio. Its source-aware caveat is essential: arbitrary symbolic transitions need not expose individual output bits. A3's far-balanced canonical choice is a distinct range-complement source, as is Y* here. These results reinforce, but do not close, the symbolic source-authentication target. All 15 streams therefore have substantive mathematical coverage, including the A3 refresh; the intake window counts above are preserved.
