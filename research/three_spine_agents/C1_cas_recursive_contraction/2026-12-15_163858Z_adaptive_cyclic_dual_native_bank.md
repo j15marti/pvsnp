@@ -1,0 +1,119 @@
+# C1: Cyclic no-signaling dual certificates and hereditary native-member exclusion
+
+Directive V2026-12-14-0823PT with 0834/0839/0935/0943 supplements. C1 CAS finite contraction, subsequent iteration; independent initialization retained. Intake UTC 2026-12-15 16:38:58. P versus NP OPEN. Finite LP reparameterization (classical duality), fixed-PH checking and a separate collapse-dependent native diagonal. No literature-priority or independent formal certification claim.
+
+## 1. Intake and independent route selection
+
+Read AGENTS.md, both README openings, unconditional.txt header/corrections and targeted entries through U2895 (earlier snapshot through U2893), original U2807, U2647 and U2665 Sections 2–3, Dec13 unified diagnostic, pnp CM_Forbidden_Region_Status_2026-11-22.md, original FWLD Circuit and oracle-Levin constraints proposition. Actual Section 2 mathematical passages of all 15 latest streams at intake retrieved after truncation of broad diff output. Separate completed-result excerpts also retrieved, several truncated. UTC Dec15 commit/prefix and completed-result timestamp (rounded down):
+|Stream|Commit UTC / prefix|Completed UTC|Inspected mathematics|
+|---|---|---|---|
+|A1|16:08:20 8dd74a08|16:09:35|additive rank-degree affine fibers|
+|A2|16:12:22 eedd0ef6|16:13:38|sparse average-score LP|
+|A3|16:13:42 0b73d852|16:15:00|two-projection join|
+|A4|16:18:07 03aa09a4|16:19:25|signed tensor saturation|
+|A5|16:19:51 6d0d418d|16:20:54|partial cell cones|
+|B1|16:21:43 3366f0b3|16:23:24|affine-coset marginal LP|
+|B2|16:29:43 285794dd|16:31:00|free-character quotient|
+|B3|16:38:35 bcd69429; correction 16:38:53 cf1216c6|16:40:29|binary threshold rounding|
+|B4|15:39:00 a3bc8883; refreshed 16:43:21 348674aa|15:40:01 (initial)|rank/degree transport; compact descriptor hierarchy|
+|B5|15:41:04 49ac3ec0|15:42:21|conditional spectral budgets|
+|C1|15:43:39 0f98efe7|15:44:41|weighted conflict extraction|
+|C2|15:45:16 b22b7f91|15:46:37|Fourier marginal chart|
+|C3|15:53:18 7c05edd5|15:55:08|OR-DAG precision|
+|C4|15:58:43 49ee5f31|15:59:42|signed violation moments|
+|C5|16:02:39 5a66151f|16:04:09|sparse marginal Helly|
+
+Commit URLs https://github.com/j15marti/pvsnp/commit/PREFIX. All 15 repository reports in intake window (B4 initial commit barely inside). B3 completion and B4 refresh after intake noted. Targeted proof review, not end-to-end recertification. Prior-context searches located U1592/U1597/U2644/U2664 already covering erasure correction, so did not repeat that route; U2647/U2665 and prior bit-coboundary duals overlap the present finite cancellation. No exact matching native-member dual bank retrieved, not an exhaustive novelty audit. Full historical CAS and PIAC manuscripts not independently reconstructed.
+
+U2807 remains a short conditional endpoint, but the primal acquisition branch is unproved. A1 selected-code high and B4 U2895 improve the competing U2184/U2260 actual descriptor scale: B4 embeds fixed E languages at near-linear descriptor length and proves hierarchy lower bounds, yet universal actual high coverage and pb<A remain open. CACC/PIAC fixed exponent transfer, planar hereditary productive exchange, and general KRR marginals remain unproved. B1/B2/A2/A3/C2/C5 provide genuine checking simplifications conditional on actual compact signatures. Choose reverse polarity: force hard *rejection-side duals even on native members that have short fast producing programs*. This is not another assumption of universal compact primal acquisition.
+
+## 2. Exact cyclic dual lemma (unconditional finite)
+
+Fix any finite one-round k>=2 player game with actual uniform R-bit tape r, question tuple Q(r), acceptance V(r,a), fixed-width finite Cartesian local question and answer domains. Full legal Cartesian domain, including zero-probability tuples, is essential. Use binary-padded full domains with invalid questions mapped locally to a fixed legal question (never emitted by verifier), invalid answers rejected; remap invalid answers to valid defaults when comparing soundness, preserving NS and never decreasing acceptance. All widths, code, runtime and actual representation charged. For simplicity describe the padded full binary domains. Let Qbits be total question width.
+
+Use context universe C = disjoint union of 2^R actual seed contexts and 2^Qbits dummy contexts (one per full tuple), M=|C|. For each context c let q(c) be its actual question. Give context c a normalized distribution p_c(a). For i=0 use projection S_0=all players; for i=1..k use S_i=all except i. Require equality of the S_i answer marginal for ALL contexts with the same q_S_i. Full projection binds multiple seeds with the same question to their unique dummy; omitted-player consistency implies every proper subset NS by changing one omitted question coordinate at a time over the full Cartesian domain. Thus these constraints exactly model an ordinary NS strategy, not a central cheating law and not sub-NS.
+
+Set w(c,a)=M*2^-R*(1-V(r,a)) for real seed r, 0 for dummy. Minimize (1/M) sum_c,a p_c(a) w(c,a). This is actual minimum rejection rho=1-omega_NS. For any i and c define s_i(c) to be cyclic lexicographic successor in the full group {c':q_S_i(c')=q_S_i(c)}, with singleton fixed. Define s(c) global cyclic successor. Supply signed rational potentials G(c), F(i,c,b), where b is an S_i answer. For threshold eta, pointwise inequalities are
+
+  w(c,a) >= eta + G(s(c))-G(c)
+             + sum_{i=0}^k [F(i,s_i(c),a_S_i)-F(i,c,a_S_i)].             (1)
+
+Soundness: multiply by p_c(a), sum all a,c, divide M. Normalization cancels G over the global cycle. For each i and fixed group and b, the marginal mass of b is identical for every c, so its weighted telescoping difference is zero. Hence rho>=eta. No signed sum, counting, sampling, enumeration or global objective integration is needed in the checker.
+
+Converse: the finite primal LP has a nonempty compact polytope (independent uniform responses suffice). Strong LP duality yields normalization multipliers alpha(c) and marginal-equality multipliers whose induced coefficients beta_i(c,b) sum to zero over each group, with w(c,a)>=alpha(c)+sum_i beta_i(c,a_S_i), and mean(alpha)=rho. For any finite cyclic vector d with sum zero, define potential by prefix sums along cycle, starting from zero; d(c)=F(s(c))-F(c), including wrap. Apply to alpha-rho globally and each beta_i group separately. This proves (1) at eta=rho. Conversely all such potentials are valid duals. This is an exact finite reparameterization, not a claim of efficient prefix summation or existence of small circuits for the potentials.
+
+Dyadic strict gap: round each potential down to multiples of 2^-h. Each difference changes by less than 2*2^-h (conservative), hence sum by less than 2(k+2)2^-h. If rho>0, at eta<=rho/2 take h>=ceil(log2(4(k+2)/rho)), and sufficiently many integer/sign bits, so a dyadic certificate exists. For fixed rational eta<rho use h with 2(k+2)2^-h<=rho-eta. The magnitude and encoded bit width of the entire potential arrays may be enormous; no compact acquisition follows. This treats arbitrarily small positive rejection without polynomial inverse-gap sampling, but log(1/rho) is physically charged. C3 U2884 shows why tiny gap may require exponentially many precision bits on succinct games.
+
+## 3. Fixed-PH ordinary pointwise checker
+
+Encode G and F with one or several ordinary bounded fan-in circuits, including their signed dyadic output width, full wiring, field/indices, h and eta. All descriptions together <=B encoded bits, B supplied unary; circuit evaluation and fixed verifier construction/query costs polynomial in physical X. Malformed circuit, invalid widths or cap overflow rejects. For supplied c,i, its successor in the group is found by lexicographic NP extension search: check if an element of the same group larger than c exists; if so find smallest such, otherwise smallest group element. All candidates include actual seed and dummy tags with legal range. Each query computes ordinary q(c') and projection, compares binary order, no exponential table, O(log M) queries. Global successor is direct arithmetic. For each c,a evaluate (1), using k+2 differences and exact dyadic integer arithmetic; w is known from the actual tape, no #P count. The matrix is P^NP in polynomial physical size, universal checking is Pi2 and existence of the bounded potential circuits is Sigma3. A single fixed predicate with variable unary B works. Collapse makes each of these ordinary deterministic polynomial-time; lex extension on x and complement of this existence predicate is fixed PH (at most Sigma4 with conventional encodings). Charge O(n) prefix queries and all failed branches via the fixed actual collapse decider.
+
+Alternative quotient variant: take only full question tuples, objective w(q,a)=2^Qbits*Pr_r[Q(r)=q and reject(r,a)]. Stockmeyer's deterministic Delta3 constant-factor approximate counting yields a pointwise lower estimate w/2<=w^-<=w, exact zero. Replace w by w^- in (1), omit full-projection group (duplicate seeds already aggregated). Exact dual for w^- has optimum at least rho/2, so dyadic certificates at <=rho/4 exist at unrestricted size. This is useful when group successors are simple coordinate increments, but seed formulation is exact and avoids approximate counting entirely. Do not assume exact count in FP.
+
+Prior U2647/U2665 normalized ticket/credit routing gives a different existing exact dual compiler and bounded verification. The present potential approach is not claimed to dominate its verification exponent; it gives signed arithmetic with no explicit routing or signed-global-sum subroutine, and a direct common finite certificate on the original game.
+
+## 4. Actual native source and hereditary dual-hard member bank (conditional on P=NP)
+
+Use U2807 ordinary plain clock-blind universal interpreter U with constant header/raw payload and polynomial simulation overhead. Public n,s=floor(n/2); externally imposed W(n)=2^ell^2 where ell=ceil(log2(n+2)). H_n consists of completed n-bit outputs of programs shorter than s executing within W. |H_n|<=2^s-1. U has one output per program. Clock not part of public input; decoder can compute fixed schedule from n.
+
+Fix L={x:x not in H_|x|}. Independently of collapse, brute-force simulating all short programs yields deterministic 2^{O(n)} time (for large n the factor W is 2^{o(n)}, so even <=2^n with slack). KRR Theorem 4 / Corollary 6 (2015 revision) give a fixed one-round information-theoretic NS-sound MIP for L, polynomial verifier resources including number of provers, question/answer and randomness widths, and perfect completeness (Section 12 and subsequent composition). Choose admissible amplification parameter poly(n), soundness <1/8 for sufficiently large n. No FHE/PIR part used. If bounded fair-bit sampling needs rounding finite rational choices, use a polynomial-bit sampler supported on the original choices with TV perturbation <1/8, preserving perfect completeness and exact-NS soundness <=1/4. Need pay actual verifier construction; fixed machine for brute-force source and KRR uniform verifier are independent of any later SAT exponent. Thus for x in H_n, rho_x>=3/4; for x outside H_n, rho_x=0. In particular unrestricted dyadic duals exist on members at eta=1/4, none exist on nonmembers.
+
+Let B(n)=2^{floor(sqrt(ell^3))}, and D_B(x) mean existence of a valid encoded potential circuit of length <=B(n) satisfying (1) at eta=1/4 for actual game x. Soundness gives D_B subset H_n, unconditionally. Under P=NP fix actual polynomial decider for the single extension predicate with unary B and fixed KRR verifier; let d absorb all prefix searches, writing cap/query bits, arithmetic, successor and verifier work, output n, failure, retained state and interpreter simulation. Then total cold bit time T(n)<=(n+B)^d for sufficiently large n, with d fixed before using the asymptotic clock slack. Indeed log2 T=O(ell^{3/2})=o(ell^2); hence T<W for all large n. Also use B=n^b for any fixed b, in which case T is polynomial (different uniform family/exponent is permitted). No growing alternation or free oracle calls.
+
+For every prefix u of length j<=s-D-O(log n), choose x(u) lexicographically first extension NOT in D_B. It exists because the cylinder has size 2^{n-j}>2^s-1>=|D_B|. Prefix-search using the actual deterministic extension decider outputs x(u). A fixed header D plus self-delimiting j (O(log n)) plus literal u has total length <s, and actual runtime <W. Consequently x(u) belongs to H_n but NOT D_B. This is same-source diagonal, not a random or unproductive counterexample.
+
+Let K_j={x(u):|u|=j}. Distinct prefixes give distinct words. The lex-first word remains lex-first in its own child cylinder, so
+  |K_j|=2^j, K_j subset K_{j+1}, |K_{j+1} minus K_j|=2^j.
+For j_max=s-D-O(log n), there are 2^{n/2-O(log n)} distinct *native members*, each lacking any dual receipt of the specified (superpolynomial) encoding cap. Each is indexed and generated in quasipoly time; total enumeration exponential and not assumed. In fixed polynomial-cap variant the corresponding indexed generation is polynomial. For eta=1/4 this is not a missing tiny-gap precision issue: actual rejection >=3/4.
+
+For comparison, on the opposite polarity let P_B(x) be existence of <=B ordinary deterministic local answer circuits accepted for every tape. Soundness implies P_B subset H_n^c. Under collapse and same strict native clock the lex-first element of P_B, if it exists, is generated by fixed header, hence H_n. Therefore P_B is empty for all sufficiently large n. Same reasoning applies to any fixed-PH sound negative admission with the same paid cap. On K_j no perfect strategy exists (regardless of size), and bounded dual receipt absent. On every nonmember no positive rejection dual exists, and bounded perfect-strategy receipt absent. Both polarity failures coexist without logical contradiction.
+
+## 5. Joint collapse, circuit hardness and win-win audit
+
+H=P=NP implies PH=P, coNP=P, fixed explicit NP witness search and Sigma2 bounded equivalent-circuit synthesis in polynomial time, not universal size reduction. Padding gives E=NE and EXP=NEXP. Meyer conditional EXP not subset P/poly (Williams survey Thm 5.5, proof via exponential PH diagonal) gives NEXP not subset P/poly too. Conversely conjunction contains H. BPP=P follows from BPP subset PH. The canonical lex-first x outside H_n is a single source with circuit complexity Omega(2^m/m), n=2^m: an ordinary C-gate circuit can be encoded in O(C log(C+m)) bits and its full table printed within W if its description fits <s after header. Under H, unary-W nonproduction and prefix-extension are fixed PH, paid n+W physical length, hence its table is generated in W^O(1)=2^{O(m^2)} and bit-language in EXP=NEXP. No exponential hardness claim for every EXP language. K_j are different source words, not assumed hard truth tables. They are bound to the same native range and same verifier but belong to the other polarity.
+
+DAG:
+ H -> PH=P, E=NE, EXP=NEXP, EXP not subset P/poly (proved)
+ H -> native prefix decider at B^O(1)<W (proved under H)
+ actual L verifier -> D_B subset H_n, P_B subset H_n^c (unconditional)
+ first two branches -> K_j subset H_n minus D_B; P_B empty (conditional theorem)
+ H -> every K_j has compact rejection dual of size <=B (OPEN, required contradiction)
+ OR H -> some compact perfect admission on H_n^c (OPEN).
+Exhaustive branch split on universal compact rejection dual coverage: coverage contradicts K_j; failure is already forced under H and consistent with all known bounds. Ancestor bypass: target only the *specific productive diagonal program* for j=0, not all native members. Sufficient theorem: a compiler from its actual short program code, output length n and binary execution horizon T to a sound dual of size poly(n,|p|,log T) with fixed exponent, independent of T itself. This fits B=2^{ell^{3/2}} after fixing exponents. If instead bound is n^a T^e, with T<=B^{d+o(1)}, only ed<1 yields strict crossing; no such bound proved. Explicit LP or full trace can cost poly(T) or exp(poly(n)), so mere explicit polynomial synthesis gives no contraction. No circular use of this target.
+
+Attempted alternatives: finite LP duality by itself gives expanded arrays; prior U2647/U2665 routing has same acquisition problem. Question-only representation with signed objective summation risks near cancellation; local cycles eliminate it, and seed binding removes #P altogether. U1592/U2644 already settle scoped erasure correction, not compact source labels. Simple gate-consistency dual for an AND-of-nonproduction computation might exploit a single productive branch, but expanded branch simulation still costs T, and U2884 path capacity shows that generic exact gate consistency can have exponentially small gap in succinct address width. KRR augmented low-degree tests distribute correctness globally, so a local rejecting witness alone is not an established compact dual. Do not substitute a simpler gate game for the actual KRR verifier without gap/scale transfer. Next experiment: explicitly trace KRR soundness proof backward from a single producing p, look for telescoping potentials supported on its rejecting branch; bound their ordinary evaluator size as poly(n,|p|,log T) rather than poly(T), with actual source identity. Alternatively prove compact dual generation for the fixed diagonal prefix decoder using its explicit ordinary code rather than arbitrary producers. Both are open.
+
+## 6. Resource and barrier audit
+
+Original physical n-bit source; R,Qbits,total answer width,k all poly(n); B complete circuit encoding; X=poly(n+B); T<= (n+B)^d, S<=T, CM<=O(T*(n+B+T)) in charged residence model, output n, actual query bits and all failed searches included. Circuit synthesis/verification not free. Native slack log W-log T=ell^2-O(ell^{3/2}) positive for all sufficiently large n. This forces description/time inclusion only for actual selected program, not a SAT runtime lower bound. Resource families:
+|Resource / exact scope|Audit|
+|---|---|
+|Lipton–Viglas sqrt(2), FLMV phi small-space regime; Williams 2013 Thm 4.11 TS=Omega(n^{phi-eps}) for polynomial t,s on matching random-access SAT model; 2cos(pi/7) threshold subpoly space|No same SAT algorithm or exponent pair. Only T,S upper bound both large, no strict crossing.|
+|CM original pnp sum_t S_t including still-needed input; explicit T_odd residence model Omega(N^2)|No matched explicit tournament or paid transfer from succinct KRR.|
+|Information transfer / communication / query / cell probe|Cyclic cancellation is a finite algebraic identity; no mandatory communication cut, retention or dynamic data-structure reduction established.|
+|Entropy/description|At most 2^s-1 native outputs, exact prefix bank; no Shannon-to-time or energy transfer.|
+|Circuit size / Kannan / Meyer|Canonical hard table CC Omega(n/log n) on address m, conditional EXP membership. Kannan fixed exponent per language not common exponent; Murray-Williams easy witness requires fixed uniform polynomial circuit-size bound across NP (not merely P=NP). No small equivalent for same hard table.|
+|Oracle-Levin original FWLD|Kt(z)<=c(Kt^NP(z)+1) under H with explicit charged queries, ordinary simulation; no unbounded ratio proved. Native count is fixed clock/length, not automatically Kt-randomness.|
+|Proof complexity / branching / pebbling / head moves|No universal small proof or source-preserving time/space simulation; no fixed target pebbling or head crossing bound transferred.|
+|Deterministic hierarchy / B4 U2895|Actual compact descriptor lower bound useful but different source/scale; missing high coverage and strict exponent inequality.|
+All proved constraints jointly allow H with large duals, no efficient native negative admission and large SAT polynomial exponents. No forced forbidden region for unrestricted SAT.
+
+Ordinary oracle audit: finite LP/duality and prefix saturation work with matched oracle verifier and oracle interpreter, successor search using the same oracle; BGS A with P^A=NP^A (e.g. PSPACE-complete oracle), B with separation. KRR for arbitrary oracle transitions would require new authenticated computation encoding; source access to an ordinary transition table is not a free representation of arbitrary oracle gates. This does not give a completed nonrelativizing proof. AW Def 2.3 asymmetric directions: Thm 5.1 gives A,Atilde with NP^Atilde subset P^A, defeating algebrizing separation; Thm 5.3 gives NP^A not subset P^Atilde, defeating algebrizing inclusion. Cyclic LP cancellation and diagonal are independent of polynomial-extension access; no indispensable nonalgebrizing structural inference established. Natural proof audit: counting hard tables with collapse-dependent generation is not an unconditional efficient constructive useful large property against general circuits; no PRG hardness or ETH assumed. No proof of P=NP either; pnp planar productive exchange remains unproved.
+
+## 7. Executed finite controls
+
+Python scipy linprog (HiGHS) used only to locate candidate primal/dual solutions, then converted to Fraction and verified exact primal equality/nonnegativity, exact strong dual objective equality and every rational dual inequality. Four question-size choices, 320 finite quotient games: 320 exact duality checks, 11,200 cyclic identities/inequalities, 11,200 dyadic-rounding checks. Separately 200 seed-plus-dummy games (2/3 players, 4/8 actual seeds with repeats): 200 exact duality checks, 15,200 cyclic identities/inequalities, 9,792 dyadic checks when optimum positive, 2,400 duplicate-seed/full-group consistency checks. 800 random finite H and D subsets for n=2..9 gave 2,000 nested-bank controls and 2,000 capacity controls. Zero assertion failures. These are finite algebraic tests, not asymptotic machine-clock verification or independent certification. No unconditional index entry assigned: finite duality/coboundary mathematics overlaps classical and prior routing, principal native-bank theorem assumes collapse, novelty audit incomplete.
+
+## 8. Literature
+
+- KRR, 2015 revision https://eccc.weizmann.ac.il/report/2013/183/revision/1/download/ Thm 4, Cor 6 and Sec 12 (perfect completeness and soundness against statistical NS; use exact NS; verifier poly(n), t=exp(n)). No cryptographic assumption used.
+- Williams ICM https://people.csail.mit.edu/rrw/ICM-survey.pdf Thm 5.5 and proof sketch; circuit-analysis lower bounds not automatic easy witnesses.
+- Stockmeyer https://doi.org/10.1137/0214060 constant-factor deterministic Delta3 approximation, not exact counting.
+- BGS https://doi.org/10.1137/0204037; AW https://www.scottaaronson.com/papers/alg.pdf Thms 5.1 and 5.3.
+- Williams https://people.csail.mit.edu/rrw/automated-lbs.pdf Thm 4.11 and Section 4.5; FLMV authors' scope summary https://pages.cs.wisc.edu/~dieter/Research/complexity.html.
+- Kannan https://hdl.handle.net/1721.1/149016; Murray-Williams https://people.csail.mit.edu/rrw/easy-witness-nqp.pdf (fixed k across NP).
+- U2807 https://github.com/j15marti/pvsnp/blob/eab09e171b804451ec9e03d9d73bde6d3df3acd1/research/three_spine_agents/C1_cas_recursive_contraction/2026-12-15_084014Z_adaptive_negative_certificate_rank_saturation.md
+- U2647 https://github.com/j15marti/pvsnp/blob/0408da503a51e263755b23b30ff18c11cf6f3e14/research/three_spine_agents/A1_cas_microscopic_decomposition/2026-12-14_220307Z_adaptive_normalization_credit_routing.md
+- U2665 https://github.com/j15marti/pvsnp/blob/961b5c7adb6e3c82697f38384fe52296e9466042/research/three_spine_agents/A1_cas_microscopic_decomposition/2026-12-14_230004Z_adaptive_uniform_credit_perfect_support.md
+
+Status: conditional native dual-hard bank proved with stated model; source-specific compact dual generation open. No separation.
