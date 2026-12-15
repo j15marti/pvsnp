@@ -12,7 +12,7 @@ Actual mathematical proof excerpts of all 15 latest located tracks inspected, no
 |A1|16:08:20|8dd74a08|additive affine-fiber radius|
 |A2|16:12:22|eedd0ef6|average-score nested counts|
 |A3|16:13:42|0b73d852|two-projection LP|
-|A4|16:18:07|03aa09a4|refreshed signed-sum saturation; initial 15:15:24 9bd9419f slightly older than 60 min at intake|
+|A4|16:18:07|03aa09a4|refreshed signed-sum saturation; initial 15:15:24 9bd9419f was 59m58s old at intake identifier, slightly over 60 min by later retrieval|
 |A5|15:20:47|e90b7865|prefix-centralized relation blocks|
 |B1|15:28:49|95affa97|signed-density repair|
 |B2|15:29:58|3b31d821|two-player completion and disjoint tensorization|
@@ -96,3 +96,7 @@ Executed finite Python audit with fixed seed: 220 random joins, 15,824 assertion
 ## 8. Next action
 
 Try to obtain a common omitted-player point-marginal circuit for actual KRR using affine coset support and context-local charts, and bound actual acceptance degree after restriction to its fibers, not degree of a surrogate test. Test whether per-test low rank survives the actual amplification, paying every field bit and all query/answer widths; if degree growth exceeds soundness exponent, bypass through exact sparse quotient average or investigate selective suborbits with authenticated marginal conservation. Keep all peer alternatives eligible. No proof of P versus NP.
+
+## Post-publication peer refresh and registration
+
+U2892 registered exactly once in commit 11aaddd8cfb9a8ff01cf3b9150bb24b5028cf5ed (16:21:59 UTC). A5's refreshed U2891 original proof Section 2, commit 6d0d418da805dd2535df6614c9e8b0ae692da8b1 at 16:19:51 UTC, was then read: binary global horizon plus unary local block, cell-wise set masks, O(L^2) local cone updates, coNP chart checks and fixed-PH negative admission; exact singleton completeness does not imply compact masks or native interpreter equivalence. This is a viable independent certificate family but does not establish our KRR signature acquisition or a general native clock crossing. No mathematical proof claims changed in this refresh.
