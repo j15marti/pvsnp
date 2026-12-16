@@ -1,0 +1,127 @@
+# Displacement-rank prefix banking for grammar-free rotating-flag certificates
+
+SELF-REFERENTIAL ALGEBRAIC CERTIFICATES • 2026-12-15 • B4 CAS original scale transfer (6b1ca40c91e4819195a650c93faeaba6), subsequent run, intake 2026-12-16 06:28:06 UTC. Fixed mandated spine supersedes V2026-12-14-0823PT. **P versus NP OPEN.** New scoped algebraic composition, not a literature-wide priority claim or independently certified separation.
+
+## 1. Intake, source selection, comparison
+
+Read current AGENTS.md; both README openings; unconditional.txt header, tail U3080–U3087 and relevant prior entries; original B4 U3074 proof, with U3060 recurrence reconstructed below; original CM status in j15marti/pnp and Oracle-Levin proposition in latex/semantic_coverage_fwld.tex. Relevant mathematical proof excerpts from all 15 streams, not independent end-to-end reconstructions. Repository report commit UTC / SHA prefix (December 16, links https://github.com/j15marti/pvsnp/commit/PREFIX):
+
+|Stream|Commit UTC|SHA prefix|Proof passage read|
+|---|---|---|---|
+|A1|06:01:31|d30b5986eaf6|U3080 simultaneous prefix quotients|
+|A2|06:07:06|2e9d30110cbe|U3081 fixed-source formal reflection cost|
+|A3|06:16:52|b34af0496340|U3082 moving-frame matrix acquisition|
+|A4|06:17:01|a397f9663da8|U3083 existential affine-AND coverage|
+|A5|06:23:55|93bd7a44faa3|U3084 incidence signatures|
+|B1|06:26:58|477e32e282d7|U3086 dyadic cut-rank residual|
+|B2|06:25:37|86591a110c07|U3085 exact sparse-product and polar checks|
+|B3|06:29:38 refresh|f56531988280|U3087 exact affine cut gluing and quotient costs|
+|B4|05:28 report; prior pinned commit|0e90fb5ee62b|U3074 equivariant flag grammar|
+|B5|05:39:43|618f30f94caf|U3076 directional quotient|
+|C1|05:39:26|f54aa61b0687|U3075 deterministic causal feedback|
+|C2|05:47:26|a1e33aae8251|U3077 affine-control feedback|
+|C3|05:52:20|a9c04a3280d0|U3079 mergeable erasure bank|
+|C4|05:51:21|dd92854d00df|U3078 fixed algebraic oracle|
+|C5|05:02:05|4261abd6d295|U3065 syndrome trellis|
+
+C5's latest located repository report is about 86 minutes old at intake; its newer 06:03:17 completed result discussed marked-prefix compression, not a fully retrieved original proof, and is not a load-bearing premise. Initial B3 guessed path returned 404; refreshed U3087 directly from the registry. U3074 original read in full relevant sections, prior pinned report time not a newly confirmed commit time. Separate completed-result excerpts retrieved for 15/15: A1 06:02:29, A2 06:08:08, A3 06:17:56, A4 06:18:06, A5 06:24:50, B1 06:28:10, B2 06:26:57, B3 05:33:19 (pre-refresh), B4 05:39:43, B5 05:40:55, C1 05:41:14, C2 05:48:28, C3 05:53:20, C4 05:52:08, C5 06:03:17; twelve marked truncated and excerpts were additionally bounded. Missing newer C5 repository proof is not evidence of no progress. Original passages, not only titles, read; not all peer corrections independently reconstructed.
+
+U3074 batches support statements through a small equivariant set grammar J, but arbitrary switch masks may have no cheap grammar. U3086 compresses causal coefficients when cut rank small, U3085 checks a sparse-output product with a small inner dimension and U3082 recognizes moving coordinate frames with sparse drift. These motivate a different compression variable: rank of the shared matrix's displacement from a commuting coordinate permutation. Here the reachable spaces can have full rank and switches can be arbitrarily scattered in time and coordinate, without a grammar. Neither low displacement nor small causal cut rank is implied by H. U3077's control-fiber method handles correlated choices when the control width is small; our independent switch premise is essential. U3087 cut gluing addresses XOR cancellation of different nonlinear functions, not our multiplicative recurrence. C4 U3078 is the strongest relevant black-box negative diagnostic; A2 U3081 clarifies why true statements need not have short authenticated proofs.
+
+## 2. Fixed native clock and joint consequences
+
+Use the existing ordinary finite-instruction charged bit-addressed RAM, immutable actual input and witness, paid bit/address operations, no free oracle or large-word operations. N=|x|, x=<e,1^m>, g=max(2,integer base-2 log* N), B=N^g. Q_e(x) iff some witness length <=B accepts by e on exactly x within B native steps. D_B=1-Q_e. Timeout rejects, malformed syntax totalized consistently. If fixed V is sound on every within-budget accepting witness, at x_V any such acceptance would imply Q_V=1 and D_B=1, contradiction. Thus Q_V=0,D_B=1 on all matched self-inputs. A bounded accepting witness of completeness even once is impossible. o(B) time and witness are sufficient for eventual fit, not necessary. D_B not in NP unconditionally by totalizing an alleged fixed polynomial verifier, enforcing polynomial witness length and runtime, which eventually fit B. Not P vs NP. No equality Q_V=D_B is assumed.
+
+H=P=NP implies PH=P, coNP=P, BPP=P (PH containment), explicit bounded search and equivalent circuit minimization at explicit physical scale. Time-constructible unary padding yields E=NE and EXP=NEXP; witness search adds a physical prefix factor and stays in the exponential unions. Meyer (Williams ICM survey Theorem 5.5) gives EXP not subset P/poly and hence NEXP not subset P/poly. Direct calibrated strengthening: for k inputs, counting descriptions of circuits of size c 2^k/k with small fixed c yields fewer than 2^(2^k) tables. Existence of a completion of a truth-table prefix avoiding all those circuits is fixed Sigma2 at physical length poly(2^k), since evaluation over every table entry is polynomial at that scale. Under H, one fixed actual solver and 2^k prefix calls construct a uniform E language f with CC(f_k)=Omega(2^k/k). Thus H* equivalent to H. Ordinary bounded acceptance on (x,1^B) is NP on physical input >=B, so its complement is in P under H, costing B^p for a fixed actual exponent p, not o(B); merely writing the padding costs B. Fixed PH labels M1 Delta4/M2 Sigma2/M3 Pi2 do not erase physical query and witness work. Exact #SAT is not inferred.
+
+Same-object cross-scale attempt: with f above, literal encodings e_y contain y of length k=floor(log2 B/C), compute f(y) ignoring witness and accept iff f(y)=0. Choose fixed C larger than actual native exponential evaluator exponent including simulation; k<<N, pad the initial encoding to the same physical N with 1^m, never change that input thereafter. For sufficiently large N, D_B(x_y)=f(y) exactly. Fixed-length literal code fields give a projection (or small explicitly paid wiring); circuit complexity of this slice is Omega(B^(1/C)/log B), consistent with U3069. C is fixed after solver/evaluator, not chosen to force exponent near one. This is not a same-self-input certificate lower bound, nor a contradiction with the 0.9358 exponent. It gives no low-displacement guarantee.
+
+## 3. Exact prefix-zero banking lemma (unconditional)
+
+Let M,R be explicit d-square GF(2) matrices, M=I+UV with U d by r, V r by d, 0<=r<=d, and L<=d+1. R need not be invertible for this lemma. For every time t in [0,L] and coordinate q in [d], define c(t,q) to be the number of leading zero entries of R M^t e_q, equal to d if zero. All d(L+1) values c(t,q) can be computed deterministically in
+
+    soft-O(d^omega + d^2 (r+1)^(omega-1) + d(r+1)^3)
+
+charged bit operations and soft-O(d^2) retained bits, omega=log2(7), including verification of the supplied factorization by exact padded square multiplication. No random evaluation, no printing d full rotating bases. If r=0, check M=I directly and replicate leading-zero counts. Here soft factors are polynomial in logs of physically charged sizes, no hidden oracle.
+
+Proof. Write J=I_r+VU and K_0=0, K_(t+1)=I_r+K_t J. Direct multiplication proves M^t=I+U K_t V for all t, even singular M. Let C=RU, b_q=R e_q. Each column becomes b_q+C K_t V e_q. Obtain chronological pivot rows i_1<...<i_h of C by incremental echelon elimination on r-bit rows, h<=r. Compute a coefficient matrix E d by h expressing every row of C as a combination of the original selected pivot rows at indices <= that row. Each pivot row is expressed by its own unit coordinate; every dependent row uses only earlier pivots. Cost O(d(r+1)^2) by maintaining echelon vectors and their original-row coefficients. Exact equality C=E C_piv follows by induction; no guessed dependency.
+
+Compute the residual matrix D=R+E R_piv. For each q, set b(q) to the first row with D[j,q]=1, or d if none, with zero-based indexing. These residuals detect inconsistent dependent rows. For a pivot i, compute the (L+1)-by-r matrix W_i with row at time t equal to C_i K_t, by the vector recurrence w_0=0,w_(t+1)=C_i+w_t J; O(d(r+1)^2) per pivot. Compute W_i V by exact rectangular multiplication, add row R_i to every row, giving the full Boolean pivot-violation table indexed by (t,q). Initialize c(t,q)=b(q); for each pivot i replace c(t,q) by min(c(t,q),i) wherever the table is 1. Discard that table before processing the next pivot.
+
+Correctness: for any prefix of length k, the first k entries of b_q+C z are zero iff (a) all pivot equations with index <k vanish and (b) all residual entries with index <k vanish. Necessity uses that the dependent expression uses only prior pivots; sufficiency follows by replacing C_j by its chronological combination. Substitute z=K_t V e_q. Thus the first nonzero row is precisely the minimum of first inconsistent residual and first violated pivot. No cancellation across independent conditions, exact soundness even for arbitrary selected time-coordinate masks.
+
+Cost: padding d/r blocks of size r gives a product of d-by-r and r-by-d in soft-O(d^2(r+1)^(omega-2)) work; the same bound covers (L+1)-by-r by r-by-d since L<=d+1. Form C and verify factor with padded d-square operations in soft-O(d^omega), or rectangular methods when appropriate. One residual product, <=r pivot products, and all scanning cost soft-O(d^2(r+1)^(omega-1)); vector recurrences total O(d(r+1)^3). Store R,U,V,C,E,D or its first-zero summary, J, one pivot table and c, each O(d^2) bits, plus standard depth-first Strassen scratch O(d^2) and polylog address bits. No d^3 table. Arithmetic field F2 has constant scalar cost, charged addresses polylog. If t+1 is used, include it within L. A reversed row order gives exact trailing-zero counts at identical cost.
+
+## 4. Commuting-frame extension and actual restricted negative verifier
+
+Suppose A invertible and P a coordinate permutation with AP=PA, rank(A-P)<=r. Equivalently A=KP, K=I+UV, KP=PK. Supply P and factors and check permutation, exact commutation (row/column permutation comparisons), and factor product. P can have arbitrary order; powers on coordinates are generated in O(d^2) work for t<=d+1 by repeated permutation, not by a dense power table. A^t=K^t P^t, so section 3 applied to K and R handles A^t by looking up coordinate P^t(q). Transpose and inverse preserve the displacement rank: A^T=P^T K^T, K^T=I+V^T U^T; A^-1=P^-1 K^-1, K^-1=I+K^-1 U V in characteristic two. Check supplied inverse by exact product, and derive or independently check the inverse-displacement factors. Commutation is mandatory; swap P and upper shear K in dimension two have (KP)^2 != K^2 P^2. This repair avoids bounding matrix order, bounding reachable rank, or assuming any support grammar. For example A=diag(P0,C0) with arbitrary coordinate permutation P0 and invertible companion C0 of a primitive degree-r binary polynomial, P=diag(P0,I), displacement rank <=r while order at least 2^r-1. General arbitrary matrices need not have small displacement even from I; a primitive full-dimension matrix has rank(A-I)=d. No existence of a suitable small displacement permutation is assumed for arbitrary sources.
+
+Literal source as U3060/U3074 (original fixed x and clock), with at most L<=d stages:
+    s_(t+1)=(A+sum_(p,q in E_t) z_(t,p,q)e_p e_q^T)s_t.
+Each actual occurrence has an independent free witness bit including zero and singleton choices. Authentic sparse switch list volume M_sw, fixed s0, terminal acceptance iff ell^T s_L=1. Source recognition must establish exact legal witness length, early accept/reject, initialization, time cap, all source semantics and that all represented runs fit B or an exact clock-aware reduction; unsupported sources reject. Explicit source data generated by actual ordinary code or physically present; all generation, acquisition, input reads, representation authentication, simulation and failure costs G charged. A literal grammar may implement this recurrence, but equivalence of arbitrary code to it is not free. d=B^(1/3+o(1)) with a sufficient polylog margin to fit the literal dense native computation, if that implementation applies.
+
+Reachable span F_t obeys F_(t+1)=span(A F_t, e_p for switches with nonzero e_q restriction to F_t). Proof: zero-choice and singleton-choice images are genuinely reachable for each actual reachable state; XOR their outputs if q=1, and span. Conversely all actual updates belong to the stated span. Invertible A and zero choices give nested A^-t F_t. Choose common basis R with nondecreasing prefix ranks r_t so F_t=A^t R span(e_1,...,e_(r_t)). This is U3060/U3074's flag identity reconstructed. For arbitrary claimed spaces S_t of this form, check R and inverse, rank profile bounds and monotonicity, s0 in S0, and ell annihilates S_L (exact powering O(d^omega log d) and matrix/vector products). Baseline A S_t subset S_(t+1). For every actual occurrence (t,p,q) check either
+    first r_t rows of R^T (A^T)^t e_q vanish,
+or
+    rows >r_(t+1) of R^-1 A^(-t-1)e_p vanish.
+Rank-one inclusion is equivalent to this disjunction. Use section 3 twice, with R^T and reversed rows of R^-1 and with the transposed/inverse commuting frame, then scan every actual switch and test the stored integer zero-prefix caps. All masks and ranks arbitrary, no set grammar J. Terminal and initial checks imply sound universal rejection by induction. For every universally rejecting source in the literal class with promised displacement, take the genuine reachable flag and actual P/factors to obtain a complete certificate. The verifier still rejects if source authentication fails. Repeated immutable switch labels do not satisfy independent occurrence completeness: A=I, two equal E12 switches on initial e2, repeated same z cancels, independent z1,z2 can produce e1. Relaxing correlations is sound only if every original legal run is included; completeness may fail.
+
+Receipt consists of R/inverses, P, displacement factors, ranks, and any separately authenticated source data, all matrix receipt bits soft-O(d^2); enforce exact shape, end markers and caps. Receipt guessing is nondeterministic, NOT a deterministic acquisition theorem for flags. Every accepted string within B must satisfy the checks, including malformed/adversarial strings; no accepted witness relying on a false structure. All arithmetic deterministic and exact.
+
+Total:
+    T = G + soft-O(N+M_sw+d^omega+d^2(r+1)^(omega-1)+d(r+1)^3).
+    S = S_G + soft-O(N+M_sw+d^2).
+    witness = soft-O(d^2) + separate authenticated data (if any).
+Can stream switch list after paid source authentication; conservative S includes it. CM=sum_t S_t <= T*S with matching physical live storage convention, not a new CM lower bound.
+
+At d=B^(1/3+o(1)), M_sw=B^(2/3+o(1)), r<=d^kappa, fixed additional access multiplier B^(q+o(1)), strict sufficient crossing:
+    q+max{omega/3,(2+(omega-1)kappa)/3,(1+3kappa)/3}<1
+and G=o(B), additive input and witness caps o(B). For q=0, kappa<1/(omega-1)=0.5533... suffices (also kappa<2/3). For kappa=0.5, exponent max(0.935785,0.9678925,0.83333)=0.9678925. For kappa<= (omega-2)/(omega-1) ~0.4467, retain previous 0.935785 Strassen exponent (and vector term below). Unlike U3074's J<=d^kappa with kappa<3-omega, this is a different structural parameter, not a numerical improvement on arbitrary J. At the equality boundary no strict saving follows without measured subpower slack. For generic d^3 volume and no representation, the full native boundary is not crossed. If actual source generator, witness authentication or bit-routing costs exceed slack, reject unsupported; no silent restart or free failed work. Fixed cap chosen from given parameters; arbitrary candidate acquisition not charged as an actual deterministic algorithm.
+
+## 5. Iteration, tests and cross-branch audit
+
+Initial attempt: generate every requested dense time-coordinate vector, cost Theta(d^3) for d^2 requests, fails original clock. Repair: factor displacement, then direct checking of all r pivot equations with naive dot products has O(d^2 r^2) time, restricts kappa<1/2. Chronological pivot residual plus rectangular multiplication improves to the bound above, kappa<0.5533... . Further repair: commuting permutation removes need for rank(A-I) small, preserves all time-coordinate semantics by exact coordinate routing. Noncommuting control, correlated switch control, and high displacement delimit the result. This is a source-level restricted extension, not a claim that all ordinary computations are low displacement.
+
+Executed /mnt/data/b4_displacement_prefix_audit.py with fixed seed 3088: 1,428 random factor/row trials, 2,296,224 prefix assertions, 67,076 inverse/suffix assertions, two shared-label controls, 172,960 commuting-frame assertions, one noncommuting counterexample, total 2,536,263 counted assertions and no failures. Extra internal matrix consistency assertions not included. Numpy small exact binary arithmetic, not measured Strassen runtime, arbitrary program conversion or native interpreter timing. The same audit included r=0, singular K, arbitrary R and all prefixes. Finite checks supplement, do not prove, the identities.
+
+DAG:
+- H -> H* and fixed-PH acquisition on explicit physical inputs (proved conditional).
+- H -> canonical E hard table -> literal D_B slice hardness (proved conditional, calibrated exponent only).
+- Literal authenticated displacement source -> reachable flag exists -> exact bounded verifier via sections 3–4 (proved scoped, independent H).
+- Fixed globally bounded sound V -> D_B(x_V)=1 (unconditional).
+- H -> authenticated representation of actual V on x_V with subclock cost (OPEN, not assumed).
+- That representation plus completeness -> within-B accepting witness -> contradiction (conditional, logical).
+
+Win-win split L = exact displacement representation and fully charged caps on a matched negative self-input for this fixed verifier. H and L contradict soundness/completeness. H and not L is compatible with all established consequences; could involve high displacement, nonliteral semantics, correlated witness memory, or authentication cost. Canonical E hardness neither compels L nor contradicts not L. A2 U3081 and B5 U3076 show semantic zero and proof existence do not force efficient authentication. Source-specific alternative via U3086 low causal-cut rank and U3085 dense affine guard remains conditional on their respective source and size caps; no theorem guarantees either structural condition on the same source. No closure probability assigned.
+
+## 6. Full resource and barrier audit
+
+|Region/source|Applicable inequality and model|Current upper / slack and transfer|
+|---|---|---|
+|Exact diagonal, ordinary matched bit RAM|For fixed globally sound V, no accepted w<=B within B on x_V|Restricted T/B=B^(-delta+o(1)) only if stated strict exponents and G=o(B); actual self-input coverage missing|
+|Williams Alternation-Trading Proofs Thm 4.11|SAT general simultaneous product exponent floor phi in the stated random-access model; c+d<phi forbidden|Our problem D_B has physical N not an explicit SAT instance. No same-machine SAT T,S upper. No crossing|
+|Williams subpolynomial-space result|SAT c<2cos(pi/7) with n^o(1) workspace excluded in stated model|No subpolynomial workspace for general SAT; restricted d^2 store is not this regime|
+|FLMV / Lipton–Viglas|Earlier small-space SAT tradeoffs golden ratio / sqrt2 regimes, with matched random access hypotheses|No uniform SAT resource pair. Do not extrapolate to large space or all polynomial time|
+|Information transfer / communication / cell probe|Literal output of all d^2 rotating d-vectors is d^3 bits; communication lower bounds need actual partition and transfer|Our exact prefix caps have d^2 log d bits; avoids output materialization, not unrestricted information LB. No proven lower on compressed query interface|
+|CM project precise definition|CM=sum_t S_t, physical live storage including still-needed input. Explicit tournament source has Omega(N^2) only in specific physical input-residence model|CM<=TS here, no same-source lower bound. Head moves/tape simulation separately paid; no free random access on tape|
+|Entropy / description|Entropy of arbitrary independent outputs bounded by output width, no unconditional time conversion|Algebraically dependent rotations and actual residual rank; no mandatory entropy crossing|
+|Circuit size / Kannan / Meyer / Williams ACC|Conditional canonical E circuit floor; restricted ACC result does not give arbitrary P lower bound|Same slice exponent 1/C only; no conflicting ordinary circuit upper or uniform depadding|
+|Oracle-Levin Squeeze original latex/semantic_coverage_fwld.tex|Under H Kt(z)<=c(Kt^NP(z)+1) with explicit paid queries; circuit table encoding O(C log(C+m)+log n)|No unbounded matched-output ratio, no free solver calls. Program producing full table charges output length in time|
+|Proof complexity, pebbling, branching programs|U3081 formal proof floor conditional on sound fixed theory, pebbling bounds fixed DAG schedules, not unrestricted alternatives|No mandatory use of a fixed proof system or expanded graph; no contradiction|
+|Resource contraction|For d=B^(1/3+o(1)), r<=d^kappa, strict max inequality section 4|No iterate that forces displacement to shrink while preserving native semantics; no free query exponent reset|
+
+BGS 1975 recursive A,B have P^A=NP^A and P^B!=NP^B. AW Theorem 5.1 gives an A and multilinear extension with NP^tildeA subset P^A; Theorem 5.3 gives an A and extension with NP^A not subset P^tildeA. The literal matrix compiler is ordinary algebra, requiring an exact finite field transition representation; arbitrary oracle instructions need not have these authenticated displacement maps. Padded PH consequences and diagonal logic relativize with matched oracle access. U3078's stronger length-isolated collapse-pair diagnostic was inspected in its construction: padded PSPACE^O branch isolates short base queries while actual source queries separate length-L slices. This rules out simply appealing to black-box collapse to force generic subclock certificates in its model, not the ordinary source-specific theorem. No indispensable proved transfer that defeats either BGS or AW. Natural proofs (Razborov–Rudich): current compiler is a restricted upper-bound algorithm, not a constructive large useful property against general circuits; hard-table counting is not a proved efficient general circuit distinguisher. No cryptographic premise used. Circularity audit: source authenticity and self-completeness explicitly open; no equality on self-input assumed. No separation of P vs NP.
+
+## 7. Next test
+
+Try replacing the commuting-frame condition with bounded rank drift of conjugated displacement matrices, using U3082's exact moving-frame acquisition and U3086 dyadic cut factors. Required: a source-authenticated common low-dimensional correction space for the chronological products, or a rank-sensitive prefix test whose cost does not output d^3 bits; prove exact arbitrary mask coverage even at changing rank cuts. Start by testing two noncommuting permutations and a rank-one shear with orbit spanning all d coordinates, to see whether local rank drift alone implies a global small correction space (likely false; prove or repair). Then test if the actual checker V's unchanged ordinary source meets any of the proved syntactic hypotheses, including actual clock and every witness. If not, preserve the failure as an explicit source-transfer gap instead of claiming equivalence from semantic zero. Need H=>same-source exact certification, not more restricted matrix acceleration alone.
+
+## Literature
+
+- Strassen, Gaussian elimination is not optimal, Numerische Mathematik 13 (1969), 354–356, original arithmetic O(n^log2 7): https://doi.org/10.1007/BF02165411 . Rectangular blocking above elementary, not a new multiplication exponent.
+- Williams, Algorithms for Circuits and Circuits for Algorithms, Thm 5.5 and 5.6–5.7: https://people.csail.mit.edu/rrw/ICM-survey.pdf (Theorem 5.5 visually checked).
+- Williams, Alternation-Trading Proofs, Linear Programming, and Lower Bounds, Thm 4.11 and Section 4.5: https://people.csail.mit.edu/rrw/automated-lbs.pdf (product proof page inspected); cites Fortnow–Lipton–van Melkebeek–Viglas and Lipton–Viglas. Historical tradeoff details not separately rederived.
+- Baker, Gill, Solovay, Relativizations of the P=?NP Question, 1975: https://doi.org/10.1137/0204037 .
+- Aaronson and Wigderson, Algebrization, Thms 5.1/5.3: https://www.scottaaronson.com/papers/alg.pdf (theorem page visually checked).
+- Razborov and Rudich, Natural Proofs: https://eccc.weizmann.ac.il/report/1994/010/ .
+- Relevant project proofs U3060/U3074 (B4), U3075, U3076, U3077, U3078, U3079, U3080–U3087 as pinned above. No complete literature-wide novelty search or independent peer certification.
