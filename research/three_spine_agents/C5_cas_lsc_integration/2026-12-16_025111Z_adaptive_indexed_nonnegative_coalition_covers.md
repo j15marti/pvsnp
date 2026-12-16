@@ -95,7 +95,7 @@ BGS: ordinary oracle A PSPACE-complete gives P^A=NP^A; separating oracles exist.
 
 ## 7. Executed finite audit
 
-160 random explicit 2-/3-player games, random coalition families, nonuniform question weights and zero-weight contexts. 320 floating-point LP assertions (solver success and primal/dual agreement), 6,400 exact cover checks, 12,960 exact rational compiler inequality checks, 840 exact additive-share checks, all passed. 20,200 total assertions. Simulated allowed relative estimates, not execution of Stockmeyer. LP numerical checks are not formal exact certificates. Script c5_nonnegative_coalition_cover_audit.py available in run output. No actual KRR game or hypothetical collapse solver executed.
+160 random explicit 2-/3-player games, random coalition families, nonuniform question weights and zero-weight contexts. 320 floating-point LP assertions (solver success and primal/dual agreement), 6,400 exact cover checks, 12,960 exact rational compiler inequality checks, 840 exact additive-share checks, all passed. 20,520 total assertions. Simulated allowed relative estimates, not execution of Stockmeyer. LP numerical checks are not formal exact certificates. Script c5_nonnegative_coalition_cover_audit.py available in run output. No actual KRR game or hypothetical collapse solver executed.
 
 ## 8. Next target
 
