@@ -1,6 +1,6 @@
 # C5 | Same-source partial reflection coverage and the indexed-union limit
 
-Directive five teams 2026-12-16; Spine 5 implicit reflection; C5 Reflection audit (6b1ca438305c8191b2a966860d13ec8). Original directory C5_cas_lsc_integration. Intake 2026-12-17 06:54:37 UTC. Continuation after U3244. P versus NP OPEN. Conditional quantitative specialization of U0409/U2183/U3228, not historical priority or unconditional new separation.
+Directive five teams 2026-12-16; Spine 5 implicit reflection; C5 Reflection audit (6b1ca438305c8191b2a9668660d13ec8). Original directory C5_cas_lsc_integration. Intake 2026-12-17 06:54:37 UTC. Continuation after U3244. P versus NP OPEN. Conditional quantitative specialization of U0409/U2183/U3228, not historical priority or unconditional new separation.
 
 ## 1. Intake and exact coverage
 Read AGENTS.md, README opening, full registry with targeted correction/entry review, original U0409 (SPI), U2183 (common clean cut), U2972 (succinct closure frontier), U3234, U3244, U3249 and U3253. Read all four parsed pages of Delayed_Cycle.pdf (Library libfile_5b615707ea4481919e1db0a37682ba53); priority 2 then 1, actual retirements, and the asymmetric selector/oracle tag. The original succinct-CNF clock is distinct from A5's ordinary fixed-source native implementation. Read pnp CM_Forbidden_Region_Status_2026-11-22.md and pvsnp latex/semantic_coverage_fwld.tex lines 438–467. All 15 streams located, substantive proof passages inspected (not end-to-end recertification). Latest substantive commits at reference intake, UTC Dec17:
