@@ -1,0 +1,109 @@
+# A4: Erasure-robust coded SAT core and adaptive two-gate telescope
+
+Directive: five teams 2026-12-16; registry-first and Chronological Generators addendum. Agent A4 (6b1ca3f2a3688191978a085f2dc16bf7), Spine 4 nested restrictions, continuation of U3416. Intake 2026-12-17 18:12:20 UTC; report 18:22:22 UTC. **Scoped unconditional proof, P versus NP OPEN.** No historical priority or independent certification claimed.
+
+## 1. Intake, source checks and integration
+
+Read AGENTS.md (256265ff), README (6a91afb4), registry blob 847a455df6d695eba87bf8ddabb243d9c5693bfd through U3433, refresh ae32b6e8d7bb14fecafe929bed625d75f14b18c3 through U3434, subsequent commit 06c88ca83ca9a25638fb5623585740a76bd1abe8 registers U3435. Read correction header and first 65 lines of registry audit JSON. Registry searches on read-once/affine quotient, parity quotient, bilinear rank, induced P4, erasure-robust gate/cofactor and Reed-Solomon residual terms. Relevant indexed sources: U3267 read-once substitution, U3298/U3308 frozen optimum and persistent-bank counterexamples, U3329/U3347 protected slices, U3354 shared convolution, U3416 exact parity quotient (last A4 original proof read), U3425 and U3430 original mathematical arguments read. No matching erasure-robust coded core entry identified by targeted searches; not a proof of novelty.
+
+Retrieved mathematical passages (not only titles) from all 15 agent report streams. UTC filename labels within intake rolling hour 17:12:20–18:12:20: A1 17:57:08 U3432/33; A2 18:11:28 U3434; A3 18:10:16 U3435; A4 17:18:28 U3416; A5 17:20:49 U3418; B1 17:22:01 U3420/21; B2 17:39:07 U3423; B3 17:39:16 U3422; B4 17:36:33 U3425/26; B5 17:38:39 U3427; C1 17:41:27 U3424; C2 17:44:49 U3428; C3 17:54:20 U3429; C4 17:49:56 U3430; C5 18:00:34 U3431. These are report labels, not verified execution completion timestamps. Separate scheduled-result retrieval: all 15 returned, 12 truncated, all older than the window. Dec17 A4 05:25:08, A5 16:28:08, C5 11:03:05; Dec16 A1 14:09:53, A2 15:15:28, A3 13:17:13, B1 14:31:41, B2 14:27:31, B3 13:34:21, B4 13:42:25, B5 13:47:31, C1 14:46:41, C2 14:50:23, C3 13:54:21, C4 16:03:57. No inactivity inference; repository reports are fresher. Not full independent recertification of all proofs.
+
+Read Overlap_Bound.md (53 lines), Repeated_Drops.md (69), Layout_Bounds.md (59) fully; Chronological_Generators.md lines 1–95. Generator_Checks.zip title search found no usable file; not executed. pnp README and CM_Forbidden_Region_Status_2026-11-22.md lines 1–65; pvsnp latex/semantic_coverage_fwld.tex lines 438–467 (Oracle-Levin criterion). 
+
+C4 U3430: exact 5t-1 for XOR of disjoint induced P4 blocks, exact 2t nested loss, but the h AND bank wrapper retains only t to 2t relative bounds because the earliest gate could involve h. New approach solves this specific selection problem via erasure protection of the core: every physical raw pin is eligible during the adaptive phase, even ones carrying h. B4 U3425: O(s+k^2) joint exact Boolean wire intervention compiler and O(Delta+k^2) for matched parity; does not require or imply a large joint derivative bank. U3416 has core-excess debit e_h; new construction pays only a small invertible linear coordinate change rather than subtracting C(h). A1/B1/C1 projected volume, block-scope and grouped sketches require their actual decomposition or observation interfaces; A2/B2/C2 rank on actual supported signals lacks a compulsory decision-to-generation transfer; A3/B3/C3 multi-mode decoder/intersection tariffs require actual decoder outputs; A5/B5/C5 authenticated receipt results require coverage. Chronological Generators' proposed surplus N^((2+beta)/3-o(1)) is sublinear for fixed beta<1 and concerns a joint generator, not scalar decision. No cross-team result supplies a superpolynomial unrestricted scalar lower bound.
+
+## 2. Construction and erasure lemma (proved)
+
+Ordinary full binary Boolean basis, acyclic scalar circuits, free constants, complements and fanout. Count genuinely binary gates. For integer k>=2, q=2^k, m=q^2-1, N=2m, t=floor(sqrt(q)), ell=kt. Two raw banks x,c indexed by all nonzero binary labels v=(a,z) in F2^(2k), identifying halves with elements of GF(q) in a fixed polynomial basis beta_b. Define M_(v,w)=v dot w over F2. Every row/column is nonzero, weight q^2/2, and distinct rows/columns differ on q^2/2 positions; rank 2k. Dense overlap, not disjoint blocks.
+
+Define E, an ell by m binary matrix with rows indexed by 0<=i<t and 0<=b<k:
+  E_((i,b),(a,z))=Tr(beta_b z a^i).
+A nonzero row combination corresponds to a nonzero polynomial P(a) over GF(q), degree<t. At least q-t+1 values of a have P(a) nonzero. For each, the nonzero linear functional z -> Tr(z P(a)) has exactly q/2 ones. Trace is not identically zero: the polynomial z+z^2+...+z^(q/2) is nonzero and degree<q. Multiplication by P(a) is bijective when nonzero. Deleting label (0,0) loses no ones. Therefore every nonzero row combination has weight at least
+  d0=(q-t+1)q/2.
+In particular E has row rank ell and remains onto after fewer than d0 arbitrary column erasures. This is the classical concatenated polynomial-evaluation/trace code argument, proved here for the precise matrix.
+
+Let h be ANY nonconstant total Boolean function on ell-3 raw bits. Define
+  g(u)=1[u_1=u_2=u_3=0] AND h(u_4,...,u_ell),
+  W(x,c)=g(E x) OR (x^T M c).
+All algebraic additions and bilinear forms are GF2; final OR is Boolean. Failed attempt 1: XOR with h does not automatically yield an NP language (negative h answers would be needed). Failed attempt 2: ungated h OR bilinear may mask required cofactor differences. Three-bit guard permits simultaneous disabling across the four assignments while preserving arbitrary h.
+
+Set w=q^2/2, D=min(w-2,d0-3). For every j<=D and EVERY choice of j distinct physical pins in either bank fixed to zero, the remaining projected row/column weights are >=w-j>=2, and pairwise differences remain nonzero. E remains onto even after two more x deletions since j+2<d0. Claim: on the remaining raw inputs, any pair of pins has FOUR distinct cofactors, even with arbitrary h.
+
+* Two x pins: for any two different pair assignments choose common other x so the guard is off for all four assignments. Surjectivity onto the first three E coordinates after removing those two columns means at most four forbidden guard syndromes out of eight. Then the difference of bilinear values is a nonzero linear functional of live c (distinct nonzero projected rows). Choose c making it 1.
+* Two c pins: the difference in bilinear values is a nonzero linear form of live x. It is 1 for half of x; guard is on for only 1/8 by E surjectivity. Thus some guard-off x separates the pair assignments.
+* Mixed x_v,c_w: if the x pin differs, choose common other x disabling the guard for both assignments (at most two forbidden values). The difference as a function of other c is affine with nonzero linear part because the projected row has weight >=2. If the x pin agrees and c differs, the difference is a nonconstant affine form of the other x (column weight >=2). It is 1 on half of these x, and the guard is on for only 1/8 by surjectivity even excluding that pin. So in both cases the cofactors differ.
+
+Consequently every live pin remains essential and the current function is nonconstant. The statements concern the entire scalar function, not an assumed implementation of g or bilinear subcircuits.
+
+## 3. Actual nested elimination and terminal residual (proved)
+
+At any round j<D, select a normalized globally minimum circuit for the actual current W_j. Its earliest gate has two distinct raw inputs; constants/unary/repeated-input gates are removable. If both raw inputs have only that consumer, all four pair assignments can induce at most two distinct cofactors on the other raw pins (the one-bit gate output is the sole interface). Contradiction to Section 2. Hence at least one has two distinct consuming gates. Fix that pin to zero. Both consuming gates simplify to unary or constant, with no new gate needed. Other simplifications can only decrease size. The invariant holds again after global reoptimization. Thus there exists ONE nested chain with
+  C(W_j)-C(W_(j+1)) >=2, 0<=j<D.
+This is not a guarantee for an arbitrarily selected pin, nor a sum across branches. Every remaining pin is essential throughout these D adaptive rounds. No need to protect a predesignated physical copy of h. The core survives all choices because E is still onto.
+
+After D rounds, Gaussian elimination on the surviving E columns selects ell linearly independent columns. Fix all remaining controls and all other data pins to zero, in any further nested order. Terminal residual R(z)=g(B z), B the invertible ell by ell selected matrix. R is nonconstant. This residual is a charged invertible recoding of guarded h, not literally the original formula encoding.
+
+Aggregate essential-pin deletion lemma (Repeated_Drops / C4 U3430): in a trimmed binary circuit, fixing d initially essential source pins to a nonconstant residual deletes >=d gates. Follow one path from each fixed raw through syntactically propagated constant gates to the first nonmarked gate, using consistent successors at shared marked vertices. If a marked gates and b boundary gates occur, d+a chosen outgoing edges land in <=2a+b slots (a boundary gate has at most one syntactically constant input), so d<=a+b. These gates all simplify for free. No requirement that every intermediate unfixed pin stay essential in this final phase.
+
+Applying the lemma at W_D (all N-D remaining pins essential) with d=N-D-ell gives
+  C(W_D)>=C(R)+N-D-ell.
+Telescope on the same chain:
+  C(W)-C(R)>=N+D-ell.
+Composing R with B^-1 applied to (000,u) computes h(u); direct row sums cost <=ell(ell-1) XOR gates including all coordinates. Therefore
+  C(R)>=C(h)-ell(ell-1),
+  C(W)>=C(h)+N+D-ell^2
+       =C(h)+(5/4-o(1))N.
+Here D=q^2/2-O(q^(3/2)), ell^2=O(q log^2 q)=o(N). This relative lower bound is unconditional for every nonconstant h. Unlike U3416, no subtraction of the unknown C(h) or of the core excess. No assertion of exact C(W) or state-of-the-art absolute lower-bound coefficient.
+
+## 4. Fully paid upper bound and native language
+
+A critical adversarial check: this construction has a cheap shared evaluation, hence cannot amplify to superlinear marginal loss.
+
+For a binary-label bank of length 2^d, compute total parity and d moments V= XOR_v v x_v using a recursive split on highest label bit. Each subtree provides its parity and its low-label moments; join parity and low moments by XOR and use right parity as the high moment. Recurrence T(d)<=2T(d-1)+d, T(0)=0, yields O(2^d) ordinary XOR gates. Missing zero coordinate is a constant zero. The bilinear term is dot(V(x),V(c)), with O(k) additional ordinary gates.
+
+For E, for each a compute S_a=sum_z z x_(a,z) in GF(q) using the same moment recurrence on k-bit labels, O(q) gates per a, total O(q^2). Then compute Y_i=sum_a a^i S_a, 0<=i<t. Each fixed-field multiplication is a linear k by k map implemented by direct row sums O(k^2) gates (not free). Total O(q t k^2)=o(q^2); trace projection of Y_i through the k basis elements costs O(t k^2). Guard and final OR constant. Thus
+  C(W)<=C(h)+O(N).
+Also C(R)<=C(h)+O(ell^2) by forward multiplication by B. In particular actual relative endpoint loss C(W)-C(R)=Theta(N). Density, pairwise cofactor separation and an arbitrary adaptive first gate are all compatible with linear ordinary overhead. A hypothetical theorem forcing superconstant average drops on THIS family would contradict the explicit upper bound.
+
+Uniform fixed NP-complete instantiation: supported lengths N=2(2^(2k)-1), reject others. Take k sufficiently large, h to be fixed padded SAT on ell-3 bits with self-delimiting instance encoding and zero padding, nonconstant for every supported sufficiently large k. On input (x,c), evaluate deterministic bank; if bilinear bit is 1 accept, else verify guard zero and a SAT witness for h. No need to certify UNSAT, no source-dependent advice. Reduce SAT by choosing c=0 and solving E x=(000,padded instance) by Gaussian elimination. Pick smallest k large enough for the padded payload; ell~k 2^(k/2), so N=O(n^4) for original SAT encoded length n (loose bound). Actual physical input length N, not k. After each adaptive restriction, c=0 and surviving E onto give polynomially computable right inverse mapping original core inputs to live coordinates; terminal R uses an invertible coordinate change. This is a fixed NP-complete wrapper, not an exponent-preserving reduction to native SAT on n bits. The choice of adaptive chain may require finding actual minimum circuits; it is an existential lower-bound argument, NOT a free uniform preprocessing algorithm. 
+
+Resources: field modulus deterministically generated, e.g. enumerate binary monic degree-k polynomials and test divisibility by every monic degree<=k/2, polynomial in q (hence N). All E entries and gate indices generated in polynomial N; direct construction of field linear maps and recursive moment DAGs is polynomial in N; a given h graph is input, not free acquisition. Gate description O((N+C(h))log(N+C(h)+2)) bits. Native bank evaluation via explicit field arithmetic and moments can use O(N polylog N) bit work and storage (even simpler streaming accumulators for field moments), plus actual h verification/solver cost. All input/output, graph routing, padding, failure checks and inverse maps are charged. No randomized correctness. Under H=P=NP, fix actual SAT solver exponent c first; acquisition of minimum explicit equivalent circuits with unary size cap and prefix queries is fixed-PH polynomial under H, with its own unknown exponent, not guaranteed fast. No transformation of the original SAT solver's time or space exponent follows.
+
+## 5. Joint consequences, exhaustive branches, remaining edges
+
+H=P=NP => PH=P and coNP=P (fixed levels), polynomial witness search and bounded explicit minimum-circuit synthesis; H => E=NE and EXP=NEXP by time-constructible padding with polynomial simulation of each fixed verifier; H => EXP not subset P/poly (Meyer, Williams ICM survey Thm 5.5), hence NEXP not subset P/poly. H also => BPP=P via BPP subset Sigma2 intersect Pi2. No FP=#P claim. H* equivalent to H. 
+
+DAG:
+  H => H* [established conditional]
+    => polynomial circuits for fixed NP coded language [established conditional]
+    => polynomial upper bound C(h)+O(N) [compatible, actual bank upper unconditional].
+  H* => hard EXP language [established conditional]
+    --?--> same hard function at compact NP physical scale [OPEN].
+  Code distance + dense distinct rows + guard => four distinct cofactors [proved]
+    => D adaptive two-consumer eliminations [proved]
+    => C(W)>=C(h)+(5/4-o(1))N [proved].
+  --?--> superpolynomial excess or same-machine exponent contraction [OPEN; impossible for this explicit linear-overhead bank alone].
+
+First-gate case split: both operands single-consumer is excluded; otherwise at least one repeated consumer, now eligible even if touching the encoded core. This is a closed local win-win argument, not a P/NP contradiction. At the resource level, large h complexity cannot be imported into NP without paying source membership/padding. If a hard EXP h is padded to explicit exponential length, its polynomial-exponent circuit hardness at native address length is swallowed by that length increase. If h is NP, H allows its polynomial circuits. Both large- and small-sharing cases remain compatible with H on our bank. No contradiction across the jointly necessary polynomial and exponential branches. Need a native language with superlinear or magnified excess not upper bounded by the explicit O(N) shared reconstruction, or a separate exponent-contracting compilation.
+
+## 6. Forbidden-region audit
+
+Resource vector on actual bank: physical N, circuit C(h)+Theta(N) bounds (lower above, upper O(N) overhead), deterministic bank time and storage O(N polylog N) plus actual h algorithm; cumulative memory bounded by matched time times matched storage including input. No independent lower on total h time beyond established results.
+
+- Williams alternation-trading Thm 4.11, polynomially bounded time and space in stated random-access model: t*S=Omega(N^(phi-epsilon)) for every epsilon>0. 2cos(pi/7) threshold concerns subpolynomial space, not general product. FLMV and Lipton-Viglas historical small-space thresholds (phi and sqrt2 respectively) require matching models. No produced same-machine c+s<phi or subpolynomial workspace with c<1.80194. No claim that gate elimination controls TM runtime.
+- Information transfer, cell probe, communication, routing: four distinct cofactors prove a local one-bit-interface impossibility; no repeated mandatory physical transfer. Layout_Bounds A T^2 and W T bounds are physical-layout/fixed schedule, not unrestricted gates. Query depth at most N; no incompatible upper/lower.
+- CM/head moves: original pnp definition sum_t S_t including still-needed input. Explicit tournament Omega(N^2) needs residence/no free copy/constant acquisition. Not a compact native SAT result. Dense interactions here have linear gate implementation. No forced head-move model.
+- Shannon/description entropy: input N bits, each E message ell bits, M rank 2k; dense dependencies do not provide independent information per restriction. No entropy-to-time amplification.
+- Circuit size: actual unrestricted proof above; counting, Kannan fixed-k separate languages, Meyer hard EXP and ACC restricted-circuit algorithms-to-lower-bounds do not imply native superpolynomial lower bound. Golovnev et al., On the Limits of Gate Elimination, limits bounded numbers of substitutions per step; not a theorem excluding every adaptive structural proof. Current bound linear, compatible with all polynomial upper exponents. General nonlinear-to-linear normalization not assumed (Jukna/Sergeev survey).
+- Oracle-Levin: original charged criterion Kt(z)<=a(Kt^NP(z)+1) under H for fixed solver a, explicit query lengths. No unbounded ratio shown; generating encoded core costs paid. Proof complexity lower bounds (resolution etc.) require fixed proof systems, not compelled on arbitrary solver; pebbling and branching-program bounds require their actual representations.
+- Hardness magnification: Chronological Generators joint output surplus sublinear for fixed beta; no compulsory scalar-to-generator transfer. U3425 joint intervention upper and U3426 derivative erasure reinforce distinction. No fixed-power scalar lower bound for Gap-MCSP.
+
+Ordinary oracle audit: BGS PSPACE-complete oracle yields P^A=NP^A; separation in general cannot follow from relativizing reasoning. Here earliest binary gate argument relies on fixed fan-in-two ordinary representation. Arbitrary oracle gates on wide queries can be earliest gates and are not captured by the two-pin lemma. This is a model restriction, not a nonrelativizing separation. Algebraic oracle audit: AW Definition 2.3 asymmetric extensions, Thm 5.1 NP^(tilde A) subset P^A for a suitable oracle and Thm 5.3 NP^A not subset P^(tilde A) for another. Trace polynomials merely construct an explicit code, not an inference ruling out those models. Neither required proof-wide escape established. Natural proofs: cofactor separation can hold on dense sets and is structural but proves only linear lower bound; no property excluding all polynomial-size circuits and no proof of an escape. No ETH/SETH or cryptographic premise. No circular lower-bound transfer.
+
+Literature reviewed: Williams, Algorithms for Circuits and Circuits for Algorithms (ICM survey, Thm 5.5), https://people.csail.mit.edu/rrw/ICM-survey.pdf ; Williams, Alternation-Trading Proofs, Linear Programming, and Lower Bounds (Thm 4.11), https://people.csail.mit.edu/rrw/automated-lbs.pdf ; Golovnev et al., On the Limits of Gate Elimination, https://eccc.weizmann.ac.il/report/2016/119/ ; Aaronson-Wigderson, Algebrization, https://www.scottaaronson.com/papers/alg.pdf ; classical Reed-Solomon/Hadamard concatenation (the exact distance proof supplied in Section 2). No assertion of novel coding theorem.
+
+## 7. Finite experiments and next test
+
+Deterministic seeded Python checks executed: 750 random row-code distance checks (k=2..6), 750 puncture rank checks, 750 projected pair-deletion support checks, 1500 bilinear/trace-factorization evaluations, 450 four-cofactor signature checks on small randomly restricted instances with toy h. Total 4200 checks, zero failed assertions. Not exhaustive synthesis or proof of asymptotic gate optimality; general theorem rests on Sections 2–3. 
+
+Comparison: U3416 matched parity quotient requires a parity slice and core debit; C4 U3430 disjoint P4 bank gives a sharp exact bare telescope but cannot ensure its extra gate is paid relative to arbitrary h. New result protects the *semantic* core against the adaptive choice of repeated physical pin; no disjointness assumption. Its cost is polynomial padding and a terminal change of basis. Strongest next check: can overlapping triples/first few gates force a superconstant number of distinct consumers or deleted gates per selected raw pin, while preserving surjective core and without low-rank moment reconstruction? Test exact small-circuit synthesis on matrices with larger rank and erasure distance; charge matrix generation and ordinary multiplication. C4 should audit first-gate cases with mixed raw/core dependencies; B4 should test whether its shared intervention compiler yields a universal cheap refactor of proposed high-rank banks. No repeat of counting rank or independently minimized derivatives as gate sums. If a candidate retains an O(N) construction, explicitly rule out amplification before trying a stronger bound. No separation or strict forbidden-region crossing.
