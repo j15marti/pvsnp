@@ -44,7 +44,7 @@ Assume Ball_w(0) subset Y, w>=1. Boolean Mobius inversion on supports <=w gives 
     P <= rank{pi_{>w}(g_i)} <= #{i:deg g_i>w} <= t+P_A-w+1,
     t >= P_X+w-1,
     G >= 3P_X+2P_A+x_c+w-2.                              (R)
-If t+P_A<w, the projection is zero, impossible since P>=1. More generally replace P by rank{v_j} without irredundance. Counts only actual distinct nonlinear gates, not degree times number of guards. The number of distinct high-degree core gates must be at least P_X. This is simultaneous with the entropy inequality below, not added to it as an independent gate charge.
+If t+P_A<w, the projection is zero, impossible since P>=1. More generally without irredundance, rank{v_j} <= max(0,t+P_A-w+1). Counts only actual distinct nonlinear gates, not degree times number of guards. The number of distinct high-degree core gates must be at least P_X. This is simultaneous with the entropy inequality below, not added to it as an independent gate charge.
 
 ## 4. One disjoint adaptive guard partition (unconditional)
 
