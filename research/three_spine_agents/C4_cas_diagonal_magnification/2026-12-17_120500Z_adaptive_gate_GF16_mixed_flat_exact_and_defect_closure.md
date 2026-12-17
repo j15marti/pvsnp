@@ -52,7 +52,7 @@ For delta=3 representative, normalized output space W dimension four, closure di
 
 Independent check of U3319 lower for delta=2: for each h=2,...,15 use N=span((1,0),(0,1),(h,0)); compute W and cl(W) on its five-dimensional annihilator. Closure dimensions 2 (two h) and 3 (twelve h), never four. Thus no four-AND solution for all 14 representative choices, by the analytic normal form and exact finite closure theorem. This rechecks the prior lower without assuming the feedback normalization lemma. 421574 unordered pair checks with Python membership sets. Delta=3 C++ 8089234 checks and Python independent exhaustive span verification. Initial multi-case C++ experiment timed out after completing first case; not counted as complete delta=2 synthesis. Delta=2 upper proved separately and W-only check completed; no claim about classification of all optimal delta=2 gate spans.
 
-Minimal standalone verifier pseudocode (Python; exact, all truth functions bitsets of length 32):
+Minimal standalone verifier (Python; exact, all truth functions bitsets of length 32):
 ```python
 from itertools import combinations
 from collections import Counter
@@ -90,10 +90,12 @@ for e in E:
     T=W|{e^w for w in W}
     g=closure(T,base); hist[len(g)]+=1
     if len(g)==5:
-        assert len(span_basis(rawprod&T))==5
+        Q={0}
+        for p in rawprod&T: Q|={x^p for x in Q}
+        assert Q==T
 assert len(E)==342 and hist=={2:221,3:94,4:21,5:6}
 ```
-Here span_basis is ordinary binary elimination (equivalently replace the assertion by Q={0}; for each p in rawprod&T set Q=Q union (Q xor p); assert Q==T). O bitset ordering x0 least significant assignment bit. The two executed checkers used precisely this incremental set closure or pivot membership, respectively; pseudocode does not claim separate third execution.
+O bitset ordering x0 least significant assignment bit. The two executed checkers used precisely this incremental set closure or pivot membership, respectively; this reformatted code does not claim a separate third execution.
 
 Expander-style small Tanner control: K3,3 cut code has 32 distinct words from 64 vertex assignments, minimum nonzero weight 3, all-ones word present, verified independently. On nine independent products q_e=a_e*b_e, vector of cut projections has M=9 (all-ones projection polar rank18 and explicit nine products). High code distance remains consistent with linear reconstruction. No extrapolation to general expander family.
 
@@ -127,6 +129,6 @@ Ordinary oracle audit: PSPACE-complete A gives P^A=NP^A=PSPACE; arbitrary oracle
 
 ## 7. Sources and next smallest test
 
-Find and Boyar, Multiplicative Complexity of Vector Valued Boolean Functions, https://arxiv.org/abs/1407.6169 (code theorem for Sigma-Pi-Sigma, not unrestricted feedback); Morse, 2026-08-31, https://arxiv.org/abs/2608.30238 (nine ANDs for four-term polynomial multiplication with SEVEN outputs, not GF16 four-output reduction; preprint, formalization claims not independently checked); Braulov et al. 2026-12-14 https://arxiv.org/abs/2612.22834 (directional dispersers). Williams ICM survey https://people.csail.mit.edu/rrw/ICM-survey.pdf Thm5.5; Williams https://people.csail.mit.edu/rrw/automated-lbs.pdf Thm4.11; Buss–Williams https://mathweb.ucsd.edu/~sbuss/ResearchWeb/npProofLimits/; FLMV https://lance.fortnow.com/papers/files/tst.pdf; AW https://www.scottaaronson.com/papers/alg.pdf Thm5.1–5.3; BGS https://doi.org/10.1137/0204037; Razborov–Rudich https://eccc.weizmann.ac.il/report/1994/010/. Consulted abstracts/targeted theorem statements and inherited checked primary passages; not independently reread all papers cover to cover.
+Find and Boyar, Multiplicative Complexity of Vector Valued Boolean Functions, https://arxiv.org/abs/1407.6169 (code theorem for Sigma-Pi-Sigma, not unrestricted feedback); Morse, 2026-08-31, https://arxiv.org/abs/2608.30238 (nine ANDs for four-term polynomial multiplication with SEVEN outputs, not GF16 four-output reduction; preprint, formalization claims not independently checked); Braulov et al. 2026-12-14 https://arxiv.org/abs/2612.22834 (directional dispersers). Williams ICM survey https://people.csail.mit.edu/rrw/ICM-survey.pdf Thm5.5; Williams https://people.csail.mit.edu/rrw/automated-lbs.pdf Thm4.11; Buss–Williams https://mathweb.ucsd.edu/~sbuss/ResearchWeb/npProofLimits/; FLMV https://lance.fortnow.com/papers/files/tst.pdf; AW https://www.scottaaronson.com/papers/alg.pdf Thm5.1–5.3; BGS https://doi.org/10.1137/0204037; Razborov–Rudich https://eccc.weizmann.ac.il/report/1994/010/. Williams Thm4.11 rechecked on original PDF page A:18 (PDF page index 17): t*s >= Omega(n^(phi-epsilon)) for every epsilon>0 when t,s polynomially bounded in its model. Consulted abstracts/targeted theorem statements and inherited checked primary passages; not independently reread all papers cover to cover.
 
 Next: use stabilizer of original hyperplane and quotient normalization to enumerate initial two gate operand planes plus their one-bit feedback coefficients. For every controlling restriction yielding delta=3, impose that the SAME remaining suffix gates reduce to one of six spaces; test paired flats, including same gate restrictions on different constant choices. A4 exact selector and B4 protected-slice intervention are relevant only if source slice preservation is proved; test pure-line prefix case separately. Need either exhaustive exclusion or actual 7-gate counterexample; no progress yet on asymptotic intrinsic SAT loss. Avoid repeating full multi-case exhaustive search without symmetry or claiming arbitrary degree-two gate implies affine product. No schedules modified.
