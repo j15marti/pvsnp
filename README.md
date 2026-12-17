@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+### Monotone P versus NP separation and compulsory elimination growth, December 17, 2026 (Pacific Time)
+
+[LaTeX proof](latex/monotone_p_vs_np_2026-12-17.tex) · [proof commit](https://github.com/j15marti/pvsnp/commit/2578c3f6382dbc5031bae8f8c74acdc4174f5d73).
+
+**Established scoped separation:** mP is strictly contained in NP, where mP denotes polynomial-time uniform polynomial-size AND/OR circuits without negated inputs. A monotone CLIQUE language in NP has superpolynomial monotone circuit complexity by classical Razborov and Alon–Boppana lower bounds, even without uniformity. The manuscript gives an explicit polynomial-size existential 3-CNF encoding and derives compulsory cumulative positive gate growth sum_j epsilon_j = omega(log v) for every exact witness-elimination sequence ending in a monotone circuit, regardless of elimination order or DAG sharing.
+
+**Closure status:** this is a restricted-model separation, not P versus NP. The transfer to general circuits with NOT gates and to unrestricted SAT decision remains unproved. The underlying lower bound is classical; independent novelty review and LaTeX compilation are pending.
+
 ### Bidirectional time-space squeeze with retained semantic rank (BTSR-1), December 11, 2026 (Pacific Time)
 
 [Research note and proof audit](research/closure_expansion/20_formal_closure_synthesis/2026-12-11_bidirectional_time_space_squeeze.md) · U1580–U1581.
