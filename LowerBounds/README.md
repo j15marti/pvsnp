@@ -1,6 +1,6 @@
 # LowerBounds
 
-[Search the plain-text registry](LowerBounds.txt) for **1,690 entries**. Choose a class to browse its linked proof documents.
+[Search the plain-text registry](LowerBounds.txt) for **1,691 entries**. Choose a class to browse its linked proof documents.
 
 The first two digits after `LB` identify the main model or restriction. The last four identify the entry within that class. For example, [LB040001](04/LB040001.md) is filed under tapes and streaming.
 
@@ -10,7 +10,7 @@ The first two digits after `LB` identify the main model or restriction. The last
 | [01](01/) | [Boolean circuits under promises or minimum-size conditions](01/README.md) | 33 |
 | [02](02/) | [XOR/AND circuits, nonlinear gates and gate substitutions](02/README.md) | 53 |
 | [03](03/) | [Restricted gate bases, structure, depth and formulas](03/README.md) | 65 |
-| [04](04/) | [Tapes, streaming, time, space, state and movement](04/README.md) | 171 |
+| [04](04/) | [Tapes, streaming, time, space, state and movement](04/README.md) | 172 |
 | [05](05/) | [Branching programs, decision trees and automata](05/README.md) | 21 |
 | [06](06/) | [Probes, query access, observation and anti-checkers](06/README.md) | 207 |
 | [07](07/) | [Communication, storage, advice, coding and interfaces](07/README.md) | 159 |
