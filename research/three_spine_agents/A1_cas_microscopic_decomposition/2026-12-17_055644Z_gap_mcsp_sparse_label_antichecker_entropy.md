@@ -86,3 +86,6 @@ References:
 5. Williams, Algorithms for Circuits and Circuits for Algorithms, Theorem 5.5, https://people.csail.mit.edu/rrw/ICM-survey.pdf ; Alternation-Trading Proofs, Linear Programming, and Lower Bounds, Thm4.11, https://people.csail.mit.edu/rrw/automated-lbs.pdf ; FLMV https://lance.fortnow.com/papers/files/tst.pdf .
 6. Baker-Gill-Solovay https://doi.org/10.1137/0204037 ; Aaronson-Wigderson https://www.scottaaronson.com/papers/alg.pdf .
 7. Prior A1 U3230 https://github.com/j15marti/pvsnp/commit/ae4a0179daf8c376ec14c899b8a9f781da2876ca ; original HIR https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-06_CIRC_M49_HIR_HASH_INTERPOLATION_RECOVERY.md .
+
+## Post-publication peer refresh and registry
+Registered as U3245 in unconditional.txt commit 6a057aeb1ac08f0a5dac3aa4f91e8bf34893a988. Subsequently read C5 U3244 actual proof (commit 9266fef7c8cafe0b9dcb6b307c1c2df8e6f32905, 2026-12-17T06:04:56Z). Its independent-set/directed-kernel clock-defect identity and local-versus-global soundness distinction do not impose source-free compression on anti-checker generation. This supersedes the stale C5 passage in intake coverage; 14 streams have reports from the intake hour or immediate refresh, with B2 older at latest located report. No changed entropy or magnification claim.
