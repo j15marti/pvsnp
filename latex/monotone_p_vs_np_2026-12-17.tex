@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\mP}{\mathrm{mP}}
+\newcommand{\NP}{\mathrm{NP}}
+\title{Monotone Polynomial Computation Is Strictly Contained in NP\\
+\large A scoped separation and compulsory witness-elimination growth}
+\author{P versus NP research project}
+\date{December 17, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish \(\mP\subsetneq\NP\), defining \(\mP\) as the languages computed by polynomial-time uniform polynomial-size fan-in-two monotone Boolean circuits. The separation is a consequence of classical monotone CLIQUE lower bounds, not a new unrestricted circuit lower bound. We also derive a cumulative growth inequality for exact monotonicity-preserving existential witness elimination from a polynomial-size 3-CNF encoding of CLIQUE. Neither result separates P from NP.
+\end{abstract}
+\section{Model and main separation}
+A monotone circuit uses AND, OR, input bits and constants, with arbitrary fan-out and no negated input literals or NOT gates. Size counts gates. Define \(\mP\) to consist of languages having such circuits of size polynomial in input length, generated in polynomial time from the unary input length. In particular, every such language is monotone on each fixed-length Boolean cube.
+\begin{theorem}
+\(\mP\subsetneq\NP\). Moreover, there is a monotone language in NP that has no polynomial-size monotone circuit family, even without uniformity.
+\end{theorem}
+\begin{proof}
+A uniform circuit can be generated and evaluated in polynomial time, so \(\mP\subseteq P\subseteq\NP\).
+For the nontrivial monotone witness, use the classical monotone CLIQUE lower bound of Razborov and Alon--Boppana \cite{razborov,alon}. In particular, for the polynomial-time computable choice \(k(v)=\lfloor v^{1/4}\rfloor\) (ignoring finitely many small \(v\)), the monotone circuit complexity of deciding whether a graph on \(v\) vertices contains a \(k(v)\)-clique is superpolynomial in \(v\).
+Encode a graph by its \(N=\binom v2\) edge bits. At lengths not of this form define the language to reject. The language is monotone at every length and belongs to NP: a certificate lists \(k(v)\) distinct vertices and the verifier checks every required edge. Since \(N=\Theta(v^2)\), a polynomial in \(N\) is a polynomial in \(v\). The cited lower bound excludes every polynomial-size monotone circuit family for this language, hence excludes membership in \(\mP\).
+\end{proof}
+\section{Explicit existential 3-CNF representation}
+For each position \(a\in[k]\) and vertex \(i\in[v]\), introduce a witness bit \(z_{ai}\). Require at least one vertex in each position, at most one vertex per position, and no vertex in two positions. These constraints are respectively
+\[
+\bigvee_i z_{ai},\qquad
+\neg z_{ai}\lor\neg z_{aj}\ (i<j),\qquad
+\neg z_{ai}\lor\neg z_{bi}\ (a<b).
+\]
+For \(a<b\) and distinct \(i,j\), impose
+\[
+\neg z_{ai}\lor\neg z_{bj}\lor y_{\min(i,j),\max(i,j)}.
+\]
+Split each long disjunction into an existential chain of clauses of width at most three, using fresh auxiliary bits \(w\). For example a clause \(l_1\lor\cdots\lor l_t\), \(t>3\), becomes
+\[
+(l_1\lor l_2\lor w_1)\land
+\bigwedge_{j=1}^{t-4}(\neg w_j\lor l_{j+2}\lor w_{j+1})
+\land(\neg w_{t-3}\lor l_{t-1}\lor l_t).
+\]
+The chain is satisfiable in its auxiliary bits exactly when the original disjunction holds: if all literals are false the first clause forces \(w_1=1\), each middle clause propagates truth and the last clause fails; if some literal is true one may set the chain bits to indicate that all literals in the preceding prefix are false.
+The resulting formula \(F_v(y,z,w)\) has polynomial size, with \(O(k^2v^2+kv^2)\) clauses. Its graph inputs occur only positively. Directly from the constraints,
+\[
+\exists z,w\ F_v(y,z,w)=\mathrm{CLIQUE}_{v,k}(y).
+\]
+Clauses of width less than three are permitted; repeated literals can pad them if desired.
+\section{Compulsory monotone elimination growth}
+Let \(C_0\) be the direct polynomial-size circuit for \(F_v\), with negations only on witness inputs. Eliminate witness bits one at a time by
+\[
+C_{j+1}=C_j|_{x_j=0}\lor C_j|_{x_j=1}.
+\]
+Arbitrary equivalent simplification and DAG sharing are allowed, provided the final circuit is monotone in the retained graph inputs. In particular, Shannon elimination with negations confined to remaining witness literals meets this condition.
+\begin{theorem}
+Every such exact witness-elimination sequence ending in a monotone circuit has superpolynomial final gate count. If \(G_j=\max(1,|C_j|)\) and
+\[
+\epsilon_j=\max(0,G_{j+1}/G_j-1),
+\]
+then \(\sum_j\epsilon_j=\omega(\log v)\) along the lower-bound family.
+\end{theorem}
+\begin{proof}
+The final circuit computes CLIQUE independently of witness elimination order. By the cited lower bound, \(G_r\ge v^{h(v)}\) for some \(h(v)\to\infty\); the initial size is at most \(v^a\) for a fixed \(a\) and sufficiently large \(v\). Since \(G_{j+1}\le G_j(1+\epsilon_j)\), multiplication and natural logarithms yield
+\[
+(h(v)-a)\log v\le\sum_j\log(1+\epsilon_j)
+\le\sum_j\epsilon_j.
+\]
+The claimed growth follows. No assumption about construction time or the amount of preprocessing is used.
+\end{proof}
+\section{Scope and remaining research obligation}
+The theorem concerns explicit monotone output circuits and exact projection, not unrestricted SAT decision. If graph inputs are also existentially quantified, this particular encoding is satisfiable whenever \(k\le v\). General algorithms may use negation or avoid constructing a projected circuit altogether. Even a monotone function in P can require superpolynomial monotone circuits (bipartite perfect matching is a classical example). Thus \(\mP\subsetneq\NP\) is compatible with \(P=\NP\).
+A sufficient but unproved transfer would be a polynomial-size monotone simulation of polynomial-size general circuits specifically for the CLIQUE family. No such simulation is established here. The known monotone lower bound is credited to the literature; the cumulative growth inequality is a direct derived consequence, not a claim of independent novelty.
+\begin{thebibliography}{9}
+\bibitem{razborov} A. A. Razborov, Lower bounds on the monotone complexity of some Boolean functions, Soviet Mathematics Doklady 31 (1985), 354--357.
+\bibitem{alon} N. Alon and R. B. Boppana, The monotone circuit complexity of Boolean functions, Combinatorica 7 (1987), 1--22.
+\end{thebibliography}
+\end{document}
