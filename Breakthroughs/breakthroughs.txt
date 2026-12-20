@@ -1,0 +1,93 @@
+BREAKTHROUGHS
+P versus NP research archive | 2026-12-20
+
+This registry records completed project results that an assistant message described
+using the word “breakthrough.” Every label has its own proof note, with the
+recovered wording, historical result ID or title, hypotheses, proof, and pinned
+source artifacts. Each label identifies one result even when several results use
+the same benchmark. The dates in the proof notes use UTC. P versus NP remains open.
+
+Coverage includes searchable prior conversations and saved work, GitHub searches,
+and case-insensitive full-word searches of tracked text across all fetched branches
+and their reachable history at these repository snapshots:
+  pnp    0e231284265ea163e289f7f34c97a8602663d05a
+  pvsnp  e89eac650c6eb11c33dade8f02434076443a57a4
+Extracted text from PDFs tracked at both published snapshots was also searched.
+Conversation retrieval is ranked, so coverage of chat history is best-effort.
+Recovered conversation excerpts supply wording and times. Pinned repository
+artifacts supply the proof and experimental evidence.
+
+[BT001] Balanced series-cycle contraction
+A balanced planar 3DM ring has one common Boolean phase. It can be solved with two local calls per block, even on a family with an exponential explicit port-context cover.
+Historical ID: P3FCG13
+Proof: BT001-balanced-series-cycle.md
+
+[BT002] Protected factor extraction in frontier DAGs
+A nested union/product representation uses O(k) active nodes and O(k²) primitive operations on a family that needs at least (3/2)^k flattened affine records.
+Historical ID: C02-11
+Proof: BT002-protected-factor-extraction.md
+
+[BT003] Matching-conditioned modular exclusion
+A modular invariant and a projected matching bound jointly refute an indexed family that passes the signed-integer, fractional, and separate matching checks used in the study.
+Historical ID: L05-12
+Proof: BT003-matching-modular-exclusion.md
+
+[BT004] Dot8 refutation by character feedback
+Character-multiplier feedback into an affine quotient refuted Dot8 after the base and static singleton methods stalled.
+Historical ID: FP35 / C03-12
+Proof: BT004-dot8-character-feedback.md
+
+[BT005] Dot8 disjoint first-hit matching refutation
+Odd-cycle first-hit guards proved the 26-vertex Dot8 graph has no proper 3-edge-coloring. Its 59 perfect matchings all have an odd component in their complement.
+Historical ID: C04-15
+Proof: BT005-dot8-first-hit.md
+
+[BT006] Cross-gauge certificate transport
+Complement symmetry turns a certified clause in one gauge into two unconditional clauses. Rechecked imports reduced terminal branch jobs from 43 to 3 and 119 to 31.
+Historical ID: T4-02
+Proof: BT006-cross-gauge-certificate-transport.md
+
+[BT007] Fast replay of a guarded 26-owner core
+Reusing a checked full-network elimination order made the projected 26-owner EB-RANDOM-3CNF-40 core refutable by terminal unit propagation in 62 literal visits.
+Historical ID: T3 ordered core replay
+Proof: BT007-conditional-core-order-replay.md
+
+[BT008] Degree-four certificates for twisted Fano rings
+An exact degree-four Boolean-ring derivation refutes every ring in a growing coupled family on which width-two RUP and the unmultiplied ANF span stall.
+Historical ID: T3-10
+Proof: BT008-twisted-fano-degree-four.md
+
+[BT009] Cubic separator for the JOINT-24 boundary
+Two exact supports on a 15-bit boundary were separated by a cubic over GF(2), with dual certificates ruling out degrees one and two for this cut.
+Historical ID: T2 exact feature-space interface separation / AB02
+Proof: BT009-joint24-cubic-separator.md
+
+[BT010] Exact nonlinear interface compression by Hall slack
+For a verified demand-bin region with robust Hall slack, the entire boundary support is the single inequality sum x_i ≤ q − d, with matching-based witness reconstruction.
+Historical ID: UCAC robust Hall shell
+Proof: BT010-robust-hall-shell.md
+
+[BT011] Reverse-trigger screening on RANDOM-40
+The native RANDOM-40 follow-up retained the same verified 47-clause RUP trace while reducing tested pairs from 1,646 to 340.
+Historical ID: T2 reverse cover
+Proof: BT011-random40-reverse-trigger.md
+
+[BT012] Cooperative GF(3) projective-line activation
+Two independently checked Boolean equalities activated 24 valid ternary equations on the native RANDOM chart, eight independent of the original rows and the two seeds.
+Historical ID: T3-24
+Proof: BT012-cooperative-projective-activation.md
+
+[BT013] Functional transport for native planar exact-one SAT
+Every fixed legal rainbow/orphan branch on the native simple planar cubic bipartite incidence graph has an exact polynomial least-flow solver.
+Historical ID: DPT16; related later register entry U2572
+Proof: BT013-native-functional-transport.md
+
+[BT014] Single-head guarded Horn certificate bank
+An ordinary indexed single-head guarded Horn source has polynomial-size root-infeasibility certificates even when its exact projected boundary CNF is exponentially large.
+Historical ID: AFEC-SHG-1
+Proof: BT014-guarded-horn-certificate-bank.md
+
+[BT015] Sharp guard bound and even-support NAE contraction
+The guard bound 7f ≤ 16q is sharp, and its equality geometry yields deletable regions. An exact local peel reduced fourteen connected SAT/UNSAT controls to 19 active variables at most.
+Historical ID: C08-15
+Proof: BT015-even-support-nae-contraction.md
