@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Testing crossing cuts on small samples · E60–E65 · December 21, 2026
+
+[Four-page paper (PDF)](latex/sampled_cuts_2026-12-21/Sample.pdf) · [LaTeX](latex/sampled_cuts_2026-12-21/Sample.tex) · [Checks](latex/sampled_cuts_2026-12-21/verify.py) · [Provenance](latex/sampled_cuts_2026-12-21/ledger.csv)
+
+**Conditional results. P versus NP remains open.** Each sample may choose a cut, correct the table and discard a quarter of its addresses. Separation would follow from an unproved bound on disjoint bad samples for the Horn table, or from an unproved lower bound on uniform pass probability for a separate prefix learner. E64 rules out a shortcut using probabilistic rank alone.
+
 ## Affine minimizers and simultaneous prediction · TR80–TR83 · December 21, 2026
 
 [Five-page proof (PDF)](latex/TR80_affine_minimizers/TR80.pdf) · [LaTeX](latex/TR80_affine_minimizers/TR80.tex) · [Exhaustive checks and ledger](latex/TR80_affine_minimizers/)

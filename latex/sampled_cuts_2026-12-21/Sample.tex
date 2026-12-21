@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\EXP}{\mathsf{EXP}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\F}{\mathbf F_2}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\adv}{\operatorname{adv}}
+\setlength{\emergencystretch}{2em}
+
+\title{Testing crossing cuts on small samples\\[2pt]\large Conditional separation with deletions and adaptive corrections}
+\author{P versus NP project \quad E60--E65}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A rank certificate on three quarters of a sample yields a predictor via true slices. For the fixed Horn source of E50, equality of P and NP forces exponentially many disjoint bad samples in a single restriction. For a separate padded construction it forces a uniform pass probability at most $2^{-7R}$ at sample size $256R$. Neither opposing premise is proved. A code-supported example defeats a shortcut through probabilistic rank.
+\end{abstract}
+
+\section{The sample experiment}
+All logs are binary. Write $S(g)$ for minimum fan-in two Boolean gate count with AND, OR, NOT, constants and unrestricted sharing. At scale $n$ put
+\[
+ d=2^{\lceil\sqrt n\rceil},\qquad R=nd,\qquad T=256R .
+\]
+For a fixed table $g$ on $m=O(n)$ bits and ordered sample of addresses $z_1,\ldots,z_T$, choose a cut of the bits with at least $u$ on each side. Write $z_i=(x_i,y_i)$ in the induced coordinates. Choose a correction circuit $c$ of description length at most $R$ bits including binary wire indices, with at most $R$ gates. Allow zero. Define
+\[
+ M_{ij}=g(x_i,y_j)\oplus c(x_i,y_j).
+\]
+The sample passes if for some such choices and $J\subseteq[T]$ with $|J|\ge192R$, the binary rank of $M[J,J]$ is at most $R$. All choices may depend on the sample. A failed sample is bad. Deletion removes both the row and column at each discarded index. A full matrix within $64R$ entry changes of rank $R$ also passes by discarding the row index of each altered entry. The diagonal matters. Crossed addresses need not be distinct.
+
+\begin{lemma}[E60, prediction from anchors]
+Fix the cut, correction and two index sets $I,L$ of size $r\le R$ ordered by index, with $W=M[I,L]$ invertible. The predictor
+\[
+ c(x,y)\oplus (g\oplus c)(x,y_L)\,W^{-1}\,(g\oplus c)(x_I,y)
+\]
+uses vectors of $r$ evaluations each. For $r=0$ use $c$. If $W$ is a maximal nonsingular minor of the retained matrix, the predictor is correct at every $z_j$ for $j\in J$. If all slices fixing either side have size at most $H$, its gate count is at most $2RH+16(2R+2)^2$.
+\end{lemma}
+\begin{proof}
+The selected columns span the retained matrix. Solve on rows $I$ to get the stated identity on every retained pair, including the diagonal. As in E54 \cite{core}, use $2r$ true slices, $2r+1$ correction copies, at most $2r+r^2+r$ XORs costing at most four gates each, and $r$ products. The inverse is hardwired in the linear map. It is determined by the anchors, table, cut and correction, so it is not a free parameter in the probability bound.
+\end{proof}
+
+\begin{theorem}[E61, simultaneous sampling]
+Suppose every E60 predictor with arbitrary anchor addresses has accuracy at most $17/32$ under a distribution $\mu$. For large $n$ an independent sample of size $T$ from $\mu$ passes with probability at most $2^{-8R}$. If each atom has mass at most $1/K$ and $T^2/K=o(1)$, conditioning on distinct addresses gives at most $2^{-7R}$.
+\end{theorem}
+\begin{proof}
+Fix cut, correction and anchor index sets. Reveal only the at most $2R$ anchor draws. Skip singular choices. On the remaining $l\ge254R$ independent draws the predictor is fixed. To explain a successful minor it must be right on at least $l-64R$ draws. This fraction exceeds $17/32+1/5$. Hoeffding gives probability at most $\exp(-2l/25)\le2^{-29R}$. This already covers adaptive deletion. The number of choices is at most
+\[
+ 2^{m+R+2}\sum_{r=0}^R \binom{256R}{r}^2
+ \le 2^{m+R+2}(R+1)(256e)^{2R}\le2^{21R}
+\]
+eventually. Union bound and use collision probability at most $T^2/(2K)$. This sample compression argument \cite{fw} does not assert efficient anchor search or free access to slices.
+\end{proof}
+
+\section{The original Horn table}
+Use precisely the ordinary binary trajectory $f_n^F$ of E50 \cite{source}, with $m_0\le Cn$ bits. We import its implication that under $\PP=\NP$, eventually $S(f_n^F)\ge2^{\beta n}$ for a fixed $\beta>0$. This uses stabilization of the fair SAT learner, rejection of a completed two-block indexed Horn trial on its own zero halt and polynomial translation of a trajectory circuit into an indexed chronological refutation. Shrink the description exponent to pass to gates. Section 3 is independent of this transfer.
+
+\begin{theorem}[E62, disjoint bad samples]
+Set $u=\lceil\sqrt n\log n\rceil$. Under $\PP=\NP$, eventually some restriction $g$ leaving at least $\beta n/3$ free bits contains at least $\lfloor2^{\beta n/4}\rfloor$ pairwise disjoint bad samples of distinct addresses. Disjointness refers to sampled addresses, not all crosses.
+\end{theorem}
+\begin{proof}
+Fix $0<\alpha<\min(1,\beta/(4C))$. Maximize $\log(S(g)+1)-\alpha m$ over restrictions with $m$ free bits, allowing $m$ to vary. Put $Q=S(g)+1$. Then $Q\ge2^{3\beta n/4}$, and $S(g)\le4(m+1)2^m$ by a DNF, so $m\ge3\beta n/4-O(\log n)$. Any slice fixing at least $u$ bits has $S(h)+1\le Q2^{-\alpha u}$. Each predictor therefore costs at most
+\[
+ P_0=2RQ2^{-\alpha u}+16(2R+2)^2,\qquad nP_0=o(Q).
+\]
+
+Set $K=\lfloor2^{\beta n/3}\rfloor$. Exclude any set $E$ of at most $K$ addresses. Among distributions on the complement with atom mass at most $1/K$, some distribution makes every predictor's accuracy at most $17/32$. Otherwise finite minimax gives a mixture of predictors with accuracy above $17/32$ against every such distribution. Indeed the capped distributions form a polytope with finitely many vertices. Fewer than $K$ nonexcluded points have pointwise mixture accuracy at most $17/32$, by testing the uniform distribution on any $K$ of them. An odd $O(m+1)$ independent draws from the mixture followed by majority are simultaneously correct on all other points for some draw, by Hoeffding and union bound over $2^m$ points. Hardwire the exceptions and $E$ with equality tests. Total cost including vote and repairs is
+\[
+ O((m+1)P_0+(m+1)^2+(m+1)K)=o(Q),
+\]
+contradicting minimality. This uses the minimax and boosting methods of \cite{ly,boost}.
+
+Apply E61 to obtain a bad distinct sample avoiding $E$. Repeat excluding previously sampled addresses, since $T\lfloor2^{\beta n/4}\rfloor\le K$ eventually.
+\end{proof}
+
+\paragraph{Conditional separation.}
+If infinitely often every restriction of the indicated dimension has fewer disjoint bad samples than this threshold, then $\PP\ne\NP$. The earlier full-rank-bound conjecture of E58(c) would imply all samples pass by restriction to the crossed matrix. Its rank budget fits $R$ and $d$ correction gates take $O(d\log(d+m))\le R$ bits eventually. Here each sample may select a different split, correction and discarded set. No strict separation between hypotheses on this source is claimed.
+
+\section{A separate uniform experiment}
+Change the source explicitly. Put $N=2^n$, $s=\lfloor N/n^3\rfloor$. Call a length-$N$ table resistant if every circuit of at most $s$ gates agrees on at most $17N/32$ entries. A random table violates this for a fixed circuit with probability at most $\exp(-N/512)$. There are at most $2^{O((n+s)\log(n+s+2))}=2^{o(N)}$ circuits, so resistant tables exist eventually.
+
+Define the prefix language on $(1^N,p)$ asking whether $p$ extends to a resistant table. Reject malformed inputs. Guess the table, universally quantify circuit descriptions and count agreements by explicit evaluation. This is in $\Sigma_2^P$ in padded length. The lexicographic construction is related to Kannan's hard-table method \cite{kannan}.
+
+Fix an effective enumeration of deterministic polynomially clocked machines and a fair error search for this language using finite exhaustive evaluation. At stage $n$ simulate the search for $n$ steps and take the least index not yet disproved. Using this candidate extend a prefix from empty to length $N$, appending zero if the zero extension is accepted and one otherwise. Cap the entire generation including unary padding, candidate preparation and simulation at $2^{n^2}$ steps. On timeout use all zeros. Denote the resulting ordinary table by $b_n$. Fix all conventions once. The implication holds for any such choices with polynomial simulation overhead for fixed programs.
+
+\begin{theorem}[E63, uniform test]
+Take $u=\lceil\sqrt n+8\log n\rceil$. Let $p_n$ be the passing probability for a uniformly random ordered sample of $T$ distinct addresses of $b_n$. Then
+\[
+ \PP=\NP\quad\Longrightarrow\quad p_n\le2^{-7R}
+ \quad\text{eventually}.
+\]
+In particular $p_n>2^{-7R}$ infinitely often implies $\PP\ne\NP$.
+\end{theorem}
+\begin{proof}
+Under equality the prefix language is in P by collapse of the polynomial hierarchy. The learner stabilizes at the first correct decider since each earlier error is eventually found. The $N$ padded queries cost $N^{O(1)}$ in total, within the cap eventually. The prefix invariant gives a resistant table. Every true slice costs at most $4(n+1)2^{n-u}$ by a DNF. Thus the E60 cost is at most
+\[
+ 8R(n+1)2^{n-u}+16(2R+2)^2=o(N/n^3).
+\]
+All predictors have uniform accuracy at most $17/32$. Apply E61 with $K=N$.
+\end{proof}
+
+\paragraph{Limits.}
+The open premise concerns the actual output even if the learner never settles. A sample uses $nT$ bits, with $n+R+T+O(\log R)$ more for cut, correction and retention mask. Given table access a proposed pass takes $T^2$ queries, $O(T^2(R+n))$ addressing and circuit work and $O(T^3)$ binary elimination work in a random-access model. Table generation itself can cost $2^{n^2}$ steps. No efficient search or probability estimation is assumed. Random tables are resistant with high probability, so a universal lower estimate sufficient for separation is impossible.
+
+\section{Controls and scope}
+\paragraph{E64. Probabilistic rank alone fails.}
+Allow a random rank-$r$ matrix with pointwise error at most $\epsilon$ as in probabilistic rank \cite{awrank}. Take a binary code of length $n$, distance at least $\lceil n/5\rceil$ and exponential size by greedy removal of balls of radius $\lceil n/5\rceil-1$ \cite{gv}. Assign arbitrary bits to codewords and zero elsewhere. Some labeling needs exponential gates by counting. In every restriction with at least $2u$ free bits take any $u=o(n)$ free row bits. Each column has at most one one by distance. Hash row names independently into $r=\lceil1/\epsilon\rceil$ buckets. Leave empty columns zero and replace each singleton column by the indicator of its occupied bucket. Rank is at most $r$, true ones survive and false positives have probability at most $1/r$. Choosing the occupied bucket can hide the entire hard labeling. This defeats generic reconstruction from such approximations, even with zero correction. It does not refute E62.
+
+\paragraph{E65. Oracle audit.}
+Keep ordinary $b_n$ fixed and permit oracle corrections with query wires charged. Its entry problem lies in $\EXP$. For an $\EXP$-complete oracle $A$ under polynomial many-one reductions a polynomial circuit thus cancels the table. Boolean points of the multilinear extension suffice too. All samples pass, yet $\mathsf P^A=\mathsf{NP}^A=\mathsf{NP}^{\widetilde A}=\EXP$ since extension queries can be evaluated over the Boolean cube in exponential time, including enumeration of nondeterministic choices \cite{barrier}. These lifts of E63 fail. This depends on fixing the source while extending corrections. It does not establish a general barrier escape for an oracle-run learner or prove either premise.
+
+\begin{thebibliography}{10}
+\bibitem{core} Project. \href{https://github.com/j15marti/pvsnp/tree/8fdbd6869551622f53396dcaabd6d77caba2e575/latex/crossing_cuts_2026-12-21}{Crossing cuts and a common hard restriction}, E54--E59.
+\bibitem{source} Project. \href{https://github.com/j15marti/pvsnp/tree/5b321973adfd0de9415d66b740bef751926c6c73/latex/cut_reconstruction_2026-12-21}{Cut reconstruction}, E50 and cited Adaptive Horn source.
+\bibitem{fw} S. Floyd and M. Warmuth. \href{https://mwarmuth.bitbucket.io/pubs/J30.pdf}{Sample compression, learnability, and the Vapnik--Chervonenkis dimension} (1995).
+\bibitem{ly} R. Lipton and N. Young. \href{https://arxiv.org/abs/cs/0205035}{Simple strategies for large zero-sum games with applications to complexity theory}.
+\bibitem{boost} A. Klivans and R. Servedio. \href{https://www.cs.columbia.edu/~rocco/Public/focs99.pdf}{Boosting and hard-core sets}.
+\bibitem{kannan} L. Trevisan. \href{https://lucatrevisan.github.io/cs254-14/lecture06.pdf}{CS254 notes on Kannan's theorem}.
+\bibitem{awrank} J. Alman and R. Williams. \href{https://arxiv.org/abs/1611.05558}{Probabilistic rank and matrix rigidity}.
+\bibitem{gv} V. Guruswami. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes2.pdf}{Notes on the Gilbert--Varshamov bound}.
+\bibitem{barrier} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A new barrier in complexity theory}.
+\end{thebibliography}
+\end{document}

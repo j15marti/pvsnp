@@ -1,0 +1,17 @@
+Index,Input,Operation,Charged resource,Status,Provenance
+E60,Retained crossed matrix,Solve on true anchors,2RH plus 16(2R+2)^2 gates,Proved,8fdbd686 E54
+E61,E60,Expose anchor indices before remaining independent draws,256R draws and 2^21R choices,Proved,Sample.tex and Floyd Warmuth 1995
+E62,E50 and E61,Minimax vote and exclusion,Vote plus hardwired exception list and true slices,Conditional on P=NP,5b321973 E50 and Lipton Young cs/0205035
+E62C,E62,Bound packing for every large restriction,Threshold floor(2^(beta n/4)),Open premise,Sample.tex section 2
+E63,Separate prefix learner,Fair error search and padded prefix generation,2^(n^2) time cap,Conditional implication,Sample.tex section 3 and Trevisan lecture 6
+E63C,E63,Lower bound uniform pass probability,Strictly greater than 2^(-7R) infinitely often,Open premise,Sample.tex section 3
+E64,Code-supported labeling,Random bucket indicators,Unrestricted column factors hide label cost,Counterexample,Alman Williams 1611.05558 and Guruswami notes 2
+E65,Ordinary prefix table,Oracle cancellation,Query wires included,Specified lifts only,Aaronson Wigderson alg.pdf
+T1,65536 four by four matrices,Delete one index and interpolate,262144 cases,Passed,verify.py
+T2,Singleton or empty columns,Exhaust all two-bucket maps,2000 cases,Passed,verify.py
+T3,Outer products,Flip one cell and delete row,4096 cases,Passed,verify.py
+R1,Prior independent checks,Review verification style,No theorem imported,Context,j15marti/pnp 65a3b56 experiments/arc/lspv3_341_independent.js
+R2,Prior volume bound,Review distortion assumption,No theorem imported,Context,j15marti/pvsnp 8fdbd686 LowerBounds/07/LB070054.md
+R3,Prior majority gap,Review charged map,No theorem imported,Context,j15marti/pvsnp 8fdbd686 LowerBounds/03/LB030027.md
+R4,Weight boosting,Review implementation,No algorithm imported,Context,scikit-learn/scikit-learn 3426b1c sklearn/ensemble/_weight_boosting.py
+R5,Binary operations,Search XOR,No algorithm imported,Context,boostorg/dynamic_bitset c5f69d6 include/boost/dynamic_bitset/dynamic_bitset.hpp
