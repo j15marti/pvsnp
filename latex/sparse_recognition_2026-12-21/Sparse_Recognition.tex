@@ -1,0 +1,117 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,geometry,fancyhdr,microtype}
+\geometry{top=0.91in,bottom=0.87in,left=0.94in,right=0.94in,headheight=23pt,headsep=15pt,footskip=32pt}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142A41}
+\definecolor{teal}{HTML}{006B64}
+\definecolor{muted}{HTML}{425E70}
+\definecolor{wash}{HTML}{EBF6F3}
+\definecolor{ruleline}{HTML}{B6CFCF}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Succinct circuits and sparse recognition},pdfauthor={P versus NP research notes}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\color{teal}\sffamily\small\bfseries P versus NP \quad /\quad Research note}
+\rhead{\color{muted}\sffamily\small 21 December 2026}
+\lfoot{\color{muted}\sffamily\footnotesize Succinct circuits and sparse recognition}
+\rfoot{\color{teal}\sffamily\footnotesize\bfseries \thepage\quad/\quad 4}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleline}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parskip}{5.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\newcommand{\topline}[2]{{\color{teal}\sffamily\small\bfseries #1\par}\vspace{2pt}{\color{ink}\sffamily\fontsize{20}{23}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\topic}[1]{\par\vspace{5pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\highlight}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\cc}{\mathsf{CC}}
+\newcommand{\PN}{\mathsf{P}=\mathsf{NP}}
+\newcommand{\PNE}{\mathsf{P}\ne\mathsf{NP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\Cov}{\mathsf{Cover}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Prb}{\operatorname{Pr}}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\color{ink}
+\topline{01 \quad CONDITIONAL SEPARATION}{Succinct circuits and sparse recognition}
+{\large\itshape How little success would suffice to separate P from NP?\par}
+\highlight{\textbf{Result.} Hypothesis H below implies $\PNE$. The proof also gives counterexamples to the relativized and algebraic-oracle versions of the implication specified on page 4. H is open. No unconditional separation is claimed.}
+
+\topic{The object to be recognized}
+At scale $m\ge 1$, a Boolean circuit $D_m$ describes an ordinary acyclic circuit with $2^m$ gates. On input an $m$-bit address it returns a gate type and two $m$-bit predecessor addresses. Use constants, NOT, AND and OR. Used predecessors must be earlier. The last gate is the output. Let $v_m$ denote this output bit. We require the descriptions to be valid and constructible from $1^m$ in polynomial time. The polynomial can depend on the family. Use a fixed binary wiring encoding. The expanded circuit has no external inputs.
+
+The zero-output task can equally be expressed as UNSAT. Impose the equivalence for every gate by clauses of width at most three and add a unit asserting output 1. Induction gives a unique consistent evaluation before adding the unit. The resulting formula is unsatisfiable exactly when $v_m=0$. A constant number of clause slots per gate preserves local access.
+
+\topic{A single test across all families}
+Fix a language $R$ in the polynomial hierarchy. Give it $(1^m,D_m,1^b)$, where the budget $b$ is a positive integer. Define $a_m=1$ when $R$ accepts, interpreted as claiming that $v_m=0$. Otherwise it abstains. A fixed number of alternating quantifiers is allowed, with lengths polynomial in the full input. There is no promise about malformed descriptions.
+
+\highlight{\textbf{Hypothesis H (open).} There exists one such $R$ with the following properties for every uniform family above and every fixed integer $k\ge 2$, at budget $b=2^{\lfloor m/k\rfloor}$.
+\[
+ \lim_{L\to\infty}\frac{|\{m\le L:a_m=1,\ v_m=1\}|}{L}=0.
+\]
+If the set $\{m:v_m=1\}$ has density zero, then $a_m=1$ and $v_m=0$ together at infinitely many scales.}
+The first clause concerns the frequency of false assertions among all scales. The second prevents perpetual abstention on families that almost always output zero. Correct recognitions can be arbitrarily far apart. The same $R$ must handle the different budget exponents. There is no requirement to output a history, an explicit proof, or a circuit generating all the answers.
+\topic{Each fixed budget exponent is easy}
+For a single fixed $k$, a different test $R_k$ can check $2^m<2^k b^k$ before expanding the circuit. If the guard fails, abstain. Otherwise evaluate every gate and answer exactly. This takes polynomial time in the supplied length, with degree depending on $k$. The guard always passes at the prescribed budget. Hence even perfect recognition for each $k$ separately is unconditional. The difficulty is the order $\exists R\,\forall k$.
+\newpage
+\topline{02 \quad PROOF}{A locally generated diagonal family}
+\textbf{Lemma.} For each fixed deterministic multitape program $p$, a uniform generator on $(p,1^m)$ produces a gate descriptor $D(p,m)$ for the following computation. Run $p$ on $(p,1^m)$ for $T=2^{\lfloor m/4\rfloor}$ steps. Output 1 if and only if it accepts within the clock. For fixed $p$ this works for all large $m$, with descriptor generation and length polynomial in $m$.
+
+\textbf{Construction.} A single tape suffices if the programs are taken to be single-tape from the outset. We use that convention below. Encode a cell by its symbol and a possible head and state. Use $T+1$ rows in a window extending $T+2$ cells beyond the initial input on either side. A fixed local Boolean template computes each new cell from three neighbors. Halting states freeze. The initial row is obtained from the two given strings. OR the accepting head indicators in the last row.
+
+For clarity, the direct $O_p(T^2)$ construction is for single-tape programs. For a multitape machine, first compute each tape's scanned symbol by a tree of OR gates over head-marked cells at the previous time. Broadcast the transition to all new cells, using the adjacent head markers for moves. This still uses $O_p(T^2)$ gates. Assign consecutive padded blocks to time rows, phases and cells, with an offset for each template gate. Padded binary trees have their own level and slot numbers. Inverting a block number and computing predecessor indices uses arithmetic on $O_p(m)$ bits and the finite transition table of $p$. Unrolling this polynomial-time address procedure into a circuit costs polynomial time in $m$ for fixed $p$. The layout fits in $2^m$ gates eventually. Pad by constants and copy the answer to the last slot. Use an all-zero circuit at exceptional small sizes. The generator manipulates the code of $p$ without executing it.
+
+\topic{Theorem. H implies $\PNE$}
+Suppose $\PN$. Then $\PH=\mathsf P$ by induction on the fixed number of alternations. Fix a deterministic decider for $R$. Construct a program $V_k$ on $(p,1^m)$ which generates $D(p,m)$, writes the unary budget, runs the decider, and accepts exactly when it accepts. For some constant $c$ independent of $k$, the total single-tape time for fixed $p,k$ is bounded by
+\[
+                   2^{cm/k}\,\mathrm{poly}_{p,k}(m).
+\]
+This charges unary expansion, construction and any polynomial simulation overhead. Choose $k>4c$, then set $p$ to the finite code of $V_k$. The resulting family is uniform. The calculation fits the clock for all sufficiently large $m$. Thus $v_m=a_m$ eventually.
+
+Every sufficiently late assertion is false. The first clause of H forces the ones of $v_m$ to have density zero. The second forces infinitely many correct assertions. This contradicts the identity. \hfill$\square$
+\topic{A quantitative consequence}
+Even without assuming $\PN$, any deterministic implementation of the proposed test faces the same diagonal family if its clock fits. In particular no single deterministic polynomial-time test meets H. If an implementation at budget $k$ takes $(m+|D|+b)^{e_k}$ time on a multitape machine with $e_k\ge1$, the multitape construction excludes $e_k<k/4$ whenever the two clauses hold at that $k$. This accounts for the dependence of the elementary expansion algorithm on $k$.
+\newpage
+\topline{03 \quad ATTEMPTS TO PROVE H}{Where the compression argument stops}
+\topic{A concrete test that gets halfway}
+Let $R_{\rm val}$ guess a circuit $C$ of description length at most $b$ that returns the value at an addressed gate. Universally choose an address and check the gate equation using $D$ and at most three evaluations of $C$. Also test the final zero. This is a fixed $\Sigma_2^P$ test, with perfect soundness by induction. It allows complete sharing across evaluations. A succinct derivation with a local error test gives another candidate, as in implicit proofs [1]. The requirement of a formal proof that the error test never accepts can be replaced here by the universal quantifier.
+
+\textbf{Strengthening under the collapse.} If $\PN$, for any fixed test that never makes false assertions, the family on page 2 eventually has output zero and the test never accepts there. For $R_{\rm val}$ this forces every correct indexed evaluation to exceed $2^{\lfloor m/k\rfloor}$ description bits at every sufficiently large scale. One can combine any fixed finite set of sound tests by OR before constructing the family. The same conclusion applies to each of them on that common family.
+
+\topic{Why the quantifier order matters}
+For a given family with density-zero ones, the test that always asserts zero already meets both conditions on that family. It fails on the constant-one family. Even with perfect soundness, a new test can identify an eventually zero family by generating its description, comparing it with the supplied one, and ignoring finitely many initial scales. The cutoff can be hardwired for that family. Changing the list of tests changes the diagonal family. These observations rule out the shortcut of choosing a new recognizer after the construction.
+
+\topic{Testing the proposed resource shortcuts}
+A short generator makes the value vector deterministic given $m$ and the program. Its conditional Shannon entropy is zero for any distribution of $m$. The generator still has to compute the requested bit. Even allowing advice about other positions does not imply that the advice can be obtained within a fixed polynomial of $m+b$. Williams's simulation [2] uses $O(\sqrt{t\log t})$ space for multitape time $t$. When $t=2^{m/4+O(1)}$ this supplies a space bound of $2^{m/8+o(m)}$. H requires a fixed test at arbitrarily small positive budget exponents. A space bound alone supplies no such test.
+
+\highlight{\textbf{The unresolved step.} A sufficient route is to prove that every uniform family with density-zero ones admits, for every fixed $k$, infinitely many zero scales with an indexed evaluation fitting $2^{\lfloor m/k\rfloor}$ bits. H permits a much wider choice of evidence. Even this wider condition has no proof here. The conditional implication uses no ETH or SETH assumption.}
+\newpage
+\topline{04 \quad ORACLE TEST}{A counterexample to both lifted implications}
+Use the separation convention of Aaronson and Wigderson [3]. For an oracle $B$, define $\mathrm H^B$ by allowing uniform descriptor generators, descriptor gates and the recognizer to use $B$, with the recognizer in $\PH^B$. The expanded circuit still has ordinary Boolean gates. Charge all oracle query wires. An algebraic query and its answer are represented by ordinary bits. This distinction between the descriptor and the expanded circuit is essential.
+
+\textbf{Proposition.} There is an oracle $A$ and a multilinear extension $\widetilde A$ for which both lifted hypotheses hold, yet
+\[
+              \mathsf P^A=\mathsf{NP}^A=\mathsf{NP}^{\widetilde A}
+                         =\mathsf{EXP}.
+\]
+Take $A$ polynomial-time many-one complete for deterministic exponential time, for example deterministic bounded acceptance with clock $2^s$ and $s$ given in unary. On dimension $r$ use the extension
+\[
+ \widetilde A(z)=\sum_{x\in\{0,1\}^r} A(x)
+       \prod_{i:x_i=1}z_i\prod_{i:x_i=0}(1-z_i).
+\]
+Use effective finite-field encodings with polynomial-time arithmetic. Enumeration computes each extension query in exponential time in its encoding length. Boolean points recover $A$. Simulating all polynomial nondeterministic branches and their queries is still exponential time, proving the equalities.
+
+For either oracle, a deterministic exponential-time machine on the succinct input evaluates all $2^m$ ordinary gates, simulating each descriptor query in exponential time in the full input length. By completeness this evaluation reduces to a polynomial-length query to $A$. The extension answers it on Boolean points. Thus a single exact recognizer works at every budget in both lifted worlds. This refutes the lifted implications to $\mathsf{NP}^A\not\subseteq\mathsf P^A$ and $\mathsf{NP}^{\widetilde A}\not\subseteq\mathsf P^A$. \hfill$\square$
+
+\textbf{Scope.} The conditional implication fails these two lifts. This does not prove that any argument for H over ordinary circuits exists. In particular, the local simulator on page 2 cannot represent arbitrary long oracle calls with ordinary local gates.
+
+\topic{References and provenance}
+{\small
+[1] J. Kraj\'i\v cek. \href{https://www1.karlin.mff.cuni.cz/~krajicek/implicit.pdf}{Implicit proofs}. Journal of Symbolic Logic, 2004.\par
+[2] R. R. Williams. \href{https://arxiv.org/abs/2502.17779}{Simulating Time With Square-Root Space}. STOC, 2025.\par
+[3] S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization}. ACM Transactions on Computation Theory, 2009.\par
+Project antecedents include \href{https://github.com/j15marti/pvsnp/blob/main/latex/indexed_history_diagonalization_2026-12-10.tex}{indexed histories}, \href{https://github.com/j15marti/pvsnp/blob/main/latex/horn_compression_2026-12-21/Horn_Compression.tex}{Horn compression and its oracle test}, and \href{https://github.com/j15marti/pnp/blob/main/research/coordination/2026-11-27_CERTIFIED_COMPRESSION_REFINEMENT.md}{certified compression}. The new criterion allows a density-zero set of false assertions and sparse success. No priority claim is intended.}
+\end{document}

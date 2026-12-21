@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from sparse recognition · December 21, 2026
+
+[Read the four-page proof (PDF)](latex/sparse_recognition_2026-12-21/Sparse_Recognition.pdf) · [LaTeX source](latex/sparse_recognition_2026-12-21/Sparse_Recognition.tex)
+
+**P versus NP remains open.** One fixed polynomial-hierarchy test satisfying Hypothesis H would imply **P ≠ NP**. On uniformly described Boolean circuits the test may abstain and make false assertions on a density-zero set of scales. When outputs are almost always zero in natural density, it must correctly recognize zero infinitely often. A separate test for each budget exponent exists unconditionally. Obtaining one test across all exponents remains open. Page 4 gives counterexamples to the specified ordinary and algebraic oracle lifts of the conditional implication.
+
 ## Robust counterexamples under adaptive queries · December 21, 2026
 
 [Proof (PDF)](latex/Adaptive_2026-12-21/Adaptive.pdf) · [LaTeX](latex/Adaptive_2026-12-21/Adaptive.tex) · [Finite checks](latex/Adaptive_2026-12-21/check.py) · [Ledger](latex/Adaptive_2026-12-21/ledger.csv)
