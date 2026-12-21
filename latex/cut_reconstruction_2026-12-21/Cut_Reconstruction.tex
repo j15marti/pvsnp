@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\EXP}{\mathsf{EXP}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\F}{\mathbf F_2}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\adv}{\operatorname{adv}}
+\setlength{\emergencystretch}{2em}
+\title{From weak parity prediction at separate cuts\\to one exact Boolean circuit}
+\author{P versus NP research notes \quad E46--E53}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a finite reconstruction theorem for a Boolean table. At each address cut a different short circuit may correct the table. Low residual ranks at sufficiently close cuts suffice for one exact circuit, with no compatibility requirement on the corrections. A common random projection converts weak communication protocols chosen after sampling into this rank condition. Applied to the fixed Horn sources of E37--E45, the result gives a conditional separation and a linear interval of hard cuts in every variable order under $\PP=\NP$. The positive prediction hypothesis is open. The second source has an engineered converse. Neither source gives an unconditional separation.
+\end{abstract}
+
+\section{The deterministic merger}
+
+All ranks and additions below are over $\F$. A cut after $i$ bits in an ordering of $m$ address bits reshapes $f:\bits^m\to\F$ into a matrix with a prefix row index and a suffix column index. Circuits have fan-in at most two, constants, unrestricted sharing and a fixed explicit binary encoding counting all gates, ports and wires. We allow XOR, AND and NOT. Let $L(f)$ be the minimum description length.
+
+\begin{theorem}[E46, independent corrections]\label{thm:merge}
+Fix $0=i_0<i_1<\cdots<i_t=m$ with gaps at most $b$. At every internal cut $i_j$ suppose there exists a circuit $c_j$ of length at most $d$ for which $f+c_j$ has rank at most $R$ at that cut. Then, for an absolute constant $a$ depending only on the encoding,
+\[
+ L(f)\ \le\ (m+d+R+2^b+2)^a .
+\]
+The correction circuits and rank bases can differ at every cut.
+\end{theorem}
+
+\begin{proof}
+At cut $i_j$ choose a set $P_j$ of prefixes indexing a row basis of the residual $f+c_j$. At the endpoints use $P_0=\{\text{empty word}\}$ and $c_0=0$. The all-zero residual uses an empty basis. Set $R'=\max(1,R)$.
+
+The circuit builds the vector of \emph{true} values $f(p,z)$ on the basis prefixes, beginning at the last internal cut. There, a hardwired table of at most $R'2^b$ bits suffices. With no internal cut use the entire table on at most $b$ bits. For consecutive cuts $i_{j-1},i_j$, write the remaining input as $uz$, with $u$ the intervening block. For every $p\in P_{j-1}$ and every $u$, fix coefficients $\lambda_{p,u,q}$ such that for all $z$
+\[
+ f(pu,z)=c_j(pu,z)+
+ \sum_{q\in P_j}\lambda_{p,u,q}\big(f(q,z)+c_j(q,z)\big).
+\]
+These coefficients exist because $pu$ is a row of the residual at the later cut. This identity reconstructs the earlier vector. In particular it does not assume any relation between $c_{j-1}$ and $c_j$.
+
+At each step store at most $2^b(R')^2$ coefficient bits and $O(mR')$ prefix bits. Share the later vector and its corrected copy. Evaluate at most $2R'$ copies of $c_j$ on the actual block and suffix with the appropriate fixed prefixes. Multiplex the coefficients by $u$ and form the dot products. Even a direct construction uses $O(2^b(R')^2+R'(d+m))$ gates per step, apart from polynomial addressing overhead. There are at most $m$ steps. Binary wiring descriptions and the input permutation fit the displayed bound. At the empty prefix the single output is $f$. This is an existence argument. Finding the corrections or bases efficiently is not assumed.
+\end{proof}
+
+With zero corrections the mechanism is closely related to tensor-train cross interpolation \cite{cross}. Allowing a correction at each step requires returning to true values before passing to the preceding cut. The intervals here are intervals of \emph{address positions}. They need not be adjacent intervals in physical machine time.
+
+\section{One sketch for all cuts}
+
+Let $d\ge\max(m,2)$ and $k=64d$. A random seed supplies two independent lists of $k$ vectors. For each vector independently select $a,b$ uniformly in the field of order $2^{m+2}$. Fix a nonzero binary linear functional $\ell$ on this field. Coordinate $j$, starting at zero, is
+\[
+                            \ell(ba^j).
+\]
+Take $a^0=1$ even for $a=0$. For a required dimension $N\le2^m$ use the first $N$ coordinates. The same lists serve every ordering and cut. Within each side sort the variable labels in their original order before indexing the vectors. The seed uses $4k(m+2)$ bits. This is the finite-field small-bias construction \cite{bias}. For any nonzero binary mask the masked sum is unbiased over $b$ unless $a$ is a root of a nonzero polynomial of degree below $N$. The probability of the exceptional event is at most $1/4$. In particular each vector escapes every fixed proper linear subspace with probability at least $3/8$.
+
+For a residual matrix $M$ at a cut, take $U,V$ whose $k$ columns are the required vectors from the two lists, in the respective dimensions. Its sketch is $B=U^\top M V$. After the seed is known, two parties receive independent uniform $x,y\in\bits^k$ and predict
+\[
+                              x^\top B y .
+\]
+They may know $B$ and do unlimited local computation. Count communicated bits in a binary protocol tree with a fixed output bit at each leaf. Public or private randomness is allowed. Advantage means success probability minus $1/2$. In particular a constant output gives zero advantage on a balanced target, but the target need not be balanced. The following proof accounts for that bias.
+
+\begin{lemma}[E47, preserving rank]\label{lem:rank}
+If $\rk M\ge 3d$ then $\Pr[\rk B<3d]\le 2^{1-13d}$.
+\end{lemma}
+\begin{proof}
+Expose the columns of $V$ in order. Before reaching dimension $3d$, the preimage under $M$ of the span already obtained is a proper subspace. Hence each new vector raises dimension with conditional probability at least $3/8$. After reaching $3d$ count all subsequent steps as successes. If $Z$ is the number of successes then $\mathop{\rm E}2^{-Z}\le(13/16)^k$ by conditioning. The failure probability is at most $2^{3d}(13/16)^{64d}<2^{-13d}$ because $(13/16)^4<1/2$. Conditional on first-stage success apply the same argument to $(MV)^\top$ with the independent columns of $U$. Add the two failure probabilities.
+\end{proof}
+
+\begin{lemma}[E48, protocol bound]\label{lem:comm}
+For a fixed binary matrix $B$ of rank $h$, advantage of a protocol of cost at most $d$ is at most $\tfrac12 2^{(d-h)/2}$.
+\end{lemma}
+\begin{proof}
+Set $H_{xy}=(-1)^{x^\top B y}$. The entries of $HH^\top$ are $2^k$ for rows in the same coset of $\ker B^\top$ and zero otherwise. Thus $\|H\|_2=2^{k-h/2}$. On a rectangle of uniform measure $\mu$, the absolute signed sum divided by $2^{2k}$ is at most $2^{-h/2}\sqrt\mu$ by the operator norm. A deterministic protocol partitions into at most $2^d$ leaf rectangles. Sum and apply Cauchy--Schwarz to obtain correlation at most $2^{(d-h)/2}$. Advantage is half the correlation. Fixing all random coins and averaging gives the same bound. This is the inner-product discrepancy method \cite{comm}.
+\end{proof}
+
+\paragraph{Passing a cut.}
+For the sampled seed and a given ordered cut, allow any correction circuit of description length at most $d$, chosen \emph{after} seeing the seed and before $x,y$. A cut passes if some such correction and some protocol of cost at most $d$ achieve advantage at least $2^{-d}$ on the corrected sketch. Also allow the zero correction at no cost.
+
+\begin{theorem}[E49, simultaneous reconstruction]\label{thm:weak}
+Let $b\ge1$. Suppose that with probability at least $2^{-d}$ over a common seed there is an ordering in which the passing cuts together with the two endpoints have gaps at most $b$. Then
+\[
+                         L(f)\le(m+4d+2^b+2)^a .
+\]
+More precisely, if the displayed size bound fails, then with probability at least $1-2^{-8d}$ every ordering has at least $b$ consecutive failing internal cuts.
+\end{theorem}
+\begin{proof}
+There are at most $m! (m-1)$ ordered cuts. An ordering permutes coordinates inside each matrix as well as selecting the split. Thus a direct union bound over all permutations would be too expensive at $d=m$. The canonical indexing convention orders each side by its original labels. This relabeling preserves rank. Only the subset on the left then matters, giving at most $2^m$ choices. We use this convention throughout, including when the overall order is chosen after sampling.
+
+There are at most $2^{d+1}$ correction strings including the zero option. Apply Lemma~\ref{lem:rank} simultaneously to all high-rank pairs. The failure probability is at most $2^{m+d+2-13d}\le2^{-8d}$. No independence across cuts is needed. Outside that failure event, rank at least $3d$ before projection forces rank at least $3d$ after projection, so Lemma~\ref{lem:comm} limits advantage to $2^{-d-1}$. Thus every passing cut has a correction of exact residual rank below $3d$. Theorem~\ref{thm:merge} applies, since canonical row permutations do not affect the existence of the required basis representations. A gap larger than $b$ leaves at least $b$ consecutive failing internal cuts. Finally $2^{-8d}<2^{-d}$.
+\end{proof}
+
+\section{Two fixed trajectory tables}
+
+We recall the fixed sources of E37--E45 \cite{adaptive}. Fix the same encoding conventions, fair enumerator and universal simulator. All asymptotic claims apply to any fixed such choices with polynomial simulation overhead. The input scale is $n$, not the number of expanded cells.
+
+\paragraph{Source construction.}
+Enumerate all deterministic clocked circuit-SAT candidates. At stage $n$ run a fixed fair error enumeration for $n$ steps, testing by exact exhaustive truth, and select the least index $i(n)$ not yet reported incorrect. If $\PP=\NP$, this stabilizes on the first correct candidate. Otherwise it changes infinitely often. The computation of $i(n)$ and $i(n-1)$ has polynomial cost in $n$.
+
+A fixed program with its own code $p$ supplied as data runs bounded trials asking whether the Horn encoding of that very run has a short indexed resolution refutation. The layout uses $2^n$ steps of a fixed single-tape universal machine, cell-symbol atoms, initial facts, two binary Horn rules per local triple with an intermediate atom, and an implication from any halting zero symbol to $t$, together with $\neg t$. Clause indices are locally decoded without executing the program. Exactly a halt with zero by the horizon makes this formula unsatisfiable. A trial allows $r$ adaptive lists of variables with adversarial answers followed by an indexed proof with those units, using a budget $s$ per list and proof. The admission sentence has $2r+2$ blocks, ending with an existential circuit and a universal line and literal check \cite{adaptive}. The checker tests active earlier parents, pivot occurrences, exact resolvent membership, axiom slots and an empty last line.
+
+Using the current candidate, the program eliminates blocks from inside out, simulating circuit-SAT on cofactored circuits and complementing at universal blocks. It tries $0\le r\le n$ and $s=2^j$ for $0\le j\le\lfloor\gamma n\rfloor$ with separate $2^{\lfloor\gamma n\rfloor}$ step caps including unary input construction. A sufficiently small fixed $\gamma>0$ accommodates polynomial universal overhead and all trials within the horizon. It returns one if any completed trial accepts and zero otherwise. Program $F$ always uses the trials. Program $G$ first returns zero whenever the learner changes. This is the only difference.
+
+\paragraph{Table convention.}
+Write $f_n^F,f_n^G$ for binary tables of the corresponding actual runs. Their $m=\Theta(n)$ address bits encode time, signed cell position on the allotted tape and a symbol bit. Use a fixed symbol code with the ordinary blank equal to all zeros. Invalid positions and times after the first halt return zero. The halting row itself is included. By explicit simulation and padding, one bit is computable deterministically in $2^{O(n)}$ time. The finite table is fixed independently of which complexity classes coincide.
+
+\begin{lemma}[E50, transfer to a single binary table]\label{lem:transfer}
+If $\PP=\NP$, both tables have $L(f_n)>2^{\beta n}$ for some $\beta>0$ at all sufficiently large $n$. If $\PP\ne\NP$, at infinitely many common scales for the second program its table has only $\poly(n)$ nonzero entries.
+\end{lemma}
+\begin{proof}
+Under equality the candidate eventually stabilizes and all completed trials are correct. An accepting trial would certify unsatisfiability, forcing a zero halt although the program returns one. Thus both programs return zero. At $r=0$ admission uses only two blocks, so there is a fixed exponent $q$ bounding the entire correct trial by $(n+s+2)^q$. Choose $0<\delta<\gamma/(2q)$. For large $n$ the trial at $j=\lfloor\delta n\rfloor$ finishes and rejects.
+
+A table circuit of length $L$ gives an indexed refutation of description length at most $(n+L+2)^c$ for an absolute encoding-dependent constant $c$. To see this, hardwire the halt time and head location using $O(n)$ bits. Use fixed slots in chronological order for every cell up to that time. Initial units reference the actual facts. At later cells read the three true predecessor symbols from the table or boundary convention. Reference the local two rules and resolve successively with the three earlier symbol units, producing the true new symbol unit in the final slot of the cell. Each cell requires a constant number of slots. At the end derive $t$ from the halting symbol and resolve with $\neg t$. Use blanks for unused slots, placing the final resolution last. Metadata and literal queries use a constant number of table evaluations, local arithmetic and comparisons on $O(n)$-bit names. No later row is needed. This would fit the rejected budget if $L\le 2^{\beta n}$ with, for example, $\beta=\delta/(3c)$. This proves the lower bound.
+
+Under inequality the early exit in $G$ occurs infinitely often. On these lengths a polynomial number of steps touch at most polynomially many nonblank cells, including the initial code and unary input. The zero convention after the halt proves the support bound.
+\end{proof}
+
+\section{Conditional separation and exact calibration}
+
+Fix $d=\lceil 2^{\sqrt n}\rceil$ and $b=\lceil\sqrt n\rceil$ for large $n$. Let $W(f,n)$ be the probability condition in the premise of Theorem~\ref{thm:weak}, including its probability threshold. Thus one samples a seed and asks if some ordering has passing cuts at gaps at most $b$. The probability of this occurrence must be at least $2^{-d}$. Write $W_0$ for the same assertion permitting only the zero correction.
+
+\begin{theorem}[E51]\label{thm:sep}
+If $W(f_n^F,n)$ holds infinitely often, then $\PP\ne\NP$. Under $\PP=\NP$, there exists $\eta>0$ such that for either table and all sufficiently large $n$, with probability at least $1-2^{-8d}$ every ordering contains at least $\lfloor\eta n\rfloor$ consecutive failing cuts. The interval can depend on the ordering.
+\end{theorem}
+\begin{proof}
+The size bound for $b=\lceil\sqrt n\rceil$ is $2^{O(\sqrt n)}$, contradicting Lemma~\ref{lem:transfer} eventually. For the interval assertion use $b=\lfloor\eta n\rfloor$ in Theorem~\ref{thm:weak} with $\eta<\beta/(2a)$. The passing test itself is independent of $b$.
+\end{proof}
+
+\begin{theorem}[E52]\label{thm:cal}
+The following are equivalent:
+\begin{enumerate}
+\item[] (i) $\PP\ne\NP$.
+\item[] (ii) Infinitely often, for every seed and every cut of $f_n^G$, a zero-correction protocol using at most $d$ bits is exact.
+\item[] (iii) $W_0(f_n^G,n)$ holds infinitely often.
+\item[] (iv) $W(f_n^G,n)$ holds infinitely often.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+On the sparse lengths from Lemma~\ref{lem:transfer}, every unfolding has rank at most the support size. Projection cannot raise rank. Factor $B=PQ$ through this rank $h$. One party sends $x^\top P$ in $h$ bits and the other computes the answer and sends one final bit to label the leaf. Eventually $h+1\le d$. This proves (ii). The next two implications are immediate and (iv) implies (i) by the same lower bound used in Theorem~\ref{thm:sep}.
+\end{proof}
+
+\paragraph{Limits and controls.}
+The converse for $G$ is engineered by its early return. The forward implication for $F$ needs no change detector. Its weak prediction premise is open. A circuit fitting the correction budget can always subtract the entire table. Conversely the theorem gives a polynomial overhead in the stated parameters. Thus this route does not manufacture a low-complexity table for free. In particular, rank alone is insufficient: equality on two $p$-bit strings has an identity matrix at their separating cut despite linear gate complexity. Subtract equality plus a parity of the left string and the residual rank is one.
+
+The other direction can also be misleading. Allowing just one cut without a gap bound loses the reconstruction: the first bit always gives rank at most two. Sketch seeds are short but multiplying out a sketch may take exponential time in $m$. Our hypothesis places no algorithmic cost bound on forming $B$ or finding the protocols. The finite theorem eliminates these objects before constructing the circuit. It never calls a free sketch oracle. The global success probability is over seeds, while prediction advantage is over the independent private inputs after the seed is fixed. Interchanging these quantifiers would change the claim.
+
+\section{Oracle audit and reproducibility}
+
+\paragraph{E53.}
+Keep the ordinary fixed tables. In the correction-allowed premise permit oracle circuits, charging the full query wiring. Let $A$ be complete for $\EXP$ under polynomial-time many-one reductions and $\widetilde A$ its multilinear extension in the standard effective finite-field model \cite{aw}. Every entry problem above is in $\EXP$ on input $(1^n,\text{address})$, so a polynomial-size $A$-circuit implements the table and can cancel it at every cut. Boolean points suffice with $\widetilde A$ as well. Yet
+\[
+                 \PP^A=\NP^A=\NP^{\widetilde A}=\EXP .
+\]
+Indeed a polynomial-length extension query can be evaluated by summing over its Boolean cube with exponential-time evaluations of $A$. Enumerating polynomially many nondeterministic bits still fits exponential time. Thus the correction-allowed conditional implication fails for both specified lifts, including the separation direction $\NP^{\widetilde A}\not\subseteq\PP^A$. This does not test a relativized source program, prove an oracle statement for the zero-correction premise, or settle the unrelativized premise. The finite linear algebra itself need not evade either barrier.
+
+\paragraph{Checks.}
+The companion Python file checks independently corrected bases with skipped and zero-rank cuts, the exact Gram identity for all binary $3$ by $3$ matrices, a finite-field bias calculation and equality controls. It does not simulate an infinite learner or establish asymptotic prediction. No novelty or independent peer review is assumed.
+
+\begin{thebibliography}{9}
+\bibitem{adaptive} Project notes. \emph{Adaptive Horn refutations on a single fixed family}, E37--E45 (2026). \href{https://github.com/j15marti/pvsnp/tree/a51b94e8c1d46cf9927f70e8cf0af3ccd97c4508/latex/adaptive_horn_2026-12-21}{Paper, source, checks}.
+\bibitem{cross} I. Oseledets and E. Tyrtyshnikov. \emph{TT-cross approximation for multidimensional arrays}. Linear Algebra and its Applications 432 (2010), 70--88. \url{https://doi.org/10.1016/j.laa.2009.07.024}
+\bibitem{bias} N. Alon, O. Goldreich, J. H\aa stad and R. Peralta. \emph{Simple constructions of almost $k$-wise independent random variables}. Random Structures and Algorithms 3 (1992). \url{https://doi.org/10.1002/rsa.3240030308}
+\bibitem{comm} A. Rao and A. Yehudayoff. \emph{Communication Complexity (early draft)}. Inner-product discrepancy. \url{https://yehudayoff.net.technion.ac.il/files/2016/03/book.pdf}
+\bibitem{aw} S. Aaronson and A. Wigderson. \emph{Algebrization: A New Barrier in Complexity Theory}. ACM Transactions on Computation Theory (2009). \url{https://www.scottaaronson.com/papers/alg.pdf}
+\end{thebibliography}
+\end{document}
+

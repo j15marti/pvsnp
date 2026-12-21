@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Weak parity prediction at separate cuts · December 21, 2026
+
+[Six-page paper (PDF)](latex/cut_reconstruction_2026-12-21/Cut_Reconstruction.pdf) · [LaTeX source](latex/cut_reconstruction_2026-12-21/Cut_Reconstruction.tex) · [Finite checks](latex/cut_reconstruction_2026-12-21/check.py)
+
+**Conditional only. P versus NP remains open.** E46–E53 reconstruct one exact circuit from separate low-rank residuals with a different correction circuit at each address cut. A shared random projection tolerates choosing both the corrections and address order after sampling. Under P = NP, every order for the two fixed Horn trajectories has a linear interval of hard cuts with high probability. Infinitely frequent prediction at the stated budgets for the first trajectory would separate P from NP. The premise is open. The second trajectory uses an engineered early exit for the converse. The oracle counterexamples cover the stated correction-allowed lifts. Independent review is pending.
+
 ## F27 · Forced pivots and collective replacement in 3DM · December 21, 2026
 
 [Five-page paper](latex/F27_collective_replacement_2026-12-21/F27.pdf) · [LaTeX](latex/F27_collective_replacement_2026-12-21/F27.tex) · [Finite checks](latex/F27_collective_replacement_2026-12-21/F27_check.py) · [Cost ledger](latex/F27_collective_replacement_2026-12-21/F27_ledger.csv)
