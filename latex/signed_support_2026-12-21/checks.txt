@@ -1,0 +1,13 @@
+All finite checks passed. No asymptotic hypothesis is inferred.
+signed mask tests = 430080
+singleton depth tests = 1680
+cyclic negative controls = 1
+dictionary probes = 4744
+interval and previous-visit tests = 314928
+log-squared block queries = 4500
+jump negative controls = 1
+snapshot transitions = 23520
+crossed pairs = 4032
+multilinear evaluations = 503
+profile checks = 60
+communication budgets = 480

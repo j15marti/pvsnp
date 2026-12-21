@@ -1,0 +1,298 @@
+% Build with tectonic Support.tex, or XeLaTeX and BibTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.91in,right=.91in,top=.9in,bottom=.89in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,xcolor,booktabs,array,fancyhdr,microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{142E44}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{mist}{HTML}{EAF5F2}
+\definecolor{note}{HTML}{455C70}
+\definecolor{linegray}{HTML}{B3C8CB}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A single evaluator and signed circuit evidence},pdfauthor={P versus NP research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal} P VERSUS NP \quad / \quad CONDITIONAL SEPARATION}
+\fancyhead[R]{\sffamily\footnotesize\color{note}21 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{note}A single evaluator and signed circuit evidence}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{teal} RESEARCH NOTE \quad / \quad \thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linegray}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\raggedbottom
+\newcommand{\heading}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\color{teal}\sffamily\small\bfseries #1\par}\vspace{1pt}{\color{navy}\sffamily\bfseries\fontsize{20}{23}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\topic}[1]{\par\vspace{3pt}{\sffamily\color{teal}\large\bfseries #1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\vspace{2pt}{\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}}\par\vspace{2pt}}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PH}{\mathsf{PH}}\newcommand{\EE}{\mathsf E}
+\newcommand{\EH}{\EE^{\PH}}\newcommand{\DT}{\mathsf{DTIME}}
+\newcommand{\PS}{\mathsf{PSPACE}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\AT}{\widetilde A}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\FP}{\mathsf{FP}}\newcommand{\FNP}{\mathsf{FNP}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\PNE}{\PP\ne\NP}
+\newcommand{\eqp}{\PP=\NP}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\HHH}{\mathcal H_{\rm run}}
+\newcommand{\repo}[2]{\href{https://github.com/j15marti/pvsnp/blob/b6bbe9d64f953feee3d24837a6f02bc8ffd97a1c/#1}{#2}}
+\begin{document}
+\color{navy}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\LL}{\mathcal L}
+\heading{01 \quad MAIN RESULT}{A single evaluator and signed circuit evidence}
+{\large\itshape A conditional route to separating deterministic search and verification\par}
+\boxtext{\textbf{Theorem 1.} There is one fixed deterministic evaluator $F(q,z)$ defined on page 4. Let $\LL$ assert that it makes \emph{a scored error for arbitrarily large integers $q$}. With $\UU$ from Theorem 7 of the earlier project draft, the implications are
+\[
+                 \UU\quad\Longrightarrow\quad\LL
+                  \quad\Longrightarrow\quad\PP\ne\NP
+                  \quad\Longrightarrow\quad\FP\ne\FNP .
+\]
+Here search equality means polynomial-time solution of all polynomially balanced NP search relations on their domains. \textbf{The ordinary premise $\LL$ remains open.}}
+\topic{What would count as an error?}
+The input describes a Boolean circuit by a short wiring program. The evaluator must reject every eligible valid circuit of value zero. For value one, it must accept whenever small circuits justify the output under the rules on page 2. A positive instance without this evidence is unscored. The evaluator receives no evidence.
+
+The earlier hypothesis required infinitely many errors by \emph{every} $O(2^{m/2})$-time machine on circuits restricted by depth, for \emph{each} fixed parameter. The new one uses a single bounded program, a smaller clock and possibly very deep circuits. We prove the implication between the hypotheses. Strictness is unknown.
+
+\topic{Where the unconditional result stops}
+Let $S$ be the largest evidence allowance, in bits. Let $k$ count iterated powers of two below or equal to $q$ as on page 2. For fixed $q$ and positive round count, the following bounds use the same scoring rule.
+\renewcommand{\arraystretch}{1.22}
+{\small\begin{tabular}{@{}p{.31\linewidth}p{.64\linewidth}@{}}
+\toprule
+Time allowance & What is established\\
+\midrule
+$o(S)$ & Every ordinary evaluator at this speed errs infinitely often. The construction uses only the first mask.\\
+$S^k$ & A hypothetical collapse supplies a correct candidate here for all large $q,m$. Its existence remains undecided.\\
+$D=S^{4k}$ & The fixed evaluator runs within this envelope. An oracle example defeats even this clock with individual gates of arity at most $D^\eta$, for any fixed $0<\eta<1$.\\
+\bottomrule
+\end{tabular}}
+
+Page 7 isolates one computation. Page 8 connects it to one language in $\EE$. Pages 9 and 10 show failure of the conditional implication under specified Boolean and algebraic oracle substitutions. These counterexamples do not prove the ordinary premise.
+\newpage
+\heading{02 \quad MODEL}{A claim can use different proofs at its children}
+Write $z=(p,t,r,x)$, $m=|z|$, $n=|x|$. Use length-prefixed fields for the program and two binary integers, then the raw payload. For definiteness a field $v$ is $1^{|v|}0v$. Require $t\ge n+2$, $|p|\le t$, $0\le r\le t$. The fixed ordinary multitape interpreter starts $p$ afresh on $1^n$ and a root, gate or pin request, allowing $t^6$ steps each. It sees no live payload. Use the direct connections of the earlier theorem, in the spirit of \cite{ruzzo}. Gate names and pin indices have $t$ bits. A valid program names a root and an acyclic circuit on valid slots with arities below $2^t$, correct predecessors, input positions and defaults. Treat empty AND and OR as constants. Depth is unrestricted. Validity is decidable by finite expansion but need never be checked efficiently.
+
+\textbf{Scale.} The external integer $q\ge16$ is in binary. It is excluded from $m$. Use binary logarithms, and put
+\[
+ w=\max\{\lceil m^{9/10}\rceil,\lceil\log t\rceil\},\qquad
+ q^{2(r+1)}w\le m \quad\text{(eligibility)}.
+\]
+Set $b_0=1$, $b_{j+1}=2^{b_j}$, $k=k(q)=\max\{j:b_j\le q\}$. Thus $k$ grows without bound, however slowly. Define
+\[
+ s_i=2^{w q^{r+1-i}}\quad(1\le i\le r+1),\quad
+ S=s_1,\quad D=S^{4k}.
+\]
+Then $s_{i+1}^q=s_i$ and $\log D\le4m/q\le m/4$. These tests use capped integer powers and an integer tenth root. Reject ineligible headers. Even an excessive binary $q$ can be rejected after reading $O(\log(m+2))$ bits in canonical encoding.
+\topic{Signed support}
+The assertion $(g,b)$ means gate $g$ has bit $b$. At stage $r+1$, $\Good_{r+1}$ accepts exactly true signed inputs and constants. At stage $i\le r$, $\Good_i(g,b)$ requires a Boolean circuit $C$ on signed names, of complete encoded length at most $s_i$, marking $(g,b)$. Use bounded fan-in binary descriptions, charging all input ports, constants, wires and gate descriptions with fixed-width indices within each circuit. Reject marks on nonexistent slots. Every mark must satisfy the following rule. A needed child claim $u$ may use $C(u)=1$ or $\Good_{i+1}(u)$, independently at each occurrence.
+
+{\small\begin{tabular}{@{}p{.35\linewidth}p{.6\linewidth}@{}}
+\toprule
+Marked assertion & Required evidence\\
+\midrule
+Input or constant & Actual value equals the sign.\\
+NOT of sign $b$ & Its child has sign $1-b$.\\
+OR of sign 1 or AND of sign 0 & One pin has the asserted sign.\\
+OR of sign 0 or AND of sign 1 & Every pin has the asserted sign.\\
+\bottomrule
+\end{tabular}}
+
+\textbf{Scoring.} On eligible valid inputs, score all zeros and all ones satisfying $\Good_1(\mathrm{root},1)$. For $r=0$ use the terminal rule. An error is a wrong bit on this domain.
+\newpage
+\heading{03 \quad SIMULATION}{How to check a layer under a collapse}
+\textbf{Lemma 2 (soundness and coverage).} Every admitted assertion is true. Any true assertion at depth at most $r-i+1$ is admitted at stage $i$ for all sufficiently large eligible inputs. Here depth counts internal gates.
+
+\textbf{Proof.} Induct from the last stage backwards. Within one mask, process gates in topological order. A child supplied by a later stage is true by the outer induction, and one supplied by the same mask is true by the topological induction. Each rule preserves truth. A cycle could support a false assertion and is explicitly excluded.
+
+Conversely, take a mask marking just the requested signed gate. A comparison with its name costs $O(t\log(2t))$ bits. Even the smallest nonterminal budget is $2^{wq}\ge t^q$, sufficient uniformly for large $m$. True required children at lesser depth can use separate later masks. Input claims can be repeated at any stage. This proves the depth assertion, including the terminal case. \done
+
+\textbf{A strict change of domain.} Use a chain of $n$ alternating binary AND and OR gates, with neutral second inputs and a true starting bit. Number the chain consecutively and mark all true slots by a range test. For $t=(n+2)^4$ one mask suffices. The old depth bound fails for every fixed parameter. The example distinguishes eligible instances only.
+
+\topic{Lemma 3 \quad Uniform compilation}
+Assume $\eqp$. There is a fixed ordinary deterministic program deciding $\Good_1(\mathrm{root},1)$ on eligible valid inputs in at most $S^k$ steps for all sufficiently large $q,m$, with both thresholds independent of $r,p,t$.
+
+\textbf{Proof.} Hold the instance fixed and leave the signed name free. The terminal predicate compiles to an explicit circuit by simulating the bounded accessor. Given an explicit circuit for $\Good_{i+1}$, stage $i$ is a fixed three-block test
+\[
+ \exists\, C\quad \forall\,(\text{signed name},\text{pin})\quad
+ \exists\,(\text{chosen pin})\quad R .
+\]
+The matrix checks syntax, the target mark and each local rule. For a universal rule ignore out-of-range pins. For an existential rule verify the chosen pin and ignore the universally offered one. A child test evaluates $C$ or the already compiled predicate. No list of all pins or common selector of later proofs is built. Unary budgets and the previous circuit are explicit inputs. The matrix takes polynomial time in their length plus $t+m$. Under $\eqp$, a single deterministic polynomial-time algorithm decides this fixed test by the collapse of the polynomial hierarchy.
+
+Compile that algorithm by a bounded deterministic tableau, hardwiring the instance and previous circuit. Counting time to construct each circuit as well as its full description, one fixed $c\ge2$ gives $L_{r+1}\le s_{r+1}^c$ and $L_i\le(s_i+L_{i+1})^c$. Increase $c$ for polynomial overhead since $m,t\le 2^w$ eventually. If $q\ge2c$, backwards induction gives $L_i\le s_i^{2c}$. The sum over at most $m+1$ stages, parsing and final evaluation fit $S^{2c+2}$. Eventually $k(q)\ge2c+2$. \done
+\newpage
+\heading{04 \quad PROOF OF THEOREM 1}{One fixed evaluator suffices}
+Fix a binary machine encoding, a quadratic-overhead universal multitape interpreter and length-lexicographic order, once for all parameters. The theorem holds for every such choice with efficient decoding. Machine outputs are bits. A failure to return a bit within the cap gives zero.
+
+\topic{The program $F(q,z)$}
+\textbf{Offline computation, repeated from scratch.} List triples $(M,a,b)$ of a machine and two positive integers. Dovetail the following finite tests over triples and pairs $(q',z')$. For eligible valid pairs with $q'\ge a$, $|z'|\ge b$, compute the score and value exactly by exhaustive finite enumeration. Run $M(q',z')$ for at most $S(q',z')^{k(q')}$ simulated steps. Cross out the triple on a scored error. For example, test the first $j$ pairs against the first $j$ triples in sweep $j$, finishing each finite test before continuing. The procedure uses no truth oracle.
+
+\textbf{On this input.} After parsing and eligibility, simulate just the first $m$ steps of this one fixed enumeration. Use the least triple still uncrossed, irrespective of its thresholds. Run its code on $(q,z)$ for at most $S^k$ simulated steps. Return its capped bit. Impose an additional $D$-step safety cutoff on the work with a zero default. This defines a total program. No table of errors persists between invocations.
+
+At most $m$ triples have been crossed out. The selected code and extraction work are polynomial in $m$ using an ordinary dense enumeration of binary strings with invalid strings interpreted as default programs. Quadratic universal simulation with a counter costs $\poly(m)S^{2k}$, eventually below $D$. Constructing the cutoff and counting steps add at most polynomial factors in $m$.
+
+\topic{Why the two arrows hold}
+Under $\eqp$, Lemmas 2 and 3 give a triple that is never crossed out. All earlier incorrect triples are eventually crossed out, each on a finite witness. The selected triple stabilizes for all large $m$. Above its two thresholds it is correct. Eligibility forces $m\ge q^2$, hence no scored errors for all sufficiently large $q$. This proves $\LL\Rightarrow\PNE$. In fact $\LL$ excludes \emph{any} eventually correct uniform $S^k$-capped candidate. Search equality would solve SAT by running a search algorithm up to its polynomial bound and verifying any assignment returned.
+
+For clarity, the earlier $\UU$ says that for every integer $Q\ge2$ each total $O(2^{m/2})$-time evaluator errs infinitely often on valid descriptions with depth at most the header $r$ and $Q^{r+1}\log t\le m$. Fix $q$ and take $Q=q^{40}$. Writing $u=r+1$, we have $m\ge Q^u$, so
+\[
+ q^{2u}\lceil m^{9/10}\rceil\le 2m/q^{2u},\qquad
+ q^{2u}\lceil\log t\rceil\le 2m/q^{38u}.
+\]
+All such inputs are eligible. Lemma 2 scores both signs eventually. With $q$ fixed, $F$ runs in $O(2^{m/2})$ on all inputs. Thus $\UU$ gives infinitely many scored errors for each $q$, which is more than $\LL$ requires. \done
+\newpage
+\heading{05 \quad UNCONDITIONAL LOWER BOUND}{A short description of an entire computation}
+\boxtext{\textbf{Theorem 4.} Fix any $q\ge16$ and $r\ge1$. Every deterministic multitape evaluator running in $o(S)$ on eligible valid inputs makes infinitely many scored errors, even for $t=(n+2)^4$ and circuits admitting a single complete signed mask.}
+
+\textbf{Construction.} Fix the proposed evaluator $M$. Let $a_n=\lceil n^{9/10}\rceil$ and
+\[
+              T=\left\lfloor 2^{q^r a_n}/C_0\right\rfloor .
+\]
+Here $C_0$ is a sufficiently large fixed integer chosen below. Use a fixed wiring program $p$ for a circuit simulating $M$ on $(q,z)$ for $T$ steps, then complementing the capped output. The live payload $x$ starts with a length-prefixed string $p'$ followed by zeros. The simulated header is $(p',t,r)$. Small ordinary multiplexers over the possible prefix lengths form the initial tape for $(q,(p',t,r,x))$ from $x$. Use a default for a bad prefix. Ignore finitely many small sizes. Take $p'=p$ in the actual input. This makes the simulated input exact without requiring the accessor to read $x$ or store its own source. Now $m=n+O_{M,q,r}(\log n)$ and $w\in\{a_n,a_n+1\}$ eventually. Consequently $S\le 2^{q^r}2^{q^r a_n}$. All these inputs are eligible.
+
+\topic{Gates for a last write}
+A direct grid may have quadratically many cells. Use an acyclic circuit with a row for each step $i$, beginning at zero. Store the state and head positions just before the step. Use a fixed number of tapes, one unit-speed head per tape and a fixed finite alphabet. For each tape, compute its read symbol from its initial contents or the write at the last earlier visit. For a head position $H_i$ use the tests
+\[
+ E_{ij}=[H_i=H_j],\qquad
+ J_{ij}=E_{ij}\ \land\!\!\!\bigwedge_{j<l<i}\neg E_{il}\quad (j<i).
+\]
+A separate initial-content flag means no earlier match. OR the symbol bits gated by $J_{ij}$ and the flagged initial bits. Each step writes on every tape, echoing the symbol if unchanged. Perform the fixed transition and head arithmetic. Latch a halted result. The initial-content flag is a single AND of all earlier nonmatches. All wiring is by time indices, tape, bit and local gate type, using comparisons and offsets on $O(n)$ significant bits eventually. Pad names to $t$ bits. The wiring uses polynomially many operations on $O(n)$-bit numbers per request, specifically scans, elementary products, integer roots and indexing within $O(t^2)$ native time. A quadratic interpreter fits $t^6$ eventually.
+
+The mask must report the value of an arbitrary internal gate. A naive complete record per step spends $\Theta(T\log T)$ bits. We next remove this logarithmic loss without assuming cheap random access.
+\newpage
+\heading{06 \quad TRACE REPRESENTATION}{A complete signed mask in linear bit length}
+\textbf{Table encoding.} A dictionary of $H$ distinct $u$-bit keys with $v$-bit values admits a bounded fan-in lookup circuit with a hit flag of encoded length
+\[
+                    O(H(u+v))+\poly(u+v).
+\]
+Here and below this is a nonuniform existence bound. For $H<(u+v)^2$ use explicit comparisons. Otherwise split keys and payloads into chunks of $\ell=\lfloor(\log H)/2\rfloor$ bits, handling bounded $H$ directly. Precompute all chunk equalities on each input chunk, then AND the needed ones for each key. For each output chunk group the hit wires by the chunk's stored pattern. OR within each group and recover each bit by OR over groups carrying that bit. Distinct keys guarantee at most one hit. Each chunk costs $O(H+2^\ell\ell)=O(H)$ gates. Gate indices take $O(\log H)$ bits in this regime and $\log H\le u$. This proves the bound, including output ports.
+
+\topic{Block snapshots and intervals}
+Put $d=\lceil\log(T+2)\rceil$ and split the steps into blocks of $d^2$ steps. At the start of each block store state, absolute head positions and a radius-$d^2$ neighborhood on each tape. These $O(T/d^2)$ records have $O_M(d^2)$ bits each. One lookup and $\poly(d)$ further gates reconstruct the whole block. Unit speed keeps every accessed cell inside the stored windows. This retrieves states, read and written symbols, and head positions at arbitrary times.
+
+For each head store both extrema for every sequence of $2^j$ complete consecutive blocks starting at any block where it fits. There are $O(T/d)$ entries with $O(d)$-bit keys and values. On a time interval recompute the at most two boundary fragments by snapshots. Cover the $b>0$ remaining blocks by the first and last $2^{\lfloor\log b\rfloor}$ blocks. Overlap preserves extrema, as in the sparse table method \cite{rmq}. Thus a constant number of dictionary calls suffices. Handle empty ranges directly.
+
+\textbf{Where unit speed matters.} A nonempty interval contains a visit to $H_i$ exactly when its minimum and maximum enclose $H_i$. Hence the large interval AND on page 5, including the no-prior-match test, is determined by this range query. The read OR returns the recorded bit. Individual terms, comparisons, transition gates and input selectors use a constant number of time records, range tests and $\poly(n)$ gates with $x$ hardwired. Reject unused names and mark exactly each gate's correct sign. This is a valid first mask, independently of all later budgets.
+
+\textbf{Completing Theorem 4.} The tables, with constant duplication, cost $c_M T+\poly(n)$ bits. Combining a fixed number of circuits changes their total encoding by at most a constant factor. The leading constant is independent of $C_0$, which only changes the horizon and fixed wiring arithmetic. Choose $C_0>2c_M$. The mask fits $S$. Since $S/2^{q^r a_n}$ stays bounded for fixed $q,r$, the assumed $o(S)$ running time fits $T$ eventually. Each constructed input is scored and defeats $M$. \done
+\newpage
+\heading{07 \quad THE GAP}{One ordinary family on which to try compression}
+\topic{A single family independent of a collapse algorithm}
+Use the same simulation, now with $M=F$ and the following computable parameters for large $n$.
+\[
+ q_n=\lfloor\log n\rfloor,\qquad r_n=\lfloor\log\log n\rfloor,\qquad
+ T_n=2^{4k(q_n)q_n^{r_n}(a_n+1)}.
+\]
+The fixed wiring program is denoted $p_*$. Put its length-prefixed code at the beginning of $x_n$ and fill with zeros. Write $z_n=(p_*,(n+2)^4,r_n,x_n)$. Again $w\le a_n+1$ eventually, $q_n^{2(r_n+1)}=n^{o(1)}$ and $\log T_n=n^{9/10+o(1)}$. Thus the same wiring costs apply, eligibility holds and $T_n$ covers the clock of $F$ (including its safety cutoff, with any fixed polynomial bookkeeping absorbed by the slack between $S^{2k}$ and $S^{4k}$). The actual root bit is $1-F(q_n,z_n)$.
+
+\boxtext{\textbf{Corollary 5.} If $\eqp$, then eventually these circuits have value one and admit no allowed sequence of masks for the positive root. Conversely, it suffices for separation that infinitely many of the circuits admit such evidence.}
+Indeed, eventual correctness on scored inputs rules out a prediction of one, since the resulting zero is scored. A prediction of zero forces a positive root with no allowed evidence. In the other direction, every covered root forces a scored error at $q_n\to\infty$. Even infinitely many true zeros would suffice. No predictor-change condition is built into the root.
+
+\topic{An explicit approximation threshold}
+At each time index let the requested record contain state, head positions, reads, writes and the most recent strictly earlier visit time for each head, or a sentinel. Its length is $O(d_n)$ for $d_n=\lceil\log(T_n+2)\rceil$. Suppose a Boolean circuit of $h$ encoded bits returns these records with $e$ erroneous rows among the valid times.
+
+\textbf{Corollary 5a.} If $\LL$ fails, for all sufficiently large $n$ and every such circuit,
+\[
+                            h+d_n e=\Omega(S).
+\]
+Indeed patch the $e$ wrong rows by the dictionary on page 6 at cost $O(d_n e)+\poly(n)$ bits. With the corrected records, an interval AND in $J_{ij}$ holds precisely when the last visit before $i$ is absent or at most $j$. The initial flag tests absence. All other gates have the same constant-record reconstruction as before. Hence a full mask costs $O(h+d_n e)+\poly(n)$ bits. This cannot fit $S$ on any sufficiently late instance, since its root would be scored and force an error. The implied constant is uniform over record circuits. In particular, $h+d_n e=o(S)$ on one infinite subsequence suffices for separation.
+
+\textbf{Remaining gap.} Page 6 gives a complete mask of length $O(T_n)+\poly(n)$, while only $S$ bits are available in round one. Separate later masks could justify individual demands. We have no proof that those smaller budgets suffice. The unconditional diagonal uses a shorter computation.
+\newpage
+\heading{08 \quad CONNECTION TO PRIOR WORK}{A single history language in exponential time}
+The project condition $\mathcal C$ says that each $H\in\EE=\bigcup_c\DT(2^{cm})$ has zero lower exponential rate of nonuniform Boolean circuit size. Here size counts fan-in two gates with NOT and constants allowed. The \repo{latex/cauc_envelope_2026-12-21/CAUC_III.tex}{CAUC-III equivalence, U3520} identifies this as the precise strength of its ring-envelope premise. A direct connection to the present evaluator is possible.
+
+\boxtext{\textbf{Proposition 5b.} There is one fixed $G\in\EE$ such that if $\LL$ fails, then for some $\delta>0$ and every sufficiently large input length $l$, each circuit of at most $2^{\delta l}$ gates makes at least $2^{\delta l}$ bit errors on $G_l$. In particular
+\[
+ \mathcal C\quad\Longrightarrow\quad
+ \liminf_{l\to\infty}\frac{\log(2+\operatorname{size}(G_l))}{l}=0
+ \quad\Longrightarrow\quad \LL .
+\]}
+
+\textbf{Construction.} Return to page 7 but now use $r=1$ and fixed $q\ge16$. Use a common program template with $q$ inserted as a binary literal, generating $p_q$, $x_n$ and the same complement construction with $T_n=2^{4k(q)q(a_n+1)}$. If $\LL$ fails then for any sufficiently large fixed $q$ the page 7 argument gives $h+d_n e=\Omega(S)$ for every sufficiently large $n$. Indeed at that $q$ there are no scored errors at any length.
+
+An $l$-bit argument to $G$ starts with self-delimiting $q\le l$. Choose
+\[
+ n=\left\lfloor\left(\frac{l}{8k(q)q}\right)^{10/9}\right\rfloor.
+\]
+Read a $d_n$-bit time index and a fixed-width field selecting a record bit, followed by zero padding. Use the $O(d_n)$-bit record format of page 7. Return zero for bad encodings, insufficient room, or if the template or horizon does not fit. For each fixed $q$, $d_n=l/2+O_q(1)$ and the template fits eventually. Compute the bit by direct simulation and tracking past visits. The input construction is polynomial in $l$, and with $d_n\le l$ even a quadratic trace scan takes $2^{O(l)}$ time. All choices are uniform in $q$.
+
+\textbf{Lower bound.} Fix one sufficiently large $q$ and set $\delta=1/(32k(q))$. Then $\log S=l/(8k(q))+O_q(1)$. Given a circuit with at most $2^{\delta l}$ gates and fewer than $2^{\delta l}$ errors, fix the prefix, bit fields and padding in $O(d_n)$ copies to obtain a full record circuit. Its encoded length is at most $\poly(l)2^{\delta l}$. Distinct erroneous rows require distinct erroneous arguments to $G_l$. Thus $h+d_n e=o(S)$ along any infinite sequence of such lengths, a contradiction. \done
+
+\textbf{Qualification.} These error counts need not be a constant fraction. Sparse exceptions can themselves be hardwired. No strict weakening of $\mathcal C$ or ordinary circuit lower bound for $G$ is asserted without the stated premise.
+\newpage
+\heading{09 \quad ORACLE TEST}{An error with every individual gate below budget}
+\textbf{Lift convention.} Choose $B,C\in\{A,\AT\}$ independently. The accessor and ordered oracle gates use $B$. The last candidate uses $C$. Allow the training step both interfaces so it can enumerate errors exactly. A marked oracle gate needs an entire ordered bit vector giving the asserted output, with every corresponding signed child supported. This is a semantic condition. Its direct verification pays for the entire query, even when the mask is tiny. We do not charge that vector as part of the marking circuit. Masks themselves stay Boolean. The terminal rule is unchanged.
+
+For the unique multilinear extension $\AT$ of $A$, a query specifies a finite field, an explicit point and a requested bit of the multilinear value. Use polynomial-space field descriptions and arithmetic, for instance standard polynomial-basis representations, fixed-width uncompressed coordinates and default zero on invalid requests. Use a distinguished binary-field encoding of Boolean points with $O(L)$ bits for dimension $L$. The query tape starts blank and each written bit costs time. It can be reused unless stated otherwise. See \cite{acn,aw} for the background models.
+
+\boxtext{\textbf{Theorem 6.} For every fixed rational $0<\eta<1$ there is one recursive $A$ with
+\[
+                  \PP^A=\NP^A=\NP^{\AT}
+\]
+such that, for every fixed $q\ge16$, every $O(D)$-time evaluator errs infinitely often in each of the four lifts. This holds even with both oracles available. The examples have $r=1$, polynomial $t$, binary ordinary gates and all gate arities at most $D^\eta=2^{o(m)}$.}
+
+\textbf{An oracle with delayed access.} Adapt \href{https://github.com/j15marti/pvsnp/blob/dd92854d00df952e4e93e3ea361f64b0bcef7a82/research/three_spine_agents/C4_cas_diagonal_magnification/2026-12-16_054707Z_self_referential_single_oracle_length_isolation.md}{U3078, Sections 3 to 5}. Choose an integer $K>16/\eta$. Set $A(0u)=R(u)$. On tag 1 encode deterministic bounded-space acceptance relative to $R$ with unary bound $s$, including the query tape, padded to length at least $s^K$. Use zero on malformed encodings. A configuration counter detects looping. Everything is computable in space polynomial in the received length with polynomial-length $R$ queries. Conversely, any polynomial-space computation with polynomial-length queries to $R$ can be requested by polynomial padding. The extension $\AT$ can also be evaluated in that space by enumerating the Boolean cube. Nondeterministic polynomial time with either interface is simulated by depth-first enumeration in the same space. Boolean access is available at Boolean points. This proves the displayed equalities for every $R$.
+
+\textbf{Lengths.} Fix $q$, put $t=(n+2)^4$, $x=0^n$, $a=\lceil n^{9/10}\rceil$, $v=4k(q)qa$, $b=\lceil\log(n+1)\rceil$, $L=2^{\lfloor\eta v/4\rfloor}$. Since $m=n+O_q(\log n)$, eventually $2^v\le D\le2^{v+4kq}$. Allow $T=2^{v+b}$ evaluator steps. Then $T/D\to\infty$ and $T^{1/K}<L-1$. Page 10 uses $N=2^{2v+3b}/L$ entries on each side.
+\newpage
+\heading{10 \quad ORACLE PROOF}{Many small requests can still force an error}
+Reserve two arrays $X,Y\in\bits^N$ in $R$ at length $L-1$, using a side bit, a fixed-width index and zero padding. The corresponding queries to $A$ have length $L$. A binary OR tree over $N$ binary ANDs evaluates
+\[
+                         \bigvee_{j<N}(X_j\land Y_j).
+\]
+Each data bit uses a single ordered gate on shared constant leaves, or the corresponding binary-field point for $\AT$. Wiring uses only index arithmetic on $O(n)$ significant bits eventually, fitting the accessor. Arity is $O(L)\le D^\eta$ eventually. A true pair gives a mask listing its path, its AND, two data gates and at most two constants. Its polynomial description fits $S$. Every completion of both arrays is therefore scored.
+
+\topic{Why an algebraic query does not reveal the pair}
+Fix all other $R$ bits through length $T$. No padded answer in this range depends on either array, since $T^{1/K}<L-1$. Each multilinear answer is a public term plus one term depending only on $X$ and another only on $Y$. Indeed for dimension $d$ and point $u$ the extension equals
+\[
+       \sum_{e\in\bits^d} A(e)
+       \prod_{i:e_i=1}u_i\prod_{i:e_i=0}(1-u_i).
+\]
+Only dimension $L$ can vary. Two parties holding the two arrays can simulate the entire deterministic machine, exchanging the two private field contributions for that dimension. Each next query follows from their shared transcript. A relevant field of bit width $f$ has $Lf\le T$ because the point is explicit. Boolean questions cost at most two bits. Hence total communication is at most $2T^2/L<N$ for large $n$, even with a reusable tape. This applies the method of Aaronson and Wigderson, Theorem 4.11 \cite{aw}.
+
+A correct protocol needs $N$ bits. The $2^N$ pairs $(X,\bar X)$ give zero. If two distinct such pairs share a transcript, the two crossed pairs share it too by the deterministic rectangle property, yet at least one crossed pair intersects. This is impossible. Some completion defeats the clocked evaluator.
+
+\textbf{One recursive oracle.} Repeat every tuple of machine, $q$, interfaces and tape convention infinitely often. Choose $n$ so large that $L-1$ exceeds the previous frozen length and the explicit inequalities hold. Set the other fresh bits through $T$ to zero, find a defeating completion by finite search and freeze through $T$. Future stages cannot change a transcript. The growing frozen lengths give recursiveness. Timeouts default to zero. Any actual $O(D)$ bound on the final oracle fits $T$ at all sufficiently late occurrences. \done
+
+\textbf{Fresh tapes.} If each query is written from scratch, take $T=2^{v+\lfloor b/2\rfloor}$ and $N=2^{v+b}/L$ on separate stages. Communication is at most $2T/L<N$. The expanded oracle pin count is $O_q(Dn)$, versus $O_q(D^2n^3)$ above. These are pin counts, excluding the bits to name each wire.
+\newpage
+\heading{11 \quad INTERPRETATION}{Exactly which implication fails?}
+For a separation the algebraic test puts the extension on the NP side \cite[Definition 2.3]{aw}. Theorem 6 makes the lifted premise true with $\NP^A=\PP^A$ and also with $\NP^{\AT}=\PP^A$. Even granting both interfaces to the capped evaluator cannot restore correctness. The lower bound holds for any deterministic bounded training rule, even with simultaneous access to both interfaces. In particular it applies to each lifted $F$.
+
+\textbf{Scope.} These are counterexamples to the stated ordinary and algebraic lifts of the \emph{conditional implication}. A conditional hypothesis has no canonical oracle substitution. In particular, the proof does not establish that all ways to attack the ordinary lower bound avoid both barriers.
+
+\textbf{Control.} Restrict ordered gates to at most $t^d$ pins for a common fixed $d$. Under $\PP^A=\NP^{\AT}$, access to either interface is polynomially intersimulable, and $\PH^A=\PP^A$. The matrix on page 3 can now guess the whole query vector and check every child in polynomial time, including the previous circuit calls. The compiled circuits may use oracle gates. Use the two-interface enumeration with a final candidate that can simulate the other interface in polynomial time. Thus the collapse simulation survives this restricted lift. One can even allow arity $2^{O(w)}$ since the smallest nonterminal proof budget is $2^{qw}$. The larger arities on page 9 remain crucial. The order is $\forall\eta\,\exists A$, so the padding degree can depend on $\eta$.
+
+\topic{Why the oracle proof does not close the ordinary case}
+If the two tables instead have ordinary $m$-bit descriptions with agreed decoders, one party can send its description in $m$ bits. The other can expand both locally with unbounded computation and return one bit. The $N$-bit communication argument no longer applies. A local computation lower bound or the coverage property on page 7 would require a further argument.
+
+\topic{How this extends the project}
+The earlier project draft \emph{A conditional separation using uniform circuits}, Theorem 7, supplies $\UU$, restated on page 4. The support rule combines acyclic marking from \repo{latex/cas16_adaptive_support_2026-12-21/CAS16_Adaptive_Support.tex}{CAS-16, U3478} and independent local evidence as in \repo{latex/local_repairs/Repair.tex}{U3508}. Compare \repo{research/time_indexing_agents/03_algebraic_certificates/2026-12-10_2031Z_rank_indexed_horn_refutation.md}{U0404}, which also authenticates ranks, and \repo{latex/adaptive_horn_2026-12-21/Adaptive_Horn.tex}{E37 to E45} for stabilization on a fixed family. Here a child may use a separate full mask at the next budget. The machine learns from scored evaluation errors directly. The proof requires no syntactic correctness proof for an implicit derivation \cite{kraj}.
+
+The \href{https://github.com/j15marti/pnp/blob/65a3b56fba47b8182312a66ab642fb668b0ba6de/research/main/2026-12-10_INDEXED_HISTORY_DIAGONALIZATION.tex}{pnp indexed-history argument} and \repo{latex/cauc_envelope_2026-12-21/CAUC_III.tex}{CAUC-III, U3520} caution against assuming compact descriptions for every computation. Corollary 5 isolates one computation. We make no assertion that its hypothesis follows from the new time lower bound.
+\newpage
+\heading{12 \quad VERIFICATION}{Reproducible checks and sources}
+\topic{Three ways to try to falsify the argument}
+\textbf{Soundness.} The companion script enumerates signed masks on small acyclic circuits and compares the admitted assertions with actual truth. It also verifies depth coverage using only singleton masks. Permitting a self-loop would invalidate the same-mask induction. The script includes that negative control.
+
+\textbf{Trace lookup.} For each short head history it checks the interval conjunction and selected last write, including no earlier visit. This tests the essential reduction from an interval of comparisons to one recorded index. It checks the block extrema and the chunked dictionary as well. The mask pays for every lookup circuit.
+
+\textbf{Communication.} The script checks the crossed pairs used in the fooling set and the decomposition of extension answers over small fields. Exact integer checks cover the clock inequalities and the two different tape conventions. The script evaluates finite examples only. No computer search proves or refutes $\LL$ here.
+
+\topic{Implementation comparisons}
+The \href{https://github.com/berkeley-abc/abc/blob/521895a99ddf76bd886c1dfb742a41fba0ec3b3b/src/base/abci/abcBalance.c\#L345-L374}{Berkeley ABC balancing code} and \href{https://github.com/YosysHQ/yosys/blob/665ccc7aad7ac772ebff15be0c94f5fdd3ec04db/passes/opt/opt_reduce.cc\#L40-L109}{Yosys reduction pass} illustrate how explicit same-type gates can be combined. Neither supplies a short circuit for the history of a succinct computation. The local-reduction result of Jahanjou, Miles and Viola \cite{local} gives a succinct clause map for a computation encoding. A fast map to a clause does not give the satisfying history bit at that clause. Pages 5 and 6 charge for the actual history.
+
+\textbf{Files.} Build with \texttt{tectonic Support.tex} next to \texttt{Support.bib}. Run \texttt{python3 check.py} for the finite tests. The accompanying \texttt{Ledger.csv} records sources and charges. This is a research manuscript. Independent proof review is pending.
+
+\begingroup
+\renewcommand{\refname}{\sffamily\large\color{teal}Literature}
+\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{Support}
+\endgroup
+\end{document}

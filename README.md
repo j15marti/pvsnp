@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Signed circuit evidence and one fixed evaluator · December 21, 2026
+
+[Paper (PDF)](latex/signed_support_2026-12-21/Support.pdf) · [LaTeX](latex/signed_support_2026-12-21/Support.tex) · [Bibliography](latex/signed_support_2026-12-21/Support.bib) · [Checks](latex/signed_support_2026-12-21/check.py) · [Results](latex/signed_support_2026-12-21/checks.txt) · [Research ledger](latex/signed_support_2026-12-21/Ledger.csv)
+
+**Conditional separation. P versus NP remains open.** Theorem 1 reduces the earlier uniform-circuit hypothesis U (restated on page 4) to a scored error by one fixed evaluator for arbitrarily large parameters. The earlier statement required infinitely many errors by every evaluator at a larger clock for each fixed parameter. The new test scores all valid eligible zeros and only those ones with signed evidence. Each required child can use its own smaller proof. The old hypothesis implies the new one. Strictness is unknown.
+
+**What is proved independently.** Theorem 4 rules out time $o(S)$ for the specified multitape evaluation problem at fixed parameters, where $S$ counts encoded bits allowed in the first mask. Block snapshots and head-position range queries give a complete signed mask in linear bit length for the diagonal simulation. Theorem 6 defeats the specified Boolean and algebraic lifts even when each ordered gate has arity at most an arbitrarily small fixed power of the evaluator's clock. The oracle can depend on that power. This classifies the conditional implication under those substitutions.
+
+**What remains.** The lower bound falls short of excluding the larger powers of $S$ allowed by a hypothetical collapse. Page 7 isolates one computation and gives a sufficient threshold for an approximate record circuit after charging erroneous rows. Page 8 connects one history language to CAUC-III (U3520). Neither the ordinary error premise nor the needed compression is proved. Independent review pending.
+
 ## CAUC-III · Exact characterization of the open compression hypothesis
 
 [LaTeX proof](latex/cauc_envelope_2026-12-21/CAUC_III.tex) · [CAUC-II](latex/cauc_envelope_2026-12-21/CAUC_Envelope.tex)
