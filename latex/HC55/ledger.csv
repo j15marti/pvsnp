@@ -1,0 +1,12 @@
+ID,Operation,Scope,Charge,Source
+01,Projection verifier,Published input,All slot occurrences,HC51 U3495
+02,Slice correlation,Prior implication,Mean smooth error,HC54 U3512
+03,Hidden subset,Unconditional,2^H fitters and lower tail of marked sample,HC55 Lemma 1
+04,Coin amplification,Unconditional given smooth advantage,Four extra layers plus sampled circuit copies,HC53 U3507 and HC55 section 1
+05,Z implies W,Proved,Single circuit and Markov bound,HC55 Theorem 2
+06,Hard lengths,Unconditional,Two separate counting budgets,HC55 section 3
+07,Record printer,Assumes P=NP,All earlier indices plus prefix search,HC55 Theorem 3
+08,Adversarial edits,Unconditional on hard lengths,One charge per modified occurrence,HC55 section 4
+09,Hard list acquisition,Assumes P=NP,Expanded existential and universal strings,HC55 section 4 and U3433 comparison
+10,Pool success,Open premise,Exponentially small threshold in H+n,HC55 W
+11,Oracle lift,Scoped,Fixed verifier and proof service,U3495

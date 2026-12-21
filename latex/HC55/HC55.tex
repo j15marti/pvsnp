@@ -1,0 +1,132 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Weak prediction on finite samples}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC55 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Conditional theorem \quad / \quad Hypothesis W is open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\raggedbottom
+\begin{document}
+\titleline{Weak prediction on finite samples}
+\boxtext{\textbf{Conditional separation.} HC54's Z implies W, and W implies $\PP\ne\NP$. W is open. The new hypothesis asks only for predictions on individual labeled addresses within a finite sample. It requires neither a parity predictor nor a circuit that generalizes beyond the sample. Strict logical weakness relative to Z is unknown.}
+
+\topic{The fixed experiment}
+Use the same unary hierarchy language $L$ and machine as U3495 and U3512 \cite{hc,slice,chen,zak}. It lies in $\mathsf{NTIME}(2^n)$ outside $\mathsf{NTIME}(2^n/n)$. Its polynomial-time specified projection verifier \cite{bsv} has $r=n+O(\log n)$ random and address bits, $t=\mathrm{poly}(n)\ge1$ queries and a polynomial-size 3-CNF on the answers. There is a perfect table on YES lengths. Every table passes at most $n^{-10}$ of tests on NO lengths.
+
+Let $\pi$ be the lexicographically first perfect table on a YES length. Let $D$ be the law of the address at a uniformly chosen slot on a uniform test. A canonical printer on $1^n$ runs in deterministic time $2^{O(n)}$ and prints $\pi$ or skips. It must skip NO lengths and print infinitely often.
+
+\topic{The finite test}
+Fix a finite class $\mathcal G$ of one-address circuits, $|\mathcal G|\le 2^H$, and a margin $0<\epsilon\le 1/2$. Put
+\[
+ B=\lceil128(H+n)/\epsilon^2\rceil,\qquad M=4tB.
+\]
+Draw $M$ independent addresses from $D$, with replacement. Label each by $\pi$. A sample wins when \emph{every} subset of $3B$ positions admits a circuit $g\in\mathcal G$ with
+\[
+       \frac{1}{3B}\sum_{i\text{ in the subset}}(-1)^{g(a_i)+\pi(a_i)}
+                 \ \ge\ \epsilon .
+\]
+The circuit may depend on the subset and all its labels. Its sole run-time input is an address. Positions with equal addresses remain separate. Let $p_n$ be the probability of winning.
+\boxtext{\textbf{Hypothesis W.} For every canonical printer there is a fixed choice of one of the two budgets on page 3 such that infinitely many of its printing lengths have
+\[
+                         p_n\ge \exp(-B\epsilon^2/64).
+\]}
+This is a small probability, but one winning sample does not suffice. The universal subset condition is substantial. W could hold vacuously if no canonical printer exists.
+\newpage
+\titleline{1 \quad Detecting a hard distribution inside a sample}
+\begin{lem}
+If the probability in W is attained, every law $Q\le D/\delta$ pointwise, with $\delta=7/(8t)$, admits some $g\in\mathcal G$ of correlation greater than $\epsilon/2$ with $\pi$ under $Q$.
+\end{lem}
+\begin{proof}
+Suppose one such $Q$ gives all circuits correlation at most $\epsilon/2$. Split each draw independently as $D=\delta Q+(1-\delta)R$. Mark the $Q$ draws. Their count has mean $7B/2$, so Chernoff bounds the probability of fewer than $3B$ marks by $e^{-B/28}$. Conditional on any mark pattern with enough marks, the first $3B$ marked addresses are independent with law $Q$.
+
+For each fixed circuit, Hoeffding's inequality for signs bounds the probability of empirical correlation at least $\epsilon$ on these positions by $e^{-3B\epsilon^2/8}$. A union bound, including circuits selected after seeing the labels, gives
+\[
+ p_n\le e^{-B/28}+2^H e^{-3B\epsilon^2/8}
+       < e^{-B\epsilon^2/64}.
+\]
+Indeed $B\epsilon^2\ge128(H+n)$ and $n\ge1$. This contradicts W's numerical test.
+\end{proof}
+The argument uses a single hidden subset and pays for all possible circuits. There is no union bound over the subsets. This is a distribution-sensitive use of finite-game sampling \cite{ly}. The marks are proof randomness. Neither the printer nor the final circuit needs to find them.
+
+\topic{From smooth correlation to verification}
+Finite minimax gives a distribution of circuits with pointwise sign correlation at least $\epsilon/4$ outside a set of $D$-mass less than $\delta$. Otherwise one could condition $D$ on the exceptional set, contradicting the minimax guarantee of $\epsilon/2$.
+
+Use the shallow amplifier of U3507 \cite{last,coin}. At a good address the probability of a one is at least $(1+\epsilon/4)/2$ for label one and at most $(1-\epsilon/4)/2$ for label zero. OR together $2^w$ groups of $w=\lceil16/\epsilon\rceil$ independent circuits ANDed within each group. False positives have probability at most $e^{-4}$ and false negatives at most $\exp(-e^2)$, by $\ln(1+x)\ge x/2$ for $0\le x\le1$.
+
+Take the least odd $J\ge\log_2(16t)$ independent trials. Majority errs with probability at most $2^J16^{-J/2}\le1/(16t)$. Fix draws with $D$-error at most $15/(16t)$. The expected number of wrong slots on a test is at most $15/16$. Thus at least $1/16$ of tests pass, even with repeated queries.
+\newpage
+\titleline{2 \quad Two circuit budgets}
+All logarithms here are binary. Use HC54's fixed $d,m,A$, with integer $A>4$ and $4/A$ below a Williams counting exponent at depth $d+20$ and modulus $m$. Set $b=\lceil\sqrt{\lceil\log(n+2)\rceil}\rceil$ and $u=\lfloor(\log n)/A\rfloor$. Use sufficiently large lengths. Count gates, wires and ports. The class contains ordinary AND, OR, NOT and one fixed modulus, with unrestricted fanout.
+\[
+\begin{array}{c|c|c|c|c}
+ &\text{depth, modulus}& S\text{ (fit size)}&\epsilon&\text{final size}\\ \hline
+ {\rm I}&\text{fixed per printer}&2^{2^{3b}}&2^{-b}&2^{2^{4b}}\\
+ {\rm II}&d+10,m&2^{\lceil n^{2/A}\rceil}&2^{-u}&2^{\lceil n^{3/A}\rceil}
+\end{array}
+\]
+For modulus $m'$ use $H=64(S+1)\lceil\log(S+r+m'+2)\rceil$. A gate list, types, all wire endpoints and output index fit this bound by numbering gates and inputs and padding unused records. In particular $M=2^{o(n)}$. The amplifier uses $O(Jw2^w(S+1)+J2^J)$ wires and gates including a monotone majority DNF. Its depth increase is four. Both final bounds follow by taking logs. The fitters for all subsets are never stored together.
+\begin{thm}
+HC54's Z implies W.
+\end{thm}
+\begin{proof}
+At a successful length of Z, Lemma 1 of U3512 supplies sign correlation at least $\eta=2^{-h}$ under every law bounded by $4tD$, using a signed member of the HC54 slice class. Minimax as on page 2 gives pointwise margin $\eta/2$ outside mass less than $1/(4t)$. Use the same amplifier with $w=8/\eta$ and the least odd $J\ge\log(32t)$. Its fixed circuit has error at most $9/(32t)$ under $D$. Its size fits the \emph{fit} column above by the bounds of HC54, including the possible complement. Its depth fits because II starts at $d+5$.
+
+On $4tB$ independent draws its expected error count is at most $9B/8$. With probability at least $1/7$ the count is at most $21B/16$ by Markov. On that event even concentrating every error in one subset leaves correlation at least $1-2(21/16)/3=1/8$ on every $3B$ positions. Eventually $\epsilon\le1/8$, so this one circuit already witnesses W.
+\end{proof}
+W allows a new circuit for every subset. This implication uses the stronger property of a single accurate circuit supplied by Z. The converse is not proved.
+\newpage
+\titleline{3 \quad Selecting the difficult lengths}
+\begin{thm}
+W implies $\PP\ne\NP$.
+\end{thm}
+\begin{proof}
+For $j\ge2$ call a YES length hard when no proof circuit in the following union beats soundness. Use the two final size bounds on page 3. Class I allows depth and modulus at most $j$. Class II allows depth $d+14$ and modulus $m$.
+
+For every fixed $j$ there are infinitely many such lengths. Otherwise guess a proof circuit and count accepting tests after composing it with the projections and 3-CNF. Compare integer counts to $2^r/n^{10}$. Soundness excludes every NO instance. Finitely many exceptions can be hardwired.
+
+For I the log size is $n^{o(1)}$, allowing separate positive exponents for finitely many depths and moduli. For II the composite has depth at most $d+20$ and log size at most $n^{3/A}+O(\log n)$. Williams's exact counting algorithm \cite[Theorem 1.2]{count} fits both cases for sufficiently large lengths. Its time $2^{r-r^\alpha}$ for some fixed $\alpha>0$ absorbs polynomial overhead including nondeterministic multitape simulation \cite{acc}. Guessing descriptions and constructing the composite take $2^{o(n)}$ time. This would decide $L$ in nondeterministic time $2^n/n$, a contradiction.
+
+Suppose $\PP=\NP$. Compute the largest hardness index $2\le j\le n$, or zero if absent. With padding to length $2^n$, existence of a perfect proof extending a prefix and existence of a circuit beating soundness are NP tests. Enumerate all tests for the guessed object. Integer size bounds are computable by root extraction and shifts. Recompute these indices up through $n$ and print the first perfect table by greedy prefix search only at positive strict records. Padding, earlier lengths and $O(2^r)$ search decisions together cost $2^{O(n)}$. The records are unbounded.
+
+W provides infinitely many successful records with fixed parameters. Lemma 1 and amplification give proof circuits passing at least $1/16$ of tests, exceeding soundness for large $n$. They fit one of the forbidden classes at every sufficiently late such record. This is impossible.
+\end{proof}
+\topic{Unconditional consequence}
+For fixed fit parameters, infinitely many YES lengths have the following property for \emph{every} perfect table used as labels. Except with probability less than $e^{-B\epsilon^2/64}$, the random pool contains a subset of $3B$ positions on which all fit circuits have correlation below $\epsilon$. This follows separately for each table by the hard-length argument. It does not say one pool works simultaneously for all tables. No collapse is used here.
+\newpage
+\titleline{4 \quad Robustness and limits}
+\topic{Adversarial edits after the sample is seen}
+On a hard length, the page 2 argument gives a law $Q\le D/\delta$ for which every fitter has correlation at most $\epsilon/2$. Otherwise amplification succeeds. Using threshold $3\epsilon/4$ on the first $3B$ marked positions gives failure probability at most
+\[
+ e^{-B/28}+2^H e^{-3B\epsilon^2/32}<e^{-B\epsilon^2/64}.
+\]
+Each replaced address-label pair changes any empirical sign average by at most $2/(3B)$. Hence the selected subset remains below $\epsilon$ even if up to $\lfloor 3B\epsilon/8\rfloor$ of its pairs are changed after inspection. This charges edits per occurrence. Altering one global table bit can affect many positions.
+
+Under the collapse, given a hard record and its printed table, one can even select such a hard sublist in $2^{O(n)}$ time for a specified fitting class excluded by that record. Guess the list of test seeds and slots, then universally check all encoded fitters for correlation strictly below $3\epsilon/4$. Both strings have polynomial padded length. The polynomial hierarchy collapses, so prefix search constructs a list. This gives no unconditional efficient selection algorithm. Project entry \href{https://github.com/j15marti/pvsnp/blob/2bdd61106392f654ca952408c26a826667e3a9b7/research/three_spine_agents/A1_cas_microscopic_decomposition/2026-12-17_175708Z_gap_mcsp_projection_volume_translation_sharing.md}{U3433} similarly separates existence from acquisition in a different Gap-MCSP model.
+
+\topic{Why one favorable pool is insufficient}
+A pool consisting of repetitions of a single supported address always wins by a constant circuit. Its probability may be tiny. Conversely, one cannot infer the success of W from the time available to the printer. Hardwiring an arbitrary list of $3B$ labeled addresses by direct lookup uses an upper bound of order $Br$, above the fit budget. A circuit fitting the entire pool to a small positive advantage may still lose on a specially chosen sublist. The missing step is a theorem forcing enough pools to admit the required family of separate fits.
+
+\topic{Fixed-verifier oracle test}
+Add explicitly wired Boolean oracle gates. As in U3495, tag an EXPSPACE-complete language with the indexed canonical proof service, computable by enumeration in exponential space. One query fits any sublist perfectly, so lifted W holds. Evaluating the multilinear extension over each finite field by summing weighted Boolean cube entries preserves exponential space. Thus $\PP^O=\NP^O=\NP^{\widetilde O}=\mathsf{EXPSPACE}$. The ordinary counting step fails under both lifts with this fixed verifier \cite{aw}. This does not give a nonalgebrizing proof of W.
+\newpage
+\titleline{Verification scope}
+The companion program uses exact rational probabilities to check the hidden-subset argument in a finite model and tests the numerical inequalities. These calculations do not establish W. No novelty claim is made for the underlying minimax, sampling or amplification techniques.
+\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{HC55}
+\end{document}

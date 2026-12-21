@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC55 · Weak prediction on finite samples · December 21, 2026
+
+[Six-page paper](latex/HC55/HC55.pdf) · [LaTeX](latex/HC55/HC55.tex) · [Checks and ledger](latex/HC55/)
+
+**Conditional only. P versus NP remains open.** HC54 required parity prediction with accurate restrictions under every smooth law. HC55 removes the batch predictor and permits a different circuit trained on each labeled sublist, with no accuracy requirement outside that sublist. Only an exponentially small fraction of random pools must qualify. The tradeoff is that every sublist of the specified size inside a qualifying pool must admit a fit. HC54’s Z implies W, and W implies P ≠ NP. W is unproved and strict logical weakness is unknown. Section 4 gives a separate robustness bound for adversarial edits.
+
 ## Rare synthesis bursts (DCS-11) · Conditional magnification refinement · December 21, 2026
 
 [LaTeX proof](latex/rare_synthesis_bursts_2026-12-21/Burst_Magnification.tex) · [Bibliography](latex/rare_synthesis_bursts_2026-12-21/references.bib) · [Finite checks](latex/rare_synthesis_bursts_2026-12-21/check.py) · [Prior semantic-median proof U1874](research/three_spine_agents/B5_circuit_proof_audit/2026-12-12_193813Z_lsc_semantic_median.md)
