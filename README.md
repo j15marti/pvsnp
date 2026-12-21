@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Separate repairs for local invariant failures
+
+[Three-page PDF](latex/local_repairs/Repair.pdf) · [LaTeX](latex/local_repairs/Repair.tex) · [Earlier single-bit theorem](latex/conditional_single_bit_sparse_output.tex)
+
+**Conditional. P versus NP remains open.** On the same sparse-output program, a circuit may leave transition failures, each with a separate supporting circuit. Under P = NP a single membership test compiles their union with polynomial overhead in the largest repair and shared description. Infinitely frequent subexponential bounds on both would imply P ≠ NP. The note proves a sufficient replay condition and gives a fixed-core counterexample to inferring short replay from early output stability. Source coverage and barrier avoidance remain open.
+
 ## CL25–CL29 · How many CLIQUE edge variables can avoid negation? · December 21, 2026
 
 [Paper (PDF)](latex/CL25_polarity/CL25.pdf) · [LaTeX](latex/CL25_polarity/CL25.tex) · [Bibliography](latex/CL25_polarity/CL25.bib) · [Checks](latex/CL25_polarity/CL25.py) · [Ledger](latex/CL25_polarity/CL25.csv)
