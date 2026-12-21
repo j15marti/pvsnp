@@ -1,5 +1,12 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Recursive coloring and negative evidence · December 21, 2026
+
+[Proof (PDF)](latex/recursive_color_trace_2026-12-21/Trace.pdf) · [LaTeX](latex/recursive_color_trace_2026-12-21/Trace.tex) · [Exact checks](latex/recursive_color_trace_2026-12-21/check.py)
+
+**Unconditional trace bound, open transfer.** After projection to CLIQUE, almost every isolated clique forces every accepting trace of a small exact circuit to use many crossing neighbors or many outside negative edges. The proof allows shared gates. Hypothesis H would imply **P ≠ NP** but remains equivalent to the separation given this bound. No unrestricted circuit lower bound is claimed.
+
+
 ## Conditional separation from Horn proof compression · December 21, 2026
 
 [Read the paper (PDF)](latex/horn_compression_2026-12-21/Horn_Compression.pdf) · [LaTeX source](latex/horn_compression_2026-12-21/Horn_Compression.tex) · [Finite checks (Python)](latex/horn_compression_2026-12-21/check.py)

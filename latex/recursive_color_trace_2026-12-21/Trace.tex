@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\cl}{\mathrm{CLIQUE}}
+\title{Negative evidence in shared circuits for recursive coloring\\
+\large A trace lower bound and a conditional route to $P\ne NP$}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A small exact circuit must use widely distributed negative evidence on almost every isolated clique after a fixed projection. We quantify this through the fraction of accepting inputs with a cheap trace. The bound permits unrestricted sharing. The assumption needed to infer a time separation remains open. We make no priority claim.
+\end{abstract}
+
+\section{Projection and scope}
+Use colors $0,1,2,3$ with red $0$. The borders are
+$12,14,23,25,36,45,49,56,58,67,78,89$.
+Fix region 5 red. Before the last level every red region produces a child whose first two colors copy colors of parent regions 2 and 4. Require $N$ terminal addresses, obtained from the first $N$ binary words of length $\max(1,\lceil\log_2 N\rceil)$ by replacing digits with 3 and 5. A graph on these addresses demands distinct region-6 colors across its edges.
+
+Every proper three-coloring extends. At each map use
+$(x,y,0,z,0,t,0,1,0)$, rotating the permutation $(x,y,z)$ of $(1,2,3)$ to $(y,z,x)$ for children, with $t$ any required non-red color. Conversely border 56 excludes red. Hence feasibility is exactly graph three-colorability. This also shows why the recursion cannot itself account for the hardness in this encoding.
+
+Set $k=\lfloor r^{1/4}\rfloor$ for sufficiently large $r$. To project $\cl_{r,k}$ into feasibility, use $k$ one-hot rows of $r$ variables with distinct selected columns. For each unordered pair $ij$ introduce a Boolean $m_{ij}$ and forbid any two rows from selecting $i,j$ in either order when $m_{ij}$ is true. Convert long clauses into binary OR gates with standard equivalence clauses and pad short clauses by repetition. Use a palette triangle $T,F,B$, connecting complementary Boolean pairs to one another and to $B$. For each clause $(a,b,c)$ impose
+$\mathrm{NAE}(a,b,s)$ and $\mathrm{NAE}(\neg s,c,F)$ with fresh $s$. If $c$ is false this forces $s$ false and requires $a$ or $b$. Otherwise $s$ can satisfy the first triple. Each triple uses a triangle with each vertex joined to its corresponding literal. It extends exactly when both Boolean colors occur.
+
+The variable links join $m_{ij}$ to $F$ for each pair with input edge bit $X_{ij}=0$. Thus $m_{ij}\ge 1-X_{ij}$, and equality is always available. Feasibility is precisely $\cl_{r,k}(X)$. The construction has polynomial size. Compose first, then push negations to literals by keeping both polarities of gates at linear cost. All trace statements below refer to this resulting circuit on $X$.
+
+\section{A quantitative bound}
+Let $C$ be any exact fan-in-two De Morgan circuit for $\cl_{r,k}$ of size $s$ counting inputs, with constants allowed. For a uniform $k$-set $S$ let $K_S$ contain precisely its internal edges. An accepting trace retains one true child at each reached OR and both at each reached AND, sharing gates. Define $a$ to count distinct outside vertices touched by negative literals crossing from $S$, and $b$ to count distinct negative edges wholly outside $S$. Let $\delta$ be the fraction of $S$ admitting any trace with $a\le A,b\le B$. There is no efficiency requirement on choosing traces.
+
+\begin{theorem}
+For some constant $c>0$, every $0<p<1$ and all large $r$,
+\[
+ \delta p^k(1-p)^A(1-p^2)^B r^{ck}
+ \ \le\ O(s\,k\log r).
+\]
+\end{theorem}
+\begin{proof}
+Choose a uniform permutation of vertices and apply $C$ to the permuted input. Independently retain each vertex with probability $p$ in a set $W$. Feed positive edge literals their permuted input bit inside $W$ and zero elsewhere. Feed negative literals zero inside $W$ and one elsewhere. This is a monotone circuit. Its literal values are bounded above by the true literal values on the graph restricted to edges inside $W$ (in permuted coordinates). Hence acceptance implies a genuine clique in the original graph. This soundness argument costs one copy of the DAG.
+
+For any fixed isolated clique, permutation gives a good set with probability $\delta$. Fix an eligible trace before sampling $W$. Include the whole permuted clique and exclude its $a$ crossing neighbors. This costs probability $p^k(1-p)^a$. On remaining independent vertices, each outside negative edge avoids having both endpoints retained with probability at least $1-p^2$. These decreasing events have joint probability at least the product. Indeed conditioning on the last bit and inducting proves nonnegative covariance for two decreasing indicators, since their conditional means move in the same direction. Iterate over intersections. All trace literals now survive.
+
+Write $q=\delta p^k(1-p)^A(1-p^2)^B$. If $q>0$, OR together $\lceil(1+\ln\binom rk)/q\rceil$ independent copies. A union bound gives a fixed choice accepting every isolated clique. Monotonicity and soundness give exactness on every graph. Apply the $r^{\Omega(k)}$ monotone size lower bound of Cavalar, Kumar and Rossman \cite{ckr}. The zero case is immediate.
+\end{proof}
+
+\section{What would close the argument}
+For polynomial $s$, set $p=r^{-\eta}$ for any sufficiently small constant $0<\eta<c/2$. Taking $A=k r^\eta$ and $B=k r^{2\eta}$ gives
+\[
+ \delta\le \exp\big(-(c-\eta)k\ln r+O(k+\log r)\big)
+\]
+by $\ln(1-u)\ge-2u$ for $u\le1/2$. In particular almost every isolated clique forces every trace to exceed at least one budget. This statement also holds for quasipolynomial size.
+
+\paragraph{Open hypothesis H.}
+If recursive feasibility is in P, there is a polynomial-size exact circuit family for it such that, after the specified projection, for infinitely many $r$ at least $\exp(-O(k))$ of the isolated cliques admit traces with $a,b\le k r^{o(1)}$. The family may be nonuniform. H asks for one favorable implementation, with both budgets on the same trace.
+
+\begin{theorem}
+H implies $P\ne NP$.
+\end{theorem}
+\begin{proof}
+Under $P=NP$ feasibility is in P by the projected coloring certificate. H contradicts the preceding bound, even along its infinite subsequence.
+\end{proof}
+
+\paragraph{Logical audit.}
+The quantitative result is unconditional, but H is a strong transfer assumption. Since feasibility is NP-complete and its proposed circuit conclusion has been ruled out, H is logically equivalent to the desired separation given this theorem. It has no independent proof here. Searching for cheap traces in a given polynomial circuit can be verified by guessing the trace. Even a polynomial search algorithm under collapse gives no existence guarantee. Padding any circuit with an AND of all $X_e\lor\neg X_e$ forces all absent edges into every accepting trace. Thus a universal assertion about every implementation fails whenever a small solver exists. A pure clique DNF has zero negative cost but enormous size. On the promise of isolated cliques versus empty graphs, testing for any edge is cheap and unsound on general inputs.
+
+\paragraph{Barrier audit.}
+The proof uses explicit Boolean literals and a specific monotone lower bound. An opaque oracle gate need not preserve the mask inequality. An arbitrary low-degree extension gate need not preserve Boolean order either. These facts delimit the technique and do not prove an oracle separation or establish a nonrelativizing, nonalgebrizing resolution. No unrestricted size bound follows from trace size alone.
+
+\paragraph{Sources and checks.}
+The earlier project note \texttt{latex/monotone\_p\_vs\_np\_2026-12-17.tex} treats cumulative loss. Here masks act on vertex sets instead of stages of negation removal. Structural polarity analysis in Berkeley ABC and the project matching-mask experiments motivate distinguishing literal occurrence from use in one trace. The accompanying script checks the finite mask counting step, independently of any asymptotic lower bound.
+\begin{thebibliography}{9}
+\bibitem{ckr} B. P. Cavalar, M. Kumar and B. Rossman, \emph{Monotone Circuit Lower Bounds from Robust Sunflowers}, \url{https://arxiv.org/abs/2012.03883}.
+\bibitem{jukna} S. Jukna, \emph{Notes on Hazard-Free Circuits}, \url{https://arxiv.org/abs/2012.10976}.
+\end{thebibliography}
+\end{document}
