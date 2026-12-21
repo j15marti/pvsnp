@@ -1,0 +1,7 @@
+Finite checks passed. Simultaneous interval compression remains open.
+carried cells 406175
+drop suffixes 430608
+edit lookups 629453
+naive replay counterexamples 290148
+nested suffixes 80000
+replayed steps 80000

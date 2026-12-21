@@ -1,0 +1,11 @@
+ID,Result,Operation,Charge,Scope,Source
+T01,Theorem 1,Inherited signed claims,All marked names and wire addresses,Fixed learner and scoring,Anchors.tex proposition 6
+T02,Theorem 1,Retained ranges,Flags and controls at every address,Left boundary inheritance required,Trace.tex pp 2-3
+T03,Theorem 1,Carry target cell,One index and one symbol per interval,Only one challenged cell,Trace.tex p 3
+T04,Theorem 1,Patch wrong addresses,O(d e) plus polynomial overhead,Simultaneous interval maximum,U3521
+T05,Theorem 2,Boundary edits,Sorted lists including erasures and earlier lists,One list per ancestor level,U3524 and Trace.tex p 5
+T06,Theorem 2,Initial nonblank reads,Distinct positions per terminal chunk,Blank surrogate valid for scanned symbols only,U3174 comparison
+T07,Theorem 2,Replay,Time plus logarithmic circuit and encoding factors,Fixed multitape transducer,https://doi.org/10.1145/322123.322138
+T08,Corollary 3,Group charge,Maximum edits plus nonblank inputs at bottom,Fixed j and exponent gap,Trace.tex p 6
+T09,Oracle accounting,Inherited implication,Boolean and multilinear lifts,No independent decoder separation,U3526
+T10,Verification,Finite checks,Full tape comparison and omitted-cell controls,No asymptotic certification,check.py

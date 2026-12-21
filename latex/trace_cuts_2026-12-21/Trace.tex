@@ -1,0 +1,180 @@
+% Build with tectonic Trace.tex, or XeLaTeX and BibTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.91in,right=.91in,top=.9in,bottom=.89in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,xcolor,booktabs,array,fancyhdr,microtype}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{142E44}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{mist}{HTML}{EAF5F2}
+\definecolor{note}{HTML}{455C70}
+\definecolor{linegray}{HTML}{B3C8CB}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Local tape histories and signed evidence},pdfauthor={P versus NP research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal} P VERSUS NP \quad / \quad CONDITIONAL SEPARATION}
+\fancyhead[R]{\sffamily\footnotesize\color{note}21 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{note}Local tape histories and signed evidence}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{teal} RESEARCH NOTE \quad / \quad \thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linegray}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\raggedbottom
+\newcommand{\heading}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\color{teal}\sffamily\small\bfseries #1\par}\vspace{1pt}{\color{navy}\sffamily\bfseries\fontsize{20}{23}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\topic}[1]{\par\vspace{3pt}{\sffamily\color{teal}\large\bfseries #1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\vspace{2pt}{\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}}\par\vspace{2pt}}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PH}{\mathsf{PH}}\newcommand{\EE}{\mathsf E}
+\newcommand{\EH}{\EE^{\PH}}\newcommand{\DT}{\mathsf{DTIME}}
+\newcommand{\PS}{\mathsf{PSPACE}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\AT}{\widetilde A}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\FP}{\mathsf{FP}}\newcommand{\FNP}{\mathsf{FNP}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\PNE}{\PP\ne\NP}
+\newcommand{\eqp}{\PP=\NP}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\HHH}{\mathcal H_{\rm run}}
+\newcommand{\repo}[2]{\href{https://github.com/j15marti/pvsnp/blob/6bad7dbd80664666e271f24d61a524a6d20c5272/#1}{#2}}
+\begin{document}
+\color{navy}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\prior}[1]{\repo{latex/signed_support_2026-12-21/Support.tex}{#1}}
+\newcommand{\lx}{\log^*}
+\newcommand{\LN}{\mathcal L_{\rm share}}
+\newcommand{\Prf}{\mathsf{Prove}}
+\newcommand{\old}[1]{\repo{latex/shared_evidence_2026-12-21/Anchors.tex}{#1}}
+\heading{01 \quad RESULT}{Local tape histories and signed evidence}
+{\large\itshape When does a large tape force a large checkpoint proof?\par}
+\boxtext{\textbf{Conditional theorem.} In the fixed row construction of \old{Shared evidence, Proposition 6}, it suffices to predict control at checkpoint times and tape cells in the remaining read range of each interval. One extra cell can be carried on demand. Predictions outside the retained sets may be arbitrarily wrong. The earlier full-decoder premise implies this condition. The new premise is open.}
+
+\topic{An unconditional resource tradeoff}
+Fix the parameters of the earlier evaluation problem. Write $S$ for the first mask budget and $J$ for the number of permitted equal-budget layers. Let $1\le j\le J$ and $0\le\beta<1$. The earlier \old{Theorem 4, U3524} excludes simultaneous time $O(S^\alpha)$ and space $O(S^\beta)$ if
+\[
+                             \alpha+j\beta<j+1 .
+\]
+We prove the same exclusion under a more local condition. At each scale of a particular time subdivision, charge the number of tape cells whose final symbols differ from their initial symbols. At the finest scale also charge initially nonblank cells that are actually read. A bound on the \emph{sum per group} suffices. There is no global space restriction.
+
+A machine may travel across a previously written region, leave it unvisited for a long time or change many symbols and restore them within one interval. Pages 4 and 5 specify exactly which of those operations incur charges. The unconditional result applies to the original scoring rule at $j=1$ and to shared scoring for larger $j$.
+
+\topic{What the proof does and does not transfer}
+The reduced decoder condition implies the same fixed-evaluator error assertion $\LN$ as before. Neither the learner nor the scoring rule needs additional power. Hence the existing Boolean and multilinear counterexamples to $\LN\Rightarrow\PP\ne\NP$ still apply to that implication. We do not claim an oracle counterexample to each new sufficient hypothesis considered in isolation.
+
+The restricted tradeoff does not imply the required errors at the collapse clock. A large tape by itself is no longer enough to explain the gap. We still need a bound on the cost of representing the appropriate local histories.
+\newpage
+\heading{02 \quad MODEL}{What a checkpoint must remember}
+Use the \old{published model, pages 2 and 3}. An eligible valid $m$-bit description $z=(p,t,r,x)$ has $n=|x|$. The first three fields are length-prefixed. The program answers gate and pin requests in $t^6$ interpreter steps from $1^n$ without seeing $x$. Use $t$-bit names and acyclic AND, OR, NOT, constant and input gates. For the computation circuits below $t=(n+2)^4$. For external $q\ge16$, put
+\[
+ w=\max(\lceil m^{9/10}\rceil,\lceil\log_2 t\rceil),\quad
+ q^{2(r+1)}w\le m,\quad S=2^{wq^r}.
+\]
+Let $b_0=1$, $b_{i+1}=2^{b_i}$, $k=\max\{i:b_i\le q\}$,
+$K=\lfloor\sqrt k\rfloor$, $J=12+\lfloor\sqrt{\log_2 k}\rfloor$.
+
+A signed mask is a bounded fan-in circuit of at most $S$ encoded bits including ports, gates and wiring. Its marks say certain gate values are true or false. A last mask must locally justify every mark by the AND, OR and NOT rules, using marks in itself, inherited marks or true input and constant leaves. In particular a false AND needs only one false child. Higher masks must supply a separate next-level proof of each mark. The target is always marked. All inherited assertions are eventually checked. The union of marks is sound by gate order. Under shared scoring with $r\ge1$, every zero and every one with such a $J$-layer proof is scored. The original positive mode is retained.
+
+\topic{Row convention}
+Use one fixed finite-alphabet, unit-speed multitape machine with a fixed number of heads, one per tape. A row at time $u$ is the configuration before step $u$. It contains state, output, head positions and all cells in the reachable region. A step reads, writes or echoes each scanned symbol, and moves. Halted states latch. Encode each read bit by OR over positions of the AND of the head selector and the cell bit. Each cell update is a multiplexer between the old bit and the written bit, controlled by the same selector. Fixed local gates implement state and movement. This fixes the elementary choices in \old{the earlier row template}. Unused cells have no other effects.
+
+For $I=[l,r']$ the executed steps are $l\le u<r'$. Split into consecutive children with boundaries $l=t_0<\cdots<t_R=r'$. For tape $a$, at each right endpoint choose a retained set $P_{i,a}$ containing
+\[
+                 \{H_a(u):t_i\le u<r'\}.
+\]
+The sets must decrease with $i$. At time zero allow all cells. Each child inherits its starting set from the preceding parent boundary, and its own sets must be subsets of that starting set. Full tapes work, as do the exact suffix ranges, which are intervals by unit speed. Empty tails may keep nothing. The decoder must output the membership bit itself. The sets are not free advice.
+\newpage
+\heading{03 \quad CONDITIONAL PROOF}{One additional cell per challenge}
+Use the same evaluator $F$ and complementary row simulation as \old{Proposition 6}. Take $r=1$, $q=\lfloor\log_2 n\rfloor$, $a_0=\lceil n^{9/10}\rceil$, and
+\[
+ R=2^{\lceil 4Kq(a_0+1)/J\rceil},\qquad T=R^J .
+\]
+Use the generating program as a length-prefixed part of the payload, so the simulated input reconstructs its own header. Then $w\le a_0+1$ eventually and the circuit outputs $1-F(q,z)$. Recursively split into $R$ children for $J$ levels.
+
+\textbf{Theorem 1.} Each internal interval $I$ has its own circuit on child index and cell position. Require state, output and all heads, plus each tape's retention flag and, when retained, its cell symbol. Let $h_I$ be encoded length, $e_I$ the number of addresses wrong on at least one required field, and $d=\lceil\log_2(T+n+2)\rceil$. If simultaneously along an infinite subsequence
+\[
+                        \max_I(h_I+d e_I)=o(S),
+\]
+then $\LN$, hence $\PP\ne\NP$ and $\FP\ne\FNP$ in the search sense.
+
+\textbf{Proof.} Patch erroneous addresses by a dictionary using $O(d e_I)+\poly(n)$ bits by \prior{U3521, page 6}. At an interval entrance assume all cells in the inherited starting set are available at its left boundary, along with state and heads. Also permit one requested endpoint cell on one tape, available at the start. This holds initially by input initialization.
+
+Mark true signed control bits and retained cell bits at all right endpoints. For the requested cell, include its true value even where omitted. Once it first drops out, it is never read or written again inside the interval. One hardwired drop index and one symbol therefore fill the entire omitted suffix, at cost $O(d)$. This information is checked by the descendant proofs. For a child challenge the preceding boundary contains all cells read in that child. It also contains the one challenged cell, by nesting or the carried exception. At a first child the inherited left boundary supplies them.
+
+At the last level compute read gates using the actual head position. To evaluate a gate that needs only the control, use a fixed dummy cell address, since the control fields are always required. At every unscanned cell the false selector alone justifies the false AND. For each retained or carried update the earlier symbol is available. Mark only the local gates needed for these updates and the control. The first transition may use one copy of the decoder that supplied its left boundary, with that decoder's own exception, or initialization. A constant number of copies and $\poly(n)$ extra gates fit $S$. The final NOT is included on its branch. Thus the positive root is covered and a zero is scored automatically. Both give an error. The earlier full criterion implies this one by setting every flag to one. \done
+\newpage
+\heading{04 \quad ORDINARY LOWER BOUND}{Charge changes across time boundaries}
+Fix $q,r\ge1$ with $q\ge16$ and $1\le j\le J$. Use the ordinary diagonal in \old{U3524} with a full reachable tape region. Put $S_0=2^{q^r\lceil n^{9/10}\rceil}$. Then $S_0\le S\le2^{q^r}S_0$ for large $n$. Let $0\le\beta<1$ and $\alpha+j\beta<j+1$. Choose rational $\gamma>\beta$ and rational $\epsilon>0$ with
+\[
+ \gamma+\epsilon<1,\qquad
+ \alpha<1-\epsilon+j(1-\gamma-\epsilon).
+\]
+Round $b=S_0^{1-\epsilon}$ and $H=S_0^{1-\gamma-\epsilon}$ down to powers of two. The template simulates the evaluator on the description reconstructed from a length-framed copy of the wiring program in the payload, then complements the capped output. A halted machine is frozen. Use horizon $T=bH^j$ and a tree of $j$ equal $H$-way splits ending at chunks of $b$ steps. Each start state and head vector costs $O_M(\log(T+n))$ bits.
+
+For each child $C=[l,u]$, let $\Delta_C$ count tape-position pairs whose symbols differ between rows $l$ and $u$, including erasures. At the bottom only, let $A_C$ count tape-position pairs read during the chunk that were nonblank at its start. Count a position once per chunk, regardless of how often it is accessed. Set $A_C=0$ above the bottom.
+
+\boxtext{\textbf{Theorem 2.} Suppose a deterministic evaluator takes $O(S^\alpha)$ time on eligible valid inputs. On its complementary self-input, if for infinitely many lengths
+\[
+              \max_I \sum_{C\text{ child of }I}(\Delta_C+A_C)
+                     =O(H S_0^\beta),
+\]
+then it makes infinitely many scored errors. The assertion concerns the actual padded run. No space restriction or efficient construction of the lists is required.}
+
+\textbf{Why this subsumes the space condition.} A machine using $O(S^\beta)$ work cells has at most that many changed or initially nonblank work positions per chunk. The input tape adds at most $O(n)$ per chunk. For $\beta=0$ absorb this polynomial factor by slightly increasing $\beta$ within the strict inequality, or use the polynomial slack in the proof on page 5. For any $\beta$ the theorem also permits an additional fixed polynomial in $n$ multiplying the displayed bound.
+
+An example separating the charges is a right-moving tape that writes one permanent mark per top-level child and otherwise leaves blanks. It has $H$ nonblank cells at the end. Every group sees at most $H$ edits on this tape and no first reads of old marks. A binary timing counter uses only $O(\log T)$ cells. Taking $\beta=0$ with the polynomial slack shows how even exponential accumulated occupancy can coexist with low charges. This is a trace example, not an evaluator. 
+\newpage
+\heading{05 \quad PROOF OF THEOREM 2}{Reconstructing a row without copying the tape}
+For each interval store state and head vectors at each child boundary. Sort all changed cells by tape, position and then child index. Each record also stores its new symbol. A lookup at a right boundary finds the last edit no later than that boundary or falls back to the interval's incoming row. Recursing upwards uses at most $j$ lists. An initial input bit is hardwired in the mask and verified by the initialization gates. Binary search with explicit multiplexers costs the total record count times $\poly(n)$ bits, since $\log T=O(n)$ eventually. Copies of ancestor lists are paid anew. Here $j$ is fixed.
+
+At nonterminal layers mark complete checkpoint rows as in \old{U3524}. Their value circuits use the sorted lists just described. A child proving a bit at a right endpoint has its starting row among the inherited marks. The last layer must mark the whole final interval, not just those checkpoints.
+
+\topic{Replay from a partial tape}
+For each bottom chunk store its $A_C$ entries with their initial symbols and offsets from starting heads. In the replay circuit, select the list for the requested chunk. To avoid padding every list to the maximum, concatenate all entries with chunk tags and filter by the selected tag in a single sequential scan. Supply this scan with the stored lists as literal bits. Sort entries beforehand by chunk, tape and offset. In time
+\[
+                 O_M\left((b+H+\sum_C(\Delta_C+A_C))\poly(n)\right)
+\]
+one can form the radius-$b$ windows, initialize other cells to blank and replay any prefix. Each symbol read agrees with the true run. Indeed, before its first write the symbol is either supplied or blank, and later writes are replicated by determinism. This proves equality of the control and head trajectories by induction.
+
+\textbf{A necessary correction.} A queried cell never scanned in that prefix could still contain a nonblank symbol. Obtain its true initial value from the boundary lists and track writes to that one address separately. This recovers any individual row gate, including cell updates. Arbitrary read terms use their addressed symbol and head comparison. The whole read OR is the actual scanned bit.
+
+Use the Pippenger--Fischer simulation \cite{pf} with polynomial padding in $n$ for counters and wire addresses. Total encoded length is $O_M((b+H+HS_0^\beta)\poly(n))=o(S)$ per mask. Inherited assertions are verified as on page 3. Thus the complement is scored and the clock exceeds the proposed time. This proves Theorem 2. \done
+
+\textbf{Example at all levels.} A machine can sweep across $T/3$ initially blank cells writing blanks and then return, using a binary counter on another tape. The span is linear, but the charged counts per child are $O(\log T)$ from the counter alone. This distinguishes the resource measures without providing a fast evaluator.
+\newpage
+\heading{06 \quad SHARPER CONSEQUENCE}{What a successful evaluator must do}
+\textbf{Corollary 3.} On the fixed self-inputs of Theorem 2, eventual correctness with the stated time bound forces, for some constant $c$ and every sufficiently large length,
+\[
+              \max_I\sum_{C\text{ child of }I}(\Delta_C+A_C)
+                   \ \ge\ S/ n^c .
+\]
+Indeed, the construction bounds the mask length by a fixed polynomial in $n$ times $b+H$ plus the same polynomial times the maximum group charge, with constants depending on the machine and fixed parameters. The first part is $o(S)$. A sufficiently small second part would again give a scored error.
+
+\textbf{Where the charge can occur.} In the full initialization model, the number of nonblank cells at any boundary is bounded by the initial count plus changes along its path in the tree. In particular with fixed $j$ and group charge $P$, every bottom chunk starts with at most $O(n+jP)$ nonblanks. The head span during a chunk may be much larger than the charged data. This does not establish a lower bound on the number of states of a computation or on the information content of a symbol.
+
+\topic{Can the earlier diagonal be closed?}
+For the actual fixed learner on page 3 the simulation exponent is $4K$ while the equal split has $J$ levels. Thus $\log_S R$ grows like $4K/J$. The elementary approach of recording one head vector per endpoint can already exceed $S$ before a single tape symbol is considered. Even a completely blank tape need not give the required bound on a circuit for the control sequence. No claim that this control sequence is incompressible follows from this accounting.
+
+The new theorem omits irrelevant data and narrows the remaining question to simultaneous local prediction. For example, if a small decoder gives the exact suffix ranges, control and the retained symbols except for $o(S/d)$ bad addresses in every interval at the same lengths, the conditional proof goes through. The maximum over intervals is essential.
+
+\topic{Barrier accounting}
+The implication $\LN\Rightarrow\PNE$ is precisely the one in \old{Theorem 1}. Its \old{Theorem 7, U3526} gives a collapse oracle for its Boolean and multilinear substitutions with the lifted premise true. The new conditional route uses that implication unchanged. Whether the present decoder hypothesis itself holds in either oracle model is separate. No stronger barrier claim is needed for the ordinary derivation.
+\newpage
+\heading{07 \quad SOURCES}{Checks and connections}
+\textbf{Project sources.} The previous \old{shared-evidence manuscript} supplies the learner, scoring rules, gate order and U3524 checkpoint proof. The bit-cost dictionary is from \prior{U3521}. The \href{https://github.com/j15marti/pnp/blob/cba3eb5891f6ae842aaaee9da449b88da07d6daa/research/main/2026-12-10_INDEXED_HISTORY_DIAGONALIZATION.tex}{pnp indexed-history paper} explains why simultaneous easy lengths matter. The \href{https://github.com/j15marti/pvsnp/blob/ad82f9651e8dcf5b4a6d778bb4dda47602e433df/research/three_spine_agents/B1_lsc_conditional_synthesis/2026-12-16_121842Z_self_referential_indexed_read_origin_checkpoints.md}{U3174 read-origin analysis} motivated charging only data that are actually consumed. Its indexed-origin compiler has a different interface. Here a changed endpoint symbol and a bottom chunk's initial nonblank reads are separate charges.
+
+\textbf{Research checks.} The \href{https://www.cs.columbia.edu/~toni/Courses/CS4236/Readings/williams-sqrt-space.pdf}{Williams time-space simulation} explains block-respecting computation graphs. The \href{https://github.com/cslib-community/cslib-frontier/blob/f94cbdcf742ad773666384ac98f30f0ee19763e7/CslibFrontier/Computability/Complexity/HPV/BlockTrajectory.lean}{Cslib Frontier trajectory implementation} and \href{https://github.com/berkeley-abc/abc/blob/521895a99ddf76bd886c1dfb742a41fba0ec3b3b/src/base/abci/abcBalance.c\#L345-L370}{Berkeley ABC traversal} were consulted for comparison. Neither is a formal verification of these results.
+
+\textbf{Reproducibility.} Build with \texttt{tectonic Trace.tex} next to \texttt{Trace.bib}. Run \texttt{python3 check.py}. The checker compares replay with full traces, tests suffix retention and cell carry, checks sorted endpoint reconstruction and deliberately drops an untouched symbol to demonstrate why it must be recovered separately. See \texttt{Ledger.csv} for charges. These are finite checks. Independent mathematical review is pending.
+
+\begingroup
+\renewcommand{\refname}{\sffamily\large\color{teal}Literature}
+\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{Trace}
+\endgroup
+\end{document}

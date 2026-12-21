@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Local tape histories and signed evidence · December 21, 2026
+
+[Paper (PDF)](latex/trace_cuts_2026-12-21/Trace.pdf) · [LaTeX](latex/trace_cuts_2026-12-21/Trace.tex) · [Bibliography](latex/trace_cuts_2026-12-21/Trace.bib) · [Tests](latex/trace_cuts_2026-12-21/check.py) · [Results](latex/trace_cuts_2026-12-21/checks.txt) · [Ledger](latex/trace_cuts_2026-12-21/Ledger.csv)
+
+**Conditional separation. P versus NP remains open.** For the same row template and evaluator as [Shared evidence, Proposition 6](latex/shared_evidence_2026-12-21/Anchors.tex), it suffices to predict checkpoint control, retention flags and symbols on nested sets covering future reads. One additional challenged cell can be preserved after its last use. The prior full-decoder condition implies this condition. Strictness is unknown.
+
+**New unconditional tradeoff.** Theorem 2 extends U3524 beyond machines with a global space bound. Keep $\alpha+j\beta<j+1$ and the specified time subdivision. Charge changed endpoint symbols across child intervals and initially nonblank cells actually read in each bottom chunk. The resulting group bound suffices even when total tape span or occupied space is much larger. Page 5 explains why a replay must retrieve untouched cells separately. Corollary 3 gives a necessary group charge on the designated inputs.
+
+The required simultaneous decoder bound remains unproved. The Boolean and algebraic tests apply to the inherited learner implication. A separate oracle classification of the new decoder condition is open. Independent review pending.
+
 ## Shared evidence for circuit evaluation · December 21, 2026
 
 [Paper (PDF)](latex/shared_evidence_2026-12-21/Anchors.pdf) · [LaTeX](latex/shared_evidence_2026-12-21/Anchors.tex) · [Bibliography](latex/shared_evidence_2026-12-21/Anchors.bib) · [Finite tests](latex/shared_evidence_2026-12-21/check.py) · [Results](latex/shared_evidence_2026-12-21/checks.txt) · [Research ledger](latex/shared_evidence_2026-12-21/Ledger.csv)
