@@ -1,0 +1,108 @@
+% Compile with XeLaTeX or Tectonic. Latin Modern OpenType fonts and standard AMS packages.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[top=0.96in,bottom=0.98in,left=0.95in,right=0.95in,headheight=15pt,headsep=21pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{warm}{HTML}{984821}
+\definecolor{mute}{HTML}{455F72}
+\definecolor{tint}{HTML}{ECF5F3}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={One template for all clocks},pdfauthor={Research note}}
+\font\prose="[lmroman10-regular.otf]" at 11pt
+\font\strong="[lmroman10-bold.otf]" at 10.8pt
+\font\labelstyle="[lmsans10-bold.otf]" at 9pt
+\font\smallbody="[lmsans10-regular.otf]" at 9.8pt
+\font\sectionstyle="[lmsans10-bold.otf]" at 14pt
+\font\displaystylefont="[lmsans10-bold.otf]" at 23pt
+\font\substyle="[lmsans10-regular.otf]" at 12pt
+\font\refstyle="[lmsans10-regular.otf]" at 9.3pt
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\CC}{\mathrm{CC}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\key}[1]{{\strong #1}}
+\newcommand{\hd}[2]{\par\noindent{\labelstyle\color{accent}#1}\par\vspace{1pt}{\displaystylefont\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{6pt}{\sectionstyle\color{ink}#1\par}\vspace{1pt}}
+\newcommand{\callout}[2]{\par\vspace{3pt}\noindent\begingroup\setlength{\fboxsep}{11pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\prose\baselineskip=14.4pt{\labelstyle\color{accent}#1}\par\vspace{3pt}#2}}\endgroup\par\vspace{2pt}}
+\newcommand{\status}[1]{{\color{warm}\labelstyle #1}}
+\newcommand{\cit}[1]{\,{\color{accent}\smallbody [#1]}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labelstyle\color{mute}COMPUTATIONAL COMPLEXITY\quad /\quad FORBIDDEN RECORDS}
+\fancyhead[R]{\labelstyle\color{accent}21 DEC 2026}
+\fancyfoot[L]{\labelstyle\color{mute}P VERSUS NP\quad /\quad RESEARCH NOTE}
+\fancyfoot[R]{\labelstyle\color{mute}\thepage\quad /\quad 3}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}\prose\color{ink}\baselineskip=14.7pt
+\newcommand{\PP}{\mathsf P}
+\hd{01\quad /\quad CONDITIONAL SEPARATION}{One template for all clocks}
+{\substyle Forbidden partial assignments after learning the search algorithm}\par
+\key{Status.} The certificate coverage premise on page 3 is open. This note narrows the premise of \href{https://github.com/j15marti/pvsnp/blob/593baa2598d56b1ad796599aee47d0b42d5dbb76/latex/one_forbidden_record.tex}{One forbidden partial assignment} [1]. It does not resolve \(\PP\) versus \(\NP\).
+
+\sub{Model}
+Fix a conventional deterministic universal bit machine with polynomial simulation overhead, an absorbing halt and polynomial-time literal specialization. Write \(C_{e,c,n}(x)\) for the output cell of program \(e\) on \(x\in\bits^n\) at time \(T=2^{cn}\), for positive integers \(c,n\). The object being certified is the actual clocked computation, for example its locally indexed unrolled tableau.
+
+A record assigns one bit to each address in a nonempty explicit list of distinct \(n\)-bit addresses. Fix one total uniform predicate \(V(e,1^c,1^n,r,p)\) in a fixed level of \(\PH\), rejecting malformed inputs. Soundness means that acceptance certifies at least one disagreement between record \(r\) and the actual table. Charge every bit of a self-delimiting encoding of the record and evidence \(p\), including addresses, framing, proofs and any decoder descriptions. Let \(K_V(e,c,n)\) be the least accepted charge, or infinity if none exists. The pooled checker in [1] is one possible choice.
+
+\callout{THEOREM \quad /\quad UNIFORM EXCLUSION UNDER EQUALITY}{From the fixed description of \(V\) and the machine conventions alone, construct a template with specializations \(e_c\) obtained by inserting unary \(c\) and the self-reference. If \(\PP=\NP\), there are \(\delta>0\) and \(n_0\) such that for every \(n\ge n_0\) and every \(c\ge1\),
+\[
+ C_{e_c,c,n}\equiv0,\qquad K_V(e_c,c,n)>2^{\lfloor\delta cn\rfloor}.
+\]
+The template contains no assumed correct solver or advice. Both constants may depend on the predicate and conventions.}
+
+\sub{Change from the previous argument}
+Previously the diagonal program included a hypothetical search algorithm. A clock exponent was then chosen large enough to pay for it. Here a finite computation selects a candidate afresh at length \(n\). Its announced running time determines the record budget. Under equality the selection eventually becomes correct at all lengths, simultaneously for every clock. The template is fixed before the assumption, while its copies still have different literal parameters.
+\newpage
+\hd{02\quad /\quad PROOF}{Finite testing and the diagonal}
+\sub{1. Define a total function independently of the template}
+On \(y=(e,1^c,1^n,1^B)\), let \(F(y)\) return the lexicographically first accepted pair in a canonical length-\(B\) padded encoding, or a separate failure symbol. Return failure on invalid inputs. Exhaustive search using the fixed predicate computes this function unconditionally. It never needs a correct solver as an extra input.
+
+Under \(\PP=\NP\), testing whether an accepted encoding extends a given prefix is in \(\PP\). It is one fixed polynomial-hierarchy problem, including the existential suffix. Test existence, then recover the bits greedily in at most \(B+1\) calls. This pays for all strings, copies and oracle simulations. Thus \(F\) has a deterministic polynomial-time implementation under equality.
+
+\sub{2. Find an eventual implementation}
+Effectively enumerate machines \(A_i\), each stopped after \((|y|+2)^{d_i}\) steps for its declared positive integer \(d_i\). Treat timeouts as failures. This includes every polynomial-time function with a suitable clock. A single fixed process dovetails the comparisons \(A_i(y)\ne F(y)\) over every pair \((i,y)\), recording refuted indices. At length \(n\) simulate only its first \(n\) elementary steps from scratch. Choose the least unrefuted index among the first \(n\), using a dummy if necessary. Use a length-ordered enumeration with unary degrees.
+
+If equality holds, let \(i_*\) be the first everywhere-correct index. Each smaller index is refuted at some finite step and \(i_*\) never is. Hence the choice stabilizes to \(i_*\). No bound on the last refutation time is needed. The charged simulation is polynomial in \(n\), even though an individual comparison might take far longer. This is identification by enumeration [2], with a time cutoff as in the finite filtering idea of U1612 [3].
+
+\sub{3. Specialize and run}
+Use the standard text specializer \(s(t,z)\) that supplies literal \(z\) to template \(t\). The template on literal \((j,1^c)\) reconstructs \(e'=s(j,(j,1^c))\). Set \(e_c=s(t,(t,1^c))\) for its own code \(t\). Thus \(e'=e_c\) exactly. Select \(i\) as above and set
+\[
+ b=\lfloor cn/(8a d_i)\rfloor,\qquad B=2^b .
+\]
+Here \(a\) is a fixed simulation overhead exponent specified on page 3. Run the clocked candidate on \((e',1^c,1^n,1^B)\), independently of the bits of \(x\). If the returned encoding parses and contains address \(x\), output its bit. Otherwise output zero. Halt. No call to the full unbounded comparison process is made.
+\newpage
+\hd{03\quad /\quad CLOCK AND COVERAGE}{The remaining hypothesis}
+\sub{4. Charge the universal simulation}
+Choose a fixed integer \(a\ge1\) large enough that the template and interpreter, for each fixed selected index \(i\), take at most
+\[
+ K_i(n+c+B+2)^{a d_i}
+\]
+steps. This uses polynomial literal expansion, the bounded simulation of the comparison process, unary budget generation, ordinary universal simulation of the clocked candidate and linear or polynomial parsing. The simulation exponents are fixed by the chosen machines. The integer \(a\) is a literal data constant, so increasing it does not change those degrees. Constants depending on the fixed index and template are absorbed in \(K_i\).
+
+After stabilization write \(D=a d_{i_*}\). Uniformly for \(c\ge1\), \(n+c+2\le 4cn\) for large \(n\), so
+\[
+ \log_2 K_{i_*}+D\log_2(n+c+B+2)
+ \le \log_2 K_{i_*}+D+D\log_2(4cn)+cn/8<cn.
+\]
+All executions finish in time. A successful search would cause every addressed computation to reproduce the very same record and agree with its assigned bit. This contradicts soundness. Therefore the search fails and every output is zero. Correctness of the chosen implementation gives the claimed exclusion with \(\delta=1/(8D)\).
+
+\sub{5. A sufficient premise}
+\key{Open coverage hypothesis.} For this particular template, if the tables are zero for every sufficiently large \(n\) uniformly over \(c\ge1\), then there are pairs \((c_j,n_j)\) with \(n_j\to\infty\) and
+\[
+ \frac{\log_2(1+K_V(e_{c_j},c_j,n_j))}{c_jn_j}\longrightarrow 0.
+\]
+\key{Conditional conclusion.} This implies \(\PP\ne\NP\) by the theorem. The earlier premise implies this one by taking \(c_j=j\) and choosing successively larger lengths with charge at most \(2^{n_j}\). Even a single fixed clock with infinitely frequent subexponential charge suffices. No strict logical separation of hypotheses is claimed.
+
+\sub{Why the last step remains open}
+To certify zero one must authenticate the actual computation. Replacing its output by a constant is insufficient. The proof lifts to a common oracle with the corresponding collapse. For a PSPACE-complete oracle, its multilinear extension over a fixed finite field is evaluable in polynomial space by enumeration [4]. The same selection works with oracle comparisons and a fixed quantified checker using that extension. Thus proving coverage needs an ordinary computation argument that escapes these simulations.
+
+{\refstyle\baselineskip=11pt\parskip=1.4pt
+[1] \href{https://github.com/j15marti/pvsnp/blob/593baa2598d56b1ad796599aee47d0b42d5dbb76/latex/one_forbidden_record.tex}{One forbidden partial assignment}, predecessor proof and certificate model.\par
+[2] E. M. Gold (1967), \href{https://doi.org/10.1016/S0019-9958(67)91165-5}{Language Identification in the Limit}.\par
+[3] \href{https://github.com/j15marti/pvsnp/blob/main/unconditional.txt}{Project registry U1612}, counterexample-filtered selector specialization.\par
+[4] S. Aaronson and A. Wigderson (2009), \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization}, Theorem 5.1.\par}
+\end{document}
