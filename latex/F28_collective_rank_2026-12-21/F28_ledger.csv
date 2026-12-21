@@ -1,0 +1,14 @@
+id,operation,provenance,charge,status
+01,partition and weights,F26 U3484 and F28 Theorem 1,O(n^3) placements,proved
+02,parity face and pivots,F27 U3489 and F28 Theorem 1,3(2t-1)m^2+(2t-1)^3 bypasses in one experiment,proved
+03,long versus short,F28 Theorem 1,alternative chains only and no addition of overlapping losses,proved
+04,control against width B,F27 section 3 and F28 Proposition 2,q products versus rank of column family,proved for control only
+05,quadratic sample,F27 U3490 and F28 Theorem 3,1+d+choose(d 2) rows and exponential discovery possible,proved for exact exports
+06,scalar polar elimination,Mirwald and Schnorr 1992 and F28 section 3,one product per alternating pair,proved
+07,group merging,F28 Lemma 4,one allocation per group and rederive later uses before earlier edits,proved
+08,deficit transfer,F28 Theorem 5,short pivots plus half of post-pivot factor deficit,conditional on R
+09,finite target checks,F28_check.py,35 children times two extremes at each of two sides and 76 singleton tests total,verified
+10,polar and width checks,F28_check.py,1024 alternating matrices and 32-column control,verified
+11,affine rank context,j15marti/pnp experiments/arc/lspv2_577_live_rank_cegar.py,scope review only,no theorem imported
+12,quadratic hybrid context,j15marti/pvsnp research/three_spine_agents/C4_cas_diagonal_magnification/2026-12-16_065500Z_self_referential_quadratic_rank_hybrid_frontier.md,scope review only,no theorem imported
+13,logic synthesis context,lsils/mockturtle docs/algorithms/cut_rewriting.rst and berkeley-abc/abc src/opt/res/res.h,implementation context,no code imported

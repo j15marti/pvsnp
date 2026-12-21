@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathcal P}
+\title{F28. Long restrictions and simultaneous quadratic replacement in three-dimensional matching}
+\author{Unconditional bounds and a conditional separation criterion}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On tripartite matching with complete pair projections, a single reduction from side $m+3t$ to $m$ forces $3(2t-1)m^2+(2t-1)^3$ AND eliminations. We give a control showing why every fixed replacement width can miss arbitrarily large savings. For an unbounded layer we instead account for all linear uses of its outputs together. A measurable factor-rank deficit then gives a conditional separation. Its required growth remains open. The results do not resolve either oracle barrier.
+\end{abstract}
+\section{Simultaneous loss over a longer interval}
+Let $\PP_n$ consist of side-$n$ Boolean tensors where every cross-part pair extends to a present triple. The answer is one if $n$ disjoint triples cover the three parts. Write $S(n)$ for the minimum binary AND count with affine operations over $\F$, constants and fan-out free. All inputs are resident. Each slot multiplies two affine forms in raw bits and earlier slots. A final affine form gives the answer or its complement. Correctness is required only on $\PP_n$. We build on project U3484 and U3489--U3490 \cite{f26,f27}.
+
+\begin{theorem}[Long restriction]
+For $m\ge2$, $t\ge1$ and $p=2t-1$,
+\[
+ S(m+3t)\ \ge\ S(m)+K(m,t),\qquad K(m,t)=3pm^2+p^3 .
+\]
+\end{theorem}
+\begin{proof}
+In each part retain $m$ old vertices of weight zero. Introduce one vertex of weight $4$, $2t-2$ of weight $1$, and $t+1$ of weight $-2$. Call all vertices of strictly positive weight positive. Their number per part is $p$. Free the cells with one positive and two old vertices, and those with three positives. These are $K(m,t)$ independent bits.
+
+On the target place a promised child on the old cube. Outside the old cube and free cells include exactly the triples of nonnegative total weight. Old pairs extend in the child. A pair of positives uses an old vertex. A positive and an old vertex use another positive. For a pair containing a negative vertex, use the weight-four vertex in the remaining part. None of these completions depends on the free bits.
+
+The total vertex weight is zero. Any matching must consist of zero-weight edges, which have types $(0,0,0)$, $(4,-2,-2)$ and $(1,1,-2)$ up to permutations. The new vertices can be covered separately. First match each weight-four vertex with one negative vertex in each other part, using two negatives per part in total. For each part use its remaining $t-1$ negatives with one weight-one vertex from each of the two other parts. This exhausts exactly $2(t-1)$ weight-one vertices per part. Thus on the target the answer equals the child answer independently of the free bits.
+
+On the test include all triples having an even number of positives and no other fixed triples. Every pair extends. With all free bits zero, the odd total $3p$ rules out a perfect matching. With any one free triple of three positives available, take it. Between each pair of parts use $t-1$ edges with two positives, taking a nonpositive in the third part. With a free triple of one positive in part $X$ available, take it instead. Pair positives $t-1$ times between $X,Y$, $t-1$ times between $X,Z$ and $t$ times between $Y,Z$. The other orientations follow by permuting parts. These assignments use every remaining positive. Each part supplies at most $t$ nonpositive fillers from at least $m+t$ remaining. Complete arbitrarily on nonpositives. The test therefore computes OR.
+
+For clarity, the pivot argument of U3489 keeps the nonfree inputs symbolic. Choose the earliest slot reading a remaining free bit, solve one of its affine factors for that bit by setting the factor to a constant, and substitute globally. Earlier slots do not read any remaining free bits. The chosen slot becomes zero or its other factor. On the test the two choices partition the remaining cube into halves, one with odd output weight. Retain that half. Odd weight excludes affine dependence in dimension at least two. At dimension one, dependence on the test and independence on every fixed target exclude a common raw affine readout coefficient without a slot using the bit. Thus every pivot exists. The target accepts all choices of the freed inputs as legal substitutions. Specializing to the target after the pivots leaves the child and adds no ANDs.
+\end{proof}
+For $t=2$ the advantage over two successive short bounds is $3m^2-18m-2$. At $m=8$ the counts are $603$ and $557$. At $m=2$ the short route wins, $89$ against $63$. These are alternative bounds. For fixed $t$ the leading coefficient relative to $tm^2$ is $6-3/t$. Even optimizing over chains of such jumps cannot alone prove superpolynomial growth. Each $K$ counts distinct exterior cells and is at most $(m+3t)^3-m^3$, which telescopes. For accounting one can set $L_0=3$ and
+\[
+ n_j=2+3j,\qquad L_j=\max_{0\le i<j}\{L_i+K(n_i,j-i)\}.
+\]
+Then $S(n_j)\ge L_j$ by induction, using the exact side-two value in F26.
+
+\section{Why increasing any fixed patch width can fail}
+Consider the F27 rule that a selected set of $b$ slots can be replaced by fewer than $b$ products using raw inputs and earlier signals. The entire downstream circuit is evaluated with the replaced values. The following control concerns that rule, with fixed F26 padding and arbitrary relabellings. It does not concern adaptive pivots.
+\begin{proposition}
+For each fixed $B\ge2$ and arbitrarily large $q$, a $q$-slot circuit on the promised tensor domain resists all such replacements of width at most $B$ both before and after every fixed one-step F26 padding. Its function has cost $O(B\log q)$.
+\end{proposition}
+\begin{proof}
+Choose $q$ vectors $a_i\in\F^r$ such that any at most $B$ are independent. Greedily avoid sums of at most $B-1$ previous vectors, including the empty sum. Taking $2^r>\sum_{h=0}^{B-1}\binom qh$ suffices. Form
+\[
+             F(X,Y)=\bigoplus_{i=1}^q X_i(a_i\cdot Y).
+\]
+Use a separate group of ten diagonal cells for each coordinate of $X,Y$, taking its parity. Choose side at least $10(q+r)$. Deleting three labels per axis hits at most nine diagonal cells. Set all but one surviving child cell per group to one, leaving the chosen cells free. The child remains promised since at most one cell per pair varies. The group parities are independent coordinates up to constants, even with fixed exterior values.
+
+For any selected set of $b\le B$ slots fix $X$ outside it to zero. All unselected products vanish, including those supplied to a patch. By independence we can restrict $Y$ linearly so the selected $a_i\cdot Y$ are $b$ independent bits. The output is now inner product on $b$ pairs. Any circuit with $h$ products is affine on some affine subspace of codimension at most $h$, by fixing one nonconstant affine factor per gate after previous restrictions. The polar form of inner product is nondegenerate on $2b$ dimensions. A subspace of directions on which it vanishes has dimension at most $b$ since it lies in its orthogonal complement. Thus $h\ge b$. Conversely grouping by the $r$ coordinates of $Y$ computes $F$ in at most $r$ products.
+\end{proof}
+In fact the first saving width here is the size of a smallest dependent set when one exists. A dependence lets the sum on that set use fewer products by a basis change, delivering the sum to one slot and zeros to the others. All slots feed just the XOR. This disproves a general inference from bounded local optimality to global efficiency. It does not supply a matching decider.
+
+\section{An exact calculation for a layer of arbitrary width}
+Split a topologically ordered circuit into layers so each product reads only earlier layers and raw bits. For one layer of $b$ products let $v$ list the $d$ earlier signals, including raw bits. Let $W(v)$ denote the vector of its $b$ products. Collect the coefficients of this layer in every later factor and in the final readout as the rows of a matrix $A$. Preserving $AW$ preserves every later use, even if the paths reconverge. We require equality on the set $T$ of reachable prefix tuples from promised inputs.
+
+Let $Q$ be the space of quadratic-or-lower functions on $T$ modulo affine functions on $T$. Write $U\subseteq Q$ for the span of the classes of entries of $AW$. Let $\mathcal D$ be the classes of products of two affine forms on $v$.
+\begin{theorem}[Shared layer cost]
+The exact minimum cost of preserving these uses with a single new layer of products on $v$ and free affine rewiring is
+\[
+ \rho=\min\{h: U\subseteq\operatorname{span}(d_1,\ldots,d_h),\
+ d_i\in\mathcal D\}.
+\]
+One common sample of at most $1+d+\binom d2$ promised inputs suffices to determine the entire quotient, regardless of $b$ or the number of uses.
+\end{theorem}
+\begin{proof}
+Any permitted implementation supplies the spanning classes. Conversely choose representatives, compute the $h$ products once, and use the affine remainders separately at each later occurrence. Take a row basis of the evaluations of $1,v_i,v_iv_j$ for $i<j$. A polynomial through degree two vanishes on that basis exactly when it vanishes on all of $T$. This determines all relations including affine offsets.
+\end{proof}
+The bound exploits exact preservation of the exported values. F27 Theorem 2 instead allowed changes hidden by downstream logic. Neither criterion here asserts that every successful rewrite preserves all exports.
+
+For one scalar export, $\rho$ is half the minimum polar rank over quadratic representatives agreeing on $T$ up to an affine term. Indeed a product has alternating polar rank at most two. Conversely an alternating matrix of rank $2h$ splits into $h$ standard pairs by successively choosing a pair with nonzero pairing and passing to its orthogonal complement. The corresponding products have the same polar form, leaving an affine difference \cite{quad}. With multiple exports their separate minima cannot simply be added as a lower bound.
+
+\begin{lemma}[A rank deficit that can be charged]
+Group the slots of a layer by identical columns of $A$. For a group $G$ of $g$ slots let $r_G$ be the rank of its $2g$ affine factors modulo constants as functions on $T$. The total saving available in the layer is at least
+\[
+     \sum_G\left(g-\lfloor r_G/2\rfloor\right).
+\]
+A zero column group may be removed completely.
+\end{lemma}
+\begin{proof}
+Only the XOR of a group's slots is used. Choose $r_G$ of the factors as a basis modulo constants. Their group's XOR is a quadratic in those basis values, and its alternating polar rank is at most $2\lfloor r_G/2\rfloor$. Compute that XOR with at most $\lfloor r_G/2\rfloor$ products and distribute it to every occurrence. Charging groups separately gives a valid construction even if further sharing is possible.
+\end{proof}
+For multiple layers process from the last to the first, rebuilding the use matrix after each edit. Earlier layers are then unchanged when their signals serve as inputs. Every new slot is counted once. In a minimum parent every such nonzero group must have full factor rank $2g$, or the lemma would save a slot. The point of the next test is to measure losses after the pivots, not in the original minimum.
+
+\section{A conditional separation using only factor deficits}
+To avoid charging the short pivots twice, define $P_0=3$ and $P_j=P_{j-1}+K(n_{j-1},1)$. Put $E_j=S(n_j)-P_j+1\ge1$. This baseline uses only short steps, not the optimized $L_j$.
+
+At scale $j$ take any minimum parent and perform the short pivots from Theorem 1, recording exactly $K(n_{j-1},1)$ bypasses. Keep even unused remaining slots for the ledger. Choose a layering and run the reverse pass of the lemma. Let $D$ be the sum of $2g-r_G$ over the groups encountered. Let $D_j$ be the maximum of $D$ over minimum parents and these choices. This is finite. One may restrict the pass to the lemma's constructions using basis factors, alternating elimination and affine rewiring, keeping the new products in the processed layer. No unrestricted minimization of the child is part of the pass.
+\begin{theorem}[Conditional separation]
+If
+\[
+ \limsup_{J\to\infty}\frac{1}{\log(J+1)}
+ \sum_{j=1}^J\frac{D_j}{E_j}=\infty ,
+ \tag{R}
+\]
+then $\mathsf{NP}\not\subseteq\mathsf{P/poly}$ and $\mathsf P\ne\mathsf{NP}$.
+\end{theorem}
+\begin{proof}
+For the maximizing experiment the constructed child uses at most $S(n_j)-K(n_{j-1},1)-D_j/2$ slots. Thus $E_j-E_{j-1}\ge D_j/2$, and
+\[
+ \log E_J\ \ge\ \sum_{j=1}^J (E_j-E_{j-1})/E_j
+ \ \ge\ \tfrac12\sum_{j=1}^J D_j/E_j .
+\]
+Here $E_0=1$ and $\log x\ge 1-1/x$ for $x\ge1$. Under (R) size exceeds every polynomial along a subsequence since the input length is $n_J^3$. Ordinary 3DM is in NP and any ordinary polynomial-size decider also works on the promise. A fixed bounded fan-in Boolean basis translates into this model with constant AND overhead. Polynomial time implies polynomial circuit size.
+\end{proof}
+
+\paragraph{What remains open.}
+Condition (R) is an unproved sufficient hypothesis on minimum circuits. It is not asserted to follow from F27's hypothesis. A sufficient local target is $D_j/E_j\ge c\log\log(j+3)/j$ eventually for any constant $c>0$. Under polynomial size, every choice of minimum parents and passes instead obeys a cumulative $O(\log J)$ budget. Groups may have distinct use columns and independent factors, so neither a large number of pivots nor a large layer alone proves (R). In particular a singleton group with two independent factors contributes zero. Access to a sample does not force rank loss.
+
+\paragraph{Controls and barriers.}
+Bipartite matching with ordinary isolated-edge padding has polynomial-size circuits by augmenting paths. Any valid net savings there obey the corresponding logarithmic budget with baseline one. On both faces of Theorem 1 each of the three individual bipartite answers is constant. An arbitrary oracle gate can read all free bits before the first ordinary product. A single 3DM query therefore defeats the gate argument, including when a low-degree extension is available on Boolean queries. The failure of that generalization does not establish a nonrelativizing or nonalgebrizing proof of (R) \cite{aw}.
+
+\paragraph{Costs and reproduction.}
+Index a rewrite by scale, parent, restriction, pivot, layer, original slot IDs, group, replacement IDs and all updated uses. A dense $s$-slot circuit on $N$ bits uses $O((s+N+1)^2)$ bits and elementary evaluation operations. With $M=1+d+\binom d2$, a streaming basis costs $O(M^2)$ bit operations per input row after evaluation and feature construction, with $O(M^2+MN)$ bits for basis and witnesses. Enumeration may take $2^N$ input trials. Searching $\rho$ may enumerate lists of $h$ products with at most $2^{2h(d+1)}$ coefficient choices. The rank bound bypasses this search. Minimum-parent selection, pivot search, and maximizing the experiments are analysis costs. No efficiency or solver-time charge is inferred from their expense.
+
+Run \texttt{python3 F28\_check.py} with assertions enabled. For all 35 promised children at side two the program tests both extreme assignments on each target and tests zero and every singleton on each test at sides five and eight. Monotonicity covers the intervening masks. It also checks the 32 columns $(1,i)$, $0\le i<32$, with five binary digits for $i$. Any three are independent, the first four sum to zero and total rank is six. The control therefore costs six versus 32 and first saves at width four. Breadth-first search checks the scalar polar rule on all 1,024 alternating five-dimensional matrices. See \texttt{F28\_ledger.csv} for provenance.
+
+\begin{thebibliography}{9}
+\bibitem{f26} Project U3484. \href{https://github.com/j15marti/pvsnp/blob/0b020f587c18de0d9f16438b932b789eec104c93/latex/F26_projection_complete_2026-12-21/F26.tex}{F26, Sections 1--2}.
+\bibitem{f27} Project U3489 and U3490. \href{https://github.com/j15marti/pvsnp/blob/ad8b0d82344584415624e8a853d190e7157ef169/latex/F27_collective_replacement_2026-12-21/F27.tex}{F27, Theorems 1 and 2}.
+\bibitem{quad} R. Mirwald and C. P. Schnorr. \href{https://doi.org/10.1016/0304-3975(92)90235-8}{The multiplicative complexity of quadratic Boolean forms}. Theoretical Computer Science 102 (1992), 307--328.
+\bibitem{aw} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}.
+\end{thebibliography}
+\end{document}

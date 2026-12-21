@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## F28 · Long restrictions and simultaneous quadratic replacement in 3DM · December 21, 2026
+
+[Five-page paper](latex/F28_collective_rank_2026-12-21/F28.pdf) · [LaTeX](latex/F28_collective_rank_2026-12-21/F28.tex) · [Finite checks](latex/F28_collective_rank_2026-12-21/F28_check.py) · [Cost ledger](latex/F28_collective_rank_2026-12-21/F28_ledger.csv)
+
+**P versus NP remains open.** A direct side-14 to side-8 restriction forces 603 AND eliminations, compared with 557 guaranteed by two short steps. A control defeats every fixed replacement width. The paper gives a test for an entire layer and proves a conditional separation under rank-growth condition R. The required growth and both barrier questions remain open.
+
 ## Crossing cuts and a common hard restriction · E54–E59 · December 21, 2026
 
 [Four-page paper (PDF)](latex/crossing_cuts_2026-12-21/Core.pdf) · [LaTeX](latex/crossing_cuts_2026-12-21/Core.tex) · [Checks](latex/crossing_cuts_2026-12-21/check.py) · [Provenance](latex/crossing_cuts_2026-12-21/ledger.csv)
