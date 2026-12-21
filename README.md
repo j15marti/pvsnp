@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from approximate circuit size · December 21, 2026
+
+[Read the proof (PDF)](latex/conditional_history.pdf) · [LaTeX source](latex/conditional_history.tex)
+
+**P versus NP remains open.** The note proves that if P = NP, one fixed binary encoding of a universal computation history requires exponentially many AND gates for 63/64 agreement at every sufficiently large parameter. Conversely, subexponential AND counts for that accuracy along an unbounded subsequence would imply P ≠ NP. **The approximation hypothesis (H) is unproved.** The note includes the local verification budget, diagonal clock, error correction and nonuniform reconstruction costs.
+
 ### Monotone P versus NP separation and compulsory elimination growth, December 17, 2026 (Pacific Time)
 
 [LaTeX proof](latex/monotone_p_vs_np_2026-12-17.tex) · [proof commit](https://github.com/j15marti/pvsnp/commit/2578c3f6382dbc5031bae8f8c74acdc4174f5d73).

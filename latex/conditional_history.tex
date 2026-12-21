@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\MC}{\mathrm{MC}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\EE}{\mathrm{E}}
+\title{A conditional separation from approximation of one encoded computation history}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} The implication below is proved. Its circuit approximation
+hypothesis is open. This note does not resolve P versus NP, establish a new
+barrier bypass, or claim priority. The argument combines a local computation
+check, diagonalization, and standard error correction.
+
+\section{Statement}
+Use acyclic binary AND circuits with arbitrary affine operations over
+$\mathbb F_2$ and unrestricted sharing. Count only AND gates. For a Boolean
+function $f$ let $\MC_\epsilon(f)$ be the least count of any circuit disagreeing
+with $f$ on at most an $\epsilon$ fraction of the uniform inputs.
+Write $\EE=\bigcup_{c>0}\mathrm{DTIME}(2^{cn})$.
+
+We define below a fixed sequence $A_n$ of Boolean functions of
+$L_n=\Theta(n)$ bits, independently of any satisfiability solver.
+The hypothesis is
+\[
+ \tag{H}
+ \liminf_{n\to\infty}\frac{\log_2(2+\MC_{1/64}(A_n))}{n}=0 .
+\]
+Thus along an unbounded subsequence there are nonuniform circuits with
+$2^{o(n)}$ AND gates and agreement at least $63/64$. No algorithm to find
+the circuits is assumed.
+
+\begin{theorem}
+If (H) holds, then $\PP\ne\NP$. In fact if $\PP=\NP$, some $\eta>0$
+satisfies $\MC_{1/64}(A_n)>2^{\eta n}$ for every sufficiently large $n$.
+\end{theorem}
+
+This implication is a hardness consequence of a hypothetical collapse.
+The hypothesis asserts easiness of a specific exponential-time computation.
+Its plausibility does not follow from membership in $\EE$.
+
+\section{One universal history}
+Fix a standard deterministic machine encoding with a self-delimiting program
+prefix and arbitrary padding. A universal simulator on $x$ of length $n$
+simulates the encoded machine on the \emph{whole string} $x$ for $2^n$
+simulated steps. It outputs the machine's answer if it halts in time and
+zero on invalid code or timeout. Denote the bit by $U(x)$. The clock counts
+simulated steps. A fixed single-tape implementation with polynomial simulation
+overhead runs in $2^{O(n)}$ actual steps. It writes its answer at a fixed
+origin and then idles. Fix any such implementation once and for all.
+The conclusion holds for every such choice.
+
+Take a fixed integer $c$ large enough for a horizon $T=2^{cn}$ for all
+$n\ge2$. Use a tape interval from $-2T$ to $2T$ with blank exterior.
+The initial word occupies cells starting at the origin. A cell records its
+symbol and, when present, the head state. The next cell record is a fixed
+function of the three previous neighboring records. Complete this rule
+arbitrarily on malformed neighborhoods.
+Let $V_n(x,t,p,j)$ return bit $j$ of the record at time $t$ and position
+$p$. Use $n,cn+1,cn+3$ and a fixed number of bits respectively, with
+position offset $2T$. Use zero on invalid addresses. The address width is
+$m=m(n)=\Theta(n)$. Direct simulation evaluates a bit in $2^{O(n)}$ time.
+
+\begin{lemma}
+If $\PP=\NP$, there is $\delta>0$ such that $\MC_0(V_n)>2^{\delta n}$
+for every sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+Define the single language $Q(x,1^s)$ by asking whether a circuit with at
+most $s$ AND gates computes \emph{all} of $V_{|x|}$ and outputs zero at the
+designated final answer address for $x$. Use an existential circuit description
+followed by a universal address. Check every initial bit, malformed address
+convention and local transition, evaluating the same circuit at each required
+neighbor bit. Check the final answer bit as well. Induction on time gives
+uniqueness, even for a proposed circuit with arbitrary internal sharing.
+Hence
+\[
+ Q(x,1^s)=1\quad\Longleftrightarrow\quad
+ \MC_0(V_n)\le s\ \text{ and }\ U(x)=0 .
+\]
+Each operand is an affine combination of inputs and earlier gates. A
+description costs $O((s+1)(m+s+1))$ bits, including the output. Verification
+per address costs a fixed polynomial in $n+s$. There is no free random
+access to a truth table. Consequently $Q\in\Sigma_2^{\PP}$.
+
+Under $\PP=\NP$ this fixed language has a deterministic decider $B$ taking
+$O((n+s)^b)$ time for some fixed $b\ge1$. Choose a rational $\alpha>0$
+with $\alpha b<1$. Define a fixed machine $M$ that on input $x$ writes
+$s_n=2^{\lfloor\alpha n\rfloor}$ unary symbols and returns $B(x,1^{s_n})$.
+Including cap construction, it halts in fewer than $2^n$ steps for large $n$.
+There is no recursive call to $M$ in the local check. The simulator, rule
+and language $Q$ were fixed before $M$ was chosen.
+
+For every sufficiently large $n$ take $x_n$ to be the padded code of $M$.
+Then $U(x_n)=B(x_n,1^{s_n})$. If $\MC_0(V_n)\le s_n$,
+correctness of $B$ gives $U(x_n)=1-U(x_n)$, a contradiction.
+Take any $0<\delta<\alpha$.
+\end{proof}
+
+\section{A robust binary encoding}
+Let $b'=\lceil\log_2 m\rceil$, $h=2^{b'}$, $q=h^3$ and
+$\ell=\lceil m/b'\rceil$. Represent $\mathbb F_q$ in a polynomial basis,
+using the first monic irreducible polynomial of degree $3b'$ in a fixed
+lexicographic order. Exhaustive search and trial division cost polynomial
+time in $m$ since $q$ is polynomial in $m$. Use the first $h$ elements
+as a grid $S$. Interpret $\ell$ blocks of $b'$ bits as a grid address,
+padding the truth table by zeros at addresses beyond the original $2^m$
+entries. Interpolate this table over $S^\ell$ by the unique polynomial $P$
+of individual degree less than $h$. Its total degree is at most
+$D=\ell(h-1)$, which is less than $q/4$ for all large $m$.
+For $z\in\mathbb F_q^\ell$ and $u\in\mathbb F_2^{3b'}$ define
+\[
+ A_n(z,u)=\langle u,\operatorname{bits}(P(z))\rangle_{\mathbb F_2}.
+\]
+The input width $L_n=3b'(\ell+1)$ is $\Theta(n)$. Lagrange evaluation
+sums $h^\ell\le h2^m$ terms, each using one history evaluation and
+polynomial overhead. Thus $A_n$ is computable in $2^{O(n)}$ time.
+For a single language one may prepend $1^n0$ to the address and reject
+malformed strings. The error guarantee in (H) is on the specified address
+slice, not on that padded language's uniform inputs.
+
+\begin{lemma}
+For some fixed polynomial $p$ and all large $n$,
+\[
+ \MC_0(V_n)\le p(n)(1+\MC_{1/64}(A_n)).
+\]
+\end{lemma}
+\begin{proof}
+Take an approximating circuit with $s$ AND gates. At a field address $z$,
+query all $q$ masks and choose the nearest Hadamard word by exhaustive
+comparison, breaking ties deterministically. Distinct words differ on half
+the masks. A wrong symbol therefore requires at least $1/4$ bit error at
+that address. The fraction of wrong field symbols is at most $1/16$.
+
+To recover a grid entry $a$, choose $v$ uniformly in $\mathbb F_q^\ell$.
+At each nonzero $t\in\mathbb F_q$ decode the symbol at $a+tv$.
+Each point individually is uniform, including when the random direction
+is allowed to be zero. The expected error count is at most $(q-1)/16$.
+By Markov's inequality the chance of more than $(q-1)/4$ errors is at
+most $1/4$. No independence along a line is needed.
+
+For clarity, put $e=\lfloor(q-1)/4\rfloor$. Given decoded values $w_t$,
+solve for a monic polynomial $E$ of degree $e$ and $N$ of degree at most
+$D+e$ with $N(t)=E(t)w_t$ at all nonzero $t$. With at most $e$ errors
+a solution exists by including their positions among the roots of $E$.
+For every solution $N-E P(a+tv)$ vanishes at at least $q-1-e>D+e$
+points, so exact division recovers the correct line polynomial, including
+its value at zero. Return a default bit on failure. All linear algebra
+and polynomial operations take polynomial time in $n$.
+
+Use $O(m)$ independent directions and take a majority of the recovered
+bits. With a sufficiently large constant the failure probability per grid
+entry is less than $2^{-m-1}$ by a Chernoff bound. A union bound over
+the $2^m$ original addresses fixes one list of directions correct for
+every address. Hardwire it. This is a nonuniform existence argument,
+not a uniform search for the directions.
+There are $O(mq^2)$ calls to the approximator. Charge each copy in full,
+plus polynomially many Boolean gates for all routing, decoding and majority.
+Each copy costs $s$ AND gates in our model. Affine wires are unrestricted
+and the normalized description remains polynomial in the total gate count
+and input width. This proves the bound.
+\end{proof}
+
+\section{Conclusion and limits}
+The two lemmas contradict (H) under $\PP=\NP$. More explicitly, any
+$0<\eta<\delta$ works for sufficiently large $n$ since the polynomial
+decoder overhead is absorbed by the strict exponent gap. This proves the
+theorem. A stronger sufficient assumption is that every language in
+$\EE$ has subexponential-size circuits at all sufficiently large lengths,
+by applying it to the padded language and hardwiring its prefix.
+
+The argument does not establish (H). In particular a small local transition
+rule does not imply a small indexed history. The construction uses ordinary
+local transitions and charges the full unary cap. It gives no proof that
+the missing upper bound escapes relativization or algebrization.
+No unrestricted SAT circuit lower bound is claimed.
+
+\section*{Provenance and related work}
+The local check develops the project's CPG-LOCAL-1/2 game certificate
+argument, using a deterministic tableau instead of a game.
+The use of low-degree extension and binary inner codes follows classical
+worst-case to average-case methods. For context see Sudan, Trevisan and
+Vadhan, \emph{Pseudorandom Generators Without the XOR Lemma}, JCSS 62
+(2001), and Aaronson, Aydinlioglu, Buhrman, Hitchcock and van Melkebeek,
+\emph{A Note on Exponential Circuit Lower Bounds from Derandomizing
+Arthur--Merlin Games}, \url{https://www.cs.uwyo.edu/~jhitchco/papers/neclb.pdf}.
+For the barrier distinction see Aaronson and Wigderson,
+\emph{Algebrization: A New Barrier in Complexity Theory} (2009).
+\end{document}
