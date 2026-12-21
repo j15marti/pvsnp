@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from one plain invariant in a fixed rejection census · December 21, 2026
+
+[LaTeX proof](latex/conditional_plain_invariant_rejection_census.tex)
+
+**Conditional only; P versus NP remains open.** One fixed ordinary program, independent of complexity assumptions, accepts exactly one of its exponentially many tagged sibling inputs at every sufficiently large length. Its semantic decision circuit on the tag cube has linear gate size. Under P = NP, increasing-cap universal candidate search with independently verified counterexample search excludes every subcritical-size plain local-window rejection invariant on every sibling, without requiring attached proof refutations. The open hypothesis H_RC asks only for a subexponential-size invariant for some rejecting sibling infinitely often. All trial loops, routing and checks fit the charged clock; no nonrelativizing or nonalgebrizing closure is claimed.
+
 ## Weak parity prediction at separate cuts · December 21, 2026
 
 [Six-page paper (PDF)](latex/cut_reconstruction_2026-12-21/Cut_Reconstruction.pdf) · [LaTeX source](latex/cut_reconstruction_2026-12-21/Cut_Reconstruction.tex) · [Finite checks](latex/cut_reconstruction_2026-12-21/check.py)
