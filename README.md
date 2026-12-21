@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from Horn proof compression · December 21, 2026
+
+[Read the paper (PDF)](latex/horn_compression_2026-12-21/Horn_Compression.pdf) · [LaTeX source](latex/horn_compression_2026-12-21/Horn_Compression.tex) · [Finite checks (Python)](latex/horn_compression_2026-12-21/check.py)
+
+**Conditional only. The compression hypothesis H is open. P versus NP remains unresolved.** If P = NP, one locally generated family of eventually unsatisfiable acyclic Horn 3-CNFs requires exponentially large descriptions at every sufficiently large scale, even when each assignment to a small variable set can use a different indexed resolution proof. H asserts infinitely frequent subexponential compression for every such family. The paper proves that H implies P ≠ NP, gives a sufficient shallow-derivation criterion, and exhibits an oracle counterexample to the specified relativized and algebraic lifts of the implication. The finite tests check local proof rules and a chain example. Independent proof review is pending.
+
 ## Conditional P vs NP result from online prediction · December 21, 2026
 
 [Read the proof (PDF)](latex/online_prediction_2026-12-21/Online_Prediction.pdf) · [LaTeX](latex/online_prediction_2026-12-21/Online_Prediction.tex) · [Finite checks](latex/online_prediction_2026-12-21/check.py) · [Cost ledger](latex/online_prediction_2026-12-21/Ledger.csv)

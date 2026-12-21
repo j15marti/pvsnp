@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\EXP}{\mathsf{EXP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\HYP}{\mathcal H}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\bit}{\{0,1\}}
+\setlength{\emergencystretch}{2em}
+\title{A conditional separation from compressed resolution\\on locally generated Horn formulas}
+\author{P versus NP research notes \quad E28--E36}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\textbf{Conditional result. The compression hypothesis is open.}
+Assuming $\PP=\NP$, we construct a locally generated family of eventually unsatisfiable acyclic Horn 3-CNFs. At every sufficiently large scale $n$, every split into cases on a small set of variables leaves a case without a small indexed resolution refutation. Here small means at most $2^{\delta n}$ bits for a fixed $\delta>0$. The generator of a refutation may depend arbitrarily on the case. Consequently an infinitely-often compression hypothesis for this combinatorial class implies $\PP\ne\NP$. We prove that the implication fails under specified oracle and algebraic-oracle extensions. This locates the dependence on ordinary Boolean computation. It supplies no proof of the hypothesis.
+\end{abstract}
+
+\section{A hypothesis about finite proof descriptions}
+
+A formula at scale $n$ has at most $2^{O(n)}$ variables and clause slots. A fixed deterministic algorithm on $1^n$ and a slot address returns its clause or a blank in time polynomial in $n$. Index lengths are computable in polynomial time and are $O(n)$. Labels outside the active variable range can be treated as unused variables. A different algorithm is allowed for each family.
+
+A positive rule is a fact $v$, an implication $u\to v$, or a rule $u\land w\to v$. Each is one Horn clause of width at most three. Require an acyclic dependency graph from premises to heads. Add a single negative unit $\neg t$. Call the resulting class $\mathcal F$. Unsatisfiability means that forward chaining derives $t$. The explicit formulas have short ordinary unit-resolution proofs relative to their expanded size. We ask about their \emph{indexed} cost.
+
+For an assignment $a$ to a list $X$ of distinct variables, use the formula $F\land [X=a]$ with the assignments written as unit clauses. We allow a separate refutation for every $a$. This choice of units avoids any convention about deleting satisfied clauses.
+
+\paragraph{Indexed resolution.}
+A Boolean circuit with constants and unrestricted sharing describes a proof by random access. Its index has $b$ bits. Line metadata gives a blank, an axiom slot, or two earlier line indices and a pivot for resolution. A second output mode on a line and literal returns its membership bit. The last line is active and empty. Parent lines must be active. Clauses are sets of signed variables. For pivot $x$, the left parent must contain $x$ and the right parent $\neg x$. The conclusion is exactly
+\[
+ (C_L\setminus\{x\})\cup(C_R\setminus\{\neg x\}).
+\]
+Tautological clauses are allowed. Every axiom must agree exactly with a nonblank input clause or a designated assignment unit. Padding with blanks is allowed. Charge $b$, all input and output ports, and every bit of an ordinary explicit gate and wiring encoding. A proof may have $2^b$ slots. The index width itself is charged even when a circuit ignores some of its inputs. This is a semantic check of a circuit describing a proof, inspired by implicit proofs \cite{implicit}. We require no separate formal proof of circuit correctness.
+
+\paragraph{Split cost.}
+Let $R(F,X,a)$ be the minimum description cost of such a refutation, with value infinity if none exists. Write $\ell(X)$ for the bit length of the explicit list with headers, and set
+\[
+ \cost(F)=\min_X\max\left\{\ell(X),\ \max_{a\in\bit^{|X|}}R(F,X,a)\right\}.
+\]
+The empty list is allowed. This resembles a strong backdoor set \cite{backdoor}, but its residual criterion is proof description size. A small maximum does not bound the total size of a library of all case proofs.
+
+\paragraph{Hypothesis $\HYP$ (unproved).}
+For every locally generated family $(F_n)$ in $\mathcal F$ unsatisfiable for all sufficiently large $n$, and every rational $\epsilon>0$, infinitely many $n$ satisfy
+\[
+                         \cost(F_n)\le 2^{\epsilon n}.
+\]
+There is no solver, execution certificate, or correctness premise in this statement. It is a substantial upper bound. A polynomial bound in the \emph{expanded} formula length does not imply it.
+
+\begin{theorem}[E28--E32]\label{thm:main}
+If $\PP=\NP$, some locally generated, eventually unsatisfiable family in $\mathcal F$ has $\cost(F_n)>2^{\delta n}$ for all sufficiently large $n$, for some rational $\delta>0$. In particular $\HYP$ implies $\PP\ne\NP$.
+\end{theorem}
+
+\section{Proof of the conditional separation}
+
+\begin{lemma}[Local checking]\label{lem:ph}
+For a fixed polynomial-time clause accessor with an auxiliary string $p$, the predicate $\cost(F_{p,n})\le s$ on $(p,1^n,1^s)$ lies in $\Sigma_4^P$.
+\end{lemma}
+\begin{proof}
+The blocks are
+\[
+ \exists X\quad\forall a\quad\exists W\quad\forall (i,\lambda).
+\]
+Here $W$ is the entire proof description for the particular assignment, $i$ a line and $\lambda$ a signed variable. Pad strings to polynomial bounds, use only the relevant assignment bits and guard unused addresses. Reject malformed existential descriptions. At $i$, check metadata, predecessor order and activity, the two pivot memberships, and the exact membership equality for $\lambda$. Check input lines by evaluating the accessor or reading the unit list. Check final emptiness for every literal. All circuits have explicit descriptions of at most $s$ bits. All checks run in time polynomial in $s+n+|p|$. Universal checking enforces the exact clauses even for exponentially wide lines. Soundness follows by induction on the numerical line address. If $F$ has a model, its restriction to any proposed $X$ defeats admission. No algorithm enumerating the case proofs is used.
+\end{proof}
+
+\begin{lemma}[Regular Horn encoding]\label{lem:layout}
+There is a fixed local accessor for $F_{p,n}\in\mathcal F$ with
+\[
+ F_{p,n}\mbox{ unsatisfiable}
+ \quad\Longleftrightarrow\quad
+ U(p;p,1^n)\mbox{ has output zero at time }2^n .
+\]
+Here $U$ is a fixed universal machine with a latched output and a fixed timeout convention. Only $|p|\le n$ is needed.
+\end{lemma}
+\begin{proof}
+Use a fixed single-tape universal machine with a halting state that freezes the computation. A listening output cell at the origin starts at zero. Finishing a simulation includes returning the answer to the origin. A bounded interval of $O(2^n+n)$ cells suffices for $2^n$ steps. A cell symbol includes any head and finite control. A cell of the next row is determined by a fixed table on three neighboring symbols. For unreachable neighborhoods extend this table deterministically. Use facts for the initial row and fixed boundary values. Encode each possible symbol by a separate atom. Each possible incoming triple derives its prescribed new symbol through two binary rules using a fresh intermediate atom. Give each time layer and each intermediate layer increasing ranks. Induction shows that exactly the true symbol at each cell is derived in the least model. A final atom $t$ is derived from the symbols reporting zero. Append $\neg t$. If $t$ is absent, the least model satisfies the formula. Otherwise every model of the positive rules contains $t$.
+
+A slot consists of a time, position, local table row and a constant-size rule tag. The initial row is read from $p$, its duplicate as data, and $1^n$. The accessor performs only address arithmetic and local table lookup. It never runs $p$. The number of slots is $O(2^{2n})$ for $|p|\le n$, and invalid slots are blank. Handle longer programs by a fixed trivial formula. This fixes the entire layout before the program below is selected.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume $\PP=\NP$. The polynomial hierarchy collapses to $\PP$, by eliminating a fixed number of existential and universal polynomial blocks. For the \emph{fixed} predicate of Lemma~\ref{lem:ph} using Lemma~\ref{lem:layout}, choose a deterministic decider $D$. Build a program that on $(p,1^n)$ writes $1^s$ and returns $D(p,1^n,1^s)$. Choose a fixed integer $q\ge 2$ bounding its polynomial exponent in $s+n+|p|$ including universal simulation, preprocessing and return to the origin. To avoid circularity, first take the scale parameter $k$ as auxiliary data, computing $s=2^{\lfloor n/k\rfloor}$ and charging polynomial overhead in $n+k+s+|p|$. Fix $k=2q$ after choosing the exponent and insert it as literal data. Let $p_*$ denote the resulting program. For all sufficiently large $n$ its simulated time is
+\[
+ O((n+k+|p_*|+s)^q)=2^{n/2+O(1)}<2^n.
+\]
+Its actual program string is also supplied as data. No fixed point in the sizes of explicit formulas is needed.
+
+If $D$ returns one, soundness implies $F_{p_*,n}$ is unsatisfiable. The layout then says the same completed program returned zero, a contradiction. Hence $D$ returns zero. The layout now implies unsatisfiability, while exact decision gives $\cost(F_{p_*,n})>s$. Taking $\delta=1/(4q)$ absorbs rounding. The program and accessor are fixed across lengths. This proves the theorem.
+\end{proof}
+
+\section{Tests of the missing upper bound}
+
+\begin{proposition}[E33, a sufficient structural condition]
+Suppose a list $X$ has description length $2^{o(n)}$ and for every assignment $a$ the positive rules, augmented by the positive units of $a$, derive a variable forbidden by a negative unit in at most $h=o(n)$ rounds. Use one common bound on $h$ for all $a$. Then $\cost(F_n)=2^{o(n)}$ up to a constant minimum encoding cost.
+\end{proposition}
+\begin{proof}
+For each assignment choose a derivation of such a variable. Unfold backward by taking one justifying rule per occurrence, using at most two premises one round earlier. The tree has at most $2^{h+1}$ nodes. At a node, resolve its rule with the derived premise units, then at the root resolve with the negative unit. A direct lookup circuit for the resulting proof costs $2^{O(h)}\operatorname{poly}(n+\log(|X|+2))$ bits, using $O(n)$-bit variable names. The proofs need no shared implementation across assignments. Charge the list separately.
+\end{proof}
+
+This criterion does not control the whole class. Consider $x_0$, the rules $x_i\to x_{i+1}$ for $0\le i<2^n-1$, and $\neg x_{2^n-1}$. Without splitting the depth is exponential. Yet the unit of $x_i$ can occupy line $2i$, with the preceding rule on line $2i-1$ for $i>0$. Put the negative unit after the last positive unit and the empty clause in the final slot of a padded index space. Binary index arithmetic gives a polynomial-size description. Also, assigning cut variables false until the last possible gap can obstruct shallow propagation. More precisely, any split at $k$ chain variables leaves a gap of at least $(2^n-1)/(k+1)$ edges between successive cut positions or endpoints. Assign cut variables to the left of the gap true and those to its right false, including the two gap boundaries on their respective sides if selected. Forward chaining must traverse that gap before reaching a forbidden unit. Thus subexponential splitting cannot make the shallow criterion necessary.
+
+\begin{proposition}[E34, calibration against circuit hardness]
+If every language in $\mathsf E=\mathrm{DTIME}(2^{O(n)})$ has, for every constant $\eta>0$, circuits of size at most $2^{\eta m}$ at infinitely many input lengths $m$, then $\HYP$ holds.
+\end{proposition}
+\begin{proof}
+Fix a family. Generate the expanded formula and run deterministic forward chaining with a fixed tie rule. Emit a canonical unit refutation in polynomial time in the expanded size when one exists, using blank padding before the final empty line. The bit access problem for this canonical proof is in $\mathsf E$. Indeed, all fields (line index, literal, mode and requested output bit) together use at most $cn$ bits for a fixed integer $c$, and recomputation takes $2^{O(n)}$ time. At every length $m$ decode $n=\lfloor m/c\rfloor$ and ignore spare bits, giving defaults for invalid requests and satisfiable inputs. This padding prevents a good sequence of lengths from missing the encoding. A small circuit at length $m$ supplies all requested outputs by fixing spare bits and copying it polynomially many times. Serialization adds only polynomial factors in $m$ for the exponential size bound. For $\eta<\epsilon/(2c)$ this fits $2^{\epsilon n}$ eventually. Take $X$ empty.
+\end{proof}
+
+The premise of E34 is the negation of a familiar exponential hardness assumption \cite{iw}. It is unproved and is not assumed in Theorem~\ref{thm:main}. The theorem allows noncanonical refutations and assignment-dependent case proofs. No strict separation between these compression notions is claimed. In particular, the ordinary existence of a polynomial-length Horn refutation, or the ability to index a truth-table refutation using one address bit per variable, does not supply $\HYP$. The latter can require $2^{\Theta(n)}$ address bits alone.
+
+\section{Oracle audit}
+
+Define $\HYP^A$ by allowing the local accessor to use $A$ in polynomial time in $n$, and allowing the proof descriptions to use Boolean $A$-gates. Charge the full query wiring, including constants. Proof validity still refers to ordinary finite clauses and resolution. For an algebraic oracle use the Boolean encoding of its queries and answers. This specifies the relativization of the hypothesis explicitly.
+
+\begin{theorem}[E35]
+There is an oracle $A$ with a multilinear extension $\widetilde A$ for which both $\HYP^A$ and $\HYP^{\widetilde A}$ hold, but
+\[
+ \PP^A=\NP^A=\NP^{\widetilde A}=\EXP .
+\]
+Thus both the ordinary relativized implication and the Aaronson--Wigderson style separation implication with these lifted premises fail.
+\end{theorem}
+\begin{proof}
+Take a polynomial-time many-one complete language for $\EXP$, for instance bounded deterministic acceptance with an exponential clock specified by a unary exponent. Polynomial-length queries to it can be answered in deterministic exponential time, and polynomial nondeterminism adds at most an exponential number of paths. Hence $\PP^A=\NP^A=\EXP$. On $m$ coordinates the extension is
+\[
+ \widetilde A(z)=\sum_{u\in\bit^m} A(u)
+ \prod_{i:u_i=1}z_i\prod_{i:u_i=0}(1-z_i).
+\]
+Use the standard effective finite-field encoding \cite{aw}. Enumeration of the Boolean cube and evaluation of the oracle values still take exponential time in the query length. Boolean points recover $A$. This proves the remaining class equality.
+
+For either oracle, the canonical Horn proof bit problem of E34 is in $\EXP$. There are exponentially many slots, each computable with polynomial-length oracle queries. The explicit forward-chaining algorithm and all such query simulations together take $2^{\operatorname{poly}(n)}$ time. By completeness the bit problem has polynomial-size $A$-oracle circuits, also implementable with $\widetilde A$ on Boolean points. With $X$ empty these give polynomial descriptions for every sufficiently large unsatisfiable member. This proves both lifted premises.
+\end{proof}
+
+The separation convention here tests $\NP^{\widetilde A}\not\subseteq\PP^A$ as in \cite[Theorem 5.1]{aw}. The counterexample applies to the stated conditional implications. It is not an unconditional barrier escape for the unresolved upper bound. In particular the local Boolean layout of Lemma~\ref{lem:layout} does not automatically implement a unit-time oracle action on an exponentially long query by a polynomial-time local accessor. The proof uses no uncharged conversion of such actions.
+
+\section{Resource and status audit}
+
+The conceptual unrolling has $O(2^{2n})$ cells. The local checker reads a constant number of proof records per challenge and pays polynomial cost in the complete unary bound, program length and scale. Its four blocks do not enumerate all assignments or all proof lines. The deterministic time estimate uses the collapse hypothesis and a fixed polynomial exponent. For time $T$ the simulation can use $O(T)$ work cells and $O(T^2)$ cumulative work-cell occupancy. The proof asserts no physical energy or bandwidth lower bound. Replacing the proof format or selector requires repeating the match.
+
+The construction arose from the two-location exclusion argument and the project's root-only and local-closure certificates. Working with arbitrary resolution derivations removes the need to represent the actual computation trace in the hypothesis. No lower bound on all polynomial-time SAT algorithms follows without establishing $\HYP$ or a sufficient substitute. The argument has not been machine-verified.
+
+\begin{thebibliography}{9}
+\bibitem{implicit} J. Kraj\'i\v cek. \emph{Implicit proofs}. Journal of Symbolic Logic 69 (2004), 387--397. \url{https://www1.karlin.mff.cuni.cz/~krajicek/implicit.pdf}
+\bibitem{backdoor} B. Dilkina, C. P. Gomes and A. Sabharwal. \emph{Tradeoffs in the Complexity of Backdoor Detection}. CP 2007. \url{https://www.cs.cornell.edu/gomes/pdf/2007_dilkina_cp_tradeoffs.pdf}
+\bibitem{iw} R. Impagliazzo and A. Wigderson. \emph{P = BPP if E requires exponential circuits}. STOC 1997. \url{https://doi.org/10.1145/258533.258590}
+\bibitem{aw} S. Aaronson and A. Wigderson. \emph{Algebrization: A New Barrier in Complexity Theory}. ACM Transactions on Computation Theory 1 (2009). \url{https://www.scottaaronson.com/papers/alg.pdf}
+\end{thebibliography}
+\end{document}
+
