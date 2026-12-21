@@ -1,0 +1,15 @@
+ID,Claim or operation,Charge or scope,Status,Source
+IV01,Quadratic shape with interval flips,n intervals and n^4 weight bits per magnitude,model,Page 1
+IV02,Lifted sign representation,D(2k+1) features,proved,Page 2 and Chow parameters arXiv:1811.03491
+IV03,Exact integer counters,O(n^5) bits for these counters alone,proved,Page 2
+IV04,Deterministic isolating family,poly(n) with unbounded fixed exponent under P=NP,conditional,Pages 3 and 4 and Arbitrary Order
+IV05,Generated sweeps,n+1 decoder sweeps and one final sweep,conditional,Page 4
+IV06,Shape synthesis,existential-universal prefix search,conditional,Page 4
+IV07,Ordinary gate tests,polynomially many distinct descriptions,proved,Page 5
+IV08,Equality oracle gate,at least 2^(n-1) state bits,proved for enlarged syntax,Page 5
+IV09,Algebraic oracle test,PSPACE-complete tagged oracle and multilinear extension,scope limited,Page 6 and Aaronson-Wigderson Theorem 5.1
+IV10,Sign dictionary for all parity functions,at least sqrt(N) real features,proved via cited theorem,Page 6 and Forster DOI 10.1006/S0022-0000(02)00019-3
+IV11,Three-bit parity,at least max(0 N/8-2k) errors,proved,Page 7
+IV12,Ordinary efficient streaming lower bound,T=N^1.01 and S=N^0.01 simultaneously,open,Pages 1 and 5
+IV13,Related project inspection,rectangular transitions and charged interfaces,background,j15marti/pnp README 00e36cab and j15marti/pvsnp README dd35951b
+IV14,Implementation inspection,covered clauses and equivalence classes,background,arminbiere/cadical cover.cpp 5b49a3dc and berkeley-abc/abc cecCore.c 32cbae55

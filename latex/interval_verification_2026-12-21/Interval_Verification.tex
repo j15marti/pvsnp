@@ -1,0 +1,153 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,geometry,hyperref,fancyhdr,booktabs}
+\geometry{left=.9in,right=.9in,top=.93in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=30pt}
+\definecolor{navy}{HTML}{17334B}
+\definecolor{accent}{HTML}{096B67}
+\definecolor{ice}{HTML}{EFF7F5}
+\definecolor{muted}{HTML}{475F72}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={One-pass verification with interval errors}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{muted}P versus NP\quad /\quad Research note}
+\fancyfoot[L]{\small\sffamily\color{muted}21 December 2026\qquad One-pass verification with interval errors}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\raggedbottom\emergencystretch=2em\linespread{1.06}
+\newcommand{\topic}[2]{{\sffamily\bfseries\color{accent}#1\par}\vspace{1pt}{\color{navy}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{navy}#1}\par\nobreak}
+\newcommand{\boxit}[1]{\par\vspace{4pt}\begingroup\setlength\fboxsep{11pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}\endgroup\par\vspace{2pt}}
+\newcommand{\SAT}{\mathsf{SAT}}\newcommand{\UNSAT}{\mathsf{UNSAT}}
+
+\newcommand{\pp}{\mathsf{P}}\newcommand{\np}{\mathsf{NP}}\newcommand{\co}{\mathsf{coNP}}\newcommand{\ph}{\mathsf{PH}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\pl}{\operatorname{polylog}}
+\newcommand{\ok}{\hfill$\square$}
+\newcommand{\plink}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\F}{\FF_2}
+\newcommand{\TV}{\operatorname{TV}}
+\begin{document}
+\topic{01\quad /\quad CONDITIONAL RESULT}{One-pass verification with interval errors}
+{\large Arbitrary input order, exact decision and a gate-level oracle test}
+
+\boxit{Under $\pp=\np$ the restricted membership problem below has an exact deterministic one-pass algorithm. It accepts no incorrect table. Its total time is $N\poly(n)$ and its workspace is $\poly(n)$ for $N=2^n$. A simultaneous lower bound would separate $\pp$ and $\np$. That lower bound is open.}
+
+\hd{A fixed decision problem}
+For $n\ge2$ the input has one record $(x,y_x)$ for each $x\in\{0,1\}^n$, in any permutation. Write $y_x\in\{-1,+1\}$, $t(x)$ for the integer encoded by $x$, and $N=2^n$. The format promises completeness of addresses only. The labels are unrestricted. Accept precisely when \emph{both} conditions hold.
+
+\textbf{Circuit cost.} The positive-label indicator has an ordinary circuit with at most $n^2$ gates, using binary AND, OR and unary NOT, free inputs, constants and fanout.
+
+\textbf{Shape.} There is an integer multilinear score $p$ of degree at most two, including a constant term, with coefficients of absolute value below $2^{n^4}$, nonzero at every address. The label equals the sign of $p(x)$ except for flips on a union of at most $n$ disjoint integer intervals in $[0,N-1]$. Intervals refer to the address, independently of arrival order. Neither weights nor intervals are supplied.
+
+\hd{Conditional separation}
+If no deterministic uniform one-pass multitape machine decides this fixed problem in simultaneous $O(N^{1.01})$ total time and $O(N^{0.01})$ work bits, then $\pp\ne\np$. Charge all preprocessing, generated scans and final computation. Page 5 gives a second version with local observations of the weights. Page 6 explains why its particular extension to long oracle gates fails.
+
+This is a restricted version of minimum circuit size, with a genuine additional acceptance condition. The proof does not cover every small circuit.
+\newpage
+\topic{02\quad /\quad EXACT TEST}{A fixed set of integer sums detects every wrong label}
+More generally let $\phi_1,\dots,\phi_D$ be known integer features and $p=\sum_j w_j\phi_j$ a strict score. For the stated problem the features are the $D=1+n+\binom n2$ squarefree monomials of degree at most two. For an interval budget $k$, retain
+\[
+ M_{j,\ell}(y)=\sum_x y_x\phi_j(x)t(x)^\ell,\qquad
+ 1\le j\le D,\quad 0\le\ell\le 2k,
+\]
+with $t^0=1$ including at zero. The features and moments are fixed before any candidate is chosen.
+
+Given disjoint claimed intervals $[a_i,b_i]$, define
+\[
+ Q(t)=\prod_i (2t-2a_i+1)(2t-2b_i-1).
+\]
+At an integer $t$ a pair of factors is negative exactly inside its interval and never zero. Consequently $P(x)=p(x)Q(t(x))$ is nonzero and its sign is exactly the claimed label $h_x$. Empty interval lists use $Q=1$.
+
+\boxit{\textbf{Exact verification.} If $M(y)=M(h)$ then $y=h$, even for an arbitrary competing Boolean table $y$.}
+
+Indeed the sum
+\[
+ \sum_x(h_x-y_x)P(x)=2\sum_{x:h_x\ne y_x}|P(x)|
+\]
+is zero by expansion in the stored features. Every discrepancy would contribute a strictly positive amount. Equality of all moments is thus sufficient and necessary.\ok
+
+This is the sign argument behind Chow parameters [2] applied to a lifted set of features. The interval polynomial uses one numerical variable for all endpoints. Expanding instead in arbitrary Boolean monomials of degree $2k+2$ would lose the small dimension. One interval can flip half the truth table. No small Hamming distance is assumed.
+
+For $k=n$ the number of moments is $O(n^3)$. Each signed sum needs $O((2k+1)n+1)$ bits, so $O(n^5)$ bits suffice for these counters. This is not the workspace bound on the entire algorithm.
+\newpage
+\topic{03\quad /\quad RECONSTRUCTION}{Finding the candidate under the collapse}
+We recall the argument of \emph{Arbitrary-order reconstruction} [1]. Let $\mathcal C$ contain all valid descriptions of length $s=\poly(n)$ of the allowed small circuits, padded to a common length. No shape restriction is used yet. For a triple $f,g,h$ in the class write
+\[
+ D'=\{f\ne h\},\quad E=\{f\ne g\},\quad U=D'\cup E .
+\]
+We need a common family of buckets isolating a single point of $D'$ in $U$ whenever $D'$ is nonempty and $|D'|\ge |E|/2$.
+
+\hd{A short eligibility test}
+For nonempty $S\subseteq\{0,1\}^n$ let $r=64(n+1)^3$, $m=nr$. Let $J(S)$ be the largest $j\le m$ such that some binary linear image of $S^r$ covers $\{0,1\}^j$ with $m+1$ translates. Then
+\[
+ r\log_2 |S|-1\le J(S)\le r\log_2|S|+\log_2(m+1).
+\]
+Counting proves the upper bound. For $j=\lfloor\log_2 |S^r|\rfloor$ a random matrix gives at most $2|S^r|^2/2^j$ ordered collisions in expectation, including the diagonal. Some image therefore has size at least $2^{j-1}$ by Cauchy--Schwarz. Random shifts miss fewer than one point in expectation. The matrix, shifts, challenged point and preimage give a polynomial-length existential, universal, existential test. Under the collapse compute $J$ by testing each $j$.
+
+Include nonempty $D'$ if $E$ is empty or $J(D')\ge J(E)-2r$. This includes all required triples and implies $|U|\le9|D'|$, since $(1+\log_2(m+1))/r<1/4$. For each output length from 1 to $n+1$ take $256(s+1)$ zero buckets of independent random affine maps. At length $\lceil\log_2(2|U|)\rceil$ each address is selected with probability $p_0$ between $1/(4|U|)$ and $1/(2|U|)$. Pairwise independence gives isolation probability at least $|D'|p_0/2\ge1/72$. A union bound over $2^{3s}$ triples suffices.
+\newpage
+\topic{04\quad /\quad ALGORITHM}{One input pass and charged generated sweeps}
+The bucket family can be chosen deterministically under the collapse. For every eligible triple require a bucket and a point of $D'$ in it, then universally exclude a different point of $U$ in that bucket. This is fixed-level PH on polynomial-length data. Prefix search adds one existential block. The family has polynomial description length.
+
+During the only pass accumulate both the integer moments and the positive-label indicator parity in every bucket. Decode starting from any allowed $g$. Compute all bucket parities of $g$ by a generated sweep over all $N$ addresses. Select any candidate $h$ in the class satisfying the following rule in every bucket:
+\[
+ \#\{h\ne g\text{ in bucket}\}\le1
+ \implies \operatorname{parity}(h\ne g)=\operatorname{parity}(y\ne g)
+ \quad\text{in that bucket}.
+\]
+Here comparisons with $y$ identify positive labels with 1. Two NP tests decide existence of one and of two distinct disagreements for $h,g$. The right side is obtained by XOR from the summaries. Under $\pp=\np$ the rule and description prefix search take $\poly(n)$ time.
+
+If $y$ has a small circuit then $h=y$ passes. Any wrong $h$ with distance at least half the previous error is excluded by its isolating bucket, where $h,g$ differ at most once but their parity difference disagrees with the measured one. After $n+1$ rounds the decoded table is exact on promised small inputs. On other inputs abort if a search fails and cap every loop.
+
+\hd{Final verification}
+For the decoded small circuit, search for the required weights and intervals by an existential guess followed by a universal address comparison, including strictness. This is in PH on short data. Reject if none exist. Otherwise generate its moments in one additional sweep and compare to those saved. Page 2 proves exact soundness on every table. Completeness follows from reconstruction. Total time is $N\poly(n)$ and workspace is $\poly(n)$. There is no short finalization claim. This proves page 1.\ok
+\newpage
+\topic{05\quad /\quad OBSERVED WEIGHTS}{A local extension and its exact failure point}
+In a second problem, each record also specifies an optional test of the same unknown weight bits. Encode the coefficients in sign-magnitude with $n^4$ magnitude bits and forbid negative zero. A test names a single gate on coefficient bits or constants with a required output. Ordinary gates are AND, OR, NOT or a wire. Acceptance requires one common weight vector that also passes every test.
+
+There are only polynomially many different ordinary tests. Store their presence bits, including both requested values if contradictory. Check all present tests in the existential weight search on page 4. This proves the same conditional separation for this observed version. It is the charge for the number of distinct tests, rather than any bound on the number of repetitions, that matters.
+
+\hd{A specified gate extension}
+Allow also a single oracle gate in a test, with an explicit polynomial-length list of coefficient wires and constants. Let $A$ be a tagged union of TQBF and equality of two equal-length strings. It is PSPACE-complete. Write $w$ for the $n$ least significant magnitude bits, one from each linear coefficient. Every $w$ is feasible on the all-positive table: take the constant coefficient 1, the linear coefficients $w_i$, no other terms and no flips. A constant circuit suffices.
+
+Use the first $m=2^{n-1}$ records to encode an arbitrary binary string $u$ of length $m$. At record $i$ impose $A_{\rm eq}(w,i)=0$ if $u_i=1$, and no test otherwise. Indices are zero-padded to $n$ bits. Pad all record encodings equally. A suffix of fixed addresses selects any $j<m$ by imposing $A_{\rm eq}(w,j)=1$ once. All other tests are absent. The completed input accepts exactly when $u_j=0$.
+
+Any two distinct prefixes must leave different configurations, since a common suffix at a differing index distinguishes them. At least $m$ bits of state are required, even with unlimited final computation. Count finite control, work heads, addresses and query buffers, with no free clock or readable output log. In particular polynomial-in-$n$ workspace is impossible. The same argument works with an ordinary long equality test if admitted as one test. This identifies the role of the gate interface.
+\newpage
+\topic{06\quad /\quad BARRIERS}{What the counterexample does and does not prove}
+For this fixed $A$, $\pp^A=\np^A=\mathrm{PSPACE}$. A standard multilinear extension $\widetilde A$ can be evaluated in polynomial space by enumerating the Boolean cube and accumulating the interpolation sum over the prescribed fields. On Boolean inputs it agrees with $A$. Thus
+\[
+                  \np^{\widetilde A}=\pp^A=\mathrm{PSPACE}
+\]
+as in Aaronson and Wigderson [3]. Even access to the extension cannot distinguish two equal streaming states with the same suffix. Page 5 therefore refutes the transfer from collapse to efficient streaming for this \emph{specified} oracle-gate enlargement, both for a shared oracle and for the displayed mixed collapse. The added test changes the input language. With the original gate syntax fixed and only the algorithm given an oracle, the upper-bound proof still relativizes. This is no proof that the ordinary lower bound evades either barrier.
+
+\hd{An explicit boundary case}
+For the main problem an even simpler counterexample is parity of the three least significant address bits. Page 7 proves a quantitative bound without any external sign-rank theorem.
+
+\hd{Why fixed sign features cannot cover all small circuits}
+Suppose one common dictionary of $D$ real features on addresses strictly sign-represents every parity function with its own weights. Stacking the scores produces a matrix of rank at most $D$ with signs $(-1)^{a\cdot x}$ for $a,x\in\FF_2^n$. Its sign pattern is a Hadamard matrix with spectral norm $\sqrt N$. Forster's bound [4] yields $D\ge\sqrt N$. Every parity has an $O(n)$-gate circuit. Thus for all sufficiently large $n$ some small circuits lie outside our $O(n^3)$-feature test. This limits the common sign representation, not all integer or nonlinear summaries.
+
+\hd{Open step}
+One must still prove a lower bound against general efficient streaming algorithms for an ordinary problem on page 1 or 5, or obtain a different separation. The fixed-feature limitation and the long-gate counterexample do not provide it.
+
+{\footnotesize [1] Project manuscript \plink{https://github.com/j15marti/pvsnp/tree/main/latex/arbitrary_order_2026-12-21}{Arbitrary-order reconstruction}, pages 2--4. See also \plink{https://people.csail.mit.edu/rrw/MCSP-MKTP-stoc19.pdf}{McKay, Murray and Williams}, Section 5.1.\\
+{}[2] Diakonikolas and Kane, \plink{https://arxiv.org/abs/1811.03491}{Degree-$d$ Chow Parameters Robustly Determine Degree-$d$ PTFs}.\\
+{}[3] Aaronson and Wigderson, \plink{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}, Theorem 5.1.\\
+{}[4] Forster, \plink{https://doi.org/10.1006/S0022-0000(02)00019-3}{A Linear Lower Bound on the Unbounded Error Probabilistic Communication Complexity}.}
+\newpage
+\topic{07\quad /\quad EXPLICIT LIMIT}{Three parity bits already require many intervals}
+For $n\ge3$ let $y_x=(-1)^{x_0+x_1+x_2}$, using the three least significant bits. Partition the address order into $N/8$ consecutive blocks of eight. Each block fixes all higher bits and runs through a full three-dimensional cube. A union of $k$ intervals has at most $2k$ changes of membership between consecutive addresses. Thus at least $N/8-2k$ blocks have a constant flip indicator.
+
+On any such block a strict quadratic score, possibly negated, cannot have the parity signs throughout. Indeed every monomial of degree at most two omits some free bit. Summing its product with parity over the cube gives zero by cancellation in that bit. Linearity gives zero for the whole score. If the signs agreed everywhere, the sum would instead be the strictly positive sum of absolute values.
+
+\boxit{Every quadratic threshold corrected by $k$ address intervals disagrees with this parity at least $\max(0,N/8-2k)$ times. Exact representation requires $k\ge N/16$.}
+
+In the opposite direction put $w=x_0+x_1+x_2$ and take $(2w-1)(2w-3)$, reducing squares of bits to themselves. It has signs $+,-,+,+$ at weights $0,1,2,3$. Flipping the address ending in $111$ in each block suffices, using $N/8$ singleton intervals. At $k=0$ the error bound is exact. The positive indicator itself takes only two XORs and a negation, hence a constant number of ordinary gates.
+
+\hd{Generalization}
+For fixed degree $d<n$ use parity on the lowest $d+1$ bits. The same proof gives at least $\max(0,N/2^{d+1}-2k)$ errors. This is a lower bound for this address order and this sign model. A dictionary explicitly including that parity would remove the example. Page 6 explains the distinct limitation on including all parities through any common low-dimensional sign representation.
+\end{document}

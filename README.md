@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Exact one-pass verification with interval errors · Conditional P vs NP result · December 21, 2026
+
+[Read the proof (PDF)](latex/interval_verification_2026-12-21/Interval_Verification.pdf) · [LaTeX](latex/interval_verification_2026-12-21/Interval_Verification.tex) · [Finite checks](latex/interval_verification_2026-12-21/check.py) · [Cost ledger](latex/interval_verification_2026-12-21/Ledger.csv)
+
+Under **P = NP**, one deterministic pass in arbitrary order decides whether a table has both a small circuit and a quadratic threshold description with at most *n* intervals of flipped labels. Integer sums verify the reconstructed candidate against arbitrary input labels. The paper proves a three-bit parity limitation and a linear state lower bound for a separate extension with long oracle tests. **The ordinary streaming lower bound remains open. The oracle example changes the allowed tests and does not resolve P vs NP.**
+
 ## Conditional separation from one authenticated bit of fixed sparse output · December 21, 2026
 
 [LaTeX proof](latex/conditional_single_bit_sparse_output.tex)
