@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One forbidden partial assignment on an eventual-zero computation
+
+[Three-page conditional proof](latex/one_forbidden_record.tex) · [Previous global survivor bound U3506](latex/global_survivors.tex)
+
+**P versus NP remains open.** U3506 required superpolynomial information loss from polynomial-size certificates across all indexed circuit families. The new sufficient premise asks only for one forbidden partial assignment of total description length at most 2^n infinitely often for each eventual-zero universal tableau program and clock. A uniform prefix search and a program that reproduces its selected record replace counting. The clock is chosen after fixing the search algorithm. Unlike the fixed sparse-output approach, the diagonal program depends on the hypothetical decider. Compression remains open and the diagonal relativizes.
+
 ## Adding negation budgets across independent outputs · December 21, 2026
 
 [Four-page paper (PDF)](latex/rank_sum.pdf) · [LaTeX](latex/rank_sum.tex) · [Finite checks](latex/rank_check.py)
