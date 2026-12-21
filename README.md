@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Sequential prediction after reversible computation
+
+[Conditional proof](latex/sequential_reversible/Order.pdf) · [LaTeX](latex/sequential_reversible/Order.tex)
+
+**P versus NP remains open.** Theorem 2 assumes that each specified generator admits a fast sequential predictor with superpolynomial log gain. Section 3 transfers U3487's adaptive read case using a short seed for the reveal order. The ordinary prediction hypothesis and both barrier escapes remain open.
+
 ## Local rejection and asymmetric separation · December 21, 2026
 
 [Three-page paper (PDF)](latex/local_pair.pdf) · [LaTeX source](latex/local_pair.tex)

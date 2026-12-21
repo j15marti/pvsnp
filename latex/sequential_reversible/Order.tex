@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Conditional separation from sequential prediction after reversible computation}
+\author{P versus NP research program}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} The counting bound below is unconditional. The required prediction property of ordinary programs remains open. This note extends the adaptive read route of U3487. It makes no claim that the dense rank route implies the new premise.
+
+\section{An explicit observation model}
+Use the parameters of U3487 [1]. Put $s=m^{\log_2^*m}$ for $m\ge2$,
+$r=2\lceil\log_2(s+2)\rceil$, $N=2^r$, $b=\lceil\log_2(m+2)\rceil$,
+$B=\lfloor N/b\rfloor$ and $K=2^b$. Fix an interpreter and a clock $N^{10}$ for the entire following experiment on an $N$-bit table. The exponent is a chosen common upper bound. A binary string of length $d\le s$ specifies all programs, advice, rational parameters and ordinary circuits, including constants and wiring.
+
+First apply a list of reversible Boolean gates on the table wires (NOT, controlled NOT and Toffoli on distinct wires). Generate the list from the description and length alone. Stop the list at a public clock bound, ignoring incomplete or malformed gates. The schedule and accounting are independent of the table. The result on a uniform input remains uniform, even for nonlinear mixing. Split it into $B$ words and ignore the remainder.
+
+A controller chooses a fresh word address given only the revealed past. It assigns nonnegative rational factors $f_j(y)$ to the $K$ possible words, with sum at most $K$, before receiving the chosen word $Y_j$. Here $j$ denotes chronological position. Then reveal the word and update the state. Allow stopping and use factor one for skipped predictions. The clock includes list generation, gate evaluation, reading the past, address selection and producing the rational vectors. Use a fixed bit-cost machine with separate private table and public transcript. No gate evaluation data reach the controller. On any invalid request or timeout stop before the next reveal. Check normalization separately in polynomial expanded time. The product $Z=\prod_j f_j(Y_j)$ has polynomial expanded bit length. This interface allows a nonlinear function of all preceding words on each round.
+
+\begin{theorem}
+There is a table on which every code of length $d\le s$ satisfies
+\[
+ Z<2^{d+2\lceil\log_2(d+2)\rceil+2}.
+\]
+The first such table in lexicographic order can be printed in polynomial time in $s$ with a fixed $\Sigma_2^{\mathsf P}$ oracle.
+\end{theorem}
+\begin{proof}
+Fix the code, even if ultimately chosen as advice. After the fixed permutation, the next fresh word conditional on the past is uniform. The conditional mean of its factor is at most one. Thus $\mathbb E Z\le1$ by iteration. Markov and a union over codes bound the bad probability by $\sum_{d\ge0}1/(4(d+2)^2)<1$. For prefix selection guess the entire table, universally challenge a code and evaluate the product exactly. The inputs include unary $s$. The explicit clock and rational bit costs give polynomial expanded verification, so successive prefix queries suffice.
+\end{proof}
+
+\section{What cycles cost}
+Suppose a fixed prediction system on the transformed table uses other words as side information. Draw an edge from each required word to the target. For a static dependency graph, deleting a feedback vertex set of size $h$ leaves a topological order. Reveal those $h$ words first with neutral factors, then process the rest in that order. This uses the acyclic induced subgraph idea of index coding [2]. The set and order must be generated within the clock or included in the code. If all remaining predictions are exact on the given table, point mass bets give $\log_2 Z=b(B-h)$. For a family of $2^a$ predetermined strategies covering every table with this guarantee, $a\ge b(B-h)$ by the same expectation bound. A directed cycle of binary copy predictions attains the one-cycle success probability $2^{1-B}$ on uniform bits. All-other parity dependencies form a complete bidirected graph, leaving just one predictable word. One bit of total parity advice indeed suffices.
+
+For comparison, a chain in which target $i$ uses all earlier words has maximum read count $B-1$ but no cycles. Perfect prediction can earn $Bb$ bits. A topological order of an arbitrary graph discovered after seeing the table cannot be supplied for free. Even a short rule that sorts addresses by their hidden values would leak information and is excluded.
+
+\section{Recovering adaptive reads with a short order description}
+Consider the read alternative of U3487, with ordinary polynomial-time adaptive queries, polynomial advice, and fixed polynomial-hierarchy postprocessing of the explicit transcript. Replace the postprocessor by ordinary circuits under $\mathsf P=\mathsf{NP}$. For any fixed table write $p_i=|E_i|/K$, $X_i=\mathbf1[F_i\in E_i]$, $\mu=\sum p_i$, $H=\sum X_i$. Suppose $H\le(1-\epsilon)\mu$, $\epsilon=m^{-c}$ for a fixed positive integer $c$, and $\mu=m^{\omega(1)}$ along a subsequence. Take $u=\epsilon/2$ and bet
+\[
+ f_i(y)=\frac{1-u\mathbf1[y\in E_i]}{1-up_i}.
+\]
+The mean over candidates is one. Since $\ln(1-u)\ge-u-u^2$, the sum over all targets of the actual log factors is at least $u(\mu-H)-u^2H\ge\epsilon^2\mu/4$. Each log factor has absolute value at most one.
+
+Pad the read sets to exactly $q$ distinct other words, with $q$ a polynomial upper bound below $B$. Use a uniformly random polynomial of degree at most $q$ over $\mathbb F_{2^{4r}}$ (coefficients are field elements) evaluated at distinct address points to assign priorities. Include a degree-$4r$ irreducible modulus in the advice. Vandermonde interpolation makes any $q+1$ priorities independent uniform field elements. Order by their binary representations, breaking ties by address. For each target simulate its padded reads just before revealing it. If a required word is missing, bet neutrally. Otherwise use its stated factor. For the fixed table the actual padded set is fixed, and eligibility means the target is last in that set plus itself. Its probability differs from $1/(q+1)$ by at most $\binom{q+1}{2}2^{-4r}$ by coupling ties to random tie breaking. Thus
+\[
+ \mathbb E\ln Z\ge\frac{\epsilon^2\mu}{4(q+1)}
+ -B\binom{q+1}{2}2^{-4r}.
+\]
+The error is below one. Some seed achieves this bound and costs $O((q+1)r)$ bits. This fixes the order without paying for a full permutation. All per-target polynomial costs in $m$ are $N^{o(1)}$. Even scanning the whole transcript per request and sorting by repeated scans fit the common clock on a standard multitape implementation. This proves the transfer under equality. For an unconditional transfer to the following premise, retain the fixed PH calls instead.
+\section{Conditional separation}
+\textbf{Open hypothesis.} For every fixed deterministic generator printing $N$ bits on $1^m$ in $s^{O(1)}$ time there is a fixed sequential strategy as above with polynomial-in-$m$ advice. Allow also a fixed ordinary PH predicate on explicitly formed queries of polynomial length in $m$ with at most polynomially many calls per round. It receives no direct table access. Require total controller and mixing time at most $N^3$ counting each call as one step but charging query formation. On infinitely many lengths require $\log_2 Z=m^{\omega(1)}$ along that sequence. The preceding read transfer meets this tighter clock by sequential scans using $N^{2+o(1)}$ steps. The transformation may be the identity.
+
+\begin{theorem}
+The open hypothesis implies $\mathsf P\ne\mathsf{NP}$.
+\end{theorem}
+\begin{proof}
+Under equality Theorem 1 prints a fixed ordinary generator in $s^{O(1)}$ time. Apply the hypothesis to it. Replace each PH call by a fixed polynomial algorithm, costing $m^{O(1)}=N^{o(1)}$ per call. The resulting code has polynomial length in $m$ and runs within the larger clock, using the same machine model and a standard at-most-quadratic interpreter overhead. This contradicts Theorem 1. The generator exponent may exceed the controller clock exponent. Merely rerunning the generator does not establish the hypothesis.
+\end{proof}
+\textbf{Barrier check.} As in U3480 [1], take $A=\mathrm{TQBF}$ and its lengthwise multilinear extension over $\mathbb F_3$. The latter is evaluable in polynomial space by summing over the Boolean cube with an explicit counter. Thus $\mathsf{PH}^{A,\widetilde A}=\mathsf P^A=\mathsf{PSPACE}$ and $\mathsf{NP}^{\widetilde A}\subseteq\mathsf P^A$. Allow external calls with explicit query tapes to the controller and schedule generator, keeping the schedule independent of the table. The moment proof persists. Expanded prefix selection uses polynomial space by enumeration, hence a polynomial expanded-time $A$-generator suffices. For the lift, give the controller direct external $A$ access and restrict extension calls to the short PH interface, so their simulation fits the clock. This refutes that lifted premise. It leaves the ordinary hypothesis and both barrier escapes unresolved [3].
+\section*{References}
+[1] Project \href{https://github.com/j15marti/pvsnp/blob/main/latex/rank_exclusion_2026-12-21/Rank_Exclusion.tex}{U3487} and \href{https://github.com/j15marti/pvsnp/blob/main/latex/adaptive_exclusion_2026-12-21/Adaptive_Exclusion.tex}{U3480}. The \href{https://github.com/j15marti/pnp/blob/main/research/main/2026-10-22_2348_MAIN_MINIMAL_CORE_SOURCE_COVERAGE75.md}{source coverage example} distinguishes explicit access from short descriptions.\par
+[2] Bar-Yossef et al., \href{https://research.ibm.com/publications/index-coding-with-side-information}{Index coding with side information}. See also \href{https://github.com/networkx/networkx/blob/main/networkx/algorithms/dag.py}{NetworkX DAG algorithms}.\par
+[3] Aaronson and Wigderson, Algebrization, 2009.
+\end{document}
