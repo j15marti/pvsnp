@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from one authenticated bit of fixed sparse output · December 21, 2026
+
+[LaTeX proof](latex/conditional_single_bit_sparse_output.tex)
+
+**Conditional only; P versus NP remains open.** One fixed ordinary multi-output program always emits a one-hot-or-zero tag of linear length. Under P = NP, every plain native local-window invariant certifying any true zero output bit (even allowing width one) has exponential encoded size at all sufficiently large lengths. The open hypothesis H_SB asks only for one such bit certificate of subexponential size infinitely often. A Hamming-ball generalization gives an exact Reed–Muller rank boundary and O(md)-gate indicators isolating any supported tag; sparse semantic support is not individual computational provenance. No transfer to a separate sibling or explicit propositional refutation is required. No barrier bypass is claimed.
+
 ## F28 · Long restrictions and simultaneous quadratic replacement in 3DM · December 21, 2026
 
 [Five-page paper](latex/F28_collective_rank_2026-12-21/F28.pdf) · [LaTeX](latex/F28_collective_rank_2026-12-21/F28.tex) · [Finite checks](latex/F28_collective_rank_2026-12-21/F28_check.py) · [Cost ledger](latex/F28_collective_rank_2026-12-21/F28_ledger.csv)
