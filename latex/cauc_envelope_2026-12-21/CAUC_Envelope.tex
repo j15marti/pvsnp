@@ -311,6 +311,44 @@ of the modified program. This is precisely why the original
 exact-history lower bound does not itself rule out useful
 overapproximations of a fixed source.
 
+\section{Quantitative contraction target and the remaining stable band}
+Suppose an ordinary worker enters blank idle after $T$ steps.
+Its active tape footprint is at most $O(n+T)$; use a finite
+lookup circuit for the $O((T+1)(n+T+1))$ genuine records
+before idle, with a default blank/idle record outside this
+interval and the appropriate fixed head position.
+Including address comparison and explicit wiring, the
+description is at most
+\[
+ O((T+n+1)^2\operatorname{polylog}(H+n+2)).
+\]
+It gives a width-one envelope. The table is an existence
+upper bound, not a free algorithmic construction.
+For the diagonal source let $a=\lfloor k/r\rfloor$.
+At fixed $k$ the proven bounds are thus compatible:
+\[
+ n^a<\Ecost(D,x_{D,k,n},H)\le
+ n^{2qa+o(1)}.
+\]
+Quiescence alone does not close this band. In particular
+choosing larger $r$ changes the fixed machine and weakens
+the lower bound as well as improving its transient fraction.
+It is not valid to interchange that choice with the
+quantifier over a single fixed machine in Hypothesis Q.
+
+A sufficient stronger contraction statement, restricted to
+these same actual sources and the fixed admission exponent $q$,
+would be an envelope upper bound
+$O((T+n+\log H)^\gamma\operatorname{polylog}H)$
+with a fixed $\gamma<1/q$ and applicable at infinitely many
+lengths. Then the actual diagonal time bound makes the
+description strictly smaller than $n^a$, a contradiction.
+Neither standard abstract interpretation nor the earlier
+checkpoint construction establishes this strict exponent gain.
+A wrapper that moves the work into a validation transcript
+without decreasing the total description and query costs
+does not establish it either.
+
 \section{Finite audit and barrier audit}
 The included check enumerates all 256 binary radius-one
 rules on a three-cell ring, all 729 nonempty width-one
