@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Reachable negation counts in single-output HALF-CLIQUE · December 21, 2026
+
+[Paper (PDF)](latex/scalar_counts.pdf) · [LaTeX](latex/scalar_counts.tex) · [Finite checks](latex/scalar_check.py)
+
+**Unconditional restricted result. P versus NP remains open.** The previous [vector argument](latex/rank_sum.tex) required multiple outputs. This proof needs only the HALF-CLIQUE answer and lower-bounds distinct attained group-count tuples under arbitrary sharing. A smaller Harnik–Raz verifier projection changes the leading subtraction in the Section 4 HALF-CLIQUE bound of [Kardeş](https://arxiv.org/abs/2612.00464) from (4 + ε) log log M to 2 log log M plus lower-order terms, with M counting vertices. Computing all edge complements still fits the bound. No unrestricted separation is claimed.
+
 ## F30 · Arbitrary-depth elimination and selectable 3DM restrictions · December 21, 2026
 
 [Six-page paper](latex/F30_selectable_restrictions_2026-12-21/F30.pdf) · [LaTeX](latex/F30_selectable_restrictions_2026-12-21/F30.tex) · [Finite checks](latex/F30_selectable_restrictions_2026-12-21/F30_check.py) · [Cost ledger](latex/F30_selectable_restrictions_2026-12-21/F30_ledger.csv) · [Results](latex/F30_selectable_restrictions_2026-12-21/F30_results.txt)

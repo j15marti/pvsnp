@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\maj}{\operatorname{Maj}}
+\title{Reachable negation counts in single-output HALF-CLIQUE}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Restricted circuit lower bound. This paper
+does not prove $\mathrm P\ne\mathrm{NP}$. We combine the recursive
+majority argument of Karde\c{s} \cite{kar}, the monotone lower bound of
+Cavalar, Kumar and Rossman \cite{ckr}, and a grouped version of the
+transcript decoder from our vector note \cite{rank}. No priority is claimed.
+
+\section{Result}
+All logs are binary. $M$ counts vertices, not input bits. For even $M$,
+$H_M$ tests whether a simple graph has a clique of size $M/2$.
+Circuits use binary AND/OR, constants, positive inputs, unary NOT and
+unrestricted fan-out. Charge every gate once, including negations of
+inputs. Group the NOT gates in any ordered groups of widths $w_1,\ldots,w_d$
+such that each NOT input depends structurally only on primary inputs
+and earlier groups through monotone gates. In particular there are
+no dependencies within a group. Let $a_i(x)$ count the ones at the
+\emph{inputs} of group $i$. Write $a(x)$ for the lexicographically
+ordered tuple of counts and $R$ for its number of distinct attained
+values over all graphs.
+
+\begin{theorem}
+For every fixed $D>0$, every sufficiently large even $M$ and every
+exact circuit for $H_M$ of size at most $M^D$, every legal grouping satisfies
+\[
+ 2^{\sum_i w_i}\ \ge\ \prod_i(1+w_i)\ \ge\ R\
+ \ge\ \Omega_D\left(\frac{M}{(\log M)^2(\log\log M)^5}\right).
+\]
+In particular the number of NOT gates is at least
+\[
+ \log M-2\log\log M-5\log\log\log M-O_D(1).
+\]
+\end{theorem}
+The displayed HALF-CLIQUE guarantee in Section 4 of \cite{kar} is
+$\log M-(4+\epsilon)\log\log M-O(1)$. We change its seed encoding
+and bound realized count tuples. The separate single-output NP-complete
+family of Section 3 of that paper already has leading correction
+$2\log\log$ in its own input parameter. Our comparison is specifically
+with HALF-CLIQUE. Our prior vector theorem required independent outputs.
+Here there is only one answer bit and no complemented control outputs.
+
+\section{Decoding a group without knowing its individual bits}
+\begin{lemma}
+The tuple $a$ is nondecreasing on comparable inputs. For any fixed
+legal-range tuple $t$, there are monotone circuits computing $[a\ge t]$,
+$[a>t]$, and a bit $B_t$ agreeing with the circuit output on $a=t$.
+Their combined size is at most $K(s+1)^3$ for an absolute $K$, where
+$s$ counts the original gates. No list of attainable tuples is required.
+\end{lemma}
+\begin{proof}
+On comparable inputs the first group has coordinatewise ordered pre-NOT
+bits. Equal counts imply identical bits, hence identical NOT outputs.
+Induct up to the first count difference, which can only be an increase.
+
+For a trial simulation replace NOT $j$ of group $i$ by the monotone test
+that at least $t_i$ of its \emph{other} pre-NOT bits are one. If the
+group has exactly $t_i$ ones this returns its correct complement, also
+when $t_i=0$ or $w_i$. Evaluate the original monotone wiring once with
+these replacements. Up to and including the first group whose actual
+count differs from $t_i$, trial pre-NOT bits are correct. Therefore
+lexicographic comparison of trial counts with $t$ gives the true
+comparison. Implement it from the last coordinate backwards, using
+\[
+ [b_i>t_i]\ \vee\ ([b_i\ge t_i]\wedge\text{suffix result}),
+\]
+where $b_i$ is the trial count. The empty suffix is true for weak
+comparison and false for strict comparison. The simulated output
+supplies $B_t$. Thresholds on $w$ wires cost $O((w+1)^2)$ by the
+usual recurrence for at least $j$ ones among the first $i$ inputs.
+There are $w_i$ replacements and two comparison tests per group.
+Summing cubes and charging the original DAG once proves the bound.
+\end{proof}
+
+\section{Separating the two recursive branches}
+For a nonconstant monotone seed $h$, define $T_0=h$ and
+\[
+ T_{j+1}(X,Y,Z)=\maj(T_j(X),T_j(Y),h(Z))
+\]
+on disjoint inputs as in \cite{kar}. Write $L(h)$ for monotone gate size.
+\begin{lemma}
+If $L(h)>K'(s+1)^3$ for a sufficiently large absolute $K'$, any size
+at most $s$ circuit for $T_j$ realizes at least $2^{j+1}$ count tuples.
+\end{lemma}
+\begin{proof}
+A single tuple at a leaf would give a monotone circuit by the decoder.
+At an internal node set $X=1,Y=0$, leaving $h(Z)$. Write $b(z)=a(1,0,z)$
+and define
+\[
+ u=\min_{h(z)=1} b(z),\qquad v=\max_{h(z)=0} b(z).
+\]
+If $u\ge v$, then
+\[
+ [b(z)>u]\ \vee\ ([b(z)\ge u]\wedge B_u(1,0,z))
+\]
+computes $h$. For a negative input the rank is at most $u$, and on
+ties the decoder is exact. For a positive input it is at least $u$.
+This contradicts the assumed monotone lower bound. Hence $u<v$.
+
+Choose a positive $z_+$ attaining $u$ and a negative $z_-$ attaining $v$.
+On $(X,0,z_+)$ the output is $T_j(X)$ and every tuple is at most $u$.
+On $(1,Y,z_-)$ the output is $T_j(Y)$ and every tuple is at least $v$.
+These ranges are disjoint even though both restrictions use the same
+gates. Keep all gates, including constants, and the original grouping
+under restriction. Apply induction to both children and add their
+numbers of attained tuples. This never recursively expands the decoder.
+\end{proof}
+
+\section{A smaller compatibility graph}
+For a sufficiently large prime $p$ take the Harnik--Raz seed of
+\cite[Section 2.7, Theorem 2.19]{ckr}. The parameters satisfy
+$k=\Theta(\sqrt p)$ and $c=\Theta(\sqrt p/\log p)$. On $p$ input bits
+it asks whether some polynomial over $\mathbb F_p$ of degree below $c$
+has more than $k/2$ distinct values on $1,\ldots,k$, all belonging to
+the input set. The cited lower bound is
+\[
+ L(h)\ge 2^{\alpha\sqrt p/\log p}
+\]
+for an absolute $\alpha>0$ and the cited parameter choices.
+
+\paragraph{Verifier size.}
+Guess $c$ coefficients of $\lceil\log p\rceil$ bits, checking range.
+Horner evaluation takes $O(kc)$ field operations. Schoolbook multiplication
+and binary long division by the fixed modulus use $O(\log^2 p)$ Boolean
+gates per operation. To avoid $kp$ separate membership tests, sort
+$p$ data records and $k$ query records together by address, data first
+on ties. Each data record carries the corresponding input bit. Pad with
+distinctly tagged dummy records sorting last. A bitonic sorting network
+on the next power of two uses $O(p\log^2 p)$ comparisons \cite{batcher};
+comparison and conditional exchange cost $O(\log p)$ gates per record pair.
+Scan in sorted order, propagating the latest data bit, checking it at
+every query and counting distinct queried addresses. Discard dummies.
+Use $O(p\log p)$ gates for this scan. This gives a Boolean witness
+verifier of size $O(p\log^3 p)$ including all routing.
+
+\paragraph{Positive projection.}
+On witness bits $y\le x$ run the verifier for $h(y)$ with guessed
+coefficients. Such a witness exists exactly when $h(x)=1$ by monotonicity.
+Use distinct witnesses for the $2^{j+1}-1$ seed occurrences and evaluate
+their verification bits by the majority tree. False seeds cannot be
+reported true and all true seeds can be witnessed simultaneously.
+Encode all gates by constant-width clauses and require the root to be
+one. There are $O(2^jp\log^3 p)$ variables and clauses. Handle $y\le x$
+outside the CNF to keep the free inputs positive.
+
+Use one binary choice part per variable and one constant-size part of
+satisfying local assignments per clause. Different parts are adjacent
+exactly on consistent partial assignments. Add one mandatory singleton
+part whose vertex is adjacent to all others except that its edge to
+each choice $y_i=1$ is the corresponding free bit $x_i$. Use fresh
+indices within each occurrence. With $q$ parts, a $q$-clique is exactly
+a consistent accepting witness. This gives $N\le C2^jp\log^3 p$
+vertices. The graph can have quadratically many edges, but a monotone
+projection fixes or renames wires and adds no gates. For $N\le M/2$,
+add $M/2-q$ mutually adjacent vertices complete to the original graph
+and $M/2-(N-q)$ isolated vertices. This yields exactly $M$ vertices
+and threshold $M/2$.
+
+\paragraph{Parameters.}
+Let $l=\log M$. Choose a prime between $\lceil A l^2(\log l)^2\rceil$
+and twice that number by Bertrand's postulate. For sufficiently large
+constant $A=A(D)$, $\alpha\sqrt p/\log p$ exceeds
+$\log(K'(M^D+1)^3)$ eventually. Choose the largest $j$ with
+$C2^jp\log^3 p\le M/2$. Then
+$2^{j+1}=\Omega_D(M/(l^2(\log l)^5))$.
+The projection cannot enlarge the tuple image. The two lemmas now
+prove the theorem.
+
+\section{Attempting the unrestricted step}
+A one-group inverter of all $M(M-1)/2$ edge bits followed by dual-rail
+evaluation simulates any ordinary size-$s$ circuit at cost $O(s+M^2)$.
+It realizes $M(M-1)/2+1$ counts. Even on the projection above it
+realizes one plus the number of free bits, since they occur on distinct
+edges. Thus the theorem permits this implementation. Counting reachable
+tuples alone cannot rule out a polynomial solver. Repeated copies of
+the same gate are never charged as independent merely because their
+values vary. Perfect matching is the seed of the original restricted
+argument in \cite{kar}, which also explains why monotone seed hardness
+does not suffice to separate P from NP.
+
+The decoder assumes ordinary monotone gates between NOT groups.
+An opaque nonmonotone oracle invalidates this premise. That observation
+does not supply a nonrelativizing or nonalgebrizing transfer \cite{aw}.
+The missing step is an independent lower bound on the cost of processing
+the attainable regions in general circuits. No conditional separation
+is being substituted for that step.
+
+\begin{thebibliography}{9}
+\bibitem{kar} G. Karde\c{s}, \textit{Nearly Optimal Negation Bounds for
+Monotone Boolean Functions}, arXiv:2612.00464, Sections 2--4.
+\bibitem{ckr} B. Cavalar, M. Kumar and B. Rossman, \textit{Monotone
+Circuit Lower Bounds from Robust Sunflowers}, arXiv:2012.03883.
+\bibitem{batcher} K. Batcher, \textit{Sorting networks and their
+applications}, AFIPS Spring Joint Computer Conference, 1968.
+\bibitem{rank} Project note, \textit{Adding negation budgets across
+independent outputs}, \texttt{rank\_sum.tex}.
+\bibitem{aw} S. Aaronson and A. Wigderson, \textit{Algebrization: A new
+barrier in complexity theory}, ACM Trans. Computation Theory, 2009.
+\end{thebibliography}
+\end{document}
