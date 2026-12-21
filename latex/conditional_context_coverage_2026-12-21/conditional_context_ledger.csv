@@ -1,0 +1,12 @@
+result,source_or_operation,charged_resource,scope,status
+CCRC-E1,U3486 and conditional entropy chain rule,target address unit load and context size factor a+1,arbitrarily overlapping target descriptors and fixed contexts,proved
+CCRC-E2,ordered entropy chain rule,target unit load and explicit permutation,context preceding all target coordinates,proved
+CCRC-E3,mutual parity example,one bit deficit for q+1 cyclic constraints,normalization sharp,proved
+CCRC-A1,U3486 sparse LP witness,N descriptors plus rational weights and optional explicit permutation,expanded input length N,proved
+CCRC-A2,conditional degree and membership scan,all target words and n-bit seeds on challenged descriptors,fixed Sigma3 prefix predicate,proved
+CCRC-A3,variable context port capacity,entire description and all unused ports; context addresses explicitly charged,single table for arbitrary polynomial context widths,proved
+CCRC-P1,U0405 and U3472 indexed resolution,degree-bound miter and all-witness rejection miter generators and all binary address widths,sound compact verification only,proved
+CCRC-S1,minimum M selection,fixed PH and polynomial cap; actual relation evaluation separate from selection,conditional on P=NP,proved implication
+CCRC-H1,conditional-context coverage hypothesis,superpolynomial certified score with fixed polynomial description cap,ordinary exponential circuit family,open
+CCRC-O1,U3480 TQBF and F3 multilinear extension,all external oracle query ports explicit,semantic oracle lift fails,proved scoped
+CCRC-T1,conditional_context_check.js,random finite systems and exact BigInt comparisons,3000 systems including 1500 nonempty planted; 500 semantic miters; 7 parity controls,passed
