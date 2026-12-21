@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional result from local matrix compression · December 21, 2026
+
+[Four-page proof (PDF)](latex/patch_compression.pdf) · [LaTeX source](latex/patch_compression.tex)
+
+**P versus NP remains open.** If P = NP, a polynomial-time generator can print matrices in which every sufficiently large ordered square patch resists a combination of low rank, short circuit predictions, overlapping rectangle flips and sparse errors. The proof allows patches down to side 16 times the ceiling of log₂ n. The converse hypothesis H, that every generator admits at least one such compressible patch at infinitely many sizes, would imply P ≠ NP. H is unproved and may be false. The paper explains its connection to range avoidance and the remaining oracle barriers.
+
 ## Conditional separation from approximate circuit size · December 21, 2026
 
 [Read the proof (PDF)](latex/conditional_history.pdf) · [LaTeX source](latex/conditional_history.tex)

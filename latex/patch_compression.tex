@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{153753}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\textcolor{ink}{COMPUTATIONAL COMPLEXITY}}\rhead{\textcolor{accent}{Conditional result}}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\hdr}[1]{\section*{\color{ink}#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} A local matrix compression hypothesis\\[4pt] implying $\PP\ne\NP$}\\[9pt]
+Research note $\cdot$ 21 December 2026
+\end{center}
+\textbf{Status.} The implication is proved. Its premise is open and may be false.
+The argument gives no unconditional separation and does not overcome
+relativization or algebrization. No novelty or independent certification is claimed.
+
+\hdr{1. The hypothesis}
+All logarithms are base two. A generator is one deterministic polynomial-time algorithm
+which, on unary input $1^n$, writes an explicit $n\times n$ binary matrix $M_n$.
+Its polynomial exponent can depend on the algorithm. A patch chooses two ordered
+lists of $k$ distinct indices each, one for rows and one for columns. They need
+not be consecutive. We allow every integer
+\[
+ 16\lceil\log n\rceil\le k\le n,\qquad k\ge2.
+\]
+Call a patch compressible when its matrix is the entrywise XOR
+\[
+                  A\oplus P\oplus R\oplus E
+\]
+of the following four components, with all budgets available simultaneously.
+
+\begin{center}
+\begin{tabular}{@{}lp{0.73\linewidth}@{}}
+\toprule
+Term & Permitted representation \\ \midrule
+$A$ & Any matrix of rank at most $\lfloor k/4\rfloor$ over $\F$.\\
+$P$ & A Boolean predictor on the two local indices, using a circuit description of at most $\lfloor k^2/16\rfloor$ bits.\\
+$R$ & The XOR of at most $\lfloor k^2/(64\lceil\log k\rceil)\rfloor$ axis-parallel rectangles in the chosen order.\\
+$E$ & Arbitrary errors in at most $\lfloor k^2/16\rfloor$ entries.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use a fixed binary topological gate-list encoding with AND, OR, NOT, constants,
+binary wire addresses and an output address. Invalid codes are rejected. Evaluation
+is polynomial in the code and input lengths. Fan-out and reuse are unrestricted.
+There is no free advice for the predictor. Empty rectangle lists are allowed.
+
+\textbf{Hypothesis H.} For every generator, infinitely many $n$ admit at least
+one compressible patch. Its location, order, size and decomposition may all
+depend on $n$. No efficient discovery is required.
+
+\begin{theorem}
+If H holds, then $\PP\ne\NP$. More precisely, $\PP=\NP$ implies a
+single generator avoiding every permitted patch at every sufficiently large size.
+\end{theorem}
+The hard direction is H. It concerns all uniform generators, including any
+one constructed by a hypothetical collapse. The assertion is much stronger
+than finding a compressible patch in a particular solver trace.
+\newpage
+\hdr{2. Counting every allowed choice}
+\begin{lemma}
+For a uniform random binary $n\times n$ matrix the probability of any
+compressible patch is $2^{-\Omega((\log n)^2)}$ or smaller. In particular,
+a matrix with no such patch exists for every sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+Fix $k$ and the two ordered lists. Their entries determine $k^2$ distinct,
+independent random bits. We bound the logarithm of the number of possible
+patches, charging overlap only once.
+
+\textbf{Rank.} Set $r=\lfloor k/4\rfloor$. Choose $r$ row positions spanning
+the rows, padding a basis with additional rows if necessary. Record the selected
+rows and $r$ coefficients for each remaining row. The cost in bits is at most
+\[
+ k+rk+(k-r)r\le k+7k^2/16.
+\]
+\textbf{Predictor.} All descriptions of length at most $\lfloor k^2/16\rfloor$
+give fewer than $2^{k^2/16+1}$ possibilities.
+
+\textbf{Rectangles.} Repetitions cancel in pairs and order does not matter.
+There are $D=\binom{k+1}{2}^2\le k^4$ distinct rectangles.
+For $t=\lfloor k^2/(64\lceil\log k\rceil)\rfloor$ the logarithm of the count is
+\[
+ \log\sum_{i=0}^t\binom Di
+ \le \log(t+1)+t\log(eD/t)
+ \le (1/32+o(1))k^2.
+\]
+Here $e$ is Euler's number and the zero-budget case has cost zero.
+The last bound uses $\log(eD/t)\le 2\log k+O(\log\log k)$.
+
+\textbf{Errors.} The standard binomial bound costs at most $H_2(1/16)k^2$
+bits, with $H_2(p)=-p\log p-(1-p)\log(1-p)$. It follows by assigning each
+error pattern its Bernoulli-$p$ probability, at least $2^{-k^2H_2(p)}$
+for weight at most $pk^2$ when $p\le 1/2$.
+
+\textbf{Location and order.} There are at most $n^{2k}$ pairs of lists, costing
+$2k\log n\le k^2/8$ bits. This includes both permutations.
+
+Adding the rates gives
+\[
+ \rho=7/16+1/16+1/32+H_2(1/16)+1/8
+      =0.9935400666\ldots<1.
+\]
+The strict inequality also follows from $15^{30}>2^{117}$, which implies
+$H_2(1/16)<11/32$. The $o(1)$ term tends uniformly to zero over the eligible
+range because the minimum $k$ tends to infinity. For all large $n$, a union
+bound over sizes gives at most $n\,2^{-0.003(16\lceil\log n\rceil)^2}$.
+No independence between different patches is used.
+\end{proof}
+\newpage
+\hdr{3. Constructing the hard family under collapse}
+\begin{proof}[Proof of Theorem 1]
+For an explicit matrix $M$, a witness $w$ names a patch and its four components.
+It uses polynomially many bits in $n$. Check the distinct ordered indices,
+budgets, rank by binary elimination, circuit syntax, rectangle endpoints,
+error weight and every patch entry. Call the resulting deterministic
+polynomial-time predicate $\mathrm{Bad}(M,w)$. Reject all malformed witnesses.
+The witness may simply give all of $A$ explicitly. The counting code need
+not be the verification format.
+
+For a prefix $p$ of the row-major matrix, ask
+\[
+ Q(1^n,p)=
+ \exists M\in\{0,1\}^{n^2}\quad
+ \forall w\quad
+ [p\text{ is a prefix of }M\ \land\ \neg\mathrm{Bad}(M,w)].
+\]
+The universal block ranges over padded polynomial-length encodings, including
+at least one string. This fixed language is in $\Sigma_2^P$.
+If $\PP=\NP$, then $Q\in\PP$. Indeed the existence of a bad witness is
+then decidable deterministically in polynomial time. Complement that test
+and eliminate the remaining existential block by the same assumption.
+
+Start with the empty prefix. If it fails, output the zero matrix. Otherwise
+append a zero whenever the new prefix passes and append a one in the other
+case. At every step some extension still passes. After $n^2$ steps we have
+a full matrix with no bad witness. The lemma makes the fallback unnecessary
+for every sufficiently large $n$. This is one uniform polynomial-time
+generator, contradicting H.
+\end{proof}
+
+\textbf{Charges.} The prefix test receives $1^n$ and at most $n^2$ prefix
+bits. A direct verifier may use polynomial time for each of $k^2$ entries.
+If the collapsed decision routine costs $O(n^q)$ for all prefixes, the
+generator costs $O(n^{q+2}+n^4)$ including copying. Output costs $n^2$ bits.
+Sequential work space and head movement are bounded by the elapsed time
+and cumulative work space by its square. No uniform exponent over generators,
+magical feasibility oracle, cheap history index or uncharged multiple-output
+construction is assumed.
+
+\textbf{Immediate corollary.} Under $\PP=\NP$ this family has every eligible
+patch at Hamming distance greater than $\lfloor k^2/16\rfloor$ from every
+rank-$\lfloor k/4\rfloor$ matrix, by using zero predictor and no rectangles
+for large $k$. Even a tiny patch is allowed to choose its own predictor.
+No efficient SAT algorithm follows from a low-rank patch elsewhere.
+\newpage
+\hdr{4. Why this does not settle the premise}
+\textbf{Range avoidance.} The counting proof can be implemented as a
+polynomial-time decoder. For each size store the rest of the matrix explicitly,
+the selected indices, the spanning rows and coefficients, a predictor, and
+the indices of the rectangle and error subsets in size-then-lexicographic order.
+Binomial counts and unranking use polynomial-length integer arithmetic.
+Fixed-length fields use ceilings, with $O(\log n)$ extra bits to select the
+size and handle padding. For all sufficiently large $n$ these encodings
+fit in $n^2-1$ bits because the saving is $\Omega(\log^2 n)$.
+Pad to this length and map invalid inputs to the zero matrix. For large $n$
+zero has a compressible patch. Hence the range equals the matrices with a
+compressible patch. The finitely many exceptional sizes can use a constant map.
+
+Thus H says precisely that this particular uniform decoder has no
+polynomial-time unary generator avoiding its range at every sufficiently
+large length (indexed by $n$). This is a serious assumption. If such range
+avoidance is efficiently possible, H is false, with no implication that
+$\PP=\NP$. Korten and Santhanam give conditional results pointing toward
+efficient explicit constructions \cite{ks}. Alman and Chen study different
+rank regimes and oracle constructions \cite{ac}. The counting and prefix
+selection method is standard. No result cited here establishes H.
+
+\textbf{Connection to replay.} A rectangle records a block of persistent
+errors under XOR, and rank factors can share information across rows.
+Allowing a freely chosen patch avoids the need to reconstruct a whole trace.
+The theorem changes the target to arbitrary explicit output matrices.
+It does not prove that a compressible patch authenticates a computation.
+A generator can print any matrix on a write-only output tape. Locality of
+tape motion alone therefore cannot supply H.
+
+\textbf{Barriers.} The counting argument does not use an oracle.
+The prefix construction works relative to an oracle when the same oracle is
+allowed to the generator under the corresponding collapse. In particular
+this is not a nonrelativizing or nonalgebrizing resolution \cite{aw}.
+Any full argument must still establish a special property of ordinary
+computation or replace H. No appeal to ETH or SETH is made.
+
+\textbf{Project provenance.} The earlier
+\href{https://github.com/j15marti/pvsnp/blob/19353a487f06004d90178f1b78b05ab91ff5baee/research/three_spine_agents/A1_cas_microscopic_decomposition/2026-12-14_015511Z_blockwise_advice_range_avoidance_high_audit.md}{U2349 blockwise advice audit}
+is a related restricted diagonal, not a premise. The
+\href{https://github.com/j15marti/pnp/blob/main/experiments/dynamic_synthesis_reachable_splice_20261121.py}{pnp checkpoint reachability audit}
+and the project note \emph{Rectangle Replay} motivated the cost model.
+
+\begin{thebibliography}{3}\small
+\bibitem{ks} O. Korten and R. Santhanam. \href{https://doi.org/10.4230/LIPIcs.CCC.2025.35}{How to Construct Random Strings}. CCC, 2025, Lemma 27 and surrounding discussion.
+\bibitem{ac} J. Alman and L. Chen. \href{https://doi.org/10.1137/20M1322297}{Efficient Construction of Rigid Matrices Using an NP Oracle}. SIAM Journal on Computing.
+\bibitem{aw} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}. ACM Transactions on Computation Theory, 2009.
+\end{thebibliography}
+\end{document}
