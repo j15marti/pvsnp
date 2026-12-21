@@ -1,5 +1,12 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## CAUC-II: conditional separation from local safety envelopes · December 21, 2026
+
+[LaTeX proof](latex/cauc_envelope_2026-12-21/CAUC_Envelope.tex) · [Finite checks (JavaScript)](latex/cauc_envelope_2026-12-21/check_envelope.js) · [Proof commit](https://github.com/j15marti/pvsnp/commit/b610df6d920d8be564c8aab9c115216f56d8944d)
+
+**Conditional only. P versus NP remains open.** Significant improvement over CAUC-I: replace exact split histories, the global checkpoint circuit and four quantifier blocks by a two-block local inductive safety envelope over possible overlapping tape windows, without replay or reconstruction of the true history. Under P = NP, one fixed self-tagged ordinary machine enters a blank idle configuration before the fourth root of its clock for every sufficiently large fixed even exponent, but any sound envelope for its first half-exponent interval still costs more than a fixed positive power of the clock. All later checkpoints and interval histories are trivial. The new hypothesis Q concerns only these quiescent sources and nonuniform overapproximations at infinitely many lengths; the original hypothesis H implies Q, and Q implies P ≠ NP. A conditional same-trace comparison shows why exact history hardness does not automatically imply envelope hardness. Q and both barrier bypasses remain unproved. Finite width-one and width-two inclusion checks passed; independent proof review and LaTeX compilation are pending.
+
+
 ## Recursive coloring update · A common theta certificate and a conditional criterion
 
 [Proof (PDF)](latex/recursive_color_theta_2026-12-21/Fiber.pdf) · [LaTeX](latex/recursive_color_theta_2026-12-21/Fiber.tex) · [Exact checks](latex/recursive_color_theta_2026-12-21/fiber_check.py) · [Earlier trace argument](latex/recursive_color_trace_2026-12-21/Trace.pdf)
