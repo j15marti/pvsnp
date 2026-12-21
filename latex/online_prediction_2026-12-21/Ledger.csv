@@ -1,0 +1,15 @@
+ID,Operation,Charge,Status,Provenance
+OP01,Version space membership,poly(n+s) per description,proved,Manuscript p3
+OP02,Projection and translates,polynomial with m=64s(s+1)^3,proved,Manuscript p2
+OP03,Deterministic quantifier test,unspecified fixed polynomial under P=NP,conditional,Manuscript p2
+OP04,Mistake list,s(n+1) plus bookkeeping,conditional,Manuscript p3
+OP05,Replay,prefix of D and one prediction,conditional,Manuscript p4
+OP06,Exact circuit reconstruction,s bounded quantifier tests,conditional,Manuscript p4 and TR58 section TR61
+OP07,Compatibility,M polylog M time and polylog M workspace,conditional,Manuscript p5
+OP08,Generator and policy,(A+M+1) poly(b) if stated promises hold,conditional,Two Orders and manuscript p6
+OP09,Efficient mistake lower bound,s+1 mistakes,open,Manuscript H
+OP10,Streaming lower bound,no uniform one pass with polynomial b delays and memory,open,Manuscript Theorem 3
+OP11,Oracle audit,upper bound relativizes,limitation,Aaronson Wigderson and manuscript p6
+OP12,Prior project checks,rectangular transitions and witness replacement,background,j15marti/pnp README 00e36cab
+OP13,Prior project checks,core replay and exact interfaces,background,j15marti/pvsnp Breakthroughs 17a28e76
+OP14,Equivalence checking and sweeping,no theorem imported,background,berkeley-abc/abc sswCore.c fd96c4f3 and arminbiere/cadical sweep.cpp 53f1934c

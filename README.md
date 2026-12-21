@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional P vs NP result from online prediction · December 21, 2026
+
+[Read the proof (PDF)](latex/online_prediction_2026-12-21/Online_Prediction.pdf) · [LaTeX](latex/online_prediction_2026-12-21/Online_Prediction.tex) · [Finite checks](latex/online_prediction_2026-12-21/check.py) · [Cost ledger](latex/online_prediction_2026-12-21/Ledger.csv)
+
+Under **P = NP**, a deterministic polynomial-time-per-example learner makes at most *s* mistakes on any sequence consistent with an *s*-bit Boolean circuit description. In known address order, it can recover an equally short circuit in one pass. This yields a streaming algorithm for compatible lists when one side has a hidden short generator. Forcing *s* + 1 mistakes against every efficient learner, or proving the stated streaming lower bound, would imply **P ≠ NP**. **Both lower bounds are open.** The learning argument relativizes. This is a conditional implication, not a resolution of P vs NP.
+
 ## Conditional separation via Toeplitz codes (TR63, December 21, 2026)
 
 **P versus NP remains open.** [Proof (PDF)](latex/TR63_toeplitz/TR63.pdf) · [LaTeX](latex/TR63_toeplitz/TR63.tex) · [Checks and ledger](latex/TR63_toeplitz/)

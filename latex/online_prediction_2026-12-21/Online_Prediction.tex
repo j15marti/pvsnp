@@ -1,0 +1,133 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,geometry,hyperref,fancyhdr,booktabs}
+\geometry{left=.9in,right=.9in,top=.93in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=30pt}
+\definecolor{navy}{HTML}{17334B}
+\definecolor{accent}{HTML}{096B67}
+\definecolor{ice}{HTML}{EFF7F5}
+\definecolor{muted}{HTML}{475F72}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={Online prediction and hidden circuits}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{muted}P versus NP\quad /\quad Research note}
+\fancyfoot[L]{\small\sffamily\color{muted}21 December 2026\qquad Online prediction and hidden circuits}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\raggedbottom\emergencystretch=2em\linespread{1.06}
+\newcommand{\topic}[2]{{\sffamily\bfseries\color{accent}#1\par}\vspace{1pt}{\color{navy}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{navy}#1}\par\nobreak}
+\newcommand{\boxit}[1]{\par\vspace{4pt}\begingroup\setlength\fboxsep{11pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}\endgroup\par\vspace{2pt}}
+\newcommand{\SAT}{\mathsf{SAT}}\newcommand{\UNSAT}{\mathsf{UNSAT}}
+
+\newcommand{\pp}{\mathsf{P}}\newcommand{\np}{\mathsf{NP}}\newcommand{\co}{\mathsf{coNP}}\newcommand{\ph}{\mathsf{PH}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\pl}{\operatorname{polylog}}
+\newcommand{\ok}{\hfill$\square$}
+\newcommand{\plink}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\F}{\FF_2}
+\newcommand{\TV}{\operatorname{TV}}
+\begin{document}
+\topic{01\quad /\quad CONDITIONAL SEPARATION}{Online prediction and hidden circuits}
+{\large A mistake bound and a one-pass algorithm for compatible lists}
+
+\boxit{\textbf{Status.} The implications below are proved. Each proposed lower bound is an open hypothesis. The argument does not separate $\pp$ and $\np$ unconditionally. Its learning step relativizes.}
+
+\hd{A finite prediction target}
+Fix an ordinary, polynomial-time decodable binary circuit encoding. For definiteness, a description of exactly $s$ bits encodes an acyclic AND, OR, NOT circuit with constants and a designated output, using self-delimiting records and zero padding. Ignore malformed descriptions. Count descriptions, including duplicates, and charge all indices and wiring. Set $s=n^2$ for the separation target. The learner receives $1^n$, then a sequence of $n$-bit addresses. At each address it predicts one bit before receiving the label. A single hidden valid description must agree with every label. Addresses may depend on the learner's predictions.
+
+\textbf{Hypothesis H.} For every deterministic uniform learner with polynomial initialization, polynomial worst-case time per example and polynomial workspace in $n$, there are arbitrarily large $n$ and a realizable finite sequence forcing at least $n^2+1$ mistakes.
+
+\textbf{Theorem 1.} H implies $\pp\ne\np$. Under $\pp=\np$, the stronger upper bound of at most $s$ mistakes holds for any supplied unary $s\ge1$, with resources polynomial in $n+s$, independent of sequence length.
+
+\hd{Why this is a separate question}
+H asks about efficient prediction on a class of ordinary circuits. It mentions no self-referential input, SAT solver or rejecting computation. The elementary counting bound already gives an inefficient predictor with at most $s$ mistakes. A proof of H would therefore have to separate computationally efficient prediction from unrestricted prediction. A large number of functions or a hard order of addresses by itself cannot do that.
+
+The proof uses the halving idea and approximate set-size comparison from exact learning [1]. We give all quantitative details for the precise integer threshold. No priority claim is made.
+\newpage
+\topic{02\quad /\quad COUNTING}{A finite comparison using three quantifier blocks}
+Let $T\subseteq\{0,1\}^m$ have a polynomial-time membership test in the available short parameters. For nonempty $T$, let $K(T)$ be the largest $k\in\{0,\dots,m\}$ for which a binary linear map $H$ to $k$ bits and $m+1$ shifts $z_i$ satisfy
+\[
+ \forall y\in\{0,1\}^k\quad \exists i,\ w\in T\quad H w+z_i=y .
+\]
+The outer existential choice of the matrix and shifts, the universal $y$ and the inner witness form a $\Sigma_3^P$ test when all parameters have polynomial length. Empty sets are detected separately. Under $\pp=\np$ the polynomial hierarchy collapses to $\pp$, so all $m+1$ candidate values can be tested deterministically in polynomial time.
+
+\textbf{Claim.} $\log_2|T|-1\le K(T)\le\log_2|T|+\log_2(m+1)$.
+
+The upper bound counts shift-image pairs. For the lower bound let $k=\lfloor\log_2|T|\rfloor$ and $h=2^k$. For a uniformly random binary matrix the expected number of ordered collisions, counting the diagonal, is
+\[
+ |T|+|T|(|T|-1)/h \le 2|T|^2/h.
+\]
+Indeed a nonzero difference maps to zero with probability $1/h$. For some matrix the collision count is at most this bound. Cauchy--Schwarz on the fiber sizes gives an image of size at least $h/2$. With $m+1$ independent uniform shifts, the expected number of missed targets is at most $h/2^{m+1}<1$. Hence covering shifts exist. Random choices prove existence only. The algorithm uses the deterministic quantifier test.\ok
+
+\hd{Precision}
+Take $r=64(s+1)^3$, $m=rs$. Compare nonempty sets of $s$-bit descriptions by $K$ on their $r$-fold Cartesian powers. The larger score selects a set whose size is within the factor
+\[
+ \rho=(2(m+1))^{1/r}\le 2^{1/(4s)}
+\]
+of the larger cardinality. Indeed $2(m+1)\le 2^8(s+1)^4$ and $8+4\log_2(s+1)\le r/(4s)$. Products are tested one tuple at a time.
+\newpage
+\topic{03\quad /\quad PROOF OF THEOREM 1}{Store mistakes only}
+Let $D$ be the list of examples on which a mistake was made. At address $x$ partition the descriptions consistent with $D$ into $T_0,T_1$ according to the bit they output on $x$. A label previously predicted correctly is deliberately omitted from $D$. The true description always remains. Membership in either set is checked by circuit evaluation on $D$ and $x$. No prior prediction computation occurs inside this test.
+
+If one set is empty, predict the other label. Otherwise predict the larger score from page 2, breaking ties deterministically. Append $(x,y)$ to $D$ exactly on a mistake. If $V$ is the number of consistent descriptions before a mistake, the number after it is at most
+\[
+ V\,\frac{\rho}{1+\rho}\ \le\ V\,2^{-1+1/(4s)}.
+\]
+After $s+1$ mistakes the count would be at most
+\[
+ 2^{s-(s+1)(1-1/(4s))}<1.
+\]
+This contradicts realizability. The algorithm may switch to a fixed fallback on any malformed or inconsistent stream or upon exceeding its cap. Thus even a nonpromised stream cannot force unbounded memory.
+
+The persistent example list uses $s(n+1)$ bits plus bookkeeping. The temporary test has $m=O(s^4)$ bits per product tuple, $O(m^2)$ matrix and shift bits, and a polynomial-size evaluation. The collapsed deterministic computation has an unspecified fixed polynomial exponent. It is charged to worst-case time and workspace per example. No enumeration of the version space or unit-cost oracle is used. This proves Theorem 1.\ok
+
+\hd{A possible lower-bound argument that fails}
+An adversary can flip each prediction and then store the transcript in a lookup circuit. To force $s+1$ errors this way one must still fit \emph{all} labels and their addressing logic into $s$ description bits. The raw label string alone has $s+1$ bits. Generating labels by simulating the learner can require an arbitrary polynomial in $s$. Neither argument provides the required short target. This does not exclude an adversary tailored to efficient learners.
+\newpage
+\topic{04\quad /\quad STREAMING}{Recover a small circuit without receiving it}
+\textbf{Theorem 2.} Under $\pp=\np$, a truth table in lexicographic order promised to have an $s$-bit circuit can be read once, with $\poly(n+s)$ worst-case work per bit and workspace. In $\poly(n+s)$ additional time it is possible to output a valid $s$-bit description for the table. Here $s$ is given in unary.
+
+Run Theorem 1, keeping the mistake list. For any requested address $x$, a decoder predicts using just those saved mistakes at addresses strictly smaller than $x$. If $x$ itself is saved, return its recorded bit. Otherwise return the prediction. This reproduces exactly the state before $x$, since correct predictions do not change the list and the predictor is deterministic and stateless beyond that list.
+
+One more collapse step converts this decoder to a description of the original size. For a proposed prefix ask whether there is a valid $s$-bit completion $c$ such that
+\[
+ \forall x\in\{0,1\}^n\qquad c(x)=\operatorname{Decode}(D,x).
+\]
+Under the working hypothesis the decoder is already a fixed polynomial-time algorithm. The new predicate is in $\Sigma_2^P$ and hence in $\pp$. Prefix search takes at most $s$ such tests, and existence follows from the promise. The resulting circuit need not be the supplied stream's original generator.\ok
+
+\hd{Allow sparse exceptions}
+If at most $e$ entries disagree with an $s$-bit circuit, attach $e$ explicit address comparisons and a correction bit per entry. With ordinary indexed Boolean gates a sufficient padded size is $O((s+e(n+1)+1)\log(n+s+e+2))$. Use this enlarged cap throughout. For polynomial $e,s$ all processing remains polynomial per bit. This version recovers a circuit for the actual stream, including the exceptions.
+
+\hd{Scope}
+Unknown order is a separate problem. The decoder uses the efficiently known position of every address. The mistake theorem itself holds in arbitrary order. The reconstruction argument uses a fixed known ordering.
+\newpage
+\topic{05\quad /\quad APPLICATION}{Two arbitrary lists with one hidden generator}
+Let $M=2^b$ and $q=b^2$. Each list contains $M$ partial assignments on $q$ coordinates, with symbols $0,1,*$. Pad each record to a power of two $L=2^{\lceil\log_2(2q)\rceil}$ bits after using two bits per symbol. Use fixed zero padding. The promise excludes invalid symbol codes. The first list arrives in index order and then the second in index order. The task asks whether some pair agrees at every coordinate specified by both. The list supports can all differ.
+
+Promise only that the first list's bit table has an ordinary Boolean circuit of description length at most $b^4$ on $n=b+\log_2 L$ address bits. The algorithm is not given that circuit. The second list is arbitrary.
+
+\textbf{Theorem 3.} Under $\pp=\np$, one deterministic uniform pass suffices with $\poly(b)$ workspace, $\poly(b)$ worst-case time per record, and $\poly(b)$ initialization and finalization. A compatible pair of indices can be returned on yes instances.
+
+Apply Theorem 2 to the first list. For each second record $y$ ask whether an index $i$ exists whose first record is compatible with $y$. Given the recovered circuit, evaluating all $L$ bits and comparing them takes $\poly(b)$ time. Thus existence is an NP question on a short input. Under the hypothesis the test and bitwise witness search take $\poly(b)$ time. Save the first successful pair. The total time is $M\poly(b)$, including both streams. The algorithm uses no rereading. The proof also works with any fixed polynomial cap in $b$.\ok
+
+\boxit{\textbf{Conditional separation.} If this fixed promised compatibility problem has no such deterministic one-pass decision algorithm, then $\pp\ne\np$. A stronger sufficient hypothesis is failure of all deterministic $M\pl(M)$-time multitape algorithms for that promise. Neither lower bound is proved.}
+
+The small-generator promise matters. Unrestricted lists can encode an arbitrary membership vector by listing distinct complete assignments with activation bits. That standard information argument cannot give a superpolynomial-in-$b$ state bound here. With unlimited computation one can transmit the short generator after seeing the whole list.
+\newpage
+\topic{06\quad /\quad APPLICATION LIMITS}{Returning to the matched computation}
+The two-order construction charged the generator of lists at every proof address. Theorem 3 can now remove the support-count multiplier for arbitrary orders on the stated promise. Suppose, for example, one circuit of cost $A$ supplies the two streams for a local query, with the first stream admitting a short generator for each query. Different queries need not share the same short generator. With records and index lengths polynomial in the clock bit length, unroll the polynomial work per record to obtain total circuit size $(A+M+1)\poly(b)$, where here $b$ is the clock bit length and $\log M=O(b)$. The polynomial bounds must be in this same $b$. Charge topology, ports, serialization and all initial state. The generator promise applies to the first stream in its supplied order.
+
+With the old valid descent conditions and cap $B^\tau$, $\tau<1/p$, an exponent strictly below $\tau$ for $A+M+1$ suffices for the old contradiction. This remains a conditional application. No proof here derives an affordable generator or a compressible side for the matched solver. In particular an arbitrary large circuit emitting a short row on a short input need not have a short \emph{indexing} circuit for its entire list.
+
+\hd{Oracle audit}
+The finite cardinality argument is representation independent. For an oracle $A$, polynomial-size oracle circuits with polynomial query lengths can be evaluated in $\pp^A$. Under $\pp^A=\np^A$, the same bounded-quantifier algorithm yields an oracle learner. A relativized learner may use $A$ in its work. Thus the upper-bound argument relativizes. No step here supplies a demonstrated nonalgebrizing mechanism in the sense of Aaronson and Wigderson [2]. An unrestricted separation would require new work on the lower-bound side or a different argument.
+
+\hd{Sources and provenance}
+[1] N. H. Bshouty, R. Cleve, R. Gavald\`a, S. Kannan and C. Tamon. \plink{https://doi.org/10.1006/jcss.1996.0032}{Oracles and Queries That Are Sufficient for Exact Learning}, JCSS 52 (1996), 421--433. The finite estimates above are supplied explicitly.
+
+[2] S. Aaronson and A. Wigderson. \plink{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}. Project antecedents include \emph{Two Orders}, TR58--61, \emph{Local Closure} and \emph{Rectangle Replay}. No implementation or prior proof claim is assumed as a theorem.
+\end{document}
