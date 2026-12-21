@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\E}{\mathrm E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\color{teal}\bfseries TR68--TR71 \quad / \quad CONDITIONAL RESULT \hfill 21 December 2026}
+\begin{center}
+{\LARGE\bfseries Sparse Toeplitz cancellation and the cost\\[3pt] of a conditional P versus NP proof}
+\end{center}
+\textbf{Status.} We prove an equivalence and a conditional separation. Both equivalent premises remain open. The principal step transfers prediction of an arbitrary sparse sum of shifted windows to prediction of a single exponential-time function. This identifies a limitation of the sparse strategy in TR63 \cite{prev}.
+
+\section*{1. Two equivalent hypotheses}
+Write $d=2^m$. A generator on $1^d$ prints $2d-1$ bits $a_0,\ldots,a_{2d-2}$ in deterministic time polynomial in $d$. Its binary matrix has
+\[
+ T_a[i,j]=a_{d-1+i-j}\qquad(0\le i,j<d).
+\]
+All sums of bits are modulo two. Circuits use binary AND and OR, unary NOT, free constants and unrestricted sharing. Errors are fractions of addresses under the uniform distribution. Fix $\delta=1/8$.
+
+\textbf{S (sparse cancellation).} For every generator and every $\eta>0$, at infinitely many $m$ there is a nonzero $d$-bit $v$ with $\wt(v)\le 2^{\eta m}$ and an $m$-input circuit of at most $2^{\eta m}$ gates predicting $T_av$ with error at most $\delta+\eta$.
+
+\textbf{A (average-case simulation).} For every $f\in\E=\bigcup_c\mathrm{DTIME}(2^{cn})$ and every $\epsilon>0$, at infinitely many $n$ an $n$-input circuit of at most $2^{\epsilon n}$ gates predicts $f_n$ with error at most $\delta+\epsilon$.
+
+\begin{theorem}[TR68]
+$\mathrm S\iff\mathrm A$, and either implies $\mathrm P\ne\mathrm{NP}$.
+\end{theorem}
+\textbf{Easy direction.} Apply A to the function computing column zero by generating the full seed on the input length scale $d=2^m$ and selecting one entry. The unit vector suffices. The difficult direction must handle a support chosen after the entire seed is known.
+
+\textbf{Relation to TR63.} Here the target is the lower half of $(v,T_av)$. Its error budget is $d/8$ plus arbitrarily small slack. We require sparse support and subexponential gates along a subsequence. This differs from TR63's original unrestricted message and fixed gate budget. No equivalence with the original H is claimed.
+\newpage
+\section*{2. A uniform generator with many different projections}
+Fix $f\in\E$ and an integer $r\ge16$, constant throughout the construction. For all large $m$ put
+\[
+ h=\left\lfloor\frac{m}{10r^3}\right\rfloor,\qquad
+ q=\left\lfloor\frac{m-4h}{r^2}\right\rfloor,\qquad n=rq.
+\]
+Index a temporary array of length $2d$ by $m+1$ bits. Use the top $h+1$ bits for a block $B$, the bottom $3h$ bits for a low coordinate, and the middle $m-4h$ bits for $x$. Put $L=2^{3h}$. Each block has $2^{m-h}$ positions. Discard the final array entry after construction.
+
+Assign distinct primes $p_B\le 2^{2h}$ to the blocks. The prime number theorem supplies enough for large $h$, and trial division is polynomial in $d$. Position $y$ has label
+\[
+ \lambda(y)=(B,y\bmod p_B).
+\]
+There are at most $2^{3h+1}$ labels. Each label selects $q$ chunks of $r$ bits from $x$. Partition $r^2q$ middle bits into $q$ groups of $r$ chunks each. Select one chunk per group, in group order. Ignore leftover bits. Denote the resulting $n$-bit projection by $P_\lambda(x)$.
+
+\begin{lemma}[TR69]
+The selections can be constructed deterministically in polynomial time in $d$ so that distinct labels agree in fewer than $4q/r$ groups.
+\end{lemma}
+\begin{proof}
+Use words in $[r]^q$. For a fixed previous word, the fraction agreeing in at least $k=\lceil4q/r\rceil$ positions is at most
+$\binom qk r^{-k}\le(e/4)^k<2^{-2q/r}$.
+Since $3h+1<2q/r$ eventually, a greedy scan always finds a new word. Even scanning all $r^q$ words per label and comparing with every previous word takes $2^{O_r(m)}$ time. The bound on integral agreement is strict.
+\end{proof}
+
+At position $y$ write $a_y=f_n(P_{\lambda(y)}(x))$. The projection scheme uses the small-intersection principle of Nisan and Wigderson \cite{nw}. The additional issue is that other columns use translated addresses with carries. Computing all entries costs $2^{O_{f,r}(m)}$ time and at most that many bits of space. Small lengths at which parameters fail use zero seeds. This is one uniform generator for each fixed pair $(f,r)$.
+
+\textbf{Why use block primes?} A single period lets the opponent choose two columns a period apart. Different blocks have different periods, and a fixed nonzero column offset has at most $m$ distinct prime factors. This permits arbitrary locations for the sparse support.
+\newpage
+\section*{3. Fixing a label without biasing its live inputs}
+Let $J$ be the support of $v$, $1\le |J|=w\le 2^{h/2}$. Fix any $j_*\in J$. For row $i$ set $y=d-1+i-j_*$. The target address runs over an interval of length $d$. Every other address is $y+\Delta_j$ with $\Delta_j=j_*-j$. Discard the at most two partial blocks of the target interval. Also discard each target block for which some nonzero $\Delta_j$ is divisible by $p_B$. There are at most $m(w-1)$ such blocks.
+
+In each remaining block and for each $x$, retain the first $p_B\lfloor L/p_B\rfloor$ low positions. The total fraction lost is at most
+\[
+ \rho_m=(2+m(w-1))2^{-h}+2^{-h}=o(1).
+\]
+For fixed $B,x$ let $b_x$ denote the position with low coordinate zero. The retained positions have a unique representation
+\[
+ y=b_x+((b-b_x)\bmod p_B)+z p_B,\qquad
+ 0\le b<p_B,\quad 0\le z<\lfloor L/p_B\rfloor.
+\]
+Thus fixing $B,b,z$ leaves $x$ exactly uniform. Further fixing all middle bits outside the selected chunks leaves a uniform $n$-bit input $u$. If a circuit predicts $T_av$ with error $e$, averaging gives a choice of these constants with error at most $e/(1-\rho_m)$ on the resulting slice. The target bit is exactly $f_n(u)$.
+
+\textbf{Foreign labels.} For every $j\ne j_*$ the address $y+\Delta_j$ has a different label from the target for every $u$ on this slice. In the same block its residue differs by the prime test. In a different block the block name differs. The foreign label may vary with $u$.
+
+\textbf{Carry accounting.} The middle field at $y+\Delta_j$ is $x+c$ modulo $2^{m-4h}$, where $c$ is either $\lfloor\Delta_j/L\rfloor$ or that integer plus one, according to the low carry. This also works for negative shifts by Euclidean division. For each possible foreign label and each of the two constants, a selected chunk outside the target projection is fixed before addition. Its value after addition depends on just one incoming carry. A shared chunk needs at most $r$ input bits for its resulting value. Therefore the entire projected argument is determined by at most
+\[
+ r(4q/r)+q=5q
+\]
+bits. This bound counts actual overlaps and includes all carries. Treating a translated projection as an ordinary unshifted restriction would miss this cost.
+\newpage
+\section*{4. Reconstruction and the separation}
+\begin{lemma}[TR70]
+A size-$s$ predictor as above yields a circuit predicting $f_n$ with error at most $e/(1-\rho_m)$ and size at most
+\[
+ s+\operatorname{poly}_r(m)\,w\,2^{3h+1+5q}.
+\]
+\end{lemma}
+\begin{proof}
+Compute the target address from $u$ by the displayed formula, then the row $i$. Use the predictor once. For each other column enumerate all foreign labels and the two carry cases. Hardwire a table for $f_n$ of the projected argument, addressed by the bits described on page 3. Inconsistent addresses can be filled arbitrarily. A binary multiplexer tree costs $O(2^{5q})$ gates per table. Test the actual label and carry and combine the selected outputs. Constant division, comparison, addition and all wiring logic cost polynomially many gates in $m$ per case. XOR the foreign bits with the predictor to cancel their contribution. Four gates per XOR suffice. No efficient search for the slice or the predictor is assumed. They are nonuniform, as permitted in A. Even the table bits and the $O(wm)$ support bits fit within the displayed bound up to polynomial factors.
+\end{proof}
+\textbf{Proof of S implies A.} Given $\epsilon>0$, choose $r$ sufficiently large that
+$(5q+3.5h+1)/n<\epsilon/2$ eventually. This is possible since $q/n=1/r$ and $h/n=O(1/r^2)$. Choose a fixed $\eta>0$ so small that $\eta m\le h/2$, $\eta m<\epsilon n/2$ eventually and $\eta<\epsilon/2$. Invoke S on this generator. Lemma 3 gives size at most $2^{\epsilon n}$ and error at most $\delta+\epsilon$ eventually on the resulting infinite sequence. Its $n$ values are unbounded.
+
+\textbf{Conditional separation (TR71).} If $\mathrm P=\mathrm{NP}$, construct an $f\in\E$ whose tables eventually have error greater than $1/4$ against every circuit of size $2^{n/2}$ or less. There are $2^{O(n2^{n/2})}$ such descriptions and each Hamming ball has at most $2^{h_2(1/4)2^n}$ points, where $h_2(1/4)<1$. A survivor exists. With the length parameter $2^n$ in unary, extending a table prefix to a survivor is an existential table choice followed by a universal circuit test in polynomial time in $2^n$. The collapse puts this in P. Greedy prefix search and bit selection take $2^{O(n)}$ time. This contradicts A with $\epsilon=1/16$.
+
+\textbf{Boundary.} The proof uses ordinary gate counts but allows oracle evaluation in its counting and restriction steps with appropriate description charges. No barrier bypass is proved \cite{aw}. Dense supports can disable every block prime, so this proof does not settle the unrestricted TR63 hypothesis.
+\newpage
+\section*{5. What the equivalence rules out}
+\textbf{Unit-column consequence.} Let U be S with $v$ required to be the first unit vector. Then
+\[
+ \mathrm U\Longrightarrow\mathrm S\Longrightarrow\mathrm A
+ \Longrightarrow\mathrm U.
+\]
+The last implication is the column-zero argument. This concerns assertions over \emph{all} uniform generators. For a single seed, two identical columns can cancel even when their shared value is hard. The reduction from S to A changes the generator and the address length.
+
+\textbf{Consequence for the shared representation in TR65.}
+Suppose every generator admits, along an unbounded sequence, a decomposition
+\[
+ T_a=R+G+E,\quad \operatorname{rank}R=b<d,
+ \qquad b+g+1=2^{o(m)},\qquad
+ (b+1)u/d\le\delta+o(1),
+\]
+where $G$ has a joint circuit with $g$ gates on the row index and every column of $E$ has weight at most $u$. Any $b+1$ columns of $R$ admit a nonempty dependence $v$. Computing $Gv$ uses at most $g+4b$ gates and the error is at most $(b+1)u/d$. Hence S and therefore U follow. This charges the shared circuit once. The original TR65 selector is unnecessary because only $T_av$ is predicted. The same argument works with actual error $\wt(Ev)/d$ for the selected dependence. The decomposition premise is open.
+
+\textbf{A test for a proposed dense argument.} In the projection construction, take support consisting of zero and all the assigned block primes. They are valid columns at large lengths. With zero as the target, every block is discarded by the prime test. Taking instead the full support makes every target vulnerable to an offset of magnitude $p_B$ for each block. This is a failure of this proof's isolation test. It supplies no predictor. A different method must either isolate a contribution despite collisions or use their joint behavior.
+
+\textbf{Oracle check.} For example, give the generator access to a PSPACE-complete oracle and keep the predicted circuits ordinary. The oracle can implement the table prefix search since the query is in polynomial space in the explicit table length. The resulting oracle language violates the corresponding A, and the construction on pages 2--4 yields an oracle generator violating S. Thus the unproved uniform assertion cannot simply be applied in this setting. A failure of a premise with oracle assistance does not by itself separate the original classes. We have no nonalgebrizing proof of the premise.
+
+\textbf{Reproduction.} Run \texttt{python3 check.py} for finite tests of the residue slicing, two possible shifts, carry calculation and prime exclusions. These checks do not test hardness or asymptotic quantifiers.
+\bibliographystyle{unsrt}\bibliography{references}
+\end{document}

@@ -1,0 +1,6 @@
+ID,Claim,Status,Provenance,Cost or gap
+TR68,S equivalent to A,Proved,TR69 and TR70,Unbounded subsequence with arbitrarily small exponent
+TR69,Uniform projection family,Proved,Nisan and Wigderson design principle,Greedy exponential in address bits
+TR70,Arbitrary sparse shifts to predictor,Proved,Prime labels and carry tables,One predictor plus all foreign tables
+TR71,S implies P unequal NP,Conditional,Counting and prefix extension,S and A open
+Control,Indexing carry and prime checks,Finite only,check.py,Toy parameters only

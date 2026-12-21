@@ -1,5 +1,12 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Sparse Toeplitz cancellation and a conditional separation (TR68, December 21, 2026)
+
+[Five-page proof (PDF)](latex/TR68_sparse_toeplitz/TR68.pdf) · [LaTeX](latex/TR68_sparse_toeplitz/TR68.tex) · [Finite tests and ledger](latex/TR68_sparse_toeplitz/)
+
+**P versus NP remains open.** For all uniform generators, subexponential-size prediction of some subexponentially sparse column sum along a subsequence is equivalent to predicting the first column under the same asymptotic quantifiers, at error 1/8 plus vanishing slack. Either premise would imply P ≠ NP. Both remain open. The proof handles arbitrary shifts and carries and leaves the dense TR63 case unresolved.
+
+
 ## Conditional separation from prediction on independent pairs · December 21, 2026
 
 [Four-page proof (PDF)](latex/paired_history.pdf) · [LaTeX source](latex/paired_history.tex)
