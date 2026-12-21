@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{153753}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\textcolor{ink}{COMPUTATIONAL COMPLEXITY}}\rhead{\textcolor{accent}{Conditional result}}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\hdr}[1]{\section*{\color{ink}#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Predicting a computation from related runs}\\[6pt]
+{\large Adaptive queries, shared answers and the cost of cross-block information}\\[6pt]
+Research note $\cdot$ 21 December 2026
+\end{center}
+\textbf{Status.} We prove a conditional separation. The open premise
+allows even a single correlated pair of runs that would be exponentially
+rare under independent sampling. We prove a finite distinction between
+the models. It does not establish the premise for the universal computation
+or evade the oracle barriers.
+
+\hdr{1. A one-shift sufficient condition}
+Use the same function as in the paired-history paper~\cite{pair}.
+All logarithms are binary. Put
+\[
+ B=n^{\max(2,\log^*n)},\qquad h=\lceil\log n\rceil,\qquad
+ m=\lfloor n/h\rfloor .
+\]
+Split $x$ into $h$ blocks of length $m$ and ignore the leftover suffix.
+The $i$th binary program in length-lexicographic order runs on
+$(1^n,x_i)$ for $\lfloor B/(2h)\rfloor$ steps of a fixed universal
+multitape interpreter with polynomial simulation overhead. Invalid
+programs, invalid outputs and timeouts give zero. Write $f_i$ for its
+bit and $U(x)=\bigoplus_i f_i(x_i)$. Clock management costs
+$O(B\log B+\mathrm{poly}(n))$ bit operations.
+
+\textbf{Shift hypothesis.} Infinitely often, for some integer $1\le t\le m$ with $t=o(\log B)$,
+a mask $v$ changes the first $t$-bit prefix of every block and a Boolean circuit with SAT gates of
+description length $B^{o(1)}$ predicts
+\[
+                       U(X)\oplus U(X\oplus v)
+\]
+with advantage $B^{-o(1)}$ over a fair coin for uniform $X$.
+The mask is fixed at that length and charged. All small-order bounds
+refer to the same unbounded sequence.
+
+\begin{theorem}
+The shift hypothesis implies $\PP\ne\NP$.
+\end{theorem}
+We prove a stronger implication in Sections 2--4. The fixed-anchor
+argument for independent pairs cannot simply be repeated. Fixing
+$X\oplus v$ fixes $X$ as well. A successful derivative predictor need
+not reconstruct any individual output.
+
+\newpage
+\hdr{2. The stronger experiment}
+A nonuniform acyclic Boolean circuit $D$ may use ordinary bounded
+fan-in gates, SAT gates on explicit strings and adaptive gates returning
+$U(y)$. Fix a topological query order. For the chosen $t$, every $y$ must differ from $x$ in the first
+$t$ bits of each block. If any prefix matches, flip its first bit
+by a fixed circuit before querying. Charge the full bit description $s$, including all argument
+wires, constants, routing and shared gates. Let $q$ count the $U$ gates.
+These are \emph{oracle probes}. Physically obtaining their answers by
+rerunning the interpreter could cost $O(q(B\log B+\mathrm{poly}(n)))$.
+The proof does not claim a speedup for that implementation.
+
+For block $i$, fix the remaining input $w$ including the ignored suffix.
+Let $Z_i$ be the ordered list of all query blocks $y_j$ with $j\ne i$,
+over all probes, omitting the ignored suffix. Under a uniform remaining
+block $x_i$, put $R=(-1)^{D(x)\oplus U(x)}$ and
+\[
+ c_z=\mathbb E[R\,\mathbf1_{Z_i=z}\mid w],\qquad
+ C_i(w)=\sum_z c_z^2 .
+\]
+This measures agreement of the \emph{errors} of two independent runs
+on the slice, counting only matching external transcripts. It charges
+rare events and permits cancellations. The varying block's addresses
+and answers are unrestricted apart from the prefix rule.
+
+\textbf{Hypothesis H.} Infinitely often, for some $t=o(\log B)$ as above, one circuit of size $B^{o(1)}$
+has $\min_{i\le h}\max_w C_i(w)\ge B^{-o(1)}$. Different blocks may
+use different fixings. The theorem below even allows different circuits
+for different blocks with common bounds.
+
+\begin{lemma}[Replay on a slice]
+For any $i,w$, a predictor of $f_i$ using only probes to $f_i$ outside
+the target prefix class, plus SAT gates, has correlation at least
+$C_i(w)$ and description size $\mathrm{poly}(n+s)$. It uses at most
+$q$ probes. This holds for arbitrary block functions.
+\end{lemma}
+\begin{proof}
+Since $\sum|c_z|\le1$, some $|c_z|\ge C_i(w)$. Hardwire this list,
+the XOR of the other input outputs and the XOR of the external answers
+at each listed probe. Simulate in order, checking the external addresses
+\emph{before} each probe. On a match, query $f_i$ and combine the
+stored bit. By induction the simulation agrees up to the first mismatch
+and finishes precisely on the chosen event. Orient the result there by
+the sign of $c_z$, correcting the fixed XOR. On abort use the better
+of two constant guesses, whose mean signed contribution is zero.
+The list costs at most $qn$ bits plus $q$ answer bits and the fixed
+input costs at most $n$ bits. No search for these constants is charged
+to a uniform algorithm.
+\end{proof}
+
+\newpage
+\hdr{3. What the hard block must defeat}
+\begin{theorem}
+If $\PP=\NP$, there exist $\delta,\gamma>0$ and a fixed program index $i_*$
+such that for every sufficiently large $n$, every $1\le t\le\gamma\log B$, every $D$ of size
+$s\le B^\delta$ and every fixing $w$ satisfy
+$C_{i_*}(w)<B^{-\delta}$. Thus H implies $\PP\ne\NP$.
+\end{theorem}
+\begin{proof}
+For $k$ a multiple of eight let $L=2^k$ and $S=L^{1/4}$.
+We protect all prefix lengths $1\le t\le k/4$ simultaneously.
+Consider ordinary circuits of description length at most $S$ with
+additional table gates on explicit $k$-bit addresses. For a given $t$
+force every lookup outside the target prefix class by the rule in
+Section 2. Addresses may depend on earlier answers.
+
+For a uniform random table, fix a prefix class and condition on all
+bits outside it. Every guess inside the class is now fixed, while its
+$L/2^t\ge L^{3/4}$ target bits remain independent fair coins.
+By Hoeffding the probability of class accuracy at least $1/2+L^{-1/8}$
+is at most $\exp(-2L^{1/2})$. Union bounding over fewer than
+$2^{S+1}$ descriptions and at most $2L^{1/4}$ prefix classes across
+all lengths gives probability below one for large $L$. This special
+case avoids the adaptive reveal argument in U3475~\cite{one}.
+The bound has no separate probe-count loss.
+
+On unary $L$, the existence of a good completion of a specified prefix
+lies in $\Sigma_2^P$. Guess the completion, universally select a
+description, length and class, ignore invalid codes, then simulate the circuit
+on all targets of that class with the explicit guessed table. Address
+lookup even by full scan costs only polynomial time in $L$.
+Under equality the polynomial hierarchy collapses to $\PP$. Trying
+the next bit zero first yields a fixed polynomial-time generator
+including all prefix calls. Small lengths without a table can default
+to zero.
+
+Use a fixed program that chooses
+\[
+ k=8\left\lfloor\frac{\lfloor\log B\rfloor}{8r}\right\rfloor,
+ \qquad L=\Theta(B^{1/r}),
+\]
+constructs that table and returns its bit at the first $k$ input
+coordinates of its block. For fixed $r$, interpreter time is at most
+$C_r(n+L)^d$ with $d$ independent of $r$, by taking $r$ as a data
+parameter of one algorithm. Choose integer $r>2d$. Since
+$n=B^{o(1)}$, eventually $k\le m$, the cap suffices, and this fixed
+index $i_*$ is among the first $h$.
+
+\newpage
+\hdr{4. The exponent and the correlated pair}
+Apply the replay lemma at $i_*$. Fix the unused $m-k$ target bits by
+averaging to preserve correlation. Truncate every local query to
+its first $k$ bits. This is exact because the chosen program ignores
+the tail, and the prefix difference survives for $\gamma=1/(8r)$ since $t\le k/4$ eventually. Replace SAT gates by
+ordinary circuits for the assumed polynomial-time solver, in topological
+order. Each query has length at most the description size and even
+quadratic overhead in the solver time per gate is polynomial. The
+table gates remain as in Section 3. Including serialization and
+address wiring the resulting description has length at most
+$(n+s)^e$ for a fixed $e$.
+
+Choose $0<\delta<\min\{1/(4re),1/(8r)\}$. If $s\le B^\delta$ and
+$C_{i_*}(w)\ge B^{-\delta}$ then eventually
+\[
+ (n+s)^e<L^{1/4},\qquad B^{-\delta}/2>L^{-1/8}.
+\]
+The circuit's overall advantage exceeds the forbidden threshold, so
+at least one class violates it. This proves Theorem 2.
+\end{proof}
+
+\textbf{Proof of Theorem 1.} XOR the shift predictor with one probe
+$U(x\oplus v)$. For each $i$, some fixing preserves the overall
+correlation $2\epsilon$ or better, where $\epsilon$ is the shift
+advantage. On that slice the external transcript is constant.
+Hence $C_i(w)\ge4\epsilon^2$ and H holds. $\square$
+
+\hdr{5. An entropy test for leakage}
+For fixed $i,w$ put $p_z=\Pr[Z_i=z\mid w]$ and $a=\sum_z|c_z|>0$.
+Applying U3476~\cite{pair} to the correctness sign rather than the
+target label gives
+\[
+ C_i(w)\ge a^2 2^{-H(p)/a}.
+\]
+Indeed $u_z=|c_z|/a$ is a distribution, $p_z\ge a u_z$, and
+$H(p)\ge aH(u)$ by concavity. Also $\sum u_z^2\ge2^{-H(u)}$.
+Only the external transcript is charged here. With a global correlation
+$\rho>0$, for every $i$ some fixing has $a\ge\rho$. It suffices that
+on such fixings $H(p)=o(\rho\log B)$ and $\rho\ge B^{-o(1)}$.
+No entropy bound on the changing block's own probes is required.
+
+
+\textbf{From independent pairs to shifts.}
+The earlier hypothesis~\cite{pair} implies the shift hypothesis for
+this very $U$. Fixing an anchor gives a sign predictor $P$ with
+correlation $c\ge B^{-o(1)}$ against $F=(-1)^U$. For a uniform
+mask $V$ the average correlation of $P(X)P(X\oplus V)$ with the
+shift sign is $c^2$ by independence. Set $t=\lceil\log(2h/c^2)\rceil
+=o(\log B)$. The chance of a forbidden mask is at most
+$h2^{-t}\le c^2/2$. As correlation is at most one, some allowed
+mask retains correlation at least $c^2/2$. Two copies and $O(n)$
+extra gates suffice, with polynomial serialization overhead.
+\newpage
+\hdr{6. Checks on the scope of the improvement}
+\textbf{Correlated pairs can be strictly easier for general targets.}
+Fix any nonzero mask $v$ on $n$ bits. Put independent uniform labels
+on the $M=2^{n-1}$ pairs $\{x,x\oplus v\}$. The shift derivative is
+identically zero. Against any fixed one-input predictor, its sign
+correlation is an average of $M$ independent fair signs multiplied
+by fixed coefficients in $[-1,1]$. The probability of absolute
+correlation at least $2^{-n/8}$ is at most
+$2\exp(-M2^{-n/4}/2)$. Even after a union bound over descriptions
+of length $2^{n/3}$, including SAT gates, some labeling defeats all of
+them for large $n$. An independent-pair test of size $B^{o(1)}$ and
+signal $B^{-o(1)}$ would yield a forbidden predictor by fixing one
+endpoint and its label~\cite{pair}. This example is nonuniform and
+makes no claim about the fixed $U$.
+
+\textbf{Why control external queries?} Let two blocks be $(b,x)$
+and $(c,y)$ and their functions both equal $g$ on the tail, ignoring
+the leading bit. Query $((1-b,y),(1-c,x))$. The XOR is unchanged
+for every $g$, even if $g$ is hard. With one block fixed the external
+query copies the full varying tail, so $C_i(w)=2^{-|x|}$ for equal
+tail lengths. The prefix rule by itself would miss this leakage.
+
+\textbf{Oracle audit.} The counting argument survives a fixed oracle
+by conditioning on it and allowing its gates in all simulations.
+For a PSPACE-complete oracle $A$ and its multilinear extension
+$\widetilde A$, $\PP^A=\NP^{\widetilde A}=\mathsf{PSPACE}$
+as in Aaronson and Wigderson~\cite{aw}. Extension values can be
+summed over the Boolean cube in polynomial space. With $A$-programs
+and either oracle available to tests, prefix selection and gate
+simulation still work using $A$. Thus the corresponding universal
+shift premise fails there. The missing proof must exploit structure
+absent from that model. No barrier bypass or priority is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{pair} \href{https://github.com/j15marti/pvsnp/blob/main/latex/paired_history.tex}{U3476, Predicting equality of two computations}, Sections 1--4.
+\bibitem{one} \href{https://github.com/j15marti/pvsnp/blob/main/latex/one_bit_reconstruction_2026-12-21/OneBit.tex}{U3475, One bit below parity}, Lemma 1.
+\bibitem{aw} S. Aaronson and A. Wigderson.
+\href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}.
+\end{thebibliography}
+\end{document}

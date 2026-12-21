@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from one correlated shift · December 21, 2026
+
+[Five-page proof (PDF)](latex/related_history.pdf) · [LaTeX source](latex/related_history.tex) · [Earlier independent-pair result](latex/paired_history.pdf)
+
+**P versus NP remains open.** For the same clocked computation, weak prediction of its output change under just one admissible XOR mask at infinitely many lengths would imply P ≠ NP. The earlier prediction premise implies this one. The paper extends the reduction to adaptive related runs, charges external query transcripts, and gives an oracle obstruction. The required predictor remains unproved.
+
 ## Exact one-pass verification with interval errors · Conditional P vs NP result · December 21, 2026
 
 [Read the proof (PDF)](latex/interval_verification_2026-12-21/Interval_Verification.pdf) · [LaTeX](latex/interval_verification_2026-12-21/Interval_Verification.tex) · [Finite checks](latex/interval_verification_2026-12-21/check.py) · [Cost ledger](latex/interval_verification_2026-12-21/Ledger.csv)
