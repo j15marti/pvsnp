@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Pclass}{\mathsf P}
+\newcommand{\NPclass}{\mathsf{NP}}
+\newcommand{\EXP}{\mathsf{EXP}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\cost}{\operatorname{cost}}
+\setlength{\emergencystretch}{2em}
+\title{CAS-15/16: Fast Boundary Joins and an Adaptive Support-Mask Diagonal}
+\author{P versus NP research program}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two scoped results and a conditional separation are established. A covering-product transform removes an exponential factor from exact quantified boundary composition. An ordinary SAT compiler attaining a stated microscopic-query budget would then contradict a published time--space bound under $\Pclass=\NPclass$. More importantly, we replace the indexed-resolution certificates of the project's Horn compression note by Boolean support masks and permit adaptive rather than fixed variable splits. We prove that, under $\Pclass=\NPclass$, a single locally generated eventually unsatisfiable acyclic Horn family resists every subexponential adaptive support description at every sufficiently large scale. Consequently an explicit infinitely-often compression hypothesis implies $\Pclass\ne\NPclass$. We give an oracle counterexample to ordinary and algebraic lifts of this conditional implication. Neither compression hypothesis is established; no unconditional separation is claimed.
+\end{abstract}
+
+\section{CAS-15: exact boundary calculation}
+Let $Q=\exists a\,\forall y\,\Phi(a,y)$ and suppose the counterexample predicate has the exact factorization
+\[
+ \neg\Phi=\bigwedge_{i=1}^r F_i(a_0,a_i,y_0,y_i)
+\]
+with disjoint private variable lists between components. For fixed $a_0,a_i$ define the bad mask
+$B_i=\{y_0:\exists y_i\,F_i(a_0,a_i,y_0,y_i)\}$.
+Let $V=\bits^b$ where $b=|y_0|$, and $U=|V|=2^b$.
+For any fixed outer choices, the counterexample exists exactly when
+$\bigcap_i B_i\ne\varnothing$, because private witnesses can be assembled independently.
+Writing $A_i=V\setminus B_i$, $Q$ is true exactly when some common outer choice $a_0$ and one attainable $A_i$ per component satisfy $\bigcup_i A_i=V$.
+This is the previous boundary recurrence (compare U1950, U1967--U1969 and the quantified-cut report \cite{cut}).
+
+For Boolean tables $f,g$ indexed by subsets of $V$, let
+\[
+ h(Y)=\sum_{X\cup Z=Y} f(X)g(Z),\quad
+ (\zeta f)(Y)=\sum_{X\subseteq Y}f(X).
+\]
+Then $\zeta h=(\zeta f)(\zeta g)$ pointwise, as is seen by summing over all pairs contained in $Y$. Compute $\zeta$ by one in-place addition per set containing each coordinate; the inverse uses subtraction in the same butterfly. This is the classical covering product \cite{ss}, already known in model counting. Start with $f(\varnothing)=1$ and other entries zero. In each step combine with the attainable-mask table $g_i$, then replace every positive result by one. Induction gives exactly the reachable unions. Integer entries in each pairwise computation, including intermediate values during inversion, have $O(U+1)$ bits: the forward product is bounded by $4^U$ and even a sum of $2^U$ such terms is bounded by $8^U$. No global model count is used.
+
+Each join costs $2^U\operatorname{poly}(U+1)$ bit operations and bits of storage, including address overhead polynomial in the input logarithm. For fixed $a_0$, membership of one mask $A$ is a fixed-PH query:
+\[
+ \exists a_i\ \forall y_0 \left[y_0\notin A\iff\exists y_i F_i(a_0,a_i,y_0,y_i)\right].
+\]
+The displayed alternation can be expanded into a fixed polynomial hierarchy predicate; do not copy a large component for free. If the number of components is $M^{1+o(1)}$, all component descriptions and shared-outer assignment length are $M^{o(1)}$, the shared-outer length is $o(\log M)$, $U\le\alpha\log_2 M$, and the components can be streamed within $M^{1+o(1)}$ time and $M^{\alpha+o(1)}$ space, then assuming $\Pclass=\NPclass$ the total bounds are
+\[
+ T\le M^{1+\alpha+o(1)},\qquad S\le M^{\alpha+o(1)}.
+\]
+All membership queries have $M^{o(1)}$ encoded length, including the mask and component; a fixed polynomial decider has subpower cost per query. Iterating over $a_0$ is sequential. This is a restricted algorithm, not a general QSAT$_2$ lower bound.
+
+\paragraph{A precise conditional SAT target.}
+For any CNF on $m$ clauses, take $V=[m]$. Each variable contributes two masks, the clauses satisfied by each of its two values. Existence of a union equal to $V$ is precisely satisfiability. This natural encoding has $U=m$, not logarithmic $U$.
+
+Hypothesis C (open): a fixed ordinary random-access controller for SAT inputs of encoded length $N$ may use explicit CircuitSAT queries of size $N^{o(1)}$. It uses local time $N^{1.3+o(1)}$, live space $N^{0.3+o(1)}$, and emits a stream of at most $N^{1+o(1)}$ mask-family descriptors over a common universe of at most $0.30\log_2 N$ points. Each descriptor is an ordinary explicit Boolean circuit of length $N^{o(1)}$, with a validity bit and a $U$-bit output for each private choice. The union of one valid mask per descriptor covers $V$ iff the input is satisfiable. The controller may use any random-access source reads; all query construction, copying, initialization and failed attempts count. Storage of the stream is not free. Local time includes every non-oracle operation. Membership in a family is one explicit NP query of subpower encoded length. All promises hold for every source with correct oracle answers, in the same bit-level random-access model as the bound below. A controller that simply emits the decision bit via a current-scale oracle is excluded.
+
+\begin{theorem}
+Hypothesis C implies $\Pclass\ne\NPclass$.
+\end{theorem}
+\begin{proof}
+Under equality, replace the fixed microscopic CircuitSAT queries and family-membership queries by fixed polynomial deciders. Their cost is $N^{o(1)}$ each. There are at most $N^{1.3+o(1)}$ compiler queries and $N^{1.3+o(1)}$ mask queries. Simulate the stream, keeping just current and next tables, for time $N^{1.3+o(1)}$ and space $N^{0.3+o(1)}$. Fortnow--Lipton--van Melkebeek--Viglas Corollaries 3.2 and 5.8 \cite{flmv} exclude a SAT algorithm with exponents $(c,d)$ strictly inside
+$d<\beta(c)=((c+2)/c^2-c)/2$.
+At $c=1.3$, $\beta(c)=1103/3380>0.3$, difference $89/3380$. Choose strictly larger exponents close to $(1.3,0.3)$ to absorb all subpower and transfer factors. Contradiction.
+\end{proof}
+The limiting boundary coefficient solving $\alpha=\beta(1+\alpha)$ is approximately $0.309775$, versus $0.191836$ for a pairwise $4^U$ join with time exponent $1+2\alpha$. These are sufficient thresholds for this one bound, not optimal frontier claims.
+
+A simple quotient is not the missing compiler. If a CNF is minimally unsatisfiable, any clause $j$ can be the only false clause of an assignment. If any two clause points are merged and coverage is defined by the image of each mask, choose such an assignment for one of those points. Every quotient point is covered. Thus every noninjective OR-image quotient gives a false positive; deleting a point similarly fails. Even the easy implication chain with contradictory endpoint units has this obstruction. More general recodings may bypass it. The earlier quantified-cut communication theorem in \cite{cut} also cannot be transferred to arbitrary random-access computation, as its own matched-index decoder shows.
+
+\section{CAS-16: adaptive support masks}
+This section extends the project's Horn compression diagonal \cite{horn}. No claim is made that the present hypothesis is implied by the previous hypothesis for arbitrary indexed resolution proofs.
+
+\paragraph{Source model.}
+A family $F_n$ has variable identifiers of $O(n)$ bits, at most $2^{O(n)}$ variable slots, and positive Horn rules of the forms $v$, $u\to v$, or $u\land w\to v$, plus one negative unit $\neg t$. A deterministic polynomial-time head accessor on $(1^n,v)$ returns at most a fixed constant number of incoming rules for head $v$ and indicates invalid slots. The target is polynomial-time accessible. The directed premise-to-head dependency graph is acyclic. The constant and polynomials may depend on the family. Invalid identifiers are rejected in certificates. Auxiliary positive units added by branch restrictions do not create dependency cycles.
+
+For a set $P$ of additional positive units and a set $J$ of forbidden variables (including $t$), a support mask is an ordinary Boolean circuit $C$ on variable identifiers. Put $S=\{v:C(v)=1\}$ on valid identifiers. Admit $C$ if $S\cap J\ne\varnothing$ and every $v\in S$ is in $P$ or is the head of a genuine rule whose premises all belong to $S$. No proof line count, order, clause membership matrix or chosen-rule output is required.
+
+\begin{lemma}[Exact support]
+A support mask exists iff the augmented Horn formula with negative units on $J$ is unsatisfiable.
+\end{lemma}
+\begin{proof}
+Let $L$ be the least positive closure including $P$. Topological induction implies $S\subseteq L$ for every admitted mask: facts and pins are true, and a supported head follows from already-derived predecessors. Thus $L\cap J\ne\varnothing$. Conversely if the intersection is nonempty, the entire least closure $L$ is a support set. Its finite truth table has an ordinary Boolean circuit, with no claimed small size. If $L\cap J=\varnothing$, $L$ itself is a satisfying assignment; if the intersection is nonempty, every model of the positive rules violates a negative unit.
+\end{proof}
+
+\paragraph{Adaptive splits.}
+An explicit selector circuit $B$ with a depth $d$ receives a level $i<d$ and a padded prefix of branch answers of length $i$ and outputs a valid variable identifier. Padding bits are fixed to zero. Every $a\in\bits^d$ determines its path by evaluating $B$ on each prefix and collecting the pins. A repeated variable with conflicting pins creates an empty branch, which requires no support mask; invalid identifiers reject the certificate, even on an empty branch. On a consistent branch, the positive pins form $P_a$, while $J_a=\{t\}\cup\{v:\text{pin }v=0\}$. Allow a separate unrestricted support circuit $C_a$ for each consistent branch. These circuits need not be jointly computable or share a library.
+
+A bound $s$ admits a certificate if $d\le s$, the full encoding of $B$ including its input/output ports is at most $s$ bits, and every consistent branch has some support circuit of encoding length at most $s$ bits. Charge index widths, wiring, constants, and circuit syntax; allow $d=0$ with a trivial selector. Let $\cost(F_n)$ be the smallest such bound (finite for unsatisfiable formulas, infinity if none).
+A fixed split list can be implemented by a selector that ignores the prefix and looks up the current level, with at most polynomial overhead in the list size and $n$. Thus adaptive splits are at least as permissive asymptotically as fixed splits for the support-mask certificate type.
+
+\begin{lemma}[Soundness and local decision]\label{local}
+For a fixed ordinary polynomial-time head accessor with auxiliary program string $p$, admission at unary bound $s$ lies in $\Sigma_4^P$. Any admitted certificate implies unsatisfiability. With no splits the admission test lies in $\Sigma_2^P$.
+\end{lemma}
+\begin{proof}
+Choose $d,B$, universally challenge a path $a$, choose $C_a$, challenge one variable identifier $v$. These are four polynomial-length blocks. The predicate evaluates the selector at all $d$ prefixes, checks validity and conflicts, verifies circuit syntax, tests membership of every forbidden pin and $t$ to find a marked forbidden variable, and checks the support condition at the challenged $v$. The list of possible incoming rules is bounded and directly accessible, so there is no additional quantifier over exponentially many rules. All work is polynomial in $|p|+n+s$. Reject invalid branches; accept conflicting branches with a dummy circuit. For a satisfying full assignment, follow its actual values in the selector. The path is consistent, and that assignment satisfies all the pins. The exact support lemma excludes a support mask for that path. Hence admission is sound. Conversely an unsatisfiable formula has an admitted no-split certificate with a sufficiently large truth-table circuit. With no splits only $\exists C\,\forall v$ is needed.
+\end{proof}
+
+\paragraph{Hypothesis H (open).}
+For every source family in the stated model that is unsatisfiable for all sufficiently large $n$, and every rational $\epsilon>0$, infinitely many $n$ satisfy
+\[
+                      \cost(F_n)\le 2^{\epsilon n}.
+\]
+The depth and selector size, but not the sum of all path-specific support circuit sizes, are charged. This is an existence statement about ordinary finite circuits, not a uniform acquisition or execution claim.
+
+\begin{theorem}[Adaptive support diagonal]\label{main}
+If $\Pclass=\NPclass$, there is a single ordinary locally generated family in the stated class, eventually unsatisfiable, and a rational $\delta>0$ such that $\cost(F_n)>2^{\delta n}$ for all sufficiently large $n$. Consequently H implies $\Pclass\ne\NPclass$.
+\end{theorem}
+\begin{proof}
+Fix an ordinary universal deterministic tape machine $U$ with binary latched output (initially zero), explicitly charged simulation and return to a designated output cell, and halting configurations frozen. For $|p|\le n$ encode its computation on program $p$ and data $(p,1^n)$ through $2^n$ steps. Use the ordinary finite-state local tableau construction of \cite{horn}: a cell symbol includes any machine state and head tag; the next symbol is a fixed function of three previous neighbors. Use one atom per cell-symbol pair. Add an initial fact for the correct symbol at each time-zero cell, and fixed boundary facts. For each possible triple of old symbols add a pair of binary Horn rules with a private intermediate atom deriving the prescribed next symbol. The tape interval is $O(2^n+n)$; the head cannot exit it within the clock. A final atom $t$ is derived from the finite set of designated final-cell symbols reporting zero. Add $\neg t$.
+All identifiers are $O(n)$ bits. For each head, the incoming-rule list is bounded by a constant determined by the alphabet, and computable by address arithmetic and finite table lookup. Ranks increase with tableau time and intermediate layer. The initial facts depend on $p$ but obtaining a fact never runs $p$. For $|p|>n$ define a fixed trivial formula, to make the accessor total. By induction each cell has exactly its actual symbol in the least closure. Thus the resulting $F_{p,n}$ is unsatisfiable iff the latched output at time $2^n$ is zero.
+
+Assume $\Pclass=\NPclass$. By Lemma~\ref{local}, a fixed deterministic polynomial-time decider $D$ for admission on $(p,1^n,1^s)$ exists. Form an ordinary program which, given $(p,1^n)$ and a fixed integer parameter $k$, writes the unary bound $s=2^{\lfloor n/k\rfloor}$ and outputs $D(p,1^n,1^s)$. Choose an integer $q\ge2$ bounding the time exponent in $s+n+|p|+k$, including the universal simulation, unary writing, parameter handling, and latching. The algorithm for this parameterized computation is fixed before choosing $k=2q$. Specialize $k$ as literal program data, giving a single program string $p_*$. Run it on its own string as data, which is the stipulated tableau input; no algorithm for a self-referential circuit is presumed. For sufficiently large $n$, $|p_*|\le n$, and the actual universal simulation time is $O((s+n+|p_*|+k)^q)=O(2^{n/2})<2^n$.
+
+If $D$ outputs one, soundness makes $F_{p_*,n}$ unsatisfiable, although the latched output is one. This contradicts the tableau equivalence. Hence $D$ outputs zero. The formula is then unsatisfiable, yet no adaptive support certificate of cost at most $s$ exists. Taking $\delta=1/(4q)$ absorbs rounding for all large $n$. This single family violates H. No step computes a count of satisfying assignments or enumerates the $2^d$ paths in ordinary time without the collapse.
+\end{proof}
+
+\section{Calibration and finite controls}
+An immediate sufficient condition for H is that at infinitely many scales there is a selector of subexponential description and depth such that every consistent path admits a positive Horn derivation of a forbidden atom of depth $o(n)$, uniformly over paths. Unfold a backward binary derivation tree with $2^{o(n)}$ nodes; mark its identifiers by a circuit that tests equality with any listed node. It has subexponential description. This condition is not necessary: a chain of exponential depth can have the simple support mask that marks all chain variables. The exact support condition also allows a mask with many marked atoms, provided they are locally justified.
+
+Another sufficient condition for H is that for every language in $\mathsf E=\mathrm{DTIME}(2^{O(n)})$ and every $\eta>0$, infinitely many lengths have circuits of size at most $2^{\eta m}$, the negation of the familiar all-large-length exponential circuit hardness condition. For a fixed family, the bit of the least positive closure at an identifier can be computed in $2^{O(n)}$ time by explicit forward chaining, with total identifier input padded to $m=c n+O(1)$. More formally choose a fixed integer $c$ large enough and use $n=\lfloor m/c\rfloor$, ignoring spare bits and rejecting invalid identifiers. An infinitely-often small circuit for that language supplies a no-split support mask at the corresponding unbounded scales; its serialization adds polynomial factors in the circuit size and $m$. This sufficient assumption is not needed for Theorem~\ref{main} and is unproved. H asks only for some supported subset, and permits adaptive splitting; no strict comparison with this E hypothesis is established.
+
+Finite checks in \texttt{check.py}: exhaustive $65,536$ pairs of Boolean families on a three-element universe; 300 random acyclic Horn support/least-model tests; and 300 random adaptive selector equivalences, including repeated pins. These verify identities on small explicit masks and trees, not the asymptotic H or any implementation of the diagonal decider.
+
+\section{Explicit barrier audit}
+Following \cite{horn,aw}, define the ordinary lifted hypothesis H$^A$ by permitting the local head and target accessors and selector/support circuits to use oracle $A$, with all query wiring, lengths and constants charged. Keep source clauses and support semantics finite and ordinary, and retain acyclicity. Define H$^{\widetilde A}$ analogously for the effective algebraic extension with Boolean-encoded field inputs and outputs.
+
+\begin{theorem}[Failure of the lifted implications]
+There is an oracle $A$ and its effective multilinear extension $\widetilde A$ such that H$^A$ and H$^{\widetilde A}$ hold but
+\[
+\Pclass^A=\NPclass^A=\NPclass^{\widetilde A}=\EXP .
+\]
+Thus neither H$^A\Rightarrow \Pclass^A\ne\NPclass^A$ nor H$^{\widetilde A}\Rightarrow\NPclass^{\widetilde A}\not\subseteq\Pclass^A$ is valid for all oracles with the specified lifts.
+\end{theorem}
+\begin{proof}
+Take $A$ polynomial-time many-one complete for $\EXP$. Every polynomial-time computation with polynomial-length $A$ queries can be simulated within exponential time; enumerating a polynomial nondeterministic computation tree preserves this bound. Completeness gives the reverse inclusion. At Boolean points the multilinear extension equals $A$. For a query of dimension $m$ over an effectively encoded finite field, evaluate
+\[
+\widetilde A(z)=\sum_{u\in\bits^m} A(u)
+\prod_{i:u_i=1}z_i\prod_{i:u_i=0}(1-z_i)
+\]
+in exponential time in the query bit length (field operations have polynomial cost). Hence the same equality holds for the extension.
+
+For each fixed oracle-local family, the least-closure membership problem on $(1^n,v)$ is in $\EXP$: enumerate exponentially many variable slots and their incoming rules, simulate polynomial-length oracle queries in exponential time, and forward-chain on the expanded source. By completeness this bit problem reduces to one polynomial-length $A$ query in polynomial time. Unrolling the reduction gives a polynomial-size ordinary circuit with an $A$ gate; a gate for $\widetilde A$ evaluated at Boolean inputs simulates it. Fix $1^n$ as constants. At each unsatisfiable scale the least closure supplies a valid support mask, with no split, of polynomial encoded size. Therefore both lifted hypotheses hold at every sufficiently large unsatisfiable scale, while both proposed separations fail.
+\end{proof}
+This proves failure of these specified relativized and algebraic conditional implications, not a barrier escape for an eventual proof of H. Ordinary local tape update rules cannot silently implement an arbitrary long oracle query as a bounded-incoming-rule local action. The barrier audit says exactly where such a lift breaks. No natural-proofs escape or unconditional lower bound against all circuits follows. For Hypothesis C, no analogous oracle separation is established.
+
+\section{Open step and relation to the machine cycle}
+Machine M1 decides bounded adaptive support existence (or searches for a minimum admitted description under collapse). Machine M2 is the fixed local program-to-Horn construction with the opposite semantic bit. M1's positive response is impossible within its own clock; its negative response forces an unsatisfiable source with no small support. This is an exact finite diagonal, not an infinite run that is assumed to exceed a polynomial bound. The open task is H, specifically an infinitely-often subexponential adaptive support description for the hard candidate family without reconstructing an exponentially large computation history. The theorem requires this only as an existence hypothesis. Acquiring or minimizing circuits is not assumed to be inexpensive outside the collapse. The antecedent is not proved by the covering-product identities, the local support rule, or finite tests.
+
+\begin{thebibliography}{9}
+\bibitem{horn} Project Horn compression note, 21 December 2026.
+\url{https://github.com/j15marti/pvsnp/blob/main/latex/horn_compression_2026-12-21/Horn_Compression.tex}.
+\bibitem{cut} Project CAS/LSC C5 quantified cut communication, 13 December 2026.
+\url{https://github.com/j15marti/pvsnp/blob/main/research/three_spine_agents/C5_cas_lsc_integration/2026-12-13_025918Z_quantified_cut_communication.md}.
+\bibitem{ss} F. Slivovsky and S. Szeider. A Faster Algorithm for Propositional Model Counting Parameterized by Incidence Treewidth. SAT 2020.
+\url{https://pmc.ncbi.nlm.nih.gov/articles/PMC7326555/}.
+\bibitem{flmv} L. Fortnow, R. Lipton, D. van Melkebeek and A. Viglas. Time-Space Lower Bounds for Satisfiability. JACM 52 (2005), 835--865.
+\url{https://lance.fortnow.com/papers/files/tst.pdf}.
+\bibitem{aw} S. Aaronson and A. Wigderson. Algebrization: A New Barrier in Complexity Theory. ACM TOCT 1 (2009).
+\url{https://www.scottaaronson.com/papers/alg.pdf}.
+\end{thebibliography}
+\end{document}
