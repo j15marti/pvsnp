@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{One forbidden partial assignment suffices for a conditional separation}
+\author{P versus NP research program}
+\date{December 21, 2026}
+\begin{document}\maketitle
+\noindent\textbf{Status.} The compression premise remains open. We replace U3506's global counting argument \cite{global} by a deterministic diagonal search. The family below depends on a hypothetical search algorithm. The theorem applies to any fixed sound certificate format of the specified complexity.
+
+\section{Uniform source and proof interface}
+Fix a deterministic universal machine $U$ with a read-only program and a fixed output cell. Let $C_{e,c,n}(x)$ be its bit after $2^{cn}$ steps on program $e$ and $n$-bit input $x$, with absorbing halts and $c$ a positive integer. Use the standard unrolled local Boolean tableau with an exponential tape bound covering all reachable cells. Program bits are constants. Gate indices include time, cell and local gate. Gate decoding is polynomial in $n+|e|+c$ with $c$ unary, uniformly even when $e,c$ vary. For fixed $e,c$ this is an ordinary gate-indexable family of size $2^{O(n)}$. Small changes of machine convention are allowed if fixed before defining the proof language.
+
+A record $r$ assigns bits to a nonempty explicit list of distinct $n$-bit addresses. Let $V(e,1^c,1^n,r,p)$ be a fixed PH predicate, uniformly over all programs and clocks. Soundness means acceptance implies that at least one assigned bit disagrees with $C_{e,c,n}$. Take the pooled evidence of U3498 \cite{pool}, with all original syntax restrictions and the direct resolution mode also allowed on arbitrary explicit lists. Include all addresses, metadata, line widths and proof circuits in the charge $|r,p|$ of a self-delimiting encoding. Direct evidence refutes the authentic fixed-input copies with the asserted output units. A universal challenge checks line metadata, source identity, earlier parents, pivot, literal membership in the exact resolvent and final emptiness. The decoders inspect a local gate only. They never run the program to completion. This gives uniform coNP checking by the same argument as U3498. Membership and parity alternatives retain their original checks. Malformed records are rejected. The general result only requires uniform PH checking and soundness.
+
+\section{The diagonal}
+\begin{theorem}
+If $\mathsf P=\mathsf{NP}$, then for some fixed $e,c$ the family $C_{e,c,n}$ is identically zero at all sufficiently large lengths and has no accepted forbidden record of total charge at most $2^n$ at any such length.
+\end{theorem}
+\begin{proof}
+Use the single language on $(e,1^c,1^n,1^B,u)$ asking if a padded length-$B$ encoding extending prefix $u$ contains an accepted pair of charge at most $B$. Use unambiguous zero padding after the self-delimiting pair. This language belongs to a fixed level of PH by guessing the remaining bits and applying $V$. Under equality fix one deterministic polynomial-time decider for it. First test the empty prefix and then greedily recover the first accepted pair, or return failure. This deterministic search $F$ costs polynomial time in $|e|+c+n+B$, including $B+1$ calls and every materialized query. The degree is independent of the simulated program and clock.
+
+For precision, use a conventional effective program encoding with a polynomial-time text specializer $s(t,z)$ which prepends a literal argument $z$ to the program $t$. This can be implemented by a wrapper copying the literal to a work tape and invoking the fixed interpreter. Fix a template with code $t$ which on literal argument $(j,c)$ and input $x$ constructs
+\[
+ e'=s(j,(j,c)),\qquad n=|x|,\qquad B=2^n.
+\]
+It runs $F(e',1^c,1^n,1^B)$ independently of the contents of $x$. On failure it writes zero. On success it writes the assigned bit if $x$ occurs in the selected record, and zero elsewhere. For $e_c=s(t,(t,c))$ the constructed string is exactly $e_c$. This is a syntactic fixed point. The search calls the fixed ordinary decider, with no recursive execution of $e_c$ required.
+
+Choose a standard interpreter with fixed polynomial simulation overhead. The template, literal handling and search including universal simulation cost at most $K(2^n+n+c+1)^d$ steps for absolute constants $K,d$ fixed after the decider, since $t$ is fixed and unary specialization has polynomial length. Choose $c>d+1$ and then fix $e=e_c$. For all sufficiently large $n$ every execution finishes before $2^{cn}$. This order of choices is essential, as a separate search algorithm for each clock would give no such guarantee.
+
+If search succeeds then every addressed copy computes the same selected record and returns its prescribed bit. The entire record agrees with the genuine table, contradicting soundness. Hence search fails, the output is zero, and completeness of the bounded prefix search rules out every accepted pair within budget.
+\end{proof}
+
+\section{What remains}
+\begin{theorem}
+Suppose every fixed program and clock whose tableau computes the all-zero function eventually admits, infinitely often, even one accepted forbidden partial assignment of charge at most $2^n$. Then $\mathsf P\ne\mathsf{NP}$.
+\end{theorem}
+\begin{proof}
+Apply the premise to the family in Theorem 1 under equality. Its eventual absence of such records contradicts the infinitely frequent premise.
+\end{proof}
+The U3506 premise implies this one. Apply it to these ordinary tableau families. Any positive global deficit means at least one record was excluded, and every fixed polynomial charge eventually fits $2^n$. A single record on $k$ addresses by itself removes only a fraction $2^{-k}$ of tables, so the counting estimate alone would not give this conclusion. No strict logical separation of premises is claimed. The result allows a joint record even if no singleton proof can be extracted. Compared with the fixed sparse source \cite{sparse}, we require coverage across eventual-zero programs and use the actual self-referential tableau. The source is not fixed independently of the hypothetical decider.
+
+For a quantitative check, if the prefix language has an algorithm of time $O(L^q)$ in explicit length $L$, the same construction with $B=2^n$ gives a finite clock exponent after the $B+1$ calls and simulation overhead. Conversely, trivial expanded value propagation costs on the scale of the whole tableau, potentially far above $2^n$. Replacing a zero circuit by a constant gate changes the authenticated source and gives no inexpensive proof for the original computation. This is the specific unresolved transfer. A direct indexed resolution proof for any one wrong output bit would suffice, but the premise also allows joint refutations.
+
+\section{Barrier and scope}
+The diagonal itself relativizes with a common oracle. For the stronger semantic test of U3493 \cite{oracle}, take $A=\mathrm{TQBF}$ and its multilinear extension over $\mathbb F_3$. Enumerating Boolean interpolation points uses polynomial space, so $\mathsf{PH}^{A,\widetilde A}=\mathsf P^A=\mathsf{PSPACE}$. For any fixed sound lifted predicate in that hierarchy, the same prefix search has an $A$-algorithm. A universal oracle program with polynomial overhead and charged query tapes implements the same diagonal, defeating lifted coverage even with both oracles available to the verifier. This diagnoses the missing ordinary Boolean argument. Neither barrier has been overcome. Implicit proof checking \cite{implicit} and explicit proof tools do not provide the needed compression.
+\begin{thebibliography}{6}
+\bibitem{global} U3506, \href{https://github.com/j15marti/pvsnp/blob/main/latex/global_survivors.tex}{Global survivor counting}.
+\bibitem{pool} U3498, \href{https://github.com/j15marti/pvsnp/blob/main/latex/pooled_exclusions.tex}{Pooled exclusions}.
+\bibitem{sparse} \href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_sparse_output.tex}{Single-bit sparse output}.
+\bibitem{oracle} U3493, \href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_context_coverage_2026-12-21.tex}{Conditional-context certificates}.
+\bibitem{implicit} J. Kraj\'i\v cek, Diagonalization in proof complexity, Fundamenta Mathematicae 182 (2004).
+\bibitem{clock} \href{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-04_2300Z_RANGE_CHECKPOINT_AVOIDANCE.md}{RCA-1/2}, uniform clock accounting.
+\end{thebibliography}
+\end{document}
