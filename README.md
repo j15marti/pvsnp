@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## F27 · Forced pivots and collective replacement in 3DM · December 21, 2026
+
+[Five-page paper](latex/F27_collective_replacement_2026-12-21/F27.pdf) · [LaTeX](latex/F27_collective_replacement_2026-12-21/F27.tex) · [Finite checks](latex/F27_collective_replacement_2026-12-21/F27_check.py) · [Cost ledger](latex/F27_collective_replacement_2026-12-21/F27_ledger.csv)
+
+**P versus NP remains open.** A reduction from side m+3 to m forces at least 3m²+1 AND deletions while preserving complete pair projections. One cubic-size sample tests all two-slot replacements by a shared product. Theorem 3 gives a conditional separation under adaptive growth hypothesis A, which follows from F26’s H. Neither growth nor barrier avoidance is proved.
+
 ## Charging the simulator index · Conditional equivalences · December 21, 2026
 
 [Three-page paper (PDF)](latex/joint_index.pdf) · [LaTeX source](latex/joint_index.tex)

@@ -1,0 +1,14 @@
+id,operation,source,resource,status
+01,weighted target,F26 U3484 with 3m^2+1 freed cells,O(n^3) placements,proved
+02,parity test,F27 Theorem 1,one OR across all three orientations,proved
+03,earliest factor substitution,F19_Ordinary.md section 2 and F27 Theorem 1,one slot per free coordinate and no new ANDs,proved
+04,pair face verification,F27_check.py,286720 targets and 8192 tests via mask closure,computed
+05,block override,F26 observable deletion and F27 Theorem 2,2^b evaluations per row plus original,proved
+06,feature basis,Jansen Pieterse arXiv 1606.03233 and F27 Theorem 2,O(D^2) bit work per input row after features,proved
+07,pair check,F27_check.py,11206656 comparisons including repetitions on five allowed signals plus two downstream context bits and 59 basis rows out of 128,computed
+08,local control,F23_Exchange.md section 6 inspiration and F27 section 3,10 diagonal bits per group and q-1 net savings,proved for control only
+09,adaptive score,F26 Theorem 4 and F27 Theorem 3,count only net saving of one alternative at each scale,conditional separation
+10,growth hypothesis A,F27 section 4,no compulsory growth beyond scalar bound established,open
+11,oracle test,Aaronson Wigderson and F27 section 4,one oracle call,diagnostic
+12,other repository review,j15marti/pnp experiments/arc/lspv1_371_gate_elim_local.py,local substitution context only,no transfer
+13,implementation references,lsils/mockturtle docs/algorithms/resubstitution.rst and berkeley-abc/abc src/opt/rrr2/rrr2.h,method background only,no imported results

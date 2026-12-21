@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathcal P}
+\title{F27. Forced pivots and collective gate replacement\\in three-dimensional matching}
+\author{Conditional separation criterion, with the growth hypothesis open}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that an unrestricted circuit for pair-complete three-dimensional matching loses at least $3m^2+1$ ANDs in a reduction from side $m+3$ to side $m$. The test and target both obey the promise. We give a cubic-size sample preserving the validity of every two-slot replacement by a single product, even through reconvergent paths. An adaptive sufficient criterion for $\mathsf{NP}\not\subseteq\mathsf{P/poly}$ follows. Its hypothesis is implied by F26's H but remains unproved. Neither barrier is resolved.
+\end{abstract}
+
+\section{One promise, two very different faces}
+Write $D_n$ for the perfect matching bit on an $n$ by $n$ by $n$ Boolean tensor. Each edge uses one vertex of each part. The promise $\PP_n$ requires every pair in distinct parts to lie in an edge. Complementing the output decides rejection at no additional cost. Inputs are resident. A slot is one binary AND of affine forms over $\F$ in the raw inputs and earlier slots. Fan-out and the affine readout are free. Write $n_j=2+3j$ and let $S_j$ be the promised minimum at side $n_j$. We use U3484 and F26 Proposition 2 \cite{f26}. In particular $S_0=3$ because the promised side-two rejection bit is the product of the four complementary-pair XORs, and starting from the four even-parity cells and adding the other cells freely realizes OR on four bits.
+
+\begin{theorem}[Forced pivots on complete projections]
+For $j\ge1$ and $m=n_{j-1}$,
+\[
+ S_j\ge S_{j-1}+3m^2+1,\qquad
+ S_J\ge L_J:=3+\sum_{j=1}^J(3n_{j-1}^2+1).
+\]
+The reduction works on each actual parent circuit, with all three orientations simultaneously.
+\end{theorem}
+\begin{proof}
+Add a distinguished vertex $p$ and two low vertices per part. Give them weights $2,-1,-1$ and the old vertices weight zero. Use a common set $Z$ of free cells, those with one $p$ and two old endpoints, together with the triple of three distinguished vertices. Thus $k=|Z|=3m^2+1$.
+
+On the target put any promised child $H$ on the old cube. Outside that cube and $Z$ include exactly the nonnegative-weight triples. All pairs extend. Old pairs use $H$, a low and an old vertex use the remaining $p$, two lows use $p$, and pairs containing $p$ can use a low or another $p$ as appropriate. In particular a pair of distinguished vertices may use an old vertex. The total vertex weight is zero. Every matching uses only zero-weight triples, necessarily old triples or permutations of $(2,-1,-1)$. The latter cover all new vertices by giving each distinguished vertex one low vertex of each other part without repetition. Thus the answer is $D_m(H)$ for every assignment to $Z$.
+
+On the test, outside $Z$ include exactly triples with an even number of distinguished vertices. Every pair extends by selecting the appropriate parity in the third part. When $Z$ is zero no matching covers exactly three distinguished vertices. The triple of three alone suffices with arbitrary completion on ordinary vertices. Any available free singleton-type edge also suffices. Use it, cover the other two distinguished vertices together with a fresh ordinary vertex in the remaining part, and complete freely. Hence this face computes $\mathrm{OR}_k$.
+
+Keep the nonfree bits symbolic. While a free bit remains, choose the earliest AND with a free bit in either affine factor. Solve that factor for the bit, setting the factor to zero or one. Earlier slots use no remaining free bit, so this substitutes an affine expression in earlier slots and the other inputs at every use. Replace the AND by zero or the other factor. On the test the two choices partition the current free cube into equal halves. Choose the half having odd output weight, which exists because the original OR has odd weight. On the target every choice is legal.
+
+With at least two free bits left, odd test weight precludes an affine output in those bits. With one bit left, odd weight makes the answer vary on the test but the answer is constant in that bit on every fixed target. If no AND read it, its readout coefficient would be the same on both faces. Thus a pivot always exists. After $k$ pivots specialize the nonfree bits to the target. No ANDs were added and every child input remains available.
+\end{proof}
+
+Here $L_J=\Theta(n_J^3)$. This bound is a direct promised-to-promised saving. It is not claimed to beat every absolute bound obtained by embedding unrestricted instances. The pivot argument adapts the earlier F19 ordinary corner method. The parity face replaces its nonpromised test. Pivot choices may require exponential search. They are existence arguments about circuit size.
+
+\section{Rewriting a block through its actual downstream circuit}
+Select $b$ slots in topological order, possibly nonconsecutive. Let $v$ be the $d$ raw and computed signals strictly before the first selected slot, excluding the constant. Override all selected slots by a vector $z$, recomputing every other slot in order. At fixed input $x$ the resulting Boolean function is uniquely
+\[
+ R_x(z)=\sum_{I\subseteq[b]} c_I(x)\prod_{i\in I}z_i .
+\]
+It includes every interaction between the selected slots. A patch uses $r<b$ new ANDs on $v$, followed by $b$ affine readouts from $v$ and the new slots. It replaces every original use. Correctness means equality to the current output $f(x)$ throughout the promise. Credit only $b-r$ slots. For $b=1$ this is F26's observable substitution.
+
+\begin{theorem}[One sample for all patches of the given block]
+Let $D_a(d)=\sum_{h=0}^{\min(a,d)}\binom dh$. A subset of at most
+\[
+ 1+\sum_{i=1}^b\binom bi D_{i+r}(d)
+\]
+promised inputs preserves exactly the set of correct patches with at most $r$ new ANDs. For two slots and one new AND the bound is $1+2D_2(d)+D_3(d)$.
+\end{theorem}
+\begin{proof}
+Treat $v$ as formal Boolean variables. A product of $i$ patched readouts has degree at most $i+r$. Starting with degree at most $i$ in the signals and formal new slots, eliminate new slots backwards, reducing squares at each step. Each substitution increases degree by at most one. Consequently every patch error is a fixed linear combination over $\F$ of the following input features,
+\[
+ f(x)+c_\varnothing(x),\qquad
+ c_I(x)\prod_{\ell\in A}v_\ell(x)
+ \quad(\varnothing\ne I\subseteq[b],\ |A|\le |I|+r).
+\]
+Choose input rows forming a basis of the feature rows. Vanishing there is equivalent to vanishing everywhere. For the pair case, the two replacements may share a product. Its square reduces to itself, which is why the interaction costs degree three.
+\end{proof}
+
+For a pair, a nonzero $c_{\{1,2\}}$ is essential to the general test. For example with downstream AND, a proposed pair $(v_1v_2,v_3)$ has cubic output. This example concerns degree, without claiming a lower bound on the smallest sample. The rank argument uses the general low-degree sparsification idea \cite{csp}. Here the features are taken from the actual downstream computation and apply simultaneously to every candidate patch. Enumerating only individual observability sets could miss jointly visible changes.
+
+\paragraph{What a sample certifies.}
+If no patch exists, a basis sample already rules out all patches. Checking this negative assertion may require exhaustive search over the patch descriptions. A short list alone does not give a polynomial-time verifier of nonexistence. Under $\mathsf P=\mathsf{NP}$, for fixed $b$ and polynomial circuit size, a basis can be found in polynomial time. Ask whether a promised input gives a feature row outside the present span, then recover one bit by bit. This is an NP search with polynomially bounded rows. Existence of a patch on the resulting list is another NP query. This conditional algorithm produces a feasible edit when one exists. It does not force one.
+
+\section{Why single-slot tests can stall}
+Partition $10(q+1)$ distinct diagonal cells at side $n\ge10(q+1)$ into disjoint groups of ten, with group parities $X,Y_1,\ldots,Y_q$. Consider the circuit whose $q$ slots are $XY_i$ and whose output is their XOR. Its function has AND cost one for $q\ge1$. Nevertheless no individual slot can be deleted by an affine substitution, even after any relabelled fixed one-step F26 padding.
+
+Indeed, removing three labels per axis hits at most nine diagonal cells in total. Every group retains a free child cell. Set all other child cells to one and vary one survivor per group. This stays in the promise since a cross-part pair is in at most one of these variable cells. The parities are independent coordinates up to complements, and raw bits are affine in them. Every slot is fully observable and its distinct quadratic term is independent of the earlier slots modulo affine functions. Pair replacement merges $XY_i+XY_h$ into $X(Y_i+Y_h)$ by delivering this product and zero. Repeat to leave one slot. This is a control function on the same domain, not a counterexample to H for $D_n$.
+
+\section{A conditional separation with adaptive step lengths}
+A finite test is specified next. Fix a constant block width $B\ge2$. At scale $j$ consider all correct, single-slot irreducible promised parents $C$ of size $s\le n_j(n_j!)^2$. The cap covers enumeration of the matching monomials followed by OR. Minimum parents qualify. Allow any descent to $i<j$ by padding with $t=j-i$ as in F26, with independent label permutations, or by composing one-step reductions using fixed padding or Theorem 1. At each intermediate or final child allow any sequence of strictly saving block replacements of width at most $B$, including individual deletions. Count every new AND. Intermediate children need not be minimum. These choices form a finite search since every patch strictly reduces size and affine coefficient lists have fixed finite lengths.
+
+Set $V_0=0$. For each parent and descent $a$ write $i(a)$ for its endpoint and $s_a$ for its actual remaining slot count. Define
+\[
+ V_j=\min_C\ \max_{a}\left\{ V_{i(a)}+\log(s/s_a)\right\}.
+\]
+All endpoints have positive cost. The scores can equivalently be compared by rational arithmetic after exponentiation. Only one descent is credited, and its endpoint is charged by a worst-parent guarantee. The continuation need not be executable on the same circuit.
+
+\paragraph{Hypothesis A (open).}
+For some fixed $B\ge2$,
+$\limsup_{J\to\infty}V_J/\log(J+1)=\infty$.
+
+\begin{theorem}[Conditional separation]
+$V_j\le\log(S_j/3)$ for all $j$. Hypothesis A implies $\mathsf{NP}\not\subseteq\mathsf{P/poly}$ and $\mathsf P\ne\mathsf{NP}$. F26's H implies A.
+\end{theorem}
+\begin{proof}
+Evaluate the minimum at a minimum parent. Every descent gives $s_a\ge S_{i(a)}$. Induction bounds each score by $\log(S_{i(a)}/3)+\log(S_j/S_{i(a)})$. A forces superpolynomial size on a subsequence because the dense length is $(2+3j)^3$. Ordinary 3DM belongs to NP, and an ordinary polynomial-size Boolean circuit would work on the promise and translate with constant-factor AND overhead.
+
+For F26 H, at each successful index every eligible parent admits a list of at most $K_j=\lfloor\sqrt j\rfloor$ one-step experiments covering half its slots by single deletions. One experiment saves at least $s/(2K_j)$. Hence $V_j\ge V_{j-1}+1/(2K_j)$ there. At other indices fixed padding gives $V_j\ge V_{j-1}$. The weighted divergence in H proves A. Strict logical weakness is not established.
+\end{proof}
+
+\paragraph{A concrete sufficient target.}
+On every sufficiently large scale suppose every eligible parent admits some $i$ with $j/2\le i<j$ and a descent satisfying
+\[
+ \log(s/s_a)\ \ge\ \log\log(j+3)\,\log((j+1)/(i+1)).
+\]
+This gives A. For any fixed $M$, take a threshold beyond which the first factor is at least $M$. Induction gives $V_j\ge M\log(j+1)-O_M(1)$ by telescoping. In particular a one-step relative saving of order $\log\log j/j$ with a sufficiently large constant would suffice. This target remains open. Theorem 1 alone supplies only an additive quadratic decrement. Even the numerical sequence $L_j$ satisfies that recurrence with equality and has polynomial growth.
+
+\paragraph{Reverse test and negative control.}
+If $S_j$ is polynomial, take $p_j=\log(S_j/S_{j-1})$. These nonnegative numbers have cumulative sum $O(\log(J+1))$. At each $j$ a single minimum parent simultaneously satisfies $\log(s/s_a)\le\sum_{h=i(a)+1}^j p_h$ for every descent. Conversely any such price sequence with one eligible parent at each scale bounds $V_J$ by its cumulative sum, by induction. Ruling out such prices requires new structure. For ordinary bipartite matching, pad by isolated matching edges and use only valid restrictions and exact edits. Polynomial augmenting-path algorithms supply the small-circuit budget. Complete pair projections in the three-dimensional problem also make each individual bipartite test constant on both faces of Theorem 1.
+
+\paragraph{Barriers and costs.}
+An arbitrary oracle gate can read every remaining free bit before the first AND. One 3DM query defeats the forced-pivot argument, also with an extension answering Boolean queries correctly. This locates a model-specific step. It does not prove a nonrelativizing and nonalgebrizing separation \cite{aw}. With $N=n^3$ and $s$ slots, a dense description and one evaluation cost $O((N+s+1)^2)$ bits and elementary bit operations respectively. Each sample row needs at most $2^b$ override evaluations plus the original and feature construction. With $D$ features, streaming elimination costs $O(D^2)$ per row and stores $O(D^2+ND)$ bits plus circuit workspace. Full search may enumerate $2^N$ inputs, exponentially many patch descriptions and many edit sequences. These are analysis costs. No search overhead is credited as solver work.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 F27\_check.py} with assertions enabled. At $m=2$ the script enumerates all matching pairs of permutations at side five, then takes upward closure of required free masks. The 35 promised children give 286,720 target cases, plus 8,192 test cases. The coded example checks the two-product truth table. See \texttt{F27\_ledger.csv} for the provenance of each step.
+
+\begin{thebibliography}{9}
+\bibitem{f26} Project U3484, \href{https://github.com/j15marti/pvsnp/blob/0b020f587c18de0d9f16438b932b789eec104c93/latex/F26_projection_complete_2026-12-21/F26.tex}{F26, Gate deletion on three-dimensional matching with complete pair projections}. Sections 1--3.
+\bibitem{csp} B. Jansen and A. Pieterse. \href{https://arxiv.org/abs/1606.03233}{Optimal Sparsification for Some Binary CSPs Using Low-degree Polynomials}.
+\bibitem{logic} \href{https://arxiv.org/abs/2007.02579}{Simulation-Guided Boolean Resubstitution} and \href{https://arxiv.org/abs/2005.01778}{Determining the Multiplicative Complexity of Boolean Functions using SAT}. Background on search methods.
+\bibitem{aw} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}.
+\end{thebibliography}
+\end{document}
