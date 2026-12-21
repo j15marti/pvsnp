@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\Ecost}{\operatorname{Env}}
+\title{CAUC-II: A weaker conditional separation from\\local safety envelopes of quiescent computations}
+\author{P versus NP research notes}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We improve the previous Circular Adversarial Unary Clock (CAUC)
+conditional separation. Exact checkpoint and history circuits are no
+longer required. A circuit may describe a sound overapproximation
+of reachable local windows, with arbitrary window width within its
+physical description cap. The certificate test uses two quantifier
+blocks, independent of the deadline, and requires no explicit replay,
+global checkpoint selector or full configuration. Assuming $\PP=\NP$,
+one fixed self-tagged machine has an eventually blank, stationary
+nonhalting tail beginning before the fourth root of its clock, yet
+every such safety envelope for its first half-exponent interval has
+description cost exceeding a fixed positive power of the clock.
+An infinitely-often subpower envelope hypothesis restricted to these
+quiescent computations therefore implies $\PP\ne\NP$. This hypothesis
+is weaker than the preceding CAUC split-history hypothesis. We do not
+prove it or claim a nonrelativizing or nonalgebrizing separation.
+\end{abstract}
+
+\section{Scope and improvement}
+Use the same ordinary deterministic one-work-tape machine model as
+CAUC-I, with a dedicated physical append-only unary clock track.
+The clock is external bookkeeping, not an input to the worker.
+It charges every operation with constant per-step overhead.
+Timeout imposed by an external observer is not a successful halt.
+Allow a designated nonhalting idle state that keeps the work tape,
+head and state unchanged; the clock still advances.
+Actual halts are absorbing for purposes of their finite tableaux.
+All input bits are physically supplied to the worker.
+A binary deadline in a certificate query is not a free unary tape.
+
+Let $x_{M,k,n}$ be the length-$n$ self-delimiting encoding of the
+fixed machine $M$, binary integer tag $k$, and zero padding, as
+in CAUC-I. For a fixed even $k$ set
+\[
+ B=n^k,\qquad H=n^{k/2}.
+\]
+The earlier hypothesis required exact split-history circuits
+for the whole $B$-step execution, including a common checkpoint
+circuit and an independently chosen trace circuit for each interval.
+We replace this requirement by a sound local safety overapproximation
+for just the first $H$ steps of a much more restricted machine family.
+
+\section{Local-window safety envelopes}
+Fix an ordinary encoded machine $M$, input $x$, and positive integer
+horizon $H$ given in binary. Use a circular array of $R$ cells, where
+$R$ is a power of two strictly larger than $4H+2|x|+10$.
+Place the initial head and input near the middle, with the other cells
+blank. A genuine computation cannot wrap around within $H$ steps;
+the circular convention makes neighborhood addresses unambiguous.
+A cell record consists of a tape symbol and either no head or a head
+carrying a machine state. Use an explicit legal finite record alphabet
+$\Gamma$ with binary encoding. A fixed total rule
+$f:\Gamma^3\to\Gamma$, computed from the encoded transition table,
+updates a cell from its three preceding neighbors. On malformed
+local neighborhoods choose a fixed deterministic completion (blank is
+sufficient), preserving legal records. On a well-formed configuration
+it agrees with the ordinary deterministic transition. Use the
+absorbing-halting convention when applicable.
+
+For $1\le w\le R-2$ a width-$w$ envelope is an ordinary Boolean
+circuit $E(t,p,v)$ with binary time and circular position inputs and
+a word $v\in\Gamma^w$. Define
+$E_{t,p}=\{v:E(t,p,v)=1\}$. The following are the certificate conditions.
+\begin{enumerate}
+\item[] Initialization: the actual initial width-$w$ word at every
+position $p$ belongs to $E_{0,p}$.
+\item[] Local consecution: for every $0\le t<H$, $p$, and
+$z=(z_0,\ldots,z_{w+1})\in\Gamma^{w+2}$, if
+\[
+ z_{0:w-1}\in E_{t,p-1},\quad
+ z_{1:w}\in E_{t,p},\quad
+ z_{2:w+1}\in E_{t,p+1},
+\]
+then the word
+\[
+ (f(z_0,z_1,z_2),\ldots,f(z_{w-1},z_w,z_{w+1}))
+ \in E_{t+1,p}.
+\]
+Indices in subscripts here are inclusive; positions are circular.
+\item[] Safety: for every $0\le t\le H$, $p$ and legal word $v$,
+if $E(t,p,v)=1$, no member record of $v$ contains a halting head
+state.
+\end{enumerate}
+The envelope may contain spurious windows. Its choices need not
+identify the actual tape contents. There is no demand to minimize
+or even reconstruct the exact trace.
+
+Charge the entire ordinary circuit description, all input and output
+ports, wires and the width parameter, including addresses.
+Define $\Ecost(M,x,H)$ as the least cap $s$ permitting such a circuit
+with serialized cost at most $s$ and $w\le s$.
+If none exists the cost is infinite. Both $w$ and the circuit are
+existential choices; they are not fixed by a favorable algorithm.
+
+\begin{lemma}[Exact qualitative admission]\label{lem:env}
+The predicate
+\[
+ Q(M,x,\operatorname{bin}H,1^s):
+       \Ecost(M,x,H)\le s
+\]
+belongs to $\Sigma_2^\PP$. Soundness is unconditional:
+admission implies that $M(x)$ has not halted by $H$.
+If the run is nonhalting there always exists some finite envelope,
+without any promised size bound.
+\end{lemma}
+\begin{proof}
+Guess $w$ and the explicit circuit $E$, rejecting illegal
+descriptions, ill-typed ports and widths exceeding the cap.
+Universally choose $(t,p,z,v)$ with padded fields; reject
+malformed existential descriptions, and ignore out-of-range
+universal addresses. The initial word can be computed from $x$
+and the actual head origin by reading at most $w$ explicit input
+symbols. Each consecution check evaluates a constant number
+of copies of $E$ and computes $w$ local updates. The record
+alphabet and transition table are supplied explicitly.
+All lengths and elementary work in a single challenge are
+polynomial in the physical query length
+$|M|+|x|+\log(H+2)+s$; $R$ is never expanded.
+Safety is tested on every legal word. The initialization and
+safety modes also include the boundary times. Hence the
+quantifier pattern is $\exists(w,E)\forall(t,p,z,v)$.
+
+For soundness, induct on time. Every genuine local initial word is
+admitted. If every actual word at time $t$ is admitted, actual
+neighboring words satisfy the three antecedents of consecution, and
+their true successor word belongs to $E_{t+1,p}$. Safety excludes
+a genuine halting state at any time through $H$. This argument
+does not require that every admitted combination be globally
+reachable or that the envelope define a unique state.
+Conversely, for a nonhalting run use $w=1$ and let each set contain
+exactly the actual cell record at the given time and place.
+A finite truth table has a finite ordinary circuit.
+\end{proof}
+
+\section{One clock-diagonal machine with a trivial tail}
+\begin{theorem}[Conditional quiescent envelope floor]\label{thm:floor}
+If $\PP=\NP$, there exist one fixed ordinary deterministic machine
+$D$ with designated blank idle state, and an integer $r\ge2$, both
+independent of $k$, such that for every fixed even $k\ge2r$ and all
+sufficiently large $n$:
+\[
+\begin{aligned}
+ D(x_{D,k,n})&\text{ enters blank idle before } B^{1/4},\\
+ \Ecost(D,x_{D,k,n},H)&>
+       n^{\lfloor k/r\rfloor}\ge B^{1/(2r)}.
+\end{aligned}
+\]
+It never successfully halts on these inputs. The time threshold in
+$n$ may depend on $k$.
+\end{theorem}
+\begin{proof}
+Under $\PP=\NP$, the single fixed language in Lemma~\ref{lem:env}
+has an ordinary deterministic polynomial-time decider $A$.
+Compile $A$ to the fixed work-tape model, paying any polynomial
+simulation overhead. For an input with machine prefix $M$ and
+positive even tag $k$, form the binary $H=n^{k/2}$, write the
+unary cap $s=n^{\lfloor k/r\rfloor}$, and run $A$ on the query
+with the entire supplied input $x$.
+If $A$ answers yes, successfully halt.
+If it answers no, erase all work and input data, return the
+head to its original position, and enter the designated
+nonhalting stationary idle state. The append-only external
+clock continues advancing.
+
+This is an ordinary fixed program, not an oracle machine.
+The cleanup can be implemented with finite extra tracks marking
+the origin and frontier of the visited interval. The input extent
+is marked by an initial scan. Simulate the fixed one-tape routines
+with these bookkeeping tracks, extending a frontier when first
+crossed. A sweep across the visited interval clears the work and
+frontier markers, locates the origin, clears its marker and enters
+idle. These operations cost a polynomial in the actual elapsed
+work and $n$ (linear sweep overhead suffices after a one-tape
+implementation). No free tape erasure, clock inspection or reset
+is assumed.
+
+Choose a fixed integer $q$ large enough to cover all bit work,
+unary cap writing, query copying, the fixed decider, simulation,
+clock and cleanup by
+$O((n+s+\log(H+2)+|M|)^q)$. Binary arithmetic on the tag
+and repeated multiplication for fixed exponents is covered
+by a polynomial of fixed degree; even for arbitrary binary tags
+the number of multiplications is polynomial in the resulting
+binary clock length on valid inputs. The choice of the fixed divisor
+$r$ changes constants but does not require increasing this degree.
+Now choose $r>4q$, and hardwire this divisor into $D$.
+The same code works for every tag $k$.
+
+On $x_{D,k,n}$ the queried program is $D$ itself.
+For each fixed even $k\ge2r$, $s\ge n^2$, and the entire
+answer/cleanup time is
+\[
+ O_k(n^{q\lfloor k/r\rfloor})=o(n^{k/4}).
+\]
+If $A$ answers yes, admission certifies that this very
+computation does not halt by $H$, while $D$ halts strictly
+before $H$. Contradiction. Thus $A$ answers no. The machine
+enters blank idle before $B^{1/4}$ without halting, so the
+true execution is safe through $H$. Exact decision of the
+admission language establishes that no envelope with any
+permitted width and cost at most $s$ exists.
+Finally $\lfloor k/r\rfloor\ge k/(2r)$ when $k\ge2r$.
+\end{proof}
+
+\paragraph{Clock boundary consequence.}
+At every original CAUC-I checkpoint $jH$ with $1\le j\le B/H$,
+the worker state is the same fixed blank idle configuration.
+At checkpoint zero the initial state is the explicitly padded
+input. Its record at an index can be computed by comparing the
+index to the fixed prefix and padding endpoints. A circuit
+for the entire boundary function therefore has description
+length polynomial in $\log B$ for each fixed $k$ (the prefix
+and tag are fixed). Every interval after the first has a
+similarly small exact trace description. This concerns the
+worker, not a hidden recording of the unary clock; if that
+track is included in the representation, its actual cells
+are obtained by comparing an address with time. The first
+interval is the only required nontrivial certificate in the
+construction. No total physical time saving follows merely
+from these simple checkpoint states.
+
+\section{Weaker sufficient premise}
+Define a fixed machine $M$ to be eventually quiescent on the
+specified self-tags if for every sufficiently large fixed even
+$k$ and all sufficiently large $n$, it enters the designated
+blank idle configuration at the origin by $n^{k/4}$ and has
+not halted before then; idle is nonhalting and stationary.
+
+\paragraph{Hypothesis Q (open).}
+For every such eventually quiescent ordinary machine $M$ and
+every rational $\epsilon>0$, there are arbitrarily large fixed
+even $k$ for which infinitely many $n$ satisfy
+\[
+ \Ecost(M,x_{M,k,n},n^{k/2})\le n^{\epsilon k}.
+\]
+The premise concerns only safe finite prefixes of quiescent
+self-input computations. Envelopes can be chosen nonuniformly
+and can ignore all irrelevant details as long as consecution
+is sound. Width need not be one.
+
+\begin{theorem}[Conditional separation]\label{thm:sep}
+Hypothesis Q implies $\PP\ne\NP$.
+\end{theorem}
+\begin{proof}
+Assuming equality, apply Theorem~\ref{thm:floor} and choose
+rational $0<\epsilon<1/(2r)$. Its fixed $D$ is eventually
+quiescent. Hypothesis Q supplies arbitrarily large even $k$
+and infinitely many lengths below the floor, contradicting
+Theorem~\ref{thm:floor}.
+\end{proof}
+
+\paragraph{Precise comparison with CAUC-I.}
+The old split-history hypothesis H implies Q. Indeed, an
+eventually quiescent self-tagged source satisfies the old
+nonhalting premise. An exact first-interval circuit $D_0$
+yields a width-one envelope by the test
+$E(t,p,v)=[D_0(t,p)=v]$, with polynomial encoding overhead
+including address conversion. For fixed $M,k$, virtual ring
+addresses can be translated to the former interval addresses
+and blanks outside, with only polynomial overhead in
+$\log B$ and the original description. Apply the old
+infinitely-often hypothesis with a sufficiently smaller
+positive exponent to absorb that overhead. No shared
+checkpoint circuit or any other interval circuit is needed
+by Q. Q also restricts the sources to quiescent ones.
+We do not claim the reverse implication is false as a
+statement about open hypotheses. The representation itself
+admits a strict conditional separation, as follows.
+
+\section{Why an envelope is not an exact history in disguise}
+Still under $\PP=\NP$, take the machine $D$ and infinitely
+many self-tagged computations from Theorem~\ref{thm:floor}.
+Any sufficiently small exact indexed first-interval trace
+circuit would give a width-one envelope, so their exact
+trace circuits also have a positive-power description floor
+(with harmless polynomial conversion losses).
+
+Now change $D$'s finite transition table to a machine $D'$
+that redirects every transition into a halting state to
+a nonhalting idle state; leave all other transitions and
+record encodings unchanged. On the same physical inputs
+$x_{D,k,n}$, not on $D'$'s own self-tags, the genuine run
+does not visit any changed transition through $H$. Its
+trace is identical, with the same record labels. Yet $D'$
+has a trivial width-one envelope allowing every legal
+nonhalting record at every position and time. Initialization
+holds, the local rule never creates a halting record from
+nonhalting records (on malformed neighborhoods output
+blank), and safety holds. The envelope circuit has constant
+semantic complexity and polynomial-in-$\log B$ framed size
+for each fixed $k$.
+Hence these envelope certificates can discard an actual
+trace which is conditionally hard to represent exactly.
+The comparison is between two ordinary transition tables
+on identical realized traces, not a claim about self-tags
+of the modified program. This is precisely why the original
+exact-history lower bound does not itself rule out useful
+overapproximations of a fixed source.
+
+\section{Finite audit and barrier audit}
+The included check enumerates all 256 binary radius-one
+rules on a three-cell ring, all 729 nonempty width-one
+envelope pairs for each rule, and compatible initial words.
+It checks 145200 genuine successor memberships across
+29302 consecution-valid pairs; no failures. A four-cell
+width-two check propagates randomly widened initial sets
+for all 256 rules and 16 actual initial states over three
+steps: 49152 membership checks, of which 40583 have
+nonsingleton successor sets, no failures. These are
+finite checks of local consecution, not tests of the
+asymptotic diagonal theorem or proof of Q.
+
+The actual local transition function is source-sensitive:
+an opaque oracle query may depend on cells far outside a
+window, and evaluation of an algebraic extension at a
+long query must also be accounted for. For example, two
+oracle configurations with identical local neighborhoods
+can have different remote query bits and different oracle
+replies. An ordinary radius-one rule cannot implement
+such a unit-cost transition in a single step merely by
+looking at its neighborhood. This explains why the
+specific local verifier does not automatically extend to
+an opaque-oracle machine. It does not prove that the
+whole implication is nonrelativizing in a formal oracle
+framework, and it does not establish a nonalgebrizing
+technique. The standard collapse and diagonal steps alone
+cannot overcome these barriers.
+The missing mathematical obligation remains Q, which
+could be false. It must not be inferred from $\PP=\NP$,
+from a short program, from sparsity of the checkpoints,
+or from the existence of polynomial-size proofs relative
+to an explicitly expanded input.
+
+No ETH, SETH, counting assumption, free proof generation,
+or favorable SAT exponent is used. Peak space on the
+actual charged finite prefix is bounded above by its
+time plus input, and occupied-cell cumulative work by
+time times peak space, not independent lower bounds.
+No unrestricted SAT resource lower bound is obtained.
+
+\section*{References and provenance}
+The predecessor is
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/cauc_split_checkpoint_2026-12-21/CAUC_Split_Checkpoint.tex}{CAUC-I}.
+Local inductive envelopes use the classical initialization,
+consecution and safety framework of abstract interpretation
+and model checking. Related project work:
+\href{https://github.com/j15marti/pvsnp/blob/main/research/time_indexing_agents/03_algebraic_certificates/2026-12-10_2226Z_support_projected_inductive_invariants.md}{SPI-1}
+(support-projected full-state invariants; different
+representation) and
+\href{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-02_080445_CLOCK_BOUNDARY_INVARIANT.md}{CBI-1}
+(boundary witness invariants and clean-cut falsifier).
+The clock diagonal precedent is
+\href{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-01_1806_CLOCK_DIAG_1.md}{CLOCK-DIAG-1}.
+We also reviewed the B4 partial checkpoint coverage report;
+its decoder assumes authentic boundaries and does not supply Q.
+No priority claim for invariant verification or diagonalization.
+
+P. Cousot and R. Cousot, Higher-order abstract interpretation,
+ICCL 1994.
+A. Bradley, SAT-Based Model Checking Without Unrolling,
+VMCAI 2011, \url{https://theory.stanford.edu/~arbrad/papers/IC3.pdf}.
+J. Krajicek, Implicit proofs, JSL 69 (2004), 387--397.
+S. Aaronson and A. Wigderson, Algebrization: A New Barrier
+in Complexity Theory, TOCT 2009.
+The public Z3 and Berkeley ABC repositories contain
+inductive-invariant and property-directed reachability
+implementations; their existence and empirical performance
+do not prove the small-envelope hypothesis.
+\end{document}
