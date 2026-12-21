@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Rigidity at the full parity budget · December 21, 2026
+
+[Seven-page proof (PDF)](latex/parity_rigidity_2026-12-21/Rigidity.pdf) · [LaTeX](latex/parity_rigidity_2026-12-21/Rigidity.tex) · [Finite checks](latex/parity_rigidity_2026-12-21/rigidity_check.py) · [Previous one-bit theorem](latex/one_bit_reconstruction_2026-12-21/OneBit.pdf)
+
+**Conditional separation only. P versus NP remains open.** Theorem 1 classifies every decoder covering all b²-bit tables with b advice bits and an average of at most b−1 other probes. Each advice class must be a complete block-parity class. Theorem 4 proves local stability even for incomplete covers.
+
+**Improvement over OneBit.** The exact channel now keeps the full b bits, allows unequal probe counts, and can win through nonunique advice, an irregular trace or a single failure under a permitted parity-preserving edit. The approximate channel remains available. Theorem 5 proves H ⇒ R ⇒ P ≠ NP by combining this stability bound with TR87’s clock-ratio argument. R also permits SAT-assisted decoding. Strictness of the implication H ⇒ R is unknown. **R remains unproved**, and Section 6 explains why its direct oracle and multilinear lifts fail.
+
 ## Exact threshold for sparse prediction · December 21, 2026
 
 [Five-page proof (PDF)](latex/sparse_threshold_2026-12-21/Threshold.pdf) · [LaTeX](latex/sparse_threshold_2026-12-21/Threshold.tex) · [Checks and results](latex/sparse_threshold_2026-12-21/) · [Previous sparse recognition proof](latex/sparse_recognition_2026-12-21/Sparse_Recognition.pdf)

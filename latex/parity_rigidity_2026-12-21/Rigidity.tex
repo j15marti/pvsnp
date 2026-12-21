@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{ink}{RGB}{22,62,92}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Rigidity at the full parity budget}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\N}{\mathsf{NP}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\parag}[1]{\par\medskip{\bfseries\color{ink}#1}\quad}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{myheadings}\markright{\small\color{ink} P VERSUS NP \quad / \quad ADAPTIVE RECONSTRUCTION}
+\begin{document}
+{\color{ink}\LARGE\bfseries Rigidity at the full parity budget\par}
+{\large Adaptive probes, local reconstruction and a conditional separation\par}
+Research note \hfill 21 December 2026
+
+\textbf{Status.} The structural theorems are unconditional. The new
+sufficient hypothesis R is open. Neither a separation nor a bypass of
+the oracle barriers is claimed. This paper extends \emph{One bit below
+parity} [1]. No priority claim is made.
+
+\section*{1. What changes at the boundary?}
+Let $b=2^r\ge 2$, $N=b^2$. A deterministic decoder predicts each bit
+of a table $y\in\{0,1\}^N$ from the target address $i$, one common advice
+word $a$, and adaptive probes to other bits. Each run starts fresh.
+An attempt to read the target returns a dummy bit. Advice is arbitrary,
+even if computing it requires unbounded work. All information retained
+across runs must be included. For the counting results any terminating
+decoder is allowed. It may also be forced to stop and output zero at a
+public time limit.
+
+Write $S_i(y,a)$ for the target together with the distinct other addresses
+actually read. Let $h_i=|S_i|$. Call $a\in\{0,1\}^b$ \emph{successful}
+on $y$ if every prediction is correct and
+\[
+             \sum_{i=1}^N h_i\le Nb.
+\]
+Thus the mean probe budget is $b-1$. A run may exceed it. We call the
+trace a \emph{partition} if there are $b$ disjoint blocks of size $b$
+such that each $S_i$ is the block of $i$. The blocks can initially
+depend on both $a$ and $y$.
+
+\begin{thm}\label{global}
+If every table has a successful advice word, every table has exactly
+one. For each advice word there is a fixed partition into $b$ blocks
+of size $b$ and a fixed vector of block parities. Its successful tables
+are exactly that parity class. On those tables the decoder reads the
+other bits of each target's block.
+\end{thm}
+
+The trivial parity scheme attains this budget. The earlier result
+ruled out universal coverage after dropping one advice bit. Here we
+retain that bit and classify every optimal cover. We then select tables
+where even partial covers must exhibit a large region of the same
+structure. This permits a new separation hypothesis based on a local
+failure of parity structure, with no advice saving required.
+\newpage
+\section*{2. The cost of an irregular trace}
+Fix $a$, let $T_a$ be its successful tables, and fix a reveal order $\pi$.
+Call $i$ eligible when it is last in $S_i$ in this order.
+Let $K_\pi(y)$ count eligible positions. Before revealing $y_i$, run
+the decoder using already revealed bits, aborting at the first missing
+probe. It finishes exactly when $i$ is eligible. Thus eligibility and
+the eligible guess are determined by the past even for adaptive probes.
+For a uniform table the product of factors equal to $2$ for an eligible
+correct guess, zero for an eligible mistake, and one otherwise has
+expectation one by iterated conditioning. Equivalently,
+\[
+ \sum_{y:\,\text{all eligible guesses correct}}2^{K_\pi(y)}=2^N. \tag{1}
+\]
+This repeats the exact reveal argument behind U3475 [1] and preserves
+the individual trace rather than padding it.
+
+\begin{lem}\label{order}
+For $y\in T_a$, $\E_\pi 2^{K_\pi(y)}\ge 2^b$ under uniform orders.
+Unless the trace is a partition, the lower bound improves to
+$2^b(1+\delta)$ for $\delta=1/(16N^3)$.
+\end{lem}
+\begin{proof}
+Fix $y$. All sets are now fixed. Each target is last with probability
+$1/h_i$, and
+\[
+ \E K_\pi=\sum_i\frac1{h_i}
+ =b+\frac{Nb-\sum_i h_i}{b^2}
+      +\sum_i\frac{(h_i-b)^2}{b^2 h_i}.
+\]
+If some $h_i\ne b$, the last term is at least $1/N^2$.
+Jensen's inequality gives the claimed improvement.
+
+Suppose all $h_i=b$. Draw an arc $i\to j$ for $j\in S_i\setminus\{i\}$.
+For a nonreciprocal arc, interchanging $i,j$ in the last two positions
+changes $K$ by one. Otherwise all arcs are reciprocal. If adjacent
+$i,j$ have unequal sets, choose $k\in S_i\setminus S_j$ and put
+$i,j,k$ last in that order. Swapping $i,j$ changes $K$ by one since
+$k$ prevents $i$ from being eligible. Only $i,j$ can change eligibility.
+If no such pair exists the sets form a partition.
+
+In either swap case, at least one order in each paired family has
+$K\ne b$. Hence $\Pr[K\ne b]\ge N^{-3}$. For every integer $z$,
+$2^z\ge1+z\ln 2+\mathbf1_{z\ne0}/8$ by convexity and the values at
+$\pm1$. Apply this to $K-b$ of mean zero.
+\end{proof}
+\newpage
+\section*{3. A missing neighbor consumes probability mass}
+Let $I_a$ count irregular tables in $T_a$. Let $J_a$ count partition
+tables in $T_a$ with some pair $i,j$ in one block for which flipping
+both bits leaves $T_a$. All counts refer to tables, not fractions.
+\begin{lem}\label{neighbor}
+For each advice word,
+\[
+ |T_a|+\delta I_a+\frac{J_a}{N(N-1)}\le 2^{N-b}. \tag{2}
+\]
+\end{lem}
+\begin{proof}
+For each table $y$ counted by $J_a$ fix one ordered offending pair $i,j$.
+Consider the orders ending in $i,j$. The $N-2$ earlier positions
+contribute exactly $b-1$ eligible guesses, one per unaffected block.
+The target $i$ is ineligible because it reads $j$. Keep all earlier
+bits, reverse $y_i$, and choose the final bit to equal the resulting
+prediction for $j$. The resulting $z$ passes all eligible guesses.
+Earlier eligibility and guesses cannot depend on either final bit.
+The run for $i$ still reaches its first probe of $j$, and the last
+position is always eligible. Hence $K_\pi(z)=b$.
+
+If the last bit changed, $z\notin T_a$ by the offending pair. Otherwise
+$z$ differs only at $i$, so it cannot be correct at $i$ with the same
+advice. For each fixed order these extra tables are distinct. Indeed
+two source tables agreeing off $i,j$ would differ in one bit, impossible
+for two exact successes, or in both bits, excluded by the offending
+pair. This injection charges extra mass outside $T_a$ in (1).
+Average over orders, use Lemma~\ref{order} for $T_a$, and divide by $2^b$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{global}]
+Summing (2) over $2^b$ words leaves no room for overlap, missing
+capacity, irregularity or missing neighbors under full coverage.
+Each $T_a$ has exactly $2^{N-b}$ elements. Flip any pair in one block.
+The other blocks retain their original traces because they never read
+the changed bits. The new trace is a partition, so its remaining block
+must be the old one. Iterating reaches all tables with the original
+block parities, since even changes split into pairs. This class has
+exactly $2^{N-b}$ elements and exhausts $T_a$.
+\end{proof}
+\textbf{Scope.} Different advice words may use different partitions.
+The theorem describes input accesses and values. It requires no
+syntactic XOR gate in the decoder.
+\newpage
+\section*{4. Large neighborhoods for incomplete covers}
+Write $M=2^N$ and let $E$ count tables with no successful word. The
+number of successes beyond the first, summed over tables, is at most
+$E$ by (2). The total $\sum_a(I_a+J_a)$ is at most $E/\delta$.
+Mark a table bad if it has multiple successes or if a success is
+irregular or missing a neighbor. There are at most
+$(1+\delta^{-1})E$ bad tables. Uncovered tables are counted separately.
+
+Put $d=\lfloor b/(2048(r+1))\rfloor$. Call a table \emph{stable} if it is
+uncovered, or it has one successful word and a partition such that
+every change of at most $d$ bits preserving each block parity leaves
+\emph{exactly} that word successful with the same partition, including
+the zero change.
+\begin{thm}\label{local}
+For every decoder the fraction of stable tables is at least
+\[
+ \frac{1}{2+(1+16N^3)2^{b/1024}} .
+\]
+\end{thm}
+\begin{proof}
+A covered table farther than $d$ from every bad table is stable.
+Implement any allowed change by successive disjoint pair flips within
+blocks. At each step the next table is covered by the same advice by
+the absence of missing neighbors. It is outside the bad set, so that
+advice is unique and the partition persists as on page 3.
+Each bad table excludes at most $V=\sum_{i=0}^d\binom Ni\le(N+1)^d$
+centers, by encoding a sorted subset with a distinct padding symbol.
+Thus $V\le2^{b/1024}$. The number of stable tables is at least
+$\max\{E,M-(1+16N^3)VE\}$. Minimizing over $E$ gives at least
+$M/(1+(1+16N^3)V)$, slightly stronger than stated.
+\end{proof}
+\textbf{Adding approximate reconstruction.} Independently allow advice
+of length $\lfloor9b/20\rfloor$ for $7N/8$ correct targets and cap
+each run at $b-1$ distinct other probes, forcing a fixed guess on
+violation. By U3475 [1], the fraction passing this test for some advice
+is at most $2^{-\gamma b}$ with
+$\gamma=1-H_2(1/8)-9/20>0.0064$, where $H_2$ is binary entropy.
+Indeed the single-advice bound is $2^{-b(1-H_2(1/8))}$ and a union
+bound pays for advice. Since $\gamma>1/1024$, for all sufficiently
+large $r$ some stable table fails this approximate test. Call such a
+table \emph{resistant}. The estimate is uniform in the decoder.
+\newpage
+\section*{5. A weaker sufficient hypothesis}
+Fix a deterministic decoder program $D$, optionally using an ordinary
+SAT oracle. Clock it at $T=N^c$ steps per target with charged query
+writing. Use separate mode flags and the exact and approximate advice
+lengths above. The time limit is an external cap, with zero on timeout.
+A printer is an ordinary deterministic machine producing $N$ bits on
+$1^N$. Only designated lengths $N=4^r$ matter.
+
+\textbf{Hypothesis R (open).} There is a fixed $D$ such that for every
+positive integer $R$ there exists an integer $c\ge2$ for which every
+$O(N^{Rc})$ printer has a nonresistant output infinitely often. In
+particular, exact recovery can win by a single violation of the
+partition or stability requirements while using all $b$ advice bits.
+
+\begin{thm}\label{sep}
+The earlier one-bit hypothesis H implies R, and R implies $\PP\ne\N$.
+\end{thm}
+\begin{proof}
+Given the decoder of H [1], ignore the last bit of the new exact
+advice and run the old capped decoder. Every old exact success now
+has two different successful advice words. Keep the approximate mode.
+One sufficiently large fixed $c$ handles all large lengths regardless of
+$R$. Hence H implies R. This is a sufficient-condition implication.
+Strictness between the two existence hypotheses is unknown.
+
+For the other direction use a single prefix language on
+$(1^N,1^T,u)$ asking whether a resistant table extends $u$.
+For a supplied table and advice, simulate every target, store the actual
+probe sets, and check the score and partition, in polynomial time in
+$N+T$ with SAT access. Instability has an existential witness.
+Supply a successful word and either an irregular trace, a second
+successful word, or a parity-preserving change within radius $d$
+where the old word fails, the partition changes, or another word
+succeeds. All tests use supplied strings and a polynomial number of
+clocked simulations. An approximate success also has such a witness.
+Thus the prefix language is in $\Sigma_3^{\PP}$, or $\Sigma_2^{\PP}$
+without oracle access.
+
+If $\PP=\N$, one decider takes $O((N+T)^a)$ time with $a$ independent
+of $c$. For each fixed $c$ write the padding and greedily extend
+a feasible prefix by trying zero first. Use zeros on any exceptional
+length with no solution. This gives an ordinary printer in
+$O_c(N^{ac+1})$ time with resistant outputs eventually. Choose
+$R=a+2$ before receiving $c$ to contradict R.
+\end{proof}
+This uses the padded clock argument of TR87 [2]. A generator-specific
+simulation clock without a ratio condition would allow direct replay.
+\newpage
+\section*{6. Why the conditional proof stops}
+\textbf{A local change can now count as success.}
+Take the usual fixed partition. For all advice other than the all-zero
+word use the parity decoder. At the zero word, target 1 always outputs
+zero without reading any bit. On every table all of whose block parities
+are even and whose first bit is zero this is exact with an irregular
+trace. The ordinary parity decoder instead gives a unique stable exact
+success on these tables. With the approximate channel disabled by fixed
+zero guesses, choose a balanced such table to distinguish the two tests.
+This illustrates the new trace criterion. It says nothing about coverage
+of all polynomial printers by one decoder.
+
+\textbf{Attempting to absorb the exceptions.}
+The same modification leaves holes in the all-even class when bit 1 is
+one. For example a printer can place ones at the first two positions
+and zero elsewhere to defeat that exact mode. More generally (2)
+charges each irregular success to missing coverage elsewhere. If an
+efficient generator can always reach a stable table outside the
+approximate channel with a bounded exponent ratio, R fails. No such
+general generator or proof of R is known here.
+
+\textbf{Oracle and algebraic test.}
+Take a PSPACE-complete Boolean oracle $A$ under polynomial-time
+many-one reductions. Give printers $A$ and decoders both $A$ and the
+lengthwise multilinear extension $\widetilde A$ over $\mathbb F_3$,
+with explicit coordinates. The padded prefix language is in ordinary
+PSPACE for each fixed decoder. Evaluate a length-$l$ extension query by
+enumerating its $2^l$ Boolean points and summing the multilinear
+interpolation terms in polynomial space. Boolean answers and SAT queries
+also use polynomial space. Reuse the space over all bounded quantifiers.
+Reduction to $A$ gives one polynomial exponent in padded length. The
+same ratio proof refutes the lifted R. Equivalently the extension gives
+no additional power here over $\PP^A=\mathsf{PSPACE}$, by polynomial
+space closure under polynomially many nondeterministic choices.
+
+Consequently the missing implication cannot hold uniformly under this
+lift. The counting proof works with fixed external answers and the
+selector also has a relativized version. A proof of ordinary R still
+needs an argument specific to ordinary programs. This example tests a
+premise and does not establish a nonalgebrizing separation [3].
+
+\textbf{Relation to recursive work.} The result constrains the actual
+query graph at a table. Even a very large stable region has a short
+parity description. It cannot be charged as independent executed work
+at every node of a recursive SAT algorithm.
+\newpage
+\section*{7. Checks, provenance and resource accounting}
+\textbf{Finite checks.} Run \texttt{python3 rigidity\_check.py} with
+Python 3.10 or later. It checks all 794 directed traces at $N=4$
+satisfying the total budget, including three partition traces. It
+enumerates 20,736 four-target one-probe rules, verifies the reveal
+identity for 257 orders of an eight-bit adaptive example, and counts
+the broken neighbors after deleting one point from a parity class.
+The last test concerns sets, with no claim of implementing that deletion
+by a budgeted decoder. These are finite controls. The proofs do not
+use their outputs.
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Resource & Accounting convention\\ \hline
+Exact channel & $b$ advice bits, at most $N(b-1)$ distinct reads summed\\
+Approximate & $\lfloor9b/20\rfloor$ bits, $b-1$ reads per target\\
+Selection & $N$ prefix calls plus initialization and padding\\
+Edit witness & Explicit $N$-bit mask, polynomial verification\\
+Oracle addresses & Written within the charged clock\\
+Persistent state & All table-specific state across runs is advice\\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Prior work.} The random-order idea builds on the project's
+\href{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-02_040330_RANGE_ADAPTIVE_SELF_LIST_PREDICTION.md}{ASLP-1}
+and U3475 [1]. See also U3479 on noisy word exclusion and U3492 on
+overlapping contexts in the
+\href{https://github.com/j15marti/pvsnp/blob/main/unconditional.txt}{index}.
+The order swap is related to the equality case of the Caro--Wei
+bound [4]. Here the directed sets can change with the advice and table.
+The additional step is to charge a missing pair flip to reveal mass
+outside the successful set. No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{old} P versus NP research project.
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/one_bit_reconstruction_2026-12-21/OneBit.tex}{One bit below parity}, Lemma 1 (U3475) and Hypothesis H.
+\bibitem{clock} P versus NP research project.
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/TR84_clock_ratio/TR84.tex}{TR84--TR87}, Section 5 on uniform clock ratios.
+\bibitem{aw} S. Aaronson and A. Wigderson.
+\href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A new barrier in complexity theory}. ACM Transactions on Computation Theory, 2009.
+\bibitem{cw} Y. Zhao. \href{https://yufeizhao.com/pm/fa20/probmethod_notes.pdf}{Probabilistic Methods in Combinatorics}, Chapter 2, Caro--Wei bound and equality exercise.
+\bibitem{box} A. Nayebi, S. Aaronson, A. Belovs and L. Trevisan.
+\href{https://www.rintonpress.com/xxqic15/qic-15-1112/0901-0913.pdf}{Quantum lower bound for inverting a permutation with advice}.
+Quantum Information and Computation 15 (2015), 901--913. See the classical box problem.
+\end{thebibliography}
+\end{document}
