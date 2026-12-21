@@ -1,0 +1,134 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{teal}{HTML}{006B66}
+\definecolor{navy}{HTML}{142F49}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Adaptive circuit tests near full capacity}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\raggedbottom\emergencystretch=2em
+\newcommand{\hd}[1]{\par\vspace{5pt}{\sffamily\large\bfseries\color{teal}#1\par}}
+\newcommand{\banner}[1]{{\sffamily\small\color{teal}\bfseries 21 DEC 2026\quad /\quad ONLINE CIRCUIT TESTS\quad /\quad #1\par}}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\maj}{\mathsf{PP}}
+\newcommand{\done}{\hfill$\square$}
+\begin{document}
+\banner{01\quad CONDITIONAL SEPARATION}
+{\color{navy}\sffamily\huge\bfseries Adaptive circuit tests near full capacity\par}
+{\large A weaker sufficient hypothesis and an exact counting endpoint\par}
+\textbf{Status.} The sufficient hypothesis below is open. The implication is proved.
+Neither the implication nor the endpoint lower bound resolves $\PP$ versus $\NP$.
+The method relativizes. No claim of overcoming algebrization is made.
+
+\hd{One game for changing tests}
+Give the responder $1^L$. There are $M=2^L-\Delta$ candidate integers $0\le z<M$, written with $L$ bits.
+On round $i$ the challenger presents an ordinary Boolean circuit $Q_i$ on those bits with at most $L^{10}$ gates. It may use the entire past to choose this circuit. The responder outputs an irrevocable bit $y_i$. Keep exactly the candidates satisfying
+\[
+ Q_j(z)=y_j\qquad(1\le j\le i).
+\]
+The responder wins if the final set is empty. The challenger needs only one surviving candidate, which may be selected at the end. No efficiency restriction is placed on the challenger. Tests have fan-in two AND and OR and unary NOT with free constants and fan-out. Time includes reading tests, preprocessing, state maintenance and answers. An efficient responder is deterministic, uniform, and polynomial in $L$ for the whole play.
+
+\textbf{Hypothesis A (open).} For $\Delta=\lceil2^L/L\rceil$, every efficient responder loses on some legal play at infinitely many lengths $L$.
+
+\textbf{Theorem 1.} For the previous adaptive-labeling Hypothesis H [1],
+\[
+ \boxed{\quad H\ \Longrightarrow\ A\ \Longrightarrow\ \PP\ne\NP.\quad}
+\]
+The first arrow is a uniform reduction. Strictness is unknown. In fact, the second arrow holds for any efficiently computed positive deficit with $\Delta/2^L\ge L^{-c}$ for a fixed positive integer $c$ eventually.
+
+\hd{Why the change matters}
+The old challenge had to approximate the labels by one small circuit on distinct addresses. Here a different circuit can split the candidates every round. The old circuit and error masks occupy an exponentially small fraction of the candidate space. The new game uses a fraction tending to one. Pages 2 and 3 prove both arrows. Page 4 shows why removing the slack entirely would introduce a counting question. Page 5 gives controls and provenance.
+\newpage
+\banner{02\quad REDUCTION FROM THE ORIGINAL GAME}
+\hd{Encode an interpolant and its errors as a single survivor}
+Use the previous parameters
+\[
+ s=n^2,\quad L=4s\lceil\log_2 n\rceil,\quad r=\lfloor L/10\rfloor.
+\]
+The old labeler loses if, on distinct adaptively chosen $n$-bit addresses, some circuit of size at most $s$ disagrees on fewer than $r$ rounds.
+
+Prune gates outside the output cone. Walk backward from the output in fixed operand order. A new gate writes a flag and two operation bits, then traverses its operands. A repeated gate or terminal writes a reference flag and an index. Reject cycles and pad with zeros. For $s$ gates there are at most $2s+1$ visits and $s+1$ references, hence the length bound from [1]
+\[
+ d=4s+1+(s+1)\lceil\log_2(n+s+2)\rceil .
+\]
+Let $B=\sum_{j=0}^{r-1}{L\choose j}$. Encode a circuit description and a mask of at most $r-1$ errors by a number below $2^d B$. Use quotient and remainder modulo $B$ and lexicographic unranking. At each position the number of masks beginning with zero is the corresponding binomial sum on the remaining positions, with the remaining error allowance. This determines the next bit and updated rank.
+
+With $H_2$ binary entropy, the binomial bound gives
+\[
+ \log_2(2^dB)\le d+L H_2(0.1)=(0.968996\ldots+o(1))L.
+\]
+In particular $2^d B<2^{0.98L}<M$ eventually. This is asymptotic.
+
+\hd{Simulate each address as a circuit test}
+For the current address $x_i$, supply the responder a test returning
+\[
+ Q_i(z)=D_z(x_i)\oplus e_{z,i}
+\]
+on valid pairs, and zero on all spare or malformed codes. The previous answers are returned as the old labels. Every test is constructed before its answer. Polynomial size here fits the specified cap. Hardwire a polynomial-time computed Pascal table. Schoolbook division on $O(L)$ bits and $L$ steps of table selection, comparison and subtraction take $O(L^4)$ gates using even a full scan of $O(L^2)$ entries per step. Decode the traversal by a stack with $O(L)$ records and evaluate completed gates by scans, within $O(L^4)$ gates as well. All construction costs are polynomial.
+
+If an old interpolant exists, its actual error mask gives one fixed surviving integer on the entire path. Thus an eventually winning new responder yields an eventually winning old labeler, proving $H\Rightarrow A$. Finitely many short lengths may output zero.\done
+\newpage
+\banner{03\quad APPROXIMATE BALANCING}
+\hd{Why inverse-polynomial slack suffices under $\PP=\NP$}
+Assume $\PP=\NP$ and write $\delta=\Delta/2^L\ge L^{-c}$.
+At each actual history the two possible remaining sets are polynomial-time recognizable from the transcript, including the new test. If one is empty, choose it. Otherwise let their sizes be $m_0,m_1$ and the parent size $m=m_0+m_1$.
+
+Choose the child of size at most
+\[
+ (1+\eta)\min(m_0,m_1)\le(1+\eta)m/2,
+ \qquad \eta=1/(2L^{c+1}).
+\]
+The final integer count is at most
+\[
+ (1-\delta)(1+\eta)^L\le \exp(-\delta+L\eta)\le\exp(-\delta/2)<1.
+\]
+This proves emptiness on every branch, provided the choices can be made efficiently.
+
+\hd{Self-contained comparison by isolation}
+We supply details to avoid assuming exact counting. This is an approximate counting argument in the spirit of [2]. Take the smallest positive integer $t$ satisfying
+\[
+ (1+\eta)^t\ge 4(tL+1).
+\]
+Such $t$ is polynomial in $L$ for fixed $c$, since $\log(1+\eta)\ge\eta/2$ for natural logs and $0<\eta\le1$. One may test the inequality by exact integer arithmetic. For each child take the $t$-fold Cartesian power $E$ on $a=tL$ bits. Set $k=a+1$. Find the least $b\le a$ such that $k$ binary linear maps to $b$ bits together isolate every member. A point is isolated by one map if no other member has its image. This asks for matrices, then for every member some index and for every competing member a collision check. The quantifier depth is fixed and all strings have polynomial length. The polynomial hierarchy collapses to $\PP$ under the assumption. No transcript contains a free oracle.
+
+One map isolates at most $2^b$ points. For $b=\lceil\log_2(2|E|)\rceil\le a$, each random linear map fails at a fixed member with probability at most $1/2$ by a union bound. For $k$ independent maps the probability of any missed point is at most $2^{a-k}<1$. Otherwise use the identity. Thus
+\[
+ m_j^t/k\le 2^{b_j}\le4m_j^t.
+\]
+Choosing the smaller $b_j$ achieves the factor $(4k)^{1/t}\le1+\eta$. This finishes the second arrow.\done
+\newpage
+\banner{04\quad THE COUNTING ENDPOINT}
+\hd{Thresholds force a unique response near a tie}
+\textbf{Lemma.} With $h$ rounds remaining, a challenger can force survival exactly when the current count is at least $2^h$, for sufficiently large $L$.
+For the upper direction the responder always takes the smaller child, rounding down.
+Conversely, sort the survivors and split by a numerical threshold into two children of size at least $2^{h-1}$. Comparisons use $O(L)$ gates irrespective of the set. The challenger may find the median by unlimited computation. Iterate to $h=0$.\done
+
+\textbf{Theorem 2 (unconditional equivalence).} At $\Delta=1$ an eventually winning efficient responder exists if and only if $\PP=\maj$. The same holds for polynomial-time computable positive deficits with
+$\Delta/2^L\le 2^{-L^{\alpha}}$ eventually, for any fixed $0<\alpha\le1$.
+
+\textbf{Proof.} If $\PP=\maj$, compare the child counts exactly by a majority experiment that accepts for members of one child, rejects for the other and splits the remaining cases equally using a fresh bit. Use an arbitrary tie rule. Iterated halving wins.
+
+Conversely, given a Boolean circuit $C$ on $m$ bits, write $u$ for its number of ones. Form a test on $m+2$ bits with $2u+2^m-1$ ones. On leading zero evaluate $C$ on $m$ bits ignoring the extra bit. On leading one accept exactly the first $2^m-1$ suffixes. Its count differs from half by $2u-2^m-1$, nonzero and positive exactly for a strict majority.
+
+Choose a polynomially padded $L$ large enough to fit this test and satisfy $L^\alpha>m+2$ (for $\Delta=1$, take $L>m+2$). Ignore the remaining bits. Every row repeats $2^{L-m-2}$ times. Deleting the last $\Delta$ integers removes fewer than that many copies. Hence the larger side still has at least $2^{L-1}$ candidates and the other has fewer. By the lemma the first reply of a winning strategy identifies the smaller side. This decides strict circuit majority, a $\maj$-complete problem by encoding the accepting random paths of a polynomial-time computation [3]. The unknown finite cutoff can be hardwired.\done
+
+\hd{Lower consequence at the actual deficit}
+At $\Delta=\lceil2^L/L\rceil$, the same first-reply argument with the random tape of a bounded-error machine, padded to $L$ bits, gives $\mathsf{BPP}=\PP$ from an efficient winning strategy. The margin $1/6$ survives the deletion. A single-count majority gap need not survive. This lower consequence does not prove A.
+\newpage
+\banner{05\quad CONTROLS AND LIMITS}
+\hd{Why the proof stops}
+The gap between a missing fraction $1/L$ and one missing candidate is computationally important. Theorem 2 proves no strict separation between the corresponding games. It identifies the extra conclusion that an endpoint extension of the $\PP=\NP$ implication would require. Offline, when all tests are fixed before any answers, even one missing candidate can be handled under $\PP=\NP$ by prefix search on $\exists y\,\forall z<M$, asking that the answer vector differ from every candidate's vector. Online, the next test is unknown.
+
+The adaptive tests of the old game are covered by page 2. The converse reduction is unknown. The new adversary can split by thresholds after an arbitrary first circuit. No bound on how to generate those thresholds is used. The proof of Theorem 1 works relative to a common oracle, and a PSPACE-complete oracle gives a world with collapse and a winning strategy. A lower bound for ordinary responders must exploit further structure. Neither an ordinary gate basis nor linear isolation by itself establishes nonalgebrization [4].
+
+\hd{Checks}
+The Python program checks the threshold recurrence, all 32,906 first splits through $L=4$ with one candidate missing, all 65,812 Boolean functions on one through four bits in the tie construction, 45,057 mask rank round trips and 199 rounded contraction bounds. The ledger also reports when the coarse description count certifies slack. These tests concern finite arithmetic and enumeration. They do not simulate a hierarchy collapse or establish a complexity separation.
+
+\hd{Sources and project provenance}
+\small
+[1] \href{https://github.com/j15marti/pvsnp/blob/37617b1765d48b12661c78dc1ba4e38abb08a95f/latex/Adaptive_2026-12-21/Adaptive.tex}{Robust counterexamples under adaptive queries}, Theorem 1 and Hypothesis H. U3474 in that note addresses wrapper costs. Those identities are not assumed here. See also \href{https://github.com/j15marti/pvsnp/blob/main/research/sequential_handoffs/2026-12-06_CVE_OHD_online_halving_diagonal.md}{CVE-OHD}, \href{https://github.com/j15marti/pvsnp/blob/main/latex/TR84_clock_ratio/TR84.tex}{TR84--87}, and \href{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-02_021822_STRATEGY_DAG_JOINT_DEFEAT.md}{pnp JDP-1}. The last two concern different games.
+
+[2] L. Stockmeyer. \href{https://doi.org/10.1137/0214060}{On approximation algorithms for \#P}. SIAM J. Comput. 14 (1985).
+
+[3] M. Bun. \href{https://cs-people.bu.edu/mbun/courses/535_F23/lectures/lec20.pdf}{Lecture Notes 20, Toda's theorem and interactive proofs}. Boston University (2023). We use strict majority, with ties adjusted explicitly.
+
+[4] S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A new barrier in complexity theory}. See also the related weight method in \href{https://arxiv.org/abs/math/0407504}{Ellis, Ponomarenko and Yan, The pathological liar game}. No priority claim is made.
+\end{document}

@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Adaptive circuit tests near full capacity · December 21, 2026
+
+[Proof (PDF)](latex/Adaptive_capacity_2026-12-21/Capacity.pdf) · [LaTeX](latex/Adaptive_capacity_2026-12-21/Capacity.tex) · [Finite checks](latex/Adaptive_capacity_2026-12-21/check.py) · [Ledger](latex/Adaptive_capacity_2026-12-21/ledger.csv) · [Previous adaptive-labeling proof](latex/Adaptive_2026-12-21/Adaptive.pdf)
+
+**Conditional improvement.** Theorem 1 proves H ⇒ A ⇒ P ≠ NP. The old H required a single small circuit approximating an adaptive transcript. A lets the challenger choose a new circuit at each round and keep just one candidate alive from nearly 2^L candidates. Encoding each old circuit with its error mask proves the first arrow. Under P = NP approximate balancing wins with inverse-polynomial fractional slack. **A remains open**, strictness is unknown, and the argument relativizes. Separately, U3517 shows that with only one candidate missing, an efficient online strategy exists exactly when P = PP.
+
 ## Rigidity at the full parity budget · December 21, 2026
 
 [Seven-page proof (PDF)](latex/parity_rigidity_2026-12-21/Rigidity.pdf) · [LaTeX](latex/parity_rigidity_2026-12-21/Rigidity.tex) · [Finite checks](latex/parity_rigidity_2026-12-21/rigidity_check.py) · [Previous one-bit theorem](latex/one_bit_reconstruction_2026-12-21/OneBit.pdf)

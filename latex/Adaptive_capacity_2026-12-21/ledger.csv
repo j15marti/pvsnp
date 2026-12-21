@@ -1,0 +1,303 @@
+test,parameter,cases,scope
+threshold,1,3,all counts
+threshold,2,5,all counts
+threshold,3,9,all counts
+threshold,4,17,all counts
+threshold,5,33,all counts
+threshold,6,65,all counts
+threshold,7,129,all counts
+threshold,8,257,all counts
+one missing,1,2,every first split forces unique answer
+one missing,2,8,every first split forces unique answer
+one missing,3,128,every first split forces unique answer
+one missing,4,32768,every first split forces unique answer
+tie control,1,4,"all functions, four copies, up to three deletions"
+tie control,2,16,"all functions, four copies, up to three deletions"
+tie control,3,256,"all functions, four copies, up to three deletions"
+tie control,4,65536,"all functions, four copies, up to three deletions"
+rounding bound,2,1,integer relaxed recurrence
+rounding bound,3,1,integer relaxed recurrence
+rounding bound,4,1,integer relaxed recurrence
+rounding bound,5,1,integer relaxed recurrence
+rounding bound,6,1,integer relaxed recurrence
+rounding bound,7,1,integer relaxed recurrence
+rounding bound,8,1,integer relaxed recurrence
+rounding bound,9,1,integer relaxed recurrence
+rounding bound,10,1,integer relaxed recurrence
+rounding bound,11,1,integer relaxed recurrence
+rounding bound,12,1,integer relaxed recurrence
+rounding bound,13,1,integer relaxed recurrence
+rounding bound,14,1,integer relaxed recurrence
+rounding bound,15,1,integer relaxed recurrence
+rounding bound,16,1,integer relaxed recurrence
+rounding bound,17,1,integer relaxed recurrence
+rounding bound,18,1,integer relaxed recurrence
+rounding bound,19,1,integer relaxed recurrence
+rounding bound,20,1,integer relaxed recurrence
+rounding bound,21,1,integer relaxed recurrence
+rounding bound,22,1,integer relaxed recurrence
+rounding bound,23,1,integer relaxed recurrence
+rounding bound,24,1,integer relaxed recurrence
+rounding bound,25,1,integer relaxed recurrence
+rounding bound,26,1,integer relaxed recurrence
+rounding bound,27,1,integer relaxed recurrence
+rounding bound,28,1,integer relaxed recurrence
+rounding bound,29,1,integer relaxed recurrence
+rounding bound,30,1,integer relaxed recurrence
+rounding bound,31,1,integer relaxed recurrence
+rounding bound,32,1,integer relaxed recurrence
+rounding bound,33,1,integer relaxed recurrence
+rounding bound,34,1,integer relaxed recurrence
+rounding bound,35,1,integer relaxed recurrence
+rounding bound,36,1,integer relaxed recurrence
+rounding bound,37,1,integer relaxed recurrence
+rounding bound,38,1,integer relaxed recurrence
+rounding bound,39,1,integer relaxed recurrence
+rounding bound,40,1,integer relaxed recurrence
+rounding bound,41,1,integer relaxed recurrence
+rounding bound,42,1,integer relaxed recurrence
+rounding bound,43,1,integer relaxed recurrence
+rounding bound,44,1,integer relaxed recurrence
+rounding bound,45,1,integer relaxed recurrence
+rounding bound,46,1,integer relaxed recurrence
+rounding bound,47,1,integer relaxed recurrence
+rounding bound,48,1,integer relaxed recurrence
+rounding bound,49,1,integer relaxed recurrence
+rounding bound,50,1,integer relaxed recurrence
+rounding bound,51,1,integer relaxed recurrence
+rounding bound,52,1,integer relaxed recurrence
+rounding bound,53,1,integer relaxed recurrence
+rounding bound,54,1,integer relaxed recurrence
+rounding bound,55,1,integer relaxed recurrence
+rounding bound,56,1,integer relaxed recurrence
+rounding bound,57,1,integer relaxed recurrence
+rounding bound,58,1,integer relaxed recurrence
+rounding bound,59,1,integer relaxed recurrence
+rounding bound,60,1,integer relaxed recurrence
+rounding bound,61,1,integer relaxed recurrence
+rounding bound,62,1,integer relaxed recurrence
+rounding bound,63,1,integer relaxed recurrence
+rounding bound,64,1,integer relaxed recurrence
+rounding bound,65,1,integer relaxed recurrence
+rounding bound,66,1,integer relaxed recurrence
+rounding bound,67,1,integer relaxed recurrence
+rounding bound,68,1,integer relaxed recurrence
+rounding bound,69,1,integer relaxed recurrence
+rounding bound,70,1,integer relaxed recurrence
+rounding bound,71,1,integer relaxed recurrence
+rounding bound,72,1,integer relaxed recurrence
+rounding bound,73,1,integer relaxed recurrence
+rounding bound,74,1,integer relaxed recurrence
+rounding bound,75,1,integer relaxed recurrence
+rounding bound,76,1,integer relaxed recurrence
+rounding bound,77,1,integer relaxed recurrence
+rounding bound,78,1,integer relaxed recurrence
+rounding bound,79,1,integer relaxed recurrence
+rounding bound,80,1,integer relaxed recurrence
+rounding bound,81,1,integer relaxed recurrence
+rounding bound,82,1,integer relaxed recurrence
+rounding bound,83,1,integer relaxed recurrence
+rounding bound,84,1,integer relaxed recurrence
+rounding bound,85,1,integer relaxed recurrence
+rounding bound,86,1,integer relaxed recurrence
+rounding bound,87,1,integer relaxed recurrence
+rounding bound,88,1,integer relaxed recurrence
+rounding bound,89,1,integer relaxed recurrence
+rounding bound,90,1,integer relaxed recurrence
+rounding bound,91,1,integer relaxed recurrence
+rounding bound,92,1,integer relaxed recurrence
+rounding bound,93,1,integer relaxed recurrence
+rounding bound,94,1,integer relaxed recurrence
+rounding bound,95,1,integer relaxed recurrence
+rounding bound,96,1,integer relaxed recurrence
+rounding bound,97,1,integer relaxed recurrence
+rounding bound,98,1,integer relaxed recurrence
+rounding bound,99,1,integer relaxed recurrence
+rounding bound,100,1,integer relaxed recurrence
+rounding bound,101,1,integer relaxed recurrence
+rounding bound,102,1,integer relaxed recurrence
+rounding bound,103,1,integer relaxed recurrence
+rounding bound,104,1,integer relaxed recurrence
+rounding bound,105,1,integer relaxed recurrence
+rounding bound,106,1,integer relaxed recurrence
+rounding bound,107,1,integer relaxed recurrence
+rounding bound,108,1,integer relaxed recurrence
+rounding bound,109,1,integer relaxed recurrence
+rounding bound,110,1,integer relaxed recurrence
+rounding bound,111,1,integer relaxed recurrence
+rounding bound,112,1,integer relaxed recurrence
+rounding bound,113,1,integer relaxed recurrence
+rounding bound,114,1,integer relaxed recurrence
+rounding bound,115,1,integer relaxed recurrence
+rounding bound,116,1,integer relaxed recurrence
+rounding bound,117,1,integer relaxed recurrence
+rounding bound,118,1,integer relaxed recurrence
+rounding bound,119,1,integer relaxed recurrence
+rounding bound,120,1,integer relaxed recurrence
+rounding bound,121,1,integer relaxed recurrence
+rounding bound,122,1,integer relaxed recurrence
+rounding bound,123,1,integer relaxed recurrence
+rounding bound,124,1,integer relaxed recurrence
+rounding bound,125,1,integer relaxed recurrence
+rounding bound,126,1,integer relaxed recurrence
+rounding bound,127,1,integer relaxed recurrence
+rounding bound,128,1,integer relaxed recurrence
+rounding bound,129,1,integer relaxed recurrence
+rounding bound,130,1,integer relaxed recurrence
+rounding bound,131,1,integer relaxed recurrence
+rounding bound,132,1,integer relaxed recurrence
+rounding bound,133,1,integer relaxed recurrence
+rounding bound,134,1,integer relaxed recurrence
+rounding bound,135,1,integer relaxed recurrence
+rounding bound,136,1,integer relaxed recurrence
+rounding bound,137,1,integer relaxed recurrence
+rounding bound,138,1,integer relaxed recurrence
+rounding bound,139,1,integer relaxed recurrence
+rounding bound,140,1,integer relaxed recurrence
+rounding bound,141,1,integer relaxed recurrence
+rounding bound,142,1,integer relaxed recurrence
+rounding bound,143,1,integer relaxed recurrence
+rounding bound,144,1,integer relaxed recurrence
+rounding bound,145,1,integer relaxed recurrence
+rounding bound,146,1,integer relaxed recurrence
+rounding bound,147,1,integer relaxed recurrence
+rounding bound,148,1,integer relaxed recurrence
+rounding bound,149,1,integer relaxed recurrence
+rounding bound,150,1,integer relaxed recurrence
+rounding bound,151,1,integer relaxed recurrence
+rounding bound,152,1,integer relaxed recurrence
+rounding bound,153,1,integer relaxed recurrence
+rounding bound,154,1,integer relaxed recurrence
+rounding bound,155,1,integer relaxed recurrence
+rounding bound,156,1,integer relaxed recurrence
+rounding bound,157,1,integer relaxed recurrence
+rounding bound,158,1,integer relaxed recurrence
+rounding bound,159,1,integer relaxed recurrence
+rounding bound,160,1,integer relaxed recurrence
+rounding bound,161,1,integer relaxed recurrence
+rounding bound,162,1,integer relaxed recurrence
+rounding bound,163,1,integer relaxed recurrence
+rounding bound,164,1,integer relaxed recurrence
+rounding bound,165,1,integer relaxed recurrence
+rounding bound,166,1,integer relaxed recurrence
+rounding bound,167,1,integer relaxed recurrence
+rounding bound,168,1,integer relaxed recurrence
+rounding bound,169,1,integer relaxed recurrence
+rounding bound,170,1,integer relaxed recurrence
+rounding bound,171,1,integer relaxed recurrence
+rounding bound,172,1,integer relaxed recurrence
+rounding bound,173,1,integer relaxed recurrence
+rounding bound,174,1,integer relaxed recurrence
+rounding bound,175,1,integer relaxed recurrence
+rounding bound,176,1,integer relaxed recurrence
+rounding bound,177,1,integer relaxed recurrence
+rounding bound,178,1,integer relaxed recurrence
+rounding bound,179,1,integer relaxed recurrence
+rounding bound,180,1,integer relaxed recurrence
+rounding bound,181,1,integer relaxed recurrence
+rounding bound,182,1,integer relaxed recurrence
+rounding bound,183,1,integer relaxed recurrence
+rounding bound,184,1,integer relaxed recurrence
+rounding bound,185,1,integer relaxed recurrence
+rounding bound,186,1,integer relaxed recurrence
+rounding bound,187,1,integer relaxed recurrence
+rounding bound,188,1,integer relaxed recurrence
+rounding bound,189,1,integer relaxed recurrence
+rounding bound,190,1,integer relaxed recurrence
+rounding bound,191,1,integer relaxed recurrence
+rounding bound,192,1,integer relaxed recurrence
+rounding bound,193,1,integer relaxed recurrence
+rounding bound,194,1,integer relaxed recurrence
+rounding bound,195,1,integer relaxed recurrence
+rounding bound,196,1,integer relaxed recurrence
+rounding bound,197,1,integer relaxed recurrence
+rounding bound,198,1,integer relaxed recurrence
+rounding bound,199,1,integer relaxed recurrence
+rounding bound,200,1,integer relaxed recurrence
+sufficient slack,4,1,not certified
+sufficient slack,8,1,not certified
+sufficient slack,16,1,not certified
+sufficient slack,32,1,not certified
+sufficient slack,64,1,PASS
+sufficient slack,96,1,PASS
+sufficient slack,128,1,PASS
+sufficient slack,192,1,PASS
+sufficient slack,256,1,PASS
+mask rank,1,1,r=1
+mask rank,2,1,r=1
+mask rank,2,3,r=2
+mask rank,3,1,r=1
+mask rank,3,4,r=2
+mask rank,3,7,r=3
+mask rank,4,1,r=1
+mask rank,4,5,r=2
+mask rank,4,11,r=3
+mask rank,4,15,r=4
+mask rank,5,1,r=1
+mask rank,5,6,r=2
+mask rank,5,16,r=3
+mask rank,5,26,r=4
+mask rank,5,31,r=5
+mask rank,6,1,r=1
+mask rank,6,7,r=2
+mask rank,6,22,r=3
+mask rank,6,42,r=4
+mask rank,6,57,r=5
+mask rank,6,63,r=6
+mask rank,7,1,r=1
+mask rank,7,8,r=2
+mask rank,7,29,r=3
+mask rank,7,64,r=4
+mask rank,7,99,r=5
+mask rank,7,120,r=6
+mask rank,7,127,r=7
+mask rank,8,1,r=1
+mask rank,8,9,r=2
+mask rank,8,37,r=3
+mask rank,8,93,r=4
+mask rank,8,163,r=5
+mask rank,8,219,r=6
+mask rank,8,247,r=7
+mask rank,8,255,r=8
+mask rank,9,1,r=1
+mask rank,9,10,r=2
+mask rank,9,46,r=3
+mask rank,9,130,r=4
+mask rank,9,256,r=5
+mask rank,9,382,r=6
+mask rank,9,466,r=7
+mask rank,9,502,r=8
+mask rank,9,511,r=9
+mask rank,10,1,r=1
+mask rank,10,11,r=2
+mask rank,10,56,r=3
+mask rank,10,176,r=4
+mask rank,10,386,r=5
+mask rank,10,638,r=6
+mask rank,10,848,r=7
+mask rank,10,968,r=8
+mask rank,10,1013,r=9
+mask rank,10,1023,r=10
+mask rank,11,1,r=1
+mask rank,11,12,r=2
+mask rank,11,67,r=3
+mask rank,11,232,r=4
+mask rank,11,562,r=5
+mask rank,11,1024,r=6
+mask rank,11,1486,r=7
+mask rank,11,1816,r=8
+mask rank,11,1981,r=9
+mask rank,11,2036,r=10
+mask rank,11,2047,r=11
+mask rank,12,1,r=1
+mask rank,12,13,r=2
+mask rank,12,79,r=3
+mask rank,12,299,r=4
+mask rank,12,794,r=5
+mask rank,12,1586,r=6
+mask rank,12,2510,r=7
+mask rank,12,3302,r=8
+mask rank,12,3797,r=9
+mask rank,12,4017,r=10
+mask rank,12,4083,r=11
+mask rank,12,4095,r=12
