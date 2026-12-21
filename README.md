@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Moving simulator indices and certificate search · December 21, 2026
+
+[Three-page paper (PDF)](latex/moving_index.pdf) · [LaTeX source](latex/moving_index.tex)
+
+**Conditional separation. P versus NP remains open.** The implementation may change at every successful length. The open premise asks one fixed sound verifier to cover uniformly rejecting programs along such lengths. A separate unconditional bound charges both generator description length and deterministic checking time.
+
 ## Conditional separation from adaptive fractional range coverage (ARC) · December 21, 2026
 
 [Seven-page LaTeX proof](latex/adaptive_range_coverage_2026-12-21.tex) · [Preceding relative-output criterion](latex/relative_output_rank_2026-12-21.tex)

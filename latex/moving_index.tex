@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A moving implementation index and the cost of finding one rejection certificate}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Conditional separation, with an unconditional
+search obstruction. The coverage premise is open. Neither a barrier bypass
+nor priority is claimed.
+
+\section{A single successful pair beyond each cutoff}
+Use the semantics of \cite{choice}. The bit $U(x)$ is the answer of the
+self-delimiting program on the whole $n$-bit input $x$ within $2^n$
+simulated steps, zero on timeout or malformed code. A valid implementation
+$d$ computes $U$ on every input of length at least two. Write
+$x=x_{e,d,n}=\langle e\rangle\langle d\rangle 0^*$, using self-delimiting
+codes of length at least the raw lengths. Quantify only over pairs $(n,d)$
+for which the codes fit. In particular $|d|\le n$. An index need not be
+valid merely because it parses. We never decide semantic validity.
+
+Call $e$ uniformly rejecting if for some $N_e$ and \emph{every} fitting
+pair with $n\ge N_e$ and valid $d$, $U(x_{e,d,n})=0$. Unlike the earlier
+pointwise condition, the threshold must work for moving indices.
+
+Fix a polynomial-time predicate $R(d,x,y,z)$, with universal strings
+of length bounded by a fixed polynomial in $|d|+|x|+|y|+1$. Write
+$V(d,x,y)$ for $\forall z\,R(d,x,y,z)$ over that bound. Require soundness
+on valid indices only, namely $V(d,x,y)\Rightarrow U(x)=0$ for valid $d$.
+No completeness on other inputs is needed. Define
+\[
+ S_V(d,x)=\min\{|y|:V(d,x,y)\},\qquad \min\varnothing=\infty.
+\]
+All routing, selectors, auxiliary proofs and exceptional data used by $R$
+must be in its fixed code or its supplied strings.
+
+\paragraph{Open premise $H_{\rm move}$.}
+There exists one such sound verifier $V$ for which every uniformly
+rejecting $e$ satisfies
+\[
+ \liminf_{n\to\infty}\ \min_{d\ {\rm valid,\ fitting}}
+ \frac{\log_2(1+S_V(d,x_{e,d,n}))}{n}=0.
+\]
+The index may change at every successful length. Only one pair beyond
+each cutoff for each requested positive exponent is needed.
+The verifier is fixed before the program is selected.
+
+\begin{theorem}
+$H_{\rm move}$ implies $\mathrm P\ne\mathrm{NP}$. Under equality, for
+each fixed sound $V$ there are a uniformly rejecting $e$, $\delta>0$
+and a single $N$ such that for every fitting valid $d$ and $n\ge N$,
+$S_V(d,x_{e,d,n})>2^{\delta n}$.
+\end{theorem}
+\begin{proof}
+The language $Q(d,x,1^s)=[\exists y,\ |y|\le s,\ V(d,x,y)]$
+is in $\Sigma_2^{\mathrm P}$ even though validity need not be decidable.
+Under equality it has a deterministic decider $B$ running in
+$O((|d|+n+s+1)^a)$ for some fixed $a\ge1$.
+Choose integer $k>a+1$. Program $e$ skips its own prefix, reads $d$,
+writes $s=2^{\lfloor n/k\rfloor}$ in unary and returns $B(d,x,1^s)$.
+Parsing, copying and this invocation take $O((2n+s+1)^a)$ steps,
+increasing $a$ before choosing $k$ if necessary. This is below $2^n$
+uniformly over fitting indices for large $n$. An answer one on a valid
+index gives $U(x)=1$ by simulation and $U(x)=0$ by soundness.
+Hence $e$ uniformly rejects and the cap always fails. Take
+$0<\delta<1/k$.
+\end{proof}
+
+\paragraph{Relation to the previous paper.}
+The local-window verifier of \cite{choice} is eligible. Its string $y$
+contains the unary width and full circuit. The universal check tests
+initial windows, each overlapping transition and the final rejecting
+record. Induction on time proves soundness. Even for moving indices,
+the unary horizon exponent $c$ in $d$ gives address width $O(cn+1)
+=O(n^2)$ and explicit rule lookup is polynomial. Thus the earlier
+$H_{\rm choose}$ implies $H_{\rm move}$ since uniform rejection implies
+pointwise rejection and fixed-index hits suffice. Strictness is unknown.
+
+\section{Why simply programming the exception rule cannot suffice}
+Fix any deterministic partial checker $D(d,x,y)$ that accepts only when
+$U(x)=0$ for valid $d$. It may diverge. Fix a deterministic universal
+generator interpreter on binary descriptions $p$ with auxiliary input
+$(d,x)$. Let $t$ count generation of $y$ and subsequent acceptance by
+$D$, measured in a fixed combined interpreter including all output and
+verification time. Define
+\[
+ K_D(d,x)=\min_{p\ {\rm successful}}\bigl(|p|+
+ \lceil\log_2(1+t)\rceil\bigr).
+\]
+The empty minimum is infinite. A generator may inspect the full simulator
+description, including any embedded advice.
+
+\begin{theorem}
+For every fixed sound $D$ there is a uniformly rejecting program $e_D$
+such that simultaneously for all fitting valid indices and all large $n$,
+\[
+ K_D(d,x_{e_D,d,n})\ge n-O(\log n).
+\]
+\end{theorem}
+\begin{proof}
+Set $b=n-\lceil A\log_2(n+2)\rceil$ for a sufficiently large fixed
+integer $A$. For each $0\le j\le b$ try all $2^j$ descriptions for
+$2^{b-j}$ combined steps each. Accept on the first successful trial,
+otherwise reject. Use a fixed multitape machine with the combined
+interpreter built in. Counters have $O(n)$ bits, copying the auxiliary
+input costs $O(n)$ per trial, and clearing visited tape costs at most
+linear time in the visited interval per tape. Thus total work is
+$2^b\operatorname{poly}(n)$, below $2^n$ for large $A$ and large $n$.
+The polynomial degree is independent of $A$ using ordinary binary
+counters. Any success on a valid index contradicts soundness as before.
+Every description of cost at most $b$ would have succeeded.
+\end{proof}
+
+\paragraph{A nonvacuous application.}
+Take $D$ to exhaustively check every universal challenge for the window
+verifier. It is total and every genuine rejection has an exact width-one
+history certificate by a finite truth table. The bound therefore holds
+even with finite minima. For a different application, let $D$ check an
+explicitly marked fast rejection branch of a simulator by running it
+to a certified final rejecting state. Any recognizer with a short
+generator and fast sound validation is covered. A semantic promise
+without a terminating check cannot be used as a free success signal.
+
+\paragraph{Quantitative consequence.}
+If $H_{\rm move}$ holds for $V$, use its exhaustive deterministic
+checker $D$ and the program $e_D$. Along successful moving pairs
+there are certificates of length $2^{o(n)}$, yet every successful
+generator with $|p|=o(n)$ takes at least $2^{n-o(n)}$ combined steps.
+This does not preclude short certificates. A literal description of
+a $2^{\sqrt n}$-bit certificate can already exceed the search budget,
+and exhaustive validation can dominate generation. Conversely under
+$\mathrm P=\mathrm{NP}$ the first theorem rules out the short certificates
+themselves for a possibly different program. The two programs cannot
+silently be identified.
+
+\section{Boundary}
+The simulator index is available at full cost, but restricting to valid
+indices is an external promise. For example a purported shortcut that
+prints zero only on its own selected input still has to be correct there.
+Permitting arbitrary syntactic indices instead would invalidate soundness.
+The remaining task is to establish coverage for one fixed sound verifier
+without giving a uniformly cheap deterministic search and validation
+procedure. The clock and enumeration arguments are compatible with
+analogous oracle models. They do not establish a nonrelativizing or
+nonalgebrizing separation \cite{aw}.
+
+\begin{thebibliography}{9}
+\bibitem{choice} Project note, \textit{Choosing the simulator after the
+program}, \texttt{simulator\_choice.tex}.
+\bibitem{levin} L. Levin, \textit{Universal sequential search problems},
+Problems of Information Transmission, 1973.
+\bibitem{aw} S. Aaronson and A. Wigderson, \textit{Algebrization: A new
+barrier in complexity theory}, ACM Trans. Computation Theory, 2009.
+\end{thebibliography}
+\end{document}
