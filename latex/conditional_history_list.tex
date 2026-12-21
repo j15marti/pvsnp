@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathrm E}
+\newcommand{\MC}{\mathrm{MC}}
+\title{Weak prediction of a universal history\\and the exact cost of the hypothesis}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Conditional result.} The separation below has an open premise.
+We give a list reconstruction argument and identify precisely why weakening
+prediction alone does not discharge that premise. No priority or barrier
+bypass is claimed.
+
+\section{The quantifiers}
+Write $\E=\bigcup_{a\ge1}\mathrm{DTIME}(2^{an})$. Use binary AND gates
+with free affine operations over $\mathbb F_2$, constants and arbitrary
+sharing. Write $\MC$ for minimum AND count. With $r$ inputs and $s$ ANDs,
+topological substitution of affine wires gives two affine forms per gate
+and one output form. Thus $O((s+1)(r+s+1))$ bits and ordinary Boolean gates
+suffice. Conversely each gate of a fixed bounded fan-in Boolean basis
+costs constantly many ANDs. All logarithms are binary.
+
+Use the history $V_n$ defined below, with $m=\Theta(n)$ address bits.
+Our encoding $A_{n,b}$ has a selectable integer parameter
+$\lceil\log m\rceil\le b\le m$. Define $H$ to mean that along an unbounded
+sequence of $n$ there exist $b=o(n)$ and predictors with $2^{o(n)}$
+ANDs of uniform agreement at least
+\[
+ 1/2+\epsilon_b,\qquad \epsilon_b=2^{-\lfloor b/5\rfloor}.
+\]
+Both little-oh statements refer to the same sequence. For example
+$b=\lceil\sqrt m\rceil$ permits advantage $2^{-\Theta(\sqrt m)}$.
+
+\begin{theorem}
+$H$ implies $\mathrm P\ne\mathrm{NP}$. Moreover $H$ is equivalent to
+\[
+ \forall L\in\E\quad
+ \liminf_{N\to\infty}\frac{\log(1+\MC(L_N))}{N}=0,
+\]
+where $L_N$ is the length-$N$ slice. Even requiring $b=\lceil\log m\rceil$
+and perfect prediction on the successful lengths gives the same condition.
+\end{theorem}
+Thus the premise is the negation of the almost-everywhere exponential
+circuit hardness assumption familiar from hardness versus randomness
+\cite{iw}. This is a substantial assumption. A single easy language or
+a different easy input at each length does not establish it.
+
+\section{The local certificate and its clock}
+Fix a deterministic universal simulator that reads a self-delimiting
+program followed by arbitrary data on the $n$-bit input $x$. Run the program
+on the entire $x$ for $2^n$ simulated steps, returning zero on timeout or
+invalid encoding. A fixed single-tape implementation with polynomial
+overhead writes the bit $U(x)$ at the origin and idles by $T=2^{cn}$
+actual steps for fixed sufficiently large integer $c$ and $n\ge2$.
+Let $V_n(x,t,p,j)$ give bit $j$ of the cell record (symbol and possible
+head state) at time $0\le t\le T$ and position $-2T\le p\le2T$.
+Use widths $n,cn+1,cn+3,O(1)$ respectively with fixed last width and
+offset $2T$. Invalid addresses give zero. Exterior cells are blank.
+The initial word begins at the origin and the local rule reads three
+neighbor records. Direct evaluation takes $2^{O(n)}$ time.
+
+Ask on $(x,1^s)$ whether some circuit of at most $s$ ANDs passes all
+initial, boundary, invalid-address and transition checks and returns
+zero at the final output address for $x$. The same circuit supplies
+every neighbor. Induction gives the exact predicate
+\[
+ Q(x,1^s)=[\MC(V_n)\le s]\land[U(x)=0].
+\]
+Guess the normalized description and universally quantify the address.
+The work per check is polynomial in $n+s$, so $Q\in\Sigma_2^{\mathrm P}$.
+If $\mathrm P=\mathrm{NP}$, a fixed deterministic decider $B$ runs in
+$O((n+s)^a)$ for fixed $a\ge1$. Choose rational $0<\alpha<1/a$.
+A fixed program writes $s=2^{\lfloor\alpha n\rfloor}$ unary symbols and
+returns $B(x,1^s)$ within $2^n$ simulated steps for large $n$.
+Pad its code to length $n$. On this input $U(x)=B(x,1^s)$, impossible
+if $\MC(V_n)\le s$. Consequently collapse forces
+$\MC(V_n)>2^{\delta n}$ eventually for any fixed $0<\delta<\alpha$.
+This repeats the local argument of the companion note \cite{local}.
+
+\section{List reconstruction with shared anchors}
+Set $h=2^b$, $q=h^3$, $\ell=\lceil m/b\rceil$.
+Use a polynomial basis of $\mathbb F_q$ from the lexicographically first
+monic irreducible of degree $3b$. Exhaustive trial division costs
+$\operatorname{poly}(q)$. On the grid of the first $h$ elements in each
+coordinate put the truth table of $V_n$ in order, zero-padded to
+$h^\ell$. Its interpolant $P$ of individual degrees below $h$ has total
+degree at most $D=\ell(h-1)$. Define
+\[
+ A_{n,b}(z,u)=\langle u,\operatorname{bits}(P(z))\rangle\bmod 2,
+ \quad z\in\mathbb F_q^\ell,\quad u\in\{0,1\}^{3b}.
+\]
+There are $3b(\ell+1)\le9m$ input bits. Direct Lagrange evaluation
+takes $2^{O(n)}$ time since $h^\ell\le2^{m+b}$. At the minimum $b$
+this is the earlier encoding \cite{local}.
+
+Let $C$ be an $s$-AND predictor meeting the threshold and abbreviate
+$\epsilon=\epsilon_b$. At $z$ list each $y$ with
+\[
+ q^{-1}\sum_u(-1)^{C(z,u)+\langle u,\operatorname{bits}(y)\rangle}
+ \ge\epsilon .
+\]
+Parseval bounds list size by $\epsilon^{-2}$. Mean correlation for
+$y=P(z)$ is at least $2\epsilon$, so at least an $\epsilon$ fraction
+of positions list their correct value. Enumerating all masks and symbols
+costs polynomial time in $q,m,s$ per position.
+
+For target grid point $a$, choose independent uniform vectors $v,B$
+and uniform nonzero $\tau$. Use the curve
+\[
+ z(t)=a+tv+t^2w,\qquad w=(B-a-\tau v)/\tau^2 .
+\]
+For fixed $a$, conditional on any $\tau$, $(v,w)$ is uniform.
+Thus the curve is independent of $\tau$ and distinct nonzero parameters
+give pairwise independent uniform points by the two-by-two determinant.
+The true polynomial $p(t)=P(z(t))$ has degree at most $d=2D$.
+By the variance bound for pairwise independent indicators, the chance
+of fewer than $\epsilon(q-1)/2$ correct lists over $t\ne0$ is at most
+$4/(\epsilon(q-1))$.
+
+Put $W=\lfloor\epsilon(q-1)/3\rfloor$. By deterministic linear algebra
+find a nonzero $R(T,Z)$ of weights $(1,d)$ and weighted degree at most
+$W$ vanishing at every listed pair $(t,y)$. Use only the curve and
+predictor, with fixed tie breaking, before consulting the anchor.
+The rectangle $i\le W/2$, $j\le W/(2d)$ of monomials $T^iZ^j$
+has at least $W^2/(4d)$ terms, exceeding $q/\epsilon^2$ constraints
+eventually since $\epsilon^4q/d\ge h^{6/5}/(2\ell)\to\infty$.
+On the good event $R(T,p(T))$ has more than $W$ roots and vanishes identically.
+
+For completeness, enumerate all polynomial roots of degree at most $d$
+by coefficient recursion as in Roth--Ruckenstein \cite{rr}. Divide out
+the largest common power of $T$ and branch over roots $c$ of $R(0,Z)$.
+Substitute $Z=c+TZ'$ and normalize again. If $c$ has multiplicity $j$,
+the coefficient of $(Z')^j$ has $T$-order exactly $j$, while higher
+coefficients have order greater than $j$. The new specialization therefore
+has degree at most $j$. Summing degrees bounds the next level's number
+of branches by the original $\deg_Z R$. After $d+1$ coefficients verify
+each candidate by substitution. Every true root follows its coefficients.
+The $T$-degree grows by at most $\deg_Z R$ per level, so the work is
+polynomial in $q,m$. There are at most $W/d$ candidates.
+
+Use the trusted value $P(B)$ to retain only candidates taking that value
+at $\tau$. Conditional on the curve, the list is independent of $\tau$.
+A union bound on roots of differences gives collision probability at most
+$W/(q-1)$. Output the unique survivor's constant coefficient, defaulting
+to zero on ambiguity or failure. The error is below $1/4$ for large $n$.
+Independent repetition $O(m)$ times and majority reduce bit error below
+$2^{-m-1}$ for each target. A union bound fixes one set of trials for
+all $2^m$ targets. Each trial stores $(v,B,\tau,P(B))$, so the collective
+advice is $O(m^2)$ bits. This is nonuniform existence. Finding correct
+anchors uniformly has not been assumed.
+
+The entire bounded computation, including field operations, repeated
+predictor evaluations, list selection and routing, compiles to ordinary
+circuits of size $\operatorname{poly}(m,q,s+1)$ with absolute exponent.
+In particular
+\[
+ \log(1+\MC(V_n))=O(\log m+b+\log(1+s)).
+\]
+Under $H$ this contradicts the eventual bound under collapse. This
+decoding argument uses standard local list decoding ideas \cite{stv}.
+
+\section{Reverse test and remaining obstacle}
+For any $L\in\E$, fix a program reading the next $N=\lfloor n/K\rfloor$
+bits after its own prefix and deciding $L$ on them. For sufficiently
+large fixed integer $K$ the running time including parsing is below
+$2^n$. Hardwire prefix, padding and final address in $V_n$ to obtain
+$L_N$ by restriction. Thus $H$ gives the stated liminf for every $L$.
+Conversely choose a fixed integer $K'$ with $9m(n)\le K'n$ for $n\ge2$.
+Define one language at length $N$ by taking $n=\lfloor N/K'\rfloor$,
+evaluating $A_{n,\lceil\log m\rceil}$ on the required prefix and ignoring
+the rest (return zero for $n<2$). This belongs to $\E$. Its easy lengths
+give exact circuits by fixing unused bits, and $N=\Theta(n)$.
+This proves the theorem.
+
+Thus even perfect shared disambiguation leaves the full hardness question.
+The local check uses an explicit transition rule, but corresponding oracle
+checks could allow oracle gates. Polynomial interpolation itself gives no
+separation from algebraic oracle simulations \cite{aw}. Neither barrier
+has been overcome here.
+\begin{thebibliography}{9}
+\bibitem{local} Project notes, \textit{A conditional separation from
+approximation of one encoded computation history}, companion file
+\texttt{conditional\_history.tex}. See also project CPG-LOCAL-1/2.
+\bibitem{iw} R. Impagliazzo and A. Wigderson, \textit{P = BPP if E requires
+exponential circuits}, STOC, 1997.
+\bibitem{stv} M. Sudan, L. Trevisan and S. Vadhan, \textit{Pseudorandom
+generators without the XOR lemma}, JCSS, 2001.
+\bibitem{rr} R. Roth and G. Ruckenstein, \textit{Efficient decoding of
+Reed--Solomon codes beyond half the minimum distance}, IEEE Trans.
+Information Theory, 2000.
+\bibitem{aw} S. Aaronson and A. Wigderson, \textit{Algebrization: A new
+barrier in complexity theory}, ACM Trans. Computation Theory, 2009.
+\end{thebibliography}
+\end{document}

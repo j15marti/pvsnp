@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Weak prediction of a universal history · Conditional theorem · December 21, 2026
+
+[Four-page paper (PDF)](latex/conditional_history_list.pdf) · [LaTeX source](latex/conditional_history_list.tex) · [Earlier history argument](latex/conditional_history.pdf)
+
+A predictor with advantage as small as 2^(-Θ(√n)) suffices at the corresponding encoding scale if its AND count is subexponential along an unbounded sequence. Shared anchors recover every history bit. The reverse reduction shows that the premise is equivalent to every language in E having subexponential circuits along some unbounded sequence of lengths. **This premise is open. P versus NP remains unresolved.**
+
 ## One bit below parity · Conditional P versus NP theorem · December 21, 2026
 
 [Five-page paper (PDF)](latex/one_bit_reconstruction_2026-12-21/OneBit.pdf) · [LaTeX source](latex/one_bit_reconstruction_2026-12-21/OneBit.tex) · [Finite checks](latex/one_bit_reconstruction_2026-12-21/check.py)
