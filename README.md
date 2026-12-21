@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Crossing cuts and a common hard restriction · E54–E59 · December 21, 2026
+
+[Four-page paper (PDF)](latex/crossing_cuts_2026-12-21/Core.pdf) · [LaTeX](latex/crossing_cuts_2026-12-21/Core.tex) · [Checks](latex/crossing_cuts_2026-12-21/check.py) · [Provenance](latex/crossing_cuts_2026-12-21/ledger.csv)
+
+**Conditional separation. P versus NP remains open.** For the fixed E50 trajectory, a joint pass probability of at least 2<sup>−o(n)</sup> along an infinite subsequence would imply P ≠ NP. This premise is open. The finite results reconstruct circuits from crossing cuts and identify a single large restriction that resists every sufficiently two-sided corrected split under the hardness hypothesis.
+
 ## Dense prediction threshold · TR76–TR79 · December 21, 2026
 
 [Five-page proof (PDF)](latex/TR76_prediction_threshold/TR76.pdf) · [LaTeX](latex/TR76_prediction_threshold/TR76.tex) · [Checks, scores and ledger](latex/TR76_prediction_threshold/)

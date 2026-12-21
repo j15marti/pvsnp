@@ -1,0 +1,16 @@
+Index,Operation,Inputs,Resource or bound,Status,Provenance
+E54,Rebuild from a binary nonsingular minor,Corrected cut,2R true slices and B overhead,Proved,Core.tex and doi.org/10.3389/fams.2018.00065
+E55,Recurse with independent corrections,E54,t levels with (2R+2)^t growth and w-bit leaves,Proved,Core.tex
+E56,Count surviving signatures,E55,2^-s up to 2^O(n^0.75),Proved,Core.tex
+E57,Maximize penalized gate complexity,E54,log2(2R+2) divided by alpha,Proved,Core.tex
+E58a,Sample independent cut and seed,E56 and E47-E50,Exceptional seed probability at most 2^-8d,Conditional on pass density,pvsnp commit 5b321973 and Core.tex
+E58b,Use separate marginal tests,E55 and E47-E50,Constant t depends on exponent or use loglog n,Conditional on each bit test,pvsnp commit 5b321973 and Core.tex
+E58c,Split every large restriction,E57 and E50,Smaller side at least ceil(sqrt(n) log2 n),Conditional on hereditary splits,Core.tex
+E59,Allow oracle corrections,Fixed ordinary table,Polynomial query wiring,Specified lifts fail,scottaaronson.com/papers/alg.pdf and E53
+T1,Exhaustive binary minors,All 65536 four by four matrices,All ranks,Passed,check.py
+T2,Recursive reconstruction,300 seeded tables,25200 entries,Passed,check.py
+T3,Collision union bound,255 nonempty families,1530 checks,Passed,check.py
+R1,Review source indexing,Prior project,No theorem imported,Context,j15marti/pnp a9a054e2 research/agents/lspv-2/2026-10-30_0413_LSPV-2_BALANCED_TWO_COORD249.py
+R2,Review separator accounting,Prior project,No theorem imported,Context,j15marti/pvsnp ad8b0d82 research/time_indexing_agents/02_epsilon_contraction/2026-12-10_discounted_separator_amplification.md
+R3,Review recursive partition search,cotengra,Heuristic only,Context,jcmgray/cotengra 6d7f7578 cotengra/pathfinders/path_kahypar.py
+R4,Review balanced bisection,NetworkX,Heuristic only,Context,networkx/networkx 98365cc1 networkx/algorithms/community/bipartitions.py

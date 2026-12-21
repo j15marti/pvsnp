@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\EXP}{\mathsf{EXP}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\F}{\mathbf F_2}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\adv}{\operatorname{adv}}
+\setlength{\emergencystretch}{2em}
+\title{Crossing cuts and a common hard restriction\\[3pt]\large Conditional separation from one random partition}
+\author{P versus NP project \quad E54--E59}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an arbitrary Boolean table we bound its circuit complexity by the density of partitions admitting low binary rank after separate small corrections. We also exhibit one restriction on which every sufficiently two-sided partition resists such corrections when the original table is hard. Applied to the fixed adaptive Horn computation of E50, a subexponentially small probability of passing a random partition infinitely often suffices for $\PP\ne\NP$. A second criterion uses only a constant number of predetermined crossing partitions given a lower-bound exponent. Neither premise is proved for that computation. The oracle test has a specified scope.
+\end{abstract}
+
+\section{Reconstructing across crossing cuts}
+All logarithms are binary. Use fan-in two Boolean circuits with AND, OR, NOT, constants, free fan-out and explicit binary wire indices. Let $S(f)$ count gates and $L(f)$ count description bits. We use
+$S\le L\le O((m+S+2)\log(m+S+2))$ on $m$ variables with a fixed standard encoding. Write $M_A(f)$ for the matrix with row variables $A\subseteq[m]$ and complementary column variables, each sorted by label. All ranks are over $\F$. An oriented cut $A$ is good if some circuit $c_A$ of at most $D$ gates makes $M_A(f\oplus c_A)$ have rank at most $R$. Allow zero for free. The same cut remains good after fixing variables, by restricting its correction and taking a submatrix.
+
+\begin{lemma}[E54, one split]
+Let $B=16(D+R+2)^2$. If $A$ is good then $S(f)\le B+2R H$, where $H$ bounds the gate counts of all slices obtained by fixing either side.
+\end{lemma}
+\begin{proof}
+For $M=M_A(f\oplus c_A)$ of rank $r>0$, take row and column lists $I,J$ giving a nonsingular $r$ by $r$ minor $W$. Expanding each column in the basis $M[:,J]$ and solving on $I$ gives the exact skeleton identity \cite{cur}
+\[
+ f(x,y)=c_A(x,y)\oplus M[x,J]W^{-1}M[I,y].
+\]
+Each of the $2r$ entries is one true slice XOR a restricted correction. Compute each once and share it. There are at most $(2r+1)D$ correction gates, $2r$ initial XORs, at most $r^2$ XORs for the linear map, $r$ products and at most $r$ final XORs including the correction. An XOR takes at most four gates. This fits $B$ in addition to the slice gates. Rank zero uses only the correction. The inverse is hardwired in the wiring. The fixed bits of slice addresses enter as constants or are absorbed by the chosen slice circuits.
+\end{proof}
+
+\begin{theorem}[E55, signatures]
+For $t$ good cuts, label each variable by its $t$ membership bits. If the largest equal-label group has size $w$, then
+\[
+ S(f)+B\le (2R+2)^t\big(B+4(w+1)2^w\big).
+\]
+\end{theorem}
+\begin{proof}
+Apply E54 to the first cut. On each slice the other cuts retain their bounds even if they cross the first cut. Each path chooses one surviving side per stage. Its remaining variables have identical signatures. A truth-table DNF on at most $w$ variables costs at most $4(w+1)2^w$. Iterating $S+B\le(2R+2)(H+B)$ proves the claim. Trivial induced splits may be skipped. This pays for even disjoint copies of all slice computations. Gate indices, constants and hardwired choices are included by the conversion to $L$. No efficient search for good cuts or bases is inferred.
+\end{proof}
+
+\paragraph{Two controls.}
+An arbitrary function of $w$ variables extended by dummy inputs has good-cut density at least $2^{1-w}$ for $w\ge1$ and $R=1$, since all relevant variables may stay together. Some such functions require $\Omega(2^w/w)$ gates by counting circuit descriptions on $w$ inputs, and fixing dummy inputs cannot increase size. Even one balanced cut can hide an arbitrary function of half the inputs. Conversely a nested chain of $t$ cuts has at most $t+1$ distinct signatures, while crossing cuts can have $2^t$. No claim of a strict separation between existential hypotheses follows.
+
+\section{Two density arguments}
+Let $p$ be the fraction of good cuts among all $2^m$ subsets, endpoints included. Suppose $m=\Theta(n)$ and $D,R\le 3\lceil2^{\sqrt n}\rceil$. Put $s=\log(S(f)+B)$.
+\begin{theorem}[E56, counting]
+For every positive $t$ and $p>0$,
+\[
+ s\le \log(1/p)+m/t+O((t+1)\sqrt n+\log(m+2)).
+\]
+In particular $p\le 2^{-s+O(n^{3/4})}$.
+\end{theorem}
+\begin{proof}
+Sample $t$ cuts independently from the good family. A given $k$-set is unsplit by all with probability at most $(2^{1-k}/p)^t$. There are at most $2^m$ candidate sets. Take $k=\lfloor1+\log(1/p)+m/t\rfloor+1$. With positive probability no such set survives, trivially so if $k>m$. Apply E55 with $w<k$, then take $t=\lceil n^{1/4}\rceil$. The dummy example matches the leading term for linear $w$.
+\end{proof}
+
+\begin{theorem}[E57, a common restriction]
+Fix $0<\alpha<1$. There is a restriction $g$ on free coordinates $K$ with
+\[
+ |K|\ge s-\alpha m-O(\sqrt n+\log(m+2)).
+\]
+Every good cut of $g$ has smaller side at most $\log(2R+2)/\alpha$. In particular every good cut of $f$ obeys this bound on its intersection with $K$.
+\end{theorem}
+\begin{proof}
+Maximize $\log(S(g)+B)-\alpha|K|$ over all partial assignments including the empty assignment. Comparison with $f$ and the DNF bound give the size assertion. If a good split has smaller side $u$, every slice $h$ in E54 has
+$S(h)+B\le(S(g)+B)2^{-\alpha u}$ by maximality. Substitute into the shifted one-split inequality of E55 and cancel $S(g)+B$. Finally restrict each full correction to $K$.
+\end{proof}
+Thus for $s\ge\beta n$, $m\le Cn$ and fixed $0<\alpha<\beta/(2C)$ one linear-sized set works for all cuts, with at most $O(\sqrt n)$ exceptions per cut. In every ordering, the cuts between the first and last $\lfloor\log(2R+2)/\alpha\rfloor+1$ members of this same set must fail the rank test. This locates the obstruction independently of the order.
+
+\section{Prediction and the conditional separation}
+We use the fixed ordinary binary trajectory table $f_n^F$ of E50 \cite{prior}, with time, tape cell and symbol-bit addresses, zero after halt. The imported implication is
+\[
+ \PP=\NP\quad\Longrightarrow\quad S(f_n^F)\ge2^{\beta n}
+ \quad\text{eventually for some }\beta>0.
+\]
+Here we shrink the description exponent to pass to gates. Briefly, the fair search for erroneous clocked circuit-SAT algorithms stabilizes on a correct candidate under equality. The fixed program uses it to test bounded indexed Horn refutations of its own zero halt. A completed acceptance forces a one halt, contradicting soundness. A correct two-block trial of budget $2^{\delta n}$ for sufficiently small fixed $\delta>0$ finishes under the cap and must reject. A small trajectory circuit would list the true chronological units and local derivations with polynomial overhead in $n+L$, contradicting rejection. We rely on the precise program, encoding and time bounds of E37--E50, not on a generic claim about local computations.
+
+\paragraph{Test.}
+Take $d=\lceil 2^{\sqrt n}\rceil$, $D=d$, $R=3d$, $k=64d$. Use the E47--E49 sketch \cite{prior}. For each of $2k$ independent uniform pairs $a,b$ in the field of size $2^{m+2}$ use coordinates $\ell(ba^j)$ from $j=0$, for a fixed nonzero binary linear functional $\ell$. Truncate to the required lengths for columns of $U,V$ with $k$ columns each. Given the seed and cut choose a correction of description length at most $d$ or zero. For $M=M_A(f\oplus c)$ the parties know $U^\top MV$ and receive independent uniform $k$-bit vectors $x,y$. A pass means some binary protocol with at most $d$ communicated bits, leaf-labelled outputs and unlimited local computation predicts $x^\top U^\top MVy$ with advantage at least $2^{-d}$ over chance. Choices precede $x,y$.
+
+Except with probability $2^{-8d}$ or less over the shared seed, every passing cut is good. Indeed a masked coordinate sum is unbiased unless a nonzero polynomial of degree below $2^m$ vanishes at $a$, so each column escapes a proper subspace with probability at least $3/8$. For rank at least $3d$, each projection loses the target rank with probability at most $2^{3d}(13/16)^k$ by taking the expectation of $2^{-Z}$ for dimension increases $Z$ counted as successes also after reaching the target. For sketch rank $h$, the sign matrix of the bilinear form has norm $2^{k-h/2}$ by row orthogonality modulo the left kernel. Summing rectangle discrepancies over at most $2^d$ leaves by Cauchy--Schwarz gives advantage at most $2^{(d-h)/2}/2$, insufficient at $h\ge3d$. Fix coins and average for randomized protocols. Union bound over two projections, $2^m$ cuts and fewer than $2^{d+2}$ corrections. The sketch may cost exponential time to form. Neither sketches nor protocols enter the circuit.
+
+\begin{theorem}[E58, alternative sufficient conditions]
+Each of the following implies $\PP\ne\NP$.
+\begin{enumerate}
+\item[] (a) Along a sequence tending to infinity the joint probability of a pass for an independent uniform cut and seed is at least $2^{-o(n)}$.
+\item[] (b) For $m\le Cn$ and a valid exponent $\beta$ above, fix an integer $t$ with $C/2^t<\beta$. Label positions $0,\ldots,m-1$ by their residues modulo $2^t$. Infinitely often each of the $t$ bit cuts passes with marginal seed probability at least $2^{-d}$.
+\item[] (c) Infinitely often every restriction leaving at least $\beta n/3$ variables has some good cut with both sides at least $\lceil\sqrt n\log n\rceil$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Under equality the joint probability is at most $2^{-\beta n+O(n^{3/4})}+2^{-8d}$ by E56. In (b) each cut separately must be good, even with unrelated successful seeds. E55 gives $\log(S+B)\le\lceil m/2^t\rceil+O((t+1)\sqrt n)$, a contradiction. For an exponent-free version take $t=\lceil\log\log n\rceil$ for large $n$. In (c) apply E57 with fixed $0<\alpha<\beta/(2C)$. Its restriction violates (c) eventually.
+\end{proof}
+
+\paragraph{E59. Scope of the barrier test.}
+Keep the table ordinary and permit oracle corrections with query wires charged. For an $\EXP$-complete oracle $A$ under polynomial many-one reductions, a polynomial-size oracle circuit computes every table bit by its exponential simulation upper bound. Boolean queries to its multilinear extension suffice too. All cuts then pass by exact cancellation. Yet $\mathsf P^A=\mathsf{NP}^A=\mathsf{NP}^{\widetilde A}=\EXP$ since extension queries can be evaluated over the Boolean cube in exponential time, including enumeration of polynomially many nondeterministic bits \cite{aw}. Thus the indicated lifts of (a) fail, including the separation direction with the extension on the nondeterministic side. This test does not run the source program relative to an oracle or establish a general barrier escape.
+
+\paragraph{Open step.}
+No lower bound on the passing probability for this particular table sufficient for (a) is known here. Even a very weak advantage can conceal a full table circuit in the correction. Conversely if $L(f)\le d$, cancellation gives probability one. The new estimate quantifies an obstruction to compression. It supplies no independent reason the source avoids it.
+
+\begin{thebibliography}{9}
+\bibitem{prior} Project notes. \href{https://github.com/j15marti/pvsnp/tree/5b321973adfd0de9415d66b740bef751926c6c73/latex/cut_reconstruction_2026-12-21}{Cut reconstruction, E46--E53}, especially E47--E50 and the cited Adaptive Horn construction.
+\bibitem{cur} A. Aldroubi et al. \href{https://doi.org/10.3389/fams.2018.00065}{CUR decompositions, similarity matrices, and subspace clustering}. Frontiers in Applied Mathematics and Statistics, vol. 4 (published 2019). We use the elementary nonsingular-minor case over the binary field.
+\bibitem{aw} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A new barrier in complexity theory}. ACM Transactions on Computation Theory (2009).
+\end{thebibliography}
+\end{document}
