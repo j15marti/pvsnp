@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathrm E}
+\newcommand{\NE}{\mathrm{NE}}
+\newcommand{\Alt}{\mathcal A_2}
+\title{Charging the simulator index\\Two exact tests for a conditional separation}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\setlength{\emergencystretch}{2em}
+\maketitle
+\noindent\textbf{Status.} This note characterizes a variant of the moving
+index hypothesis. Its separation premises are open. It explains how
+semantic validity on distant inputs can encode the hard part of a proof.
+No unconditional separation or barrier bypass is claimed.
+
+\section{Model and theorem}
+Write $\E=\bigcup_{a\ge1}\mathrm{DTIME}(2^{an})$ and define $\NE$
+analogously with nondeterminism. Let $\Alt$ consist of languages of the form
+\[
+ w\in L\ \Longleftrightarrow\ \exists y\ \forall z\ R(w,y,z)
+\]
+with both strings bounded by $2^{a(|w|+1)}$ and deterministic checking
+time $2^{O(|w|+1)}$ for fixed constants. Take integer bounds and allow
+shorter strings. This is a time-bounded two-block class. We do not identify
+it with polynomial-time access to an $\NE$ oracle.
+
+As in \cite{move}, $U(x)$ is the answer of the self-delimiting program
+prefix on the entire input $x$ within $2^{|x|}$ simulated steps, zero on
+timeout or invalid code. Use linear-length, polynomial-time self-delimiting
+tuple codes. Write $x=x_{e,d,n}=\langle e\rangle\langle d\rangle 0^*$
+of length $n$, considering only fitting pairs. An implementation is valid
+if its answer equals $U$ on every input. Program $e$ is uniformly rejecting
+if $U(x_{e,d,n})=0$ for every fitting valid $d$ and every sufficiently
+large $n$, with a common threshold.
+
+\paragraph{Explicit model change.}
+Use ordinary clocked program indices $d$ with a read-only copy of their
+own full description, including a literal data field. A fixed interpreter
+can supply this by copying the index. Include a positive unary exponent
+$c$ and allow $2^{c(|r|+1)}$ machine steps on test input $r$, with default
+zero on timeout. Count the entire index. Copying and parsing cost polynomial
+time in the index and input lengths and are included in the budget.
+The reverse construction below uses $c=O(1+|{\rm data}|)$ so even the
+shortest inputs have adequate initialization time. This convention
+ensures linear-length literal storage. No linear-size compilation into
+the earlier explicit radius-one tables is presumed.
+
+A fixed verifier $V(d,x,y)$ is sound if for valid $d$, acceptance implies
+$U(x)=0$. Type one is deterministic polynomial time. Type two has a
+universal polynomially bounded challenge and a deterministic polynomial-time
+test. Define $J_i$ to assert that one sound verifier of type $i$ works
+for every uniformly rejecting $e$ in the following sense. There is a
+sequence of fitting valid pairs and accepted certificates with $n\to\infty$
+and
+\[
+ \boxed{|d|+\log_2(1+|y|)=o(n).}
+\]
+The index can move. Both savings must occur on the same sequence.
+The earlier moving premise charged $|d|\le n$ only. The new sublinear
+restriction matters to the forward reduction.
+
+\begin{theorem}
+In this model,
+\[
+ J_1\iff\NE\ne\E,\qquad J_2\iff\Alt\ne\E.
+\]
+Either premise implies $\mathrm P\ne\mathrm{NP}$.
+\end{theorem}
+
+\section{From certificates to a time separation}
+Fix a verifier witnessing the proposed premise. Form a language on tuples
+$(e,d,\operatorname{bin}(n),1^b)$ asking whether some certificate of
+length at most $2^b$ passes on $x_{e,d,n}$. Reject malformed tuples.
+Do not test validity. For tuple length $m$, both $n$ and $2^b$ are
+at most $2^m$. Expanding the input, guessing the certificate and testing
+it therefore gives membership in $\NE$ or $\Alt$, respectively.
+
+Suppose the corresponding class equals $\E$. A single deterministic
+decider runs within $2^{A(m+1)}$ for fixed $A$. Construct a program $e$
+which reads its own prefix and $d$, sets $b=\lfloor n/K\rfloor$ and
+runs this decider only if $|d|\le b$, returning zero otherwise.
+The tuple length on this branch is at most
+$C(|e|+2n/K+\log(n+2)+1)$ with absolute coding constant $C$.
+Choose $K>8AC$ before fixing the program, increasing $A$ to absorb
+simulation overhead. For fixed resulting $e$ the decider and all copying
+fit within $2^n$ uniformly for large $n$. The program reads its own
+code from the input, so there is no recursive compilation.
+
+On a valid index a positive answer would give $U(x)=1$ by simulation
+and $U(x)=0$ by soundness. Thus $e$ is uniformly rejecting. Along its
+promised sequence both $|d|\le b$ and $|y|\le2^b$ eventually hold.
+The resulting positive answer is impossible.
+
+\section{From a time separation to certificates}
+Choose $L$ in the indicated class outside $\E$. Use its fixed verifier
+with witness bound $2^{a(m+1)}$ for $m=|w|$. For $\NE$ use an accepting
+branch transcript. For $\Alt$ retain its universal challenge.
+
+For arbitrary $e,w,n$ construct a canonical implementation $d(e,w,n)$
+with literal data $(e,w,\operatorname{bin}(n))$ and fixed code depending
+on $L$. Its length is $O_L(1+|e|+m+\log(n+2))$. Fix its unary clock
+exponent as a sufficiently large constant times one plus the data length.
+For fitting triples set $x_*=x_{e,d(e,w,n),n}$. We arrange
+\[
+ d(e,w,n)\text{ valid}\quad\Longleftrightarrow\quad
+ \neg(w\in L\ \land\ U(x_*)=1).
+\]
+
+On any input $r$ the implementation computes $U(r)$ normally. Separately
+it runs the first $|r|$ steps of a fixed deterministic search which
+reconstructs $x_*$ using its supplied index, computes $U(x_*)$, and
+decides $L(w)$ by exhaustive bounded enumeration. The search signals
+only when both answers are one. If a signal occurs within the prefix,
+flip the normal answer. Otherwise keep it. Include the reconstruction
+work inside the truncated search. Even if the complete search takes
+doubly exponential time in $m$, a prefix costs only polynomial time in
+$|r|+|d|+1$ by ordinary simulation. The baseline $U(r)$ takes
+$2^{O(|r|+1)}$ time. The specified clock covers both, including parsing.
+The search is independent of the contents of $r$. A true conjunction
+eventually signals on all sufficiently long inputs. A false one never
+signals. This proves the equivalence without a validity oracle.
+
+The fixed verifier checks canonical syntax, the data, fitting and
+$x=x_*$. It then checks a witness for $w\in L$. Require $y$ to include
+padding of length $2^{a(m+1)}$, rejecting incorrect lengths by binary
+length comparison before any long computation. Consequently the original
+exponential work and any universal challenge are polynomial in the supplied
+length. The transcript and padding cost $2^{O(m+1)}$. For valid indices
+the displayed equivalence proves soundness. Reject all other syntactic
+forms. The verifier never runs the distant search.
+
+Fix uniformly rejecting $e$ and any positive integer $K$. Set
+$n=K(m+1)$. For sufficiently large fixed $K$ all large $m$ fit.
+On input $w$ the function $U(x_*)$ is computable in $\E$ for this fixed
+$K,e$. It must disagree with $L$ infinitely often, since finite differences
+can be hardwired. When $w\notin L$ the index is valid, hence uniform
+rejection makes $U(x_*)=0$ for all large $m$. Thus infinitely many
+disagreements have $w\in L$ and $U(x_*)=0$. At each such disagreement
+the index is valid and a certificate exists. Choose successively larger
+$K$ and sufficiently large successful $m$ for each. The ratio of the
+joint charge to $n$ is $O_L(1/K)+o(1)$, proving the premise.
+
+\section{What remains}
+If $\mathrm P=\mathrm{NP}$, the polynomial hierarchy collapses to
+$\mathrm P$. Pad $w$ with a delimiter and $2^{a(m+1)}$ symbols.
+The padded predicate is in $\Sigma_2^{\mathrm P}$, hence decidable in
+polynomial padded time. Removing the padding gives $\Alt=\E$, and also
+$\NE=\E$. This finishes the theorem.
+
+The reverse construction uses a semantic promise about all input lengths.
+A finite local check of the tested run does not establish that promise.
+The unrestricted checker can exploit it even though the relevant failure
+may occur far beyond the tested length. A useful next restriction is to
+require soundness from agreement on the tested input alone. The reverse
+construction no longer supplies this guarantee. The padding argument
+and analogous oracle simulations do not overcome algebrization \cite{aw}.
+\begin{thebibliography}{9}
+\bibitem{move} Project note, \textit{A moving implementation index and the
+cost of finding one rejection certificate}, \texttt{moving\_index.tex}.
+\bibitem{aw} S. Aaronson and A. Wigderson, \textit{Algebrization: A new
+barrier in complexity theory}, ACM Trans. Computation Theory, 2009.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Charging the simulator index · Conditional equivalences · December 21, 2026
+
+[Three-page paper (PDF)](latex/joint_index.pdf) · [LaTeX source](latex/joint_index.tex)
+
+**P versus NP remains open.** In a self-readable program model with sublinear index length, deterministic certificate checking gives a coverage premise equivalent to E ≠ NE. Universal challenges give a corresponding two-block exponential-time separation. The reverse construction exposes how global validity can hide hard decisions on distant inputs.
+
 ## Conditional separation from weak-bias and rank-balanced relational exclusion · December 21, 2026
 
 [Proof (PDF)](latex/rank_exclusion_2026-12-21/Rank_Exclusion.pdf) · [LaTeX](latex/rank_exclusion_2026-12-21/Rank_Exclusion.tex) · [Finite checker](latex/rank_exclusion_2026-12-21/check.py) · [Resource ledger](latex/rank_exclusion_2026-12-21/Ledger.csv)
