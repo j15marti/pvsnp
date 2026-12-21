@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{One bit after paying for the prediction strategy}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} We prove a conditional separation. The universal coverage premise remains open. The exact coding step treats explicit rational bets and does not require counting successful runs.
+
+\section{A single decoder}
+Keep the scales of U3497 [1]. For $m\ge2$ let $s=m^{\log_2^*m}$ and $N=2^{2\lceil\log_2(s+2)\rceil}$. Both $N$ and $s$ are polynomially related. Use a deterministic multitape interpreter with a SAT oracle on explicit strings. On public input $1^m$ and a binary payload of length strictly below $N$, it either outputs $N$ bits or fails. Fix one decoder $D$ as follows. A leading zero invokes a universal program with its self-delimiting program header and remaining data, subject to an $N^{100}$ interpreter clock including query construction. A leading one invokes the exact decoding routine below. The empty payload returns the zero table. All clocks are common across generators.
+
+\textbf{Open premise.} For each ordinary deterministic program printing an $N$-bit table from $1^m$ in $s^{O(1)}$ time, at infinitely many $m$ its output belongs to the range of $D$ at that length. The payload may depend arbitrarily on the table.
+
+\begin{theorem}
+The premise implies $\mathsf P\ne\mathsf{NP}$.
+\end{theorem}
+\begin{proof}
+There are precisely $2^N-1$ eligible payloads including the empty string. Some table is missing. On input $(1^m,1^N,v)$, checking the scale and asking whether prefix $v$ extends to a missing table has the form
+\[
+ \exists x\in\{0,1\}^N\quad \forall p\in\{0,1\}^{<N}
+ \quad [v\preceq x\ \land\ D(1^m,p)\ne x].
+\]
+Failure differs from every table. The matrix is in $\mathsf P^{\mathsf{NP}}$ in expanded size, hence this is a fixed $\Sigma_3^{\mathsf P}$ language. Under equality it has a polynomial decider. Writing the expanded unary scale and taking the zero child whenever feasible gives one ordinary $s^{O(1)}$ generator missing the range at every length, a contradiction.
+\end{proof}
+Even with no restrictions on the encoder, a single omitted output suffices. Permitting one additional distinguished payload would allow an alternative decoder to enumerate all tables by length-lexicographic rank, making its coverage automatic. This is sharp for counting alone. For a decoder already defined on every shorter string, using the payload length conveys information. The cardinality deficit is only one table, so the general premise does not require a full bit of Shannon gain.
+
+\section{Exact transfer of sequential gain}
+In the second mode a prefix-free header $h$ includes the mode bit, program, advice and all parameters. For definiteness encode a program/advice pair as a binary string $z$ with internal self-delimiting program field and use $1\,1^{|z|}0z$. Reject if $|h|>N-1$. Run a strategy of the U3497 form with a common $N^{10}$ interpreter clock and SAT queries. The strategy first generates a table-independent list of reversible gates on $N$ bits. Then it chooses fresh word addresses from the revealed past and gives $K$ nonnegative rational factors with sum at most $K$ before each reveal, where $b=\lceil\log_2(m+2)\rceil$ and $K=2^b$. Enforce syntax and reject illegal actions. Complete any voluntary stop by neutral factors in natural remaining order and treat leftover bits as neutral binary rounds. The strategy sees no hidden data. Write $Z$ for the product along the actual transformed table.
+\begin{theorem}
+If $\log_2 Z\ge |h|+1$, the table has a payload of exactly $N-1$ bits for $D$. Thus it suffices that every generator above meets this inequality infinitely often with admissible headers.
+\end{theorem}
+\begin{proof}
+Start with $[0,1)$. At each node partition the current interval from left to right into half-open child intervals in word order, with relative lengths $f(y)/K$, leaving any unused portion vacant. A vacant choice fails. The resulting leaf has length $Z2^{-N}$, including neutral completion. For $l=N-1-|h|$ the hypothesis gives length at least $2^{-l}$. A half-open interval $[a,c)$ of this length contains $j2^{-l}$ for $j=\lceil 2^l a\rceil<2^l$, since $j2^{-l}<a+2^{-l}\le c$. This includes $l=0$. Append the $l$-bit integer $j$ to the header.
+The decoder follows that point, reproducing each address and actual word by induction. It restores the original table by reversing the gate list. For exact arithmetic maintain a common denominator for both endpoints and multiply it by the product of this round's denominators and alphabet size. The total bit length is polynomial in $N$ by the explicit clock and neutral completion. All comparisons, replay, gate storage and reversal take polynomial expanded time. No address order or endpoint is supplied separately.
+\end{proof}
+Consider the earlier sequential premise under equality. A fixed ordinary PH predicate on polynomial-in-$m$ queries can be compiled into a fixed polynomial-time SAT routine \emph{under equality}. Hence the implication to separation follows by doing that compilation inside the contradiction. For an unconditional mapping of premises with arbitrary fixed PH levels one would need a different interface. More precisely, the unconditional implication from the earlier premise is to the disjunction of separation and the sufficient condition. The earlier $N^3$ clock with $N^{o(1)}$ cost per short query fits the larger interpreter clock with standard quadratic simulation. A polynomial-in-$m$ header is eventually dominated by the earlier superpolynomial log gain.
+
+\section{Obstruction and oracle audit}
+The missing step is a common-clock compression theorem. A program can be short and still exceed both decoding clocks. Allowing the clock exponent to depend without bound on the generator would let the decoder rerun it and destroy the fixed polynomial prefix test. The explicit source-coverage example in [2] likewise separates traversal from the length of an indexing program. U2754 [3] uses approximate conditional counts. Explicit bets allow direct intervals here. The first proof is a range-avoidance argument [4].
+
+For $A=\mathrm{TQBF}$, give the decoder external $A$ access and its lengthwise multilinear extension over $\mathbb F_3$, with spelled-out queries. Polynomial space evaluates the extension by summing over Boolean inputs. Even allowing SAT relative to both oracles leaves expanded decoding in polynomial space. Enumerating candidate tables and payloads reuses polynomial space, so an $A$-generator can find a missing output in polynomial expanded time. Thus the lifted premise fails, including with $\mathsf{NP}^{\widetilde A}\subseteq\mathsf P^A$ as in U3480. An ordinary proof of coverage would have to use a feature absent from this lift. Neither barrier has been overcome.
+
+\section*{References}
+[1] \href{https://github.com/j15marti/pvsnp/blob/main/latex/sequential_reversible/Order.tex}{U3497, sequential prediction}.\par
+[2] \href{https://github.com/j15marti/pnp/blob/main/research/main/2026-10-22_2348_MAIN_MINIMAL_CORE_SOURCE_COVERAGE75.md}{Minimal core source coverage}.\par
+[3] \href{https://github.com/j15marti/pvsnp/blob/f188c91df8761ab7025abca299692dfd0b2fbb47/research/three_spine_agents/C5_cas_lsc_integration/2026-12-15_045558Z_adaptive_causal_capital_to_clocked_compression.md}{U2754, causal capital}. Witten, Neal and Cleary, Arithmetic coding for data compression (1987).\par
+[4] Korten, \href{https://arxiv.org/abs/2106.00875}{The Hardest Explicit Construction}. Project \href{https://github.com/j15marti/pvsnp/blob/main/latex/adaptive_exclusion_2026-12-21/Adaptive_Exclusion.tex}{U3480}.
+\end{document}

@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One bit after paying for the prediction strategy
+
+[Conditional proof](latex/grid/Grid.pdf) · [LaTeX](latex/grid/Grid.tex)
+
+**P versus NP remains open.** Theorem 2 converts explicit rational bets into an exact N−1 bit payload including the header. Theorem 1 requires an unproved common-clock coverage assumption. The oracle lift fails.
+
 ## Conditional separation from one correlated shift · December 21, 2026
 
 [Five-page proof (PDF)](latex/related_history.pdf) · [LaTeX source](latex/related_history.tex) · [Earlier independent-pair result](latex/paired_history.pdf)

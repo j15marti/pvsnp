@@ -17130,3 +17130,5 @@ In the specified fixed ordinary multi-output increasing-cap program the output i
 Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_sparse_output.tex (Sections 2 and 3).
 
 [U3504] Adaptive replay on one varying block (2026-12-21, unconditional, Section 2, with U3476 for the entropy corollary). For an XOR of arbitrary block functions and a fixed external input, a predictor making q adaptive prefix-changing queries can be replayed with at most q local queries and polynomial description overhead at correlation at least the sum of squared signed correctness masses over external transcripts. The shift and adaptive separation hypotheses remain open. Proof: https://github.com/j15marti/pvsnp/blob/main/latex/related_history.tex
+
+[U3505] Exact grid decoding of U3497 explicit rational bets, following U2754. With complete prefix-free header h, gain log2 Z >= |h|+1 suffices for an N-1 bit payload via a dyadic point and inverse reversible replay in the stated clocked SAT model. Universal coverage remains open. Proof: https://github.com/j15marti/pvsnp/blob/main/latex/grid/Grid.tex (Theorem 2).
