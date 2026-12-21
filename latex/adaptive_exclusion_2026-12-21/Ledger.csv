@@ -1,0 +1,9 @@
+Index,Operation,Input model,Charged resource,Result,Status,Provenance
+1,Random reveal order,Fixed adaptive nontarget word decoder,q distinct reads padded to q and fresh start,Eligibility probability 1/(q+1),Proved,U3475
+2,Conditional Bernoulli moment,Arbitrary allowed output sets,Actual bad exclusions H and expected mass mu,Expected 2^((mu/2-H)/(q+1)) <= 1,Proved,U3472 + U3475
+3,Union over decoder descriptions,All codes d <= s,Gate wiring and advice included in d,Canonical inequality mu/2-H <= (q+1)(2d+r+4),Proved,This note Theorem 1
+4,Canonical prefix selector,Expanded unary s and full guessed table,Polynomial expanded work and fixed Sigma2 oracle,Time s^O(1) under PH collapse,Proved,This note Theorem 1
+5,NARE coverage,Every specified deterministic transducer,Polynomial read phase and fixed PH postprocessor,Superpolynomial mu and H <= mu/4,Open,This note Hypothesis 1
+6,Conditional separation,Assume NARE and P=NP,Advice and circuit descriptions charged,Polynomial upper bound contradicts superpolynomial mass,Proved conditional,This note Theorem 2
+7,Oracle audit,TQBF and lengthwise F3 multilinear extension,Explicit query coordinates and polynomial space,Oracle lift of NARE false,Proved scoped,This note Proposition 1
+8,Finite verification,Adaptive decision trees and parity groups,Exhaustive enumeration,All tests passed,Finite only,check.py

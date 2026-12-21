@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from noisy adaptive relational exclusion · December 21, 2026
+
+[Read the proof (PDF)](latex/adaptive_exclusion_2026-12-21/Adaptive_Exclusion.pdf) · [LaTeX source](latex/adaptive_exclusion_2026-12-21/Adaptive_Exclusion.tex) · [Finite checker](latex/adaptive_exclusion_2026-12-21/check.py) · [Charged-resource ledger](latex/adaptive_exclusion_2026-12-21/Ledger.csv)
+
+**P versus NP remains open.** This note combines U3472 and U3475 to prove a noisy adaptive exclusion moment inequality and a canonical source bound charging decoder descriptions, shared advice and adaptive nontarget reads. The unproved NARE hypothesis implies P ≠ NP, and the earlier SIR hypothesis implies NARE. An explicit TQBF / multilinear-extension oracle countermodel refutes the natural lifted NARE hypothesis; it is a barrier diagnostic, not a nonrelativizing or nonalgebrizing closure.
+
 ## Choosing the simulator after the program · Conditional theorem · December 21, 2026
 
 [Three-page paper (PDF)](latex/simulator_choice.pdf) · [LaTeX source](latex/simulator_choice.tex)

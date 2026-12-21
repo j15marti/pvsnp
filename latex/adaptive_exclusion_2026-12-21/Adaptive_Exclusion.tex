@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{hypothesis}{Hypothesis}
+\title{Conditional separation from noisy adaptive relational exclusion}
+\author{P versus NP research program}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Combining the sparse exclusion source of U3472 and the random-order method of U3475 yields a charged adaptive exclusion inequality, allowing erroneous exclusions, polynomial advice and reads of other source blocks. A weakened, unproved relational hypothesis implies $\mathsf P\ne\mathsf{NP}$. An explicit Boolean and algebraic oracle test isolates the nonrelativizing and nonalgebrizing obligations of the hypothesis, not a resolution of them.
+\end{abstract}
+\section{Model and adaptive counting}
+Let $F=(F_1,\ldots,F_B)$ be independent uniform words in $[K]$ with $K=2^b$. Fix a deterministic decoder $D$. For each target $i$, starting afresh with its fixed code and advice, it makes at most $q<B$ distinct nontarget word reads, adaptively, then outputs a subset $E_i$ of $[K]$. It cannot probe $F_i$; invalid and target addresses return a fixed dummy word. Between reads and in selecting the set it may compute arbitrarily, but only from its fixed code and read transcript. All persistent table-dependent state must be included in fixed advice. Write
+\[
+p_i=|E_i|/K,\quad X_i=\mathbf1[F_i\in E_i],\quad
+\mu=\sum_i p_i,\quad H=\sum_iX_i.
+\]
+These statistics are on the same table, not independent samples.
+\begin{lemma}[Adaptive exclusion moment]
+For every real $\lambda>0$,
+\[
+\mathbb E_F 2^{(\sum_i-\log_2(1-p_i+p_i2^{-\lambda})-\lambda H)/(q+1)}\le1.
+\]
+In particular $\mathbb E_F 2^{(\mu/2-H)/(q+1)}\le1$.
+\end{lemma}
+\begin{proof}
+Pad each actual transcript by ignored reads of distinct other positions until exactly $q$ distinct nontarget positions are read. This changes no output. Fix a permutation of the block addresses; reveal the words in that order. Just before revealing $F_i$, simulate the padded decoder until either it finishes or requests an unrevealed position. Let $I_i$ be one if it finishes. Eligibility and $E_i$ on eligible steps are determined by the past. If eligible, $X_i$ is Bernoulli with parameter $p_i$ conditional on the past. Put $g_i=-\log_2(1-p_i+p_i2^{-\lambda})-\lambda X_i$. The conditional mean of $2^{I_ig_i}$ equals one on either case. Iterating gives $\mathbb E_F2^{\sum_i I_i g_i}=1$.
+For a fixed table, actual padded query sets are fixed. Under an independent uniformly random permutation, $I_i=1$ precisely when target $i$ is last among its $q$ read positions and itself. Thus $\mathbb E_\pi I_i=1/(q+1)$. Jensen's inequality and the preceding identity prove the first bound. For $\lambda=1$, use $-\log_2(1-p/2)\ge p/2$ to obtain the second.
+\end{proof}
+Markov gives probability at most $2^{-L}$ that $(\mu/2-H)/(q+1)>L$. There is no independence assumption across decoder outputs. With $B$ divisible by $q+1$ and $K=2$, storing fixed zero parity for each group of $q+1$ positions and excluding the opposite of the predicted bit produces no errors exactly on a fraction $2^{-B/(q+1)}$ of tables. The dependence loss cannot be dismissed.
+
+\section{Canonical expanded source}
+For integer $m\ge2$, set
+\[
+s=m^{\log_2^*m},\quad r=2\lceil\log_2(s+2)\rceil,
+\quad N=2^r,\quad b=\lceil\log_2(m+2)\rceil,\quad
+K=2^b,\quad B=\lfloor N/b\rfloor.
+\]
+Ignore the leftover bits. For canonical selection use a finite description language of ordinary fan-in-two Boolean circuits, with explicit sequential table query gates that each read one $b$-bit word from an $r$-bit address. One read phase receives only $i$, not candidate $y$. A postprocessor receives $i,y$ and the read-phase wires and outputs the membership bit of $E_i$. Encoding charges gate types, wire addresses, constants, all outputs of query gates and all advice encoded as constants. Each query gate is individually listed; its count $q$ is at most the description length $d$. Reject malformed codes and treat out-of-range and target addresses as fixed dummy outputs. Only $q<B$ codes are considered. A fixed code can be evaluated for all candidates and addresses in time polynomial in $s$ if $d\le s$; scanning the explicit guessed table is allowed here.
+\begin{theorem}[Canonical noisy adaptive exclusion bound]
+There exists an $N$-bit table $F_m$ such that for every valid decoder of bit-description length $d\le s$ and query count $q<B$,
+\[
+\boxed{\mu(F_m)/2-H(F_m)\le(q+1)(2d+r+4).}
+\]
+The lexicographically first such table is computable in polynomial expanded time in $s$ using a fixed $\Sigma_2^{\mathsf P}$ oracle.
+\end{theorem}
+\begin{proof}
+For length $d$ there are at most $2^d$ codes. Apply Lemma 1 and sum the probabilities of violations, obtaining at most $\sum_{d\ge0}2^d2^{-(2d+r+4)}<1$. To select the table, ask whether a proposed prefix has an extension to an $N$-bit table satisfying the displayed bound for all codes of length at most $s$. This is a fixed existential-table, universal-code predicate with polynomial expanded deterministic checking; enumerate all $B K$ target/candidate pairs and compute integer totals. The inequality is checked exactly after multiplying by $2K$. Prefix queries are on expanded inputs including unary $s$, and successive greedy bit selection gives the result. Under $\mathsf P=\mathsf{NP}$ the resulting generator has one fixed code, time $s^{O(1)}$, and no oracle. It is not claimed polynomial in $m$.
+\end{proof}
+For perfectly sound exclusions, if $a$ targets are active, then $a/K\le\mu\le2(q+1)(2d+r+4)$. More generally, if $H\le\mu/4$, then $\mu\le4(q+1)(2d+r+4)$ and $a\le4K(q+1)(2d+r+4)$. Retain all actual auxiliary advice in $d$. This imposes a tradeoff on short descriptions and small probe counts, not on unrestricted algorithms with arbitrary access.
+
+\section{A weakened conditional separation}
+A fixed ordinary transducer $A$ on $1^m$ prints exactly $N$ bits in time $s^{O(1)}$. We allow a fixed polynomial-time read algorithm on $(1^m,i,a_m)$ making polynomially many adaptive nontarget word reads. It produces a polynomial-length transcript, including any desired internal state. The advice $a_m$ is common to targets and of polynomial length in $m$. After this phase, a fixed predicate in the ordinary polynomial hierarchy receives $(1^m,i,a_m,\text{transcript},y)$ and decides whether to exclude $y$. There are no further table queries inside this predicate or its quantified branches. All clocks and PH levels are fixed for each $A$ before taking asymptotics. We also permit candidate-dependent deterministic reads if all $K$ read computations are gathered in one charged phase, with polynomial total cost.
+\begin{hypothesis}[Noisy adaptive relational exclusion (NARE)]
+For every transducer $A$ as above, there are fixed algorithms and a fixed polynomial advice cap as in this model, such that on an infinite sequence of lengths $m$, on its true output table,
+\[
+\mu=m^{\omega(1)},\qquad H\le\mu/4.
+\]
+The first condition means $\log\mu/\log m$ tends to infinity on that sequence.
+\end{hypothesis}
+\begin{theorem}
+NARE implies $\mathsf P\ne\mathsf{NP}$. The earlier SIR hypothesis implies NARE.
+\end{theorem}
+\begin{proof}
+Assume $\mathsf P=\mathsf{NP}$ and fix the canonical transducer from Theorem 1, with its actual clock exponent. Invoke NARE. The postprocessor belongs to $\mathsf P$ by collapse of the ordinary PH. The polynomial read phase unrolls into a polynomial bit-size circuit with a polynomial number of explicit query gates. Hardwire the common advice and unary length; the postprocessor becomes an ordinary Boolean circuit of polynomial bit-description length. The full decoder has $d=m^{O(1)}\le s$ and $q=m^{O(1)}<B$ eventually. The canonical inequality gives $\mu/4\le(q+1)(2d+r+4)=m^{O(1)}$, contrary to NARE.
+For the second claim use the U3472 SIR certificate-existence predicate, a fixed $\Sigma_2^{\mathsf P}$ predicate since checking implicit resolution has a polynomial-length counterexample address. Use the SIR polynomial certificate cap, no table reads and no advice; soundness gives $H=0$ and $\mu\ge B/(Km^c)=m^{\omega(1)}$ on its designated subsequence. Hence SIR implies NARE without assuming a complexity collapse.
+\end{proof}
+If the read phase and ordinary postprocessor have random coins of fixed polynomial length, and the expectation of $\mu/2-H$ over a common fresh seed is superpolynomial, some seed attains at least that expectation. Charge that seed as advice and apply the same proof (the direct net-advantage formulation only needs $\mu/2-H=m^{\omega(1)}$). This does not extend to quantifying over witnesses that themselves make black-box table queries; $\mathsf P=\mathsf{NP}$ does not imply $\mathsf P^F=\mathsf{NP}^F$.
+
+\section{Oracle audit and remaining mechanism}
+\begin{proposition}
+There is a Boolean oracle $A$ with a lengthwise multilinear extension $\widetilde A$ over $\mathbb F_3$ such that the natural oracle lift of NARE is false, even allowing both oracles in the decoder and only $A$ in the generator.
+\end{proposition}
+\begin{proof}
+Choose $A=\mathrm{TQBF}$, a PSPACE-complete language. For a length-$l$ input, evaluate $\widetilde A$ by summing over $2^l$ Boolean inputs the product of the corresponding interpolation factors times $A$ of that input. A counter, finite-field accumulator and repeated polynomial-space TQBF evaluations use polynomial space in the spelled-out query length. Therefore $\mathsf P^A=\mathsf{PSPACE}$ and $\mathsf{PH}^{A,\widetilde A}=\mathsf{PSPACE}$. In particular $\mathsf{NP}^{\widetilde A}\subseteq\mathsf P^A$, the asymmetric separation test.
+Extend the canonical code language to include individually listed external oracle gates with explicit coordinates. For fixed external oracles, the counting lemma is unchanged: external responses are independent of the random table except through charged inputs. The expanded prefix predicate can be evaluated in PSPACE in the expanded input length: enumerate the existential table and universal codes, evaluate all targets/candidates with oracle queries of polynomial expanded length, and compare integer totals. Thus one $A$-generator of time $s^{O(1)}$ prints the oracle-canonical table. Every lifted polynomial decoder compiles to a polynomial code, since its PH postprocessor on explicit transcripts is in $\mathsf P^A$. This defeats NARE by the same inequality.
+\end{proof}
+The proposition rules out proving the lifted hypothesis for all oracles, including this algebraic lift. It does not prove the ordinary hypothesis. Local Boolean proof structure is a plausible mechanism only if one proves a quantitative theorem about it that cannot be lifted in this way. The known construction of succinct computation histories does not supply such a theorem. Explicit proof trimming and verified proof logging do not imply small implicit circuit descriptions. In particular, polynomial-time validation in expanded length does not give polynomial time in $m$. No unconditional separation or barrier bypass is claimed.
+
+\section{Finite controls}
+The accompanying checker enumerates all tables of 504 small random adaptive decision-tree systems, covering two through five blocks, alphabets of size two through four, and all valid query caps. It checks the simplified moment and two values of the general moment numerically, and integer-threshold tail inequalities exactly. Five parity-group controls verify the dependence example exactly. All checks passed. These experiments do not support any inference that NARE holds asymptotically.
+\section{Provenance}
+U3472 supplies the sparse canonical source and the SIR implication; U3475 supplies the random-reveal moment argument for binary prediction. This note combines them for noisy word exclusion with arbitrary adaptive dependencies and ordinary PH postprocessing. U3473 supplies a separate rank-defect correction for common linear mixtures; it is not assumed to control arbitrary nonlinear refactoring. The source-coverage control in the pnp archive distinguishes explicit derivations from succinct proof generators. All conclusions are scoped to the stated observation interface.
+\begin{thebibliography}{9}
+\bibitem{prior} Research program, \href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_sparse_implicit_refutations.tex}{U3472/U3473, Sparse implicit refutations}; \href{https://github.com/j15marti/pvsnp/blob/main/latex/one_bit_reconstruction_2026-12-21/OneBit.tex}{U3475, Adaptive missing-bit prediction}.
+\bibitem{pnp} Research program, \href{https://github.com/j15marti/pnp/blob/main/research/main/2026-10-22_2348_MAIN_MINIMAL_CORE_SOURCE_COVERAGE75.md}{MINIMAL-CORE-SOURCE-COVERAGE75}.
+\bibitem{yao} A. Nayebi, S. Aaronson, A. Belovs, L. Trevisan, \emph{Quantum lower bound for inverting a permutation with advice}, QIC 15 (2015), 901--913.
+\bibitem{krajicek} J. Kraj\'i\v cek, \emph{Implicit proofs}, JSL 69 (2004), 387--397.
+\bibitem{aw} S. Aaronson, A. Wigderson, \emph{Algebrization: A new barrier in complexity theory}, TOCT 1 (2009).
+\bibitem{repos} \href{https://github.com/marijnheule/drat-trim}{DRAT-trim}; \href{https://github.com/tanyongkiam/cake_lpr}{cake\_lpr}, proof checking and trimming implementations.
+\end{thebibliography}
+\end{document}
