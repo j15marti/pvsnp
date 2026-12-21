@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from relative-output certificate coverage · December 21, 2026
+
+[Compiled LaTeX source](latex/relative_output_rank_2026-12-21.tex) · [Proof commit](https://github.com/j15marti/pvsnp/commit/821630ecb792d20b7662e23ffbc5498d395df45d).
+
+**P versus NP remains open.** The note proves the conditional implication RC ⇒ P ≠ NP. RC is an **unproved** hypothesis requiring polynomial-size indexed degree-two refutations of wrong neighboring-pair output parities on a superpolynomial number of distinct input endpoints for every fixed exponentially sized, polynomially indexable ordinary Boolean circuit family. Under P = NP, a canonical relationally hard table in E admits only polynomially many such endpoints at any fixed certificate cap. The proof specializes U1580 and credits U0405–U0406. Neither absolute output certificates nor a connected relation graph are required. The local Boolean gate identities are a candidate structural mechanism; a nonrelativizing and nonalgebrizing coverage theorem is not established. The LaTeX source compiled successfully; this is a conditional separation criterion, not a completed unconditional proof.
+
 ## Conditional separation from sparse implicit refutations · December 21, 2026
 
 [Read the proof (PDF)](latex/conditional_sparse_implicit_refutations.pdf) · [LaTeX source](latex/conditional_sparse_implicit_refutations.tex) · [Finite checker](verification/implicit_exclusion_check.py)
