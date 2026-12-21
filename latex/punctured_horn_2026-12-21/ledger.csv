@@ -2,6 +2,6 @@ ID,Claim,Status,Resource or remaining gap
 PH-1,One fixed Horn family and single-marker puncture have exact opposite outcomes,Proved,Local O(n)-bit addresses and poly(n) accessor
 PH-2,Only correct marker can be ancestor of empty clause and it must occur there,Proved,Ordinary Horn resolution with exact pivot
 PH-3,Portfolio admission is in Sigma4P and certifies exact sign,Proved,Charge unary s and complete descriptions
-PH-4,Under P=NP one prefix cylinder misses all three certificate modes exponentially,Conditional theorem,Unknown polynomial exponent q; hypothesis H open
+PH-4,Under P=NP one suffix-oblivious program cylinder misses all three certificate modes exponentially,Conditional theorem,Unknown polynomial exponent q; hypothesis H open
 PH-5,Short baseline proof must include both markers throughout hard cylinder under collapse,Conditional theorem,Wrong marker cannot be relevant; trimming not charged for free
 PH-6,Natural oracle and algebraic lifts of implication fail,Proved scoped audit,Do not claim unconditional barrier escape

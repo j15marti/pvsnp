@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.8in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We fix one locally generated, always unsatisfiable acyclic Horn 3-CNF family. Deleting either of two designated clauses for a selected address produces opposite satisfiability outcomes. The correct sign may be certified by an indexed proof of the punctured formula (even with case splitting), by an indexed path through an arbitrary refutation of the unpunctured formula, or by an indexed positive unit derivation. Under $\PP=\NP$, there are constants $\delta>0$ and a fixed program prefix $p$ such that, at every sufficiently large scale $n$, every address extending $p$ has no certificate of any of the three types costing at most $2^{\delta n}$. Thus an infinitely-often, prefix-local coverage hypothesis implies $\PP\ne\NP$. The coverage hypothesis is open. We give explicit counterexamples to natural oracle and algebraic-oracle lifts of the conditional implication. This does not resolve P versus NP.
+We fix one locally generated, always unsatisfiable acyclic Horn 3-CNF family. Deleting either of two designated clauses for a selected address produces opposite satisfiability outcomes. The correct sign may be certified by an indexed proof of the punctured formula (even with case splitting), by an indexed path through an arbitrary refutation of the unpunctured formula, or by an indexed positive unit derivation. Under $\PP=\NP$, there are constants $\delta>0$ and a fixed suffix-oblivious program prefix $p$ such that, at every sufficiently large scale $n$, every address extending $p$ has no certificate of any of the three types costing at most $2^{\delta n}$. Thus an infinitely-often, prefix-local coverage hypothesis implies $\PP\ne\NP$. The coverage hypothesis is open. We give explicit counterexamples to natural oracle and algebraic-oracle lifts of the conditional implication. This does not resolve P versus NP.
 \end{abstract}
 \section{Fixed family and deletion semantics}
 Fix a standard prefix-coded deterministic universal machine $U$. On an $n$-bit word $x$, simulate the program in its self-delimiting prefix on the whole word $x$, for at most $2^n$ simulated steps. Return its binary output if completed in time, otherwise zero. Fix a deterministic local single-tape implementation, including return of the output to a designated cell and freezing thereafter. For a suitable fixed integer $c$, the horizon $T=2^{cn}$ and a tape interval of $O(T)$ cells suffice. This implementation is independent of every decider introduced below. A malformed input has output zero. Write $u(x)$ for this bit.
@@ -59,18 +59,27 @@ For the other direction let $M$ be the least model of $P_n$. Every proof clause 
 \end{proof}
 No claim is made that a short proof description supplies a short indexed ancestry path or a short positive-fact derivation. Proof trimming in an expanded explicit graph is not a size-preserving operation on its succinct circuit description. Succinct reachability can itself be PSPACE-complete \cite{succinct}; this general fact alone does not prove hardness for our particular proof DAGs.
 \section{Prefix-local conditional separation}
-\paragraph{Hypothesis H (open).} For every fixed valid self-delimiting program prefix $p$ and every rational $\epsilon>0$, for infinitely many $n\ge |p|$ there is at least one $x\in p\bits^{n-|p|}$ with $K_n(x)\le 2^{\epsilon n}$. The selected address, sign and certificate mode may vary. Neither all addresses nor a common certificate bank are required. The hypothesis concerns only the fixed family and the three precisely specified formats above.
+A \emph{suffix-oblivious} prefix is a program in the following fixed wrapper format: read its own self-delimiting prefix $p$ from the input, measure the input length $n$, and invoke a body on $(p,1^n)$ only. The body has no access to suffix contents (length measurement may scan them without using their values). This is a subclass of the prefixes supported by the fixed universal machine.
+
+\paragraph{Hypothesis H (open).} For every fixed valid suffix-oblivious prefix $p$ whose program returns zero within $2^{2n/3}$ simulated steps on all inputs in its cylinder for all sufficiently large $n$, and every rational $\epsilon>0$, for infinitely many $n\ge |p|$ there is at least one $x\in p\bits^{n-|p|}$ with $K_n(x,0)\le 2^{\epsilon n}$. The selected address and certificate mode may vary. Only eventually-zero programs in the length-and-prefix wrapper format with the stated clock bound are required, not arbitrary computations on suffixes. A constant output on a cylinder is not by itself a short certificate of that output. Neither all addresses nor a common certificate bank are required. The hypothesis concerns only the fixed family and the three precisely specified formats above.
 \begin{theorem}[Compulsory missed cylinder]\label{thm:main}
-If $\PP=\NP$, then there exist a single fixed prefix $p_*$ and a rational $\delta>0$ such that for every sufficiently large $n$ and every $x\in p_*\bits^{n-|p_*|}$,
+If $\PP=\NP$, then there exist a single fixed suffix-oblivious prefix $p_*$ and a rational $\delta>0$ such that for every sufficiently large $n$ and every $x\in p_*\bits^{n-|p_*|}$,
 \[
  u(x)=0,\qquad K_n(x)>2^{\delta n}.
 \]
 In particular H implies $\PP\ne\NP$.
 \end{theorem}
 \begin{proof}
-Assume $\PP=\NP$, so the fixed $\Sigma_4^P$ predicate $Q_0$ has a deterministic polynomial-time decider $D$. Consider a program on input $x$ that computes $n=|x|$, forms $1^s$ for $s=2^{\lfloor n/k\rfloor}$, and returns $D(x,1^s)$. First take $k$ as a binary auxiliary parameter. The running time of this fixed routine is polynomial in $n+|k|+s$, including formation of the unary string and simulation overhead. Choose an integer exponent $q\ge2$ bounding it, and only then fix $k=2q$ as a literal in the program. Denote the self-delimiting encoding of this particular program by $p_*$. For every sufficiently long $x$ in this cylinder, the full program completes in $O((n+s)^q)=2^{n/2+O(1)}<2^n$ steps (increase constants to cover the fixed encoding overhead). Hence $u(x)=D(x,1^s)$.
-
-If $D(x,1^s)=1$, then soundness in Lemma~\ref{lem:ancestor} gives $u(x)=0$, contradicting that equality. Thus $D(x,1^s)=0$, and $u(x)=0$. Exact decision of the predicate implies $K_n(x,0)>s$. Take $\delta=1/(4q)$ to absorb rounding and any fixed framing overhead in the corollary. All constants and the prefix are independent of $n$ and of the suffix of $x$. H contradicts the resulting eventually empty coverage in this cylinder.
+Assume $\PP=\NP$. Define a fixed predicate on $(p,1^n,1^s)$ by
+\[
+ E(p,1^n,1^s)=1\;\Longleftrightarrow\;
+ \exists y\in p\bits^{n-|p|}\; Q_0(y,1^s)=1,
+\]
+with invalid lengths rejected. The new existential block merges with the first existential block of $Q_0$, so $E\in\Sigma_4^P$. The collapse gives a deterministic polynomial-time decider $D$ for $E$. Consider a suffix-oblivious wrapper program which reads its own prefix $p$ and length $n$, forms $s=2^{\lfloor n/k\rfloor}$, and returns $D(p,1^n,1^s)$. First take $k$ as a binary auxiliary parameter. The fixed routine runs in polynomial time in $n+|k|+s$, including unary-string formation and simulation overhead. Choose an integer exponent $q\ge2$ bounding it, and only then fix $k=2q$ as a literal in the program. Denote this program's self-delimiting encoding by $p_*$. For every sufficiently long $x$ in this cylinder, the same deterministic program completes in $O((n+s)^q)=2^{n/2+O(1)}<2^n$ simulated steps. Hence for every such $x$,
+\[
+ u(x)=D(p_*,1^n,1^s).
+\]
+If this common output is one, exactness of $D$ supplies a $y$ in the very same cylinder with $Q_0(y,1^s)=1$. By Lemma~\ref{lem:ancestor}, $u(y)=0$; yet the wrapper's output on $y$ is one, a contradiction. Thus the common output is zero, and exact decision of $E$ excludes $Q_0(x,1^s)$ for \emph{every} $x$ in the cylinder. Therefore $K_n(x)=K_n(x,0)>s$. Take $\delta=1/(4q)$ to absorb rounding and any fixed framing overhead in the corollary. All constants and the prefix are independent of $n$ and of the suffix. The wrapper meets H's eventual-zero and $2^{2n/3}$-step promises. H contradicts this eventually empty coverage. The extra existential query is essential to the suffix-oblivious refinement; just running $Q_0$ on the actual input would not guarantee this program restriction.
 \end{proof}
 \begin{corollary}[Density and one-proof marker overlap]
 Under $\PP=\NP$, at every sufficiently large $n$ at least a fraction $2^{-|p_*|}$ of all addresses have $K_n(x)>2^{\delta n}$. Furthermore any indexed refutation of $F_n$ with description cost at most $2^{\delta n}$ must contain \emph{both} marker axioms as active lines for every address in that cylinder, though the incorrect one cannot be an ancestor of the final line.
@@ -96,7 +105,7 @@ Resource & Charge or scope \\
 Formula & $2^{O(n)}$ slots, each local accessor $\operatorname{poly}(n)$. \\
 Certificate & Explicit bit encoding, including all index widths and circuit wiring; selected split proofs are charged per case. \\
 Universal tests & Polynomial in $n+s$ on each branch, no explicit enumeration of slots. \\
-Collapsed decider & Polynomial exponent $q$ is unknown and fixed before $k=2q$. \\
+Collapsed decider & Prefix-existential $\Sigma_4^P$ test; exponent $q$ unknown and fixed before $k=2q$. \\
 Diagonal clock & $s=2^{\lfloor n/k\rfloor}$, actual program time $O((n+s)^q)$; universal unrolling itself may be exponential. \\
 Remaining gap & Prove H or a sufficient structural condition on one fixed family. \\
 \bottomrule
