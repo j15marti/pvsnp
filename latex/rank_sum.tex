@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Adding negation budgets across independent outputs\\A one-NOT boundary for a vector CLIQUE task}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} We give a two-way resource conversion with
+polynomial overhead and a conditional separation criterion. The required
+upper-side lower bound remains open. We use the ordered NOT transcript
+from inversion complexity and the saturation argument of Karde\c{s}
+\cite{kardes}. No priority or barrier bypass is claimed.
+
+\section{An integer budget before rounding to bits}
+Use finite acyclic circuits with binary AND and OR, unary NOT, constants,
+positive inputs and arbitrary fan-out. Include input, output and gate
+counts in size. Negative input literals cost a NOT, reusable without limit.
+Number the $r$ NOT gates in topological order. Let $a_j(x)$ be the
+\emph{input} bit of NOT $j$. Regard $a_1\ldots a_r$ as a binary integer
+$A(x)$, most significant bit first, zero if $r=0$. Define
+\[
+ D(C)=A(1)-A(0).
+\]
+All-zero and all-one strings have the appropriate arity. The order is
+part of the representation. The budget can change with it. It measures
+an integer interval, not the number of reachable patterns.
+
+\begin{lemma}
+$A$ is nondecreasing in the coordinatewise order. For each fixed
+integer $t$, $[A\ge t]$ has a monotone circuit of size $O(s+r+1)$
+for a size-$s$ circuit. Fixing every NOT output to the complement
+of the corresponding bit of $t$ gives a monotone output circuit
+correct wherever $A=t$.
+\end{lemma}
+\begin{proof}
+At the first differing NOT input on comparable assignments, all earlier
+NOT outputs agree, so that input can only rise. For a threshold in range,
+force each NOT output to the complement of its threshold bit. Record
+the resulting pre-NOT bits. Until and including the first mismatch with
+$t$ these agree with the real bits, by induction on the gate order.
+Hence comparison with $t$ has the correct result. Comparing a bit vector
+to a constant is monotone. Starting with a true empty suffix, prepend
+a data bit by OR for threshold bit zero and AND for threshold bit one.
+Out-of-range comparisons are constants. Exact matching gives the output
+claim by the same induction.
+\end{proof}
+
+\section{A direct sum with unrestricted sharing}
+Let $F=(f_1(x_1),\ldots,f_b(x_b))$ on disjoint input blocks, allowing
+vector components. Write $\rho_s(f)$ for the minimum $D$ over size
+at most $s$ and all topological orders, infinity if absent.
+\begin{theorem}
+If $F$ has a size-$s$ circuit with $r$ NOTs, then
+\[
+ \sum_i \rho_{O(s)}(f_i)\le D(C)\le 2^r-1 .
+\]
+Conversely given individual circuits of total size $S$ with spans $d_i$,
+put $D=\sum_i d_i$. There is a circuit for $F$ of size
+$\operatorname{poly}(S+D+1)$ with at most
+$\lceil\log_2(D+1)\rceil$ NOTs and span at most $D$.
+Thus the resource is additive up to the specified size overhead when
+the integer budgets are polynomially bounded.
+\end{theorem}
+\begin{proof}
+Walk from all zeros to all ones by filling entire blocks in order.
+Restrict all blocks except the current one to their values on that step.
+Keep even unused gates, the original NOT order and constant gates.
+The restricted circuit computes the desired component and its span is
+the endpoint difference for that step. These differences telescope.
+No assumption about disjoint gate cones is involved.
+
+For the converse set $a_i=A_i-A_i(0)$ and $T=\sum_i a_i$.
+Using the lemma compute unary thresholds for each $a_i$ by monotone
+circuits. All thresholds of sums, including $T$ and $T-a_i$, are
+monotone counts of these unary bits and can be implemented by sorting
+or elementary threshold dynamic programming. There is no subtraction
+gate, as the latter sums omit the specified component.
+
+Let $h=\lceil\log_2(D+1)\rceil$. Obtain the complemented binary digits
+of $T$ with $h$ NOTs. At a digit of weight $2^j$ form
+\[
+ [T+\sum_{\ell>j}2^\ell(1-T_\ell)
+ \ \ge\ \sum_{\ell>j}2^\ell+2^j],
+\]
+where $T_\ell$ is the corresponding digit. This equals $T_j$ and
+uses only unary $T$ and already complemented higher digits. Repeat
+wires for integer weights and negate this comparison once.
+The ordered pre-NOT integer is $T$. Thresholds $[T\le t]$ now use
+monotone comparison of the complemented bits with a constant.
+If $D=0$ use constants throughout.
+
+Recover each component's reverse comparisons by
+\[
+ [a_i\le t]=\bigvee_{j=0}^{D-d_i}
+       ([T\le t+j]\land[T-a_i\ge j]).
+\]
+The actual other-component sum witnesses the forward implication,
+and every satisfying term forces $a_i\le t$. Intersect with $[a_i\ge t]$
+to select the correct monotone output copy of the lemma, one per
+possible value. OR the gated outputs coordinatewise. This charges
+all copies, threshold generation, selectors and wiring. There are
+at most $2(S+D+1)$ copies of component circuits, each of size at most $S$,
+and polynomially many comparisons and routing gates. Offsets have
+at most $S$ bits and are obtained by evaluating endpoints.
+The build is polynomial in $S+D+1$ including circuit descriptions.
+\end{proof}
+\noindent The construction does not preserve size exactly. In particular
+one cannot iterate the polynomial overhead without charging it.
+
+\section{A one-bit boundary}
+Let $f$ be monotone on $p$ bits and let $2^r\ge p+1$.
+Set $m=2^r-1$ and
+\[
+ G_f(u,x)=(\neg u_1,\ldots,\neg u_m,f(x)).
+\]
+\begin{theorem}
+With at most $r$ NOTs every circuit for $G_f$ yields a monotone circuit
+for $f$ of at most linear overhead. Conversely a monotone circuit for
+$f$ suffices with $r$ NOTs and polynomial overhead.
+With $r+1$ NOTs the complexity is polynomially equivalent to unrestricted
+circuit complexity of $f$, including the input and output costs.
+\end{theorem}
+\begin{proof}
+A single complemented input requires span at least one. Otherwise
+the lemma would give a monotone implementation. Fill the $m$ control
+blocks first. Their total cost exhausts $2^r-1$, so the last span is
+zero. Fix all controls to one and replace the constant transcript by
+its forced values. Conversely combine individual inverters and the
+monotone circuit by the direct sum theorem. For the extra bit, compute
+all $m+p$ input complements with at most $r+1$ NOTs by the same theorem,
+since $m+p+1\le 2^{r+1}$. Simulate an unrestricted circuit by keeping
+both polarities at every gate. Restriction to fixed controls gives
+the reverse bound.
+\end{proof}
+
+Take exact HALF-CLIQUE on even $M$ vertices, $p=\binom M2$,
+$r=\lceil\log_2(p+1)\rceil$. It has superpolynomial monotone complexity
+along an explicit sequence. Indeed take $n=q^4$, $M=2n$, add $n-q$
+vertices forming a clique complete to an arbitrary $n$-vertex graph
+and $q$ isolated vertices. An $n$-clique is equivalent to an original
+$q$-clique. Apply the $n^{\Omega(q)}$ monotone bound of \cite{ckr}.
+Thus the $r$-NOT lower bound is unconditional. With $r+1$ NOTs a
+superpolynomial lower bound for this vector family would imply
+$\mathrm{NP}\not\subseteq\mathrm{P/poly}$, hence $\mathrm P\ne\mathrm{NP}$.
+In fact the upper-side polynomial-size question is exactly the unrestricted
+one for HALF-CLIQUE. This is a calibrated boundary, not a shortcut.
+
+\paragraph{The uniform target.}
+For the family on \emph{all} even $M$, absence of a deterministic
+polynomial-time constructor on unary $M$ for the $r+1$ budget is
+equivalent to $\mathrm P\ne\mathrm{NP}$. Under equality compile the
+polynomial-time decision procedure by the standard uniform tableau
+construction, then apply the explicit inverter above. Conversely
+construct and evaluate the circuit on fixed controls. General CLIQUE
+on $n$ vertices with target $1\le q\le n$ reduces to HALF-CLIQUE by
+the same padding to $2n$ vertices. Thus construction suffices for a
+polynomial-time NP-complete decision algorithm. The equivalence does
+not extend this uniform conclusion from just a sparse subsequence.
+
+\section{Removing the artificial control outputs}
+Take $b$ independent copies of a monotone $f$ with monotone gate
+complexity $L$. A circuit with $r$ NOTs satisfies the sharper inequality
+\[
+ \boxed{ s\ \ge\ L\,\frac{(b-2^r+1)_+}{2^r} . }
+\]
+Indeed the $b+1$ block endpoints form at most $2^r$ constant-transcript
+runs. Some run contains at least $(b-2^r+1)/2^r$ full block steps.
+On the interval between its endpoints the transcript is constant by
+monotonicity. Freeze it. On each full step at least $L$ nonconstant
+AND/OR gates are needed after substituting constants, since the
+corresponding component computes $f$. Each such gate changes from
+zero to one across that step. In the frozen monotone circuit a gate
+can change only once across the run. This counts shared gates once.
+
+More generally, if NOTs occur in $d$ successive groups of widths $w_j$
+with no dependency inside a group, the run bound improves to
+$R=\prod_j(1+w_j)$ in place of $2^r$. On a run of fixed earlier groups,
+each pre-NOT in the next group is monotone and changes at most once.
+Refine the runs successively. For $b$ polynomial in $p$ and the hard
+HALF-CLIQUE lengths above, any polynomial circuit therefore needs
+$R\ge b+1$. This is a restriction on adaptation, not on the total
+number of unrestricted gates.
+
+\paragraph{Controls and limits.}
+The same arguments apply to a monotone function in P with superpolynomial
+monotone complexity, such as perfect matching \cite{matching}. Therefore
+the lower side alone cannot imply the desired separation. The span
+argument also works for arbitrary monotone primitives. Opaque
+nonmonotone oracle gates invalidate its first-mismatch argument.
+This sensitivity does not establish a nonrelativizing or nonalgebrizing
+proof. The upper-side lower bound remains open.
+
+\begin{thebibliography}{9}
+\bibitem{kardes} G. Karde\c{s}, \textit{Nearly Optimal Negation Bounds
+for Monotone Boolean Functions}, arXiv:2612.00464. See especially
+the transcript argument and the single-output boundary in Section 6.
+\bibitem{ckr} B. Cavalar, M. Kumar and B. Rossman,
+\textit{Monotone Circuit Lower Bounds from Robust Sunflowers},
+arXiv:2012.03883.
+\bibitem{matching} B. Cavalar et al., \textit{Monotone Circuit Complexity
+of Matching}, arXiv:2507.16105.
+\bibitem{project} Project notes, \textit{Scattered Negative Literals
+in HALF-CLIQUE} and CL25--CL29.
+\end{thebibliography}
+\end{document}

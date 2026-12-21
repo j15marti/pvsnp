@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Adding negation budgets across independent outputs · December 21, 2026
+
+[Four-page paper (PDF)](latex/rank_sum.pdf) · [LaTeX](latex/rank_sum.tex) · [Finite checks](latex/rank_check.py)
+
+**Structural update to Scattered Negative Literals. P versus NP remains open.** The earlier mask transfer assumed a cheap cover. Here an ordered NOT transcript gives an unconditional direct-sum inequality even for shared internal gates, with a converse construction polynomial in circuit size and total integer span. A vector HALF-CLIQUE task has an unconditional superpolynomial lower bound at r NOTs. At r+1, polynomial-time uniform construction is equivalent to P = NP. This is a different output model, not a lower bound for unrestricted scalar CLIQUE. The paper credits Kardeş’s single-output work and checks perfect matching as a control.
+
 ## One AND gate and partial truth tables · December 21, 2026
 
 [Read the proof (PDF)](latex/one_and_2026-12-21/One_AND.pdf) · [LaTeX](latex/one_and_2026-12-21/One_AND.tex) · [Finite checks](latex/one_and_2026-12-21/check.py) · [Cost ledger](latex/one_and_2026-12-21/Ledger.csv)
