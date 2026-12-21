@@ -1,0 +1,423 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\QP}{\mathsf{QP}}
+\newcommand{\Pclass}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\RB}{\mathsf{RB}}
+\title{Rare synthesis bursts for low-threshold register-bounded circuit minimization\\
+\large DCS-11: a conditional hardness-magnification refinement}
+\author{P versus NP research project}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We refine the semantic-median streaming approach to a specified
+register-bounded minimum circuit size decision problem. If
+$\NP\subseteq\QP$, an exact uniform one-pass machine scans a length
+$N=2^n$ truth table in $O(N)$ word operations, uses only $O(n)$ writable
+bits outside $O(n)$ input-free synthesis intervals, and spends at most
+$2^{\lceil\sqrt n\rceil}$ total time and peak writable bits in those
+intervals for sufficiently large $n$. If $\Pclass=\NP$, the interval
+budget can instead be $2^{\lceil\log_2(n+2)\rceil^2}$. Thus excluding
+this specified burst profile suffices for separation. It is a narrower
+resource contract than an unrestricted $O(Nn)$ cumulative-memory
+contract; strictness as a class of decidable languages is not established.
+We give a sparse-set obstruction to a fast direct SAT reduction and
+explain why pure state counting cannot supply the missing time lower
+bound. The ordinary lower bound is open. Neither an unconditional P
+versus NP separation nor a nonrelativizing/nonalgebrizing separation
+method is established.
+\end{abstract}
+
+\section{Exact model and the improvement}
+The prior semantic-median result U1874 \cite{u1874} and the
+resource-bounded compression results of McKay, Murray and Williams
+\cite{mmw} motivate this construction. The preceding DCS-10 research
+iteration targeted exclusion of exact streaming algorithms with
+cumulative memory $O(Nn)$, where $n=\log_2 N$. We retain its
+register-bounded source and refine that target to machines that spend
+almost all their time in constant-word workspace. We also weaken the
+assumption needed for a fast algorithm from $\Pclass=\NP$ to
+$\NP\subseteq\QP$. This is a resource refinement, not a general
+unrestricted MCSP theorem.
+
+Let $n\geq 1$, $N=2^n$, $h=\lceil\log_2(n+2)\rceil$, and set
+\[
+  s=\left\lceil\frac{11n}{10h}\right\rceil,
+  \qquad p=4h.
+\]
+A program has $p$ initially zero registers, $n$ immutable input bits,
+and two immutable constants. Each instruction applies one of the
+sixteen binary Boolean functions to two named sources and writes its
+result to one named register, possibly overwriting an operand. It has at
+most $s$ instructions and one named output source. An AND, a NOT
+(using an unused operand), and a constant operation each count as one
+instruction if performed; directly reading the immutable constants
+costs no instructions. A register is not a free external storage
+interface. No oracle gates, unbounded-word operators, randomness or
+advice are allowed. Encode programs with a fixed-width instruction
+count, $s$ padded instruction slots and an output field; reject
+malformed slots and require a fixed padding value. Each source index
+fits in $\ell=\lceil\log_2(n+p+2)\rceil$ bits, with a separate bounded
+destination field of at most $\ell$ bits. The padded code length $L(n)$
+satisfies $L=O((s+1)\ell+\log(s+1))=O(n)$. Distinct codes may compute
+identical tables.
+
+Define $\RB$ to accept a well-formed table $a\in\{0,1\}^{N}$ if some
+valid such program computes $a$ in lexicographic input order. For
+ordinary language encodings use $1^n0a$; the stream is supplied its
+arity header before the table. The cost of the header is absorbed in
+the bounds. Claims about streaming resources are on well-formed
+inputs; malformed encodings can be rejected with the usual length
+and framing checks. The output is a decision, not an assertion about
+the minimum unrestricted circuit.
+
+The streaming machine is one fixed deterministic uniform word RAM.
+Its word width is a power of two in $[n+2,2(n+2))$, with indexed
+memory, addition, subtraction, shifts and bitwise Boolean operations
+on bounded words. One actual stream bit is delivered per read, and
+the machine may pause the stream. Charge every writable word, sparse
+address metadata, code, counters, scratch and retained data. Memory
+can be explicitly cleared and released; any work to do so is charged.
+There is no readable output or access to old input bits. The fixed
+finite machine program is independent of $n$. Small exceptional
+lengths may be handled separately.
+
+\begin{definition}[Burst profile]
+For a fixed budget $Q(n)$, let $\mathcal B(Q)$ be the class of
+languages on such streams decidable by a machine with the following
+worst-case profile for all sufficiently large $n$. Its execution has
+at most $n^2$ designated paused intervals, during which it reads
+no table bits. Initialization and terminal work may be included.
+The aggregate time inside those intervals and the peak charged
+space in bits there are each at most $Q(n)$. Outside them the
+machine uses at most a machine-dependent constant number of words
+and $O(N)$ aggregate word operations. The intervals are realized by
+the machine's own finite control, not provided as advice. Entry,
+exit, and clearing scratch are charged. The whole run is exact and
+uniform; constants cannot depend on the stream or on $n$.
+\end{definition}
+We use $\QP=\bigcup_{d\geq1}\mathrm{DTIME}
+(2^{(\log_2(m+2))^d})$ up to fixed polynomial simulation overhead.
+
+\section{The compact selector}
+For the empty prefix take all valid codes, and otherwise use a
+descriptor $(C,i,b)$ at a mismatch. Here $C$ is the preceding
+predictor, $i$ the first unmatched address, and $b$ the actual
+bit at $i$. The new version space is
+\[
+ V(C,i,b)=\{D:\ D\text{ valid},\ D(i)=b,     \forall x<i\ D(x)=C(x)\}.
+\]
+The preceding candidate matches the entire consumed prefix before
+$i$, not merely the bits since the preceding update. Induction
+will maintain that invariant. The descriptor has $O(n)$ physical
+bits. Membership in $V$ is in coNP on compact inputs (including
+the arity); a failure of the universal equality has an $n$-bit
+witness and evaluating a program on one address takes polynomial
+time in $n$.
+
+Order the valid codes by lexicographic order of their full output
+strings, breaking ties by code. Comparing two codes is in
+$\Pclass^{\NP}$: use existential difference queries and binary
+search on initial address intervals to find the first difference,
+if one exists. These queries do not expand the truth tables.
+
+\begin{lemma}[Semantic-rank decrease, U1874]
+\label{lem:median}
+For a nonempty version space $V$, let $M=|V|$, and let
+$l(D),r(D)$ count the codes strictly before and after $D$ in the
+above order. Suppose all three counts are estimated within
+multiplicative factor $a=11/10$, with exact zero, by fixed
+deterministic procedures. Select any $D\in V$ satisfying
+$3\widehat l\leq2\widehat M$ and $3\widehat r\leq2\widehat M$.
+Such a code exists and, at its first subsequent mismatch, the new
+space has cardinality at most $121M/150 < 5M/6$.
+\end{lemma}
+\begin{proof}
+An exact median has both sides at most $M/2$; estimated side
+ratios are at most $a^2/2=121/200<2/3$. Conversely any admitted
+code has both true side ratios at most $2a^2/3=121/150$.
+At the first mismatch every viable successor agrees with $D$ at
+all earlier addresses and takes the opposite bit at that address.
+All successors are therefore on one strict semantic side, even
+when duplicate output strings occur among distinct codes. This
+also holds for a stream that ultimately has no valid program.
+\end{proof}
+
+The three counts are counts of polynomial-length code witnesses
+for a fixed polynomial-time predicate with an NP oracle. By
+relativized Stockmeyer approximate counting \cite{stockmeyer},
+there are fixed deterministic constant-factor approximation
+procedures with a fixed-level PH oracle. Empty sets can be
+detected exactly separately. To obtain a legal admitted code,
+decide whether one exists extending each proposed code prefix,
+using at most $L+1$ prefix-extension tests in a fixed finite level
+of PH. All arithmetic and encodings have polynomial bit length
+in $n$. This is not an exact counting algorithm. The selector
+returns NO for empty $V$, and otherwise returns one admitted
+code. It is a single fixed PH-based function computation on
+$O(n)$-bit descriptors (or a fixed collection of decision
+predicates on polynomial-in-$n$ padded inputs).
+
+Initialize via the empty descriptor. Scan using the current code,
+and upon each first mismatch pause and invoke the selector on
+the new descriptor. If $V$ becomes empty, reject, consuming any
+remaining input in an absorbing state. Otherwise continue with
+the new code from the next unread address. At the end the current
+code matches all input bits, so accept. Exactness follows by
+induction on updates; the mismatch bit is not reread. By
+Lemma~\ref{lem:median}, since $(5/6)^4<1/2$ and the initial
+space has at most $2^L$ codes, there are at most $4(L+1)+2$
+selector invocations including initialization and a possible
+final empty-space test. Call this $O(n)$ number the synthesis
+episodes. No bounds on the unknown actual answer sequence are
+assumed.
+
+\section{Compiling the fast scan into constant words}
+Let $B$ be the largest power of two at most $s$. For large $n$,
+$B=\Theta(n/\log n)$, $B\leq w$, and $pB=O(n)$.
+Evaluate a candidate on a block of $B$ consecutive addresses
+aligned to multiples of $B$. Each of the $p$ live register values
+is represented by its $B$-bit vector of lane values, packed
+contiguously into $O(1)$ words. A field may straddle one word
+boundary. At most two indexed word accesses, bounded shifts and
+masks suffice to extract or update it; a fixed finite case split
+handles shift counts zero and the word boundary. The padded
+instruction code also occupies $O(1)$ words and can be decoded
+instruction by instruction using bounded field extraction.
+
+For the low $\log_2 B$ input positions the periodic masks are
+independent of the block and occupy $B\log_2 B=O(n)$ bits
+in packed form. Construct them once in the initial synthesis
+interval. Higher input positions are constant across an aligned
+block and can be generated on demand from the base address in
+$O(1)$ operations, as can the immutable constant masks.
+Apply each Boolean operation lane-wise using a constant number
+of bitwise operations. Both operands are read before a
+destination is overwritten. Initial zero registers can be
+reset in $O(1)$ word operations. No array of all input masks,
+all old gate results or all previously read bits is necessary.
+The output vector is extracted from the named source. Thus one
+block evaluation costs $O(s+1)$ word operations and $O(n)$
+writable bits, including all register vectors, masks, code,
+counters and temporary values.
+
+Compare each arriving bit with its predicted lane. If a
+mismatch occurs, recompute the aligned block with the new code
+after the synthesis interval; the old actual bits are never
+reread. There are at most $N/B+O(n)$ block evaluations and
+at most $N$ reads, so fast time is
+\[
+ O\bigl(N+(N/B+O(n))(s+1)\bigr)=O(N).
+\]
+Initialization of arithmetic parameters and low masks, candidate
+construction and transfer, and scratch cleanup are charged to
+the synthesis intervals. All remaining work has the constant-word
+bound. The cursor and an end sentinel fit because $w\ge n+2$.
+
+\section{Conditional bounds and separation consequences}
+\begin{lemma}[Quasipolynomial bootstrap, U2028--30]
+\label{lem:qp}
+If $\NP\subseteq\QP$, then every fixed PH language is in $\QP$.
+\end{lemma}
+\begin{proof}
+Induct on the fixed number of quantifier blocks. For an outer
+existential, the remaining suffix predicate on $(x,z)$, where
+$z$ has polynomial length in $m=|x|$, has a fixed ordinary
+deterministic QP clock by induction. Construct the ordinary
+Cook--Levin encoding of its accepting computation with $z$ free.
+Both construction time and length are quasipolynomial in $m$,
+since the encoding is polynomial in the actual suffix clock
+and input length. Apply the actual fixed QP SAT algorithm.
+Finite compositions of quasipolynomial bounds are
+quasipolynomial: $2^{((\log m)^e)^d}=2^{(\log m)^{ed}}$,
+with constants absorbed by increasing fixed exponents.
+Universal blocks follow by complement. This is the same time
+bootstrap as U2028--30 \cite{u2028}; it does not give $\PH=\Pclass$
+or exact counting.
+\end{proof}
+
+\begin{theorem}[Rare-burst magnification]
+\label{thm:main}
+Define
+\[
+ Q_0(n)=2^{\lceil\log_2(n+2)\rceil^2},
+ \qquad Q_1(n)=2^{\lceil\sqrt n\rceil}.
+\]
+Then
+\[
+ \Pclass=\NP\ \Longrightarrow\ \RB\in\mathcal B(Q_0),
+ \qquad
+ \NP\subseteq\QP\ \Longrightarrow\ \RB\in\mathcal B(Q_1).
+\]
+Consequently $\RB\notin\mathcal B(Q_0)$ would imply
+$\Pclass\ne\NP$, and $\RB\notin\mathcal B(Q_1)$ would imply
+$\NP\not\subseteq\QP$, hence $\Pclass\ne\NP$.
+\end{theorem}
+\begin{proof}
+Under $\Pclass=\NP$, all fixed PH decision predicates used by
+the selector have one fixed ordinary polynomial-time algorithm;
+under $\NP\subseteq\QP$, Lemma~\ref{lem:qp} supplies a fixed
+quasipolynomial-time algorithm for each. Choose these machines
+before varying $n$. Each selector call then costs polynomial
+time in $n$, or $2^{(\log(n+2))^{O(1)}}$ time, respectively,
+including the polynomially many bit-fixing decisions. A
+deterministic bit-machine realization can be simulated on this
+word RAM with polynomial overhead in its actual clock, storing
+its tape cells at sequential addresses and charging all allocated
+words and metadata; cleanup costs at most polynomial in the
+same clock. Since the selector time is subexponential in $n$,
+these addresses fit for all sufficiently large $n$. Time bounds
+also bound allocated space up to the word-size factor. The
+$O(n)$ calls and fixed setup costs leave aggregate time and
+peak bits polynomial in $n$ in the first case and QP in $n$ in
+the second. Every fixed polynomial is eventually below $Q_0$,
+and every fixed quasipolynomial is eventually below $Q_1$.
+All calls occur while the cursor is stopped. The number of
+episodes is eventually at most $n^2$. The previous section
+gives the required fast phase. No unknown time exponent appears
+in either displayed budget.
+\end{proof}
+
+For cumulative memory
+$\mathrm{CM}=\sum_t (1+S_t)$ in writable bit-rounds,
+either profile implies
+\[
+ \mathrm{CM}\leq O(Nn)+Q_i(n)(1+Q_i(n))=O(Nn),
+\]
+since both $Q_i^2=o(N)$. In particular it is enough to exclude
+a machine that has only constant-word memory between rare
+synthesis episodes, not every machine with cumulative memory
+$O(Nn)$. The old resource exclusion implies the new exclusion;
+the reverse implication on this specific language is not known.
+The new upper bound under the weaker assumption also strengthens
+the consequence of the old CM exclusion. Excluding one chosen
+selector implementation or one chosen constant in the fast
+workspace bound does not suffice.
+
+\section{An independent obstruction to fast SAT reductions}
+\begin{proposition}
+$\RB$ is a sparse language in NP.
+\end{proposition}
+\begin{proof}
+At length $N+n+1$ the number of YES tables is at most
+$2^{L(n)}=N^{O(1)}$; all other lengths have no instances.
+Summing over lengths up to $M$ gives a polynomial in $M$.
+An NP verifier guesses one valid code and evaluates it on all
+$N$ addresses, comparing with the explicit table in polynomial
+time in its physical length.
+\end{proof}
+
+\begin{corollary}[Matched direct reduction exclusion]
+No uniform deterministic exact many-one reduction from SAT
+on $M$-bit inputs to well-formed $\RB$ streams can emit the
+header and bits in one pass in time $M^{3/2+o(1)}$ and space
+$M^{o(1)}$ in the ordinary FLMV-compatible random-access model.
+All generation, output volume, and routing are counted.
+\end{corollary}
+\begin{proof}
+Existence of such a reduction implies a polynomial-time many-one
+reduction as a language map, hence $\Pclass=\NP$ by Mahaney's
+sparse-set theorem \cite{mahaney}. Theorem~\ref{thm:main}
+then gives an exact linear-time scanner with actual peak
+$\operatorname{poly}(n)$ bits for the generated stream (the
+proof gives this stronger peak than the explicit budget).
+Since $n=O(\log M)$, pause the emitter during synthesis and
+simulate its stream with the scanner. No full table is stored.
+The composed time is $M^{3/2+o(1)}$, space $M^{o(1)}$,
+including both states; bounded word operations and sparse
+allocated records can be simulated with polylogarithmic
+overhead using indexed bit memory and a balanced address
+dictionary. The FLMV time--space lower bound
+\cite{flmv}, at any fixed exponent strictly between $3/2$ and
+the golden ratio, excludes this ordinary SAT machine.
+\end{proof}
+
+The same reasoning applies to a polynomial-time bounded
+truth-table reduction by Ogiwara and Watanabe, or a
+$O(\log M)$-query nonadaptive truth-table reduction by
+Homer and Longpr\'e \cite{homer}, provided the same aggregate
+generation, combination, total emitted volume and small-space
+serialization contract holds. In the latter case the sparse
+reduction implies $\NP\subseteq\QP$ and the proof of
+Theorem~\ref{thm:main} supplies actual QP in $n$ peak, which is
+$M^{o(1)}$ for $n=O(\log M)$. Response storage and any
+regeneration must be paid. This sparse-set route is an
+independent check, not a stronger general no-go than U2028--30
+for complete polylogarithmic-cap streams, U2035 for
+iterated-log bounds, or U2047 for matched fixed-level QBF
+fractional recursion \cite{u2028,u2035,u2047}. None of those
+exclusions establishes the desired ordinary burst lower bound.
+
+\section{What remains and the barrier checks}
+The remaining target is the ordinary uniform assertion
+$\RB\notin\mathcal B(Q_0)$ (or the stronger $Q_1$ version).
+It is essential not to infer it from a required amount of
+information in the prefix. At each depth the number of viable
+distinct prefixes is at most the number of codes, $2^{O(n)}$.
+As in the earlier pnp residual-width theorem TMR-2/024 \cite{tmr24}, all dead prefixes share one state and every live prefix belongs to the set of prefixes of accepted strings. A depth-and-prefix state index therefore uses $O(n)$ bits
+nonuniformly; an arbitrary precomputed transition table would
+be polynomial in $N$ but is forbidden advice. Uniformly,
+unlimited time also suffices with $O(n)$ bits: enumerate
+candidate codes and compare them to the compact predecessor
+descriptor address by address. One can even select an exact
+semantic median by nested code enumeration with counters of
+$L+1$ bits, using the same packed code and register workspace.
+The cost of those exhaustive searches is at most $2^{O(n)}$,
+not the required subexponential synthesis budget. A lower
+bound based solely on the number of states, candidates or
+mismatch rounds does not isolate this time obstacle.
+
+A concrete algebra-free idea is to use variable-permutation
+canonicity of bounded-register programs. The public synthesis
+libraries ABC and mockturtle implement NPN canonization
+\cite{abc,mockturtle}. However the exact observed lexicographic
+prefix is generally not permutation-invariant. For $n=2$,
+swapping the variables sends the set of observed addresses
+$\{00,01\}$ to $\{00,10\}$, which need not carry the same
+observations. Full-table equivalence up to variable permutation
+does not decide compact prefix viability or its rank counts.
+Neither a practical canonicalizer nor a full-table orbit
+bound establishes a uniform synthesis lower bound.
+
+The compact selector and the balanced prediction argument
+use fixed PH predicates and can be simulated with a
+PSPACE-complete decision oracle: all compact computations fit
+in polynomial space, and the bit outputs of the selector can
+be obtained via polynomially many short oracle queries.
+In that oracle world $\Pclass^A=\NP^A$, so a proposed
+lower-bound technique that also forbids such oracle-aided
+ordinary-code scanning cannot work. There is no assertion
+that bit-parallel evaluation applies to arbitrary oracle
+gates; packing uses the actual finite Boolean instruction
+basis. In an algebrized world the low-degree extension of a
+PSPACE-complete oracle over polynomially encoded finite
+fields can itself be evaluated in polynomial space by
+enumerating Boolean corners. Consequently generic prefix
+contraction and information arguments do not establish the
+necessary exclusion against the asymmetric oracle models of
+Aaronson and Wigderson \cite{aw}. These are barrier checks,
+not proofs of barrier evasion.
+
+A genuinely separating next lemma must use the ordinary
+code and ordinary uniform computation to force, for every
+exact machine obeying the fast contract, too many pauses or
+too much aggregate synthesis time or space on some
+arbitrarily large input. It must not assume that the machine
+uses our predictor, nor count an oracle-call delay as an
+ordinary lower bound. Both this lemma and a demonstration
+that its proof is nonrelativizing and nonalgebrizing are
+open. The theorem narrows a sufficient target; it does not
+prove the lower bound. The accompanying finite control script checks 14,706 rank transitions on all nonempty families of three-bit tables and 155,400 packed register lane comparisons, with no failures. These tests are implementation controls only.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
