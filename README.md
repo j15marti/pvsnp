@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Arbitrary-order reconstruction without a distance gap · Conditional P vs NP theorem · December 21, 2026
+
+[Read the proof (PDF)](latex/arbitrary_order_2026-12-21/Arbitrary_Order.pdf) · [LaTeX](latex/arbitrary_order_2026-12-21/Arbitrary_Order.tex) · [Finite checks](latex/arbitrary_order_2026-12-21/check.py) · [Cost ledger](latex/arbitrary_order_2026-12-21/Ledger.csv)
+
+Under **P = NP**, a deterministic one-pass algorithm reconstructs a promised small circuit from arbitrarily ordered addressed bits, even with XOR updates. A common family of parity tests halves the remaining error on each generated sweep. For polynomial circuit size in the address length, total time is near-linear and workspace is polylogarithmic. This removes the distance gap in the [three masked streams](latex/three_masked_streams_2026-12-21/Triangle.pdf) result. On unrestricted tables the decision variants use two deterministic passes or one randomized pass. **The proposed streaming lower bounds are open. The upper bound relativizes and P vs NP remains unresolved.**
+
 ## Conditional separation via single-clause Horn punctures · December 21, 2026
 
 [Five-page proof (PDF)](latex/punctured_horn_2026-12-21/Punctured_Horn.pdf) · [LaTeX](latex/punctured_horn_2026-12-21/Punctured_Horn.tex) · [Finite checks](latex/punctured_horn_2026-12-21/check.py) · [Results](latex/punctured_horn_2026-12-21/check_results.txt) · [Cost ledger](latex/punctured_horn_2026-12-21/ledger.csv)

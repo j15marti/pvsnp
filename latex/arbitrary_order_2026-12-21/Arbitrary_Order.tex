@@ -1,0 +1,138 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,geometry,hyperref,fancyhdr,booktabs}
+\geometry{left=.9in,right=.9in,top=.93in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=30pt}
+\definecolor{navy}{HTML}{17334B}
+\definecolor{accent}{HTML}{096B67}
+\definecolor{ice}{HTML}{EFF7F5}
+\definecolor{muted}{HTML}{475F72}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={Arbitrary-order reconstruction}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{muted}P versus NP\quad /\quad Research note}
+\fancyfoot[L]{\small\sffamily\color{muted}21 December 2026\qquad Arbitrary-order reconstruction}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\raggedbottom\emergencystretch=2em\linespread{1.06}
+\newcommand{\topic}[2]{{\sffamily\bfseries\color{accent}#1\par}\vspace{1pt}{\color{navy}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{navy}#1}\par\nobreak}
+\newcommand{\boxit}[1]{\par\vspace{4pt}\begingroup\setlength\fboxsep{11pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}\endgroup\par\vspace{2pt}}
+\newcommand{\SAT}{\mathsf{SAT}}\newcommand{\UNSAT}{\mathsf{UNSAT}}
+
+\newcommand{\pp}{\mathsf{P}}\newcommand{\np}{\mathsf{NP}}\newcommand{\co}{\mathsf{coNP}}\newcommand{\ph}{\mathsf{PH}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\pl}{\operatorname{polylog}}
+\newcommand{\ok}{\hfill$\square$}
+\newcommand{\plink}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\F}{\FF_2}
+\newcommand{\TV}{\operatorname{TV}}
+\begin{document}
+\topic{01\quad /\quad CONDITIONAL THEOREM}{Exact reconstruction in arbitrary order}
+{\large A deterministic linear sketch for promised circuit tables under $\pp=\np$}
+
+\boxit{\textbf{Result.} Under $\pp=\np$, one pass over arbitrarily ordered, addressed bits suffices to recover a hidden circuit of the promised size, allowing near-linear total time including postprocessing. No Hamming-distance gap is needed. The contrapositive gives conditional separations. Their lower-bound hypotheses remain open.}
+
+\hd{Model}
+Write $N=2^n$, $n\ge1$. Let $s\ge1$ be given in unary. A fixed deterministic $\poly(n+s)$ evaluator maps a valid $s$-bit description and an $n$-bit address to one bit. Validity is polynomial-time decidable. Polynomial-size public parameters may be included. Let $\mathcal C$ be the resulting class, with at most $2^s$ functions. An ordinary padded Boolean circuit encoding is the main example. Duplicate descriptions cause no problem.
+
+A stream of $L$ records $(x,z)$ adds $z$ modulo two to the bit at $x$. All bits start at zero. The promised final table $f$ belongs to $\mathcal C$. A single permutation of the truth table is a special case. The output is any valid description of $f$. Neither its original description nor its order is supplied.
+
+\textbf{Theorem 1.} Under $\pp=\np$, deterministic preprocessing, per-record time and workspace are $\poly(n+s)$. Total time is $(L+N)\poly(n+s)$, including postprocessing. The algorithm retains $O((n+1)(s+1))$ parity bits plus polynomially many bits for their specification and computation. The parity map is fixed before the first update.
+
+\hd{The key distinction}
+The decoder may scan all addresses of a circuit it has constructed. It never rereads the input. It need not answer an unrestricted parity question in polynomial time. Instead it tests a candidate on buckets where the candidate differs from the current circuit at most once. A single well-chosen bucket will expose every candidate that fails to improve sufficiently.
+\newpage
+\topic{02\quad /\quad FINITE LEMMA}{Comparing two distances using short tests}
+For any nonempty $T\subseteq\{0,1\}^m$ with a short polynomial-time membership test, let $K(T)$ be the largest $k\in\{0,\ldots,m\}$ for which a binary $k\times m$ matrix $H$ and $m+1$ shifts $z_i\in\FF_2^k$ satisfy
+\[
+       \forall y\in\FF_2^k\quad\exists i,\ w\in T:\quad Hw+z_i=y.
+\]
+We use the finite bound
+\[
+ \log_2|T|-1\le K(T)\le \log_2|T|+\log_2(m+1).
+\]
+The upper bound counts shift-image pairs. For the lower bound take $k=\lfloor\log_2|T|\rfloor$. For a random matrix, the expected number of ordered collisions including the diagonal is at most $2|T|^2/2^k$. Distinct points collide with probability $2^{-k}$. Thus some matrix has image size at least $2^{k-1}$ on $T$ by Cauchy--Schwarz. With $m+1$ independent uniform shifts the expected number of missed points is at most $2^{k-m-1}<1$. Some shifts therefore cover the codomain.
+
+For nonempty $S\subseteq\{0,1\}^n$ take $r=64(n+1)^3$, $m=nr$, and $J(S)=K(S^r)$. Membership in $S^r$ is checked coordinatewise. For two nonempty sets $D,E$,
+\[
+ \left|\frac{J(D)-J(E)}{r}-\log_2\frac{|D|}{|E|}\right|
+ \le \frac{1+\log_2(m+1)}{r}\le \frac14 .
+\]
+The last bound follows from $2(m+1)\le 2^8(n+1)^4$. Hence the test $J(D)\ge J(E)-2r$ includes all pairs with $|D|\ge |E|/2$ and includes only pairs with $|D|\ge |E|/8$.
+
+For differences of two given circuits, emptiness is a coNP test. Each score threshold can be tested by guessing the matrix and shifts, challenging $y$, then exhibiting $i,w$. Under $\pp=\np$ these bounded-quantifier tests are deterministic polynomial time. One may test every $k$. There is no list of exponentially many set members.
+\newpage
+\topic{03\quad /\quad ISOLATION}{One common family for every correction round}
+For a triple $f,g,h\in\mathcal C$, put
+\[
+ D=\{x:f(x)\ne h(x)\},\quad E=\{x:f(x)\ne g(x)\},\quad U=D\cup E .
+\]
+Require a bucket $Q$ with $Q\cap U=\{x\}$ for some $x\in D$ whenever $D\ne\varnothing$ and either $E=\varnothing$ or $J(D)\ge J(E)-2r$. Call such triples eligible. By page 2, $|U|\le9|D|$ on eligible triples. In particular this covers the case where $g$ is already correct and $h$ is wrong.
+
+\hd{Existence}
+At each scale $k=1,\ldots,n+1$ take $256(s+1)$ independent buckets $Q=\{x:Hx+z=0\}$ with independent uniform binary matrix and shift of output length $k$. Distinct addresses have independent membership indicators, each of mean $p=2^{-k}$. This is the affine isolation argument [2].
+
+For $u=|U|$ choose $k=\lceil\log_2(2u)\rceil$. Then $1/(4u)<p\le1/(2u)$. For any fixed $x\in D$, the chance it is selected alone in $U$ is at least $p-(u-1)p^2\ge p/2$. Summing the disjoint events over $D$ gives success probability at least $1/72$. Failure on any eligible triple has probability at most
+\[
+              2^{3s}\exp(-256(s+1)/72)<1.
+\]
+So a single family works simultaneously, even for adaptively chosen later hypotheses.
+
+\hd{Uniform construction}
+Under the collapse, eligibility is a polynomial-time predicate on descriptions. For a proposed family universally quantify the three descriptions, existentially select a bucket and point in $D$, and universally check absence of any other point of $U$ there. Ignore invalid or ineligible triples. This is a fixed-level PH check. Prefix extension for a family adds one existential block. Polynomially many such tests produce a family deterministically. Matrix storage is $O((s+1)(n+1)^3)$ bits. Every use of the collapse has polynomial length in $n+s$.
+\newpage
+\topic{04\quad /\quad DECODER}{Halve the current error without knowing it}
+Retain $\sigma_Q(f)=\bigoplus_{x\in Q}f(x)$ for every constructed bucket. Each update toggles exactly the appropriate parity bits. Linearity permits arbitrary order, cancellation and repeated addresses.
+
+Start with any valid description $g$, found by prefix search under the collapse. If no valid description exists the promise is empty. In each round compute $\sigma_Q(g)$ for all buckets by one sweep over generated addresses. Set $b_Q=\sigma_Q(f)\oplus\sigma_Q(g)$.
+
+\boxit{\textbf{Selection rule.} Find a valid $h$ such that on each bucket where $h$ and $g$ differ at most once, their disagreement parity equals $b_Q$. A bucket with two or more disagreements imposes no condition.}
+
+For each bucket, one NP query tests existence of a disagreement and another tests existence of two distinct disagreements. Therefore under the collapse we can check the rule deterministically in polynomial time. Prefix search for $h$ uses another NP search on this deterministic check. The target $h=f$ always passes. No predicate here tries to verify a dense parity on an unknown candidate.
+
+\hd{Proof of contraction}
+If a passing $h$ has $D\ne\varnothing$ and $|D|\ge |E|/2$, the triple is eligible, including when $E$ is empty. In its isolating bucket $Q$, all three functions agree except at a single point where $f$ and $h$ differ. Thus $h$ and $g$ differ at most once there. But
+\[
+ \sigma_Q(h)\oplus\sigma_Q(g)\ne
+ \sigma_Q(f)\oplus\sigma_Q(g)=b_Q.
+\]
+This contradicts the selection rule. Thus $h=f$ or $d(f,h)<d(f,g)/2$ in Hamming distance. Once correct, the decoder stays correct.
+
+Replace $g$ by $h$ for $n+1$ rounds. The initial distance is at most $2^n$, so the final distance is zero. Each round reuses the same input sketch, computes a new generated sweep and selects a fresh description of length $s$. This proves Theorem 1, including the cost of the generated sweeps. On nonpromised inputs return failure if a required search has no completion. Cap all loops as above.\ok
+\newpage
+\topic{05\quad /\quad CONSEQUENCES}{Three precise conditional separation targets}
+Fix ordinary circuits of at most $n^2$ gates in a bounded-fan-in Boolean basis. Use a polynomial-length padded encoding with a validity check for that gate limit. In the following problems each input stream lists every address once, with its bit, in arbitrary order. Costs include initialization, postprocessing and output. Use uniform multitape machines and $N=2^n$.
+
+\textbf{A. Promised search.} If every deterministic one-pass reconstruction algorithm fails to achieve simultaneous $O(N^{1.01})$ time and $O(N^{0.01})$ space on tables in this class, then $\pp\ne\np$. This follows directly from Theorem 1 since every fixed polynomial in $n$ is $N^{o(1)}$.
+
+\textbf{B. Exact decision with two passes.} The same implication holds for a deterministic two-pass lower bound for deciding whether a completely arbitrary table belongs to the class. Run the decoder on pass one. On pass two verify its valid output bit by bit. Reject on failure or a mismatch. There is no small-circuit promise in this decision problem.
+
+\textbf{C. One-pass randomized decision.} The same implication holds for a lower bound against randomized one-pass decision with perfect completeness and false acceptance at most $1/3$ on each fixed no input. Choose a prime $p$ between $8n$ and $16n$ by trial division using Bertrand's postulate. Draw $n$ independent uniform coordinates from a power-of-two subset of $\FF_p$ of size at least $4n$. During the pass accumulate
+\[
+                 \sum_x f(x)\prod_{i:x_i=1}z_i \pmod p .
+\]
+The deterministic decoder never sees $z$. Evaluate its candidate with another generated sweep and compare. A distinct candidate gives a nonzero difference polynomial of total degree at most $n$, hence equality probability at most $1/4$ [3]. No adversary may see the private coins when choosing the fixed input.
+
+\boxit{All three lower bounds are open here. These implications address variants of the arbitrary-order question in McKay, Murray and Williams [1]. They do not give exact deterministic one-pass decision on all tables or a short worst-case finalization time.}
+\newpage
+\topic{06\quad /\quad APPLICATION AND AUDIT}{Removing the gap in the masked streams}
+In the project's three-stream setting [4], $z_i(x)=E_i(w_*,x)\oplus m(x)$, where the same arbitrary mask occurs in all streams. The public evaluator has polynomial size and $w_*$ has polynomial length in $n$. Each triple of underlying bits has weight at most one. The distance-gap assumption on different seeds can be dropped.
+
+Use as the target table the three pair differences $z_i\oplus z_j$, coded on a two-bit edge address followed by $x$, with the unused fourth edge zero. Each incoming bit updates two incident entries. The mask cancels. The class is indexed directly by seeds $w$, with the evaluator computing both endpoint bits. Theorem 1 returns a seed reproducing all differences simultaneously. The identity $E_i=(z_i\oplus z_j)\land(z_i\oplus z_k)$ recovers the underlying triple. Complementing the incoming differences gives the three failure indicators. Original seed uniqueness is unnecessary. There is no sorting of the streams or bound on the complexity of the mask.
+
+\hd{Why deterministic one-pass verification remains different}
+For any fixed binary linear sketch of rank $r$ on $N$ bits, at least $2^{N-r}$ tables share the zero sketch. A class containing zero with at most $2^s$ tables cannot be recognized solely from it if $r<N-s$. A no instance then collides with zero. This proves a limit for fixed linear summaries, even with arbitrary postprocessing. It says nothing comparable about all nonlinear streaming states.
+
+\hd{Barrier audit}
+The construction relativizes when the evaluator, learner and output circuits share the oracle and $\pp^A=\np^A$. It supplies no demonstrated nonalgebrizing separation [5]. The missing lower bound must address general efficient algorithms. The finite tests check the contraction rule and isolation calculations, not the collapse assumption.
+
+{\footnotesize [1] McKay, Murray and Williams, \plink{https://people.csail.mit.edu/rrw/MCSP-MKTP-stoc19.pdf}{Weak Lower Bounds on Resource-Bounded Compression Imply Strong Separations of Complexity Classes}, STOC 2019, Section 5.1.\\
+{}[2] \plink{https://cs-people.bu.edu/mbun/courses/535_F23/lectures/lec18.pdf}{Valiant--Vazirani isolation lecture}, Lemma 4.\\
+{}[3] \plink{https://www.fsl.cs.stonybrook.edu/~csasmith/resources/schwartz-zippel-lemma.pdf}{Schwartz--Zippel lemma}.\\
+{}[4] Project notes \emph{Online Prediction and Hidden Circuits} and \emph{Recovering Odd-Cycle Failures from Three Masked Streams}, 21 December 2026.\\
+{}[5] Aaronson and Wigderson, \plink{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}. No priority claim is made.}
+\end{document}

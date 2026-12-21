@@ -1,0 +1,15 @@
+ID,Operation,Charge or result,Status,Provenance
+AO01,Version score comparison,polynomial in address and description lengths,conditional,Online Prediction page 2 and present page 2
+AO02,Isolate a triple,probability at least 1/72 per appropriate trial,proved,Valiant-Vazirani affine isolation and page 3
+AO03,Build common family,O((s+1)(n+1)^3) matrix bits and polynomial construction time under collapse,conditional,page 3
+AO04,Stream updates,L poly(n+s) cumulative time,proved given family,page 4
+AO05,Generated sweeps,(n+1) N poly(n+s) and polynomial workspace,proved given evaluator,page 4
+AO06,Candidate prefix search,polynomial time per round under collapse,conditional,page 4
+AO07,Exact promised output,n+1 contractions and s output bits,conditional,page 4
+AO08,Unpromised decision,second deterministic pass or private randomized fingerprint,conditional,page 5
+AO09,Masked common seed,three lists and two incident updates each with no distance gap,conditional,j15marti/pvsnp Triangle.tex 57c057b1
+AO10,Fixed binary linear decision sketch,rank at least N-s if class contains zero and has at most 2^s members,proved,page 6
+AO11,Streaming lower bound for general algorithms,unproved,open,page 5
+AO12,Oracle barrier,upper bound relativizes,limitation,page 6
+AO13,Repository review,witness replacement and rectangular relations,background,j15marti/pnp README 00e36cab
+AO14,Implementation review,proof and equivalence refinement only,background,berkeley-abc/abc cecCore.c 32cbae55 and arminbiere/cadical sweep.cpp 53f1934c
