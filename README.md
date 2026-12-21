@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from permissive local-window invariants · December 21, 2026
+
+[LaTeX proof](latex/conditional_local_window_invariants.tex)
+
+**Conditional only. P versus NP remains open.** The manuscript proves that `H_LW` implies P ≠ NP. The open hypothesis asks for infinitely frequent subexponential descriptions of inductive local-window predicates for every eventually rejecting padded program on one fixed universal machine. Unlike exact history reconstruction, the predicates may overapproximate reachable windows and need only certify the final rejecting bit. Under P = NP, a fixed diagonal program instead requires exponential certificate descriptions at every sufficiently large length. The bounded authentication, ordinary circuit descriptions and unknown solver exponent are charged; no nonrelativizing or nonalgebrizing closure is claimed.
+
 ## Weak prediction of a universal history · Conditional theorem · December 21, 2026
 
 [Four-page paper (PDF)](latex/conditional_history_list.pdf) · [LaTeX source](latex/conditional_history_list.tex) · [Earlier history argument](latex/conditional_history.pdf)
