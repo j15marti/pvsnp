@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation on one fixed proof-gated source · December 21, 2026
+
+[LaTeX proof](latex/conditional_proof_carrying_fixed_source.tex)
+
+**Conditional only; P versus NP remains open.** One fully specified program searches for local-window rejection invariants accompanied by explicit resolution refutations of their reconstructed violation miters. It is unconditionally rejecting on all its padded self-inputs, and no fixed subexponential-time producer can find accepted certificates there at infinitely many lengths. If P = NP, its minimum total certificate descriptions are exponentially large at all sufficiently large lengths. The open one-source hypothesis H_PC asserts infinitely frequent subexponential size, including invariant, provenance, and refutation. The proof does not claim a nonrelativizing or nonalgebrizing closure.
+
 ## Arbitrary-order reconstruction without a distance gap · Conditional P vs NP theorem · December 21, 2026
 
 [Read the proof (PDF)](latex/arbitrary_order_2026-12-21/Arbitrary_Order.pdf) · [LaTeX](latex/arbitrary_order_2026-12-21/Arbitrary_Order.tex) · [Finite checks](latex/arbitrary_order_2026-12-21/check.py) · [Cost ledger](latex/arbitrary_order_2026-12-21/Ledger.csv)
