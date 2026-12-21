@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Global counting of surviving tables
+
+[LaTeX proof](latex/global_survivors.tex) · [Earlier pooled criterion](latex/pooled_exclusions.tex)
+
+**Conditional only. P versus NP remains open.** A canonical table forces every sound prefix-free b-bit exclusion circuit to leave at least 2^(N-b-4) tables. Superpolynomial global information loss from compact indexed proofs would separate P and NP. This premise needs no packing or context order. Coverage and barrier escape remain open.
+
 ## Scattered negative literals in HALF-CLIQUE · December 21, 2026
 
 [Paper (PDF)](latex/scattered.pdf) · [LaTeX source](latex/scattered.tex) · [Finite checks](latex/projection_check.py)
