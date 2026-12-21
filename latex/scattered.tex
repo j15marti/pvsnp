@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Scattered negative literals in HALF-CLIQUE\\A conditional separation via shared restrictions}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} The projection and covering inequalities below
+are unconditional given the cited monotone lower bound. The transfer
+hypothesis is open. We make no priority or barrier-bypass claim.
+
+\section{A projection using one edge per input}
+For even $M$, write $F_M$ for existence of an $M/2$-clique in a simple
+graph. Use binary AND/OR gates, constants and signed input literals
+with arbitrary sharing. Internal negations may be pushed down by building
+both polarities of each gate. Count gates and put $s=\max(1,\text{gate count})$.
+Logs are binary. We extend the one-star construction of \cite{star}.
+
+\begin{theorem}
+Let $H$ be any set of edges on $M$ vertices, touching $v$ vertices.
+For every sufficiently large prime $p\le v/2$ with $M\ge P(p)$ for
+a fixed polynomial $P$, one can fix all but $p$ edges of $H$ and all
+edges outside $H$ so that $F_M$ becomes the $p$-variable Harnik--Raz
+function of \cite[Theorem 2.19]{ckr}. Each free variable occurs on
+one edge. Thus any circuit omitting the negative literals of $H$ has
+$\log s=\Omega(\sqrt p/\log p)$.
+\end{theorem}
+\begin{proof}
+In the graph of $H$ discard isolated vertices and choose a maximal
+independent set $I$. Each vertex outside $I$ has a neighbor in $I$
+by maximality. Each vertex in $I$ has a neighbor outside by nonisolation.
+Use the larger side as leaves. Select $p$ leaves and one opposite
+neighbor per leaf as its center. The resulting star forest has
+$r\le p$ distinct centers. Extra edges of $H$ may be fixed freely.
+
+The cited function $f$ accepts a set of field elements if it contains
+the image of $1,\ldots,k$ under a polynomial over $\mathbb F_p$ of
+degree below $c$ with more than $k/2$ distinct image elements, for
+the parameters of \cite{ckr}. Its monotone circuit lower bound is
+$2^{\Omega(\sqrt p/\log p)}$. Guessing coefficients, evaluating and
+checking distinctness and containment takes polynomial time in $p$.
+The integer parameters may be hardwired. Build a polynomial-size CNF
+$G(y,u)$ such that $\exists u\,G(y,u)=f(y)$ by encoding that verifier
+with auxiliary gate variables. Take all clauses of width at most three.
+
+Make a binary choice part for each variable, including every $y_i$.
+For each clause make a part of satisfying local assignments on its
+variables. Join vertices from distinct parts exactly when their partial
+assignments agree where both are defined. No edges within a part.
+Assign selected leaf $i$ to the choice $y_i=1$. Add one singleton
+part for each center, adjacent everywhere outside itself except that
+the selected edge to leaf $i$ is controlled by $x_i$.
+All other edges are fixed constants.
+
+If there are $L$ parts and $N$ vertices, an $L$-clique chooses exactly
+one vertex per part. Its choices are equivalent to $G(y,u)$ and
+$y\le x$. Conversely these data give a clique. Since $f$ is monotone,
+$\exists y\le x\, f(y)=f(x)$. Both $L$ and $N$ are polynomial in $p$.
+For $M/2\ge\max(L,N-L)$ add $M/2-L$ mutually adjacent vertices
+complete to the construction, then $M/2-(N-L)$ isolated vertices.
+This gives exactly $M$ vertices and shifts the threshold as required.
+When the negative literals of $H$ are absent the restricted circuit
+is monotone, proving the bound.
+\end{proof}
+
+\paragraph{Consequence for arbitrary exact circuits.}
+In every polynomial-size exact family, the graph of \emph{missing}
+negative literals touches only $O((\log M)^2(\log\log M)^2)$ vertices.
+Indeed, for a size bound $M^d$ choose a sufficiently large constant
+$D$ depending on $d$ and the lower-bound constant. Put
+$t=D(\log M)^2(\log\log M)^2$. If $v\ge4t$, Bertrand's postulate
+gives a prime between $\lfloor t\rfloor$ and $2\lfloor t\rfloor$,
+so the projection contradicts $s\le M^d$ for large $M$.
+Thus all but $O((\log M)^4(\log\log M)^4)$ edges require their
+negative literals. This is a polarity requirement, not a superpolynomial
+gate count.
+
+\section{Allowing negative literals and overlapping restrictions}
+Fix a projection as above. A trace for a true output keeps both inputs
+at AND and one true input at OR, sharing repeated gates. A mask
+$D\subseteq[p]$ supports a trace when all positive free leaves have
+indices in $D$ and all negative free leaves have indices outside $D$.
+Fixed literals are evaluated first. Let $r_C$ be the minimum number
+of masks covering every positive input by at least one supported true
+trace. A mask equal to the input support always works for that input.
+
+\begin{theorem}
+For any exact circuit $C$, even with unrestricted sharing and negation,
+\[
+ \log(s+1)+\log r_C\ \ge\ \Omega(\sqrt p/\log p).
+\]
+\end{theorem}
+\begin{proof}
+For mask $D$, keep $x_i$ and replace $\neg x_i$ by zero inside $D$.
+Outside $D$ replace $x_i$ by zero and $\neg x_i$ by one. The resulting
+monotone circuit is bounded above by $C(x\cap D)$, since some negative
+literals were decreased. This is $f(x\cap D)\le f(x)$.
+A supported true trace survives. OR over a minimum cover therefore
+computes $f$ exactly with at most $r_C(s+1)$ gates. This charges
+every copy, internal sharing and the final OR. No efficient mask
+discovery is presumed. Apply \cite{ckr}.
+\end{proof}
+
+\paragraph{A limitation of charging traces.}
+Append the conjunction of $x_i\vee\neg x_i$ for every free input.
+This costs at most $2p$ gates and forces the only supporting mask
+on each true input to equal its support. For the cited function one
+minterm has size at most $k$, so at least $2^{p-k}$ masks can be
+forced this way. This padding does not change the function. A claim
+about every implementation cannot ignore such redundant tests.
+
+\section{A conditional separation}
+Take $p$ prime between $\lceil(\log M)^3\rceil$ and twice that value.
+Fix a star of $p$ edges and the first construction for each large even $M$.
+Consider the following open transfer hypothesis. For some absolute
+$d$ and infinitely many such $M$, given minimum unrestricted size $s_M$,
+there exists an exact circuit of size at most $(M+s_M)^d$ with
+$\log r_C=o(\sqrt p/\log p)$ on that sequence. The choice of circuit
+is existential, so redundant tests need not be retained.
+\begin{theorem}
+This transfer implies $\mathrm{NP}\not\subseteq\mathrm{P/poly}$ and
+therefore $\mathrm P\ne\mathrm{NP}$.
+\end{theorem}
+\begin{proof}
+Under the opposite inclusion, $F_M\in\mathrm{NP}$ has polynomial-size
+circuits. Hence the transfer makes both terms in the preceding bound
+$o(\sqrt p/\log p)$, since $(\log M)^{3/2}/\log\log M$ dominates
+$\log M$. This is impossible.
+\end{proof}
+\paragraph{Reverse test.}
+Write $L_p$ for minimum monotone size of the projection. The hypothesis
+is equivalent to $L_p\le(M+s_M)^{O(1)}$ on an infinite subsequence.
+Indeed $L_p\le r_C(s+1)$ and $\log r_C=o(\log L_p)$ by the cited
+lower bound. Absorb this term to get $L_p\le(s+1)^2$ eventually.
+Conversely test membership in the projected subcube by comparing
+only fixed coordinates, at cost $O(M^2)$. On that subcube use a
+minimum monotone circuit, elsewhere the original optimum, with both
+branches guarded by the test and its complement. On the subcube a
+single all-ones mask suffices. Thus the open transfer already entails
+a strong unrestricted size comparison. The cover argument has not
+made this comparison easier to prove.
+
+\paragraph{Controls and barriers.}
+Perfect matching allows a positive star by OR over the possible partners
+of one vertex, ANDing each positive edge with perfect matching on the
+remaining vertices. This uses polynomial size. Also CLIQUE versus
+colorability at adjacent thresholds admits a polynomial separator by
+approximating the Lovasz theta number of the complement within $1/3$
+\cite{tardos}. That promise is inadequate for unrestricted hardness.
+The projection uses ordinary gates. If a PSPACE-complete oracle may
+read all the free bits, a single oracle query can evaluate the projected
+NP predicate via reduction. This illustrates the limitation of extending
+the monotone proof to opaque gates. No nonrelativizing or nonalgebrizing
+transfer has been established \cite{aw}.
+
+\begin{thebibliography}{9}
+\bibitem{star} Project note CL21--CL24, \textit{CLIQUE with one positive star}.
+\bibitem{ckr} B. Cavalar, M. Kumar and B. Rossman, \textit{Monotone Circuit
+Lower Bounds from Robust Sunflowers}, arXiv:2012.03883, Theorem 2.19.
+\bibitem{tardos} E. Tardos, \textit{The gap between monotone and
+non-monotone circuit complexity is exponential}, Combinatorica, 1987.
+\bibitem{aw} S. Aaronson and A. Wigderson, \textit{Algebrization: A new
+barrier in complexity theory}, ACM Trans. Computation Theory, 2009.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Scattered negative literals in HALF-CLIQUE · December 21, 2026
+
+[Paper (PDF)](latex/scattered.pdf) · [LaTeX source](latex/scattered.tex) · [Finite checks](latex/projection_check.py)
+
+**Restricted lower bound and conditional separation. P versus NP remains open.** Missing negative edge literals in polynomial-size exact circuits can touch only polylogarithmically many vertices. A trace-cover inequality permits unrestricted sharing. The open cover transfer is equivalent to a strong circuit-size comparison.
+
 ## One bit after paying for the prediction strategy
 
 [Conditional proof](latex/grid/Grid.pdf) · [LaTeX](latex/grid/Grid.tex)
