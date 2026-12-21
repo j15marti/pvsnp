@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## CL25–CL29 · How many CLIQUE edge variables can avoid negation? · December 21, 2026
+
+[Paper (PDF)](latex/CL25_polarity/CL25.pdf) · [LaTeX](latex/CL25_polarity/CL25.tex) · [Bibliography](latex/CL25_polarity/CL25.bib) · [Checks](latex/CL25_polarity/CL25.py) · [Ledger](latex/CL25_polarity/CL25.csv)
+
+**P versus NP remains open.** For an unbounded family of fixed targets $k$, forbidding negation on any $w$ edge variables costs at least $w^{\Omega(k)}$ gates for sufficiently large $w$ depending on $k$. Star and matching projections cover every placement. The conditional separation uses an **open hypothesis PR**, shown equivalent to unbounded fixed-target unrestricted circuit exponents along this family. CL29 gives a positive frequency of expensive doublings under a uniform polynomial circuit bound.
+
 ## HC53 · Weak parity prediction with a shallow amplifier · December 21, 2026
 
 [Four-page paper](latex/HC53/HC53.pdf) · [LaTeX](latex/HC53/HC53.tex) · [Checks and ledger](latex/HC53/)

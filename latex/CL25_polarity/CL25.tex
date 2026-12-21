@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\cl}{\mathrm{CLIQUE}}
+\title{How many edge variables can avoid negation?\\
+\large Arbitrary placements, sparse patterns and a conditional separation}
+\author{P versus NP research notes \quad CL25--CL29}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an unbounded set of fixed clique targets $k$, requiring any $w$
+edge variables to occur only positively costs at least $w^{\Omega(k)}$
+gates once $w$ is sufficiently large depending on $k$. The designer may
+choose the $w$ variables. A star or matching encodes a sparse colored
+subgraph problem by a projection. We prove a conditional separation
+using a hypothesis about the cost of removing a small number of negative
+input literals from optimal circuits. We also quantify how often the
+earlier star doubling transfer would have to fail under a polynomial
+upper bound. The transfer remains open.
+\end{abstract}
+
+\section{Model and imported lower bound}
+Let $S(m,k)$ be the least number of binary AND and OR gates for
+$\cl_{m,k}$ on simple graphs with constants, both input polarities and
+free fan-out. This basis simulates ordinary Boolean circuits at constant
+factor by maintaining both polarities. For a set $W$ of potential edges,
+let $U_W(m,k)$ denote this minimum when we forbid the negative literal of each variable indexed by
+$W$. Define $U(m,k,w)=\min_{|W|=w}U_W(m,k)$.
+All internal gates are counted once, including gates selecting among
+subcomputations. A forbidden literal is absent from the whole circuit.
+The condition is syntactic. Each function is semantically monotone.
+
+For a fixed simple pattern $G$ without isolated vertices, give each
+vertex a class of $s$ labels. Each pattern edge has its own $s$-by-$s$
+Boolean table of allowed pairs. The function $\mathrm{SUB}(G,s)$ asks
+whether one label per vertex satisfies all tables. Write $h=|E(G)|$.
+We use the unbounded-depth monotone circuit statement in Kush and
+Rossman, Theorem 1.2 \cite{kr}, which states the monotone extension of
+the Li--Razborov--Rossman bound \cite{lrr}:
+\[
+ \mathrm{MC}(\mathrm{SUB}(G,s))\ge s^{\kappa(G)-o(1)}.
+\]
+The limit is for fixed $G$. For the pattern parameter, Theorem 3.8 of Rosenthal
+\cite{ros} gives $\kappa(G)\ge |V(G)|\,\phi(G)/(3\Delta(G))$,
+with edge expansion $\phi$ and maximum degree $\Delta$.
+Take an infinite family of bounded-degree expanders without isolated
+vertices \cite{exp}. Then $\kappa(G)\ge c h$ for an absolute $c>0$.
+Let $\mathcal K$ consist of their targets $k=2h$. All constants in
+exponents below are uniform over this family, while onset thresholds
+may depend on the pattern. No effective joint growth rate is asserted.
+
+\section{A projection for every placement}
+\begin{lemma}[CL25]
+If $W$ contains a star with $hs^2$ edges or a matching of that size,
+and $m\ge hs^2+h$ in the star case, then
+$U_W(m,2h)\ge\mathrm{MC}(\mathrm{SUB}(G,s))$.
+\end{lemma}
+\begin{proof}
+A token is a pattern edge together with its two endpoint labels. There
+are $hs^2$ tokens. Two tokens are compatible if they are from different
+tables and agree at every shared pattern vertex. Labels at different
+pattern vertices need not be distinct. A compatible selection from
+all tables gives a global assignment by pairwise agreement.
+
+\paragraph{Star.}
+Index the chosen leaves by tokens. The incident star edge of each leaf
+is its table bit. Join compatible leaves by constant edges. A clique
+among the leaves has size at most $h$. Add $h-1$ vertices forming a
+clique joined to all leaves and the center. Isolate unused vertices.
+A $2h$-clique must contain the padding, the center and $h$ compatible
+leaves with true bits. The converse is immediate.
+
+\paragraph{Matching.}
+Give each token two endpoints and let its matching edge be its table
+bit. Between compatible tokens insert all four edges. All other
+unassigned edges are zero. A clique uses at most two vertices per
+table, and two from one table must be the endpoints of the same token
+with a true bit. Reaching $2h$ therefore requires a consistent true
+token from every table, which also suffices.
+
+In either case every edge outside the selected variables is fixed,
+including other members of $W$. Even a precomputed arbitrary function
+of those fixed bits is constant. The residual circuit is monotone
+and no new gates are needed.
+\end{proof}
+
+\begin{theorem}[CL26]
+There exists $a>0$ such that for each $k\in\mathcal K$, for all
+$w\ge w_0(k)$ and all $m$ with $w\le\binom m2$,
+\[
+ \boxed{U(m,k,w)\ge w^{ak}.}
+\]
+\end{theorem}
+\begin{proof}
+If $\Delta(W)\ge\sqrt w$, take a star. Otherwise a greedy matching
+has at least $\sqrt w/2$ edges since each selection discards at most
+$2\Delta(W)$ edges. Set $s=\lfloor w^{1/4}/\sqrt{2h}\rfloor$.
+Then $hs^2\le\sqrt w/2$ and $m\ge\sqrt{2w}$ leaves room for the
+padding for sufficiently large $w$. For fixed $h$, eventually
+$s\ge w^{1/5}$ and the imported exponent is at least $ch/2$.
+Apply CL25 with $a=c/20$.
+\end{proof}
+
+\paragraph{Consequence for arbitrary sharing.}
+A circuit of size at most $m^d$ misses the negative polarity on at
+most $\max\{w_0(k),m^{d/(ak)}\}$ variables. For each fixed $d$ and
+$\epsilon>0$, take $k\in\mathcal K$ sufficiently large and then $m$
+sufficiently large. Fewer than $m^\epsilon$ variables can then lack
+negative occurrences. This counts distinct input polarities, not
+independent gate costs. Conjoining tautologies can add these polarities cheaply.
+
+\section{Upper bound and conditional transfer}
+\begin{proposition}[CL27]
+For $w\ge1$ one has
+\[
+ U(m,k,w)+1\le 2^k(w+1)^k(S(m,k)+k^2+2).
+\]
+\end{proposition}
+\begin{proof}
+Take the vertices incident to $W$, at most $2w$ in number.
+For every subset $B$ of these vertices of size at most $k$, fix the
+variables of $W$ to one exactly on edges within $B$, and run a copy
+of an optimal unrestricted circuit on the resulting input. Conjoin
+its answer with all the actual $W$-bits within $B$. Use at most $\binom{k}{2}$ gates for the conjunction and one OR
+gate per copy for the final disjunction. There are at most $(2w+1)^k$
+subsets by sorted lists padded with a blank symbol. Every accepting copy is sound by monotonicity. Any actual witness
+survives in the copy indexed by its incident vertices in $W$.
+The constant cases are immediate.
+\end{proof}
+
+\paragraph{Hypothesis PR (polarity removal, open).}
+There exist an unbounded sequence $k\in\mathcal K$ and numbers
+$d_k\ge1$ with $d_k=o(\sqrt k)$ such that for each of these fixed $k$
+there are arbitrarily large $m$ satisfying
+\[
+ U(m,k,\lceil m^{1/\sqrt k}\rceil)
+ \le (m+S(m,k))^{d_k}. \tag{PR}
+\]
+The selected positions and the new circuit may depend on $m,k$.
+Only their final circuit cost is at issue. PR permits a growing exponent.
+It does not presume an efficient unrestricted solver.
+
+\begin{theorem}[CL28, conditional]
+PR implies $\mathrm{NP}\not\subseteq\mathrm P/\mathrm{poly}$ and hence
+$\mathrm P\ne\mathrm{NP}$.
+\end{theorem}
+\begin{proof}
+CL26 gives $m^{a\sqrt k}\le(m+S(m,k))^{d_k}$ at arbitrarily large
+sizes for each selected $k$. Thus $m+S(m,k)\ge m^{a\sqrt k/d_k}$.
+The exponent diverges. Any polynomial circuit family for CLIQUE
+with the target included would, by hardwiring, give one constant
+upper exponent in $m$ for all $k\le m$, a contradiction.
+\end{proof}
+
+\paragraph{Strength audit.}
+If $S(m,k)\le m^D$ uniformly for constant $D$, CL26 and CL27 pin
+the exponent of $U$ at $\Theta(\sqrt k)$ in these iterated limits.
+Thus the elementary construction misses PR by precisely the order of
+growth that matters. A stronger diagnosis uses
+$\sigma_k=\limsup_{m\to\infty}\log_m(m+S(m,k))$.
+On the specified family, PR is equivalent to unbounded $\sigma_k$.
+One direction follows from CL28's inequality. Conversely take a
+subsequence with $\sigma_k\to\infty$ and arbitrarily large $m$ with
+$m+S\ge m^{\sigma_k/2}$. CL27 gives $U\le (m+S)m^{2\sqrt k}$
+eventually for fixed $k$. Take $d_k=1+4\sqrt k/\sigma_k$.
+The limsups are finite by brute force. This equivalence makes explicit
+the hardness already in PR. It is a reformulation of a parameterized
+circuit lower bound, not an independently supported shortcut.
+
+\section{How often doubling must fail}
+Let $R(m,k)$ forbid negating all edges at one vertex, as in CL21.
+For fixed $k\in\mathcal K$, CL26 gives $R(m,k)\ge m^{bk}$ eventually
+with $b=\min(a/2,1)$. Write $m_j=2^jk$, $R_j=R(m_j,k)$ and
+$S_j=S(m_j,k)$.
+\begin{proposition}[CL29]
+Assume $S(m,k)\le m^D$ uniformly, with $D\ge1$. Fix $d\ge1$.
+For each sufficiently large fixed $k\in\mathcal K$, at least a
+$b/12$ fraction of the first $J$ doublings for all sufficiently large
+$J$ satisfy
+\[
+ R_{j+1} > 2^{bk/4}R_j+(m_{j+1}+S_{j+1})^d .
+\]
+\end{proposition}
+\begin{proof}
+For $m\ge 3k$ partition $2m$ vertices into $3k$ groups of size at
+most $\lceil 2m/(3k)\rceil$. Any $k$ groups fit into $m$ vertices.
+Pad their union to $m$ and test it, using the original center if present
+and any center otherwise. OR all tests. Thus
+$R_{j+1}+1\le 2^{3k}(R_j+1)$ eventually.
+On a nonexceptional step (one satisfying the reverse weak inequality)
+the multiplier on $R_j+1$ is at most $2^{bk/4}$ with an additive
+$(2m_{j+1}^D)^d$. If at most $bJ/12$ steps are exceptional,
+iteration bounds $\log_2(R_J+1)$ by
+\[
+ (bk/4+3kb/12+Dd)J+O_{k,d,D}(\log J).
+\]
+The finitely many initial steps are absorbed in the constant.
+This contradicts $\log_2 R_J\ge bkJ$ for $k> 2Dd/b$ and large $J$.
+\end{proof}
+The thresholds here depend on $k$. This result does not assert the
+same frequency in the finite CL21 window where $m$ is polynomial in $k$.
+
+\paragraph{Barrier audit.}
+Give unrestricted circuits a PSPACE-complete oracle and allow restricted
+oracle gates only when their input cones avoid $W$. Charge query wires.
+The ordinary CLIQUE solver then has polynomial size. CL25 still fixes
+all oracle answers to constants. The same holds for an extension oracle
+agreeing on Boolean inputs, with the same cone rule. Thus PR fails in
+these specific lifted models. This asymmetry is essential. Unrestricted
+oracle access to $W$ bypasses the projection. This is no proof of a
+nonrelativizing or nonalgebrizing resolution \cite{aw}.
+
+\paragraph{Provenance.}
+The compatibility construction extends the project's CL21. Local
+agreement parallels the rectangular transition test in the planar
+defect-transport notes. Counting copies in CL27 and CL29 gives upper
+bounds only. A shared DAG can use fewer gates. The checks exercise
+the finite projections and covering arithmetic, not the imported
+asymptotic theorem. No novelty claim is made.
+\bibliographystyle{plain}
+\bibliography{CL25}
+\end{document}

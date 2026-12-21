@@ -1,0 +1,7 @@
+ID,Claim,Dependency,Status
+CL25,Star and matching projections,Token compatibility,Proved
+CL26,Arbitrary placement lower bound,Kush-Rossman Thm 1.2 and Rosenthal Thm 3.8,Proved for fixed patterns
+CL27,Subset enumeration upper bound,Monotonicity of CLIQUE,Proved
+CL28,Separation and exponent equivalence,PR,Conditional separation with open hypothesis
+CL29,Positive fraction of expensive doublings,Uniform polynomial upper bound,Implication proved
+Test,8704 cases,CL25.py,Passed
