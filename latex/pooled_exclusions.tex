@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Conditional separation by pooling individually certified exclusions}
+\author{P versus NP research program}
+\date{December 21, 2026}
+\begin{document}\maketitle
+\noindent\textbf{Status.} The implication below is conditional. Coverage remains open. We remove the degree-refutation requirement from the conditional-context argument and allow a different proof for each excluded word. We make no claim of strict logical weakening or of a barrier bypass.
+
+\section{What a certificate must establish}
+Use the ordinary polynomial-time gate-indexable Boolean families $C_n$ on $n$ inputs of size $2^{O(n)}$ from U3492--U3493 \cite{prior}. Write $h(x)=C_n(x)$. A descriptor consists of disjoint sorted lists of distinct input addresses $A,T$, with $a=|A|$ polynomially bounded and $1\le k=|T|\le n$. Fix one polynomial bit cap $p(n)$ covering the descriptor, words, proof circuits, widths, binary line counts and all auxiliary data. For context $v$ and candidate $y$, accept any of the following evidence for
+\[
+ (h|_A,h|_T)\ne(v,y).
+\]
+\paragraph{Direct evidence.} Give an indexed resolution refutation of the authentic fixed-input gate copies with output units asserting $(v,y)$. A line circuit supplies source indices or earlier parents and pivot, and a literal membership circuit specifies each clause. Universal challenges check authentic axioms, exact resolvents, pivot occurrence, parent order and the final empty clause. A failure has a polynomial-length address. The supplied proof test is in coNP and sound by line induction.
+
+\paragraph{Membership evidence alone.} Give a small Boolean circuit $Q$ with $n$ witness bits and the U3493 membership refutation. Its axioms assert rejection by $Q$ at the genuine context and target for every fixed witness, using one indexed copy per witness. Require additionally
+$\forall z\, Q(v,y,z)=0$.
+The refutation guarantees acceptance for some witness at the genuine pair, so the proposed pair is impossible. No limit on the degree of $Q$ is required. Each authenticated copy is locally indexed as in \cite{prior}. Also admit the old empty-context ARC modes with their original proof check and the universal test that the proposed word lies outside their certified image. This inclusion avoids any proof-system simulation assumption.
+
+Let $E_{A,T}(v)$ be the union of all words with accepted evidence under the cap. Existence of evidence for a specified pair is in fixed $\Sigma_2^P$ by guessing the entire description and checking universally. All checks use the explicit family decoder. No genuine output oracle is available. Define
+\[
+ M_{A,T}=\max_v(2^k-|E_{A,T}(v)|),\qquad
+ d_{A,T}=\max\{k-\lceil\log_2 M_{A,T}\rceil,1-M_{A,T}/2^k\}.
+\]
+Soundness at the genuine context gives $M_{A,T}\ge1$. These numbers are analytical quantities. No compact algorithm computing them is assumed.
+
+\section{A counting source without degree metadata}
+Use ordinary circuit descriptions of bit length $b$ with explicit padded address and word ports and a declared context capacity at most $N=2^n$, charged in full. A circuit outputs only an exclusion bit on $(A,T,v,y)$. Ignore invalid descriptors. Soundness forbids excluding the genuine pair anywhere. Define $M,d$ from its exclusion sets as above, setting $M$ to at least one for arbitrary circuits. Use weights $w\ge0$ with total weight at each target address at most one. Allow either
+\[
+ J=\sum_{A,T}w_{A,T}d_{A,T}/(a+1)
+ \quad\text{or}\quad J_\pi=\sum_{A,T}w_{A,T}d_{A,T}
+\]
+where the latter requires a common order putting every context before its corresponding targets on the support.
+
+\begin{theorem}
+One canonical table at each length bounds either score of every sound $b$-bit circuit by $3(b+1)$. Its prefix language is in $\Sigma_3^P$ at explicit table scale.
+\end{theorem}
+\begin{proof}
+For a fixed circuit these maximum fiber sizes hold by definition, independently of the random table. U3492, Lemma 1 of \cite{prior}, bounds the probability of compatibility by $2^{-J}$ or $2^{-J_\pi}$ for any fixed packing. Choose a maximizing packing and order before sampling. The union bound over codes is at most $\sum_{b\ge0}2^b2^{-3(b+1)}<1$. Scores never exceed $N$ by target capacity.
+
+On unary padding $N$ guess a table extending the prefix. Universally challenge a circuit of length at most $N$ and a sparse packing with optional order. As in U3492, an optimal vertex has at most $N$ positive weights since the tight target rows have full rank on its support. Cramer's rule gives $O(N\log(N+2))$ bits per weight. Existentially supply either a descriptor witnessing unsoundness or one context per listed descriptor. Accept malformed challenges. Otherwise accept if the genuine pair is excluded at the witness descriptor or if the score computed using the supplied contexts is at most the threshold. For each supplied context count surviving words by scanning at most $2^k\le N$ candidates, flooring the count at one. Every supplied context gives an upper bound on the true deficit. Independently choosing a maximum surviving fiber for each descriptor attains equality simultaneously because these contexts are formal arguments and need not form one table. Thus this existential test is exact. All rational comparisons and scans are polynomial in $N$. Greedy recovery makes $N$ paid prefix decisions. Under $\mathsf P=\mathsf{NP}$ the bit language therefore lies in $\mathsf E$.
+\end{proof}
+
+\section{Remaining premise}
+Assume that for each such ordinary family some fixed polynomial cap gives a pooled score exceeding every polynomial along a subsequence, in either packing model. The earlier CCRC hypothesis implies this premise. Indeed, keep any certified relation's membership proof and discard its degree proof. Every word outside its image at each context passes the universal rejection test. The surviving fiber is therefore no larger than the old certified bound. Old empty-context modes are retained. Enlarging the fixed cap polynomially covers the additional candidate words. Weights and orders are unchanged.
+
+\begin{theorem}
+The pooled coverage premise implies $\mathsf P\ne\mathsf{NP}$.
+\end{theorem}
+\begin{proof}
+Under equality, unroll the preceding fixed exponential-time bit algorithm in a padded deterministic space-time tableau. Time and cell indices have $O(n)$ bits and fixed local Boolean updates have polynomial-time computable predecessors, giving a family of the stated size and uniformity. Apply the premise to it. For its fixed cap, the $\Sigma_2^P$ exclusion test collapses to a polynomial-time algorithm. Compile it into one ordinary polynomial-bit circuit with context capacity padded to the cap and reject over-budget descriptors. It realizes the entire union simultaneously. The first theorem bounds the score polynomially, a contradiction.
+\end{proof}
+
+\paragraph{Controls and barriers.}
+For a fixed genuine word, singleton exclusions each have deficit $2^{-k}$ for $k\ge2$, while pooling all wrong words gives deficit $k$. This example concerns the specified evidence sets only. Conversely, excluding every word at impossible contexts and none at the actual context gives zero deficit. Counting the best context would give a false gain. The construction still needs many short indexed descriptions. Explicit proof trimming and equivalence checking \cite{tools} do not supply this step.
+
+The U3493 oracle diagnostic applies directly. With $B=\mathrm{TQBF}$ and its multilinear extension over $\mathbb F_3$, interpolation by enumeration takes polynomial space in query length. Thus $\mathsf{PH}^{B,\widetilde B}=\mathsf P^B=\mathsf{PSPACE}$. Charge every external oracle port in the circuit code. Fixed oracles preserve the counting bound, and the padded prefix test runs in polynomial space by enumeration. Hence an $\mathsf E^B$ source defeats all polynomially described sound exclusion circuits even with both oracles. Any fixed lifted PH exclusion predicate compiles into such circuits. This disproves the corresponding universal semantic lift. The ordinary proof-compression premise remains unresolved, including the nonrelativizing and nonalgebrizing step.
+
+\begin{thebibliography}{5}
+\bibitem{prior} U3492--U3493, \href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_context_coverage_2026-12-21.tex}{Conditional-context range certificates}, Lemma 1 and Sections 3--6.
+\bibitem{checkpoint} \href{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-04_2300Z_RANGE_CHECKPOINT_AVOIDANCE.md}{RCA-1/2}, expanded prefix accounting.
+\bibitem{implicit} J. Kraj\'i\v cek, Implicit proofs, JSL 69 (2004).
+\bibitem{tools} \href{https://github.com/berkeley-abc/abc}{Berkeley ABC} and \href{https://github.com/marijnheule/drat-trim}{DRAT-trim}.
+\end{thebibliography}
+\end{document}
