@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem{proposition}{Proposition}
+\title{Conditional separation from weak-bias and rank-balanced relational exclusion}
+\author{P versus NP research program}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We combine U3473 (finite-field rank defect) and U3479 (adaptive exclusion moments), and extend their conditional separation criterion to inverse-polynomial relative advantage and dense linear measurements. The resulting canonical source charges overlap by a subspace maximum instead of counting raw variable occurrences. A fixed open hypothesis about weak relational coverage implies $\mathsf P\ne\mathsf{NP}$. The natural oracle lift fails; the ordinary hypothesis and a barrier bypass are not established.
+\end{abstract}
+\section{A weak score for adaptive word reads}
+Use the U3479 model: a uniformly random table $F$ of $B$ independent $b$-bit words, alphabet size $K=2^b$, and a fixed decoder producing exclusion sets $E_i$ after at most $q<B$ adaptive reads of other words. Each target starts fresh with common fixed advice. Set $p_i=|E_i|/K$, $X_i=\mathbf1[F_i\in E_i]$, $\mu=\sum_i p_i$ and $H=\sum_iX_i$. For $0<u\le1/2$ put
+\[
+s_i=u(p_i-X_i)-u^2X_i,\qquad S=\sum_i s_i.
+\]
+For an independent uniform target conditional on the observation, the function
+\[
+f_i=\frac{(1-u)^{X_i}}{1-up_i}
+\]
+has conditional mean one, and $\ln f_i\ge s_i$. Indeed $-\ln(1-up_i)\ge up_i$, while $\ln(1-u)\ge-u-u^2$ for $u\le1/2$.
+\begin{lemma}
+In the adaptive word-read model, $\mathbb E e^{S/(q+1)}\le1$.
+\end{lemma}
+\begin{proof}
+The U3479 random reveal proof applies to $f_i$ in place of its displayed exponential factor. Pad to exactly $q$ distinct nontarget reads; for a fixed order, every eligible target has conditional mean one for $f_i$, and ineligible targets contribute one. Their product has mean one. For each fixed table, eligibility averaged over orders is $1/(q+1)$, since it means that the actual padded read set precedes its target. Jensen gives $\mathbb E \exp(\sum_i\ln f_i/(q+1))\le1$. The claimed bound follows.
+\end{proof}
+If $H\le(1-\epsilon)\mu$ with $0<\epsilon\le1$, then $S\ge u\epsilon\mu-u^2\mu$. Taking $u=\epsilon/2$ gives $S\ge\epsilon^2\mu/4$. A smaller rational lower bound on $\epsilon$ suffices, so no real-number advice is needed.
+
+\section{Dense linear observations}
+Let the underlying table be $F\in\mathbb F_2^N$, with $B=\lfloor N/b\rfloor$ disjoint target blocks and coordinate projections $P_i$. Let $T_i=\operatorname{Row}(P_i)$. At target $i$ the decoder receives a list of linear measurements $L_iF$, where $L_i$ is an arbitrary binary matrix with rowspace $V_i$ satisfying
+\[
+V_i\cap T_i=\{0\}.
+\]
+The maps may have dependent rows; their values are taken on their actual images. Target independence under a uniform table follows by rank additivity. Individual rows can involve target coordinates masked by other coordinates. An adaptive measurement process inside a fixed $V_i$ can be simulated by providing its entire basis transcript at once; all such basis rows are charged. No query to a source-dependent row outside that envelope is permitted.
+After observing $L_iF$, a fixed decoder gives $E_i$; membership may be any nonlinear function. Define $p_i,X_i,s_i$ as above. Choose fixed weights $w_i\in[0,1]$, set $U_i=T_i+V_i$, and put
+\[
+\Delta(w)=\max_{W\le\mathbb F_2^N}
+\left(\sum_i w_i\dim(W\cap U_i)-\dim W\right),\qquad
+S_w=\sum_iw_i s_i.
+\]
+The weights and rowspaces do not depend on the actual table except through fixed, charged decoder advice. Let $\mu_w=\sum_iw_ip_i$ and $H_w=\sum_iw_iX_i$.
+\begin{lemma}[Rank-defect moment]
+\[
+\mathbb E_F e^{S_w}\le 2^{\Delta(w)}.
+\]
+Consequently $\Pr[S_w>\Delta(w)+L]\le2^{-L}$ for $L\ge0$.
+\end{lemma}
+\begin{proof}
+Use the functional finite-group H\"older--Brascamp--Lieb inequality of Christ, as in U3473. For arbitrary nonnegative functions $h_i$ of $(P_iF,L_iF)$, its normalized form is
+\[
+\mathbb E_F\prod_i h_i^{w_i}\le2^{\Delta(w)}
+\prod_i(\mathbb E_F h_i)^{w_i}.
+\]
+Indeed the optimal counting constant is
+\[\max_J 2^{\dim J-\sum_iw_i\dim M_i(J)}.\]
+Here $J$ ranges over domain subspaces and $M_i=(P_i,L_i)$ is taken onto its image. Normalize and take $W=J^\perp$ to obtain the stated defect. Put $h_i=f_i$. Target independence conditional on $L_iF$ gives $\mathbb E f_i=1$, and $\ln f_i\ge s_i$. Markov gives $2^\Delta e^{-(\Delta+L)}\le2^{-L}$ since $\Delta\ge0$.
+\end{proof}
+A simultaneous invertible linear change of ambient coordinates, applied also to all target projections and measurement rows, preserves $\Delta$ and the moment. Independent nonlinear re-encodings do not satisfy this statement.
+
+\paragraph{Negative control and exact advice tariff.}
+For binary targets let $G=\sum_j F_j$ over $\mathbb F_2$ and give one common advice bit $G$. Measuring $G+F_i$ recovers every target. Thus merely charging the number of dense measurements fails. Here $U_i=\operatorname{span}(e_i,\mathbf1)$ for $B=N\ge2$; at unit weights the full subspace witnesses $\Delta\ge B$. The tariff explains why this dense parity example does not contradict the moment.
+More generally, suppose a decoder with $a$ advice bits reconstructs all $B$ target words from fixed or advice-dependent linear observations satisfying the independence condition. If every fixed advice has unit-weight defect at most $D$, then
+\[
+a+D\ge Bb.
+\]
+For fixed advice, apply functional HBL to the indicators of correct reconstruction, each of mean $1/K$ on random tables. Simultaneous correctness has probability at most $2^{D-Bb}$. Union over advice covers all tables only if the displayed inequality holds. Advice may be chosen with arbitrary computation; its length is charged.
+
+\section{Joint canonical source}
+Set $s=m^{\log_2^*m}$, $r=2\lceil\log_2(s+2)\rceil$, $N=2^r$, $b=\lceil\log_2(m+2)\rceil$, $K=2^b$ and $B=\lfloor N/b\rfloor$. A finite binary decoder code of length $d\le s$ includes a mode tag, rational $u\in(0,1/2]$, and ordinary bounded-fanin circuits with explicit wires, input and output widths and advice constants. In read mode use the U3479 sequential query gates; their count $q\le d$ is explicit and must be below $B$. In rank mode specify at most $d$ observation rows per target by an ordinary circuit giving each coefficient on $(i,\text{row},\text{coordinate})$. A separate ordinary circuit gives a rational weight in $[0,1]$ at each target, with numerator and denominator widths charged in $d$. A Boolean postprocessor takes the target, all observation values, and candidate word and computes exposure membership. All codes are evaluated at the specified scale. Invalid codes, including rank-mode codes whose rowspaces violate independence, are ignored. Rational encoding is binary with explicit numerator and denominator, not a compressed power tower.
+\begin{theorem}[Joint canonical bound]
+There is an $N$-bit table satisfying simultaneously every valid code's appropriate inequality
+\[
+ S\le(q+1)(2d+r+4),\qquad
+ S_w\le\Delta(w)+2d+r+4.
+\]
+Its lexicographically first choice is computable in time polynomial in $s$ with a fixed $\Sigma_3^{\mathsf P}$ oracle.
+\end{theorem}
+\begin{proof}
+For fixed code the appropriate moment lemma bounds violation probability by $2^{-(2d+r+4)}$. At most $2^d$ codes have length $d$, including both modes, so summing gives less than one. For prefix selection guess the full table, universally challenge one code of length at most $s$, and in rank mode existentially supply a basis matrix of $W$ witnessing $S_w\le\sum_iw_i\dim(W\cap U_i)-\dim W+2d+r+4$. This is equivalent to the rank condition since the maximum is attained over a finite set. Form all observation rows, all membership bits and all target scores explicitly in time polynomial in $s$. Gaussian elimination computes all ranks and intersections in polynomial expanded time. The basis matrix has at most $N^2$ bits. Exact rational arithmetic is polynomial expanded time: each of polynomially many rational terms has polynomial bit length, and common denominator bit length is at most their sum. In read mode no final witness is necessary. The fixed prefix language, on expanded inputs including unary $s$, is therefore in $\Sigma_3^{\mathsf P}$. Greedy extension gives the claim. This procedure does not compute the maximizing subspace for free or claim polynomial time in $m$.
+\end{proof}
+
+\section{A weaker conditional separation}
+As in U3479, consider every fixed ordinary deterministic transducer that prints $N$ bits from $1^m$ within $s^{O(1)}$ steps. Allow two modes, each of polynomial description and advice size in $m$. The ordinary postprocessor is a fixed PH predicate on explicit completed transcripts (no hidden source queries inside its quantified branches). In read mode the read phase is polynomial time with polynomially many adaptive word reads. In rank mode the ordinary row coefficient and weight circuits have polynomial descriptions; the supplied linear observations are a mathematical access interface, not a free ordinary computational operation. The postprocessor reads only these observations. Forming actual dense measurements from an explicit table may cost expanded time.
+\begin{hypothesis}[Weak-bias or rank-balanced relational exclusion, WBRE]
+For every such transducer, some fixed polynomial-resource decoder scheme achieves on an unbounded sequence of lengths one of the following two alternatives (one mode on an infinite subsequence):
+\[
+\begin{array}{ll}
+\text{Read:}&\mu=m^{\omega(1)},\quad H\le (1-\epsilon)\mu;\\
+\text{Rank:}&S_w-\Delta(w)=m^{\omega(1)}.
+\end{array}
+\]
+In read mode $\epsilon\ge m^{-c}$ for a fixed $c$; in rank mode $u$ has charged polynomial bit length. A sufficient rank-mode condition is $\mu_w=m^{\omega(1)}$, $H_w\le(1-m^{-c})\mu_w$, and $\Delta(w)=m^{O(1)}$.
+\end{hypothesis}
+\begin{theorem}
+NARE implies WBRE, and WBRE implies $\mathsf P\ne\mathsf{NP}$.
+\end{theorem}
+\begin{proof}
+NARE suffices in read mode, since its error ratio is stronger. Assume $\mathsf P=\mathsf{NP}$. The canonical generator of Theorem 1 then runs in $s^{O(1)}$ ordinary time. Fix its code. Invoke WBRE. Collapse the fixed ordinary PH postprocessor, and unroll polynomial-time routines into polynomial-size circuits, with advice and wiring charged. In read mode choose a rational $u=m^{-\lceil c\rceil}/2$ (increase the integer exponent if necessary). Then $S\ge m^{-2\lceil c\rceil}\mu/4=m^{\omega(1)}$, whereas the canonical bound is $m^{O(1)}$. In rank mode the joint description is $m^{O(1)}$ and the canonical bound gives $S_w-\Delta\le m^{O(1)}$. Both contradict the premise. The sufficient rank condition follows from the same choice of $u$. All exponents fixed per transducer are eventually below the growing $\log^*m$ cap. No assumption that $\mathsf P=\mathsf{NP}$ collapses black-box table queries is used.
+\end{proof}
+
+\section{Oracle audit and open mechanism}
+Reuse U3480: take $A=\mathrm{TQBF}$ and the lengthwise multilinear extension $\widetilde A$ over $\mathbb F_3$. With explicitly written query coordinates, polynomial space computes $\widetilde A$ by enumeration of the Boolean cube. Hence $\mathsf{PH}^{A,\widetilde A}=\mathsf P^A=\mathsf{PSPACE}$ and $\mathsf{NP}^{\widetilde A}\subseteq\mathsf P^A$. Add explicit external-oracle gates to the code language. For each fixed code and external oracle, the moments remain valid; the ordinary row-independence test is still required. The expanded selection predicate is in PSPACE by enumerating tables, codes and subspace bases with polynomial storage. An $A$-generator prints its canonical table in $s^{O(1)}$ time and defeats both lifted modes, even with both external oracles allowed for decoders. Thus the natural oracle and algebraic lifts fail. This is a diagnosis, not a nonrelativizing or nonalgebrizing separation.
+
+A candidate ordinary Boolean mechanism would extract low-defect rowspaces from shared backward support or proof cones (U3478, U3481--U3482) and show enough residual relative advantage. Neither rank of a gate's affine approximation nor small explicit local fan-in implies this. Dense parity demonstrates that low measurement count alone is inadequate. Source-core coverage in the pnp archive also does not imply succinct proof ancestry. The necessary extraction theorem remains open; no ordinary unrestricted circuit lower bound, WBRE proof, or priority claim is made.
+\section{Finite verification}
+The companion script enumerates 288 random systems of binary target projections, dense independently masked observations, rational weights, and arbitrary nonlinear postprocessing in dimensions two through five. Three exponential moments per system and exact rational Markov tail counts were checked; the defect was recomputed after a common invertible coordinate shear. Four dense parity controls verify the negative example. All checks passed. These are finite controls, not evidence that WBRE holds at unbounded lengths.
+\section{Sources}
+\begin{thebibliography}{9}
+\bibitem{hbl} M. Christ, \href{https://arxiv.org/abs/1307.8442}{The optimal constants in Holder--Brascamp--Lieb inequalities for discrete Abelian groups}.
+\bibitem{u} Research program, \href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_sparse_implicit_refutations.tex}{U3473}, \href{https://github.com/j15marti/pvsnp/blob/main/latex/adaptive_exclusion_2026-12-21/Adaptive_Exclusion.tex}{U3479/U3480}, \href{https://github.com/j15marti/pvsnp/blob/main/latex/punctured_horn_2026-12-21/Punctured_Horn.tex}{U3481/U3482}.
+\bibitem{pnp} Research program, \href{https://github.com/j15marti/pnp/blob/main/research/main/2026-10-22_2348_MAIN_MINIMAL_CORE_SOURCE_COVERAGE75.md}{MINIMAL-CORE-SOURCE-COVERAGE75}.
+\bibitem{aw} S. Aaronson and A. Wigderson, \emph{Algebrization: A new barrier in complexity theory}, TOCT 1 (2009).
+\bibitem{m4ri} \href{https://github.com/malb/m4ri}{M4RI} and \href{https://github.com/sagemath/sage}{SageMath}, finite-field computational infrastructure; no asymptotic extraction theorem asserted.
+\end{thebibliography}
+\end{document}

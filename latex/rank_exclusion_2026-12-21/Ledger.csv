@@ -1,0 +1,9 @@
+Index,Operation,Model,Resource charge,Result,Status,Provenance
+1,Weak advantage moment,Adaptive nontarget reads,Read count q and rational u,E exp(S/(q+1)) <= 1,Proved,U3479
+2,Rank defect moment,Fixed dense linear rowspaces and nonlinear postprocessing,Weights and rowspace overlap Delta,E exp(S_w) <= 2^Delta,Proved,U3473 + U3479
+3,Reconstruction advice tariff,Dense measurements independent of target under random source,Advice length a and maximum defect D,a+D >= Bb,Proved,Section 2
+4,Joint canonical bound,Expanded explicit guessed source,Complete codes and rational widths and subspace witness,Fixed Sigma3 prefix language,Proved,Theorem 1
+5,WBRE,Ordinary deterministic transducers of specified time and output class,Polynomial read/description/advice caps,Weak inverse-polynomial advantage or superpolynomial net rank score,Open,Hypothesis 1
+6,Conditional separation,WBRE and P=NP,Ordinary PH transcript collapse,Contradiction,Proved conditional,Theorem 2
+7,Oracle test,TQBF and multilinear extension,External oracle query coordinates spelled out,Both lifted modes defeated,Proved scoped,U3480 extension
+8,Finite checks,GF2 subspace enumeration,All tables up to dimension five,288 systems and parity controls,Finite only,check.py

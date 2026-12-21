@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from weak-bias and rank-balanced relational exclusion · December 21, 2026
+
+[Proof (PDF)](latex/rank_exclusion_2026-12-21/Rank_Exclusion.pdf) · [LaTeX](latex/rank_exclusion_2026-12-21/Rank_Exclusion.tex) · [Finite checker](latex/rank_exclusion_2026-12-21/check.py) · [Resource ledger](latex/rank_exclusion_2026-12-21/Ledger.csv)
+
+**P versus NP remains open.** This note combines U3473 and U3479 to extend conditional separation to inverse-polynomial relative exclusion advantage and dense linear observations with an explicit subspace-defect tariff. The unproved WBRE hypothesis implies P ≠ NP; NARE implies WBRE. A joint canonical source is established with fixed Sigma3 expanded-time selection, as is an advice/defect tariff for exact reconstruction. The oracle-lift countermodel rules out a direct oracle-uniform proof of WBRE, not the ordinary hypothesis. Neither barrier bypass nor unconditional separation is claimed.
+
 ## Dense Toeplitz cancellation · TR72–TR75 · December 21, 2026
 
 [Seven-page proof (PDF)](latex/TR72_dense_toeplitz/TR72.pdf) · [LaTeX](latex/TR72_dense_toeplitz/TR72.tex) · [Checks and ledger](latex/TR72_dense_toeplitz/)
