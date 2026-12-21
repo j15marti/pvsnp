@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from weak prediction on cubic expanders · December 21, 2026
+
+[Read the six-page proof (PDF)](latex/port_prediction_2026-12-21/Port_Prediction.pdf) · [LaTeX source](latex/port_prediction_2026-12-21/Port_Prediction.tex) · [Finite checks](latex/port_prediction_2026-12-21/check_ports.py)
+
+**P versus NP remains open.** On one explicit family of cubic expanders, every maximum independent set encodes the same relative membership bits at marked vertices. Theorem 1 shows that under P = NP, even a small prediction bias requires exponentially many AND gates in the index-length parameter. **Hypothesis H is unproved.** It asks for subexponential predictors on infinitely many lengths and would imply P ≠ NP. Section 6 gives counterexamples to two specific oracle lifts. Section 7 proves a size limit for the earlier path-subdivision construction.
+
 ## Conditional separation from the first small conflict · December 21, 2026
 
 [Four-page proof (PDF)](latex/first_core_2026-12-21/FirstCore.pdf) · [LaTeX](latex/first_core_2026-12-21/FirstCore.tex) · [Finite checks](latex/first_core_2026-12-21/check.py)

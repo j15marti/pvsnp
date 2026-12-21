@@ -1,0 +1,397 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{15,72,100}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\MC}{\mathrm{MC}}
+\newcommand{\NAE}{\mathrm{NAE}}
+\title{\color{ink}Weak prediction on cubic expanders\\and a conditional separation of P and NP}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Hypothesis H below is open. We prove the implication
+$\mathrm H\Rightarrow\PP\ne\NP$, not an unconditional separation. We give
+a counterexample to specific oracle lifts in Section~\ref{oracle}.
+The note builds on this repository's computation-history argument \cite{local}.
+No priority claim is intended.
+
+\section{One prediction problem}
+
+For a graph $G$ of order $N$, let $\alpha$ be its independence number,
+$\tau=N/2-\alpha$, $f$ the minimum number of monochromatic edges in a
+two-coloring and $\Delta=f-2\tau$. Edge expansion means the minimum
+edge boundary divided by the smaller side size over nontrivial cuts.
+
+We construct a fixed sequence of simple cubic graphs $G_n$ with $N_n=2^{\Theta(n)}$
+vertices, girth $\Omega(\log N_n)$, constant positive edge expansion,
+$\tau=\Theta(\sqrt{N_n})$ and $\Delta=0$. There are distinct marked
+vertices $v_0,v_1,\ldots,v_{L_n}$, numbered first. For any maximum
+independent set $I$ define its relative membership bits by
+\[
+ D_n(i)=[v_i\in I]\oplus[v_0\in I],\qquad 1\le i\le L_n.
+\]
+All maximum sets give the same string. The graph and these labels can be
+generated deterministically in $2^{O(n)}$ time, independently of a SAT solver.
+The graph order and the prediction input length are different quantities.
+The input is just the binary index $i-1$ in $\lceil\log_2 L_n\rceil$ bits.
+The distribution is uniform on valid indices. There is no graph oracle.
+
+\medskip
+\noindent\textbf{Hypothesis H (unproved).} Along an unbounded subsequence
+there are nonuniform Boolean circuits with $2^{o(n)}$ binary AND gates,
+arbitrary affine operations over $\mathbb F_2$ and unrestricted sharing, satisfying
+\[
+ \Pr_i[C_n(i-1)=D_n(i)]\ \ge\ \tfrac12+2^{-\lceil\sqrt n\rceil}.
+\]
+In particular H asks for some prediction bias on the marked set, not on
+uniform random vertices of the entire graph. Predicting just a large
+bipartite part of the graph would give no such guarantee.
+
+\begin{theorem}\label{main}
+If $\PP=\NP$, some $\gamma>0$ makes every such predictor require
+more than $2^{\gamma n}$ AND gates for all sufficiently large $n$.
+Consequently H implies $\PP\ne\NP$.
+\end{theorem}
+The graph interpretation is exact. H is equivalent to a weak prediction
+claim for one specified encoded computation. The construction itself
+supplies no evidence that those predictions are easy.
+
+\section{A fixed history and a diagonal clock}
+
+Fix a universal simulator. On an $n$-bit input $x$ it reads a self-delimiting
+program prefix, runs that program on the \emph{whole} $x$ for up to $2^n$
+simulated steps, and defaults to zero on timeout or malformed code.
+Call the output $U(x)$. Each fixed program admits padded inputs of all
+sufficiently large lengths. Use an ordinary deterministic one-tape
+implementation with polynomial simulation overhead, output at the origin
+and idle transitions after completion. Choose a fixed integer $c$ sufficiently
+large for $T=2^{cn}$ actual steps. Store positions $-2T$ through $2T$,
+with fixed blank exterior. A cell records a symbol and any head and state.
+Each next record is a fixed function of three preceding records, extended
+arbitrarily on malformed triples.
+
+Let $V_n(x,t,p,j)$ be bit $j$ of the cell record at time $t$ and position
+$p$. Use fixed-width fields for $x$, time $0,\ldots,T$, shifted position
+$0,\ldots,4T$, and record bit. Invalid addresses return zero. Write $m=\Theta(n)$
+for the total width. All $2^m$ bits can be generated in $2^{O(n)}$ time.
+
+\begin{lemma}\label{diag}
+Under $\PP=\NP$ there is $a>0$ such that the exact AND complexity
+$\MC(V_n)>2^{an}$ for all large $n$.
+\end{lemma}
+\begin{proof}
+Consider the language $Q(x,1^s)$ asking if some circuit of at most $s$ AND
+gates gives the entire correct history $V_{|x|}$ and reports final answer
+zero for $x$. Collapse affine subcircuits into linear forms plus a constant
+on inputs and earlier AND outputs. This gives a description of
+$O((s+1)(s+m+1))$ bits including the final form. Guess it and universally
+quantify an address. Check its initial, invalid or transition rule by
+evaluating the same circuit at the required addresses. Also check the final
+answer bit. Induction on time gives uniqueness. Thus $Q\in\Sigma_2^P$ and
+\[
+ Q(x,1^s)=1\quad\Longleftrightarrow\quad \MC(V_{|x|})\le s
+ \ \text{and}\ U(x)=0 .
+\]
+Under the collapse, $Q$ has an ordinary deterministic decider $B$ in
+time $O((n+s)^b)$ for fixed $b\ge1$. Choose rational $\beta>0$ with
+$\beta b<1$. A fixed program writes $s_n=2^{\lfloor\beta n\rfloor}$
+unary symbols and returns $B(x,1^{s_n})$. Its time including input
+preparation is below $2^n$ eventually. On a padded self-input its output
+is $U(x)$. If $\MC(V_n)\le s_n$ this bit equals its complement.
+Take $a=\beta/2$. No circuit finder or exponent uniform across solvers
+was used.
+\end{proof}
+
+\section{From exact computation to a small prediction bias}
+
+Fix the binary code family in Sudan, Trevisan and Vadhan
+\cite[Definition 21, Theorem 22 and Lemma 25]{stv}. Use their explicit
+construction with deterministic choices of representations. Write
+$\epsilon=2^{-\lceil\sqrt n\rceil-1}$ and set
+\[
+ W_n=C_{2^m,\epsilon}(\operatorname{tt}(V_n)),\qquad L_n=|W_n|.
+\]
+The length is polynomial in $2^m$ and $1/\epsilon$, and encoding takes
+polynomial time in these parameters. Injectivity gives $L_n\ge2^m$.
+We use coordinates in the code's specified order. In the reconstruction
+form of their theorem, agreement greater than $1/2+\epsilon$ by an
+ordinary circuit of size $S$ yields an exact circuit for $V_n$ of size at
+most $(S+1)\operatorname{poly}(m,1/\epsilon)$. The decoder has access
+to the predicted word. A correct list entry can be hardwired, its
+per-input error amplified below $2^{-m-1}$ and its coins fixed by a union
+bound over all addresses. The list choice and fixed coins are nonuniform.
+This argument uses only valid queries, with range checking if needed.
+
+An affine circuit with $s$ ANDs on $O(n)$ inputs expands into ordinary
+bounded fan-in size $O((s+n+1)^2)$ by the same linear forms as above.
+Thus a predictor for $W_n$ at the stated bias with $s\le 2^{\gamma n}$
+would give exact size at most $2^{2\gamma n+O(\sqrt n+\log n)}$.
+Ordinary AND, OR and NOT gates cost at most one AND each in the affine
+model. Taking $\gamma=a/4$ contradicts Lemma~\ref{diag} for large $n$.
+It remains to realize $D_n=W_n$ without placing the predicted answers
+in the vertex labels.
+
+\section{Forcing the same bits in every optimum}
+
+Build a deterministic Boolean computation of $W_n$ on fixed input $1^n$.
+For example, unroll the full history generation and encoder for a fixed
+$2^{O(n)}$ time bound with idle padding and sufficient tape. A rectangular
+tableau with constant-size local updates has size $2^{O(n)}$. Expose each
+output bit by a separate copy gate. Use one variable per wire and clauses
+for both directions of every gate equation. Pin the initial constants.
+For instance $w=u\land v$ uses
+$(\neg w\lor u),(\neg w\lor v),(w\lor\neg u\lor\neg v)$.
+Pad short clauses by repetition. Every satisfying assignment agrees on
+all output wires. The construction uses the program and clock, without
+evaluating the program to fill in output constants.
+
+Use a common reference variable $z$. Replace each disjunction $(a,b,c)$
+of literals by
+\[
+ \NAE(a,b,t),\qquad \NAE(\neg t,c,z)
+\]
+with a fresh $t$, where $\NAE$ means the three bits are not all equal.
+Eliminating $t$ excludes exactly $a=b=c=z$. Thus the original values
+are the variable bits XOR $z$. Duplicate every resulting clause to
+guarantee at least two occurrences of every used variable. Remove unused
+variables. Denote the number of clauses after duplication by $q$.
+
+For each variable with $d$ occurrences use a $2d$-cycle with consecutive
+pairs of positions, one pair per occurrence. Selecting its parity-$b$
+positions represents bit $b$. For each clause make two separate triangles.
+At each occurrence connect one triangle's corresponding vertex to the
+position selected when that literal is false, and the other's to the
+position selected when it is true. Write $Q_0$ for the resulting graph.
+It is simple and cubic even with repeated literals. Put $h=|Q_0|=12q$.
+
+A cycle contributes at most $d$ vertices with equality only at a parity
+class. Each triangle contributes at most one. The sum $5q$ of the bounds
+is attained exactly by a satisfying choice on the cycles with compatible
+triangle selections. Indeed the first triangle needs a true literal and
+the second a false one. Complementing every variable preserves NAE.
+For each triangle the formerly selected vertex becomes unavailable, so
+a complementary solution gives a disjoint maximum set. Mark a parity-one
+position on each output cycle and on the reference cycle. Every optimum
+has relative marked bits $W_n$.
+
+\paragraph{Long paths.}
+Set $\ell=\lceil\log_2 h\rceil$. Replace every edge by a path with
+$2\ell$ internal vertices. Put $j=\ell|E(Q_0)|$ and $r=2j$. Call the
+result $J$. For fixed endpoint bits $x,y$ the internal score is $\ell-xy$.
+For selected original vertices $X$ the best total is
+$j+|X|-|E_{Q_0}(X)|$, at most $j+5q$ by deleting one endpoint per conflict.
+An optimum might still have conflicts on the original edges. The following
+detail matters for reading a witness.
+
+\begin{lemma}
+Every optimum of $J$ selects a full parity class on every original
+variable cycle, and its relative marked bits equal $W_n$.
+\end{lemma}
+\begin{proof}
+On any original component cycle or triangle, the number selected minus
+its internal conflicts is at most its independence number. Summing shows
+that equality requires zero conflicts on all edges between cycles and
+triangles. On a $2d$-cycle the quantity $|X|-|E(X)|$ equals the number
+of runs of ones for a nonconstant word, and equals zero for both constant
+words. Attaining $d$ forces alternation. Each triangle must have score
+one and hence at least one selected vertex. With no external conflicts
+both truth values must occur in every clause. The output claim follows.
+\end{proof}
+Two disjoint optima of $Q_0$ extend disjointly through each path.
+If an endpoint belongs to the first set, assign that parity of internal
+positions to the first set and the other parity to the second, numbering
+from endpoint zero. An occupied opposite endpoint must then belong to
+the other set. If only the other endpoint is occupied start there.
+If neither is occupied either orientation works. Each gains $\ell$.
+
+\section{The expander and its cost}
+
+We give details because a large bipartite padding component attached by a
+single cut would lose expansion. Use a bipartite cubic base $B$ of order
+$M=\Theta(r^2)$, girth $\Omega(\log M)$ and edge expansion $\eta_0>0$.
+We justify the uniform base construction below. Choose $r$ edges with
+endpoint sets mutually at distance at least $\lfloor(\log_2 M)/6\rfloor$.
+Each greedy choice excludes $O(M^{1/6})$ edges, so this succeeds for large
+sizes. Delete these edges to obtain $R$ with degree-two ports $P$.
+Even the two ends of a deleted edge are now far apart by girth.
+Subdivide each deleted edge in the original base once by a new connector.
+This gives $C$ consisting of $R$ and the connectors. Match the connectors
+bijectively to the $r$ path interiors of $J$ by new edges to form $G_n$.
+Use lexicographic choices throughout. We need only sufficiently large $n$.
+
+For $|S|\le M/2$ we claim
+\[
+ |\partial_R S|\ge 2|P\cap S|,\qquad
+ |\partial_R S|\ge (\eta_0/2)|S|. \tag{1}
+\]
+For a connected component of $R[S]$ with $u$ vertices and $p$ ports,
+its boundary is at least $\eta_0 u-p$. If $p\ge2$, balls in that component
+of fixed radius $\lceil3/\eta_0\rceil$ about its ports are disjoint for
+large sizes, and each contains at least that many vertices by a path to
+another port. Thus $\eta_0 u\ge3p$. This also covers $p=0$ and sufficiently
+large components with one port. A remaining one-port component is a tree
+by girth, with boundary $u+1$. Take $\eta_0\le1$ and sum over components.
+
+Given an independent set in $C$, name the core sides $A,B_0$ so that $A$
+has no more selected vertices than $B_0$. Let $U$ be selected vertices of
+$A$ and $Y$ omitted vertices of $B_0$. Then $|U|+|Y|\le M/2$ and all
+$R$-neighbors of $U$ are in $Y$. With $p_S=|P\cap S|$, (1) gives
+\[
+ 3(|Y|-|U|)-p_Y+p_U=|\partial_R(U\cup Y)|\ge2(p_Y+p_U).
+\]
+Every selected connector needs a distinct omitted $B_0$ port. Hence
+the total selected is at most $M/2+|U|-|Y|+p_Y\le M/2$. Either full
+core side attains this with all connectors empty, whatever is selected
+in $J$. In particular every optimum restricts to an optimum on $J$.
+We obtain
+\[
+ N_n=M+h+4j,\quad \alpha(G_n)=M/2+j+5q,\quad
+ \tau(G_n)=j+q=\Theta(\sqrt{N_n}).
+\]
+Choose opposite full core sides for the two disjoint optima of $J$.
+For any graph, deleting one endpoint of each monochromatic edge gives
+$N- f\le2\alpha$. Conversely, in maximum degree three, color two disjoint
+maximum sets oppositely and add omitted vertices one at a time, paying at
+most one monochromatic edge per added vertex. This gives $f=2\tau$ here.
+
+A cycle in $C$ inherits the base girth, one in $J$ traverses whole paths,
+and a mixed cycle passes between distinct ports through $R$. Each length
+is $\Omega(\log N_n)$. For expansion, root a cluster at each core vertex.
+Assign each connector to its endpoint on one fixed side, then its matched
+path interior to the same cluster. Assign each original vertex of $Q_0$
+to one adjacent interior's cluster. Distinct vertices use distinct interiors.
+Clusters are connected of size at most four. A cut with $b$ crossing edges
+splits at most $b$ clusters. If $F$ is the roots on one side, the smaller
+side has size at most $4\min(|F|,M-|F|)+4b\le(8/\eta_0+4)b$ by (1).
+This proves all graph promises and $D_n=W_n$, completing Theorem~\ref{main}.
+
+\paragraph{Uniform base.}
+Take a prime $p$ between $\lceil r^{2/3}\rceil$ and twice this quantity
+by trial division. Use two copies of $\mathrm{SL}_2(\mathbb F_p)$ and
+join left $x$ to right $x,xA,xB'$ where
+\[
+ A=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad
+ B'=\begin{pmatrix}1&0\\2&1\end{pmatrix}.
+\]
+Thus $M=2p(p^2-1)$. The integral generators freely generate a nonabelian
+group. A nonzero power of $A$ maps $|y|>|x|$ into $|x|>|y|$, and a
+nonzero power of $B'$ does the reverse. A reduced block word starting
+and ending in the same generator type therefore moves a vector from the
+opposite region. Conjugate a word with distinct end types by a power of
+the starting type chosen to avoid cancellation. The subgroup is consequently
+non-elementary. The symmetric Cayley graphs expand by Bourgain and
+Gamburd \cite{bg}. Contracting identity pairs gives those graphs.
+A cut of size $b$ splits at most $b$ pairs. Rounding each pair to its
+left side changes at most $b$ vertices, giving a Cayley cut of size at
+most $4b$. If Cayley expansion is $c_0$, the smaller original side has
+size at most $(8/c_0+1)b$. A cycle of length $t$ yields an alternating
+product of labels and inverses. Adjacent labels differ. Erasing identities
+leaves a nonempty reduced word since labels separated by one identity
+have the same exponent sign. Its integral product is nonidentity but
+equals identity modulo $p$. The maximum absolute row sum is at most
+$3^t$, so $p\le3^t+1$. This proves logarithmic girth.
+
+\section{Oracle audit and the remaining question}\label{oracle}
+
+We can falsify a specific lift, following the distinction in
+Aaronson and Wigderson \cite{aw}. Keep the explicit ordinary graph family
+fixed. In the oracle version of H allow predictors polynomially charged
+oracle gates, including all address wires. Let $O$ be a many-one complete
+language for $\mathsf{EXP}$. Then
+$\PP^O=\NP^O=\mathsf{EXP}$ by enumerating polynomial nondeterministic
+branches and simulating all oracle queries in exponential time.
+The language of pairs $(1^n,i)$ with $D_n(i)=1$ is in $\mathsf{EXP}$
+by direct history generation and encoding. Thus a polynomial-size
+$O$-circuit predicts every bit exactly, including the polynomial reduction
+to $O$. This refutes the corresponding relativized implication.
+
+For the asymmetric lift of $\NP\not\subseteq\PP$, take any standard
+multilinear extension $\widetilde O$ agreeing on Boolean points. Then
+$\NP^O\subseteq\PP^{\widetilde O}$, and the predictor works even with
+Boolean queries only. Thus the implication with this oracle-enabled
+hypothesis fails for that algebraic lift too. The diagonal step uses the
+fact that an \emph{ordinary} decider can be inserted into the fixed local
+simulator. An oracle call need not have a transition table there.
+This is a countermodel for the stated lifts. It does not show that an
+oracle-free H is true or that all formulations of an eventual proof
+evade both barriers. In particular, changing the history itself to an
+oracle history changes the prediction problem.
+
+\paragraph{What remains.}
+The code is designed to amplify hardness. A subexponential predictor
+with the required bias would also give small exact circuits for the
+whole history along the same subsequence. Merely representing one
+optimal set by a list of $N_n$ bits is far too expensive. Conversely,
+a small exact history circuit alone does not automatically give cheap
+access to the encoded bits. No subexponential prediction algorithm or
+circuit is proved here. The signed reduction and the local graph gadgets
+do not by themselves imply any unrestricted computational lower bound.
+
+\paragraph{Reproducibility.}
+The accompanying \texttt{check\_ports.py} exhausts the four-input clause
+translation, the optimal compatible sets in a duplicated three-variable
+NAE example, short path boundary scores and a two-connector example.
+These are checks of finite identities only. They do not test H or the
+asymptotic results.
+
+\clearpage
+\section{Why the earlier size reduction stops}
+
+A separate, unconditional calculation limits one proposal for proving
+$\PP=\NP$ by compressing a cubic Max-Cut instance. Let the source have
+$u$ vertices. In the earlier construction each vertex gives a vertex-disjoint
+six-cycle. Every edge $e$ is replaced by a path with $2\ell_e$ internal
+vertices and all internal vertices receive individual core connectors.
+Allow different lengths on every edge. Write $J_0=\sum_e\ell_e$ and let
+$g$ be the output girth. Summing lengths around the original cycles gives
+\[
+ 6u+2J_0\ \ge\ ug,\qquad
+ \tau_{\rm out}=J_0+\tau_{\rm six}\ \ge\ u(g-6)/2 .
+\]
+Indeed the path score adds $J_0$ to the original independence number,
+the core adds $M/2$, and the total order increases by $M+4J_0$.
+The initial cubic graph has nonnegative defect by counting incident edges.
+Thus redistributing subdivision lengths, even with complete knowledge of
+the source, cannot squeeze this construction into
+$\tau=O(\log^2 N/\log\log N)$ and $g=\Omega(\log N)$ with $N$ polynomial
+in $u$. Such a squeeze would require $u=O(\log N/\log\log N)$, hence
+$\log N=\Omega(u\log u)$. This conclusion applies to the specified
+construction only.
+
+\paragraph{A restricted test of H.}
+On each length, a predictor making no AND gates is a single affine form.
+The best possible advantage for this subclass is exactly
+\[
+ \frac{1}{2L_n}\max_a
+ \left|\sum_{x=0}^{L_n-1}(-1)^{W_n[x]+a\cdot x}\right|,
+\]
+where $x$ denotes a binary coordinate and $W_n[x]$ is zero-indexed.
+This follows by choosing the constant term to make the correlation
+nonnegative. Zero-pad the sign vector outside valid addresses and apply
+a Walsh transform. This costs $O(L_n\log L_n)$ arithmetic operations
+and $O(L_n)$ words. Parseval alone gives only $1/(2\sqrt{L_n})$ as
+a lower guarantee, exponentially smaller than the bias in H. For the
+graph family the formula needs no choice among maximum witnesses.
+It illustrates why one must charge preprocessing even for a very simple
+final predictor.
+
+\begin{thebibliography}{9}
+\bibitem{local} P versus NP research repository.
+\href{https://github.com/j15marti/pvsnp/blob/d77be99508ac9b6624e56416f4b93fc0e3d6ad36/latex/conditional_history.tex}{A conditional separation from approximation of one encoded computation history}.
+Project manuscript, 2026.
+\bibitem{stv} M. Sudan, L. Trevisan and S. Vadhan.
+\href{https://lucatrevisan.github.io/pubs/stv-full.pdf}{Pseudorandom generators without the XOR lemma}.
+Version with Theorem 22 and Lemma 25.
+\bibitem{bg} J. Bourgain and A. Gamburd.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v167-n2-p07.pdf}{Uniform expansion bounds for Cayley graphs of $\mathrm{SL}_2(\mathbb F_p)$}.
+Annals of Mathematics 167 (2008), 625--642.
+\bibitem{aw} S. Aaronson and A. Wigderson.
+\href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A new barrier in complexity theory}.
+ACM Transactions on Computation Theory 1 (2009).
+\end{thebibliography}
+\end{document}
