@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## CL35–CL39 · Adaptive HALF-CLIQUE tests and the cost of advance information · December 21, 2026
+
+[Paper (PDF)](latex/CL35_adaptive_tests/CL35.pdf) · [LaTeX](latex/CL35_adaptive_tests/CL35.tex) · [Bibliography](latex/CL35_adaptive_tests/CL35.bib) · [Checks](latex/CL35_adaptive_tests/CL35.py) · [Ledger](latex/CL35_adaptive_tests/CL35.csv)
+
+**Conditional improvement. P versus NP remains open.** [CL33](latex/CL30_weak_tests/CL30.pdf) required a fixed test per list, on every valid list. CL38 proves **W ⇒ A ⇒ P ≠ NP**. A allows a fresh test from the entire past, a policy index selected after seeing the list, stopping at any prefix, a lower score and exponentially rare success. A remains open and itself entails a substantial unrestricted lower bound. Strict logical weakening is unproved.
+
+For polynomial horizons and gate budgets, the advice needed for constant success at net score $t$ is $\tfrac12 t\log_2 p+O(t)$ bits. A coordinate strategy matches the leading term. The fixed-test hard-list size upper bound improves by a factor of order $M\log p$. Advice counts advance information only. The selector's running time is unrestricted.
+
 ## CAUC-II: conditional separation from local safety envelopes · December 21, 2026
 
 [LaTeX proof](latex/cauc_envelope_2026-12-21/CAUC_Envelope.tex) · [Finite checks (JavaScript)](latex/cauc_envelope_2026-12-21/check_envelope.js) · [Proof commit](https://github.com/j15marti/pvsnp/commit/b610df6d920d8be564c8aab9c115216f56d8944d)

@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{The price of advance information in monotone tests\\
+\large A sharp leading constant and a weaker conditional HALF-CLIQUE transfer}
+\author{P versus NP research notes \quad CL35--CL39}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On the paired Harnik--Raz experiment of CL30, a policy can replace
+its entire monotone circuit after each pair. Attaining net score $t$
+with constant probability over a polynomial horizon costs
+$t(\tfrac12\log_2 p+O(1))$ bits of advance choice among policies.
+Here $p$ is the number of free bits. A library of coordinate tests
+matches the leading constant. This yields shorter hard lists and a
+conditional separation allowing rare success and adaptive replacement.
+The transfer remains unproved and entails a substantial unrestricted
+lower bound. No unconditional separation is claimed.
+\end{abstract}
+
+\section{Experiment and score}
+Use binary logarithms throughout. For even $M$ use CL30's prime
+$p$, the first prime at least $\lceil\log M\rceil^3$. Set
+$k=\lfloor\sqrt p\rfloor$, $c=\lfloor k/(T\lceil\log p\rceil)\rfloor$
+with the same sufficiently large fixed integer $T$ as in \cite{old}.
+Let $Y$ be the incidence vector of the image of $1,\ldots,k$ under
+a uniform polynomial of degree below $c$ over $\mathbb F_p$.
+Let $f$ accept sets containing such an image of size $>k/2$.
+Write $X^+$ for $Y$ conditioned on $|Y|>k/2$, and $X^-$ for
+a uniform bit vector $N$ conditioned on $f(N)=0$. The two draws
+are independent. Both conditioning events have probability at least
+$1/2$ eventually. Pairwise independence bounds the expected number of
+collisions by $\binom k2/p$, and $\Prb[f(N)=1]\le p^c2^{-k/2}$.
+
+These are actual yes and no examples on the same HALF-CLIQUE host
+\cite{scat,old}. Briefly, encode a verifier for $f(y)$ as a
+polynomial-size 3-CNF. Make a choice part per variable and one
+part of satisfying assignments per clause. Join consistent choices
+from distinct parts. A compulsory singleton has its edges to
+$y_i=1$ controlled by $x_i$, all others present. Full transversals
+express $\exists y\le x:f(y)$, equal to $f(x)$. Pad with a universal
+clique and isolates to $M$ vertices and threshold $M/2$ as the core
+has $\mathrm{poly}(p)$ vertices.
+
+A policy sees all past pairs before choosing a binary AND/OR circuit
+$D_i$ on the $p$ positive bits, with constants and arbitrary sharing,
+of size at most $B$. It sees neither current vector before committing
+to the same test on both. Its score is
+\[
+ Z_i=D_i(X_i^+)-D_i(X_i^-),\qquad V_j=\sum_{i=1}^j Z_i .
+\]
+Pairs are independent across time. A library of at most $2^b$ policies
+is fixed before sampling. After seeing the full list a selector can
+choose any member and any stopping prefix. Only this index carries
+advance information to the policy. History processing and selection
+are granted unlimited computation for this lower bound. The library
+itself can be enormous. The result measures advice, not its physical
+generation cost or the size of a shared solver.
+
+\section{A stronger comparison for one pair}
+\begin{lemma}[CL35]
+Put $h=\lfloor p^{2/5}\rfloor$. For absolute $K,\eta>0$ and
+$D$ of size at most $B$, set $a=\Prb[D(X^+)=1]$,
+$b_-=\Prb[D(X^-)=1]$. Then
+\[
+ a(1-b_-)\le K p^{-1/2}(1-a)b_-+
+ (B+1)2^{-\eta h\log p}.
+\]
+\end{lemma}
+\begin{proof}
+We use the closure construction of Cavalar, Kumar and Rossman
+\cite[Lemmas 2.10--2.12 and 2.18]{ckr} with cutoff $h$ in place of
+their closure parameter, keeping the original input law. Eventually
+$h<c$, so all required independence remains available. Close after
+each gate at tolerance $p^{-2h}$ and trim to minterms of length at
+most $h/2$. Before trimming, the number of length-$\ell$ minterms,
+$1\le\ell\le h$, is at most $(6B_*h\log p)^\ell$ for the absolute
+sunflower constant $B_*$. A fixed $\ell$-set occurs in $X^+$ with
+probability at most $2(k/p)^\ell$ by independence and a union bound
+over the evaluation sites.
+
+A gate losing a true witness by trimming had, before closure, a
+witness of length at most $h$ from its trimmed children. Closure
+preserves it, so a lost input contains a closed minterm of length
+in $(h/2,h]$. Put $r=6B_*h k\log p/p\le p^{-1/12}$ eventually.
+The loss probability is at most $2\sum_{\ell>h/2}r^\ell$.
+The other directional error on $N$ from closure is at most $p^{-h}$
+per gate. Following a first local error and union bounding over
+distinct gates gives a monotone approximator $A$ with
+\[
+ a\le u+e,\qquad b_-\ge v-e,\qquad
+ u=\Prb[A(X^+)=1],\quad v=\Prb[A(N)=1],
+\]
+where $e\le(B+1)2^{-\Omega(h\log p)}$ includes the conditioning
+cost $p^c2^{-k/2}$. Constants and single inputs need no approximation.
+
+For nonconstant $A$, $u\le2\sum_{\ell\ge1}r^\ell=o(1)$.
+If its shortest minterm has length $d\ge10$, then $v\ge2^{-d}$
+and $u/v\le 4(2r)^d=O(p^{-1/2})$.
+Otherwise $v\ge2^{-9}$. Take a maximal disjoint family of $j$ minterms
+of lengths one through nine. Their union hits every such minterm.
+Consequently
+\[
+ u\le 18jk/p+2\sum_{\ell\ge10}r^\ell,\qquad
+ 1-v\le(1-2^{-9})^j .
+\]
+Since $j(1-2^{-9})^j$ is bounded, $u(1-v)=O(p^{-1/2})$.
+In both cases $u(1-v)\le Kp^{-1/2}(1-u)v$ for an absolute $K$.
+Constants satisfy the inequality as well. Replacing $u,v$ by $a,b_-$
+costs at most $2(1+Kp^{-1/2})e$ in the adverse direction.
+Decrease $\eta$ to absorb constants.
+\end{proof}
+
+\section{Adaptive choices and a matching strategy}
+\begin{theorem}[CL36]
+Set $R=\sqrt p/K>1$ and $\xi=R(B+1)2^{-\eta h\log p}$.
+For every horizon $L$, positive integer $t$ and library as above,
+\[
+ \Prb[\exists\text{ policy and }j\le L: V_j\ge t]
+ \le 2^b(1+\xi)^L R^{-t}.
+\]
+\end{theorem}
+\begin{proof}
+Condition on the history for one fixed policy. By independence the
+probabilities of $+1,-1$ are $a(1-b_-),(1-a)b_-$ respectively.
+Thus $\E[R^{Z_i}\mid\mathrm{past}]\le1+\xi$ by CL35.
+The process $R^{V_j}/(1+\xi)^j$ is a nonnegative supermartingale
+starting at one. Stop at the first crossing or $L$ and take expectations
+\cite{ville}. Union bound over policies. Shared randomness independent
+of the list can be fixed first and averaged last.
+\end{proof}
+
+\begin{theorem}[CL37]
+For polynomial $L,B$ in $M$ and $1\le t\le L$, the minimum $b$
+for crossing probability at least $1/2$ satisfies
+\[
+ b=\tfrac12t\log p+O(t).
+\]
+\end{theorem}
+\begin{proof}
+Since $h\log p\gg\log M$, $L\xi=o(1)$ and CL36 proves the lower
+bound. With probability $1-o(1)$, each of the first $t$ pairs has
+at least $k/8$ coordinates present only on the positive side. Indeed,
+conditionally on $X^+$, the count before negative conditioning is
+binomial with at least $k/2$ trials of bias $1/2$. A Chernoff bound
+gives $e^{-\Omega(k)}$ failure, at most doubled by conditioning.
+Union bound over $t$.
+
+Choose a policy by sampling one independent uniform coordinate for
+each of the first $t$ rounds, returning that bit and then zero.
+On each good list the chance of $t$ wins is at least $(k/(8p))^t$.
+Take $\lceil 2(8p/k)^t\rceil$ independent policies. Failure on a
+good list is at most $e^{-2}$. Averaging fixes a library with success
+above $1/2$ overall. Its index length proves the upper bound.
+\end{proof}
+
+\paragraph{Information form.}
+If the selected random policy $J$ and the list $X$ have crossing
+probability $\alpha$, then
+\[
+ I(J;X)\ge\alpha(t\log R-L\log(1+\xi))-H_2(\alpha).
+\]
+Indeed under the product of marginals CL36 for one policy bounds
+the event probability. Apply data processing to its indicator.
+This allows two-sided errors. CL32's stronger soundness requirement
+is unnecessary here because the selector commits to the same test
+on a fresh pair.
+
+\paragraph{Short lists.}
+There are at most $2^{16B\ell}$ fixed circuits for $B\ge M$ large,
+where $\ell=\lceil\log(B+p)\rceil$, by listing ordered gate types,
+two predecessors per gate and an output. With polynomial $B$,
+take $L=\lceil 100MB\ell/\log p\rceil$ and
+$t=\lfloor L/M\rfloor+1$. CL36 shows that with high probability
+no circuit beats gap $1/M$. This improves CL31's sufficient sample
+size by a factor of order $M\log p$. It is an upper bound on the
+required list length, not a matching lower bound for fixed circuits.
+
+\section{Conditional transfer and its limits}
+Use the CL33 list length $L=\lceil CM^2B\ell\rceil$, for the same
+fixed large constant $C$, and $B=(M+S_M)^d$ where $S_M$ is minimum
+unrestricted HALF-CLIQUE circuit size. Set
+\[
+ t=\lceil 100 B\ell/\log p\rceil,\qquad
+ b=\lfloor (2/5)t\log p\rfloor.
+\]
+\paragraph{Adaptive transfer A (open).}
+For some fixed positive integer $d$ and infinitely many even $M$,
+a fixed library of at most $2^b$ policies of per-round size $B$
+has probability at least $2^{-t\log p/20}$ of attaining $t$ at
+some prefix of a fresh list. The library may depend on $M$.
+
+\begin{theorem}[CL38]
+CL33's weak transfer W implies A. In turn A implies
+$\mathrm{NP}\not\subseteq\mathrm P/\mathrm{poly}$ and $\mathrm P\ne\mathrm{NP}$.
+\end{theorem}
+\begin{proof}
+All fixed tests fit the library since $b\ge16B\ell$ eventually.
+W supplies final score greater than $L/M>t$ on every valid list.
+Conversely, a uniform polynomial bound for $S_M$ would give
+$L\xi=o(1)$. CL36 then bounds success by
+$2^{-(1/10-o(1))t\log p}$, strictly below the required probability.
+\end{proof}
+
+\paragraph{Strength audit.}
+Even without assuming a polynomial bound, A and CL36 force
+$L\log(1+\xi)\ge(1/20-o(1))t\log p$. Substitution gives
+$\log S_M=\Omega(h\log p)$ on that subsequence, since
+$\log M=o(h\log p)$. This still demands a strong circuit lower
+bound. No strict logical separation of W and A is proved.
+Increasing the advice coefficient past $1/2$ would allow CL37's
+strategy in the polynomial regime. For the rare success target,
+a sharper limit follows next.
+
+\begin{proposition}[CL39, rare success]
+With polynomial $L,B$, replace the advice coefficient $2/5$ by
+$\beta\ge0$ and demand probability $2^{-\gamma t\log p}$ for
+$\gamma>0$. For $\beta+\gamma<1/2$ CL36 excludes success eventually.
+For $\beta+\gamma>1/2$ a library exists eventually.
+\end{proposition}
+\begin{proof}
+The first claim follows by substitution. For the second take
+$\lfloor p^{\beta t}\rfloor$ policies as in CL37 (or $2^{\lfloor\beta t\log p\rfloor}$
+to meet the rounded budget). Conditional on a good list their
+success probability is at least $1-\exp(-2^{\lfloor\beta t\log p\rfloor}
+(k/(8p))^t)$. Using $1-e^{-x}\ge\min(x,1)/2$ and averaging proves
+the claim. The boundary is left open.
+\end{proof}
+
+\paragraph{Barrier audit and sources.}
+CL35 uses ordinary monotone gates. An opaque PSPACE-complete oracle
+reading the free inputs can recognize $f$ via a Boolean reduction,
+also through Boolean points of an algebraic extension. The comparison
+fails with those gates. This test of the method supplies no general
+nonrelativizing or nonalgebrizing closure \cite{aw}. The project's
+sampled cuts and adaptive capacity notes motivated the library model.
+The ABC gate-cost convention motivates counting shared gates once.
+No bound on the cost of implementing an arbitrary policy is inferred.
+\bibliographystyle{plain}
+\bibliography{CL35}
+\end{document}

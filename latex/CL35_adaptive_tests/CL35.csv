@@ -1,0 +1,7 @@
+ID,Claim,Dependency,Status
+CL35,Win versus loss comparison,CKR closure and disjoint minterms,Proved
+CL36,Adaptive prefix and policy bound,CL35 and exponential supermartingale,Proved
+CL37,Leading one-half advice coefficient,Coordinate library and CL36,Proved
+CL38,W implies A implies separation,Open transfer A,Conditional
+CL39,Rare-success boundary,CL36 and random coordinate library,Proved off equality
+Finite controls,180 adaptive cases and 1008 coordinate probabilities,CL35.py,Passed
