@@ -1,0 +1,14 @@
+id,operation,provenance,charge,status
+01,prefix reachability,U3502 and F29 section 1,at most 1+d+choose(d 2) evaluation rows with discovery charged separately,proved
+02,raw promise rigidity,F29 section 1,all ones and at most two deletions for side at least 3,proved
+03,common lift,F29 Theorem 1,up to 2^(rows times kernel dimension) choices,proved
+04,forest replacement,Weissauer arXiv 1610.04407 and F29 Theorem 1,one product per tree edge plus uncovered slots,proved for restricted library
+05,pair-library obstruction,F29 section 2,4 products versus 1,computed
+06,joint center,F29 section 3 and Mirwald Schnorr 1992,2^dimQ trials after scalar tabulation,proved
+07,isotropic contraction,F29 Theorem 2,one shared product counted once across all outputs,proved for one layer
+08,pivot pass,U3489 and F28 Theorem 5,only short pivots added to disjoint reverse credits,proved
+09,normalized growth,F29 Theorem 3,no growth estimate beyond telescoping proved,conditional on C
+10,finite verification,F29_check.py and F29_results.txt,32768 abstract packing cases and 4096 ordered quadratic pairs,computed
+11,repository context,j15marti/pnp experiments/tmr/tmr4_multicut_frontier052.js,finite rank audit inspiration only,no external code imported
+12,logic rewriting context,lsils/mockturtle docs/algorithms/rewrite.rst and berkeley-abc/abc src/bool/decpla/readme.md,context only,no external code imported
+13,barrier check,Aaronson Wigderson,one unrestricted 3DM oracle slot,diagnostic

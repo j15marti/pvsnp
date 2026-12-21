@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\rk}{\operatorname{rank}}
+\title{F29. Joint quadratic costs and connected cancellations\\after matching restrictions}
+\author{Structural results and a conditional separation criterion}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Distinct downstream coefficients need not prevent gate elimination. We give an exact packing formula for a restricted set of replacements, an exact shared-cost formula for two quadratic exports, and an obstruction to sharing across any number of exports. Two families have identical scalar rank tests but joint costs differing by a factor of $4/3$. The resulting conditional separation includes the earlier F28 criterion. Its growth premise and both oracle barriers remain open.
+\end{abstract}
+
+\section{What is paid for}
+Use the model of project U3489 and U3500--U3502 \cite{f27,f28}. Dense three-dimensional matching (3DM) asks for disjoint present triples covering each vertex exactly once. Every cross-part pair must have a completion on the promise. For side $n$ let $S(n)$ be the minimum AND count of a circuit correct on that promise. All bits are resident. Affine operations over $\F$, constants and unrestricted fan-out are free. Complementation also gives the rejection bit.
+
+In a layer of $b$ binary ANDs, write $p_i$ for each product of affine prefix signals. Earlier signals take values in a reachable set $T\subseteq\F^d$. Quotient functions on $T$ by the restrictions of affine functions. Write $Q$ for the subspace represented by degree at most two and $D$ for the subset represented by one product (including zero). Products and sums below are classes unless specified otherwise. The map
+\[
+ P:\F^b\longrightarrow Q,\qquad P(e_i)=p_i
+\]
+records all relations up to affine terms. Let the rows of $A$ list every occurrence of the layer in later affine factors and the readout. Preserve the class $P(a)$ of every row $a$ and restore the exact value at that use with free affine terms. No use is charged twice. The minimum cost in this paper concerns one replacement layer of arbitrary width preserving those uses. A deeper circuit or a rewrite exploiting downstream don't-cares could cost less.
+
+\paragraph{A matching-specific simplification.}
+On raw promised 3DM inputs at side $n\ge3$ no nonzero polynomial of degree at most two vanishes identically. Start with all ones and delete at most two cells. Every cross-part pair still has a completion. In the complemented variables these inputs include every vector of weight at most two, determining all coefficients by Boolean inversion. Thus the first layer has exactly the full-cube quadratic quotient. This does not follow for later reachable prefixes. U3502 gives a row basis of at most $1+d+\binom d2$ evaluations for any particular prefix \cite{f28}.
+
+\section{When distinct uses cancel}
+Construct a graph $G$ on slots. Join $i,j$ when $p_i+p_j\in D$. The allowed replacement library consists only of singletons $p_i$ and these edge sums. Each costs at most one product. To state an exact count we minimize the number of nonzero generators used, with affine terms free. Zero generators can always be omitted. A lift $L$ of $A$ has the same shape and differs row by row by elements of $\ker P$. Label each vertex by its column of $L$. Let $\nu(G,L)$ be the maximum number of pairwise vertex-disjoint nonempty connected sets whose labels XOR to zero. Singleton sets are permitted.
+
+\begin{theorem}[Exact library cost]
+The minimum number of products from the library sufficient for every use is
+\[
+                         b-\max_{L}\nu(G,L).
+\]
+\end{theorem}
+\begin{proof}
+For each packed set select the edge sums of a spanning tree. The corresponding incidence vectors span all even-parity vectors on that set, by paths from a root to the other vertices. Each lifted row has even parity there. Supply unpaired vertices as singletons. This costs at most $b-\nu$.
+
+Conversely, take an implementation using $h$ generators. Express each use as their linear combination and lift the combination to the corresponding singleton and pair vectors. This gives a common $L$. Draw the chosen pair edges on all vertices and mark the vertices with singleton generators. A component of size $s$ uses at least $s-1$ edges, plus at least one singleton if marked. Every unmarked component has zero label sum because each chosen vector has even parity on it. If there are $u$ unmarked components, then $h\ge b-u$ and $u\le\nu(G,L)$. This proves equality including when $P$ has a kernel.
+\end{proof}
+
+The connected zero-sum problem is studied by Wei{\ss}auer \cite{zero}. Here the graph is supplied by products and the labels by use coefficients. If labels in a region have rank $r$, every path on $2^r$ vertices contains a zero-sum segment by comparing prefix XORs including the empty prefix. A clique minor with $r+1$ branch sets also suffices. The branch-set sums are dependent, and the selected branch sets have connected union. Vertex-disjoint witnesses can be counted together. In a minimum circuit there can be no such witness even after choosing a different lift, since the theorem would shorten it.
+
+\paragraph{A saving missed by equal-column grouping.}
+Use $xy,xz,xw$ with columns $(1,0),(0,1),(1,1)$. The two required values are $x(y+w)$ and $x(z+w)$. The graph is complete and the three labels sum to zero. The exact cost is two by independence. Every F28 equal-column group is a singleton with both factors independent. Taking disjoint copies and distinct output coordinates gives arbitrarily many such savings. This concerns local exports, not the existence of those configurations in minimum 3DM deciders.
+
+\paragraph{A strict limit.}
+On four independent bits order quadratic coordinates as $12,13,14,23,24,34$, least significant first. The masks $1,32,45,55$ are independent one-product classes. No pair sum is one product, yet their sum $59$ is. For example, using decimal masks for the linear forms, the four pairs of factors are $(1,2),(4,8),(5,10),(7,9)$ and the sum has pair $(6,11)$ modulo affine terms. For the single XOR export the graph gives cost four and the unrestricted single-layer cost is one. These assertions follow by expanding the forms and checking the six pair sums for polar rank four. The accompanying script checks them independently by enumerating all linear factors.
+
+\section{Simultaneous products beyond the graph}
+For $u\in Q$, let $c(u)$ be the fewest products from $D$ summing to $u$. It is half the least alternating polar rank among quadratic representatives, by the classical scalar reduction \cite{quad}. Indeed a product contributes rank at most two and a rank-$2h$ alternating matrix splits into $h$ standard pairs. The affine remainder is free. For two exports $u,v$ the exact shared cost is
+\[
+ \boxed{\rho(u,v)=\min_{z\in Q}\{c(z)+c(u+z)+c(v+z)\}.}
+\]
+Group products by their nonzero two-bit use column. The products used in both outputs sum to $z$, forcing the two other sums. Conversely three independent scalar constructions suffice with the shared sum computed once. The formula works for an arbitrary reachable set. For $k$ exports the same accounting minimizes $\sum_{\lambda\ne0}c(z_\lambda)$ subject to $u_i=\sum_\lambda\lambda_i z_\lambda$ for $\lambda\in\F^k$. The search can be exponential. In particular
+\[
+ \rho(u,v)\ \ge\ \left\lceil(c(u)+c(v)+c(u+v))/2\right\rceil
+\]
+since each nonzero use type enters exactly two of the three scalar tests.
+
+\begin{theorem}[Common isotropic subspace bound]
+On a full Boolean cube of directions $V$, let $B_i$ be the alternating polar forms of the exports. Suppose $W\subseteq V$ is a linear subspace with $B_i(W,W)=0$ for every $i$. In a single shared product layer, the cost is at least
+\[
+ \dim_{\F}\operatorname{span}\{B_i(v,\cdot)|_W:\ v\in V,\ i\text{ an export}\}.
+\]
+The bound applies on any affine subcube contained in the reachable set after restricting the exports to that subcube.
+\end{theorem}
+\begin{proof}
+Discard unused products. Let $a_j,b_j$ be the linear parts of the $h$ pairs of factors, and $\lambda_{ij}$ their output coefficients. Form the $2h$ by $\dim W$ matrix $M$ with rows $a_j|_W,b_j|_W$. Every displayed contraction is in its row span. Over the rational function field $\F(t_1,\ldots,t_k)$ put $w_j=\sum_i t_i\lambda_{ij}$. Each is nonzero. With $J$ block diagonal with blocks $\left(\begin{smallmatrix}0&w_j\\w_j&0\end{smallmatrix}\right)$, the hypothesis gives
+\[
+            M^{\mathsf T}JM=\left.\sum_i t_i B_i\right|_{W\times W}=0 .
+\]
+The column space is isotropic for a nondegenerate alternating form on $2h$ dimensions. Its dimension is at most $h$ since it is contained in its orthogonal complement. Matrix rank is unchanged by field extension. The indeterminates combine linear identities and are not additional gates.
+\end{proof}
+
+\paragraph{Identical scalar costs, different joint costs.}
+Fix $h\ge1$. Let $A,B,C$ be inner products on three disjoint pairs of $h$-bit vectors. The exports $(A+B,A+C)$ have scalar costs $(2h,2h,2h)$ including their sum. Their joint cost is $3h$ by the preceding scalar inequality and the given construction. Now take $a,b,c$ to be independent $2h$-bit vectors and export $(a\cdot b,a\cdot c)$. The scalar costs are unchanged. On the direction space $a=0$, both polars vanish internally, but their contractions give all $4h$ independent coordinates of $b,c$. Thus the exact joint cost is $4h$. The latter family remains fully resistant to sharing in this layer model. The same lower bound holds for such quadratic identities on raw promised matching inputs with enough cells by the first-layer observation. No assertion is made that a matching solver must export them.
+
+\section{Conditional transfer to 3DM}
+Set $n_j=2+3j$ and $k_j=3n_{j-1}^2+1$. U3489 \cite{f27} yields $k_j$ compulsory eliminations from a minimum parent, preserving the complete-pair promise. Briefly, add vertices of weights $2,-1,-1$ per part. Free one positive with two old vertices in all orientations, and the triple of positives. On the target keep nonnegative exterior triples outside these free bits. Zero total weight forces an independent child. On the test allow even positive counts plus the free bits. Parity forces OR. Both faces are promised. Solving an earliest gate factor for a free bit, retaining odd test weight and substituting globally, bypasses one paid product per free bit. The final bit is necessary because it affects the test but not the target.
+
+Let $P_0=3$, $P_j=P_{j-1}+k_j$ and $E_j=S(n_j)-P_j+1$. The side-two minimum is three by F26 as used in U3500. Thus $E_0=1$ and $E_j\ge1$. After exactly the short pivots, process layers from last to first, recomputing later uses before treating each earlier layer. Choose a partition of the current layer. For each part permit the following alternatives.
+\begin{enumerate}
+\item[] (i) The F28 equal-column construction, crediting $(2g-r_G)/2$ for a group of size $g$ and factor rank $r_G$ modulo constants.
+\item[] (ii) The connected packing construction of Theorem 1, crediting its number of disjoint sets under one common lift.
+\item[] (iii) When the span of exports of the part has dimension at most two in $Q$, choose a basis, pad with zero if needed, and credit the size of the part minus the exact two-export cost. Reconstruct all uses by affine rewiring.
+\end{enumerate}
+Take $H_j$ to be the maximum total credit over minimum parents, short pivot choices and these reverse passes. All new products are counted, retained in the processed layer and not themselves credited again. Credit from distinct alternatives on the same slots is never added. All descriptions are finite with at most the original number of slots. Reachability is unchanged at each earlier prefix when processing the suffix, and the next edit preserves every newly required value.
+
+\begin{theorem}[Conditional separation]
+The following unproved condition suffices for $\mathsf{NP}\not\subseteq\mathsf{P/poly}$ and hence $\mathsf P\ne\mathsf{NP}$,
+\[
+ \limsup_{J\to\infty}\frac{1}{\log(J+1)}
+              \sum_{j=1}^{J}\frac{H_j}{E_j}=\infty .\tag{C}
+\]
+F28 condition R implies (C).
+\end{theorem}
+\begin{proof}
+The maximizing experiment constructs a child using at most $S(n_j)-k_j-H_j$ products, so $E_j-E_{j-1}\ge H_j$. Summing $\log x\ge 1-1/x$ at successive ratios gives $\log E_J\ge\sum_{j\le J}H_j/E_j$. Condition (C) forces growth beyond every polynomial on a subsequence of input lengths $n_J^3$. Ordinary 3DM belongs to NP, and any polynomial-size ordinary Boolean family would serve the promise with polynomial AND cost. Polynomial time implies polynomial-size circuits. Alternative (i) includes every F28 reverse pass, so $H_j\ge D_j/2$ in that paper's notation.
+\end{proof}
+
+\paragraph{A concrete target and the gap.}
+For example it suffices eventually to exhibit, after short pivots from a minimum parent, a layer with at least $cE_j\log\log(j+3)/j$ vertex-disjoint connected zero-sums for fixed $c>0$. The normalized sum then grows as at least a constant times $\log J\log\log J$. Conversely polynomial size forces an $O(\log J)$ cumulative normalized budget across every permitted choice. There is no proof that the required patterns occur. Independent columns defeat the graph test, and the second inner-product family shows why low scalar costs alone cannot compel joint savings. The local examples separate tests without proving that (C) is strictly weaker than R.
+
+\paragraph{Controls and barriers.}
+Ordinary bipartite perfect matching has polynomial-size circuits by augmenting paths. Padding by isolated edges and applying only valid net rewrites therefore yields at most a logarithmic accumulated relative saving by the same telescoping argument with baseline one. For 3DM a single oracle gate can inspect the entire free cube. Its answer need not expose any AND factor. Access to an extension agreeing on Boolean queries retains that option. The argument isolates an ordinary-circuit step. It proves neither a nonrelativizing nor a nonalgebrizing separation \cite{aw}.
+
+\paragraph{Costs and verification.}
+Record scale, pivot IDs, layer, output occurrence, lift, component, tree edges and replacement slot IDs. For $s$ slots and $N$ inputs dense evaluation costs $O((N+s+1)^2)$ bit operations. Acquiring the U3502 basis can scan $2^N$ inputs. Testing one potential edge by exhaustive affine pairs can take $2^{2(d+1)}$ trials with polynomial row checks. For $m$ rows and kernel dimension $l$, lifting may require $2^{ml}$ choices. A subset recurrence for disjoint connected sets uses $O(3^b)$ transitions up to polynomial factors. For $q=\dim Q$, two-export minimization checks $2^q$ centers after scalar costs are tabulated. One can tabulate by shortest paths under addition of members of $D$. These are analysis costs, not lower bounds on solver time.
+
+Run \texttt{python3 F29\_check.py} with assertions enabled. It compares the packing formula with direct generator subset search for all four-vertex graphs, two rows and two kernel choices (32,768 abstract library cases, including graphs not claimed realizable). It compares the joint formula with breadth-first synthesis for all 4,096 ordered pairs of quadratic classes on four variables and checks both six-variable examples. Recalculation of U3500 at side 23 to 17 gives 2,069 for the short steps and 2,628 for the direct bound, a difference of 559. The counts are alternatives. See \texttt{F29\_ledger.csv} and \texttt{F29\_results.txt}.
+
+\begin{thebibliography}{9}
+\bibitem{f27} Project U3489. \href{https://github.com/j15marti/pvsnp/blob/ad8b0d82344584415624e8a853d190e7157ef169/latex/F27_collective_replacement_2026-12-21/F27.tex}{F27, Theorem 1}.
+\bibitem{f28} Project U3500--U3502. \href{https://github.com/j15marti/pvsnp/blob/08808552998bc5024720127083e302688e9fbb73/latex/F28_collective_rank_2026-12-21/F28.tex}{F28, Theorem 3, Lemma 4 and Theorem 5}.
+\bibitem{zero} D. Wei{\ss}auer. \href{https://arxiv.org/abs/1610.04407}{A zero-sum problem on graphs}, Propositions 2--3. 2016.
+\bibitem{quad} R. Mirwald and C. P. Schnorr. \href{https://doi.org/10.1016/0304-3975(92)90235-8}{The multiplicative complexity of quadratic Boolean forms}. Theoretical Computer Science 102 (1992), 307--328. This paper already studies computational independence of two forms. No priority claim is made.
+\bibitem{vector} J. Boyar and M. Find. \href{https://arxiv.org/abs/1407.6169}{Multiplicative Complexity of Vector Valued Boolean Functions}. Background on output combinations.
+\bibitem{aw} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## F29 · Joint quadratic costs and connected cancellations · December 21, 2026
+
+[Five-page paper](latex/F29_joint_cancellation_2026-12-21/F29.pdf) · [LaTeX](latex/F29_joint_cancellation_2026-12-21/F29.tex) · [Finite checks](latex/F29_joint_cancellation_2026-12-21/F29_check.py) · [Cost ledger](latex/F29_joint_cancellation_2026-12-21/F29_ledger.csv) · [Results](latex/F29_joint_cancellation_2026-12-21/F29_results.txt)
+
+**P versus NP remains open.** Distinct downstream uses can cancel. Theorem 1 counts the exact savings from a restricted set of pairwise rewrites. Theorem 2 separates two families with identical scalar cost tests but different joint costs. Theorem 3 proves a conditional separation under growth condition C, implied by F28’s R. Growth and both barrier questions remain open.
+
 ## Testing crossing cuts on small samples · E60–E65 · December 21, 2026
 
 [Four-page paper (PDF)](latex/sampled_cuts_2026-12-21/Sample.pdf) · [LaTeX](latex/sampled_cuts_2026-12-21/Sample.tex) · [Checks](latex/sampled_cuts_2026-12-21/verify.py) · [Provenance](latex/sampled_cuts_2026-12-21/ledger.csv)

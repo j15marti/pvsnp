@@ -1,0 +1,9 @@
+14 8 557 603 46
+17 11 953 1116 163
+20 14 1457 1791 334
+23 17 2069 2628 559
+forest comparisons, independent and dependent [16384, 16384]
+joint comparisons 4096
+pair-library gap 4 1
+scalar costs 2 2 2, joint 3
+scalar costs 2 2 2, joint 4
