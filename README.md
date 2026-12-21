@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Dense prediction threshold · TR76–TR79 · December 21, 2026
+
+[Five-page proof (PDF)](latex/TR76_prediction_threshold/TR76.pdf) · [LaTeX](latex/TR76_prediction_threshold/TR76.tex) · [Checks, scores and ledger](latex/TR76_prediction_threshold/)
+
+**P versus NP remains open.** For the specified exponential gate budgets, a fixed half-interval selector matches the leading worst-case prediction advantage of adaptive shared circuits. The conditional separation would follow if every polynomial-time seed generator permits one more correct address than the exact minimum at infinitely many lengths. That premise is open.
+
 ## HC52 · Predicting the parity of shared proof bits · December 21, 2026
 
 [Four-page paper](latex/HC52/HC52.pdf) · [LaTeX](latex/HC52/HC52.tex) · [Checks and ledger](latex/HC52/)

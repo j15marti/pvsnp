@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\E}{\mathrm E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\color{teal}\bfseries TR76--TR79 \quad / \quad CONDITIONAL SEPARATION \hfill 21 December 2026}
+\begin{center}
+{\LARGE\bfseries The prediction threshold for dense Toeplitz selectors\\[4pt] and a one-address condition for P versus NP}
+\end{center}
+\textbf{Status.} The asymptotic threshold is unconditional. The one-address hypothesis is open. The argument does not separate P and NP unconditionally or bypass the oracle barriers. We make no claim of priority for the approximation bounds.
+
+\section*{1. Model and result}
+Fix rational $0<\alpha<1$, $d=2^m$, $s=2^{\lfloor\alpha m\rfloor}$ and $L=\log_2 s$. For a binary seed $a$ of length $2d-1$, define $T_a[i,j]=a_{d-1+i-j}$ over $\mathbb F_2$ for $0\le i,j<d$. A single circuit on the $m$-bit address has two outputs, a selector $v$ and a prediction $p$. Count each binary AND, binary OR and unary NOT once. Constants and fan-out are free. Both outputs use the same pool of at most $s$ gates. Require $d/3\le\mathrm{wt}(v)\le2d/3$.
+
+Let $B(a)$ be the maximum number of rows on which $p_i=(T_av)_i$, and $M=\min_a B(a)$. Both are integers. The maximum is over all legal joint circuits, chosen after seeing the seed. Set $\Delta=M/d-1/2$. Logs are base two except $\ln$.
+\begin{theorem}[TR76]
+For all sufficiently large $m$,
+\[
+ L-2\log_2 L-O(1)
+ \ \le\ \frac{2d\Delta^2}{s\ln 2}
+ \ \le\ L+\log_2 e+o(1).
+\]
+Thus $\Delta=(1+o(1))\sqrt{s\ln(s)/(2d)}$. The lower guarantee already holds with the fixed first-half selector.
+\end{theorem}
+\textbf{One-address hypothesis H.} For $\alpha=2/5$, every deterministic polynomial-time generator on $1^d$ that prints $2d-1$ bits satisfies $B(a)\ge M+1$ for infinitely many $m$.
+\begin{theorem}[TR79]
+H implies $\mathrm P\ne\mathrm{NP}$.
+\end{theorem}
+H asks for just one additional correct address above the exact worst-case optimum. Equivalently, it rules out an eventual polynomial-time generator of exact minimizers. The one-address formulation measures the gap and does not show it is easy to prove. Page 5 also gives a sufficient condition using only an explicit integer threshold.
+\newpage
+\section*{2. An upper bound allowing all adaptive choices}
+For each fixed nonzero $v$, the product $T_av$ of a uniform seed is uniform on $d$ bits. If $j$ is the first nonzero coordinate, equation $i$ has pivot $a_{d-1+i-j}$ and all its other terms have smaller indices. There are $d$ independent equations. Consequently, for a fixed pair $(v,p)$ the chance of at least $k$ correct rows equals
+\[
+ P_d(k)=2^{-d}\sum_{j=k}^d\binom dj .
+\]
+The remaining question is how many pairs are available. Writing two ordered predecessor indices per gate in topological order loses a factor of two in the leading log count. The following argument avoids that loss.
+
+\textbf{Counting lemma.} Put $u_j=m+j+2$. An upper bound on the number of distinct pairs is the integer
+\[
+ U=\sum_{j=0}^s\left\lfloor
+ \frac{u_j^2 [u_j(u_j+2)]^j}{j!}\right\rfloor .
+\]
+Indeed choose a minimum implementation for each pair. Two distinct gates cannot compute the same function. In a topological order the later one could be replaced by the earlier one. Hence no nonidentity relabeling of the internal gates preserves the circuit with fixed input names, since such a relabeling preserves each gate's function.
+
+Give the $j$ gates arbitrary distinct labels. Each label has two types of unordered binary gate with repetition and one unary type, at most $u_j(u_j+1)+u_j$ descriptions. Also record the two ordered output sources. This overcounts by allowing cycles, but every chosen implementation contributes exactly $j!$ distinct legal labelings, disjoint across different output pairs. This proves the lemma, including for shared gates.
+
+With $u=u_s$, the sum before rounding is bounded by $(s+1)u^2[u(u+2)]^s/s!$ since the terms with the common enlarged base increase. Stirling's estimate and $m=O(\ln s)$ give
+\[
+ \ln U\le s\ln s+s+O(m+\ln s).
+\]
+Thus whenever $UP_d(k)<1$ some seed has $B(a)<k$. Hoeffding's inequality with integer rounding gives
+\[
+ \Delta\le\sqrt{(\ln U+1)/(2d)}+1/d .
+\]
+This proves the upper bound. Adaptivity is included in the count. There is no additional charge for selecting a support after seeing the seed because each possible final pair was included once.
+\newpage
+\section*{3. A short circuit for a large menu of predictions}
+The order of approximation for arbitrary truth tables is classical \cite{acr,hardcore}. We give details to track the leading constant and the cost of the joint circuit. The argument here works for every target of $d$ bits.
+
+Split the addresses into $R$ equal consecutive blocks, with $R$ a power of two chosen on page 4. Write $N=d/R$ and let $b=\Theta(m^6)$ bits be available per block. Both $N$ and $R$ grow exponentially in $m$. We build one common circuit of size $\operatorname{poly}(m)$, taking a block's $b$-bit index and a within-block address. For some settings of its constants and block indices, its overall agreement advantage is at least
+\[
+ \left(1-O(b^{-1/4})\right)\sqrt{b\ln 2/(2N)}.
+\]
+
+\textbf{Construction.} Reserve one index bit for complementing. Send the other $b-1$ bits through a uniformly random affine binary map to the coefficients of a degree-at-most-$(2r+3)$ polynomial over $\mathbb F_N$, where $r=\lfloor b\ln 2-b^{3/4}\rfloor$. Evaluate at the within-block address and take one fixed nonzero linear coordinate. For any label the $2r+4$-wise independence of signs follows by polynomial interpolation. Two different labels have independent coefficient lists by the random affine map. There is no requirement of mutual independence across all labels. Hardwire the map and a field basis. Binary field operations by polynomial multiplication and reduction, followed by Horner evaluation, use only polynomially many gates in $m$. An irreducible modulus exists and can be fixed nonuniformly.
+
+\textbf{Tail estimate.} Fix any block target and one label. Write $Z$ for the sum of its $N$ agreement signs ($+1$ for a match) divided by $\sqrt N$. For $j=r,r+1,r+2$,
+\[
+ (2j-1)!!\,\frac{(N)_j}{N^j}
+ \le M_j=\mathbb E Z^{2j}\le(2j-1)!! .
+\]
+Here $(N)_j$ is the falling factorial. Count the terms in the expansion with exactly $j$ distinct pairs for the lower bound. Every surviving term admits at least one pairing for the upper bound. The relative discrepancy is $O(j^2/N)$.
+
+Under probability reweighted by $Z^{2r}/M_r$, the mean of $Z^2$ is $2r+1+o(1)$ and its variance is $4r+2+o(1)$ by the two successive moment ratios. The polynomial factors in $r$ are negligible against $N$. Chebyshev gives mass at least $1/2$ to $|Z^2-2r|\le10\sqrt r$ eventually. Returning to the original probability, that event has mass at least
+\[
+ \frac{M_r}{2(2r+10\sqrt r)^r}\ge\exp(-r-O(\sqrt r))
+\]
+by Stirling's estimate.
+\newpage
+\section*{4. Storing the selected indices within the gate budget}
+For each fixed block the expected count of successful labels is at least $2^{b-1}\exp(-r-O(\sqrt r))\ge\exp(b^{3/4}/2)$ eventually. Pairwise independence bounds the variance by the mean. The probability of no success is at most the reciprocal mean. Even summing over $R\le2^m$ blocks gives less than one. Hence a single affine map works for every block of the given target. Choosing the sign by the reserved complement bit gives advantage at least $\sqrt{2r-10\sqrt r}/(2\sqrt N)$ per block, proving the stated estimate. The circuit evaluates only the selected label. This is existential synthesis and supplies no fast procedure to find the labels.
+
+\textbf{Table synthesis (TR77).} Choose $R$ as the largest power of two at most $sL/m^6$, and put
+\[
+ \ell=\lfloor L-2\log_2 L\rfloor,\quad
+ b=\left\lfloor\frac{s(\ell-30)}{R}\right\rfloor,\quad
+ A=2^{\lceil2\log_2 L\rceil}.
+\]
+Thus $b=\Theta(m^6)$ and $L^2\le A<2L^2$. The table of $R$ labels, each $b$ bits long, has $W=Rb$ bits. We bound the gates for this table directly.
+
+Split the block number into a high part with $R/A$ values and a low part with $A$ values. Generate both sets of minterms by extending prefixes in $O(A+R/A+m)$ gates. Partition the low minterms into $g=\lceil A/\ell\rceil$ groups. Generate all subset disjunctions in each group by adding one minterm to an earlier subset. This costs at most $g2^\ell$ gates. For each high value and output bit, select one precomputed wire per group and OR the selected wires together. Mask by the high minterm. OR over high values for each bit. The total including the common evaluator and the fixed selector (one NOT) is at most
+\[
+ O(A+R/A+m)+g2^\ell+\frac{W}{A}(g+1)+\operatorname{poly}(m).
+\]
+Indeed $g2^\ell\le 4s/L$ eventually, and $(W/A)(g+1)\le W/\ell+2W/A\le s-30s/\ell+2s/L$. All other terms are $o(s/L)$. Thus the budget holds even with all table logic charged. The wiring choices encode the table and are included in the circuit descriptions on page 2.
+
+Apply this to the product of the fixed first-half selector. The squared advantage times $2d/\ln 2$ is at least $W(1-O(b^{-1/4}))$. Since $R/s=O(L/m^6)$ and $Lb^{-1/4}=o(1)$, division by $s$ proves the lower bound of Theorem 1.
+\newpage
+\section*{5. The conditional separation and its limits}
+\textbf{Exact score.} Given unary $d$, a seed prefix and an integer $k$, ask if some completion has $B(a)\le k$. Guess the remaining seed bits, then universally test every padded two-output circuit description of size at most $s$, ignoring invalid circuits and selectors outside the density interval. One test evaluates both outputs on all rows, computes the binary matrix product and counts correct entries. This takes $O(ds+d^2)$ indexed operations and $O(d+s)$ words, with polynomial sequential overhead.
+
+This is a $\Sigma_2^P$ question in the explicit length. If P = NP, binary search on $k$ gives $M$ in $O(m)$ queries. Maintaining that score, at most $2d-1$ additional prefix decisions produce a minimizing seed. If one collapsed decision takes $D(d)$ time and $S(d)$ bits of space, the generator costs $O((d+m)(D(d)+d))$ time and $O(S(d)+d)$ peak bits up to encoding overhead. This contradicts H. The unknown polynomial exponent does not imply any small-space SAT simulation.
+
+\textbf{Explicit alternative (TR78).} Define
+\[
+ k_* =\min\{k\in\{0,\ldots,d+1\}: U\sum_{j=k}^{d}\binom dj <2^d\}.
+\]
+This is computable in polynomial time in $d$ by integer arithmetic. Page 2 gives $M<k_*$. Consequently, if every polynomial-time seed generator attains $B(a)\ge k_*$ infinitely often, then H holds and P differs from NP. This alternative needs no optimal-score oracle in its statement. At $\alpha=2/5$ it is implied by Hypothesis C of TR72 \cite{prev}, since the old advantage is at least $d^{-1/4}$ while $k_*/d-1/2=O(d^{-3/10}\sqrt m)$. No strict implication is asserted.
+
+\textbf{Why the proof stops.} The common circuit in Section 3 gets arbitrarily close in relative advantage, but guarantees no improvement above $M$. An argument using only the seed bits and applying to every seed cannot supply one. It must distinguish uniformly produced seeds or rule out the uniform production of optimal ones. With a PSPACE-complete oracle, a generator can implement the prefix queries for ordinary circuits. This defeats the corresponding oracle lift of H. The local gate accounting alone gives no nonalgebrizing argument \cite{aw}.
+
+\textbf{Reproduction.} Run \texttt{python3 check.py}. It enumerates jointly realizable output pairs and exact scores for $m=2,3$ and budgets zero through two, and checks moment inequalities on finite examples. Those budgets are independent finite controls. No computation tests H.
+\bibliographystyle{unsrt}\bibliography{references}
+\end{document}

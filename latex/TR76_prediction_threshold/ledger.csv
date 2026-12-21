@@ -1,0 +1,6 @@
+ID,Claim,Status,Provenance,Limit
+TR76,Leading prediction threshold,Proved,TR72 pivot rank plus quotient count and TR77,Lower order gap
+TR77,Common evaluator and block index synthesis,Proved,Approximation literature and moment reweighting,Nonuniform existence
+TR78,Explicit integer sufficient threshold,Conditional,Exact binomial tail and TR76,Generator premise open
+TR79,One-address conditional separation,Conditional,PH prefix optimization,H open
+Finite,Exact tiny score distributions,Checked,check.py and results.txt,Toy sizes only
