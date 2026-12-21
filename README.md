@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## CAS-15/16: Adaptive support-mask diagonal · December 21, 2026
+
+[LaTeX paper](latex/cas16_adaptive_support_2026-12-21/CAS16_Adaptive_Support.tex) · [Finite checks (Python)](latex/cas16_adaptive_support_2026-12-21/check.py)
+
+**Conditional separation only. P versus NP remains open.** Assuming P = NP, one fixed locally generated eventually unsatisfiable acyclic Horn family requires exponentially large adaptive support-mask certificate cost at every sufficiently large scale. A certificate uses a compact adaptive variable selector and arbitrarily branch-dependent Boolean support masks, not indexed resolution lines. The infinitely-often subexponential compression hypothesis H is open; H implies P ≠ NP. Explicit EXP-oracle and algebraic-extension counterexamples establish failure of the specified lifted conditional implications; they do not prove an unconditional barrier escape. A second conditional SAT compiler theorem uses the classical covering product to improve the boundary join from 4^U to 2^U times polynomial factors and reaches the strict FLMV point (1.3, 0.3). Compiler hypothesis C is also open. LaTeX compiled locally; 65,536 exhaustive join comparisons and 600 finite Horn checks passed. Independent mathematical review pending.
+
 ## Conditional separation from adversarial minimal circuit repair (AMCR-5) · December 21, 2026
 
 [Read the proof (PDF)](latex/amcr5_2026-12-21/AMCR5.pdf) · [LaTeX](latex/amcr5_2026-12-21/AMCR5.tex) · [References](latex/amcr5_2026-12-21/references.bib) · [Finite checks](latex/amcr5_2026-12-21/check.py) · [Cost ledger](latex/amcr5_2026-12-21/Ledger.csv) · U3477
