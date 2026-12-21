@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A global counting criterion for individually certified exclusions}
+\author{P versus NP research program}
+\date{December 21, 2026}
+\begin{document}\maketitle
+\noindent\textbf{Conditional result.} The remaining premise concerns how many alternative tables survive compact proofs. Its proof and an unconditional escape from relativization and algebrization remain open.
+
+\section{A simultaneous counting bound}
+Write $N=2^n$. Fix a prefix-free encoding of ordinary Boolean circuits $D$ of bit length $b$ reading a padded list of distinct $n$-bit addresses and proposed bits there. Charge every input port, wire and constant. A tag or partition may be included. Illegal records are ignored. The circuit marks forbidden records. Let $S_D$ consist of all $N$-bit tables agreeing with no marked record on its listed addresses. Testing $x\in S_D$ is universal over polynomial-length records for $b\le N$ at expanded scale. The following proof works for any such universal membership test. All logarithms are binary.
+
+\begin{theorem}
+There is a canonical table $h_n$ such that for every $D$ with $h_n\in S_D$,
+\[
+ N-\log |S_D|\le b+4.
+\]
+A fixed $\Sigma_6^P$ prefix predicate on unary padding $N$ suffices to construct it by $N$ greedy calls.
+\end{theorem}
+\begin{proof}
+For $b>N-3$ the conclusion is automatic. Otherwise put $m=N-b-3$. Call a set $S$ large by test if $N+1$ binary linear maps from $N$ bits to $m$ bits have images of $S$ whose union covers the whole codomain.
+
+Every set of size at least $2^{m+2}$ passes. Remove zero and choose a random binary matrix with independent fair entries. For any fixed output the hit count on the remaining inputs has expectation at least $4-2^{-m}$ and variance at most its expectation. Indeed distinct nonzero binary vectors are linearly independent in pairs, so their images are pairwise independent. Chebyshev bounds the miss probability by $1/3$. With $N+1$ independent maps the union bound over $2^m$ outputs gives a failure probability below one. A passing set, however, is only guaranteed size $2^m/(N+1)$. We remove this loss by applying the test to a Cartesian power.
+
+Specifically use $S^N$ in dimension $L=N^2$, codomain dimension $r=Nm$ and $L+1$ maps. The same argument shows that $|S|\ge 2^{m+1}$ suffices since $N\ge 3$ in the nontrivial case. Passing implies
+\[
+ \log|S|\ge m-\log(L+1)/N.
+\]
+For $N\ge 8$ the loss is at most one. For $N<8$ use instead $t=8$ copies with $L=tN,r=tm$, for which $\log(L+1)/t\le1$. Thus passing gives the desired bound. By Kraft's inequality the probability that a random table belongs to any failing set is at most
+$\sum_D 2^{-b(D)-2}\le1/4$.
+This convention costs $O(\log(b+2))$ extra bits over raw descriptions and does not change polynomial size.
+
+For clarity about alternation, passing has form $\exists$ matrices, $\forall$ output, $\exists$ map index and preimage tuple, $\forall$ records checking membership. To find a good extension guess the table, universally challenge a circuit, then either exhibit a marked record agreeing with the table or supply the matrices and complete the passing test. This gives a fixed $\Sigma_6^P$ upper bound. All strings and matrix computations have polynomial expanded length. A lexicographically first extension exists by the union bound. The test defines the canonical choice, which need not be lexicographically first for the numerical inequality alone.
+\end{proof}
+
+\section{Conditional separation}
+Take the exact ordinary polynomial-time gate-indexable exponential-size families and evidence modes of U3498 \cite{pool}. A marked record $(A,T,v,y)$ has a polynomial-cap indexed proof excluding that joint assignment. In particular a direct proof refutes the authentic fixed-input gate copies with the proposed output units. Its generator supplies clause membership and source or backward parent and pivot data. Universal line and literal checks enforce exact resolution and the final empty clause. The other U3498 modes are admitted unchanged. The genuine table survives by soundness. Let $S$ contain every table surviving all these records under the fixed cap, including tables with no efficient evaluator.
+
+\begin{theorem}
+Suppose every such family has a fixed polynomial cap for which $N-\log|S|$ grows faster than every polynomial along a subsequence. Then $\mathsf P\ne\mathsf{NP}$.
+\end{theorem}
+\begin{proof}
+Assume equality. The fixed expanded prefix language collapses to polynomial time. The canonical bit algorithm takes $N^{O(1)}$ time including all calls. Its padded deterministic time-space tableau has $2^{O(n)}$ ordinary gates with local predecessors computable in polynomial time on binary time and cell indices. Apply the premise to this family. At compact scale U3498's certificate existence test is in $\Sigma_2^P$ with the full cap and explicit descriptors. Collapse and ordinary circuit compilation yield one prefix-free polynomial-bit circuit marking precisely all accepted records. Its survivor set equals $S$. The first theorem bounds the deficit polynomially, a contradiction.
+\end{proof}
+
+The U3498 premise implies this premise by U3492's compatibility inequality \cite{entropy}, since $|S|/2^N$ is exactly the compatibility probability. The global count can capture more for a fixed collection. Take two context bits $a,b$ and $q$ target bits $x_i$. For each $i$ impose $a=0\Rightarrow x_i=0$ and $b=0\Rightarrow x_i=0$. Also forbid $a=b=1$. Each target rule alone has zero worst-context deficit. The final rule costs at most two bits. Together the rules leave exactly three assignments on these $q+2$ coordinates, giving deficit $q+2-\log 3$. This comparison concerns the listed descriptors only. Additional short derived proofs may already enable the old score.
+
+A sufficient concrete subgoal is that the surviving tables have at least superpolynomially many coordinates determined by the remaining coordinates jointly, meaning projection deleting those coordinates is injective. This gives one bit per deleted coordinate by counting. A single parity check shows why separate recoverability of each coordinate from all others is insufficient.
+
+\section{Barrier audit}
+For the U3493 diagnostic take $B=\mathrm{TQBF}$ and its multilinear extension over $\mathbb F_3$. Interpolation by enumeration uses polynomial space, giving $\mathsf{PH}^{B,\widetilde B}=\mathsf P^B=\mathsf{PSPACE}$. The proof counts codes with explicit external oracle ports unchanged for fixed oracles. The expanded predicate is decidable in polynomial space, hence a canonical source exists in $\mathsf E^B$. It defeats every polynomial-description exclusion rule obtained from a fixed lifted PH predicate. This refutes the universal semantic lift. The unresolved step is a quantitative result on ordinary indexed proofs. The hash argument alone cannot supply it. Model counting must project onto table bits, since proof multiplicities can arbitrarily change counts \cite{tools}.
+
+\begin{thebibliography}{4}
+\bibitem{pool} U3498, \href{https://github.com/j15marti/pvsnp/blob/main/latex/pooled_exclusions.tex}{Pooled exclusions}.
+\bibitem{entropy} U3492--U3493, \href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_context_coverage_2026-12-21.tex}{Conditional-context range certificates}.
+\bibitem{prior} \href{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-04_2300Z_RANGE_CHECKPOINT_AVOIDANCE.md}{RCA-1/2}, expanded prefix accounting.
+\bibitem{tools} \href{https://github.com/meelgroup/approxmc}{ApproxMC} and \href{https://github.com/marijnheule/drat-trim}{DRAT-trim}.
+\end{thebibliography}
+\end{document}
