@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One-pass recovery without a universe sweep · Conditional improvement · December 21, 2026
+
+[Proof (PDF)](latex/support_sensitive_2026-12-21/Support.pdf) · [LaTeX](latex/support_sensitive_2026-12-21/Support.tex) · [Checks](latex/support_sensitive_2026-12-21/check.py) · [Results](latex/support_sensitive_2026-12-21/Results.txt) · [Cost ledger](latex/support_sensitive_2026-12-21/Ledger.csv)
+
+**What changed.** The [arbitrary-order decoder](latex/arbitrary_order_2026-12-21/Arbitrary_Order.pdf) removed the [masked streams](latex/three_masked_streams_2026-12-21/Triangle.pdf) distance gap but still swept all $2^n$ addresses. Under **P = NP**, nested address sets and sparse correction reduce postprocessing to $(h+1)\mathrm{poly}(n+s)$ for $h$ final ones and $s$ description bits. One pass over $L$ XOR updates takes $(L+1)\mathrm{poly}(n+s)$ total time and polynomial workspace in $n+s$, even with cancellations. For masked triples, the offline cost depends on addresses with a nonzero underlying triple.
+
+**Open lower bound.** On sparse positive lists of length $L=2^{\lceil\sqrt n\rceil}$, ruling out simultaneous $O(L^{1.01})$ time and $O(L^{0.01})$ space for the stated reconstruction task would separate P from NP. The paper explains why space alone and oracle-insensitive methods fall short. P versus NP remains open.
+
 ## Reachable negation counts in single-output HALF-CLIQUE · December 21, 2026
 
 [Paper (PDF)](latex/scalar_counts.pdf) · [LaTeX](latex/scalar_counts.tex) · [Finite checks](latex/scalar_check.py)

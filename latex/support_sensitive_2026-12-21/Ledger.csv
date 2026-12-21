@@ -1,0 +1,9 @@
+Index,Stage,Provenance,Time,Work bits,Status
+01,Find nested domains,Support section 2,poly(q),poly(q),P=NP using Sigma3 prefix queries
+02,Sketch updates,Support section 3 and Triangle section 4,L poly(q),poly(q),Unconditional given domains
+03,Enumerate restricted candidates,Support section 4,(h+1) poly(q),poly(q),P=NP using NP queries
+04,Sparse correction,Support section 3,poly(q),poly(q),Unconditional under local support bound
+05,Replace description,Support section 4,poly(q),poly(q),P=NP using Sigma2 prefix queries
+06,Raw mask cancellation,Support section 5,(L+u+1) poly(q),poly(q),Conditional recovery and unconditional XOR
+07,Validate distinct positive list,Support section 6,(L+1) poly(q),poly(q),Conditional second pass
+08,Required one-pass lower bound,Support hypothesis H,L^1.01,L^0.01,Open simultaneous exclusion

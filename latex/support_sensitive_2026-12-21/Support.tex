@@ -1,0 +1,126 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr,booktabs,hyperref}
+\definecolor{ink}{HTML}{123451}\definecolor{teal}{HTML}{00685F}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Support-sensitive recovery of circuit tables}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{ink}Conditional result \quad / \quad 21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}P versus NP \quad / \quad Support-sensitive recovery}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength\parindent{0pt}\setlength\parskip{7pt}\raggedbottom
+\newcommand{\hd}[1]{\par{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{ink}#1\par}}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\begin{document}
+\titleline{One-pass recovery without a universe sweep}
+{\large\color{teal}Sparse circuit tables, arbitrary XOR updates and three masked streams}
+
+\textbf{Status.} A conditional separation with an open lower-bound hypothesis. This paper strengthens the recovery algorithm in the arbitrary-order manuscript [1]. It does not resolve $\PP$ versus $\NP$.
+
+\hd{1\quad Main result}
+Fix a deterministic evaluator $E(w,x)$ and a description-validity test, both polynomial time in $q=n+s+1$. Valid descriptions have $s$ bits, with $s$ supplied in unary. Addresses are $n$ bits and $N=2^n$. Allow public parameters of length polynomial in $q$. Write $E_w$ for the resulting bit table. Let a stream of $L$ records $(x,b)$ add $b$ to coordinate $x$ over $\mathbb F_2$, starting from zero. Repetition and cancellation are unrestricted. Put $h=|\{x:f(x)=1\}|$ for the final table $f$.
+
+\textbf{Theorem 1.} Assume $\PP=\NP$. Under the sole table promise $f=E_{w_*}$ for some valid description, a uniform deterministic multitape algorithm returns a valid description of $f$ after one forward pass. It does not need $h$ in advance. For a fixed polynomial $p$ depending only on the model and evaluator,
+\[
+\begin{array}{rl}
+\text{preprocessing, time per record, work bits}&\le p(q),\\
+\text{postprocessing time}&\le (h+1)p(q),\\
+\text{total time}&\le (L+h+1)p(q)\le (2L+1)p(q).
+\end{array}
+\]
+The decoder need not identify the original seed. There is no distance gap, sorted order, additional pass, uncharged advice or external scratch space.
+
+\hd{What changes}
+The earlier bound was $(L+2^n)\,\mathrm{poly}(q)$ [1]. For $s=n^3$ and $L=2^{\lceil\sqrt n\rceil}$, the old generated sweeps visit an exponentially larger universe than the stream. The new total time is $L^{1+o(1)}$ and space is $L^{o(1)}$. For dense inputs these two bounds need not differ in their leading exponent.
+
+The key is to work backwards through nested domains. A candidate exact on one domain is wrong on fewer than $K$ points of the next larger domain. Its positive points there number at most $h+K$, even when the same candidate is dense elsewhere. This permits enumeration with polynomial delay instead of scanning the entire table. The argument combines local sparse recovery [2] with a different choice of tests from [1].
+
+\newpage
+\titleline{A chain that works for every candidate pair}
+\hd{2\quad The thinning lemma}
+Set $m=n+2$ and $K=8(s+n+2)$. There exist succinct domains
+\[
+ D_0=\{0,1\}^n\supseteq D_1\supseteq\cdots\supseteq D_m=\varnothing
+\]
+such that for every valid $u,v$ and every $0\le i<m$,
+\[
+ E_u|_{D_{i+1}}=E_v|_{D_{i+1}}
+ \quad\Longrightarrow\quad
+ |\{x\in D_i:E_u(x)\ne E_v(x)\}|<K. \tag{1}
+\]
+Every domain has a membership test taking $\mathrm{poly}(q)$ time. Under the collapse the entire chain is found deterministically in $\mathrm{poly}(q)$ time.
+
+\textbf{Existence.} Choose a prime $p$ strictly between $2^n$ and $2^{n+1}$ by Bertrand's postulate, for $n\ge1$. Use independent random polynomials of degree below $K$ over $\mathbb F_p$, one per step. Retain an address from the parent if its polynomial value, as a standard integer representative, is below $\lfloor p/2\rfloor$. Evaluations on any $K$ distinct addresses are independent uniform field elements by interpolation [3]. Each survival probability is between $1/3$ and $1/2$.
+
+Condition on the parent and fix a pair differing on at least $K$ parent addresses. The probability of missing the first $K$ differences is at most $(2/3)^K$. If fewer than $K$ addresses exist this failure event is empty. Union bounding over steps and pairs and using the expected final domain size gives
+\[
+ \Pr[\text{any failure or nonempty last domain}]
+ \le m\,2^{2s}(2/3)^K+2^n2^{-m}<1.
+\]
+For the last inequality use $(2/3)^2<1/2$ and $m=n+2$. Each test stores only $K$ coefficients and a modulus of $O(n)$ bits per coefficient or modulus.
+
+\hd{Deterministic construction under the collapse}
+A bad step is witnessed by $i,u,v$, a list of $K$ distinct parent differences, and the universal assertion that no child difference exists. This is $\Sigma_2^P$ on the short description. A nonempty last domain has an NP witness. Thus goodness is in $\Pi_2^P$ after ordinary syntax checks. One may allow any modulus in the indicated range for the search, since (1) and emptiness are checked directly. Existence of a good completion of a fixed prefix lies in $\Sigma_3^P$. Under $\PP=\NP$ choose the bits by polynomially many prefix tests. Existence, rather than a random choice, drives the final algorithm.
+
+\newpage
+\titleline{Only the restricted supports are enumerated}
+\hd{3\quad A deterministic sparse sketch}
+For each parent $D_i$ maintain the following linear sketch of $f$ restricted to $D_i$. For every one of the first $M=2Kn+1$ primes $r$ and every residue $b$ store
+\[
+ \bigoplus_{\substack{x\in D_i,\ x\bmod r=b\\ f(x)=1}} (1,x).
+\]
+The first $M$ primes are polynomial in $M$ by the prime number theorem. A sieve, direct membership tests and sequential scans over all buckets take polynomial space and polynomial time per record in $q$. The sketch is maintained for dense functions too. Decoding is invoked only on sparse differences.
+
+For a support of size at most $K$, collect each candidate $x$ seen in a value $(1,x)$. Retain $x$ if its own bucket has that value for more than $Kn$ primes. Two different addresses collide for at most $n$ primes, which must divide their nonzero difference. A true point is isolated for at least $M-(K-1)n>Kn$ primes. An absent point meets any support point for at most $Kn$ primes. This proves exact recovery, including for zero support.
+
+\hd{4\quad Backwards decoding}
+Start with any valid $g$ by NP search. It agrees with the target on $D_m$. At step $i=m-1,\ldots,0$, suppose $E_g$ agrees on $D_{i+1}$. By (1) applied to $g,w_*$, the residual $(E_g\oplus f)|_{D_i}$ has fewer than $K$ ones.
+
+Enumerate only the solutions of $x\in D_i$ and $E_g(x)=1$. For a given address prefix, existence of such a completion is in NP. A depth-first traversal prunes empty prefixes under $\PP=\NP$. With $a_i$ solutions this takes $O(1+na_i)$ prefix tests and polynomial space. No list of those solutions is retained. The decisive charge is
+\[
+ a_i\le |\operatorname{supp}(f)\cap D_i|+K\le h+K.
+\]
+Toggle each enumerated point into the saved parent sketch and decode the resulting error list $R_i$. Choose a valid $g'$ satisfying
+\[
+ \forall x\in D_i,\qquad E_{g'}(x)=E_g(x)\oplus {\bf1}[x\in R_i].
+\]
+An extension of a proposed description prefix is a $\Sigma_2^P$ question, and $w_*$ guarantees existence. Replace $g$ by $g'$ and discard the error list. Each stage starts with a fresh $s$-bit description. After $m$ stages agreement holds on $D_0$. Multiplication by $m$ and the additive $K$ are absorbed in $p(q)$, proving Theorem 1.
+
+\newpage
+\titleline{Three streams and a smaller lower-bound target}
+\hd{5\quad Common masks and sparse events}
+Let $x(a)$ be one of $000,100,010,001$ at each address, as in [2]. The raw tables have $z_i=x_i\oplus b$ for an arbitrary common mask $b$. Define $r_i=z_i\oplus z_{i-1}$ cyclically. The missed-refutation bit is $d_i=1-r_i$. Assume a public polynomial-time evaluator with a common valid description for $x$. Each edge has a derived evaluator, even if no small description exists for the mask.
+
+Send updates to each incident edge sketch. Decode the three edges independently and complement the outputs. If a joint description is desired, use $\Sigma_2^P$ prefix search for one matching all recovered edges at all addresses. Since $x_i$ is the AND of its two incident differences, the triple is unique. With $u$ addresses having a nonzero triple, $\sum_i|\operatorname{supp}(r_i)|=2u$. The total postprocessing time is $(1+u)\mathrm{poly}(q)$ even for a dense mask. Reading all raw records is still charged. This does not turn arbitrary SAT executions into promised streams.
+
+\hd{6\quad A conditional separation}
+Put $L=2^{\lceil\sqrt n\rceil}$ and use descriptions of ordinary fan-in-two Boolean circuits on $n$ inputs with at most $n^2$ gates, in a fixed padded polynomial-size encoding. A list gives exactly $L$ distinct addresses of ones in arbitrary order. Every unlisted bit is zero.
+
+\textbf{Hypothesis H.} No deterministic uniform one-pass multitape algorithm, on all such lists promised to have a circuit within the gate cap, outputs some circuit within that cap with simultaneous $O(L^{1.01})$ time and $O(L^{0.01})$ work bits. All computation including finalization is charged.
+
+\textbf{Corollary.} H implies $\PP\ne\NP$. Under equality, Theorem 1 gives $L\,\mathrm{poly}(n)$ time and $\mathrm{poly}(n)$ space because $h=L$ and $n=O(\log^2 L)$. This contradicts H. The promise is nonempty, for example by fixing the first $n-\lceil\sqrt n\rceil$ bits to zero.
+
+\textbf{Decision variant.} The corresponding lower bound for exact deterministic two-pass membership on lists without the small-circuit promise also suffices. Cap the first-pass algorithm using its promised-case polynomial bounds. Reject on failure or invalid output. Enumerate the candidate positives with polynomial delay, aborting at $L+1$. Require exactly $L$, then check every listed address on pass two. Distinctness makes this exact on all valid lists. Both variants still have open lower bounds.
+
+\newpage
+\titleline{Where the separation attempt stops}
+\hd{7\quad Distinguishing the proof from its hypothesis}
+A large raw universe alone cannot prove H. Even without collapse, exhaustive search over short descriptions and addresses can implement the same tests in polynomial space in $q$ if time is unrestricted. The only stream access is the one sketching pass. A bound based solely on the number of retained states cannot suffice.
+
+There is also a short-query limitation. Every search and enumeration test used above lies within the first three existential levels of the polynomial hierarchy on inputs of length $\mathrm{poly}(q)$. Without assuming collapse, an algorithm with a $\Sigma_3^P$-complete oracle has the same resource estimates counting query writing and unit answers. For H these queries are polylogarithmic in $L$. A lower-bound argument insensitive to such gates cannot work. The method is related to streaming hardness magnification [4].
+
+\hd{An explicit oracle test}
+Let $A$ be true quantified Boolean formulas. Then $\PP^A=\NP^A=\mathsf{PSPACE}$ by polynomial-space simulation and completeness. The algorithm above works with that oracle, even with ordinary circuits as outputs. For the usual multilinear extension over efficiently represented finite fields, each value is also computable in polynomial space by summing the Boolean-cube interpolation formula term by term, reusing the workspace. Boolean queries remain available by restriction. Thus giving access to this extension also permits recovery. This check supplies neither a nonrelativizing nor a nonalgebrizing proof of H [5].
+
+\hd{Finite audit and references}
+The accompanying test uses smaller thresholds and directly checks (1) at each step. It enumerates candidate descriptions as finite sets. These tests exercise the combinatorial claims and masking identity. They do not implement a polynomial-time hierarchy collapse or establish a lower bound.
+
+{\small
+[1] Project. \href{https://github.com/j15marti/pvsnp/blob/main/latex/arbitrary_order_2026-12-21/Arbitrary_Order.tex}{Arbitrary-order reconstruction without a distance gap}, 2026.\par
+[2] Project. \href{https://github.com/j15marti/pvsnp/blob/main/latex/three_masked_streams_2026-12-21/Triangle.tex}{Recovering odd-cycle failures from three masked streams}, 2026.\par
+[3] S. Vadhan. \href{https://people.seas.harvard.edu/~salil/pseudorandomness/basic.pdf}{Pseudorandomness}, 2012. Section on limited independence.\par
+[4] D. McKay, C. Murray and R. Williams. \href{https://people.csail.mit.edu/rrw/MCSP-MKTP-stoc19.pdf}{Weak Lower Bounds on Resource-Bounded Compression Imply Strong Separations of Complexity Classes}, STOC 2019.\par
+[5] S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization}, 2009.
+}
+\end{document}

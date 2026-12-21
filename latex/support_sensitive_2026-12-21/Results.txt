@@ -1,0 +1,4 @@
+Exact sparse recovery: 697 supports
+All 8-address tables x masks: 65536 cases. Layer sizes: [8, 7, 5, 3, 2, 1, 0]
+Varying support with cancelling updates: 129 cases. Layer sizes: [128, 70, 37, 19, 12, 6, 3, 1, 0]
+All 8 local triangle/mask combinations passed.
