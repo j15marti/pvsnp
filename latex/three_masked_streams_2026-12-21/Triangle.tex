@@ -1,0 +1,89 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr,booktabs,hyperref}
+\definecolor{ink}{HTML}{123451}\definecolor{teal}{HTML}{00685F}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Recovering odd-cycle failures from three masked streams}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{teal}COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{ink}Conditional result \quad / \quad 21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}P versus NP \quad / \quad Three masked streams}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\raggedbottom
+\newcommand{\hd}[1]{\par{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{ink}#1\par}}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\begin{document}
+\titleline{Recovering odd-cycle failures from three masked streams}
+\textbf{Conditional separation.} A specific one-pass lower bound would imply $\PP\ne\NP$. We prove the implication and leave its lower-bound hypothesis open. The input promise and recovery problem below are separate from SAT.
+
+\hd{1\quad How the dependence removes a hidden bit}
+Let $x_i$ be the SAT status of formula $i$, and $y_i$ indicate an affordable sound refutation. In a three-cycle $x_i=y_{i+1}$ and $x_i+y_i\le1$, with indices modulo three. Thus $x$ lies in $D=\{000,100,010,001\}$. The missed-refutation indicators are $d_i=1-x_i-x_{i-1}$. Their sum is $3-2\sum_i x_i$. The identity alone does not locate a costly input.
+
+For any common bit $m$, put $z_i=x_i\oplus m$ and $r_{ij}=z_i\oplus z_j$. Then
+\[
+ x_i=r_{ij}\land r_{ik},\qquad d_i=1-r_{i-1,i}
+ \quad(\{i,j,k\}=\{1,2,3\}).
+\]
+Indeed, only the unique 1, if present, differs from both other coordinates. For the streaming problem we retain precisely this four-symbol restriction.
+
+\hd{2\quad A promise problem with an independent size measure}
+Set $N=2^n$. The public header describes an ordinary Boolean circuit $E(w,a)\in D$ with seed length $s\le n^3$, address $a\in\{0,1\}^n$ and encoded size at most $n^4$. The distance between two seeds counts addresses on which their triples differ. Write $k=n^2$. Every pair has distance at most $k$ or at least $N/8$. Duplicates are allowed.
+
+The input has three consecutive streams. Each lists every address exactly once, in arbitrary order, paired with bit $z_i(a)=E_i(w_*,a)\oplus m(a)$. One hidden seed $w_*$ and one arbitrary mask function $m$ apply throughout. Read the streams once in order. Retain only the work tapes. Output a Boolean circuit of at most $n^{12}$ bits computing all three $d_i$ at every address. No seed recovery is required. We use sufficiently large $n$ throughout.
+
+\textbf{Hypothesis H.} No uniform deterministic multitape machine solves this promise problem in one pass with simultaneous $O(N^{1.01})$ total time and $O(N^{0.01})$ work bits. Charge header processing, all offline computation and final output. No advice or external storage is allowed.
+
+\textbf{Theorem.} H implies $\PP\ne\NP$. In fact $\PP=\NP$ gives $N\,\mathrm{poly}(n)$ total time and $\mathrm{poly}(n)$ work bits. The powers in H are in the number of addresses. The explicit record length contributes only a logarithmic factor.
+\newpage
+\titleline{One pass suffices under the collapse}
+\hd{3\quad A short probe list separates distant seeds}
+Choose $L=16(s+1)$ addresses with replacement. For a fixed pair differing on at least $N/8$ addresses, the chance that all probes miss is at most $(7/8)^L$. Since $2^{2s}(7/8)^L<1$, a list exists that hits every distant pair. The gap promise turns this into the following exact test for a candidate list $P$:
+\[
+ \forall u,v,a_0,\ldots,a_k\quad
+ E_u|_P=E_v|_P\ \Longrightarrow\
+ \text{the } a_j\text{ are not distinct or some }E_u(a_j)=E_v(a_j).
+\]
+Here $E_u(a)=E(u,a)$. The predicate after the universal block takes polynomial time in $n$. Existence of a completion of a prescribed list prefix is in $\Sigma_2^P$. Under $\PP=\NP$, polynomial hierarchy collapse and prefix search construct a list deterministically in polynomial time. The timer includes this search. No exact distance computation is needed.
+
+Retain the three stream bits at each probe during the scan. Decode the unmasked values by the identity on page 1. A seed $v$ matching these probes exists, and NP prefix search finds it under the same assumption. Its table disagrees with the hidden table at most $k$ times. In particular every predicted edge differs from its true edge on at most $k$ addresses. This argument does not require transitivity of closeness.
+
+\hd{4\quad Locating sparse disagreements without rereading}
+Fix one edge. Its error bit $e$ is the XOR of the two raw streams and the edge predicted by $E_v$. During the sole input scan, store the linear summaries below for the raw streams alongside the probes. After finding $v$, enumerate all $N$ addresses from a counter and add the predicted edge to the two stored summaries by XOR. This offline sweep requires no further input access.
+
+For each of the first $M=2kn+1$ primes $p$, and residue $b$ modulo $p$, maintain
+\[
+ \bigoplus_{a\bmod p=b,\ e(a)=1}(1,a).
+\]
+Use the integer represented by the address for reduction modulo $p$. XOR is bitwise. The primes are polynomial in $n$ by the usual prime number bounds. A sieve and even sequential scans over all buckets cost polynomial time per record.
+
+For decoding, collect every address $a$ appearing in a bucket value $(1,a)$. Keep it if its own bucket equals $(1,a)$ for more than $kn$ primes. A support point collides with another support point for at most $(k-1)n$ primes, since a nonzero difference below $2^n$ has at most $n$ distinct prime divisors. A nonsupport point shares a bucket with any support point for at most $kn$ primes. Thus the test recovers the support exactly, including the empty case.
+\newpage
+\titleline{Accounting and the boundary of the result}
+\hd{5\quad From errors to a circuit}
+For all three edges, correct the predicted bit by XOR with membership in the recovered list. Output the complemented incoming edge at each vertex. Hardwire $v$ and share $E$ across edges. At most $3k$ equality tests on $n$ bits add $O(kn)$ gates. A standard indexed gate list uses fewer than $n^{12}$ bits for all sufficiently large $n$. The mask can have arbitrary circuit complexity.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Stage & Time under $\PP=\NP$ & Retained bits\\
+\midrule
+Probe construction and seed search & $\mathrm{poly}(n)$ & $\mathrm{poly}(n)$\\
+Input scan and offline sweep & $N\,\mathrm{poly}(n)$ & $\mathrm{poly}(n)$\\
+Prime tables and support recovery & $\mathrm{poly}(n)$ extra & $\mathrm{poly}(n)$\\
+Circuit assembly and writing & $\mathrm{poly}(n)$ & $\mathrm{poly}(n)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every fixed polynomial in $n$ is $o(N^{0.01})$. Thus the algorithm contradicts H under the collapse, proving the theorem. The polynomial degrees do not depend on the header.
+
+\hd{6\quad Two controls and a limitation}
+\textbf{Pure space cannot prove H.} Exhaustive enumeration of lists, seeds and the universal block uses polynomial space in $n$ with unbounded time. The same one-pass summaries suffice. Any proof of H must account for time.
+
+\textbf{Intermediate distances matter.} Partition the addresses into blocks of $2k$ consecutive addresses, ignoring a final remainder. Allow the zero table and a single $100$ block selected by its index. Such an evaluator fits the header for large $n$. To leave at most $k$ errors for every pair, a fixed probe set must hit every block, requiring $\lfloor N/(2k)\rfloor$ probes. This defeats this probe method without the gap. It does not prove H.
+
+\textbf{Scope.} We do not derive the gap for arbitrary SAT histories. Nor do we prove H. The short-header search uses the collapse in a manner that extends to a shared oracle with oracle gates allowed in the output. No nonrelativizing or nonalgebrizing separation follows from this argument alone. The problem is inspired by streaming hardness magnification [1] and the repository's online-prediction note [2]. It requires neither a cycle compiler nor a minimum hard SAT instance.
+
+{\footnotesize [1] McKay, Murray and Williams, \href{https://people.csail.mit.edu/rrw/MCSP-MKTP-stoc19.pdf}{Weak Lower Bounds on Resource-Bounded Compression Imply Strong Separations of Complexity Classes}, STOC 2019.\par
+[2] \href{https://github.com/j15marti/pvsnp/blob/main/latex/online_prediction_2026-12-21/Online_Prediction.tex}{Online prediction and hidden circuits}, project manuscript, 21 December 2026.\par
+[3] Aaronson and Wigderson, \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization}, 2009.}
+\end{document}

@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Three masked streams and a conditional P vs NP result · December 21, 2026
+
+[Proof (PDF)](latex/three_masked_streams_2026-12-21/Triangle.pdf) · [LaTeX](latex/three_masked_streams_2026-12-21/Triangle.tex) · [Exhaustive small checks](latex/three_masked_streams_2026-12-21/check.py)
+
+**P vs NP remains open.** Under P = NP, a deterministic one-pass algorithm recovers all three failure indicators from separately ordered, commonly masked streams under a distance-gap promise. It uses polylogarithmic workspace and near-linear total time, including an offline sweep over generated addresses. Ruling out simultaneous time $O(N^{1.01})$ and space $O(N^{0.01})$ for this promise problem would separate P from NP. That lower bound is unproved. The promise has not been established for arbitrary SAT computations.
+
 ## Conditional separation from split checkpoint compression · December 21, 2026
 
 [LaTeX proof](latex/cauc_split_checkpoint_2026-12-21/CAUC_Split_Checkpoint.tex) · [Proof commit](https://github.com/j15marti/pvsnp/commit/8fd96cb502653a7b709a21ed7bda1844f7fbc998)
