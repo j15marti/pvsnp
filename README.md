@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from prediction on independent pairs · December 21, 2026
+
+[Four-page proof (PDF)](latex/paired_history.pdf) · [LaTeX source](latex/paired_history.tex)
+
+**P versus NP remains open.** For a fixed XOR of independently clocked programs, P = NP would rule out even weak equality prediction at every sufficiently large length within the stated budget, including tests with adaptive SAT gates. The paper gives an entropy bound for transcript collisions, a rare-event counterexample, and the exact reduction back to one-input prediction. The predictor hypothesis is unproved and the proof relativizes.
+
 ## Conditional separation from permissive local-window invariants · December 21, 2026
 
 [LaTeX proof](latex/conditional_local_window_invariants.tex)

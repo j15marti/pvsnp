@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{153753}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\textcolor{ink}{COMPUTATIONAL COMPLEXITY}}\rhead{\textcolor{accent}{Conditional result}}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\hdr}[1]{\section*{\color{ink}#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Predicting equality of two computations\\[4pt] at the iterated-logarithm clock}\\[9pt]
+Research note $\cdot$ 21 December 2026
+\end{center}
+\textbf{Conditional theorem.} A small test that distinguishes equal outputs
+from unequal ones on an inverse-subpower fraction of independent pairs
+would separate $\PP$ and $\NP$. The test may abstain and use adaptive SAT
+gates. The needed test is unproved. We also show why the pair formulation
+alone cannot settle the problem.
+
+\hdr{1. One fixed Boolean function}
+All logarithms are binary. For $n\ge4$ put
+\[
+ B=n^{\max(2,\log^* n)},\quad h=\lceil\log n\rceil,\quad
+ m=\lfloor n/h\rfloor.
+\]
+Use the usual tower thresholds for $\log^*$. Enumerate all binary
+programs in length-lexicographic order, treating bad codes as zero.
+Split an $n$-bit string into $h$ disjoint $m$-bit blocks $x_i$ and an
+ignored suffix. On each block run program $i$ on $(1^n,x_i)$ for
+$\lfloor B/(2h)\rfloor$ steps of a fixed universal interpreter. Return
+zero on timeout or malformed output. Let $U_n$ be the XOR of these bits
+and put $F(x)=(-1)^{U_n(x)}$. Use an interpreter with polynomial overhead
+for each fixed multitape program. The cap counts interpreter steps.
+External clocking and setup take $O(B\log B+\mathrm{poly}(n))$ bit
+operations with a binary counter. The interpreter need never print a
+truth table of $U_n$.
+
+\hdr{2. The open hypothesis}
+A test $K(x,y)\in\{-1,0,1\}$ predicts unequal, abstains or predicts
+equal, respectively. Use nonuniform Boolean DAGs with arbitrary sharing,
+ordinary bounded fan-in gates and SAT gates on explicitly wired strings
+of a fixed encoding. Charge the entire description including routing,
+constants, query bits, and both outputs encoding the trit. Define
+\[
+ D(K)=\left|\mathbb E_{X,Y} K(X,Y)F(X)F(Y)\right|
+\]
+for independent uniform inputs. The absolute value permits global reversal.
+
+\textbf{Hypothesis H.} Along one unbounded sequence of $n$, tests of
+size $B^{o(1)}$ have $D(K)\ge B^{-o(1)}$. Equivalently the logarithms of
+size and reciprocal signal are both $o(\log B)$ on that sequence.
+For coverage $q$ and conditional accuracy $1/2+\eta$, the signal is
+$2q|\eta|$. This charges the probability of reaching the tested pairs.
+
+\newpage
+\hdr{3. What the pair test buys}
+\begin{lemma}[Fixing an anchor]
+For any Boolean target with sign $F$ and any such test of size $s$,
+there is a one-input predictor of size polynomial in $s+n$ with
+advantage at least $D(K)/2$. Conversely a predictor of advantage
+$\epsilon$ gives a test of signal $4\epsilon^2$.
+\end{lemma}
+\begin{proof}
+Orient the sign to make the expectation nonnegative. Average over $Y$
+and fix one $y$ for which the inner expectation is at least $D(K)$.
+Hardwire $y$ and the single bit $F(y)$, then predict by $K(x,y)F(y)$.
+Replace all abstentions by one common sign. The better of the two
+choices attains at least the mean correlation, since their average
+contribution on abstentions is zero. Correlation equals twice advantage.
+In reverse, multiply the two predicted signs and use independence.
+\end{proof}
+Because $n=B^{o(1)}$, H is equivalent to weak one-input prediction
+with the same asymptotic budgets in the same SAT-gate model.
+No efficient method of choosing the anchor is required.
+
+\hdr{4. A way to test overlapping computations}
+Let $Z(x)$ be any deterministic transcript computed in the test model.
+It can record checkpoints, shared predecessor labels or patch identifiers.
+Set $p_z=\Pr[Z=z]$ and $b_z=\mathbb E[F\mid Z=z]$ on its support.
+For the test that votes equal on a collision and abstains elsewhere,
+independence gives the exact identity
+\[
+ D=\sum_z p_z^2 b_z^2 . 
+\]
+For a support of size $M$, Cauchy--Schwarz gives
+\[
+ D\ge (\sum_z p_z|b_z|)^2/M\ge I(U_n;Z)^2/M .
+\]
+The last step uses $H(U_n)\le1$ and the binary entropy chord
+$H_2((1+b)/2)\ge1-|b|$. Thus small support and appreciable information
+suffice. With $Z=X$, all information is retained but $D=2^{-n}$.
+An identity transcript cannot certify the required signal by this test.
+
+There is a useful entropy version. Put $a=\sum p_z|b_z|>0$ and
+$w_z=p_z|b_z|/a$. Since $p$ is a mixture with weight $a$ on $w$,
+concavity gives $H(p)\ge aH(w)$. Jensen's inequality gives
+$\sum w_z^2\ge2^{-H(w)}$. Consequently
+\[
+ \boxed{D\ge a^2 2^{-H(Z)/a}.}
+\]
+Thus $a\ge B^{-o(1)}$ and $H(Z)=o(a\log B)$ suffice for H if the
+transcript description fits. The same holds replacing $a$ by positive
+mutual information, since the bound increases with $a$.
+
+\newpage
+\hdr{5. The forbidden region}
+\begin{theorem}
+If $\PP=\NP$, some constant $\delta>0$ satisfies, for every sufficiently
+large $n$ and every test of size at most $B^\delta$,
+\[
+                         D(K)<B^{-\delta}.
+\]
+In particular H implies $\PP\ne\NP$.
+\end{theorem}
+\begin{proof}
+Assume equality. For an integer $k$ let $L=2^k$. A uniform random
+$L$-bit table has, against a fixed predictor on $k$ bits, probability
+at most $\exp(-2L^{3/4})$ of agreement at least $1/2+L^{-1/8}$ by
+Hoeffding's inequality. There are at most
+$2^{O(L^{1/4}\log L)}$ ordinary circuits of at most $L^{1/4}$ gates
+over a fixed complete basis. For all large $k$ some table defeats all of
+them. We use multiples of eight for $k$ so all thresholds are exact.
+
+Given $1^L$ and a prefix, existence of such a completion is a fixed
+$\Sigma_2^P$ predicate. Guess the remaining bits, universally quantify
+a circuit code, ignore malformed codes and score the circuit on all $L$
+addresses. This is polynomial in $L$. Under equality the predicate
+has one deterministic polynomial-time decider. Trying zero first at
+each successive position constructs the first good table in polynomial
+time including all $L$ calls. This is the elementary explicit construction
+step related to range avoidance~\cite{korten}.
+
+Choose a fixed program using this decider with
+$k=8\lfloor\lfloor\log B\rfloor/(8r)\rfloor$ for a fixed integer $r$.
+It returns the constructed table bit at the address in the first $k$
+block bits. Here $k\le m$ eventually. Including simulation, its cost is
+at most $C_r(n+L)^d$ for a constant $d$ independent of $r$.
+Indeed one algorithm can take $r$ as data in binary, and a fixed
+interpreter simulates it with polynomial overhead. Choose $r>2d$.
+As $L=\Theta(B^{1/r})$ and $n=B^{o(1)}$, this program finishes inside
+its cap for every sufficiently large $n$. Its fixed index eventually
+occurs among the first $h$ programs.
+
+By the anchor lemma, a violating test gives advantage at least
+$B^{-\delta}/2$. Replace every SAT gate by a circuit for the assumed
+polynomial-time solver. A size-$s$ description has at most $s$ calls
+of length at most $s$. Standard time-to-circuit simulation, even with
+quadratic overhead per call, gives total size $(s+n)^{O(1)}$ with a
+fixed exponent. Feed outputs to later calls in topological order.
+\newpage
+\hdr{6. Fixing the other blocks}
+Write the resulting upper bound as $(s+n)^e$, increasing $e$ to
+absorb constants and an output negation. Take
+$0<\delta<\min\{1/(8r),1/(4re)\}$. On fixing all bits except the $k$
+address bits of the selected program, the target becomes the hard
+table or its complement. The other programs cannot see these bits.
+By averaging, some fixing preserves the advantage against this
+restricted target. Negate if necessary. The resulting circuit has
+\[
+ (B^\delta+n)^e<L^{1/4},\qquad
+ B^{-\delta}/2>L^{-1/8}
+\]
+eventually, contradicting the defining table property. This proves
+the theorem.
+\end{proof}
+
+\hdr{7. Limits and next test}
+The independent blocks let one fixed target handle an unknown solver
+exponent at every large length. The hard table is generated inside one
+program. There is no assumption that a transcript must replay it.
+For a time-$T$ multitape implementation, head moves and peak tape
+usage are $O(T)$ and cumulative visited space is $O(T^2)$.
+These are upper bounds. The entropy in Section 4 is distributional.
+
+The factor $1/a$ in the entropy cost can matter. Let a transcript have
+one atom of mass $1-t$ with a balanced label, and $M$ further atoms
+of equal total mass $t$ with deterministic labels, half of each sign.
+Then $I=a=t$, $H(Z)=H_2(t)+t\log M$, and $D=t^2/M$.
+Taking $t$ near $1/\log B$ and $M$ near $B$ gives bounded entropy and
+inverse-logarithmic information but only polynomially small collision
+signal in $B$. Dyadic choices realize this example on uniform bits.
+It concerns the collision test alone.
+
+The proof relativizes with consistent oracle access and does not
+establish a nonalgebrizing mechanism. Chen's average-case theorem
+for NQP against restricted circuits~\cite{chen} motivates weak
+prediction but supplies no upper bound for this target. The concrete
+missing step is to construct a cheap transcript retaining enough
+biased mass, or another test meeting H. No such construction is known
+here. The theorem does not assert that H follows from a class collapse.
+
+\begin{thebibliography}{9}\small
+\bibitem{korten} O. Korten. \href{https://arxiv.org/abs/2106.00875}
+{The Hardest Explicit Construction}. FOCS 2021.
+\bibitem{chen} L. Chen. \href{https://eccc.weizmann.ac.il/report/2019/031/}
+{Non-deterministic Quasi-Polynomial Time is Average-Case Hard for ACC Circuits}.
+FOCS 2019.
+\end{thebibliography}
+\end{document}
