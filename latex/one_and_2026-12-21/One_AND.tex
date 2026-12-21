@@ -1,0 +1,157 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,geometry,hyperref,fancyhdr,booktabs}
+\geometry{left=.9in,right=.9in,top=.93in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=30pt}
+\definecolor{navy}{HTML}{17334B}
+\definecolor{accent}{HTML}{096B67}
+\definecolor{ice}{HTML}{EFF7F5}
+\definecolor{muted}{HTML}{475F72}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={One AND and partial truth tables}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{muted}P versus NP\quad /\quad Research note}
+\fancyfoot[L]{\small\sffamily\color{muted}21 December 2026\qquad One AND and partial truth tables}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\raggedbottom\emergencystretch=2em\linespread{1.06}
+\newcommand{\topic}[2]{{\sffamily\bfseries\color{accent}#1\par}\vspace{1pt}{\color{navy}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{navy}#1}\par\nobreak}
+\newcommand{\boxit}[1]{\par\vspace{4pt}\begingroup\setlength\fboxsep{11pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}\endgroup\par\vspace{2pt}}
+\newcommand{\SAT}{\mathsf{SAT}}\newcommand{\UNSAT}{\mathsf{UNSAT}}
+
+\newcommand{\pp}{\mathsf{P}}\newcommand{\np}{\mathsf{NP}}\newcommand{\co}{\mathsf{coNP}}\newcommand{\ph}{\mathsf{PH}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\pl}{\operatorname{polylog}}
+\newcommand{\ok}{\hfill$\square$}
+\newcommand{\plink}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\F}{\FF_2}
+\newcommand{\TV}{\operatorname{TV}}
+\begin{document}
+\topic{01\quad /\quad RESULT}{One AND gate and partial truth tables}
+{\large Exact consistency, a streaming equivalence and an oracle test}
+
+\boxit{\textbf{Status.} We prove an NP-completeness statement, a uniform streaming characterization of $\pp=\np$, a separate conditional separation and state lower bounds. The ordinary time lower bound remains open. No unrestricted separation or priority claim is made.}
+
+\hd{Problem}
+Given $1^n$, read records $(x,b)$ with $x\in\{0,1\}^n$ and $b\in\{0,1,*\}$. A star imposes no requirement. Missing addresses are unconstrained. Decide if an acyclic circuit with constants, XOR, NOT, free fanout and at most \emph{one binary AND} agrees with every specified bit. Repeated addresses are allowed, although hardness will hold with distinct addresses. Call the task one-AND consistency.
+
+The sparse encoding charges the actual records. A complete presentation lists all $N=2^n$ addresses once, in any order, allowing stars. This is a partial-function problem. A fully specified Boolean table is a different case. Arithmetic on bits below is over $\FF_2$.
+
+\hd{Theorems}
+\textbf{1.} Sparse one-AND consistency is NP-complete even on addresses of weight at most two. With zero AND gates the problem reduces to linear equations.
+
+\textbf{2.} $\pp=\np$ if and only if one-AND consistency on arbitrary finite streams has a uniform deterministic one-pass algorithm with initialization, worst-case update time, finalization and workspace all polynomial in $n$. The same characterization holds with a supplied unary mistake allowance $k$, measuring resources in $n+k$.
+
+\textbf{3.} On both sparse streams and complete presentations the exact deterministic one-pass space bound is $\Theta(n^3)$ bits with unrestricted time. A specified oracle-gate enlargement on pages 6--7 requires exponential state at infinitely many lengths even with a collapsing oracle.
+
+The model handles all parities with zero AND gates. Its main difficulty is fitting a single product from only partial information about its values.
+\newpage
+\topic{02\quad /\quad PROOF}{The three nonzero vectors are three colors}
+\hd{Normal form}
+Without an AND gate every signal is affine. With one AND, both inputs are affine and every later gate is affine in the original inputs and the product. Expanding constants into the affine remainder gives
+\[
+  f(x)=(a\cdot x)(b\cdot x)+c\cdot x+d .
+\]
+Conversely these $3n+1$ bits specify an implementation with $O(n)$ XOR gates and at most one AND. This proves NP membership, including all hidden wiring costs up to polynomial factors. The normal form allows either product input to be reused anywhere.
+
+\hd{Reduction}
+Given a simple graph $G$ on $n$ vertices, write $e_i$ for the $i$th unit vector. Supply
+\[
+ f(0)=0,\qquad f(e_i)=0\quad(1\le i\le n),\qquad
+ f(e_i+e_j)=1\quad(ij\in E(G)).
+\]
+Do not impose a zero on nonedges. For any candidate the four-value difference is
+\[
+ f(0)+f(e_i)+f(e_j)+f(e_i+e_j)=a_i b_j+a_j b_i .
+\]
+The affine terms cancel. This determinant is one precisely when $(a_i,b_i)$ and $(a_j,b_j)$ are different nonzero vectors in $\FF_2^2$. Every edge therefore joins distinct colors among $01,10,11$. Isolated vertices can be colored arbitrarily.
+
+For the converse take a proper three-coloring as those column vectors, put $d=0$, and set $c_i=a_i b_i$. The unit values vanish and every edge gets one. This is a polynomial reduction from 3-colorability [1]. Its explicit bit length is $O(n(1+n+|E|))$.\ok
+
+\hd{Why stars matter}
+The triangle admits a solution using all three colors. A fourth vertex adjacent to all three makes a solution impossible. On a fully specified table one can instead read off the affine part and all pair differences, verify the quadratic expansion, then test whether the alternating coefficient matrix has rank at most two. A nonzero such matrix has a nonsingular two-coordinate principal block. Its two columns generate the matrix by the determinant formula, as follows by solving for each column on those two coordinates.
+\newpage
+\topic{03\quad /\quad STREAMING}{A small summary keeps every candidate alive or excluded}
+Write $D=1+n+\binom n2$ and $\phi(x)$ for the vector of squarefree monomials through degree two. A record gives a row $(\phi(x),b)$, skipping stars. For each coefficient vector $v$ its violation bit is the dot product with $(v,1)$. The rows of any basis of their span impose exactly the original system. A basis is kept online by binary Gaussian elimination [2]. This reduction of the stream is unconditional. Deciding whether the resulting linear conditions admit the required product is a separate question.
+
+\hd{Robust version}
+For at most $k$ violated records, keep $k+1$ initially empty bases. Offer each row successively to these bases, inserting it into the first one where it increases rank. Otherwise discard it. Store the \emph{original} inserted row together with any reduced pivot data. A discarded violation for any proposed $v$ implies at least one original inserted violation in each basis, since the discarded row lies in each span. Those are distinct occurrences, as each occurrence was inserted at most once. Thus either at least $k+1$ violations are retained or every violation is retained. This proves equality of the counts truncated at $k+1$, simultaneously for all candidates.
+
+This costs $O((k+1)(D+1)^2)$ stored bits plus bookkeeping. Worst-case update time is polynomial in $n+k$ even on sequential tapes. The retained records give an NP instance: guess the normal form and count its violations. Under $\pp=\np$ this gives polynomial finalization and workspace. Requiring the bound at $k=0$ gives the converse by page 2, since the number of graph records is polynomial. This proves Theorem 2. The order of records need not be known.
+
+\hd{A separate, weaker sufficient lower-bound target}
+Fix $L=2^{\lceil\sqrt n\rceil}$ records, allowing stars to fill unused slots. If no deterministic one-pass algorithm achieves simultaneous $O(L^{1.01})$ total time and $O(L^{0.01})$ state for $k=0$, then $\pp\ne\np$. Indeed Theorem 2 gives $L\poly(n)$ time and $\poly(n)$ state under equality. This is an unproved hypothesis about computational efficiency. The polynomial state summary excludes a space-only proof for this target.
+\newpage
+\topic{04\quad /\quad SHARP STATE BOUND}{A prefix can encode a three-dimensional array}
+Assume $n\ge9$ and let $r=\lfloor n/3\rfloor$. Split the first $3r$ inputs into blocks $X,Y,Z$ of length $r$ and zero-pad unused positions in the prefix. For every array $T\in\{0,1\}^{r\times r\times r}$ give $r^2$ distinct records, in fixed pair order, all labeled zero:
+\[
+                 (X,Y,Z)=(e_i,e_j,T_{ij*})\qquad(1\le i,j\le r).
+\]
+The data are in the addresses. No repeated queries, wildcards or gaps in the record format are needed.
+
+\hd{A common distinguishing suffix}
+For distinct $T,T'$ choose $(i_0,j_0,k_0)$ where they differ. Define the ordinary one-AND function
+\[
+       g(X,Y,Z)=X_{i_0}\left(Z_{k_0}+\sum_{j=1}^r T_{i_0jk_0}Y_j\right).
+\]
+It is zero on the entire first prefix. On the second prefix it equals one at $(i_0,j_0)$. The same suffix for both prefixes specifies $g$ on all addresses of weight at least $n-2$. These addresses are disjoint from either prefix since $r+2<n-2$ for $n\ge 9$.
+
+A multilinear polynomial of degree at most $d$ is uniquely determined by its values on the radius-$d$ ball about the all-ones address. Substitute $x_i=1+z_i$, preserving the degree bound. At a point with support $S$ the value is the sum of coefficients indexed by subsets of $S$. Induct in increasing order of $|S|$ through $d$ to recover them all. Thus the suffix forces every legal one-AND candidate to equal $g$. The first stream accepts and the second rejects.
+
+\boxit{Every deterministic exact one-pass solver on arbitrary sparse records has at least $2^{r^3}$ configurations after these $r^2$ records. It needs at least $r^3$ state bits, even with unlimited computation.}
+
+The suffix can depend on the pair being distinguished. This is a state count, not a claim that an individual suffix retrieves a bit without knowing the selected slice.
+\newpage
+\topic{05\quad /\quad MATCHING UPPER BOUND}{What the cubic bound does and does not measure}
+A basis of augmented rows has at most $D+1=O(n^2)$ original records. Store each by its $n$-bit address and label. To test dependence without a dense matrix, enumerate every subset of retained records, using a binary counter of $D+1$ bits. Regenerate rows from their addresses and XOR the selected ones in a $D+1$ bit buffer. Keep the new record precisely when no subset sums to it. At the end enumerate normal forms and test the retained records. All loops terminate and the total workspace is $O(n^3)$, even during updates. The update time can be exponential in $n^2$.
+
+\boxit{The unrestricted-time deterministic one-pass space complexity on sparse streams is $\Theta(n^3)$ bits. This is unconditional. It neither requires nor rules out polynomial time with cubic space.}
+
+A complete configuration includes work tapes, control, heads and any accessible clock. The prefix lengths are identical. A write-only answer is produced at the end and no external transcript is free. The count in the previous proof is in bits of state, with the same asymptotic lower bound for ordinary binary work tapes.
+
+\hd{A fixed schedule retains the full lower bound}
+A naive padding of the sparse streams by stars at the end fails because the sets of prefix addresses depend on $T$. Instead put every possible prefix address $(e_i,e_j,v)$ for $v\in\{0,1\}^r$ in a fixed common order, with unused positions zero-padded. At exactly one address for each pair, namely $v=T_{ij*}$, write the label zero. Write stars everywhere else in this prefix. This is a lossless encoding of the same constraints.
+
+All prefixes now have identical address sets and lengths. Their maximum address weight is still $r+2$. Use the previous distinguishing suffix on the high-weight ball and stars on all remaining addresses. Each address occurs once, and the complete schedule is independent of the encoded array and the chosen test. The lower bound remains $r^3$ bits. The matching upper bound ignores stars.
+
+\hd{The gate-width jump}
+For affine functions the basis construction uses $O(n^2)$ bits. The same prefix method using $(e_i,v_i)$ in two equal blocks forces $\lfloor n/2\rfloor^2$ bits. To separate arrays differing in row $i$ and column $j$, use $Z_j+\sum_h v_{hj}X_h$, which vanishes on the first array. The radius-one high-weight ball forces that affine function. Thus one AND raises the exact space exponent from two to three.
+\newpage
+\topic{06\quad /\quad EXTENSION}{A degree bound scales the same suffix argument}
+For an ordinary XOR circuit with at most $d-1$ binary AND gates, the algebraic degree is at most $d$, even with arbitrary fanout [3]. Here is a direct proof. For zero AND gates the claim is immediate. Otherwise replace the first AND by a fresh input. The remaining circuit has degree at most $d-1$ by induction. Write its multilinear output as $P+zQ$ with $\deg Q\le d-2$. Substituting the product of the first two affine factors adds at most two to the degree of $Q$. Multilinear reduction only lowers degree.
+
+For every fixed $d\ge2$ the space bound with $d-1$ AND gates is $\Theta_d(n^{d+1})$. For the upper bound use degree-$d$ rows and store $O_d(n^d)$ original records as on page 5. Enumerate circuits in triangular form: each product takes two affine forms of inputs and earlier products, and the output is affine in the same signals. For the lower bound take $d+1$ equal blocks of length $r=\lfloor n/(d+1)\rfloor$. The first $d$ are unit vectors indexed by a tuple $i_1,\ldots,i_d$. The last is a free $r$-bit row of the encoded array. Require zero at each such record. Select the first $d-1$ indices by multiplying their selected coordinates and multiply that result by
+\[
+ Z_k+\sum_j T_{i_1,\ldots,i_{d-1},j,k}X^{(d)}_j .
+\]
+This uses $d-1$ products. A differing entry is exposed exactly as on page 4. The radius-$d$ suffix is disjoint for sufficiently large $n$. Fixed schedules follow by the star construction.
+
+For growing $d$ and $n>2d$, a simpler prefix uses all weight-$d$ points with zero or star. A product of $d$ selected coordinates picks exactly one of those points. The same suffix forces this product, giving $\binom nd$ state bits.
+\hd{A single oracle that creates the same regime}
+Fix one language $A$. At lengths $8^j$ ($j\ge1$) return TQBF on self-delimiting padded inputs, zero on malformed ones. Other lengths $m>8$ return the AND of the first $8^{\lfloor\log_8 m\rfloor}$ bits. Set all remaining lengths to zero. The language is PSPACE-complete under polynomial-time reductions: pad any formula with its length field to the next sufficient power of eight. The padding factor after encoding is at most eight.
+
+In the enlarged hypothesis class allow, in place of the single ordinary AND, one gate for $A$ of arity $m\le n$. Retain the original one-AND option. Count every input wire, including constants. XOR and NOT remain unrestricted. Set $d=8^j$ and $n=4d$. Every permitted gate computes a function of degree at most $d$: below or at length $d$ this follows from the number of inputs, above $d$ it follows from the product definition. Affine substitutions and affine output processing preserve the bound. Conversely a query of length $d+1$ implements any selected $d$-fold product, with an ignored final bit. The weight-layer proof therefore forces at least $\binom nd\ge2^{n/2}$ state bits in this one-gate enlargement.
+\newpage
+\topic{07\quad /\quad SCOPE}{What this tests about the two barriers}
+The lower bound holds for a fixed oracle even if a deterministic machine queries the oracle between records. Once two prefixes share a complete configuration, the common suffix and fixed answers make every subsequent step identical. Count all query buffers and do not allow a persistent external transcript. Even extension-oracle access cannot distinguish those equal configurations.
+
+For the PSPACE-complete $A$ above, $\pp^A=\np^A=\mathrm{PSPACE}$. Its standard multilinear extension $\widetilde A$ over the usual efficiently encoded fields is computable in polynomial space by enumerating Boolean points and accumulating their interpolation terms. Boolean queries remain available at Boolean points. Consequently $\np^{\widetilde A}=\pp^A=\mathrm{PSPACE}$, as in Aaronson and Wigderson [4].
+
+\boxit{The lift allowing an oracle gate in the fitted circuit fails under both collapses. The ordinary example records and labels are unchanged. The admissible circuit class changes. Keeping the target class ordinary while giving only the solver an oracle leaves the polynomial basis argument intact.}
+
+Thus the example is a barrier audit of a specified gate extension, not an unrestricted nonrelativizing or nonalgebrizing proof. It cannot supply the missing ordinary lower bound.
+
+\hd{An attempted shortcut}
+When $k=0$, guessing $a$ by exhaustive search leaves linear equations in $b,c,d$ because every $a\cdot x$ becomes constant. This costs $2^n\poly(n)$ time after summarization. In particular the full $2^n$-record presentation already has a near-linear-total-time, polynomial-space algorithm unconditionally. That is why the distinct conditional target on page 3 uses intermediate length. No argument here rules out faster algorithms in that regime.
+
+\hd{Sources}
+{\small [1] \plink{https://www.cs.utep.edu/vladik/cs5315.20/32.pdf}{3-Coloring Is NP-Complete}, standard reduction notes.\\
+{}[2] Jansen and Pieterse, \plink{https://arxiv.org/abs/1606.03233}{Optimal Sparsification for Some Binary CSPs Using Low-degree Polynomials}. Background on linear sparsification.\\
+{}[3] \plink{https://www.nist.gov/publications/new-bounds-multiplicative-complexity-boolean-functions}{New Bounds on the Multiplicative Complexity of Boolean Functions}, NIST publication record.\\
+{}[4] Aaronson and Wigderson, \plink{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}, Theorem 5.1.\\
+Project antecedents include \emph{Interval Verification}, \emph{Active Basis} and \emph{Local Closure}. The proofs above are self-contained apart from standard complexity facts.}
+\end{document}

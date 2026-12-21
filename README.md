@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One AND gate and partial truth tables · December 21, 2026
+
+[Read the proof (PDF)](latex/one_and_2026-12-21/One_AND.pdf) · [LaTeX](latex/one_and_2026-12-21/One_AND.tex) · [Finite checks](latex/one_and_2026-12-21/check.py) · [Cost ledger](latex/one_and_2026-12-21/Ledger.csv)
+
+Fitting sparse Boolean examples with XOR, NOT and one binary AND is NP-complete by a reduction from 3-colorability. For every fixed AND budget *m*, deterministic exact one-pass consistency requires and suffices with **Θ(n^(m+2)) bits** of state when time is unrestricted. The paper gives a streaming characterization of P = NP, a conditional separation at intermediate stream length, and a counterexample to an explicit oracle-gate extension. **The required ordinary time lower bound is open. P vs NP remains unresolved.**
+
 ## Cancellation across several related runs · Conditional improvement · December 21, 2026
 
 [Six-page proof (PDF)](latex/full_address.pdf) · [LaTeX source](latex/full_address.tex) · [Previous single-shift proof](latex/related_history.pdf)

@@ -1,0 +1,14 @@
+ID,Operation,Charge,Status,Origin
+OA01,Normal form,3n+1 parameters and linear XOR gate count,proved,Page 2
+OA02,3-coloring reduction,1+n+edge count records,proved,Page 2
+OA03,Robust summary,k+1 bases and O((k+1)n^4) working bits,proved,Page 3
+OA04,Efficient finalization,unspecified polynomial under collapse,conditional,Page 3
+OA05,Array prefix,floor(n/3)^3 state bits,proved,Page 4
+OA06,Low memory dependence check,O(n^3) bits with exponential update time,proved,Page 5
+OA07,Common schedule,star padding with identical prefix addresses,proved,Page 5
+OA08,Fixed m nonlinear products,Theta_m(n^(m+2)) state with unbounded time,proved,Pages 5-6
+OA09,Oracle enlargement,exponential state infinitely often,proved in specified gate model,Pages 6-7
+OA10,Intermediate length hypothesis,no simultaneous time L^1.01 and state L^0.01,open,Page 3
+OA11,Past work,active basis and interval verification,background,j15marti/pvsnp README 096e9363 and j15marti/pnp README 00e36cab
+OA12,Implementation checks,linear elimination and candidate validation,background,msoos/cryptominisat src/gaussian.cpp 7b9d200c and berkeley-abc/abc cecSatG.c 08e9c4d9
+OA13,Related sparsification,polynomial row compression,background,arXiv:1606.03233
