@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Shared rectangle witnesses in HALF-CLIQUE · December 21, 2026
+
+[Four-page paper (PDF)](latex/rectangle_counts.pdf) · [LaTeX](latex/rectangle_counts.tex) · [Finite checks](latex/rectangle_check.py)
+
+**Unconditional restricted result. P versus NP remains open.** The [single-output argument](latex/scalar_counts.tex) gave a nearly linear lower bound in the vertex count M. Two recursive depths now multiply that bound to Ω(M² / ((log M)⁴ (log log M)¹⁰)) attained group-count tuples on a single fixed bipartite block. All selected rows must share one column witness. The paper includes a converse compression argument and notes stronger reported total-NOT bounds. Negating all input edges still meets this requirement.
+
 ## CL35–CL39 · Adaptive HALF-CLIQUE tests and the cost of advance information · December 21, 2026
 
 [Paper (PDF)](latex/CL35_adaptive_tests/CL35.pdf) · [LaTeX](latex/CL35_adaptive_tests/CL35.tex) · [Bibliography](latex/CL35_adaptive_tests/CL35.bib) · [Checks](latex/CL35_adaptive_tests/CL35.py) · [Ledger](latex/CL35_adaptive_tests/CL35.csv)

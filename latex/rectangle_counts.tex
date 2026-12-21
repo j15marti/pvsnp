@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\maj}{\operatorname{Maj}}
+\title{Multiplying reachable negation counts with a shared rectangle witness}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Unconditional restricted result, using the
+monotone theorem in \cite{ckr}. No unrestricted separation or priority
+claim. A recent preprint \cite{nun} reports a stronger total NOT bound.
+Our aim is a direct product argument for the attained group counts of
+\cite{scalar}, including a specific restriction where the bound holds.
+
+\section{Model and result}
+All logarithms are binary. Let $M$ be even and $H_M$ test for an
+$M/2$-clique. Circuits have binary AND and OR, unary NOT, constants,
+positive inputs and unrestricted fan-out. Charge all gates, including
+negations of inputs. Partition NOT gates into ordered nonempty groups
+of widths $w_i$ with all NOT ancestors of each gate in strictly earlier
+groups. Record the number of ones \emph{entering} each group, in order,
+as a lexicographic tuple $a(x)$. On a restriction $Q$ let
+$R_Q=|\{a(x):x\in Q\}|$.
+
+\begin{theorem}
+For fixed $D>0$ and sufficiently large even $M$ there is a restriction
+$Q$ fixing all edges except a balanced complete bipartite block, independent
+of the circuit and grouping, such that every size at most $M^D$ exact
+circuit for $H_M$ and every legal grouping satisfy
+\[
+ 2^{\sum_i w_i}\ge\prod_i(1+w_i)\ge R_Q\ge
+ \Omega_D\left(\frac{M^2}{(\log M)^4(\log\log M)^{10}}\right).
+\]
+Consequently at least
+$2\log M-4\log\log M-10\log\log\log M-O_D(1)$ NOTs are required.
+\end{theorem}
+The previous project proof \cite{scalar} had a single copy of
+$M/((\log M)^2(\log\log M)^5)$ in the lower bound for counts.
+The new restriction uses a matrix of input edges and shares one
+column witness across all selected rows. It is essential that the proof
+never requires arbitrary rows to have independent witnesses.
+
+\section{The decoder and the split}
+We recall the argument of \cite{scalar}, based on \cite{kar}.
+For comparable inputs, the first group has ordered pre-NOT bits.
+An equal count forces equal bits, so this reasoning continues up to
+the first count difference. Hence the tuple is nondecreasing.
+
+For each tuple $t$ in the product of the count ranges, simulate the
+circuit by replacing each NOT in group $i$ by the monotone threshold
+that at least $t_i$ of the other pre-NOT bits in that group are one.
+When the true count is $t_i$ this reconstructs the complement, including
+$t_i=0$. The simulated pre-NOT bits are correct through the first
+differing group. Thus comparing simulated counts lexicographically
+with $t$ gives correct $[a\ge t]$ and $[a>t]$. Compute comparison
+backwards by taking strict success at each coordinate OR weak success
+AND the suffix result. The empty suffix result distinguishes the two
+tests. The simulated output $B_t$ is correct on $a=t$.
+Thresholds on $w$ bits take $O((w+1)^2)$ monotone gates by counting
+prefixes with at least each possible number of ones. Sharing the
+simulated wiring, all replacements, comparisons and the final combination
+below fit $K(s+1)^3$ gates for absolute $K$ and original size $s$.
+
+Suppose a pivot restriction of the circuit computes a nonconstant
+monotone function $h(z)$ with monotone size $L(h)>K(s+1)^3$.
+The pivot may repeat positive variables. Write $b(z)$ for its tuple.
+Set
+\[
+ u=\min_{h(z)=1}b(z),\qquad v=\max_{h(z)=0}b(z).
+\]
+If $u\ge v$, the monotone circuit
+$[b>u]\vee([b\ge u]\wedge B_u)$ computes $h$, a contradiction.
+Thus positive and negative witnesses $z_+,z_-$ attain $u<v$.
+Any restrictions lying respectively below the positive pivot and
+above the negative pivot have disjoint tuple ranges. The decoder is
+only used for this contradiction. The original circuits are restricted
+without multiplying their sizes.
+
+\section{Two independent recursive depths}
+For nonconstant monotone $f,g$ on $a,b$ bits define
+\[
+ (f\star g)(X)=1\quad\Longleftrightarrow\quad
+ \exists u,v:\ f(u)=g(v)=1,\quad u_iv_j\le X_{ij}\quad\forall i,j .
+\]
+Here $X$ is an $a$ by $b$ Boolean matrix. An equivalent expression is
+\[
+ (f\star g)(X)=\bigvee_{g(v)=1} f(r_v(X)),\qquad
+ (r_v(X))_i=[v\le X_{i,*}].
+\]
+Indeed $r_v$ is the largest permitted row support. Each accepted $v$
+is nonzero, so all-one and all-zero rows always return one and zero
+respectively. On a row constantly equal to $z_i$ the result is $z_i$.
+Independent row testing would be incorrect. With $f=$ AND, $g=$ OR
+and the two-by-two identity matrix, both rows pass OR but no common
+nonempty column support exists.
+
+Use $T_0=h$ and $T_{j+1}=\maj(T_j(X),T_j(Y),h(Z))$ on fresh blocks.
+\begin{lemma}
+If $L(h)>K(s+1)^3$, every size-$s$ or smaller circuit for
+$T_j\star T_k$ realizes at least $2^{j+k+1}$ tuples.
+\end{lemma}
+\begin{proof}
+First, every such circuit for $T_k$ has at least $2^{k+1}$ tuples.
+At depth zero a constant tuple would give a monotone decoder.
+At the next level take pivot $(1,0,z)$ and use the split above.
+The two restrictions $(X,0,z_+)$ and $(1,Y,z_-)$ each leave the
+previous tree, with disjoint tuple ranges. This proves the assertion
+by induction.
+
+At outer depth zero fix a pivotal coordinate of $h$, obtained by walking
+from zero to one along a chain. Make all other rows constant according
+to that restriction. The remaining row $x$ gives
+$\bigvee_{T_k(v)=1}[v\le x]=T_k(x)$. This proves the base case.
+
+At the outer step use three row blocks $X,Y,Z$. Write $Z(z)$ for
+the matrix repeating $z_i$ across row $i$. With $X$ all ones and
+$Y$ all zeros the output is $h(z)$ on $Z(z)$, for every accepted
+column witness. Obtain the pivot pair $z_+,z_-$ as before.
+For each fixed accepted $v$, the first child
+$(X,0,Z(z_+))$ gives $T_j(r_v(X))$ and the second
+$(1,Y,Z(z_-))$ gives $T_j(r_v(Y))$. Taking the OR over $v$ leaves
+exactly $T_j\star T_k$ on each child. The first child lies below
+the positive pivot, the second above the negative pivot. Their tuple
+ranges are disjoint. Thus each outer step doubles the bound. All
+restrictions keep the original grouping, including gates made constant.
+\end{proof}
+
+\section{Packing the matrix into HALF-CLIQUE}
+Use the $p$-bit Harnik--Raz seed of \cite[Section 2.7 and Theorem 2.19]{ckr}
+for prime $p$, with $L(h)\ge 2^{\alpha\sqrt p/\log p}$ for some
+absolute $\alpha>0$. It accepts when the image of the first
+$k_0=\Theta(\sqrt p)$ arguments of a field polynomial of degree below
+$c=\Theta(\sqrt p/\log p)$ has more than $k_0/2$ distinct elements,
+all in the given set, with parameters as in that theorem.
+
+As in \cite{scalar}, a Boolean witness circuit costs $O(p\log^3 p)$.
+Guess and range-check coefficients, use $O(k_0c)$ Horner operations at
+$O(\log^2 p)$ gates each by schoolbook multiplication and long division.
+Sort $p$ addressed data records together with the query records, data
+first on ties, padding by dummies. A bitonic sorting network uses
+$O(p\log^2 p)$ comparators of $O(\log p)$ gates each. Scan sorted
+records to propagate data bits and count distinct queries.
+At every tree node use an independent verifier witness. False seed
+values cannot be raised, and all true values can be achieved together.
+Monotonicity of majority therefore gives a verifier for $T_j$ of size
+$O(2^jp\log^3 p)$.
+
+Build \emph{two} such verifiers on guessed vectors $u,v$, requiring
+both outputs true. Encode gates by constant-width clauses, with binary
+choice parts for each variable and one part of satisfying local
+assignments per clause. Join vertices in different parts iff consistent.
+The two verifiers have disjoint variables. On the edge joining choice
+$u_i=1$ to choice $v_j=1$, put the free graph input $X_{ij}$ instead
+of a constant one. These are all distinct edges. All other edges are
+fixed. A clique with one vertex per part now enforces exactly the
+rectangle condition. The matrix constraints require no additional
+vertices. For equal depths the vertex count is at most
+$C2^jp\log^3 p$. If there are $N\le M/2$ vertices and $q$ parts,
+add $M/2-q$ mutually adjacent vertices complete to the construction
+and $M/2-(N-q)$ isolated vertices. This gives threshold $M/2$.
+
+Take $l=\log M$ and a prime between $\lceil A l^2(\log l)^2\rceil$
+and twice that value by Bertrand's postulate. Choose $A$ large enough
+depending on $D$ so $L(h)>K(M^D+1)^3$. For the largest $j$ with
+$C2^jp\log^3 p\le M/2$, the lemma gives $2^{2j+1}$ tuples, proving
+the theorem. The free block has side $(2^{j+1}-1)p$.
+
+\section{What the count does and does not buy}
+With $d$ nonempty groups and $r$ NOTs, AM--GM gives
+$r\ge d(R_Q^{1/d}-1)$. In particular a single group must have nearly
+quadratic width. This does not exclude polynomial size. Negating all
+edge inputs and evaluating both polarities of each gate uses one group
+and $O(M^2+s)$ gates. On the restriction it realizes one more count
+than the number of free matrix entries. It meets the lower bound.
+
+There is also a general compression test. If only $R$ tuples are
+attained on a fixed restriction, list them in increasing order.
+Their $R-1$ monotone threshold indicators encode the tuple index in
+unary, starting at zero. Obtain its complemented binary digits with
+$\lceil\log R\rceil$ NOTs by going from high to low. For digit $j$,
+threshold the unary sum plus the already complemented higher digits
+of weight $2^i$ at $2^j+\sum_{i>j}2^i$. The result is the true digit,
+which is then negated. Compare complemented digits to constants to
+get reverse thresholds. Intersect with forward thresholds to select
+the matching $B_t$ and OR the results. For $R=1$ use just the decoder.
+All counts and weights are $O(R)$, and the tuple list costs
+$O(R(s+1))$ bits using unary fields. Total size is polynomial in
+$s+R+1$. This is nonuniform, with no free uniform list acquisition.
+Consequently any stronger total-NOT bound applying to the same function
+can also limit polynomially many attained tuples on its full domain.
+It does not automatically localize the bound to this particular block.
+
+\paragraph{Literature and limitations.}
+Karde\c{s} \cite{kar} supplies the recursive split. A recent preprint
+\cite{nun} reports a stronger total-NOT lower bound of
+$\log N-2\log\log N-O(1)$ for $N$ edge bits and credits Sheshadri for
+the Boolean half-clique case. We do not use that claim in the proof.
+Our conclusion concerns the explicit free block and its common witness.
+The argument needs monotone operations between negations.
+Arbitrary oracle gates invalidate that premise. This alone does not
+establish a nonrelativizing or nonalgebrizing separation.
+\begin{thebibliography}{9}
+\bibitem{kar} G. Karde\c{s}, \textit{Nearly Optimal Negation Bounds for
+Monotone Boolean Functions}, arXiv:2612.00464.
+\bibitem{ckr} B. Cavalar, M. Kumar and B. Rossman, \textit{Monotone
+Circuit Lower Bounds from Robust Sunflowers}, arXiv:2012.03883.
+\bibitem{scalar} Project note, \textit{Reachable negation counts in
+single-output HALF-CLIQUE}, \texttt{scalar\_counts.tex}.
+\bibitem{nun} J. Nunley, \textit{Monotone clique circuits, oracle wires
+and limited negations}, \url{https://hexagonmath.org/pdf/2612.04373v1},
+December 2026, reported bound in abstract.
+\end{thebibliography}
+\end{document}
