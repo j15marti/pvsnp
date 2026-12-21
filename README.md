@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Adaptive Horn refutations on a single fixed family · December 21, 2026
+
+[Six-page paper (PDF)](latex/adaptive_horn_2026-12-21/Adaptive_Horn.pdf) · [LaTeX source](latex/adaptive_horn_2026-12-21/Adaptive_Horn.tex) · [Finite checks](latex/adaptive_horn_2026-12-21/check.py)
+
+**Conditional result. P versus NP remains open.** E37–E45 fix a Horn family before choosing any SAT algorithm. If P = NP, its indexed resolution refutations require large descriptions even with a growing number of adaptive case splits. Infinitely frequent compression at the stated budget would therefore separate P from NP. A second family gives an exact equivalence using a deliberate early exit whenever a candidate changes. That converse provides no independent evidence for compression. The paper also proves a support bound for arbitrarily many rounds, quantifies the checkpoint gap, and tests specified oracle lifts. Independent review is pending.
+
 ## Conditional separation on one fixed proof-gated source · December 21, 2026
 
 [LaTeX proof](latex/conditional_proof_carrying_fixed_source.tex)

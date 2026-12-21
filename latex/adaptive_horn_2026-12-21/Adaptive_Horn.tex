@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\EXP}{\mathsf{EXP}}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\bits}{\{0,1\}}
+\setlength{\emergencystretch}{2em}
+\title{Adaptive Horn refutations on a single fixed family}
+\author{P versus NP research notes \quad E37--E45}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a conditional separation using a single locally generated Horn family chosen without a SAT algorithm or a running-time exponent. Under $\PP=\NP$ every sufficiently large member is unsatisfiable and resists indexed resolution even with adaptive case splits. The lower bound holds simultaneously over a range of growing round counts. We give a second, deliberately calibrated family for which infinitely many polynomial-size refutations are equivalent to $\PP\ne\NP$. Its converse uses a built-in response to a change of predictor. We also prove a checkpoint upper bound, quantify its gap, and test specified oracle lifts. \textbf{The sufficient compression statement is open. The equivalence does not settle either side.}
+\end{abstract}
+
+\section{Description cost and main statements}
+
+At scale $n$, allow $2^{O(n)}$ variables and clause slots. A fixed deterministic algorithm on $1^n$ and a slot name of $O(n)$ bits returns a clause or a blank in time polynomial in $n$. Positive clauses encode facts and acyclic rules $u\to v$ or $u\land w\to v$. There is a single negative unit $\neg t$. Such a formula is unsatisfiable precisely when the rules derive $t$ from the facts.
+
+We extend E28--E36 \cite{prior}. In one round a prover lists variables and an adversary assigns them. Every later list may depend on all earlier assignments. The variables on one path are distinct, and empty lists are legal. At a leaf the prover supplies a circuit indexing a resolution refutation of the formula with all path assignments added as units. The strategy may be arbitrary. No common circuit selecting the lists or leaf proofs is required. Define $\cost_r(F)$ as the least $s$ for which, in at most $r$ rounds, \emph{each} list has bit length at most $s$ and \emph{each} leaf description has bit length at most $s$. Set the value to infinity if there is no such strategy. Thus a path uses at most $(r+1)s$ prover bits plus framing, while the total tree can be much larger. A satisfying assignment defeats any proposed strategy by answering consistently with that model.
+
+A leaf circuit returns metadata on a $b$-bit line address and membership on a line and signed variable. Lines are blank, indexed axioms, or exact binary resolvents of active earlier lines. The last line must be active and empty. Charge $b$, all ports, constants, gates, wiring and output encoding in bits. Sharing is unrestricted. There may be $2^b$ lines. Local checking is semantic, with no extra syntactic proof of the circuit's correctness. This distinction matters when comparing implicit proof systems \cite{implicit,wang}.
+
+\begin{theorem}[E37--E41]\label{thm:fixed}
+There are fixed locally generated families $F_n$ and $G_n$ as above, specified by the two programs below. Under $\PP=\NP$ both families are eventually unsatisfiable. There is an integer $D>1$ such that for every sufficiently large $n$, simultaneously for all integers $r\ge0$ satisfying $D^{r+1}\le n/(\log_2 n)^2$,
+\[
+ \min\{\cost_r(F_n),\cost_r(G_n)\}>2^{\lfloor n/D^{r+1}\rfloor}.
+\]
+If $\PP\ne\NP$, infinitely many $G_n$ have ordinary explicit unit-resolution refutations of length polynomial in $n$, including the bit lengths of variable names.
+\end{theorem}
+
+\paragraph{A sufficient hypothesis without a change detector.}
+For $r(n)=\lfloor\sqrt{\log_2 n}\rfloor$, suppose infinitely many $F_n$ admit cost at most $2^{\sqrt n}$ with $r(n)$ rounds. Then $\PP\ne\NP$. More generally one may use any $r(n)=o(\log n)$ and $2^{n^\alpha}$ for any fixed $0<\alpha<1$. Indeed $D^{r(n)+1}=n^{o(1)}$. For a fixed number of rounds it suffices that $\liminf_n\log_2(1+\cost_r(F_n))/n=0$. None of these upper bounds is proved. The family $F$ uses no special early exit on a change of candidate.
+
+\paragraph{Exact calibration.}
+For $G$, the following statements are equivalent:
+\begin{enumerate}
+\item[] (i) $\PP\ne\NP$.
+\item[] (ii) Some fixed polynomial bounds the explicit unit-resolution proof length for infinitely many $G_n$.
+\item[] (iii) $\cost_{\lfloor\sqrt{\log_2 n}\rfloor}(G_n)\le2^{\sqrt n}$ infinitely often.
+\end{enumerate}
+An explicit proof gives an index circuit by a hardwired lookup, with polynomial overhead. The converse in (ii) uses the construction's deliberate early halt. It is a calibration of the problem's difficulty, not independent evidence for (ii). In either world $G_n$ is unsatisfiable infinitely often.
+
+\section{Building the families without knowing a SAT exponent}
+
+\paragraph{Conventions.}
+Fix any standard effective enumeration of clocked Boolean machines, a deterministic polynomial-overhead universal simulator, and a uniform polynomial-time circuit simulation of bounded computations. A clocked machine has a program and exponent $a$, runs for at most $(m+2)^a$ steps on a string of length $m$, and defaults to zero. Include every such pair. The conclusions hold for each fixed choice of these conventions, with constants depending on it. No claim of a unique encoding is needed.
+
+\begin{lemma}[Finite training]\label{lem:learn}
+There is a polynomial-time function $i(n)$ on unary input which eventually selects a single correct polynomial-time circuit satisfiability decider if one exists. If none exists then $i(n)$ changes infinitely often.
+\end{lemma}
+\begin{proof}
+Run one fixed exhaustive error enumerator for $n$ steps from its start. In a fair schedule it compares clocked candidates with exact exhaustive truth on all finite strings, including a convention on malformed strings. Report an index only on a verified disagreement. Take the least positive index not yet reported. Only $n$ reports can have completed and bounded replay, bookkeeping and comparison with $i(n-1)$ cost polynomial time. If a correct index exists, all smaller incorrect ones are eventually reported and the first correct one is never reported. Otherwise every finite initial segment is eventually reported. This uses the identification-by-enumeration principle \cite{gold}. No effective convergence time is assumed.
+\end{proof}
+
+\paragraph{Layout fixed before the programs.}
+Given program code $p$ and $1^n$, unroll the universal execution $U(p;p,1^n)$ to $2^n$ steps on a single tape with a fixed local transition rule. Use one atom per time, position and possible cell symbol, with the state and head encoded in the alphabet. The initial row consists of facts. A triple in the preceding row implies the next symbol via a fresh intermediate atom and two binary rules. Fixed outside symbols at the two boundaries suffice on a tape interval of radius $2^n+O(n+|p|)$. Supply a rule from each occurrence of a halting zero state to $t$, and append $\neg t$. Halting states persist. Use a default trivial layout if $|p|>n$. This defines $L(p,n)$. Its slots use time, position and a constant-size rule tag. In particular there is no execution of $p$ inside the clause accessor.
+Induction on rows gives
+\[
+ L(p,n)\text{ is unsatisfiable}\quad\Longleftrightarrow\quad
+ U(p;p,1^n)\text{ halts with zero within the horizon}.
+\]
+There is no time-out convention that could certify a spurious early zero. A halt at time $h$ gives a unit derivation from the backward light cone of one halting cell. It uses $O((h+1)^2)$ rule applications and $O((h+1)^2(n+1))$ bits for an explicit proof with line references, for fixed $p$.
+
+\begin{lemma}[Uniform admission compiler]\label{lem:compiler}
+Given a fixed correct polynomial-time SAT decider, there is an integer $K\ge2$ such that the uniform procedure below decides $\cost_r(L(p,n))\le s$ in time at most
+\[
+                  (n+s+2)^{K^{r+1}}
+\]
+for $|p|\le n$, $0\le r\le n$ and $s\ge1$, with $s$ supplied in unary.
+\end{lemma}
+\begin{proof}
+Write $r$ pairs of quantifiers for a list and its assignment, followed by an existential proof description and a universal line and literal. Pad strings, ignore assignment padding and reject invalid lists. The matrix checks list discipline, the leaf encoding, active parents, pivot occurrences and the resolvent membership identity for the challenged literal. It compares axiom lines to the local accessor or a path unit and enforces final emptiness. An invalid existential stage loses, independently of later choices. Thus the quantified circuit has $2r+2$ blocks and size polynomial in $n+s+2$ with an absolute exponent. Checking every line and literal enforces a genuine proof by induction on line number.
+
+Eliminate blocks from the inside out. For a circuit on parameters $x$ and quantified bits $y$, build a circuit on $x$ that writes the cofactored circuit description and runs the fixed clocked SAT machine on it. Use complementation for a universal block. The supplied machine code and clock are used syntactically even when the candidate is incorrect. For a fixed correct candidate each step, including explicitly printing the next circuit, takes polynomial time in the current encoding length. Retain headers and unused input ports as needed. Iterating $2r+2$ fixed polynomial bounds, including the initial compilation and final evaluation, gives the displayed bound after enlarging $K$. This argument pays for increasing alternation. It does not infer a uniform polynomial bound for growing $r$ from collapse of the polynomial hierarchy.
+\end{proof}
+
+\paragraph{The two programs.}
+Both receive their own description as data $p$, together with $1^n$. Program $P_F$ computes $i(n)$ and proceeds directly to the following trials. Program $P_G$ first returns zero if $i(n)\ne i(n-1)$, and otherwise proceeds to exactly the same trials. Use $i(0)=1$.
+
+For $0\le r\le n$ and $0\le j\le\lfloor\gamma n\rfloor$, run the admission compiler on $(p,1^n,r,1^{2^j})$ using the current candidate. Cap each trial at $2^{\lfloor\gamma n\rfloor}$ steps, including creation of its unary input. Ignore unfinished trials. Return one if any completed trial accepts and zero otherwise. Use independent trials. Even if a candidate specifies a huge clock, no trial can exceed its external cap. The two families are $F_n=L(P_F,n)$ and $G_n=L(P_G,n)$, with program names interpreted as code strings.
+
+Choose a fixed rational $\gamma>0$ small enough that the entire loop finishes within $2^n$ simulated steps for large $n$. Explicitly, before fixing $\gamma=1/b$, implement the loop with $b$ as a parameter. Its single-tape simulation has time at most $(n+b+2^{\lfloor n/b\rfloor})^c$ for a fixed $c$ after including all $O(n^2)$ trials, timekeeping, input materialization, universal overhead and training. The capped simulation is of one fixed interpreter taking the candidate as data. Any integer $b>2c$ suffices. This choice depends only on the implementation. It does not use the runtime exponent of a correct SAT machine.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+If $\PP=\NP$, Lemma~\ref{lem:learn} stabilizes on a correct candidate. From then on each completed trial answers correctly about the very layout of the program running it. If any accepts, the corresponding formula has a sound split refutation. It must be unsatisfiable, so the program halts with zero. But an accepting trial makes it halt with one. Thus no completed trial accepts. Both programs halt with zero and both formulas are unsatisfiable.
+
+Choose an integer $D>4K/\gamma$, enlarging $K$ to work for both programs. In the stated range of $r$, take $j=\lfloor n/D^{r+1}\rfloor$. Then $j\ge(\log_2 n)^2-1$, and $j\le\gamma n$. For all large $n$, uniformly in this range, the base-two logarithm of the required trial time is at most
+\[
+ K^{r+1}\log_2(n+2^j+2)\le 2K^{r+1}j
+ \le 2n(K/D)^{r+1}<\gamma n/2.
+\]
+The trial finishes and rejects. This proves the simultaneous lower bound. If $\PP\ne\NP$, the learner changes infinitely often. At those lengths $P_G$ halts with zero in polynomial time without running any trial. Its light cone supplies the promised explicit proof.
+\end{proof}
+
+\section{Trying to obtain the upper bound}
+
+\begin{proposition}[E41a, total support across unbounded rounds]
+Let a finite adaptive strategy query a union of $u$ distinct variables across its entire tree, and have leaf descriptions of at most $s$ bits. Then
+\[
+                    \cost_1(F)\le (n+u+s+2)^{c_0}
+\]
+for a constant $c_0$ depending only on the encodings and family. Consequently under $\PP=\NP$ there is a constant $\rho>0$ such that, for either family at every sufficiently large length, every such strategy has $\max\{u,s\}>2^{\rho n}$, regardless of the number of rounds.
+\end{proposition}
+\begin{proof}
+List the union once in sorted order. For each assignment to this list follow the original strategy using its answers. Its chosen leaf proof remains sound with additional units. Redirect each old path-unit axiom number to its index in the enlarged list by a hardwired table of at most $u$ entries. Keep the original input-clause slots, lines, pivots and literal memberships. The header, wires and table require polynomial cost in $n+u+s+2$. This uses a fresh table per assignment. Neither finding the union efficiently nor storing the strategy in the description is required. Apply Theorem~\ref{thm:fixed} with $r=1$, taking for example $\rho=1/(4c_0D^2)$ for $c_0\ge1$.
+\end{proof}
+
+The union can be much larger than any path. For example, $k$ binary answers can select a fresh variable from $2^k$ choices. This is a count of names, not a gate lower bound for generating those names. A small arithmetic circuit can generate all of them.
+
+
+\begin{proposition}[E42, checkpoints with shared facts]\label{prop:cut}
+Consider an unsatisfiable family as above with a forward derivation maintained as a set of at most $S\ge1$ positive atoms. Begin empty, add facts or single consequences whose premises are present, and erase atoms freely. Suppose $T\ge1$ steps suffice to reach $t$. For $0\le r\le n$ and $2\le b\le 2^{O(n)}$ with $T,S\le 2^{O(n)}$,
+\[
+ \cost_r(F)\le \poly(n)\max\{bS,\lceil T/b^r\rceil,1\}.
+\]
+For $S\le T$, choosing $b=\lceil(T/S)^{1/(r+1)}\rceil$ with a minimum of two gives $\poly(n)(TS^r)^{1/(r+1)}$.
+\end{proposition}
+\begin{proof}
+Keep an interval whose initial facts are all available as positive units and whose final set contains a fact forbidden by a negative unit. Initially the boundary is the empty set and the goal is forbidden. In one round query the union of the sets at up to $b-1$ equally spaced internal checkpoints, omitting previously assigned variables. Count each distinct variable once. A checkpoint is good if every stored atom is assigned true. There is an adjacent good-to-bad pair using the two boundary conditions. Keep that subinterval. This argument does not require monotone answers over time and permits arbitrary reuse of an atom across checkpoints. The terminal interval has at most $\lceil T/b^r\rceil$ steps. Replay its additions by unit resolution using only initial units actually needed. Each step uses at most two premises and a constant number of lines. Resolve the final forbidden fact with its negative unit. Index a hardwired list of these lines, paying also for references into the path units. All names have $O(n)$ bits. The maximum over histories incurs no charge for a common strategy, by definition. The method is related to time-space checkpoint arguments \cite{williams}.
+\end{proof}
+
+\paragraph{Quantitative obstruction.}
+Even with $S=1$ and $T=2^n$, the optimized estimate has exponential term $2^{n/(r+1)}$. It exceeds the scale $2^{n/D^{r+1}}$ that would give a contradiction. A large upper bound alone does not show the optimal cost is large.
+
+\begin{proposition}[E43, exact limitation of this method]
+For $x_0$, the $T$ implications $x_i\to x_{i+1}$ and $\neg x_T$, restrict the leaf method to explicit unit propagation across a remaining gap. With at most $k$ variable queries per round the optimal worst-case number of implication steps after $r$ rounds is
+\[
+                       \left\lceil T/(k+1)^r\right\rceil.
+\]
+Yet an unrestricted indexed resolution refutation has cost polynomial in $\log(T+2)$ with the standard consecutive clause layout.
+\end{proposition}
+\begin{proof}
+Balance the cuts in the remaining gap for the upper bound. A prefix of true replies followed by false replies can preserve any of the at most $k+1$ gaps. In particular the largest can be retained, answering outside queries consistently. The two endpoint values force a contradiction only by traversing that gap by unit implications. Iterating the ceiling gives the bound. For indexing, put $x_i$ on line $2i$, the preceding implication on line $2i-1$ for $i>0$, then the negative unit and a padded final empty line. Elementary index arithmetic supplies each record. This example separates explicit replay cost from the description length charged here.
+\end{proof}
+
+\section{Barrier and scope audit}
+
+\paragraph{E44.}
+For either fixed family consider the conditional implication from infinitely many refutations of cost at most $2^{\sqrt n}$ with $\lfloor\sqrt{\log_2 n}\rfloor$ rounds to $\PP\ne\NP$. Lift the proof descriptions to oracle circuits, paying all query wires. The formulas are still ordinary finite clauses. For $G$ the premise holds relative to an $\EXP$-complete oracle $A$ and its multilinear extension $\widetilde A$, although $\PP^A=\NP^A=\NP^{\widetilde A}=\EXP$. Indeed $G$ is unconditionally unsatisfiable infinitely often by Theorem~\ref{thm:fixed} and the law of excluded middle. On every such length its canonical unit proof has an index of $O(n)$ bits. Computing one proof bit by expanding the formula and running forward chaining with fixed tie breaking takes $2^{O(n)}$ time. Set default bits on satisfiable lengths. Polynomial-size oracle circuits suffice by completeness, with empty lists. On Boolean points the extension recovers $A$. Conversely, summing over the Boolean cube to evaluate a multilinear query takes exponential time in the full query length, including the finite-field encoding. Enumerating polynomially long nondeterministic paths preserves $\EXP$. This gives the claimed equalities and the separation-side oracle test of \cite{aw}.
+
+For $F$, use the sufficient premise that infinitely many lengths are \emph{either} satisfiable \emph{or} have the displayed small cost. Theorem~\ref{thm:fixed} still contradicts it under $\PP=\NP$. The same two oracle lifts satisfy this disjunction at every sufficiently large length. These counterexamples concern precisely these lifts. They do not establish an oracle barrier for every alternative premise, nor do they establish any unrelativized compression premise.
+
+\paragraph{E45. What remains.}
+The proof permits arbitrary circuits, adaptive lists and independent leaf proofs. It does not make the total strategy small. Unary budgets, all circuit compilation and every simulation step are charged. Time $T'$ permits $O(T')$ peak work cells and $O((T')^2)$ cumulative cell occupancy. No lower bound for unrestricted SAT algorithms follows at present. The early return in $G$ deliberately encodes nonstabilization. Establishing small proofs at those changes by proving infinitely many changes would already prove $\PP\ne\NP$. An independent method for the ungated family $F$ would be more informative. The finite companion script checks gap minimax values, checkpoint consistency with overlaps and finite error schedules. It does not test an infinite complexity-class separation.
+
+\begin{thebibliography}{9}
+\bibitem{prior} Project notes. \emph{A conditional separation from compressed resolution on locally generated Horn formulas}, E28--E36, December 2026. \href{https://github.com/j15marti/pvsnp/tree/d77be99508ac9b6624e56416f4b93fc0e3d6ad36/latex/horn_compression_2026-12-21}{Source, paper and checks}.
+\bibitem{implicit} J. Kraj\'i\v cek. \emph{Implicit proofs}. Journal of Symbolic Logic 69 (2004), 387--397.
+\bibitem{wang} Z. C. Wang. \emph{Implicit resolution}. Logical Methods in Computer Science (2013). \url{https://lmcs.episciences.org/1125}
+\bibitem{gold} E. M. Gold. \emph{Language identification in the limit}. Information and Control 10 (1967), 447--474.
+\bibitem{williams} R. Williams. \emph{Inductive time-space lower bounds for SAT and related problems}. Computational Complexity (2007). \url{https://doi.org/10.1007/s00037-007-0221-1}
+\bibitem{aw} S. Aaronson and A. Wigderson. \emph{Algebrization: A New Barrier in Complexity Theory}. ACM Transactions on Computation Theory (2009). \url{https://www.scottaaronson.com/papers/alg.pdf}
+\end{thebibliography}
+\end{document}
+
