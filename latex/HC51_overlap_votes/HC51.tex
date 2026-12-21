@@ -1,0 +1,247 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Shared proof addresses and a conditional separation of P and NP}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC51 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Conditional theorem \quad / \quad Hypothesis H is open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\newcommand{\val}{\operatorname{val}}\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\mc}{\operatorname{MC}}
+\newcommand{\Bad}{\operatorname{Bad}}\newcommand{\YES}{\mathsf{YES}}
+\raggedbottom
+\begin{document}
+\titleline{Shared proof addresses and a conditional\\[2pt] separation of P and NP}
+\boxtext{\textbf{Status.} Hypothesis H implies $\PP\ne\NP$. H is unproved. The unconditional result rules out a local form of approximate agreement on infinitely many satisfiable instances of one verifier. The missing step concerns which of those instances can be selected uniformly.}
+\topic{The question}
+A verifier reads several bits of one proof. Different tests may read the same address. Suppose a circuit sees the entire test and proposes a vector of answers. Its answer for one address may vary with the test and even with the position in the vector. How much can these inconsistent answers accomplish?
+
+Pool the votes at each address. On a fresh test, draw one independent bit per \emph{distinct} address from its pool. Use the same bit on every repetition within that test. Write $\Phi_n(B)$ for the resulting acceptance probability. Theorem~\ref{thm:round} converts this experiment into one small deterministic proof circuit with arbitrarily small inverse-exponential loss. It uses projection queries and explicitly pays for sampling and sharing.
+
+\topic{The conditional result}
+Fix the unary verifier family on page 2. A printer is one deterministic algorithm which on $1^n$ runs in $2^{O(n)}$ time, prints either a perfect proof or the skip symbol $\bot$, and prints proofs infinitely often. A perfect proof passes every test. A local circuit $B$ may vary nonuniformly with $n$. Its size is quasipolynomial in $n$ and its depth is constant after cutting polylogarithmically many gates, as specified on page 2.
+\boxtext{\textbf{Hypothesis H (open).} For each such printer there are fixed circuit parameters and infinitely many of its printing lengths on which some local circuit $B$ satisfies
+\[
+                  \Phi_n(B)\ \ge\ n^{-10}+2^{-n}.
+\]
+No agreement with the particular printed proof is required. The votes need only give enough probability to locally accepting answers.}
+\begin{thm}\label{thm:main}
+If H holds, then $\PP\ne\NP$. Consequently some polynomially balanced NP search relation has no deterministic polynomial-time solver.
+\end{thm}
+H holds vacuously if no such printer exists. We have no proof that H is easier than the original problem. The proof builds a counterexample printer under $\PP=\NP$. The choice of lengths is essential. Infinitely many difficult lengths for each fixed circuit class need not coincide with an arbitrary printer's output lengths. A record-selection argument handles all fixed classes with one algorithm. Appendix A gives a separate lower bound for the HC50 merge under unrestricted sharing.
+\newpage
+
+\titleline{1 \quad What is being measured?}
+\topic{One fixed verifier}
+Use the unary nondeterministic hierarchy language in the proof of Chen's Lemma 5.1 \cite{chen,zak}. Fix its machine once and for all, with
+\[
+ L\in\mathsf{NTIME}(2^n)\ \setminus\ \mathsf{NTIME}(2^n/n).
+\]
+The Ben-Sasson--Viola projection PCP \cite[Theorem 1.1]{bsv}, as applied in \cite[Lemma 5.2]{chen}, produces on $1^n$ in polynomial time a list of maps $q_i:\{0,1\}^r\to\{0,1\}^r$ for $1\le i\le t$ and a polynomial-size 3-CNF $R$ on $t$ bits. Each output of each map is an input bit, its complement, or a constant. We have $t=\poly(n)$ and $r=n+O(\log n)$. If necessary pad to $r\ge n$ by ignoring extra random bits and setting the new proof-address bits to zero. Include a dummy query if needed so $t\ge1$.
+
+For a truth table $f$ on $r$ bits write $\val_n(f)=\Pr_z[R(f(q_1(z)),\ldots,f(q_t(z)))=1]$ with uniform $z$. On $\YES$ lengths ($1^n\in L$), some $f$ has value one. On other lengths every $f$ has value at most $n^{-10}$. All logs below have base two.
+\topic{A local circuit and its score}
+The circuit $B$ maps $z$ to $t$ proposal bits. For each address $a$ form its pool $I_a=\{(z,i):q_i(z)=a\}$. Let $p_a$ be the fraction of ones among $B_i(z)$ in this pool, zero for an empty pool. Every occurrence counts, including duplicates and proposals in failing tests. With $S_z=\{q_i(z):1\le i\le t\}$ as a set, define
+\[
+ \Phi_n(B)=\E_z \Pr_{(X_a)_{a\in S_z}}\!
+  \left[R(X_{q_1(z)},\ldots,X_{q_t(z)})=1\right],
+ \qquad X_a\ \text{independent Bernoulli}(p_a).
+\]
+The repeated address rule is necessary. A test requiring two copies of one bit to differ can never pass with a single proof.
+\topic{Charged circuit model}
+Put $\ell=\lceil\log(n+2)\rceil$. Fix integers $c,d\ge1$ and $m\ge2$. The basis is unbounded AND, OR, $\mathrm{MOD}_m$ and NOT, with constants. Count gates, wires and output ports, with unrestricted fanout and common subcircuits. The budget is $2^{\ell^c}$. One may mark at most $\ell^c$ gates such that deleting them leaves depth at most $d$. Ordinary two-input Boolean gates are allowed as marked gates. Replacing the marked outputs by guessed constants, verifying their equations in parallel and ORing all guesses gives an ordinary $\ACC$ circuit of depth $d+O(1)$ and size $2^{O(\ell^c)}$. Acyclicity makes all consistent guesses correct. This simulation is an upper bound and charges every guess.
+\newpage
+
+\titleline{2 \quad Turning local votes into a single proof}
+\begin{thm}\label{thm:round}
+For every local circuit $B$ there exists an ordinary $\ACC$ circuit $f$ on $r$ input bits with $\val_n(f)\ge\Phi_n(B)-2^{-n^2}$. Depth and modulus are fixed by the original parameters. Size is at most $2^{O(\ell^c)}\poly(n)$. The claim is nonuniform.
+\end{thm}
+\begin{proof}
+First flatten the marked gates. We give a distribution of proof circuits. Each address uses a tape of fair bits, fixed into the circuit after sampling. We need independent tapes only within each $S_z$.
+
+\textbf{Sampling a pool.} For slot $i$, let $s_i$ count the distinct coordinates of $z$ copied or complemented by $q_i$. Feasibility of $q_i(z)=a$ is a conjunction of checks on constants and repeated signed copies. The fiber, when nonempty, has size $2^{r-s_i}$. Let $s_*$ be the smallest feasible $s_i$. Return zero if no slot is feasible.
+
+Choose a slot uniformly from a power-of-two padding of $t$ to fewer than $2t$ slots. Discard padded and infeasible choices. Accept a feasible choice if $s_i-s_*$ new bits are all zero. The probability of success per trial is at least $1/(2t)$, and the conditional probabilities of the slots are proportional to their fiber sizes. Use the first success among
+\[
+             K=\left\lceil 2t\big(n^2+\lceil\log(2t)\rceil\big)\right\rceil
+\]
+independent trials. On failure use zero. Failure probability is at most $e^{-K/(2t)}\le 2^{-n^2}/t$. On success fill all unused coordinates with fresh fair bits, solve the copied ones and output $B_i$ at this completed test. This samples a uniform occurrence in $I_a$ conditional on success.
+
+\textbf{Independence with short advice.} A random binary linear map to $\lceil\log(4t^2)\rceil$ bits collides on some pair of a fixed $S_z$ with probability at most $1/8$. There is a list of $r+1$ such maps with one injective map for every $S_z$, by a union bound over $2^r$ tests. Assign an independent tape to every pair of a map and one of its buckets. At address $a$ XOR the tapes of its buckets across the list. In any given test, condition on all tapes except those of one injective map. The resulting address tapes are independent and uniform. This uses only polynomially many bits, since a tape has length $O(K(r+\log(2t))+r)$.
+
+\textbf{Compilation.} Hashes and tape XOR use parity, which can coexist with $\mathrm{MOD}_m$ using $\mathrm{MOD}_{2m}$ and repeated wires. Feasibility, minimum feasible rank, trial outcomes, first success and filling are constant-depth parallel tests and multiplexers over polynomially many choices. The expected test value loses at most $t(2^{-n^2}/t)$ by a union bound. Fix tapes attaining at least this expectation. No algorithm for finding good advice is invoked.
+\end{proof}
+\newpage
+\titleline{3 \quad What overlap costs}
+\topic{A sufficient condition using only the observed votes}
+Let $G$ be a nonempty set of tests on which the proposals pass $R$ and agree within each repeated address. Write $b_z(a)$ for the proposed bit at $a\in S_z$, $\gamma=|G|/2^r$, $p_a(1)=p_a$, and $p_a(0)=1-p_a$. Define
+\[
+ D_G=\E_{z\in G}\sum_{a\in S_z}-\log p_a(b_z(a)).
+\]
+Each term is finite, since the vote itself occurs in its pool. The cost of a repeated address in a test is counted once.
+\begin{prop}\label{prop:entropy}
+$\Phi_n(B)\ge\gamma 2^{-D_G}$. Thus $\gamma\ge n^{-2}$ and $D_G\le 6\log n$ suffice for H's numerical test for all sufficiently large $n$.
+\end{prop}
+\begin{proof}
+On $G$, reproducing all the proposed bits suffices. The probability of this event is the product over $S_z$. Average and use convexity of $2^{-x}$. The two numerical bounds give $n^{-8}$.
+\end{proof}
+If every test is valid and internally consistent, an upper bound for $D_G$ with $G$ the entire test space is $2^{-r}\sum_a |I_a|h_2(p_a)$, with $h_2$ binary entropy. Indeed, summing over occurrences instead of distinct addresses only increases the cost, and grouping occurrences gives the formula. H does not require this upper bound to be small.
+\topic{Corrections and the reverse direction}
+Changing $e$ arbitrary entries in the proposal table changes $\Phi$ by at most $e/2^r$. Couple old and new Bernoulli bits by a common uniform variable per address. The average failure probability of this coupling is bounded by
+\[
+   2^{-r}\sum_z\sum_{a\in S_z}|p_a-p'_a|
+   \ \le\ 2^{-r}\sum_a |I_a|\,|p_a-p'_a|\ \le\ e/2^r.
+\]
+In particular a circuit that meets the entropy test only \emph{after} $e\le 2^r/(4n^8)$ arbitrary corrections still has sufficient uncorrected score for large $n$. The proof charges the loss and never hardwires an exponential correction list.
+
+Conversely, a global proof circuit $f$ yields local answers $B_i(z)=f(q_i(z))$ with $\Phi_n(B)=\val_n(f)$ using at most $t$ copies and polynomial wiring. Together with Theorem~\ref{thm:round}, this shows that pooling is essentially as powerful as a global proof circuit at these scales. The local formulation supplies a test for a compression claim. It does not make such compression automatic.
+\newpage
+
+\titleline{4 \quad Selecting the difficult lengths}
+For fixed $j\ge2$, let $\mathcal C_j(n)$ contain all ordinary $\ACC$ proof circuits with modulus in $\{2,\ldots,j\}$, depth at most $j$ and size at most $2^{\ell^j}$. These classes are nested. Call a $\YES$ length $j$-hard when every such circuit has value at most $n^{-10}$.
+\begin{lem}\label{lem:hier}
+For every fixed $j$, infinitely many lengths are $j$-hard.
+\end{lem}
+\begin{proof}
+This is the hierarchy argument of \cite[Lemma 5.1]{chen} using exact counting. Guess a circuit in $\mathcal C_j(n)$ and compose it with the projections and the 3-CNF. Test whether its value exceeds $n^{-10}$ by counting the accepting $r$-bit tests and comparing integers. The composed circuit has constant depth, size $2^{O(\ell^j)}\poly(n)$ and one fixed modulus from a finite list.
+
+Williams's counting algorithm \cite[Theorem 1.2]{count} takes time $2^{r-r^\epsilon}$ for some fixed $\epsilon>0$ at size up to $2^{r^\epsilon}$, reducing $\epsilon$ as needed over the list. The stated size is within this bound eventually. Guessing and checking the description, construction and arithmetic take $2^{o(n)}$ time. Since $r=n+O(\log n)$, the savings absorb polynomial factors including nondeterministic multitape simulation \cite[Theorem 2.1]{acc}. Equivalently one can guess the random-access trace and sort its reads and writes to verify consistency in quasilinear time. Thus this is an $\mathsf{NTIME}(2^n/n)$ test. Soundness excludes every NO length. Missing only finitely many $\YES$ lengths would put $L$ in this time class by hardwiring the exceptions, a contradiction.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose $\PP=\NP$. On input $1^n$ compute $h(n)$, the largest $j\in[2,\lfloor\log\ell\rfloor]$ for which $n$ is $j$-hard, or zero if none. For the finitely many small lengths an empty range is allowed. With padding to $2^n$, existence of a perfect proof and existence of a circuit exceeding the threshold are both NP tests. Guess the respective object and evaluate all $2^r$ tests. Even for the largest allowed $j$, $\ell^j=2^{O((\log\ell)^2)}=o(n)$. The circuit description therefore fits the padded budget. The same proof test permits a specified prefix.
+
+Compute all $h(i)$ for $i\le n$. Print the lexicographically first perfect proof by prefix search only at positive strict records of $h$, skipping otherwise. All tests, writing the padding and $O(2^r)$ prefix decisions together take $2^{O(n)}$ time under the collapse. Lemma~\ref{lem:hier} makes the records unbounded. H gives fixed parameters and infinitely many successful records. By Theorem~\ref{thm:round} these give global circuits in some fixed $\mathcal C_J$ of value strictly above $n^{-10}$ for large $n$. Eventually every record has $h(n)\ge J$, a contradiction. A general polynomial search algorithm would in particular decide SAT by checking the returned witness.
+\end{proof}
+\newpage
+
+\titleline{5 \quad Testing H in the reverse direction}
+A way to attack H is to approximate a printed proof on addresses distributed as an actual occurrence, even when the verifier queries addresses very unevenly. Let $\pi_n$ be the printed proof, and let $g$ be a global binary predictor in a fixed class $\mathcal C_j$. Define
+\[
+  w_n(g)=\Pr_{z,i}[g(q_i(z))\ne \pi_n(q_i(z))],
+\]
+with uniform $z$ and uniform slot $i$. There is no restriction on the arrangements of errors.
+
+\begin{prop}\label{prop:reverse}
+If H is false, there is one printer such that for each fixed $j$, at all sufficiently large printing lengths, every $g\in\mathcal C_j(n)$ satisfies
+\[
+ t\,h_2(w_n(g))>-\log(n^{-10}+2^{-n})-o(1)
+                     =10\log n-o(1).
+\]
+The vanishing error can be chosen uniformly over the predictors. In particular, proving that each printer admits some fixed $j$ and such a predictor with $t h_2(w_n(g))\le9\log n$ infinitely often on its printing lengths would suffice for separation.
+\end{prop}
+\begin{proof}
+Write $w=w_n(g)$. At each distinct address independently flip the prediction with probability $w$. On test $z$, let $e_z$ be the number of erroneous occurrences among its $t$ slots. Recovering the correct proof on that test has probability at least $w^{e_z}(1-w)^{t-e_z}$, since duplicates need be recovered just once. Averaging and applying Jensen gives at least
+\[
+                 w^{tw}(1-w)^{t(1-w)}=2^{-t h_2(w)}.
+\]
+At $w=0,1$ the corresponding deterministic choice works. Since $w$ is a multiple of $1/(t2^r)$, one can instead round $w$ to a dyadic with $n^2+\lceil\log(2t)\rceil$ fractional bits and lose at most $2^{-n^2}$ in average acceptance by coupling. The hash list of Theorem~\ref{thm:round} supplies independent bit strings within every test. Comparing each to the fixed dyadic threshold takes polynomial size and constant depth by parallel first-difference tests. Fix the tapes and compose the resulting global predictor with the projection slots. This yields a local circuit in a fixed enlarged class with score at least $2^{-t h_2(w)}-2^{-n^2}$.
+
+Failure of H gives a printer for which that class eventually has score below $n^{-10}+2^{-n}$ on all printing lengths. Taking logs proves the claim, with the additional loss bounded by $\log(1+2^{-n^2}/(n^{-10}+2^{-n}))$.
+\end{proof}
+This deduction goes beyond a single wrong address. Its force depends on $t$ and the query distribution. It gives no constant average-case error bound under uniform addresses. Constructing even a predictor meeting the displayed sufficient condition from an arbitrary printer remains open.
+\newpage
+
+\titleline{6 \quad What the oracle test establishes}
+\topic{The exact convention}
+The hierarchy machine, projection maps and 3-CNFs above specify one ordinary mathematical family, fixed before stating H. In the oracle test keep those objects fixed. Give the local circuits Boolean $A$ gates with explicit input wires. Permit the printer access to $A$ or its extension. This convention specifies the lift of the auxiliary hypothesis, which is not a standard complexity-class inclusion.
+
+\begin{prop}\label{prop:oracle}
+For this lift there is a Boolean oracle $A$ with a compatible multilinear extension $\widetilde A$ for which H holds even at every sufficiently large printing length, while
+\[
+       \PP^A=\NP^A=\NP^{\widetilde A}=\mathsf{EXPSPACE}.
+\]
+\end{prop}
+\begin{proof}
+Take a tagged union of a polynomial-time many-one complete language for $\mathsf{EXPSPACE}$ and an address service. The latter, on $(1^n,a)$, returns bit $a$ of the first perfect proof, or zero if none exists. It lies in exponential space by enumerating all $2^r$-bit tables in order and testing each. A circuit with one such query for each slot gives perfectly consistent local proposals on every $\YES$ length, so its score is one. The constant-depth wiring and all query bits cost $\poly(n)$.
+
+For each input length $u$ and each finite field in the standard encoding of \cite{aw}, use the extension
+\[
+ \widetilde A_{u}(x)=\sum_{b\in\{0,1\}^u}A(b)
+       \prod_{i:b_i=1}x_i\prod_{i:b_i=0}(1-x_i).
+\]
+Its individual degree is at most one. For polynomial-length queries one can enumerate $b$ and accumulate the sum in exponential space, including the oracle computation and field arithmetic. Simulating all branches of a polynomial-time nondeterministic machine preserves this space bound. Boolean queries are a special case and the complete tag supplies the reverse inclusions.
+\end{proof}
+The lifted conditional implication therefore fails both with ordinary oracle access and in the separation direction $\NP^{\widetilde A}\not\subseteq\PP^A$ of Aaronson and Wigderson \cite[Definition 2.3]{aw}. In particular Lemma~\ref{lem:hier} fails for the enlarged circuit class. Williams's syntax-dependent counting step is essential to this argument. This test makes no assertion about other lifts of H or about a proof of H itself.
+
+\topic{The unresolved transfer}
+Printing a table in time polynomial in its length gives no known way here to produce useful votes in quasipolynomial size in its \emph{address length}. A direct table lookup costs up to $O(r2^r)$ wires. Allowing that cost would give H immediately and destroy the counting speedup. No unconditional separation follows.
+\newpage
+\titleline{Appendix A \quad A stronger HC50 merge bound}
+This independent calculation addresses the original unrestricted-sharing question. It is not used to prove Theorem~\ref{thm:main}. In the \emph{outer} model every function of just the left word or just the right word is available for free. Affine combinations over $\F$ and fanout are free. Charge each binary AND once in a shared acyclic circuit.
+
+\begin{lem}\label{lem:rank}
+The binary communication matrix of any scalar output computed with $j$ charged products has rank at most $2^{j+1}$ over $\F$.
+\end{lem}
+\begin{proof}
+For a Boolean function $h$ let $V_h$ be the span over $\F$ of all translates $h(x+a)$ and $\rho(h)=\dim V_h$. An affine function has $\rho\le2$. In a circuit with at least one product expose the first product $p(x)=u(x)v(x)$ of affine forms as a free variable $w$. Thus $h(x)=g(x,p(x))$ and $g$ has one fewer product. On $V_g$ the operator $\Delta$ taking a difference in $w$ satisfies $\Delta^2=0$, so $\dim\Delta V_g\le \rho(g)/2$.
+
+Let $S$ substitute $w=p(x)$. Each translate $h(x+a)$ equals $Sg_a+(p(x+a)+p(x))S\Delta g_a$, with $g_a(x,w)=g(x+a,w)$. The factor multiplying the difference is in the span of $1,u,v$. Hence
+\[
+ V_h\subseteq SV_g + uS\Delta V_g+vS\Delta V_g,\qquad
+ \rho(h)\le 2\rho(g)\le 2^{j+1}.
+\]
+For the two-party model collect each factor's free part and the final output's free part into separate coordinates. Each such coordinate is $L_i(A)+R_i(B)$ even with all earlier products reused. The output is $h(L(A)+R(B))$ with $j$ products. Its matrix is obtained from the translation matrix by selecting rows and columns, with repetitions allowed.
+\end{proof}
+\topic{Exact direct sum for independent comparisons}
+Suppose one circuit returns $b$ equality bits on independent pairs of labels, the $i$th with $K_i$ choices per side. Conjoining the answers costs $b-1$ additional products. The resulting matrix is an identity of order $\prod_i K_i$. Thus
+\[
+                 j\ge \left\lceil\log\prod_i K_i\right\rceil-b .
+\]
+For powers of two $K_i\ge2$ this is tight, by comparing bits affinely and conjoining separately. The proof permits arbitrary joint processing of all left labels, and likewise on the right. For overlapping comparisons the product formula requires an actual identity restriction of this order. One cannot multiply the orders of unrelated minors.
+\newpage
+
+\titleline{Appendix A \quad Paying for output corrections}
+Take $N=2^n$, $s=n^2$, $X=A\Vert B$ with equally long halves. Let $M$ mean that $X$ is the truth table of a circuit on $n$ inputs of \emph{inner} size at most $s$, counting binary AND, OR and unary NOT, with constants and free fanout. Write $J_n$ for the outer cost of $M$ and $G_n$ for that of $(M,MX_1,\ldots,MX_N)$.
+\begin{prop}\label{prop:hc}
+$J_n\ge(1-o(1))s\log s$ and $G_n\ge N+(1-o(1))s\log s$.
+\end{prop}
+\begin{proof}
+There are at most $2^{s\log s+O(s)}$ accepted words. For $j$ gates, count at most $(n+j+2)(3(n+j+2)^2)^j$ labeled descriptions, allowing cycles for the count. Divide by $j!$ for minimum circuits. With ordered ports and no identical gates, an automorphism fixing the inputs fixes all gates in topological order. Summing gives the estimate by Stirling's formula.
+
+Here is the grouping construction used in HC50. Put $d=\lceil\log(s\log s)\rceil$, $k=\lceil3\log d\rceil$, $b=\lfloor d-6\log d\rfloor$, $\eta=20\log d/d$. Use $d$ active half-address bits, the last $k$ for columns. Program arbitrary values in the first $u=\lfloor(1-\eta)s\log s/2^k\rfloor$ rows and zero elsewhere. Compute row and column minterms by prefix trees, group column minterms in groups of at most $b$, and precompute every subset OR per group. OR each row's selected groups, mask by its row minterm and OR the rows. The cost is at most
+\[
+ O(2^k+2^{d-k}+d)+\lceil2^k/b\rceil2^b+u(\lceil2^k/b\rceil+1).
+\]
+The first two terms are $O(s/d^2)$. The last is at most $(1-\eta)s(\log s/b)(1+O(d^{-2}))$, leaving more than $4n+10$ gates for large $n$. There are $2^{(1-o(1))s\log s}$ choices $F$.
+
+For any nonzero affine form $\lambda(X)$, if $\lambda(F,F)$ is ever one, keep the at least half of the choices where it is one. Otherwise flip a single fixed bit with nonzero coefficient on one side of every pair. This costs at most $2n+3$ inner gates for a minterm and XOR on the parent. Both side maps stay injective, and all matched pairs satisfy $M\lambda=1$. Join indices when either crossed pair is accepted by $M$. The number of edges is at most the accepted-word bound. On $v$ vertices and $e$ edges an independent set has size at least $v^2/(v+2e)$, by taking vertices preceding all neighbors in a random order and applying Cauchy--Schwarz. This gives an identity minor of order $2^{(1-o(1))s\log s}$ for every $M\lambda$.
+
+By Lemma~\ref{lem:rank}, every such combination needs $(1-o(1))s\log s$ products, including $\lambda=1$. They are independent modulo free signals since any free sum has rank at most two. Some nonzero combination is available by gate $G_n-N$, since the last $N$ gates can add at most $N$ dimensions. This proves the joint bound.
+\end{proof}
+\newpage
+\titleline{Appendix A \quad Why rank alone stops here}
+\topic{A limit on iteration}
+For a vector map $H$ on $m$ bits and a scalar residual $R$, put $F(y,x)=R(H(y),x)$. In the translation matrix of $F$, fix the column block $y'$. Each row on this block, as a function of $x'$, is
+\[
+             R\big(H(y+y'), x+x'\big).
+\]
+It belongs to the restriction of the translate space of $R$ obtained by fixing its first argument to zero. Summing the rank bounds over the blocks gives $\rho(F)\le 2^m\rho(R)$. Affine substitutions, including identification with earlier wires, can only decrease translation rank by row and column selection.
+
+Consequently, exposing gates in chronological order as in Lemma~\ref{lem:rank}, an affine circuit with $q$ ordinary products and $b$ vector calls on $N$ bits has $\rho\le 2^{1+q+bN}$ for any scalar output. This rank argument applied to the composite scalar cannot by itself force more than $N$ products per call. The statement uses affine wiring between calls. It does not cover arbitrary nonlinear preprocessing between calls.
+
+\topic{The remaining gap}
+If $\PP=\NP$, each half can separately supply a size-$s$ implementation if one exists. Failure of a half forces failure of the parent by restriction. For two supplied implementations, parent existence is an existential candidate followed by universal address agreement, a polynomial-hierarchy test on $\poly(n)$ bits \cite{merge}. Under the collapse this costs $\poly(n)$ outer products, then $N$ more for the masks. Thus $G_n-N\le\poly(n)$ under the collapse. Proposition~\ref{prop:hc} doubles the leading lower coefficient obtained by sending two bits per product. A superpolynomial excess is still missing.
+\topic{Provenance and checks}
+The project index entries \href{https://github.com/j15marti/pvsnp/blob/8fe6ddfefba43cd3d1d337cac8cdb3d10dcad703/research/three_spine_agents/B1_lsc_conditional_synthesis/2026-12-17_121902Z_gap_mcsp_ordered_merge_fiber_budget.md}{U3343},
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/paired_history.tex}{U3476} and
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/adaptive_exclusion_2026-12-21/Adaptive_Exclusion.tex}{U3480} motivated separate accounting for shared signals, voting, and the fixed-source oracle test. Their lower bounds are not transferred here. The accompanying \texttt{check.py} exhausts small examples of pooling, correction loss, rank growth and independent comparisons. These checks cannot decide H or verify an asymptotic lower bound. The ledger distinguishes proof dependencies from tests.
+\newpage
+\titleline{References}
+\renewcommand{\refname}{\vspace{-1.5em}}
+\bibliographystyle{unsrt}
+\bibliography{HC51}
+\end{document}

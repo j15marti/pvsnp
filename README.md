@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC51 · Shared proof addresses and a conditional separation of P and NP · December 21, 2026
+
+**P versus NP remains open.** [Read the paper (PDF)](latex/HC51_overlap_votes/HC51.pdf) · [LaTeX source](latex/HC51_overlap_votes/HC51.tex) · [Bibliography](latex/HC51_overlap_votes/HC51.bib) · [Finite checks](latex/HC51_overlap_votes/check.py) · [Research ledger](latex/HC51_overlap_votes/ledger.csv)
+
+Theorem 1 proves **H implies P ≠ NP**. The open hypothesis asks whether every algorithm that prints perfect proofs at infinitely many lengths admits small local circuits whose pooled votes beat the verifier’s soundness threshold infinitely often on those lengths. The paper constructs a single proof circuit from inconsistent votes and tests the specified oracle lift. Appendix A independently doubles the leading HC50 lower bound on the cost beyond the output count. This bound is still polynomial in the address length.
+
 ## Conditional separation through conditional-context range coverage (CCRC) · December 21, 2026
 
 [Eight-page LaTeX proof](latex/conditional_context_coverage_2026-12-21.tex) · [Finite checker](latex/conditional_context_coverage_2026-12-21/conditional_context_check.js) · [Provenance and resource ledger](latex/conditional_context_coverage_2026-12-21/conditional_context_ledger.csv) · [Prior ARC proof](latex/adaptive_range_coverage_2026-12-21.tex)

@@ -1,0 +1,23 @@
+ID,Operation,Status,Resource or limit,Source
+HC51.01,Unary projection verifier,Published input,2^r at most 2^n times poly(n) and soundness n^-10,https://eccc.weizmann.ac.il/report/2014/017/
+HC51.02,Hard YES lengths,Adapted hierarchy argument,Fixed parameters only and exact counting overhead absorbed,https://chen-lijie.github.io/documents/Che19-journal-version.pdf
+HC51.03,Exact counting,Published input,Fixed depth and modulus with small enough exponential size,https://theoryofcomputing.org/articles/v014a017/v014a017.pdf
+HC51.04,Flatten marked gates,Proved,All guesses for at most polylog(n) marked outputs,HC51.tex section 1
+HC51.05,Occurrence sampler,Proved,At most 2^(-n^2) test loss including duplicate addresses,HC51.tex Theorem 2
+HC51.06,Simultaneous independence,Proved,r+1 hashes and polynomially many tape bits as nonuniform advice,HC51.tex Theorem 2
+HC51.07,Proposal cost,Proved,Distinct addresses per test plus at most e/2^r score loss for e edits,HC51.tex section 3
+HC51.08,Printer exists on hard records,Conditional on P=NP,2^O(n) including padding and all shorter lengths,HC51.tex section 4
+HC51.09,Local votes for infinitely many printing lengths,Open hypothesis H,No conversion from arbitrary shared printer is known,HC51.tex page 1
+HC51.10,Error entropy in reverse,Proved implication,If H fails then t h_2(w) exceeds 10 log n up to vanishing loss along selected lengths,HC51.tex Proposition 5
+HC51.11,Fixed verifier oracle countermodel,Proved for specified lift,EXPSPACE tag and finite field extensions,HC51.tex Proposition 6
+HC51.12,Communication rank,Proved,2^(j+1) over GF(2) at j binary products under free separate preprocessing,HC51.tex Lemma 7
+HC51.13,HC50 masks and comparisons,Proved,N plus (1-o(1))s log s joint products with arbitrary sharing,HC51.tex Proposition 8
+HC51.14,Rank limit under composition,Proved,Affine connections and b N-bit vector calls give rank at most 2^(1+q+bN),HC51.tex Appendix A
+HC51.15,Output and query interface distinction,Background only,No ordered tree lower bound used on general circuits,https://github.com/j15marti/pvsnp/blob/8fe6ddfefba43cd3d1d337cac8cdb3d10dcad703/research/three_spine_agents/B1_lsc_conditional_synthesis/2026-12-17_121902Z_gap_mcsp_ordered_merge_fiber_budget.md
+HC51.16,Promise and exponent audit,Background only,Check all padded lengths in original time units,https://github.com/j15marti/pnp/blob/a9a054e2bbd62aa75657150adc2c6897bc698f3d/research/agents/magnification-redteam/2026-10-18_1137_MAGRED_PROMISESLOPE1.tex
+HC51.17,Collision voting U3476,Background only,No transfer assumed,https://github.com/j15marti/pvsnp/blob/main/latex/paired_history.tex
+HC51.18,Oracle audit U3480,Background only,Keep ordinary predicate fixed and specify lifted circuit model,https://github.com/j15marti/pvsnp/blob/main/latex/adaptive_exclusion_2026-12-21/Adaptive_Exclusion.tex
+HC51.19,ABC resubstitution,Implementation comparison,Candidate replacement gives no forced global savings,https://github.com/berkeley-abc/abc/blob/master/src/opt/res/resCore.c
+HC51.20,Mockturtle window rewriting,Implementation comparison,Check retained fanouts before claiming savings,https://github.com/lsils/mockturtle/blob/master/include/mockturtle/algorithms/window_rewriting.hpp
+HC51.21,Cirbo subcircuit minimization,Implementation comparison,Explicit subcircuit replacement supplies no uniform depth bound,https://github.com/SPbSAT/cirbo/blob/main/cirbo/minimization/subcircuit.py
+HC51.22,Finite checks,Passed,4096 vote tables and 24576 corrections and 16 reverse cases and 16384 rank cases and 9 direct sums,check.py
