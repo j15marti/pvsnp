@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Shared evidence for circuit evaluation · December 21, 2026
+
+[Paper (PDF)](latex/shared_evidence_2026-12-21/Anchors.pdf) · [LaTeX](latex/shared_evidence_2026-12-21/Anchors.tex) · [Bibliography](latex/shared_evidence_2026-12-21/Anchors.bib) · [Finite tests](latex/shared_evidence_2026-12-21/check.py) · [Results](latex/shared_evidence_2026-12-21/checks.txt) · [Research ledger](latex/shared_evidence_2026-12-21/Ledger.csv)
+
+**Conditional separation. P versus NP remains open.** The [previous signed-evidence hypothesis](latex/signed_support_2026-12-21/Support.tex) implies the new one. Theorem 1 retains every previously scored instance, allows different proofs to reuse shared assertions, and reduces the candidate clock from $S^k$ to $S^{\lfloor\sqrt{k}\rfloor}$. Every inherited assertion must be justified. The new evaluator eventually fits inside the old candidate clock, which proves the transfer. Strictness is unknown.
+
+**New unconditional results in the stated model.** With expanded scoring, Theorem 3 excludes $o(S\log^* S)$ time without a space cap, using the Paul, Pippenger, Szemerédi and Trotter segregator theorem. Theorem 4 excludes simultaneous time $O(S^\alpha)$ and space $O(S^\beta)$ when $0\le\beta<1$ and $\alpha+j\beta<j+1$ for $1\le j\le J$. The one-mask case also holds on the original domain. Theorem 5 forces more than one eighth of a specified payload family to be errors even with length advice exponential in the description length. These results concern a succinct evaluation problem. The change of scoring matters.
+
+**What remains.** Page 11 gives a single computation and a sufficient condition for separate decoders of its checkpoint intervals. Their simultaneous size bound is open. The number of layers grows more slowly than the collapse clock exponent, and a collapse does not supply the needed space bound. Theorem 7 and Proposition 8 separate the specified Boolean and multilinear oracle tests from the ordinary claim. Independent review pending.
+
 ## Signed circuit evidence and one fixed evaluator · December 21, 2026
 
 [Paper (PDF)](latex/signed_support_2026-12-21/Support.pdf) · [LaTeX](latex/signed_support_2026-12-21/Support.tex) · [Bibliography](latex/signed_support_2026-12-21/Support.bib) · [Checks](latex/signed_support_2026-12-21/check.py) · [Results](latex/signed_support_2026-12-21/checks.txt) · [Research ledger](latex/signed_support_2026-12-21/Ledger.csv)

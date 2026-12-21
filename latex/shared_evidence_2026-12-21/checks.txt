@@ -1,0 +1,12 @@
+All finite checks passed. The ordinary error premise is open.
+unit-speed walks = 7461
+verified boundary closures = 62649
+nonadjacent providers = 19925
+unique provider tests = 15309
+parent and child mask pairs = 7711200
+self-discharge negative controls = 840
+bottom intervals = 5614
+advice error fractions = 8960
+first uncovered vectors = 960
+clock comparisons = 10000
+oracle communication budgets = 400
