@@ -1,0 +1,7 @@
+ID,Claim,Dependency,Status
+CL21,One-star projection,CKR monotone CLIQUE,Proved
+CL22,Superpolynomial unrestricted size,H plus CL21,Conditional
+CL23,Fixed subset test count,Counting only,Proved
+CL24,Simultaneous deletion resistance,Polynomial upper bound,Implication proved
+H,Local doubling budget,Unrestricted sharing,Open
+Test,2112 graph-target cases,CL21.py,Passed

@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## CL21–CL24 · CLIQUE with one positive star · December 21, 2026
+
+[Paper (PDF)](latex/CL21_star_doubling/CL21.pdf) · [LaTeX](latex/CL21_star_doubling/CL21.tex) · [Bibliography](latex/CL21_star_doubling/CL21.bib) · [Checks](latex/CL21_star_doubling/CL21.py) · [Ledger](latex/CL21_star_doubling/CL21.csv)
+
+**Conditional result. P versus NP remains open.** Forbidding negated inputs only on the edges incident to one vertex already forces superpolynomial CLIQUE circuits on an explicit family. Theorem 2 proves that an **unproved** upper bound H on the cost of doubling this restricted circuit would imply NP is outside P/poly. The paper also bounds fixed-subset covering, proves simultaneous resistance to vertex deletions under a polynomial upper bound, and tests H with oracle gates.
+
 ## Sequential prediction after reversible computation
 
 [Conditional proof](latex/sequential_reversible/Order.pdf) · [LaTeX](latex/sequential_reversible/Order.tex)

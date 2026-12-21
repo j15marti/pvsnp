@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\cl}{\mathrm{CLIQUE}}
+\title{The cost of forbidding negation on one star\\
+\large A conditional separation via growth under doubling}
+\author{P versus NP research notes \quad CL21--CL24}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single vertex whose incident edges may only be read positively suffices
+for a superpolynomial circuit lower bound for CLIQUE. We prove this by
+fixing all other edges. We then prove that a local upper bound on the cost
+of doubling such circuits would imply $\mathrm{NP}\not\subseteq
+\mathrm{P}/\mathrm{poly}$. The upper bound is an open hypothesis.
+We give a weaker aggregate condition, rule out the induced-subgraph
+cover strategy for proving it, and test the proposed transfer with oracle
+gates. The unrestricted separation remains open.
+\end{abstract}
+
+\section{Model and projection}
+Let $S(m,k)$ be the minimum gate count for exact $\cl_{m,k}$ on simple
+graphs, with binary AND and OR, free signed input literals and constants,
+and unrestricted fan-out. Internal negations can be handled by computing
+both polarities at constant-factor overhead. Let $R(m,k)$ be the minimum
+in the same model when all edges incident to a designated vertex $z$
+are available only positively. Arbitrary sharing is legal. Every gate in
+the final directed acyclic graph is counted once. Fixing the graph off
+$z$ leaves a monotone circuit on the star. This is a syntactic restriction
+on how the inputs can be used. The output function itself is monotone in
+both models.
+
+Take an integer $q\ge3$, $n=q^4$, $h=\binom q2$, $k=h+1$,
+and $M=1+hn(n-1)$. All logarithms are binary.
+\begin{theorem}[CL21]
+For an absolute $a>0$ and all sufficiently large $q$,
+\[
+ R(M,k)\ \ge\ \mathrm{MC}(\cl_{n,q})\ \ge\ n^{aq}.
+\]
+Here $\mathrm{MC}$ denotes monotone circuit size.
+\end{theorem}
+\begin{proof}
+Use $q$ positions. For each pair $i<j$ make a part consisting of the
+$n(n-1)$ assignments $(i\mapsto u,j\mapsto v)$ with $u\ne v$.
+Put no edges within parts. Between different parts put a fixed edge
+exactly when the two partial maps have an injective common union.
+For an assignment to $u,v$ make its edge to $z$ the original variable
+$x_{\{u,v\}}$. Repeated occurrences are just fan-out.
+
+Off $z$ a clique has size at most $h$. A $k$-clique therefore uses $z$
+and one assignment from every part. Pairwise compatibility gives a
+well-defined injection on all $q$ positions, since any disagreement or
+collision is witnessed by two assignments. The star tests all pairs in
+its image. Conversely every ordered $q$-clique supplies all the required
+assignments. Fixing the nonstar edges and identifying repeated positive
+inputs costs no gates. Apply Cavalar, Kumar and Rossman with
+$q=n^{1/4}$ \cite{ckr}.
+\end{proof}
+
+In particular, the fraction of edge variables with polarity restricted
+is only $2/M$. Even replacing the entire computation off the star by
+arbitrary advice depending on that fixed host cannot bypass the projection
+if the remaining monotone computation is charged. A semantic condition
+that merely requires monotonicity of the final answer would be vacuous.
+
+\section{A local upper bound that would suffice}
+Set $m_j=2^jk$ and $J=\lceil\log(M/k)\rceil$. Write $R_j=R(m_j,k)$,
+$S_j=S(m_j,k)$. Thus $J=\Theta(\log q)$ and $M\le m_J<2M$.
+Adding isolated vertices shows that both minima are nondecreasing.
+At the left endpoint $R_0\le k^2$ by testing all edges.
+
+\paragraph{Hypothesis H (open).}
+There are a constant $d\ge1$ and a nonnegative function $u(q)=o(q)$
+such that for infinitely many $q$, simultaneously at every $0\le j<J$,
+\[
+ \boxed{R_{j+1}\le 2^{u(q)} R_j+(m_{j+1}+S_{j+1})^d.} \tag{H}
+\]
+This asks whether a doubling can be paid for with a subexponential
+multiplier in $q$ on the old restricted size and an additive polynomial
+in the new unrestricted size. It does not allow an unrestricted
+subroutine to read a negated star bit. The polynomial is a budget for
+a legal circuit. Auxiliary selection, consistency tests, conversion and
+reconstruction must all fit in the displayed total. No uniformity of the
+redesign is required.
+
+\begin{theorem}[CL22, conditional]
+H implies $S_J\ge 2^{\Omega(q\log q)}$ on its subsequence.
+Consequently $\mathrm{NP}\not\subseteq\mathrm{P}/\mathrm{poly}$ and
+$\mathrm P\ne\mathrm{NP}$.
+\end{theorem}
+\begin{proof}
+Iteration, monotonicity and CL21 give
+\[
+ 2^{4aq\log q}\le R_J\le
+ 2^{Ju(q)}\left(k^2+J(m_J+S_J)^d\right).
+\]
+Since $Ju(q)=o(q\log q)$ and $m_J=O(q^{10})$, the claimed lower
+bound follows. The graph input length is polynomial in $q$. A polynomial
+circuit family for ordinary CLIQUE with the target supplied as part of
+the input could have the target hardwired at these lengths, contradicting
+the lower bound. CLIQUE belongs to NP.
+\end{proof}
+
+\paragraph{A weaker sufficient condition.}
+For fixed $d$ define
+\[
+ e_j=\log\max\left\{1,\frac{R_{j+1}-(m_{j+1}+S_{j+1})^d}{R_j}\right\}.
+\]
+The same proof uses only $\sum_{j<J}e_j=o(q\log q)$ along an infinite
+subsequence. Conversely if $S_J$ is polynomial in $q$, that sum is at
+least $4aq\log q-O_d(\log q)$, with the hidden constant also depending
+on the polynomial exponent. Some doubling must then have
+$e_j=\Omega(q)$. This converse identifies the obstacle. It provides
+no evidence that H holds. H requires quantitative growth beyond the
+bare assertion $\mathrm P\ne\mathrm{NP}$.
+
+\section{Testing two proposed shortcuts}
+\begin{proposition}[CL23, induced subgraphs]
+An OR of exact $m$-vertex induced-subgraph tests for $\cl_{2m,k}$,
+each using a fixed set containing $z$, needs at least $2^{k-1}$ tests
+when $m\ge k$.
+\end{proposition}
+\begin{proof}
+Each isolated $k$-clique containing $z$ must lie in one tested set.
+The number of tests is at least
+$\binom{2m-1}{k-1}/\binom{m-1}{k-1}$.
+Each factor of the falling-product ratio is at least two.
+\end{proof}
+Thus the number of whole copies in this naive construction exceeds
+$2^{o(q)}$. This counts tests only. It gives no lower bound of
+$2^{k-1}R(m,k)$ on a circuit sharing their gates. Input-dependent
+maps and shared intermediate outputs remain available.
+
+\begin{lemma}[CL24, simultaneous resistance to deletions]
+Fix $t=\lfloor n^{1/4}\rfloor$ and suppose $S(n,t)\le n^c$ for a
+fixed $c>0$. For sufficiently large $n$ there exists an integer
+$n^{0.9}<m\le n$ such that for every integer $r$ with
+$\lceil n^{0.9}\rceil\le m-r<m$,
+\[
+ \frac{S(m,t)-S(m-r,t)}{S(m,t)}\le 11c\,r/m .
+\]
+\end{lemma}
+\begin{proof}
+Minimize $S(x,t)/x^{11c}$ over integers from $\lceil n^{0.9}\rceil$
+through $n$. At the left endpoint the ratio is at least
+$(1-o(1))n^{-9.9c}$, while at $n$ it is at most $n^{-10c}$.
+The minimizer $m$ is therefore interior or the right endpoint.
+Minimality gives $S(m-r,t)/S(m,t)\ge(1-r/m)^{11c}$.
+Apply Bernoulli's inequality. The premise for
+large $n$ requires $c\ge1$ since every edge is essential and a
+binary circuit with $s$ gates can depend on at most $s+1$ inputs.
+\end{proof}
+The scale also satisfies $m\ge n^{10/11}$ by $S(m,t)\ge1$.
+Every deletion of $r$ vertices gives the same residual function up
+to renaming. Even optimal redesign cannot exceed this saving from a
+minimum circuit. CL24 strengthens the one-step averaging argument but
+does not imply H. Its parameters are independent of CL21.
+
+\paragraph{An unconditional upper bound for comparison.}
+A uniform $m$-subset of $2m$ vertices contains any prescribed $k$-set
+with probability $\binom{m}{k}/\binom{2m}{k}\ge4^{-k}$.
+Indeed the reciprocal decreases with $m$ and is at most
+$\binom{2k}{k}$ at $m=k$. Sample
+$\lceil4^k(1+\ln\binom{2m}{k})\rceil$ subsets. The union bound gives
+a fixed cover. In each subset containing $z$ use a restricted circuit
+with that center. Otherwise designate any center. OR the answers.
+Thus $R(2m,k)+1\le O(4^k k\log(2m))(R(m,k)+1)$.
+For the proposed parameters the logarithm of the multiplier is
+$O(q^2+\log\log m)$, far above the $o(q)$ allowance in H.
+
+\clearpage
+\section{Oracle and algebraic-extension audit}
+Consider the following explicit lift. In the unrestricted model allow
+oracle gates for a PSPACE-complete Boolean language $A$ and optionally
+bit outputs of a multilinear extension over finite fields. Charge query
+wires. In the restricted model every such gate must have a star-free
+input cone. Ordinary Boolean gates obey the previous polarity rule.
+The unrestricted sizes are polynomial by a polynomial reduction to
+$A$. With extension access alone Boolean queries still work on the
+Boolean cube. But after fixing the host all restricted oracle answers
+are constants. CL21 survives and the iteration disproves H in these
+lifted models. Equivalently the contradiction also holds with the
+restricted side using $A$ and the unrestricted side using its extension.
+
+This exhibits an explicit failure of the proposed transfer in those
+models. The restriction on oracle inputs is material. Letting an opaque
+oracle read the star would destroy the monotone projection. This audit
+does not establish that an unknown proof of H evades the full
+relativization and algebrization barriers \cite{aw}. Neither H nor
+an unconditional separation has been proved.
+
+\paragraph{Research context.}
+The earlier project notes on monotone elimination and recursive coloring
+charge a final monotone circuit and negative literals in traces,
+respectively. Negation width is studied in \cite{jl}. Here the restriction
+concerns only one prescribed set of input wires, across all traces.
+The outstanding question is whether sharing can implement H despite
+the induced-subgraph count. No novelty claim is made.
+\bibliographystyle{plain}
+\bibliography{CL21}
+\end{document}
