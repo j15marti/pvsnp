@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\NP}{\mathrm{NP}}
+\title{A conditional separation from permissive local-window rejection invariants}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status.} This manuscript proves an implication $H_{\rm LW}\Rightarrow
+\PP\ne\NP$. The concrete invariant-size hypothesis $H_{\rm LW}$ is open.
+No unconditional separation, novelty priority, or nonrelativizing or
+nonalgebrizing closure is claimed. In contrast to the earlier
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_history.tex}{indexed-history
+note}, the certificate can be permissive, need only describe an individual
+run, and need only certify one rejecting output bit.
+
+\section{Fixed source and local semantics}
+Fix an encoding of deterministic programs by self-delimiting prefixes $e$.
+For any string $x$ of length $n\ge2$, a universal machine simulates the
+encoded program on the \emph{whole} string $x$ for $2^n$ simulated steps,
+returning its answer if it halts in time and zero otherwise.
+Invalid prefixes return zero. Use a fixed ordinary single-tape implementation
+with polynomial simulation overhead. Arrange that it writes its answer
+at the origin and idles thereafter. Denote this bit by $U(x)$.
+Choose a constant integer $c$ large enough that the actual running time
+is at most $T=2^{cn}$ for every $n\ge2$.
+Use a cyclic tape of $L=8T$ cells, with the input placed starting at the
+origin. The authentic computation never wraps or interacts with itself
+across the cyclic boundary. Equivalently it is the ordinary two-way tape
+run represented by residues modulo $L$. Cell records are drawn from a
+fixed finite alphabet $\Gamma$, recording the symbol and an optional head
+state. There is a fixed radius-one deterministic update
+$f:\Gamma^3\to\Gamma$, completed arbitrarily on malformed neighborhoods.
+Write $X_t(p)$ for the actual record at time $t$ and cell $p$.
+Choose a fixed record predicate $R_0$ such that $R_0(X_T(0))$ holds exactly
+when $U(x)=0$. All addresses use $O(n)$ bits; time addresses include $T$.
+The individual padded input is $x_{e,n}=e0^{n-|e|}$ for $n\ge |e|$.
+
+\section{Permissive certificates}
+A certificate for a fixed input $x$ consists of an integer $1\le w\le L$
+and an ordinary bounded fan-in Boolean circuit $C(t,p,z)$ with a
+$w$-record word $z$ as part of its input. Its output is one if that word
+is allowed at address $(t,p)$. Encode the width in unary and count the
+entire circuit description in the certificate bit length, including
+input positions, gate types, wire indices, and output. All tests below
+range over well-formed finite alphabet words and relevant addresses.
+Addition of position indices is modulo $L$.
+
+The three conditions are:
+\begin{align}
+ &C(0,p,(X_0(p+j))_{j=0}^{w-1})=1 &&\text{for every }p; \tag{I}\\
+ &\bigwedge_{i=0}^2 C(t,p+i-1,z[i:i+w])
+ \ \Longrightarrow\ C(t+1,p,F_w(z))
+ &&\text{for every }0\le t<T,\ p,\ z\in\Gamma^{w+2}; \tag{II}\\
+ &C(T,0,z)\ \Longrightarrow\ R_0(z_0)
+ &&\text{for every }z\in\Gamma^w. \tag{III}
+\end{align}
+Here $z[i:i+w]$ is the length-$w$ subword starting at index $i$ (zero-based),
+and $(F_w(z))_j=f(z_j,z_{j+1},z_{j+2})$ for $0\le j<w$.
+Initial words in (I) are computed directly from $x$ and the address, not
+from the simulation. The rule (II) allows overapproximations: no claim
+is made that every permitted local word occurs in a globally realizable
+configuration.
+
+\begin{lemma}[Soundness and bounded admission]
+Any certificate satisfying (I)--(III) implies $U(x)=0$.
+The single language
+\[
+  Q_{\rm LW}=\{(x,1^s):\text{a valid certificate for }x
+       \text{ has total encoded length at most }s\}
+\]
+is in $\Sigma_2^{\PP}$. Every rejecting run has a finite certificate.
+\end{lemma}
+\begin{proof}
+At time zero every authentic window is allowed by (I).
+If every authentic window is allowed at time $t$, instantiate (II) with
+the authentic word in positions $p-1,\ldots,p+w$.
+Its three indicated subwords are all allowed, and the updated word is
+exactly the authentic window at time $t+1$. Induct on time.
+At $(T,0)$ apply (III) to that authentic window. This proves soundness
+without reconstructing all intermediate states during verification.
+
+For admission, guess a certificate of at most $s$ bits. Reject malformed
+encodings and illegal widths. Universally challenge one of the conditions
+and its address or word. Initial record decoding, cyclic address
+arithmetic, word construction, evaluation of the local rule and the four
+circuit evaluations in (II) all take a fixed polynomial in $n+s$.
+The challenge length is $O(n+s)$, and no exponentially long replay or
+oracle access occurs. This puts admission in the stated class.
+Finally, an exact singleton-record circuit with $w=1$ can be built by
+tabulating the finite authentic history, with no small-size guarantee.
+It satisfies all three conditions on a rejecting run.
+\end{proof}
+
+Let $\lambda(e,n)$ be the minimum certificate length for $x_{e,n}$
+(infinite on acceptance). The hypothesis is:
+\[
+\tag{$H_{\rm LW}$}
+\forall e\ \bigg[
+ U(x_{e,n})=0\text{ for all sufficiently large }n
+ \quad\Longrightarrow\quad
+ \liminf_{n\to\infty}
+ \frac{\log_2(2+\lambda(e,n))}{n}=0
+ \bigg].
+\]
+No certificate construction algorithm is assumed. The exceptional
+subsequence may depend arbitrarily on $e$. The circuit and window width
+may vary arbitrarily with $n$.
+
+\section{Conditional separation}
+\begin{theorem}
+If $\PP=\NP$, there is one fixed program prefix $e_*$ and a constant
+$\delta>0$ such that, for every sufficiently large $n$,
+\[
+  U(x_{e_*,n})=0,\qquad \lambda(e_*,n)>2^{\delta n}.
+\]
+In particular $H_{\rm LW}$ implies $\PP\ne\NP$.
+\end{theorem}
+\begin{proof}
+Assume $\PP=\NP$. Then the polynomial hierarchy collapses to $\PP$,
+so the fixed language $Q_{\rm LW}$ has an ordinary deterministic decider
+$B$ with a fixed polynomial runtime $O((n+s+1)^b)$, after accounting
+for the conventional encoding of $(x,1^s)$ and machine-model conversion.
+Increase $b$ if needed to account for constructing the query and
+executing $B$ in the simulated program model.
+Choose a rational $\alpha>0$ with $\alpha b<1$.
+Let $M$ be the fixed program which on input $x$ constructs the unary
+cap $s_n=2^{\lfloor\alpha n\rfloor}$ and returns $B(x,1^{s_n})$.
+All writing, cap arithmetic and solver execution are included in its
+runtime. For large $n$ this runtime is strictly below $2^n$.
+Take $e_*$ to be its fixed self-delimiting prefix. There is no recursion
+theorem or oracle in this construction: $Q_{\rm LW}$ and $U$ are
+specified before $B$ and $M$.
+
+On $x=x_{e_*,n}$ at all sufficiently large lengths,
+\[
+  U(x)=B(x,1^{s_n}).
+\]
+If the right side is one, the certificate soundness lemma forces
+$U(x)=0$, a contradiction. It follows that $U(x)=0$ and
+$B(x,1^{s_n})=0$. Correctness of $B$ now gives
+$\lambda(e_*,n)>s_n$. Take any fixed $0<\delta<\alpha$ and increase
+the lower length threshold. This contradicts $H_{\rm LW}$.
+\end{proof}
+
+\section{What the relaxation buys}
+If the individual authentic indexed cell function has an ordinary
+circuit of $g$ gates, the width-one certificate compares its predicted
+record to its input record. Its encoded length is at most a fixed
+polynomial in $n+g$. Thus a subexponential exact individual history bound
+on an infinite subsequence is sufficient for the corresponding local
+certificate bound. This is an implication between sufficient hypotheses,
+not a proof of a strict asymptotic separation between their strengths.
+
+A simple control is a local system with a separate immutable bit track
+initialized everywhere to zero, and arbitrary dynamics on a second
+data track. The property that the first track is zero at the output cell
+has a constant-gate width-one predicate independent of time and position
+(up to encoding). It need not constrain the data track at all.
+For $U$, the authentic answer is determined by the simulated program,
+so this control cannot be assumed to apply.
+
+The backward exclusion form is exact. Let $E=1-C$. Condition (II) becomes
+\[
+ E(t+1,p,F_w(z))\ \Longrightarrow\
+ \bigvee_{i=0}^2 E(t,p+i-1,z[i:i+w]).
+\]
+The initial words must not be excluded, and every output word having
+a nonrejecting first record must be excluded at $(T,0)$. These are
+Boolean obligations on an implicitly indexed population. They permit
+a shared exclusion circuit and do not force separate proof objects for
+each word. The missing contraction is the existence of a small circuit
+for these obligations, including its address decoding and all independent
+exceptions. Locality of the rule alone gives no such size estimate.
+
+\section{Resource and barrier audit}
+The universal check quantifies over addresses and words; only
+\emph{one} challenge is processed by the polynomial predicate. An
+ordinary verifier which enumerates every challenge may take exponential
+time in $n+s$; under the marked collapse, bounded admission has a
+polynomial-time algorithm instead. We never treat that algorithm as
+costless: its unknown fixed exponent enters the choice of $\alpha$.
+The certificate cap charges width, syntax, gates, wire references and
+all exception information. The proof does not assume free minimization,
+authentication, access to an exponential table, or uniformity of the
+hypothetical certificates.
+
+The construction uses an explicit finite Boolean transition rule.
+Replacing the simulated solver by an oracle machine is not licensed:
+an arbitrary oracle answer is not authenticated by that rule. Nor does
+low-degree access by itself establish the local semantic obligations.
+These observations identify where a structural proof of $H_{\rm LW}$
+might use non-black-box information; they do not prove such a theorem
+or show that it defeats algebrization. The classical barriers remain
+requirements on a future closure argument.
+
+Relevant preceding research includes the project's
+\href{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-05_CLOCK_M49_WEIGHTED_DUAL_INVARIANT.md}{M49 weighted dual invariant note},
+which establishes scoped invariant authentication but leaves compactness
+open, and the indexed-history manuscript cited above.
+For connections to practical invariant learning and its limits, see
+Feldman, Immerman, Sagiv and Shoham,
+\href{https://arxiv.org/abs/1910.12256}{Complexity and Information in
+Invariant Inference}; their information-theoretic query lower bounds
+are not lower bounds on unrestricted circuit descriptions. The
+\href{https://github.com/Z3Prover/z3/blob/master/src/muz/spacer/spacer_context.cpp}{Z3 Spacer}
+and \href{https://github.com/berkeley-abc/abc}{Berkeley ABC}
+implementations provide candidate techniques for property-directed
+generalization, not asymptotic coverage theorems.
+For the algebrization requirement see Aaronson and Wigderson,
+\href{https://eccc.weizmann.ac.il/report/2008/005/}{Algebrization:
+A New Barrier in Complexity Theory}.
+
+\end{document}
