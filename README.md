@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Pooling individual exclusions without degree proofs
+
+[Three-page LaTeX proof](latex/pooled_exclusions.tex) · [Previous CCRC theorem](latex/conditional_context_coverage_2026-12-21.tex)
+
+**Conditional result. P versus NP remains open.** Each excluded word can use a different compact proof. The expanded prefix test chooses a largest surviving fiber independently for each descriptor and stays in Sigma3. CCRC implies the pooled coverage premise, which implies P ≠ NP. Compact coverage and the ordinary barrier escape remain open.
+
 ## CL21–CL24 · CLIQUE with one positive star · December 21, 2026
 
 [Paper (PDF)](latex/CL21_star_doubling/CL21.pdf) · [LaTeX](latex/CL21_star_doubling/CL21.tex) · [Bibliography](latex/CL21_star_doubling/CL21.bib) · [Checks](latex/CL21_star_doubling/CL21.py) · [Ledger](latex/CL21_star_doubling/CL21.csv)
