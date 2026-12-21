@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\size}{\operatorname{size}}
+\title{CAUC-III\\What local safety compression would imply for circuits}
+\author{P versus NP research notes}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} The equivalence below is unconditional. The
+separation remains conditional. We identify the exact strength of
+CAUC-II's open premise and show that a single fixed, explicitly
+specified worker suffices. No priority or barrier bypass is claimed.
+
+\section{Definitions}
+Let $\EE=\bigcup_{d\ge1}\mathrm{DTIME}(2^{dm})$ and let
+$\size(F_m)$ denote ordinary nonuniform Boolean circuit gate count
+on the $m$-bit slice, using fan-in two AND, OR, NOT and constants.
+Define the assertion
+\[
+ (\mathcal C)\qquad
+ \forall F\in\EE,\quad
+ \liminf_{m\to\infty}\frac{\log_2(2+\size(F_m))}{m}=0 .
+\]
+The easy lengths may depend on the language and on the desired
+exponent. No uniform construction is required.
+
+Use the CAUC-II model. An ordinary deterministic one-tape worker
+receives its self-delimiting program and even tag $k$, padded with
+zeros to length $n$. Write $B=n^k$ and $H=\sqrt B$. An external
+append-only unary clock charges each transition. A quiescent worker
+on these inputs enters a permanent blank idle state at its origin
+by $B^{1/4}$ without halting for each sufficiently large fixed even
+$k$ and all sufficiently large $n$ depending on $k$.
+Use the least power-of-two ring length $R>4H+2n+10$ with centered
+input, blank elsewhere. This fixes the ring convention for the
+equivalence. The same proof works for any fixed efficiently
+computable choice with $\log R=O(\log B)$.
+
+An envelope circuit $I(t,p,v)$ admits words of $w$ consecutive
+cell records starting at position $p$ at time $t\le H$. It admits
+every true initial window, excludes all words containing a halting
+head, and is closed under the following local update. Whenever the
+three overlapping length-$w$ subwords of a length-$(w+2)$ word
+are admitted at $p-1,p,p+1$ respectively, its radius-one successor
+word must be admitted at $p$ at the next time. Positions wrap on the
+ring. The transition table uses a fixed total completion on malformed
+neighborhoods. Charge the full circuit encoding, ports, addresses and
+$w$, with $1\le w\le R-2$. Write $S_M(n,k)$ for minimum cost.
+Hypothesis Q says that for every quiescent worker and every rational
+$\epsilon>0$, arbitrarily large fixed even $k$ have infinitely many
+$n$ with $S_M(n,k)\le B^\epsilon$.
+
+\section{Extraction from a single configuration}
+\begin{theorem}
+Q is equivalent to $\mathcal C$. Moreover, there is one fixed
+quiescent worker $M_*$ and one fixed even $k_0$ such that even
+\[
+ \liminf_{n\to\infty}
+ \frac{\log_2(2+S_{M_*}(n,k_0))}{\log_2(n^{k_0})}=0
+ \tag{S}
+\]
+is equivalent to Q. The construction below also works with any
+sufficiently large fixed even tag.
+\end{theorem}
+\begin{proof}
+First fix $F\in\EE$. We construct a worker $M_F$ independent of
+$k$. Choose an integer $d$ sufficiently large as specified below.
+Compute $m=\lfloor\log_2 B/d\rfloor$ using the bit length of the
+integer $B$, and put $N=2^m$. Compute the entire truth table of
+$F_m$ and store bit $i$ at position
+\[
+ p_i=p_{\rm origin}+3N+i(3N),\qquad 0\le i<N .
+\]
+Use a separate tape track for data. At a designated instant $\tau$
+all cells within distance $N$ of each $p_i$ are blank except for
+the data symbol at its center. The head, origin marker and binary
+parameters are near the origin. The worker then independently
+recomputes each answer from $m,i$, compares to its stored symbol
+and successfully halts on any mismatch. If all comparisons pass
+it erases everything and enters blank idle. Recomputations never
+use the data track as scratch or alter it before comparison.
+Hence changing exactly one stored bit at $\tau$ leads to a halt.
+Both paths finish within the same worst-case bound.
+
+Here are implementation and time details. The initial one-tape
+scan and binary arithmetic use polynomial time in $n+\log B$
+for fixed $k$. One can first implement the table phase on a fixed
+number of tracks with independent heads. Compute each answer in
+$2^{O(m)}$ steps, move the data head by counting cells, and clear
+the auxiliary tapes between passes except for the origin and
+parameters. A one-tape simulation sweeps the occupied interval
+to update the finitely many head markers per simulated step.
+Keep the physical data track in its original coordinates, with
+no shifts. Return all simulated heads to the origin, remove
+frontier markers and erase all scratch before the designated
+instant. The next phase can recreate an extent of $O(N^2)$ by
+counting from the origin. Frontier and head metadata can use
+separate tracks. Thus the total including cleanup is bounded by
+$(n+\log B+2^m)^c$ up to constants for an integer $c$ independent
+of $k,d$ once the algorithm for $F$ is fixed. Choose $d>8c$.
+For sufficiently large fixed even $k$, this is $o(B^{1/4})$.
+All storage fits inside the true, nonwrapping portion of the ring.
+Implement the worker for smaller tags as well, without demanding
+the quiescence estimate there.
+
+Every envelope admits every actual window by induction. More
+generally, if it admits all windows of a hypothetical row at
+time $\tau$, it admits all windows of its deterministic future
+through $H$ by the very same induction. Therefore the row with
+a single flipped answer must have at least one rejected window.
+All unchanged windows are admitted, so a rejected one must
+contain that data cell.
+
+If the certificate costs $s<N$, then $w\le s<N$. To evaluate
+$F_m(i)$, test every one of the $w$ windows containing $p_i$,
+with the central data symbol set to one in its prescribed
+offset and blanks everywhere else. Return the AND of these
+tests at time $\tau$. Correctness follows from the preceding
+paragraph for both bit values. The time $\tau$ is common
+nonuniform advice of $O(\log B)$ bits. All offsets, multiplication
+and addresses cost polynomial in $\log B$ per copy, giving
+\[
+ \size(F_m)\le O\big(w(s+\operatorname{poly}(\log B))\big).
+\]
+This pays for all $w$ copies and uses no other truth-table bit.
+Under Q, for each sufficiently small $\epsilon<1/(2d)$ choose
+a qualifying fixed large tag. Along its infinite length set
+$m\to\infty$ and $\log_2 B<d(m+1)$. The resulting liminf is
+at most $2d\epsilon$. Taking arbitrarily small $\epsilon$
+proves $\mathcal C$.
+
+Conversely fix a worker and a sufficiently large even $k$.
+Define one binary language at every sufficiently large input
+length $\ell$ by setting $n=2^{\lfloor\ell/(4k)\rfloor}$.
+Use fixed fields for a time through $H$, a ring position and
+a record-bit index, and require trailing zero padding.
+The two long fields together require at most $k\log_2 n+O(1)$
+bits. Return the designated true record bit, rejecting invalid
+addresses. Direct simulation, including constructing the input,
+takes $2^{O(\ell)}$ time. At easy lengths supplied by $\mathcal C$,
+hardwire the padding and use a constant number of copies to test
+equality with the actual record. This gives a width-one envelope
+because the true run is safe. A circuit of $g$ gates has ordinary
+encoding length polynomial in $g+\ell$. Since
+$\log_2 B=\ell/4+O_k(1)$, along a subsequence this costs
+$B^{o(1)}$. Infinitely many distinct $n$ result. This proves Q,
+indeed at each sufficiently large fixed tag.
+
+For the single worker choose $F=U$, a universal language on
+$m$ bits parsing a self-delimiting program, length-delimited
+payload and zero padding, and simulating that program on the
+payload for $2^m$ simulated steps, defaulting to zero on
+timeout or invalid input. Polynomial simulation overhead gives
+$U\in\EE$. Easy slices of $U$ suffice for $\mathcal C$.
+For each fixed $F\in\EE$ choose an integer $b$ larger than its
+time exponent and large enough for encoding. At every large
+$m$, hardwire the program, headers and padding for payload length
+$\lfloor m/b\rfloor$. The simulation fits and the remaining
+inputs compute the entire corresponding slice of $F$. Easy
+lengths of $U$ therefore give unbounded easy lengths of $F$.
+
+Take $M_*=M_U$ and fix any even $k_0>8c$ for its implementation.
+The extraction argument on this single tag proves that (S)
+implies easy slices of $U$. The converse follows from the
+width-one construction at that same tag. This completes the proof.
+\end{proof}
+
+\section{Conditional consequence and limitations}
+\begin{theorem}
+Each of Q, (S) and $\mathcal C$ implies $\mathsf P\ne\mathsf{NP}$.
+\end{theorem}
+\begin{proof}
+For completeness, assume equality. On an explicit length
+$N=2^m$ choose the lexicographically first binary table with
+no circuit of size $\lfloor N/m^2\rfloor$ or less. For large $m$
+one exists since the number of circuit descriptions is at most
+$2^{O(N/m)}<2^N$. Existence of such a table extending a prefix
+is a fixed second-level polynomial hierarchy predicate in unary
+$N$ and the prefix. Guess the table, universally challenge a
+circuit, and evaluate it on all $N$ inputs in polynomial time
+in $N$. Under equality this is decidable in polynomial time.
+At most $N+1$ prefix decisions produce the table in $2^{O(m)}$
+time. Default to zero when none exists. The resulting language
+belongs to $\EE$ and violates $\mathcal C$ at every large length.
+\end{proof}
+
+This identifies a cost hidden by the apparent simplicity of
+eventual erasure. Even a single fixed tag can encode every
+exponential-time circuit question via the universal worker.
+The argument does not imply that a hard language in $\EE$
+would settle P versus NP. It shows that such a language with
+an eventual exponential circuit floor would refute Q.
+Local records and ordinary circuit counting rely on the chosen
+model. No formal nonrelativizing or nonalgebrizing resolution is
+established. The implication to separation is classical in spirit.
+The new part relative to CAUC-II is the reverse extraction and
+the single-worker characterization.
+
+\section*{Provenance}
+See \href{https://github.com/j15marti/pvsnp/blob/main/latex/cauc_envelope_2026-12-21/CAUC_Envelope.tex}{CAUC-II}
+for the original model, and the
+\href{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-02_080445_CLOCK_BOUNDARY_INVARIANT.md}{CBI-1 clean configuration argument}
+and \href{https://github.com/j15marti/pvsnp/blob/main/research/time_indexing_agents/03_algebraic_certificates/2026-12-10_2226Z_support_projected_inductive_invariants.md}{SPI-1}
+for related invariant arguments. The spacing and all-offset
+test address the varying window width here.
+For the circuit counting background see R. Williams,
+\emph{Algorithms for Circuits and Circuits for Algorithms},
+Theorem 5.5, and the discussion of exponential circuit bounds
+in \url{https://eccc.weizmann.ac.il/report/2023/144/}.
+\end{document}
