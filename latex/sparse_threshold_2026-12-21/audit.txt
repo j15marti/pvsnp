@@ -1,0 +1,6 @@
+1 bits: 4 periodic exclusion subsets verified
+2 bits: 16 periodic exclusion subsets verified
+3 bits: 256 periodic exclusion subsets verified
+4 bits: 65536 periodic exclusion subsets verified
+1 bits: 16 ordered lists, 2 permutation failures
+2 bits: 65536 ordered lists, 24 permutation failures

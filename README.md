@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Exact threshold for sparse prediction · December 21, 2026
+
+[Five-page proof (PDF)](latex/sparse_threshold_2026-12-21/Threshold.pdf) · [LaTeX](latex/sparse_threshold_2026-12-21/Threshold.tex) · [Checks and results](latex/sparse_threshold_2026-12-21/) · [Previous sparse recognition proof](latex/sparse_recognition_2026-12-21/Sparse_Recognition.pdf)
+
+**Conditional only. P versus NP remains open.** The previous hypothesis H required one test across all budgets and density-zero false assertions. We prove H ⇒ K ⇒ J(2ʳ) ⇒ P ≠ NP. J permits different algorithms at each speed target with a common PH oracle, unlimited errors, and r shared advice bits. Each column needs just infinitely many correct guesses, possibly at different scales. For 2ʳ − 1 columns the condition holds unconditionally. At 2ʳ columns the periodic strategy with a computed correction fails exactly when the residuals eventually represent every r-bit word once. Ruling this out as required by K remains open. Page 5 tests the two oracle lifts.
+
 ## One-pass recovery without a universe sweep · Conditional improvement · December 21, 2026
 
 [Proof (PDF)](latex/support_sensitive_2026-12-21/Support.pdf) · [LaTeX](latex/support_sensitive_2026-12-21/Support.tex) · [Checks](latex/support_sensitive_2026-12-21/check.py) · [Results](latex/support_sensitive_2026-12-21/Results.txt) · [Cost ledger](latex/support_sensitive_2026-12-21/Ledger.csv)

@@ -1,0 +1,157 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,geometry,fancyhdr,microtype}
+\geometry{top=0.91in,bottom=0.87in,left=0.94in,right=0.94in,headheight=23pt,headsep=15pt,footskip=32pt}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142A41}
+\definecolor{teal}{HTML}{006B64}
+\definecolor{muted}{HTML}{425E70}
+\definecolor{wash}{HTML}{EBF6F3}
+\definecolor{ruleline}{HTML}{B6CFCF}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={The exact threshold for sparse prediction},pdfauthor={P versus NP research notes}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\color{teal}\sffamily\small\bfseries P versus NP \quad /\quad Research note}
+\rhead{\color{muted}\sffamily\small 21 December 2026}
+\lfoot{\color{muted}\sffamily\footnotesize The exact threshold for sparse prediction}
+\rfoot{\color{teal}\sffamily\footnotesize\bfseries \thepage\quad/\quad 5}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleline}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parskip}{5.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\newcommand{\topline}[2]{{\color{teal}\sffamily\small\bfseries #1\par}\vspace{2pt}{\color{ink}\sffamily\fontsize{20}{23}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\topic}[1]{\par\vspace{5pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\highlight}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\cc}{\mathsf{CC}}
+\newcommand{\PN}{\mathsf{P}=\mathsf{NP}}
+\newcommand{\PNE}{\mathsf{P}\ne\mathsf{NP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\Cov}{\mathsf{Cover}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Prb}{\operatorname{Pr}}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\color{ink}
+\topline{01 \quad CONDITIONAL SEPARATION}{The exact threshold for sparse prediction}
+{\large\itshape How many columns can one shared advice string handle?\par}
+\highlight{\textbf{Theorem.} Let H be the December 21 sparse recognition hypothesis [1]. For the prediction condition $J(q)$ defined below,
+\[
+  \mathrm H\ \Longrightarrow\ J(2^r)\ \Longrightarrow\ \PNE.
+\]
+In contrast, $J(2^r-1)$ holds unconditionally by a periodic prediction rule. The critical case $J(2^r)$ remains open. The first implication is a relaxation of the requirements. We do not claim a strict logical separation of the hypotheses.}
+
+\topic{Inputs and timing}
+At scale $m$, a descriptor $D$ is a Boolean circuit mapping an $m$-bit address to a gate type and two predecessor addresses. The expanded circuit has $2^m$ ordinary gates in topological order, constants, NOT, AND and OR, and no external inputs. The last gate gives $v(D)$. To encode zero as UNSAT, write gate equivalences in clauses of width at most three and assert output 1. Acyclicity gives a unique evaluation before the output constraint.
+
+For $r\ge1$ let $q(r)$ be either $2^r$ or $2^r-1$. A generator $G$ on $(1^r,x,1^m)$ prints a valid $D_{r,x,m}$, where $0\le x<q(r)$ is encoded in $r$ bits. Require deterministic time polynomial in $r+m$, with degree allowed to depend on $G$. Each $x$ specifies one column of output bits as $m$ varies.
+
+\topic{The open condition}
+$J(q)$ asks for a single language $L\in\PH$ with the following property. For every integer $k\ge2$ there is a deterministic oracle machine $M_k^L$ predicting a bit on $(1^r,x,a,1^m,D)$ in time at most
+\[
+       2^{m/k}\,\mathrm{poly}_k(m+r+|D|).
+\]
+Charge query writing and ordinary computation. The oracle returns one bit. For every generator $G$, at infinitely many $r$ there is one $a\in\{0,1\}^r$ such that, for every column $x$, at infinitely many $m$,
+\[
+           M_k^L(1^r,x,a,1^m,D_{r,x,m})=v(D_{r,x,m}).
+\]
+The advice may depend arbitrarily on $G,k,r$. It is fixed across columns and scales for that $r$. Correct scales may differ by column. No error bound or certificate of success is required. A common oracle keeps the degree of its simulation fixed under the collapse.
+\newpage
+\topline{02 \quad TWO IMPLICATIONS}{From sparse recognition to prediction}
+\textbf{H implies $J(2^r)$.} Recall [1]. A fixed polynomial-hierarchy test $R$ asserts zero or abstains with budget $2^{\lfloor m/k\rfloor}$. False assertions have natural density zero on each uniform family. If the ones of the target have density zero, the test correctly asserts zero infinitely often.
+
+Take $L=R$. Predict zero on an assertion and one on abstention, ignoring advice. A query of the prescribed unary length fits the budget. For fixed $G,r,x$ the column is a uniform family. If ones have density zero, the second clause of H suffices. Otherwise infinitely many ones must be abstentions, since deleting finitely many positions cannot turn a set without density zero into a set of density zero. Thus every column succeeds infinitely often, even for every $r$. \hfill$\square$
+
+\topic{The local simulation used below}
+For an ordinary deterministic multitape program $p$, let $D(p,r,x,m)$ describe its acceptance on $(p,1^r,x,1^m)$ within $T=2^{\lfloor m/4\rfloor}$ steps, with halting states frozen. There is a polynomial-time generator in the parameters' explicit lengths. For fixed $p,r$ it is exact for all sufficiently large $m$. Use a valid constant-zero descriptor if the layout does not fit.
+
+To see this, allocate one row per time, with one block of cells per tape covering the initial input and $T+2$ extra cells at each end. Mark heads. Trees of OR gates over marked symbols recover the scanned symbols. A transition table selects the state, writes and moves. Each new cell uses these data, its old symbol and neighboring head flags. The initial row holds the specified strings and blanks. Copy the last acceptance bit to the output. Padded rows and trees use $O_p(T(T+m+r+|p|))$ gates, eventually below $2^m$ at fixed $p,r$. Unused gates are constants.
+
+Use fixed-width padded transition templates indexed by state-table entries, level, cell and offset. A gate address is decoded by division and remainder on polynomially many bits. Tree parents, adjacent cells, prior rows and initial bits are obtained by arithmetic and lookup in the finite description. A standard explicit transition table permits polynomial overhead in $|p|$. Unroll this address computation to obtain the descriptor. It handles $p$ as data and never executes the long run. This is the local tableau method used in [1,2].
+
+\highlight{\textbf{Cost of changing the exponent.} The algorithms $M_k$ may be unrelated, with arbitrary polynomial factors depending on $k$. If $\PN$, a single deterministic decider for $L$ has time $O((1+n)^d)$ for some fixed $d\ge1$. Simulating at most $t$ queries of length at most $t$ costs $O((1+t)^{d+1})$ with a fixed multitape subroutine. The degree $d$ is independent of $k$.}
+\newpage
+\topline{03 \quad SHARP BOUNDARY}{One column per possible advice string}
+\textbf{Proof that $J(2^r)$ implies $\PNE$.} Assume $\PN$. Choose $k>4(d+1)$ using the preceding simulation. Build a fixed ordinary program $V$ on $(p,1^r,x,1^m)$ that constructs $D(p,r,x,m)$, simulates $M_k^L$ on that descriptor with advice $a=x$, and accepts precisely when the predicted bit is zero. Let $v$ be the code of $V$. Use the single generator
+\[
+                        G(1^r,x,1^m)=D(v,r,x,m).
+\]
+At fixed $r$ the total running time of $V$ with $p=v$ is bounded by
+\[
+       2^{(d+1)m/k}\,\mathrm{poly}_{k,r,v}(m)=o(T).
+\]
+The construction is uniform in $r$. The threshold for fitting the clock need not be. At each fixed $r$, for every $a$ the column $x=a$ eventually equals the complement of the prediction using that advice. Thus no advice works for that $r$. This defeats every $r$, contradicting $J(2^r)$. \hfill$\square$
+
+\topic{An unconditional construction below the threshold}
+Use the empty oracle. Advice $a$ predicts bit number $m\bmod r$ of $a$, with bit positions numbered from zero. Two different advice strings disagree infinitely often. For a given column, advice fails if it has only finitely many correct predictions. It must then eventually equal the complement of that column. Consequently each column can eliminate at most one advice string. With $q<2^r$ columns at least $2^r-q$ strings work. This holds for arbitrary bit sequences without any uniformity requirement. \hfill$\square$
+
+\topic{Why the last column matters}
+At equality the periodic rule fails on an explicit generator that outputs the complement of the periodic word indexed by $x$. The gate descriptor can make every gate equal to that constant bit. Even a very simple family therefore defeats the rule. Allowing the predictor to read the descriptor is essential for going further.
+\begin{center}
+\begin{tabular}{rrrl}
+\toprule
+Advice bits & Choices & Guaranteed columns & Columns at equality\\
+\midrule
+1 & 2 & 1 & 2\\
+3 & 8 & 7 & 8\\
+8 & 256 & 255 & 256\\
+16 & 65,536 & 65,535 & 65,536\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table illustrates the counting threshold. The hypothesis concerns unbounded $r$. The finite checks enumerate every subset of periodic exclusions through $r=4$ and verify diagonal mismatch. They do not test the infinite quantifiers.
+\newpage
+\topline{04 \quad A MORE CONCRETE TARGET}{When every advice string loses}
+Consider predictors that first compute a bit $f_k(r,x,m,D)$ without advice, using the same time and oracle rules as on page 1. Their final prediction is that bit XOR the periodic bit $a_{m\bmod r}$. Fix $G,k,r$ and define the residual column
+\[
+      z_x(m)=v(D_{r,x,m})\oplus f_k(r,x,m,D_{r,x,m}).
+\]
+A word $w\in\{0,1\}^r$ represents a column if $z_x(m)=w_{m\bmod r}$ for all sufficiently large $m$. The phase is fixed by the scale. A smaller fundamental period dividing $r$ is allowed.
+
+\highlight{\textbf{Permutation criterion.} At $q=2^r$ the predictor has no winning advice if and only if every residual column has a representing word and these words form a permutation of $\{0,1\}^r$.}
+
+\textbf{Proof.} A column eliminates advice $a$ precisely when its residual eventually agrees with the bitwise complement of $a$ repeated in phase. Two different words cannot represent the same column. Thus each column eliminates at most one choice. All $2^r$ choices are lost exactly when each column eliminates a distinct choice. Complementation permutes the words. \hfill$\square$
+
+\topic{A sufficient hypothesis between H and the threshold}
+Let K require one $L\in\PH$ and, for every $k$, a possibly different $f_k$ as above. For every generator the permutation condition must fail at infinitely many $r$. Then
+\[
+                 \mathrm H\ \Longrightarrow\ \mathrm K\
+                 \Longrightarrow\ J(2^r)\ \Longrightarrow\ \PNE .
+\]
+For the first arrow use the advice-free prediction on page 2. Every residual then has infinitely many zeros, so the all-ones word is missing. The second arrow is the criterion. K needs only a single column with no representing word or two columns with the same representing word. No algorithm has to find that column or pair. K remains unproved.
+
+\topic{Why the descriptor must enter the argument}
+If $f_k$ ignores $D$ and is computable in ordinary polynomial time in $m+r$, an explicit generator defeats it. Output a constant circuit for $f_k(r,x,m)\oplus x_{m\bmod r}$. The residual words then run through all $x$ exactly once. This example does not extend automatically to a test inspecting its own descriptor.
+
+The accompanying script checks all exclusion subsets through four advice bits. For one and two advice bits it also checks every ordered list of $2^r$ residuals with period $2r$, including residuals with no period-$r$ representation. It finds exactly $2$ and $24$ losing lists, respectively, as predicted by $(2^r)!$.
+\newpage
+\topline{05 \quad ORACLE AUDIT}{Which part fails to lift?}
+Use the separation convention of Aaronson and Wigderson [3]. In $J^B$, allow $B$ in generators and descriptor gates, charge all query wiring and use $L\in\PH^B$. The expanded circuit retains ordinary Boolean gates. Encode algebraic queries and answers by bits. This follows the distinction in the project's Horn and sparse recognition arguments [1,4].
+
+\textbf{Proposition.} There is an oracle $A$ with a multilinear extension $\widetilde A$ such that $J^A(2^r)$ and $J^{\widetilde A}(2^r)$ hold while
+\[
+          \mathsf P^A=\mathsf{NP}^A=\mathsf{NP}^{\widetilde A}=\mathsf{EXP}.
+\]
+Take $A$ many-one complete for deterministic exponential time. In dimension $s$ use
+\[
+ \widetilde A(z)=\sum_{u\in\{0,1\}^s}A(u)
+       \prod_{i:u_i=1}z_i\prod_{i:u_i=0}(1-z_i).
+\]
+Use standard effective finite fields with polynomial-time arithmetic. Summing over the Boolean cube simulates extension queries in exponential time in their encoding length. Boolean points recover $A$. Enumerating all nondeterministic branches and simulating all queries stays in exponential time, giving the equalities.
+
+For either oracle, evaluating an entire ordinary expanded circuit takes deterministic exponential time in the succinct input length, including simulating the oracle calls in the descriptor. A reduction to $A$ therefore gives a fixed exact evaluator in $\mathsf P^B$ for $B=A$ or $B=\widetilde A$. One query to this evaluator suffices for every budget, with no advice. This proves the two lifted premises and refutes their corresponding separation implications. \hfill$\square$
+
+\topic{Where the proof remains open}
+The conditional implication fails these two oracle lifts. The diagonal tableau uses ordinary Boolean gates and cannot freely implement long oracle calls. This audit does not establish the ordinary premise. A successful proof must exploit the descriptions to guarantee one shared advice choice at equality. Giving each column separate advice makes even a constant guess sufficient, since some bit occurs infinitely often. Giving each $k$ a separate oracle of arbitrary PH complexity also loses the fixed simulation exponent used on page 3.
+
+\topic{References}
+{\small
+[1] Project. \href{https://github.com/j15marti/pvsnp/blob/main/latex/sparse_recognition_2026-12-21/Sparse_Recognition.pdf}{Succinct circuits and sparse recognition}. 2026.\par
+[2] Project. \href{https://github.com/j15marti/pvsnp/blob/main/latex/indexed_history_diagonalization_2026-12-10.tex}{Indexed history diagonalization}. 2026.\par
+[3] S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization}. ACM Transactions on Computation Theory, 2009.\par
+[4] Project. \href{https://github.com/j15marti/pvsnp/blob/main/latex/horn_compression_2026-12-21/Horn_Compression.tex}{Horn compression and the oracle test}. 2026.\par
+Related approaches include the \href{https://github.com/j15marti/pvsnp/blob/main/latex/TR84_clock_ratio/TR84.tex}{TR84 clock-ratio criterion} and the \href{https://github.com/j15marti/pnp/blob/main/research/automation/PROOF_SPINES_PROTOCOL.md}{charged simulation protocol}. No claim of priority is made.}
+\end{document}
