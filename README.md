@@ -1,5 +1,12 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Recursive coloring update · A common theta certificate and a conditional criterion
+
+[Proof (PDF)](latex/recursive_color_theta_2026-12-21/Fiber.pdf) · [LaTeX](latex/recursive_color_theta_2026-12-21/Fiber.tex) · [Exact checks](latex/recursive_color_theta_2026-12-21/fiber_check.py) · [Earlier trace argument](latex/recursive_color_trace_2026-12-21/Trace.pdf)
+
+**What changed.** A polynomial-time promise separator has the same expensive negative traces, so their cost alone cannot establish unrestricted hardness. We construct an NP-complete clique family with a common full-support optimal Lovász theta certificate at each size. The new conditional route replaces the earlier sparse-trace hypothesis with a uniform construction question. Short test lists exist by sampling and can be generated with a third-level PH oracle. If deterministic polynomial time cannot generate them for one fixed circuit-size exponent, then **P ≠ NP**. That hypothesis is unproved. The graph construction alone does not establish it.
+
+
 ## Marked vertices under low-rank errors · Conditional extension · December 21, 2026
 
 [Six-page proof (PDF)](latex/port_scores_2026-12-21/Port_Scores.pdf) · [LaTeX](latex/port_scores_2026-12-21/Port_Scores.tex) · [Exact checks](latex/port_scores_2026-12-21/check_scores.py) · [Previous port theorem](latex/port_prediction_2026-12-21/Port_Prediction.pdf)

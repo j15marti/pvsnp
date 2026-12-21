@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tht}{\vartheta}
+\title{Recursive coloring beyond the negative-trace bound\\
+\large A polynomial-time control, a common theta certificate, and a conditional test-list criterion}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The earlier trace argument applies even to a promise problem in P.
+We give a full-support, input-independent optimal theta certificate for a family where finding a clique meeting the bound is NP-complete. Separately, a short list defeating all sound circuits with inexpensive accepting traces exists by sampling. If deterministic polynomial time fails to produce these lists for one fixed size exponent, then $P\ne NP$. This uniform construction hypothesis is open. Neither the graph construction nor the control proves it.
+\end{abstract}
+
+\section{A control that defeats the inference from trace cost}
+Let $r=2^{4m}$, $k=2^m$, $m\to\infty$. A circuit on edge bits with fan-in two AND and OR gates, constants and signed literals is \emph{sound} if it rejects every $(k-1)$-colorable graph. It need not accept anything. Count all nodes, including sources, and allow unrestricted sharing. On the isolated clique $K_S$ (only edges internal to a $k$-set $S$), an accepting trace follows both children of AND and one true child of OR. Let $a$ count outside vertices touched by crossing negative literals and $b$ count distinct wholly outside negative edges. Call a trace cheap if $a,b\le k(\log_2 r)^2$.
+
+\begin{theorem}
+For each fixed integer $d\ge2$, every sound circuit of size at most $r^d$ has a cheap accepting trace on at most $r^{-\gamma k}$ of the uniform $S$, for a constant $\gamma>0$ and all sufficiently large $r$.
+\end{theorem}
+\begin{proof}
+Theorem 3 of de Rezende and Vinyals \cite{rv}, with $c=k-1$, gives a monotone separator lower bound
+\[
+ \left(\frac{r}{A k c\log k\log r}\right)^{\Omega(c)}
+ =r^{\Omega(k)}
+\]
+for accepting graphs containing a $k$-clique and rejecting $c$-colorable graphs. Let $\delta$ be the cheap fraction. Permute vertices uniformly and retain each vertex independently with probability $p=(\log_2 r)^{-2}$. Inside the retained set pass positive bits and replace negative literals by zero. Outside its induced edge set use zero for positive and one for negative literals. This monotone copy is bounded above by the original on the induced graph with remaining vertices isolated, by coordinatewise comparison at the literal layer. Colorability is preserved by deletion, so rejection is sound.
+
+For a good permuted $S$, fix a cheap trace. Retain $S$ and exclude every outside endpoint of every negative edge in the trace. There are at most $a+2b$ such vertices. Thus a fixed isolated clique survives with probability at least
+\[
+ q=\delta p^k(1-p)^{3k(\log_2 r)^2}
+ =\delta r^{-o(k)}.
+\]
+If $q>0$, OR together $\lceil(1+\ln\binom rk)/q\rceil$ independent copies. By a union bound some fixed choice accepts all isolated cliques, hence all supergraphs by monotonicity. Comparing size to the lower bound proves the claim. The zero case is immediate.
+\end{proof}
+
+\paragraph{Decisive negative control.}
+The sandwich $\omega(G)\le\tht(\overline G)\le\chi(G)$ and polynomial-time additive $1/3$ approximation \cite{gls} give a deterministic polynomial-time promise separator at threshold $k-1/2$. Convert its circuits to signed literals by computing both polarities at each gate. Every resulting polynomial implementation must exhibit the preceding trace behavior. Thus even the minimum over implementations of this promise problem cannot justify inferring hard computation from widespread negative evidence. The exact CLIQUE problem has additional NO inputs.
+
+\section{A family with a common optimal certificate}
+For the prior four-color puzzle, terminal regions 6 on required addresses over digits 3 and 5 realize every non-red vector. Indeed the map
+$(x,y,0,z,0,t,0,1,0)$ works with red 0, non-red permutation $(x,y,z)$ rotated at each child, and arbitrary non-red $t$. Border 56 forbids red. Thus the link graph $G$ on the $n$ addresses must be three-colorable, and this suffices. We now transform this same $G$.
+
+\begin{theorem}
+For each $n$ there is an explicit family $H(G)$ of $L$-partite graphs with $L=2n+4+\binom n2$ and one common optimal solution of the ordinary Lovasz theta SDP for their complements, with every diagonal entry positive. For every $G$,
+\[
+ \chi(H(G))=\tht(\overline{H(G)})=L,\qquad
+ \omega(H(G))=L-1+\mathbf1[G\text{ is three-colorable}].
+\]
+Deciding equality of the clique number and the supplied bound is NP-complete on the constructed instances.
+\end{theorem}
+\begin{proof}
+Make a part for each raw variable, with one vertex per value. Use two ternary shares $u_i,v_i$ for each color $u_i+v_i\bmod 3$, and three binary variables $z_1,z_2,z_3$. Add an even-parity part with four possible triples. For every pair $i<j$ add a part of tuples on the three bits and the four associated shares. Allow a tuple when parity is odd or the colors differ. There are $4(81+54)=540$ tuples.
+
+Parts are independent. Distinct parts are completely joined except for comparisons between a tuple and a raw variable it mentions, which require equality on that coordinate. For a nonedge $ij$ of $G$, omit the comparison of its pair part with $z_1$, allowing every such link. The even-parity part always checks all its bits. This fixes the entire graph template, with only bundles of links varying.
+
+A transversal clique forces even parity and every required inequality. A coloring extends by flipping the local $z_1$ for nonedges. Omitting the even-parity part and choosing odd parity always gives $L-1$ vertices. The displayed partition bounds the chromatic number from above.
+
+For the certificate assign the parity part uniform probability. In a pair part draw the three bits uniformly. For odd parity draw all four shares uniformly, and for even parity draw uniformly among the 54 allowed choices. Every coordinate is uniform and every two are independent. In particular each logical color is individually uniform given the bits, each color splits uniformly into shares, and shares from different colors are independent conditional on the two colors. These properties give full support and pairwise independence, a useful CSP device \cite{am}.
+
+Here are explicit Gram vectors. Use a common unit $h$ and mutually orthogonal centered single-variable spaces, perpendicular to $h$. For each raw variable use its uniform probability space, identifying constant one with $h$. Assign its values their indicator vectors. For each tuple part embed its finite real $L^2$ space isometrically, identifying constants with $h$ and centered coordinate functions with the corresponding raw spaces. Pairwise independence makes these subspaces orthogonal. Embed their orthogonal complement in a private space. Assign each tuple its singleton indicator. Thus each part sums to $h$, vectors within it are orthogonal, and a tuple is orthogonal to every inconsistent raw value. No other orthogonality is needed. The Gram matrix divided by $L$ is positive semidefinite with trace one, zero on all nonedges between distinct vertices, and sum of entries $L$. This is feasible for $\tht(\overline H)$, even before any links are relaxed. All diagonal entries are positive. The matrix can be written with polynomially many rational bits. Across different tuple parts with masses $p_t,p_w$ the unscaled inner product is
+\[
+ p_t p_w\left(1+\sum_{j\ {\rm shared}}
+ (q_j\mathbf1[t_j=w_j]-1)\right)
+\]
+where $q_j$ is the alphabet size. Entries may be negative. The theorem concerns ordinary theta only. The sandwich now proves equality. The transformation is polynomial and a transversal verifies a YES instance. Equivalently encode the language by $G$ and generate the template deterministically.
+\end{proof}
+
+The common matrix hides no input-specific decisions. The graph still exposes every link bit. An algorithm may ignore the certificate or run other relaxations. In particular this construction does not preclude recognizing an easy promise in the original input. It does rule out a decision based solely on the displayed optimal matrix, partition and value.
+
+\section{A uniform construction question}
+Set $s=r^d$, $T=\lceil s\lceil\log_2\log_2 r\rceil/k\rceil$. A list of $T$ isolated cliques is valid if every sound circuit of size at most $s$ has cheap accepting traces on strictly fewer than half its positions. Repetitions count. This tests cheap acceptance, not arbitrary acceptance.
+
+\begin{theorem}
+For each fixed $d\ge2$, independent uniform samples form a valid list with probability $1-o(1)$. A deterministic polynomial-time algorithm with a $\Sigma_3^P$ oracle produces valid lists on unary $r$ for all sufficiently large admissible $r$.
+\end{theorem}
+\begin{proof}
+For a fixed sound circuit the failure probability is at most $2^T r^{-\gamma kT/2}$. There are at most $2^{O_d(s\log r)}$ circuit descriptions. The factor $\lceil\log_2\log_2 r\rceil$ makes the union bound tend to zero for every fixed $d$. All lengths are polynomial in unary $r$.
+
+Invalidity has a $\Sigma_2^P$ test. Guess a circuit and cheap traces on at least half the list, then universally rule out an accepted graph with a proper $(k-1)$-coloring. Each trace is a sub-DAG of polynomial size. Thus validity is in $\Pi_2^P$. The existence of a valid completion of a bit prefix is in $\Sigma_3^P$, including format checks. Fix bits successively using this test. On exceptional lengths with no solution return a default.
+\end{proof}
+
+\paragraph{Conditional separation.}
+Assume for some fixed $d\ge2$ every deterministic polynomial-time generator on unary $r$ fails to output valid lists at infinitely many admissible lengths. Then $P\ne NP$, since $P=NP$ collapses the polynomial hierarchy and makes the above construction deterministic polynomial time. This is a uniform search hardness hypothesis. It neither asks for sparse traces in a hypothetical exact solver nor follows from the trace theorem. In contrast with the earlier hypothesis H, the objects sought provably exist and random sampling generates them with high probability. We have no evidence ruling out efficient deterministic generation. A generator could avoid solving the underlying graph problem entirely. No converse or logical independence is claimed.
+
+\paragraph{Limits and provenance.}
+The list argument adapts the anti-checker viewpoint \cite{ly}. The project notes \texttt{Trace.tex} and \texttt{scattered.tex} motivated the control. The proof exploits Boolean literals and a concrete semidefinite construction. The prefix search itself relativizes. The mask proof does not handle opaque oracle gates, and failure of that proof to extend does not establish a nonrelativizing or nonalgebrizing separation. No novelty claim is made. The script checks local moments and projected feasibility on all five-vertex graphs, without enumerating all cliques in the expanded graphs.
+
+\begin{thebibliography}{9}
+\bibitem{rv} S. F. de Rezende and M. Vinyals. \emph{Lifting with Colourful Sunflowers}. CCC 2025, Theorem 3. \url{https://doi.org/10.4230/LIPIcs.CCC.2025.36}.
+\bibitem{gls} M. Groetschel, L. Lovasz and A. Schrijver. \emph{Geometric Algorithms and Combinatorial Optimization}. Springer, 1988.
+\bibitem{am} P. Austrin and E. Mossel. \emph{Approximation Resistant Predicates from Pairwise Independence}. Computational Complexity, 2009.
+\bibitem{ly} R. Lipton and N. Young. \emph{Simple Strategies for Large Zero-Sum Games with Applications to Complexity Theory}. STOC 1994.
+\end{thebibliography}
+\end{document}
