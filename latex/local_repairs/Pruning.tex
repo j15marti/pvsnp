@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\cost}{\ell_E}
+\title{Pruning failed repairs and the size distribution of forward proofs}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\setlength{\parskip}{0pt}
+\begin{document}
+\maketitle
+\noindent\textbf{Conditional separation.} We keep the exact sparse-output program of U3503 and the separate repairs of U3508. We allow even authentic atoms to be mistakenly excluded. It suffices that one bad output set survives exact pruning and that forward proofs in a single size interval occupy few atoms, or have short paths at small width. The interval may be far below the largest proof. The structural condition is open. The missing estimate is identified in Section 4.
+
+\section{The same computation}
+Use the fixed choices in \href{https://github.com/j15marti/pvsnp/blob/d167c63c359fde291d5d97395073ca9463e83600/latex/conditional_single_bit_sparse_output.tex}{U3503, single-bit manuscript}, $d=1$. The ordinary simulator $V$ runs a prefix program for at most $2^n$ simulated steps on the whole input. It normalizes the output to a tag of length $m=\max(2,\lfloor n/8\rfloor)$ and weight at most one, using zero by default. Its radius-one tableau has horizon $T=2^{cn}$ and cyclic length $8T$. On $x_n=e_{G_1}0^{n-|e_{G_1}|}$ retain the original search code, clock and constants.
+
+For unary width $1\le w\le 8T$, atoms $(t,p,u)$ specify a word $u\in\Gamma^w$ starting at $p$. Use $a=O(n+w)$ address bits including all fields. Initial facts are the authentic time-zero words. Each transition $e$ takes the three overlapping width-$w$ subwords $A(e)$ of a width-$(w+2)$ word to its central update $h(e)$ one time later. For bit $i$, $B_i$ contains all terminal atoms starting at $i$ reading one in the first record. An exclusion set avoids initial facts and obeys
+\[
+ h(e)\in E\quad\Longrightarrow\quad A(e)\cap E\ne\varnothing .
+\]
+If it contains $B_i$, its complement proves bit $i$ zero by induction. A circuit for that complement with unary width, bit index and tags $0^m,e_i$ gives the original certificate. Let $\mu_0(n)$ be the minimum full bit-certificate length for a zero bit.
+
+\paragraph{The conditional floor.}
+By the conditional authentication theorem of the U3503 manuscript, under $\PP=\NP$ there is $\delta>0$ with $\mu_0(n)>2^{\delta n}$ eventually. For clarity, $G_1$ tries caps $2^j$ through $2^k$, $k=\lfloor\beta n\rfloor$, testing programs of length at most $k$ for $2^k$ steps for candidates and similarly for directly checked violations. The first provisionally admitted query is falsified by returning its legal tag of value one. The fixed small $\beta$ pays for both loops as in \href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_plain_invariant_rejection_census.tex}{U3491}. Under collapse the original bounded $\Sigma_2^{\PP}$ search and NP violation search have fixed polynomial-time producers by prefix search. With common exponent $b$, both fit through caps $2^{\lfloor\alpha n\rfloor}$ for $0< b\alpha<\beta$ and $\alpha<\beta$. An admission there would be sound and contradicted by the output. Any valid certificate there would cause an admission. Take $0<\delta<\alpha$. No search for the new objects is added to $G_1$.
+
+\section{Two directions of support}
+Start with an ordinary circuit $K$, now unrestricted. Optionally perform $r$ rounds starting at $E_0=K$. Set $E_{j+1}$ equal to $E_j$ union all circuits $D$ of description length at most $s$ avoiding initial facts and satisfying
+\[
+ h(e)\in D\quad\Longrightarrow\quad A(e)\cap(E_j\cup D)\ne\varnothing
+ \quad\text{for all }e.
+\]
+Identify a circuit with its marked legal atoms. Put $E=E_r$. Even at this stage $E$ can include genuine atoms.
+
+Let $L$ be the least set containing all atoms outside $E$ and all initial facts and closed under forward transitions. Call $L\cap E$ the leaks. Then $E\setminus L$ is the greatest exclusion set inside $E$, by complementation. Our survival requirement is $B_i\subseteq E\setminus L$ for one $i$.
+
+A forward proof is a circuit $Q$ whose marked atoms in $E$ are each either initial facts or heads of some transition with all premises outside $E$ or marked by $Q$. Its cost is the number of fan-in-two Boolean gates including negations and constants, with direct input wires allowed. Write $\cost(v)$ for the minimum cost marking $v\in E$, infinite if impossible. This is finite exactly for leaks. Time induction proves soundness and the finite table of $L$ proves completeness. Taking unions preserves proofs. Wires in a $u$-gate description cost $O((u+1)\log(2+a+u))$ bits. The definition gives no oracle gates to $Q$.
+
+\begin{theorem}[Intermediate costs, unconditional]
+Fix integers $1\le b_0<S$. Let $M$ consist of atoms with $b_0<\cost(v)\le S$. If any finite cost exceeds $S$, then there is a single backward dependency cone containing at least
+\[
+                  S/[16(a+b_0+1)]-1
+\]
+distinct members of $M$. In particular if $h$ is the maximum number of consecutive vertices in $M$ on a backward transition path, then
+\[
+             S < 16(a+b_0+1)(1+|\Gamma|^w(h+1)^2).
+\]
+\end{theorem}
+\begin{proof}
+Choose an earliest leak of cost above $S$. Expand this root and each encountered member of $M$ once, retaining one forward justification in $L$ per expanded atom. Stop at initial facts, outside $E$, or costs at most $b_0$. All earlier leaks cost at most $S$. With $q$ distinct expanded atoms including the root, there are at most $3q$ boundary obligations needing small proofs. OR their proofs with equality tests for the $q$ expanded addresses. This is a forward proof since each expanded noninitial atom has its chosen premises covered and each small proof retains its support. Equality costs at most $2a+1$ gates and the final OR at most $4q$ gates. Thus $S<16q(a+b_0+1)$. Sharing and repeated addresses only reduce the bill. Each expanded vertex below the root lies on a path entirely in $M$ after the root. At distance $j$ there are at most $2j+1$ positions and $|\Gamma|^w$ words per position. Summing through $h$ proves the claim, also on a cyclic tape.
+\end{proof}
+
+\section{A sufficient hypothesis with two alternatives}
+Let $N=2+n+w+|K|+s+r+S$, using bits for $K$ and unary caps. Work on one infinite subsequence with parameters chosen separately at each length. Require survival and
+\[
+ \text{for every fixed }d>1,\qquad d^{r+1}\log_2 N=o(n).
+\]
+For instance, polynomial $N$ and $r=o(\log n)$ suffice. Require either
+\[
+ 16(a+b_0+1)(1+|M|)\le S
+ \quad\text{or}\quad
+ 16(a+b_0+1)(1+|\Gamma|^w(h+1)^2)\le S. \tag{*}
+\]
+There is no bound assumed on the number of leaks of cost at most $b_0$.
+
+\begin{theorem}
+These hypotheses imply $\PP\ne\NP$.
+\end{theorem}
+\begin{proof}
+By the preceding theorem no leak has minimum cost above $S$. Assume collapse. Given an explicit circuit for $E_j$, membership in the next round uses the fixed $\Sigma_2^{\PP}$ language guessing $D$ and universally checking one local challenge, as in \href{https://github.com/j15marti/pvsnp/blob/main/latex/local_repairs/Repair.tex}{U3508}. Given an explicit circuit for $E$, membership in the leaks of cost at most $S$ uses one fixed $\Sigma_3^{\PP}$ language. Guess $Q$ marking the target, universally challenge a marked atom in $E$, and existentially supply its generating word unless it is an initial fact. Check legality and each premise directly. Outside $E$ return false. With the unary caps all tests are polynomial in their explicit input lengths.
+
+Under collapse these two fixed languages have fixed polynomial algorithms. Unroll each into ordinary circuits and hardwire the supplied description, leaving the address free. Including the current description, unary fields, simulation, copying, wire indices and final Boolean operations, the running description bound starting at $N$ is raised to at most a fixed power $d>1$ per stage, increasing $d$ to absorb constants. The last stage computes $E$ minus the bounded leaks and emits the complemented predicate with the original query data. Hence $\mu_0(n)\le N^{d^{r+1}}=2^{o(n)}$, contradicting the floor. This charges repeated compilation even for growing $r$. Neither a generator of the structural choices nor an efficient survival test is used. They are existential hypotheses for a description lower bound.
+\end{proof}
+
+\paragraph{Comparison.}
+U3508's hypothesis implies this one with $r=1$. Its union is already an exclusion set, so $L$ misses it. Choose $b_0=1$ and $S=32(a+2)$. Strict weakening on the fixed source is unknown. The new condition permits any number of failed obligations and asks for a quantitative gap in their forward proof sizes. It also permits growing rounds. Under collapse and survival, for any choices meeting the size budget, both inequalities in (*) must eventually fail. For example with polynomial $a,b_0,|K|,s$, constant width, $r=0$ and $S=2^{\lfloor\sqrt n\rfloor}$ this forces a path of length at least $2^{\sqrt n/2}/\mathrm{poly}(n)$ in the intermediate interval.
+
+\section{Controls and the remaining problem}
+For the binary identity rule with a zero initial row and width one, take $K$ marking all ones at the origin at every time and all zeros away from the origin at time one. Every such zero is an unrepairable defect head since its genuine initial triple cannot be marked by an admissible repair. There are $8T-1$ of them. With $r=0$ they are exactly the leaks, each proved by one equality test. The ones at the origin remain excluded by induction. Thus $b_0=2a+1$ and $S=32(a+b_0+1)$ suffice for this same core. This separates the tests on supplied cores only.
+
+There is a useful unconditional specialization to the actual source. Take $K$ identically one and $r=0$. Now $L$ consists precisely of authentic atoms, by deterministic overlap and induction. Some bit survives by sparsity. Each proof of a real atom must mark every authentic atom in its backward cone, since at each position only the genuine word can be marked and the three predecessor positions are prescribed. It can mark no false word. Conversely that cone itself is a proof. In the counting theorem only one word per position is then needed, so the factor $|\Gamma|^w$ drops out. This removes survival as a conjecture, at the cost of requiring control of genuine history. Output sparsity alone imposes no intermediate path estimate in the argument. The unresolved step is to bound the path length or count for a surviving choice on $G_1$.
+
+\smallskip\noindent\textbf{Method and barriers.}
+The project \href{https://github.com/j15marti/pnp/blob/main/research/semantic-tetrahedral-dynamics/PLANAR_DEFECT_TRANSPORT_PROOF_2026-11-30.tex}{planar defect transport note} motivates charging all descendants. Here we pay once per distinct expanded atom. \href{https://github.com/Z3Prover/z3/blob/master/src/muz/spacer/spacer_context.cpp}{Spacer} motivates tracking individual obligations. Neither supplies the missing path bound. See \href{https://arxiv.org/abs/1910.12256}{Feldman et al.} on inference versus representation and \href{https://www.scottaaronson.com/papers/algstoc.pdf}{Aaronson and Wigderson} on algebrization. The counting proof uses only locality, and compilation works with compatible oracle predicates and corresponding collapse. A proof exploiting ordinary gate structure beyond these arguments is still needed. No nonrelativizing or nonalgebrizing step has been established.
+\end{document}
+

@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Pruning failed repairs and intermediate proof sizes · December 21, 2026
+
+[Three-page PDF](latex/local_repairs/Pruning.pdf) · [LaTeX](latex/local_repairs/Pruning.tex) · [Earlier separate repairs](latex/local_repairs/Repair.tex)
+
+**Conditional only. P versus NP remains open.** U3508 required every defect of a supplied core to have a repair. The new theorem permits exponentially many unrepairable defects and a growing number of repair rounds with explicit compilation costs. It suffices for one bit to survive forward pruning and for one interval of minimum forward proof sizes to have few atoms or short dependency paths at the stated thresholds. U3513 proves the counting bound with shared dependencies. The earlier premise implies this one. The identity example separates the tests on a fixed core. Strictness for the diagonal program is unknown. Starting with all atoms gives survival for free but leaves the path estimate open. Neither barrier has been bypassed.
+
 ## TR84–TR87 · From prediction to a clock-ratio criterion · December 21, 2026
 
 [Six-page proof (PDF)](latex/TR84_clock_ratio/TR84.pdf) · [LaTeX](latex/TR84_clock_ratio/TR84.tex) · [Rank decoder, replay tests and ledger](latex/TR84_clock_ratio/) · [Previous TR83](latex/TR80_affine_minimizers/TR80.pdf)
