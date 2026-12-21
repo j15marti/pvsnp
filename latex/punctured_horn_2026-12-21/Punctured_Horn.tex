@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathrm P}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\EXP}{\mathrm{EXP}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\cost}{\operatorname{cost}}
+\title{A single-clause puncture and local ancestry certificate for a conditional separation of P and NP}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We fix one locally generated, always unsatisfiable acyclic Horn 3-CNF family. Deleting either of two designated clauses for a selected address produces opposite satisfiability outcomes. The correct sign may be certified by an indexed proof of the punctured formula (even with case splitting), by an indexed path through an arbitrary refutation of the unpunctured formula, or by an indexed positive unit derivation. Under $\PP=\NP$, there are constants $\delta>0$ and a fixed program prefix $p$ such that, at every sufficiently large scale $n$, every address extending $p$ has no certificate of any of the three types costing at most $2^{\delta n}$. Thus an infinitely-often, prefix-local coverage hypothesis implies $\PP\ne\NP$. The coverage hypothesis is open. We give explicit counterexamples to natural oracle and algebraic-oracle lifts of the conditional implication. This does not resolve P versus NP.
+\end{abstract}
+\section{Fixed family and deletion semantics}
+Fix a standard prefix-coded deterministic universal machine $U$. On an $n$-bit word $x$, simulate the program in its self-delimiting prefix on the whole word $x$, for at most $2^n$ simulated steps. Return its binary output if completed in time, otherwise zero. Fix a deterministic local single-tape implementation, including return of the output to a designated cell and freezing thereafter. For a suitable fixed integer $c$, the horizon $T=2^{cn}$ and a tape interval of $O(T)$ cells suffice. This implementation is independent of every decider introduced below. A malformed input has output zero. Write $u(x)$ for this bit.
+
+For each $x\in\bits^n$ introduce a disjoint Horn encoding of this computation. At time $t$ and cell $j$, use one atom for each possible finite cell record (symbol and head/control information). Initial facts give the unique correct record. A deterministic local table computes the next record from three neighboring records; each triple condition is encoded by two binary-premise Horn rules using a fresh intermediate atom. Use fixed boundary facts and complete the transition table arbitrarily on malformed neighborhoods. The least model contains exactly one actual record per cell by induction on time. Use unary rules from the designated final record to distinguish two fresh output atoms $z_{x,0}$ and $z_{x,1}$; exactly $z_{x,u(x)}$ is derived. All rules so far are positive Horn rules. This is the ordinary Boolean tableau construction used in the project's E28--E32 note \cite{horn}.
+
+Introduce two marker clauses and a new atom $d_x$ for each $x$:
+\[
+ e_{x,b}:\quad z_{x,b}\longrightarrow d_x,\qquad b\in\bits.
+\]
+A complete binary conjunction tree with the $2^n$ leaves $d_x$ derives its root $t_*$: each internal node has precisely the rule from its two children to that node. Finally add the one negative unit $\neg t_*$. Call the formula $F_n$ and its positive rule set $P_n$. Its dependency graph is acyclic, and every clause has width at most three. Its $2^{O(n)}$ slots and variable names have $O(n)$-bit addresses. Each slot is computable in $\operatorname{poly}(n)$ time by arithmetic on the indices, lookup of the fixed table, and reading the addressed bit of $x$. No simulation of the encoded program is used by the accessor.
+
+For $b\in\bits$, let $F_n[x,b]$ be $F_n$ with precisely $e_{x,1-b}$ deleted, represented by a blank at the original slot. The marker labels and all other addresses stay unchanged.
+\begin{lemma}[Single-puncture dichotomy]\label{lem:puncture}
+$F_n$ is unsatisfiable for every $n$. Moreover,
+\[
+ F_n[x,b]\text{ is unsatisfiable}\quad\Longleftrightarrow\quad u(x)=b.
+\]
+\end{lemma}
+\begin{proof}
+In the unpunctured positive least model every $d_x$ is true and the conjunction tree derives $t_*$. For the punctured formula, if $u(x)=b$, its remaining marker still derives $d_x$ and the same contradiction follows. If $u(x)=1-b$, the removed rule was the only way to derive $d_x$; the remaining marker has false antecedent. The unique conjunction rule at each ancestor then fails to derive that node, so $t_*$ is absent. The least model of the remaining positive rules satisfies $\neg t_*$ and all clauses. This proves the equivalence without knowing the sign algorithmically.
+\end{proof}
+\section{Three admissible certificate modes}
+Use ordinary resolution on sets of signed literals with exact resolvent, no weakening or oracle axioms. An indexed proof circuit describes a finite sequence with $a$-bit indices; a record is blank, an axiom slot, or two strictly earlier active parents and a pivot. A membership output on an index and literal gives the entire clause bitwise. The final line is active. Charge the complete binary encoding of the circuits, all widths, ports, constants, and framing. A circuit describing $2^a$ slots is not charged for enumerating its slots, but $a$ itself is charged. For a refutation the final clause must be empty. As in \cite{horn,krajicek}, all local checks are universal over a line and literal; each check costs polynomial time in the complete description and scale. This is semantic verification of an implicit resolution description, not a claim of a polynomial-time explicit proof checker on the expanded formula.
+
+\paragraph{Mode A: puncture.} Allow a list $X$ of distinct variables of explicitly charged description length at most $s$. For every assignment to $X$, require an indexed refutation of $F_n[x,b]$ augmented by the corresponding unit clauses, with description length at most $s$ (the proof may depend on that assignment). The empty list is permitted. Mode A costs the maximum of the list encoding and largest case proof, not an assumed short library of all cases. The existence predicate at unary bound $1^s$ has blocks $\exists X\,\forall a\,\exists W\,\forall(i,\lambda)$ and lies in $\Sigma_4^P$. Soundness is exact: if a model exists, its assignment on $X$ defeats at least one case. The format follows E28--E32 of \cite{horn}.
+
+\paragraph{Mode B: ancestry.} A pair of circuits consists of an arbitrary indexed refutation $W$ of $F_n$ and an indexed path $J$ of proof line addresses. The path starts at an axiom line whose slot is $e_{x,b}$ and ends at the final empty line. For each consecutive pair, the earlier line is one of the two listed parents of the later line. Charge the path's address width, binary endpoint length, $W$, $J$, all ports and framing. Check endpoint records and the adjacency condition for every in-range path index. A long path may have a short circuit, but no free reachability query is allowed. The existence predicate is in $\Sigma_2^P$ (guess the whole description and universally check proof and path records). An explicit path is allowed as a lookup circuit.
+
+\paragraph{Mode C: positive fact.} An indexed derivation from $P_n$ only ends in the unit $z_{x,b}$. It may derive arbitrary Horn clauses and use unrestricted DAG sharing. No full refutation or full computation history is required. Charge the entire proof description. The existence predicate is in $\Sigma_2^P$ by the same local checks, now comparing the final membership bits to the specified unit. It is sound since the least model of $P_n$ satisfies every derived clause.
+
+Let $K_n(x,b)$ be the minimum admissible bound over the three modes, infinity if none exists. This definition takes the minimum, not the sum, of the costs. For mode A the bound is its maximum as described above; for B it is the joint description cost. Define $K_n(x)=K_n(x,u(x))$. Every true-sign value is finite: explicit Horn forward chaining gives a finite unit derivation. The disjunction of modes at unary bound $1^s$ is a fixed $\Sigma_4^P$ predicate $Q_b(x,1^s)$. All witnesses, query widths and verifier time are polynomial in $n+s$. Padding and guarded invalid addresses give fixed quantifier lengths; a mode tag can ignore unused blocks.
+\begin{lemma}[Activated ancestors]\label{lem:ancestor}
+In every ordinary resolution refutation of $F_n$, some occurrence of the axiom $e_{x,u(x)}$ is an ancestor of the final line, and no occurrence of $e_{x,1-u(x)}$ is such an ancestor. Consequently $Q_b(x,1^s)$ is sound for $u(x)=b$ in all three modes.
+\end{lemma}
+\begin{proof}
+If the final line's ancestor subproof omitted the correct marker, it would be a refutation of the satisfiable formula obtained by deleting that marker, contrary to Lemma~\ref{lem:puncture}.
+
+For the other direction let $M$ be the least model of $P_n$. Every proof clause is Horn. Call a clause activated when all the variables appearing negatively in it are true in $M$. Every positive-headed proof clause follows from $P_n$ alone: a resolution step involving a purely negative parent cannot yield a positive-headed clause, and the only negative axiom is $\neg t_*$. Thus $M$ satisfies every positive-headed clause. Suppose a resolvent is activated. Write the positive-pivot parent as $A\to v$ and the other as $(B\land v)\to w$ (or with no positive head). The resolvent retains all negative literals corresponding to $A$ and $B$. Therefore $A$ and $B$ are true in $M$; satisfaction of the positive parent implies $v$ is true as well. Both parents are activated. This argument also permits redundant clauses. The final empty clause is activated, so every ancestor is activated by backwards induction. The incorrect marker has the false antecedent $z_{x,1-u(x)}$ and cannot be an ancestor. Soundness of B follows; A and C were justified above.
+\end{proof}
+No claim is made that a short proof description supplies a short indexed ancestry path or a short positive-fact derivation. Proof trimming in an expanded explicit graph is not a size-preserving operation on its succinct circuit description. Succinct reachability can itself be PSPACE-complete \cite{succinct}; this general fact alone does not prove hardness for our particular proof DAGs.
+\section{Prefix-local conditional separation}
+\paragraph{Hypothesis H (open).} For every fixed valid self-delimiting program prefix $p$ and every rational $\epsilon>0$, for infinitely many $n\ge |p|$ there is at least one $x\in p\bits^{n-|p|}$ with $K_n(x)\le 2^{\epsilon n}$. The selected address, sign and certificate mode may vary. Neither all addresses nor a common certificate bank are required. The hypothesis concerns only the fixed family and the three precisely specified formats above.
+\begin{theorem}[Compulsory missed cylinder]\label{thm:main}
+If $\PP=\NP$, then there exist a single fixed prefix $p_*$ and a rational $\delta>0$ such that for every sufficiently large $n$ and every $x\in p_*\bits^{n-|p_*|}$,
+\[
+ u(x)=0,\qquad K_n(x)>2^{\delta n}.
+\]
+In particular H implies $\PP\ne\NP$.
+\end{theorem}
+\begin{proof}
+Assume $\PP=\NP$, so the fixed $\Sigma_4^P$ predicate $Q_0$ has a deterministic polynomial-time decider $D$. Consider a program on input $x$ that computes $n=|x|$, forms $1^s$ for $s=2^{\lfloor n/k\rfloor}$, and returns $D(x,1^s)$. First take $k$ as a binary auxiliary parameter. The running time of this fixed routine is polynomial in $n+|k|+s$, including formation of the unary string and simulation overhead. Choose an integer exponent $q\ge2$ bounding it, and only then fix $k=2q$ as a literal in the program. Denote the self-delimiting encoding of this particular program by $p_*$. For every sufficiently long $x$ in this cylinder, the full program completes in $O((n+s)^q)=2^{n/2+O(1)}<2^n$ steps (increase constants to cover the fixed encoding overhead). Hence $u(x)=D(x,1^s)$.
+
+If $D(x,1^s)=1$, then soundness in Lemma~\ref{lem:ancestor} gives $u(x)=0$, contradicting that equality. Thus $D(x,1^s)=0$, and $u(x)=0$. Exact decision of the predicate implies $K_n(x,0)>s$. Take $\delta=1/(4q)$ to absorb rounding and any fixed framing overhead in the corollary. All constants and the prefix are independent of $n$ and of the suffix of $x$. H contradicts the resulting eventually empty coverage in this cylinder.
+\end{proof}
+\begin{corollary}[Density and one-proof marker overlap]
+Under $\PP=\NP$, at every sufficiently large $n$ at least a fraction $2^{-|p_*|}$ of all addresses have $K_n(x)>2^{\delta n}$. Furthermore any indexed refutation of $F_n$ with description cost at most $2^{\delta n}$ must contain \emph{both} marker axioms as active lines for every address in that cylinder, though the incorrect one cannot be an ancestor of the final line.
+\end{corollary}
+\begin{proof}
+The first assertion counts the cylinder. For the second, a valid proof must use the correct marker. If it omitted the incorrect marker, the same circuit would be a refutation of the true-sign puncture (slot indices unchanged); it would be admitted in A with the empty split, up to a fixed framing cost. A constant reduction of $\delta$ absorbs that cost while keeping the stated theorem and corollary valid. Thus a short proof has both active markers. Lemma~\ref{lem:ancestor} establishes the final assertion.
+\end{proof}
+A stronger-than-needed sufficient condition for H is that along an unbounded sequence there are baseline proof descriptions of size $2^{o(n)}$ whose fraction of addresses with both marker axioms active goes to zero. For each prefix cylinder, eventually its fraction exceeds the global ambiguous fraction, so one address is unambiguous; the same circuit certifies its true-sign puncture. A different sufficient condition is that a short baseline proof, for at least one address of each prefix infinitely often, has a short indexed ancestry path from its correct marker. Mode C can succeed even without a short baseline proof.
+
+These conditions are not consequences of a polynomial-time algorithm on the expanded Horn input. Its length is already $2^{O(n)}$. Time polynomial in that length and circuit descriptions of size $2^{o(n)}$ in the scale are very different assertions. Tiny circuit encodings of proof lines do not imply tiny encodings of their relevance relation. In the special case of an explicitly stored proof with polynomially many lines in $n$, a backwards scan suffices, but that premise fails for the expanded family simply because each of its $2^n$ correct markers is necessary.
+\section{Audit of the oracle barriers and cost}
+Let $A$ be any polynomial-time many-one complete language for $\EXP$. Then $\PP^A=\NP^A=\EXP$: deterministic polynomial-length oracle computations are in EXP, and exponentially many nondeterministic branches preserve that class. Let $\widetilde A$ be its multilinear extension with the usual effective finite-field query encoding. Enumerate the Boolean cube and compute $A$ on its vertices to evaluate the extension; the total cost is exponential in a polynomial of the query length. Boolean points recover $A$, so $\NP^{\widetilde A}=\EXP$ as well. This uses the separation convention of Aaronson--Wigderson \cite{aw}.
+
+In the lifted hypothesis allow the indexed proof and path circuits to have unit-cost gates for $A$ (respectively $\widetilde A$), charging their entire query wiring and bit widths. Keep the base Horn family \emph{ordinary and unchanged}. For every $x$, the sign and the bit-access problem of a canonical forward chaining derivation of $z_{x,u(x)}$ belong to EXP on addresses of length $O(n)$: materialize the local formula, run explicit Horn closure, emit and index the unit-resolution proof in polynomial time in its expanded length. A fixed polynomial-time reduction to $A$ of the bit-access language gives a polynomial-size oracle circuit for this entire derivation. Output ports and all copy/wiring overhead remain polynomial. Hardwire $x$ and the true sign, and use Boolean queries to the algebraic extension if needed. Mode C thus certifies every true sign with $\operatorname{poly}(n)$ cost in each lifted model. Both versions of H hold, while $\PP^A=\NP^A=\NP^{\widetilde A}$.
+
+This exhibits failure of specified relativized and algebraic-oracle implications, not an unconditional proof overcoming either barrier. The ordinary diagonal simulation does not simulate arbitrary oracle gates on exponentially long tapes with a fixed finite local transition table. No barrier escape for a future proof of H is asserted. This audit parallels E35 of \cite{horn} but keeps the formula family unchanged.
+
+\begin{center}
+\begin{tabular}{p{.33\linewidth}p{.57\linewidth}}
+\toprule
+Resource & Charge or scope \\
+\midrule
+Formula & $2^{O(n)}$ slots, each local accessor $\operatorname{poly}(n)$. \\
+Certificate & Explicit bit encoding, including all index widths and circuit wiring; selected split proofs are charged per case. \\
+Universal tests & Polynomial in $n+s$ on each branch, no explicit enumeration of slots. \\
+Collapsed decider & Polynomial exponent $q$ is unknown and fixed before $k=2q$. \\
+Diagonal clock & $s=2^{\lfloor n/k\rfloor}$, actual program time $O((n+s)^q)$; universal unrolling itself may be exponential. \\
+Remaining gap & Prove H or a sufficient structural condition on one fixed family. \\
+\bottomrule
+\end{tabular}
+\end{center}
+The construction combines the self-prefix missed-coverage device of the project's U2053 \cite{cas} with the indexed Horn proof track \cite{horn}. Unlike U2053, it uses a collapsed polynomial-time PH decider with an exponential clock, not a sublinear alternating-time hierarchy inequality. No literature priority is claimed. The associated Python finite checks use small truth tables rather than full universal machine tableaux, test the puncture identity, activation implication, and proof ancestry, and do not test H or constitute formal proof verification.
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

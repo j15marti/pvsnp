@@ -1,0 +1,2 @@
+278 truth tables; 4244 punctures; 13664 verified path edges
+600 local activation implications checked
