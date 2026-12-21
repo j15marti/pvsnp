@@ -1,0 +1,8 @@
+Step,Status,Resource,Source
+Projection verifier,Published,Polynomial slots,HC51 U3495
+XOR restriction,Proved,8t(b+1) independent addresses,HC52 Lemma 2
+Majority,Proved,Explicit DNF and all restricted copies,HC52 Lemma 2
+Hard lengths,Proved,Fixed depth and modulus,Williams Theorem 1.2
+Record printer,Conditional,Padded polynomial search,HC52 Theorem 1
+Weak prediction,Open,Canonical printers only,HC52 X
+Oracle test,Scoped,Fixed verifier with indexed proof service,HC51 U3495

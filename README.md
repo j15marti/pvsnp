@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC52 · Predicting the parity of shared proof bits · December 21, 2026
+
+[Four-page paper](latex/HC52/HC52.pdf) · [LaTeX](latex/HC52/HC52.tex) · [Checks and ledger](latex/HC52/)
+
+**Conditional only. P versus NP remains open.** Hypothesis X asks for a vanishing prediction advantage on one parity of independently sampled canonical proof bits. Lemma 2 charges the entire majority circuit. Theorem 1 derives P ≠ NP under X. The batch task may be harder than predicting individual bits. The oracle test fixes the verifier.
+
 ## Pooling individual exclusions without degree proofs
 
 [Three-page LaTeX proof](latex/pooled_exclusions.tex) · [Previous CCRC theorem](latex/conditional_context_coverage_2026-12-21.tex)

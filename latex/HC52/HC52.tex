@@ -1,0 +1,86 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Predicting the parity of shared proof bits}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC52 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Conditional theorem \quad / \quad Hypothesis X is open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\raggedbottom
+\begin{document}
+\titleline{Predicting the parity of shared proof bits}
+\boxtext{\textbf{Conditional result.} Hypothesis X implies $\PP\ne\NP$. X is open. The numerical advantage required tends to zero, but the target is a parity of many bits. No logical weakening of the entire HC51 hypothesis is claimed.}
+
+\topic{One verifier and one distribution}
+Fix the ordinary unary language $L\in\mathsf{NTIME}(2^n)\setminus\mathsf{NTIME}(2^n/n)$ used in Chen's proof of Lemma 5.1 \cite{chen,zak}. Fix the projection verifier of Ben-Sasson and Viola \cite{bsv} for its machine as in HC51 \cite{hc}. In polynomial time on $1^n$ we obtain $t=\mathrm{poly}(n)\ge1$ projection queries $q_i$ and a polynomial-size 3-CNF on the answers. Uniform randomness $z$ and each proof address have $r=n+O(\log n)$ bits, padding if necessary. On YES lengths a perfect proof passes all tests. On NO lengths every proof passes at most a fraction $n^{-10}$. Let $D$ be the law of $q_i(z)$ for independent uniform $i,z$. It includes all multiplicities.
+
+On YES lengths let $\pi$ be the lexicographically first perfect table. A canonical printer on $1^n$ takes deterministic time $2^{O(n)}$, prints $\pi$ or skips, never prints on NO lengths, and prints infinitely often. With base-two logarithms set
+\[
+ b=\lceil\sqrt{\lceil\log(n+2)\rceil}\rceil,\quad
+ \eta=2^{-b},\qquad k=8t(b+1).
+\]
+\boxtext{\textbf{Hypothesis X.} For every canonical printer there are fixed depth and modulus and infinitely many printing lengths with an $\ACC$ circuit of size at most $2^{2^b}$ which, on $k$ independent addresses drawn from $D$, predicts
+$\pi(a_1)\oplus\cdots\oplus\pi(a_k)$ with probability at least $1/2+\eta$.}
+Size counts gates, wires and ports. The circuit may vary with length and share gates freely. It receives addresses alone. X can hold vacuously if no such printer exists.
+\begin{thm}
+Hypothesis X implies $\PP\ne\NP$.
+\end{thm}
+The question is whether printing an entire canonical proof in time polynomial in its length permits even this much prediction by shallow circuits. The proof uses a distributional XOR argument \cite{xor} with an explicit charge for the final majority. It does not derive X from the printer's running time.
+\newpage
+\titleline{1 \quad From weak parity to a single proof}
+\begin{lem}
+On any sufficiently large YES length satisfying the prediction requirement, a constant-depth circuit of the same modulus and size at most $2^{2^{5b}}$ passes at least half the tests. The depth increase is absolute.
+\end{lem}
+\begin{proof}
+Use signs for the proof $f=(-1)^\pi$ and the predictor $C$. Their product correlation on the tuple is at least $2\eta$. Set $\delta=1/(4t)$. Let $Q$ be any probability distribution dominated pointwise by $D/\delta$. Write $D=\delta Q+(1-\delta)R$. Sample each coordinate by this mixture independently. The probability no coordinate uses $Q$ is at most
+\[
+ (1-\delta)^k\le e^{-2(b+1)}<\eta.
+\]
+Condition on the mixture choices having at least one $Q$ coordinate and designate the first such coordinate. The conditional correlation is at least $\eta$. Fixing the choices and all other inputs by averaging leaves a one-address predictor with correlation at least $\eta$ under $Q$. Its output sign absorbs the product of the fixed labels. This uses one restriction of $C$ and possibly a complement.
+
+The finite set of all such signed restrictions is independent of $Q$. By finite minimax against the convex polytope of dominated distributions there is one distribution on restrictions $g$ with
+$\E_{a\sim Q} m(a)\ge\eta$ for every admissible $Q$, where $m(a)=\E_g[f(a)g(a)]$. The set where $m(a)<\eta/2$ has $D$-mass less than $\delta$, since otherwise conditioning on that set supplies a forbidden $Q$.
+
+Take the least odd $M\ge 8\eta^{-2}\ln(4t)$ independent draws of $g$. Off the exceptional set the probability their majority errs is at most $\exp(-M\eta^2/8)\le\delta$ by Hoeffding's inequality. Fix draws with error at most $2\delta$ under $D$. On an actual verifier test the expected number of wrong occurrences is at most $2t\delta=1/2$. A union bound gives the conclusion without assuming independence inside a test.
+
+Pay for $M$ copies including their constant wires. A DNF for majority uses $O(M2^M)$ wires and depth two, allowing a further layer for complements. Since $t$ is polynomial, $M=O(2^{2b}b^2)$, and $M2^{2^b}+O(M2^M)\le2^{2^{5b}}$ eventually. All choices are nonuniform. No minimax algorithm or hidden advice oracle is required.
+\end{proof}
+\topic{Why joint sampling matters}
+Sampling all slots of one test would invalidate the mixture argument. Two identical queries have parity zero for every proof. The reduction only returns to the original correlated tests after obtaining a predictor for a single occurrence.
+\newpage
+\titleline{2 \quad Length selection and the oracle test}
+\begin{proof}[Proof of Theorem 1]
+Call a YES length $j$-hard when no proof circuit of depth at most $j$, modulus in $[2,j]$ and size at most $S=2^{2^{5b}}$ beats $n^{-10}$. This enlarges the budget in U3495 \cite{hc}. For each fixed $j$ there are infinitely many such lengths. Otherwise guess a circuit and count the accepting tests exactly after composing it with the projections and the 3-CNF. Soundness excludes false positives and finitely many exceptions can be hardwired.
+
+Indeed $\log S=2^{5b}=n^{o(1)}$. Guessing and constructing the composite takes $2^{o(n)}$ time. Its depth and modulus are bounded for fixed $j$. Williams's Theorem 1.2 \cite{count} gives time $2^{r-r^\epsilon}$ for some constant $\epsilon>0$ since its size is eventually at most $2^{r^\epsilon}$. Polynomial factors in $n$, including nondeterministic multitape simulation \cite[Theorem 2.1]{acc}, fit within time $2^n/n$. This contradicts the hierarchy choice.
+
+Under $\PP=\NP$, compute the largest $j\le n$ with $j\ge2$ for which the length is $j$-hard, using zero if none. With $2^n$ padding the perfect-proof prefix test and the existence of a circuit beating soundness are NP tests. Even when $j$ varies, one can guess the object and enumerate all tests in polynomial padded time, comparing integer counts. Recompute scores through $n$ and print the first perfect proof by greedy prefix search only on positive strict records. All padding, shorter lengths and $2^r$ prefix decisions together cost $2^{O(n)}$. The records are unbounded. X and Lemma 2 yield a fixed depth and modulus beating soundness on infinitely many records, impossible once the record exceeds both parameters.
+\end{proof}
+\topic{Scope of the barrier claim}
+Keep this verifier fixed and give circuits explicit Boolean oracle gates. Use the U3495 oracle $A$ combining an EXPSPACE-complete language with a tag for each canonical proof bit, zero on NO lengths. Enumeration of the first perfect proof takes exponential space. For every printing length $k$ parallel queries and parity predict exactly with polynomial wiring, so lifted X holds. For each finite field the multilinear extension $\widetilde A$ is computable in exponential space by enumerating the Boolean cube, summing $A(x)$ times its multilinear indicator. Hence
+$\PP^A=\NP^A=\NP^{\widetilde A}=\mathsf{EXPSPACE}$.
+This defeats both universal lifts of the implication under the specified convention \cite{aw}. The ordinary counting step fails for the enlarged gate basis. No escape for a future proof of X is established.
+\newpage
+\titleline{3 \quad Where the argument stops}
+A printer running in $2^{O(n)}$ time can answer the parity query by regenerating its output. The resulting algorithm can take exponential time in the address length. A shallow lookup circuit can store every bit, but its direct size bound $O(kr2^r)$ exceeds the budget in X. The minimax proof works in the opposite direction and does not close this gap.
+
+The argument also gives a precise consequence of failure of X. On all sufficiently late printing lengths of one canonical printer, for each fixed circuit class the entire distribution of parities resists the stated advantage. Conversely, on the record sequence constructed under the collapse, this resistance follows from the hard-length argument. These are statements about a specific distribution and restricted circuits. The proof supplies no unrestricted superpolynomial gate bound.
+
+The companion checker evaluates the numerical margins and a finite correlated-query control. Its scope is limited to those calculations.
+\bibliographystyle{unsrt}
+\bibliography{HC52}
+\end{document}
