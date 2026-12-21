@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Pclass}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\E}{\mathsf E}
+\title{Conditional-context range certificates imply $\Pclass\ne\NP$\\
+\large Overlapping targets, cyclic dependencies, and degree authentication without a seed extractor}
+\author{P versus NP research program}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the fractional range source U3486 in two directions. A range restriction may depend on other unknown output coordinates, with no capacity charge on reused context coordinates. The entropy penalty is the target deficit divided by one plus the context size, even with cyclic dependencies and arbitrary overlapping targets; for consistently ordered dependencies the penalty disappears. This factor is sharp for mutual parity constraints. Instead of requiring a small range generator or extractor of actual seed bits, we permit existentially recognized conditional ranges and authenticate their cardinality by an ordinary indexed degree-bound refutation. A second refutation authenticates membership of the actual outputs by excluding simultaneous failure of all witnesses. A single canonical expanded source for arbitrary polynomial context widths is selected by a fixed third-level PH prefix predicate. Under $\Pclass=\NP$ it is in $\E$, and the unproved conditional-context range coverage hypothesis (CCRC), implied by the earlier ARC hypothesis, yields a contradiction. An explicit oracle and algebraic-extension diagnostic shows why the semantic lift cannot suffice. CCRC and an ordinary nonrelativizing, nonalgebrizing proof of it remain open.
+\end{abstract}
+
+\section{Model and prior work}
+Let $X_n=\{0,1\}^n$, $N=2^n$, and $n\ge1$. A descriptor $(A,T)$ consists of two disjoint sorted lists of distinct addresses with $0\le a=|A|\le n$ and $1\le k=|T|\le n$. The empty context is allowed. The ordinary multi-output generator $D$ has input ports for a padded $O(n^2)$-bit descriptor, padded context word $v$ of length $a$, target word $y$ of length $k$, and an $n$-bit witness $z$. All padding conventions are fixed. Metadata at zero word inputs give an active flag and $M=M_{A,T}$, an integer in $[1,2^k]$; malformed descriptors or metadata are inactive. The relation
+\[
+ R_{A,T}(v)=\{y\in\{0,1\}^k:\exists z\in\{0,1\}^n\ D(A,T,v,y,z)_{\rm test}=1\}
+\]
+is assumed to obey the global degree condition $|R_{A,T}(v)|\le M_{A,T}$ for \emph{every} context $v$ at every active descriptor. A degree-valid generator is sound for a table $h$ if $h|_T\in R_{A,T}(h|_A)$ at every active descriptor. Its metadata are not allowed to depend on actual context bits. Actual relation evaluation may depend on them. Circuits use one fixed finite Boolean basis with unrestricted ordinary sharing, and their descriptions include all gates, ports and advice. Nothing queries the hard table at circuit execution except explicit context values given as inputs.
+
+For each active pair put
+\[
+ d_{A,T}=\max\{ k-\lceil\log_2 M\rceil,\ 1-M/2^k\}.
+\]
+It obeys $0\le d_{A,T}\le k-\log_2 M$. A target packing has nonnegative weights with
+\[
+ \sum_{(A,T):i\in T}w_{A,T}\le1\quad(i\in X_n).
+\]
+Context occurrences are not charged as target capacity. Define the free-order score\[J=\sum_{(A,T)}w_{A,T}d_{A,T}/(a+1).\]For a specified permutation $\pi$ of all addresses, also allow an ordered packing supported only on descriptors with every context address preceding every target address, with score\[J_\pi=\sum_{(A,T)}w_{A,T}d_{A,T}.\]The same target-load constraints apply. These are separate scores, not additive.
+
+This extends U3486 \cite{arc} from unconditional maps to conditional relations, using the entropy chain rule rather than the product inequality of Finner. U3475 and U3479 already use random reveal orders for adaptive binary prediction and noisy exclusion on disjoint word blocks \cite{noisy}. Our target sets overlap, context addresses are fixed per descriptor, and the bound assumes exact soundness and a global conditional degree. Neither model contains every feature of the other. Conditional degree/cardinality entropy methods are well established in database and network-coding theory \cite{join,riis}. U3473 provides a separate linear-projection rank-defect bound \cite{sir}. The RCA-1/2 work in pnp \cite{pnp} also warns that expanded checkpoint verification must not be confused with compact acquisition. We claim no priority for those inequalities or for implicit proof checking.
+
+\section{Target-only entropy inequality}
+\begin{lemma}[Conditional fractional deficit]\label{lem:ent}
+For any fixed degree-valid generator $D$, any feasible target packing, and uniformly independent table bits $h$,
+\[
+ \Pr[D\text{ is sound for }h]\le
+ \prod_{(A,T)}(M_{A,T}/2^k)^{w_{A,T}/(a+1)}
+ \le 2^{-J}.
+\]
+For any specified order and ordered packing, the same assertion holds with weights $w_{A,T}$ instead of $w_{A,T}/(a+1)$ and $J_\pi$ instead of $J$.
+\end{lemma}
+\begin{proof}
+If no compatible tables exist the conclusion is immediate. Otherwise let $Y$ be uniform on the compatible tables, so $H(Y)$ is the base-two logarithm of their number. Write
+\[
+ e_i(\pi)=1-H(Y_i\mid Y_{\pi<i})\ge0,
+ \qquad \sum_i e_i(\pi)=N-H(Y).
+\]
+Here $\pi<i$ denotes addresses preceding $i$. Each conditional range implies $H(Y_T\mid Y_A)\le\log_2 M$. For an ordered packing the chain rule and conditioning give $\sum_{i\in T}e_i(\pi)\ge k-H(Y_T\mid Y_A)$. Multiply by weights, sum, and use target capacity.
+
+For an arbitrary descriptor, sample independent uniform continuous priorities for all addresses. Fix $i\in T$, with priority $t$. The event that all $A$ precede $i$ has probability $t^a$ independently of the preceding target subset $S\subseteq T\setminus\{i\}$, which includes each element with probability $t$. On that event
+\[
+ e_i(\pi)\ge1-H(Y_i\mid Y_A,Y_S).
+\]
+Define $f_i(t)$ as the expectation of the right side over this Bernoulli subset. It is nonnegative and nondecreasing in $t$, by coupling and monotonicity of conditional entropy. Thus
+\[
+ \mathbb E_\pi e_i(\pi)\ge \int_0^1 t^a f_i(t)\,dt
+ \ge \frac{1}{a+1}\int_0^1 f_i(t)\,dt .
+\]
+The second inequality follows from nonnegative covariance of two nondecreasing functions (integrate the product of their differences over two independent points of $[0,1]$). The final integral is the expected conditional deficit of $i$ in a uniformly random order of $T$, conditioning on $A$ first. Summing over $i\in T$ gives $(k-H(Y_T\mid Y_A))/(a+1)$. This argument permits arbitrary directed cycles and arbitrary overlap of context and targets across descriptors, not within a descriptor. Sum with weights and use the target load constraint to obtain
+\[
+ N-H(Y)\ge \sum_{(A,T)}
+ \frac{w_{A,T}}{a+1}(k-\log_2 M_{A,T}).
+\]
+The probability of compatibility is exactly $2^{H(Y)-N}$. Both bounds follow.
+\end{proof}
+
+\begin{proposition}[Sharp dependence loss and an ordered improvement]\label{prop:sharp}
+The factor $a+1$ cannot be uniformly omitted. For $q+1$ binary variables with one zero-parity constraint, use $q+1$ descriptors, each targeting a different one of the bits and taking the other $q$ as context. Their degree is one, their target weights one, and their sum of raw deficits is $q+1$, while the compatible table density is exactly $1/2$. Conversely, one common earlier context bit determining $m$ distinct target bits has ordered score $m$: charging that context as a target resource would incorrectly limit the same collection of two-coordinate restrictions to score at most one.
+\end{proposition}
+\begin{proof}
+Every bit in a zero-parity word is determined by the other bits, and the conjunction of all descriptions is precisely the one parity equation. In the second example take each target equal to the common context bit, condition on the context first, and apply the ordered bound. There are exactly two compatible assignments on the $m+1$ active coordinates. The comparison is between scores for the specified restrictions, not a lower bound against all possible alternative representations of these examples.
+\end{proof}
+
+\section{A canonical source at fixed PH depth}
+\begin{lemma}[Sparse packing witnesses]\label{lem:lp}
+For either type of score, if a packing beats a given bound then one does so with at most $N$ positive weights, each rational with $O(N\log(N+2))$ bits.
+\end{lemma}
+\begin{proof}
+The bounded packing polytope has a maximizing vertex. On its positive support the tight zero-one target-load rows must have full column rank, or a small perturbation in a null direction would contradict extremality. There are at most $N$ independent rows. Cramer's rule and Hadamard's determinant bound on an invertible square selection of them give the stated sizes. Score coefficients are rational with $O(n+\log(n+2))$ bits, so all comparisons for the sparse witness take polynomial time in $N$. For ordered score, include a permutation as an explicit list of $N$ distinct addresses. It has polynomial expanded length.
+\end{proof}
+
+\begin{theorem}[Canonical conditional-degree obstruction]\label{thm:source}
+For an absolute constant $K$ there is a lexicographically canonical table $h_n$ such that every size-$s$ degree-valid sound ordinary generator satisfies both scores
+\[
+ J, J_\pi\le L(n,s)=K(s+n^2+1)\lceil\log_2(s+n^2+2)\rceil
+\]
+for every feasible packing and every order. This table is computable in polynomial expanded time in $N$ with one fixed $\Sigma_3^P$ oracle. In particular $h\in\E$ under $\Pclass=\NP$.
+\end{theorem}
+\begin{proof}
+For each fixed valid $D$, maximize the free-order score and all ordered scores over the finite set of descriptors, packings and permutations. A maximizing packing and order, if relevant, are chosen independently of the candidate table. If the maximum exceeds $L$, Lemma~\ref{lem:ent} bounds soundness probability by $2^{-L}$. The number of size-$s$ generators with these ports is at most $2^{K_0(s+n^2+1)\lceil\log_2(s+n^2+2)\rceil}$ by counting gate and wire descriptions. Choose $K-K_0\ge3$ and sum over $0\le s\le N$, obtaining a probability less than one. For $s>N$, both scores are at most $\sum w k\le N\le L(n,s)$. This gives a table at each length.
+
+For canonical prefix recovery, use a prefix and explicit unary padding of length $N$ (verify padding). Existentially guess an $N$-bit extension, universally challenge a size-at-most-$N$ circuit description and sparse packing, including its type and permutation when needed, and existentially choose a descriptor and context word. The deterministic matrix accepts a challenge if any one of the following holds: the circuit or packing encoding is malformed, the packing score is at most $L$, there is an active descriptor and context at which the generator violates its claimed degree, or an active descriptor excludes the actual context-target restriction of the candidate table. In the degree check enumerate all $2^k\le N$ words and all $2^n=N$ witnesses on the selected descriptor and context. Count distinct admitted words, not witnesses. In the membership check enumerate all witnesses using the actual context and target bits of the guessed explicit table. Each enumeration and each packing check takes polynomial expanded time. The matrix does not enumerate all possible descriptors, orders, or circuits. If a valid high-score challenge has a degree violation anywhere or the table fails a membership constraint anywhere, an existential witness exists. If the generator is degree-valid and sound, no such witness exists, so exactly the high-score challenges are forbidden. Lemma~\ref{lem:lp} guarantees sufficiency. This is a fixed $\exists\forall\exists$ prefix language. Under collapse, $N$ paid greedy prefix decisions take $N^{O(1)}=2^{O(n)}$ time. No bound polynomial in the address length is claimed for this table evaluation.
+
+The explicit enumeration of seeds is also available in U3486 because its seed length is $n$; the preceding fourth-level bound there was sufficient, not a claim of minimum PH level. The new degree-validity and membership checks retain a third-level upper bound despite the enlarged relation model.
+\end{proof}
+
+\begin{corollary}[One source for arbitrary polynomial context widths]\label{cor:wide}
+There is a single canonical table with the same $\Sigma_3^P$ expanded-time construction for generators whose declared context capacity $b$ may vary with the description, $0\le b\le N$. Each descriptor has $|A|\le b$, $|T|\le n$. Charge the entire bit description $d$ including an explicit input-port list (unused ports count), so $b\le d$. For every degree-valid sound generator, both scores are at most $K'(d+1)$ for an absolute constant $K'$. In particular the same table defeats every fixed polynomial description bound and every fixed polynomial context-width bound, not merely widths $n$.
+\end{corollary}
+\begin{proof}
+Use one finite self-delimiting code language with a charged capacity field, the variable declared context port list and the other fixed padded ports. There are at most $2^d$ descriptions of length $d$. Lemma~\ref{lem:ent} holds for every finite context size, and Lemma~\ref{lem:lp} still applies since the load rows depend only on targets. For each $d\le N$, choose a maximizing packing independently of the table; a union bound with threshold $K'(d+1)$ has total probability less than one for $K'\ge3$. For $d>N$ the score is at most $N$. In the prefix test, the challenged generator and context capacity may vary; every descriptor and context word for $d\le N$ has polynomial expanded length, and a sparse packing has at most $N$ descriptors. Only the context is longer: the target and witness widths are still at most $n$, so both degree and membership scans are polynomial in $N$. The same three quantifier blocks suffice. The single universal description language avoids choosing a context exponent after choosing the hard source.
+\end{proof}
+
+\section{Two ordinary Boolean refutations replace the extractor}
+We use the variable-capacity model of Corollary~\ref{cor:wide} from this point on, allowing polynomially many context addresses per certificate under its full charged cap. Fix a deterministic, polynomial-time gate-indexable ordinary Boolean circuit family $C_n$ of size $2^{O(n)}$ with one output, on $n$ input bits. Given $(A,T)$, introduce one fixed-input copy of $C_n$ for each context or target address. The copies' genuine output tuples are $v_*$ and $y_*$. Include ordinary constant-width gate axioms authenticated by the source decoder. No guessed proof can select the axioms' values.
+
+A new certificate supplies an integer $1\le M\le2^k$, a small ordinary Boolean circuit $Q(v,y,z)$ with the prescribed context, target and witness arities, and two indexed ordinary resolution refutations. The relation is $y\in R(v)$ exactly when some $n$-bit witness $z$ gives $Q(v,y,z)=1$.
+
+\paragraph{Degree-bound miter.} Use one common free context $v$, $M+1$ target words $y_0,\ldots,y_M$, and $M+1$ witnesses $z_0,\ldots,z_M$. Assert
+\[
+ y_0<y_1<\cdots<y_M,\qquad Q(v,y_j,z_j)=1\ (0\le j\le M).
+\]
+The order is unsigned binary order on distinct $k$-bit words, not an order on witnesses. This ordinary CNF with comparator and gate definitions is satisfiable exactly when some context has more than $M$ admitted words. Thus a resolution refutation certifies the degree bound for every context. Only adjacent comparisons are needed. For $M=2^k$ the bound is syntactically automatic and can instead be accepted directly.
+
+\paragraph{Membership miter.} Use the genuine context and target gate outputs $v_*,y_*$. For each of the $2^n$ possible fixed witnesses, put an ordinary copy of $Q(v_*,y_*,z)$ with that witness substituted and assert that its output is zero. Include the genuine fixed-input circuit-copy axioms. This conjunction is satisfiable exactly when no witness admits the genuine output. A refutation therefore certifies membership without providing a small extractor that computes a genuine witness. The expanded CNF may be exponential, but its authentic local clause decoder has polynomial address complexity: seed-copy indices, gate indices, word indices and comparator indices are explicit, and the complete small relation circuit is supplied. No expansion is performed in the proof checker.
+
+Both refutations use the ordinary indexed resolution format of U0405 and U3472 \cite{wir,sir}. An index circuit answers line type and source-clause address or strictly backward parent indices and pivot, and literal membership for each variable and polarity. A universal polynomial-length challenge verifies source clauses, pivot membership, equality to the exact resolvent, parent order and final empty clause. Invalid addresses and syntax are guarded. Proof soundness follows by induction over the finite line order. The verifier of a pair of supplied generators is coNP in their combined encoded length and the compact source description. The complete descriptor (including every context and target address), every index width, binary end-line address, all gate and map descriptions and the integer $M$ count toward one unary cap. Existence of such a certificate is in fixed $\Sigma_2^P$. Ordinary expanded refutation existence does not imply succinct descriptions, nor does the second miter eliminate the cost of authenticating membership.
+
+\paragraph{Alternative prior modes.} For $A=\varnothing$, also permit all certificate types of U3486 exactly as stated there, including its PC parity mode and shared-interface extractor and forbidden-word modes. They define a relation $Q(y,z)=[z<M]\land[G(z)=y]$, with a padded $n$-bit witness and small map $G$. Its degree cap follows from the seed count; membership follows from the respective old proof. The definite Boolean recognizer mode above includes arbitrary small $Q$ ignoring $z$ as a special case, and it also works for conditional maps without an extractor. There is no claim that the two new miter refutations simulate every old proof within a polynomial cap. The old modes are included separately to guarantee the logical weakening.
+
+\begin{corollary}[Certificate selection]\label{cor:cap}
+Under $\Pclass=\NP$, for the canonical table of Corollary~\ref{cor:wide} and any fixed sound certificate system as above with a fixed polynomial cap, every feasible certified free-order or ordered packing has score $n^{O(1)}$.
+\end{corollary}
+\begin{proof}
+For each descriptor use fixed-PH existence and prefix queries to select the smallest $M$ among qualifying certificates, and then a lexicographically first qualifying witness of that cap, or mark inactive. The number of queries is polynomial in the cap, as is the explicit input size. The cap, all predicate levels and the chosen algorithm are fixed independently of $n$. Pad all context lists to the fixed polynomial cap (truncated to $N$ if necessary). Under collapse the selector runs in polynomial time and can be composed with evaluating the selected $Q$ to form one ordinary generator with bit-description length $d=n^{O(1)}$. This generator does not access true table bits to select $Q$ or $M$; its formal context input is given only to the test. The genuine gate proofs establish relational membership and uniform degree. If different certificates for the same descriptor occur in a packing, merge their weights and choose the minimum $M$, which cannot decrease the score. Corollary~\ref{cor:wide} applies. No table-oracle calls occur inside the PH witnesses.
+\end{proof}
+
+\section{Conditional separation and scope}
+\begin{hypothesis}[Conditional-context range coverage, CCRC]\label{hyp:ccrc}
+For every fixed polynomial-time gate-indexable ordinary Boolean family $C_n$ with at most $2^{O(n)}$ gates on $n$ inputs, some fixed polynomial cap admits certified descriptors of the above system with a feasible free-order or ordered packing of score at least $2^{\lfloor\sqrt n/2\rfloor}$ at infinitely many $n$. A weaker sufficient variant asks that the score grow faster than every polynomial along a family-dependent subsequence. No uniform certificate construction or uniform choice of descriptor packing is assumed.
+\end{hypothesis}
+The equivalence in sufficiency of the thresholds is not asserted as an equivalence of the hypotheses. CCRC is open. The previous ARC hypothesis implies the threshold version of CCRC by taking all contexts empty, with the same target packing and score, and using the included old modes.
+
+\begin{theorem}[Conditional separation]\label{thm:sep}
+CCRC implies $\Pclass\ne\NP$, and hence $\mathsf{FP}\ne\mathsf{FNP}$ in the polynomially balanced search convention.
+\end{theorem}
+\begin{proof}
+Assume $\Pclass=\NP$. Use Corollary~\ref{cor:wide} to compute its canonical table's bit language in $\E$. Unroll the fixed deterministic E-time algorithm on $n$ input bits in a padded local space-time tableau of size $2^{O(n)}$. A fixed ordinary multitape or single-tape simulation with exponential bounds and a fixed output location gives a topologically ordered circuit for which the gate type and predecessor addresses are polynomial-time computable in binary time, cell and local-gate indices. Apply CCRC to this single actual circuit family, with its fixed exponent. Corollary~\ref{cor:cap} bounds both scores by a fixed polynomial for the stipulated cap. The required score at infinitely many lengths contradicts that polynomial. Search-to-decision for SAT gives the stated search consequence.
+\end{proof}
+
+\section{Oracle diagnostic and the structural roadblock}
+\begin{proposition}[Semantic lift fails under an algebraic collapse]\label{prop:oracle}
+There are a Boolean oracle $B$ and its lengthwise multilinear extension $\widetilde B$ over $\mathbb F_3$ such that the following semantic lift of coverage fails: for every $\E^B$ source, a fixed sound $\PH^{B,\widetilde B}$ certificate predicate with a fixed polynomial cap supplies superpolynomial certified score for polynomially described oracle relations (with degree and membership soundness and the same variable-width charged descriptors and $n$-bit witness bound). The predicate and relation circuits may use both oracles. This statement concerns that semantic lift, not an assertion that ordinary gate-resolution syntax extends to arbitrary oracle gates.
+\end{proposition}
+\begin{proof}
+Take $B=\mathrm{TQBF}$. A lengthwise multilinear extension value over $\mathbb F_3$ is computable in polynomial space by summing over Boolean inputs with an interpolation product, a counter and a field accumulator, using the polynomial-space TQBF decision procedure. Consequently $\mathsf P^B=\mathsf{PSPACE}=\PH^{B,\widetilde B}$ and $\NP^{\widetilde B}\subseteq\Pclass^B$, exhibiting the asymmetric algebraic-collapse test. Count oracle generator descriptions with all oracle ports, wires, and query coordinates spelled out. For fixed oracles the entropy argument and sparse packing proof are unchanged; compatibility is still a set of Boolean tables with the stated conditional degrees. The expanded prefix predicate is decidable in polynomial space in the padded input length: enumerate its quantified polynomial-length strings, evaluate all checked circuits and their fixed-oracle computations in polynomial space, and perform the finite degree and membership tests. A TQBF reductions algorithm therefore decides this prefix language with a polynomial-time $B$ oracle computation. Greedy recovery yields one $\E^B$ canonical source excluding high-score polynomial-size oracle relation generators. Fixed-PH certificate acquisition in the proposed lift is in $\Pclass^B$, so the same minimum-degree selection builds such a generator with polynomial bit description. This contradicts the stipulated coverage for that source. The argument specializes the U3480 oracle diagnostic \cite{noisy} to conditional target packings.
+\end{proof}
+
+The proposition rules out an all-oracles proof of the specified semantic lift, even with both oracles available for certification. It does not prove CCRC, or prove that a future ordinary proof necessarily escapes every form of algebrization. In the sense of Aaronson and Wigderson \cite{aw}, an unconditional separation must avoid the asymmetric algebraic-oracle collapse. The new miters use authenticated ordinary gate truth tables, ordered distinct Boolean words and finite resolution; this singles out a candidate place for a nonlifting mechanism. Compact acquisition of a degree refutation or membership refutation is not implied by locality, by ordinary PH collapse, or by the existence of explicit refutations. In particular no lifting failure by itself is a proof of coverage.
+
+The target for the physical-circuit detangler is now a conditional degree rather than an extracted cut state: find many target output tuples admitting a low-degree relation to other genuine output tuples, while proving membership without revealing the context values. The common-context example shows why repeated context resource charges can be too pessimistic. The sharp parity example shows why arbitrary cycles cannot be counted as independent constraints. Ordinary logic synthesis and equivalence checking in ABC \cite{abc}, and proof checking/trimming in DRAT-trim and cake\_lpr \cite{proofrepos}, motivate local miter searches. They do not furnish a theorem on polynomial-size indexed generators for these exponentially large miters. Kraj\'i\v cek's implicit-proof framework \cite{krajicek} distinguishes an explicit proof from a circuit describing it, which is essential here.
+
+\section{Finite controls and provenance}
+Exact integer-power comparisons checked the entropy probability bound on 3,000 small random conditional hypergraph systems, including 1,500 planted systems with nonempty compatible sets. Five hundred random existential relations checked the degree comparison against an increasing admitted-word sequence and the membership comparison against all-witness failure by finite enumeration. Seven mutual-parity systems attained the dependence-loss bound exactly. These are semantic and numerical controls, not indexed SAT-proof regressions or evidence of asymptotic CCRC. The partial order and all-context degree hypotheses are explicit. No unrestricted SAT lower bound, ETH/SETH premise, counting-class collapse, free context acquisition, or proof-compression result is assumed.
+
+\begin{thebibliography}{10}
+\bibitem{arc} Research program, U3486, Adaptive fractional range coverage, December 21, 2026. \url{https://github.com/j15marti/pvsnp/blob/main/latex/adaptive_range_coverage_2026-12-21.tex}
+\bibitem{noisy} Research program, U3475, U3479--U3480, Adaptive exclusion, December 21, 2026. \url{https://github.com/j15marti/pvsnp/blob/main/latex/adaptive_exclusion_2026-12-21/Adaptive_Exclusion.tex}
+\bibitem{sir} Research program, U3472--U3473, Sparse implicit refutations. \url{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_sparse_implicit_refutations.tex}
+\bibitem{wir} Research program, U0405--U0406, Width-free relational resolution, December 10, 2026. \url{https://github.com/j15marti/pvsnp/blob/a96ac60ac83259cb1903fb8373760c5cf00742ee/research/time_indexing_agents/03_algebraic_certificates/2026-12-10_2130Z_width_free_relational_resolution.md}
+\bibitem{pnp} Research program, RCA-1/2, resource-refined range checkpoint avoidance. \url{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-04_2300Z_RANGE_CHECKPOINT_AVOIDANCE.md}
+\bibitem{join} M. Abo Khamis, H. Q. Ngo and D. Suciu, What do Shannon-type inequalities, submodular width, and disjunctive Datalog have to do with one another?, PODS 2017. \url{https://homes.cs.washington.edu/~suciu/pods055-abo-khamis.pdf}
+\bibitem{riis} S. Riis, Graph entropy, network coding and guessing games, 2007. \url{https://arxiv.org/abs/0711.4175}
+\bibitem{krajicek} J. Kraj\'i\v cek, Implicit proofs, Journal of Symbolic Logic 69, 387--397, 2004.
+\bibitem{abc} Berkeley ABC, logic synthesis and equivalence checking. \url{https://github.com/berkeley-abc/abc}
+\bibitem{proofrepos} DRAT-trim and cake\_lpr source repositories. \url{https://github.com/marijnheule/drat-trim}; \url{https://github.com/tanyongkiam/cake_lpr}.
+\bibitem{aw} S. Aaronson and A. Wigderson, Algebrization: a new barrier in complexity theory, ACM TOCT 1(1), 2009. \url{https://eccc.weizmann.ac.il/eccc-reports/2008/TR08-005/Paper.pdf}
+\end{thebibliography}
+\end{document}
