@@ -1,0 +1,7 @@
+ID,Claim,Status,Provenance,Cost or gap
+TR72,D equivalent to A,Proved,TR68 plus TR73 and XOR amplification,All-generator quantifiers
+TR73,Filter transfer,Proved,Finite differences and TR68 shifted design,Three predictor copies plus invalid rows
+TR74,Compact selector outside filter class,Proved,Distinct ordered differences,Does not imply a product predictor
+TR75,Oracle limitation,Scoped,PSPACE oracle and ordinary predictor,No barrier bypass
+Extension,C implies P unequal NP,Conditional,TR63 pivot count and joint descriptions,C open
+Checks,Finite controls,Passed,check.py,11760 window tests and 10200 catalog checks and 690 escape cases

@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\E}{\mathrm E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\color{teal}\bfseries TR72--TR75 \quad / \quad CONDITIONAL RESULT \hfill 21 December 2026}
+\begin{center}
+{\LARGE\bfseries Dense Toeplitz selectors with sparse differences\\[3pt] and a conditional separation of P and NP}
+\end{center}
+\textbf{Status.} The equivalence and the example below are unconditional. The separation assumes an open average-case circuit upper bound, expressed equivalently as a statement about dense selectors. Page 6 gives a second, more permissive hypothesis for arbitrary compact selectors. We do not establish either premise or bypass the oracle barriers.
+
+\section*{1. How much does density buy?}
+Let $d=2^m$. A deterministic generator on $1^d$ outputs a binary seed $a$ of length $2d-1$ in polynomial time in $d$. Set $T_a[i,j]=a_{d-1+i-j}$ for $0\le i,j<d$. Selectors $v$ are binary vectors of length $d$, also read as polynomials $V=\sum_j v_j X^j$ over $\mathbb F_2$. All products are ordinary polynomial products with no wraparound. Weight counts nonzero coefficients. Use binary AND and OR, unary NOT, free constants, and unrestricted sharing. Error is the fraction of incorrect addresses.
+
+For rational $0<\eta<1/100$, set $K=2^{\lfloor\eta m\rfloor}$, $k=\lfloor\eta m\rfloor$ and define
+\[
+ F=\prod_{p=1}^{K}(1+X^p)
+ \prod_{P(0)=1,\ \deg P\le k} P .
+\]
+A selector qualifies if $d/3\le\wt(V)\le 2d/3$ and some nonzero $Q$ of weight at most three and degree at most $d/32$ satisfies $\wt(FQV)\le K^4$. The selector and $Q$ may depend on the entire seed.
+
+\textbf{D.} For every generator and every such $\eta$, infinitely many $m$ admit a qualifying selector and a circuit of at most $K$ gates predicting $T_av$ with error at most $1/8+\eta$.
+
+\textbf{A.} For every $f\in\E=\bigcup_c\mathrm{DTIME}(2^{cn})$ and every $\epsilon>0$, infinitely many $n$ admit a circuit of at most $2^{\epsilon n}$ gates predicting $f_n$ with error at most $1/8+\epsilon$.
+
+\begin{theorem}[TR72]
+$\mathrm D\iff\mathrm A$. Either implies $\mathrm P\ne\mathrm{NP}$. Requiring the selector to be the fixed first half of the columns gives the same universal assertion.
+\end{theorem}
+
+The full TR63 problem \cite{prev} allows other selectors and larger budgets. The result here isolates one tractable part of the analysis. Page 5 gives an explicit small selector circuit outside this part.
+\newpage
+\section*{2. Two different costs for differencing}
+The degree $D_F$ of $F$ is at most $K(K+1)/2+kK=O(K^2)$. Multiplication of all factors by ordinary coefficient arithmetic takes polynomial time in $d$. For the first-half selector, $(1+X)V=1+X^{d/2}$, so $\wt(FV)\le 2(D_F+1)\le K^4$ eventually. The first-half sum is in E as a function of its $m$-bit row address. Thus A gives the fixed-selector assertion by taking $\epsilon<\eta$, and this implies D.
+
+More generally a finite arithmetic progression of step $p$ becomes at most two endpoints under $1+X^p$. A finite sequence satisfying a binary recurrence of order at most $k$ except at $b$ internal positions has at most $b+2k$ nonzero coefficients after multiplying by its recurrence polynomial with constant term one. This follows by inspecting internal coefficients and both ends. For any such factor $P$ of $F$,
+\[
+ \wt(FV)\le (D_F+1)\wt(PV).
+\]
+This bound adds for XORs of pieces even when their factors differ. In particular $K$ pieces with $O(k+1)$ exceptions each fit eventually, provided the density requirement holds. The period-difference idea also occurs in streaming string algorithms \cite{stream}. One additional common step up to $d/32$ can be handled by $Q=1+X^p$.
+
+\textbf{TR73.} Let $b$ be a temporary array of $4d$ bits. Define the actual seed by
+\[
+ a_t=\sum_{l\in\mathrm{supp}(F)} b_{d+1+t-l},\qquad 0\le t<2d-1 .
+\]
+This costs $O(d(D_F+1))$ indexed bit operations after building $F$. For $Y=T_av$, $G=FQV$, and $\deg Q\le i<d$,
+\[
+ \sum_{u\in\mathrm{supp}(Q)}Y_{i-u}
+ =\sum_{j\in\mathrm{supp}(G)} b_{2d+i-j}.
+\]
+Expansion and cancellation prove the identity. The right side is defined on every row since $\deg G<2d$ eventually. Also $G\ne0$ by the integral domain property.
+
+A predictor for $Y$ of size $s$ and error $e$ yields one for the right side of size $3s+\operatorname{poly}(m)$ and error at most $3e+1/32$. Hardwire the at most three offsets, use separate evaluations and XOR, and count all initial invalid rows as errors. The seed filter $F$ incurs no error multiplier. With $e\le1/8+\eta$ the resulting error is below $0.437$.
+\newpage
+\section*{3. Isolating a surviving shift}
+We spell out the extended window version of TR68 \cite{sparse}, using the small-intersection idea of Nisan and Wigderson \cite{nw}. Fix a language $H\in\E$ and an integer $r\ge16$. Put
+\[
+ h=\lfloor m/(10r^3)\rfloor,\quad q=\lfloor(m-4h)/r^2\rfloor,\quad n=rq.
+\]
+In each $(m+2)$-bit address $y$ of $b$, take the top $h+2$ bits as the block $B$, the bottom $3h$ as the low field and the middle as $x$. Give the blocks distinct primes $p_B\le2^{2h}$, available by the prime number theorem for large $m$. Label $y$ by $(B,y\bmod p_B)$. There are at most $2^{3h+2}$ labels.
+
+Each label selects one $r$-bit chunk in each of $q$ groups of $r$ chunks in $x$. Ignore leftover bits. Greedily choose the selections so two labels agree in fewer than $4q/r$ groups. For $j=\lceil4q/r\rceil$, the fraction of words in $[r]^q$ forbidden by a previous word is at most $\binom qj r^{-j}\le(e/4)^j<2^{-2q/r}$, with $e$ here Euler's number. Since $3h+2<2q/r$ eventually, exhaustive greedy search succeeds in $2^{O_r(m)}$ time. Write $H_n$ of the selected bits at $y$. All seed work takes $2^{O_{H,r}(m)}$ time and at most that many bits of space. Use zeros on exceptional small lengths.
+
+Pick one surviving shift $j_*$ of $G$. Its address $y=2d+i-j_*$ ranges over $d$ consecutive positions. Discard the two possible partial blocks and every block whose prime divides a nonzero difference $j_*-j$ with another surviving shift. Each difference has at most $m+1$ distinct prime divisors. Put $L=2^{3h}$. For each fixed $B,x$ retain the first $p_B\lfloor L/p_B\rfloor$ low positions. Total loss is at most
+\[
+ \rho=(3+(m+1)\wt(G))2^{-h}=o(1)
+ \quad\text{if }K^4\le2^{h/2}.
+\]
+Writing $y_0$ for the address with low field zero, the retained positions are uniquely $y=y_0+((c-y_0)\bmod p_B)+zp_B$ for residues $c$ and $0\le z<\lfloor L/p_B\rfloor$. Fixing $B,c,z$ leaves $x$ uniform. By averaging, these and all unselected bits can be fixed with error at most $0.437/(1-\rho)<0.45$ eventually. The target has exactly $n$ uniform live bits.
+
+All foreign labels differ from the target. For each foreign shift, the middle field is $x$ plus one of two known constants modulo the field size, depending on low carry. Each fixed chunk needs one incoming carry and each overlapping chunk needs at most $r$ resulting bits. A table of at most $2^{5q}$ entries therefore suffices per foreign label and carry case.
+\newpage
+\section*{4. Recovering the original error threshold}
+Compute the address and predictor once on the slice. Enumerate foreign shifts, labels and carry cases, test the actual case with binary arithmetic and use multiplexer trees for the tables. XOR away all foreign terms. Including offsets, routing and gates, the size is at most
+\[
+ 3K+\operatorname{poly}_r(m)\left(1+K^4 2^{3h+2+5q}\right).
+\]
+The slice and tables are nonuniform. Their entries and the $O(mK^4)$ support bits are charged in this bound up to polynomial factors. The conclusion requires no uniform search for them. Given any $\gamma>0$, choose $r$ large so $(3.5h+2+5q)/n<\gamma/2$ eventually. Then choose rational $\eta$ small enough for $4\eta m\le h/2$ eventually. Applying D to the constructed generator gives, for every $H\in\E$, error at most $0.45$ with size at most $2^{\gamma n}$ infinitely often.
+
+\textbf{Amplification.} We include the constant-error XOR argument \cite{xor}. Given $f\in\E$, let $H_n$ XOR the values of $f_l$ on 64 disjoint $l=\lfloor n/64\rfloor$ bit inputs, ignoring remaining bits. Fix unused bits by averaging. Write $s=\lfloor2^{\gamma n}\rfloor$. If no size-$O(s)$ circuit predicts $f_l$ with error at most $1/8$, there is a distribution $\mu$ of point masses at most $16/2^l$ on which every size-$s$ circuit has absolute signed correlation at most $0.02$ (allow complemented size-$s$ circuits in the test class).
+ 
+More precisely, use as tests size-$s$ circuits and their complements. Otherwise finite minimax supplies a mixture of tests whose mean signed correctness exceeds $0.02$ against every such distribution. Fewer than a $1/16$ fraction of points can have pointwise mean at most $0.02$. On the rest, majority of a sufficiently large constant number of independent tests has error below $1/32$ by Hoeffding's inequality. Fixing the samples gives error below $1/8$ at cost $O(s+1)$, with an absolute constant.
+
+Uniform input is a mixture containing $\mu$ with weight $1/16$. In the product mixture, whenever at least one coordinate uses $\mu$, fix all other inputs. The test for that coordinate has absolute correlation at most $0.02$. Thus XOR correlation is at most $0.02+(15/16)^{64}<0.1$, contradicting error at most $0.45$. Taking $\gamma<\epsilon/128$ absorbs the constant overhead and proves A.
+
+\textbf{Separation.} Under P = NP, one can construct in E a table family with error above $1/4$ against size $2^{n/2}$ at every large length. The $2^{O(n2^{n/2})}$ circuit descriptions times the Hamming ball volume $2^{h_2(1/4)2^n}$ do not cover all tables. Prefix extension is a second-level predicate in explicit table length, hence polynomial under collapse. Greedy bit selection contradicts A.
+\newpage
+\section*{5. A compact selector that escapes these differences}
+\begin{theorem}[TR74]
+There are uniformly addressable selectors of density tending to $1/2$, with $\operatorname{poly}(m)$ address circuits, that fail the filter condition for every fixed $0<\eta<1/100$ at all sufficiently large lengths.
+\end{theorem}
+\begin{proof}
+Let $M=2^{\lfloor m/5\rfloor}$, $B=2^{\lfloor m/4\rfloor}$ and
+\[
+ a_i=B(2M^2 i+i^2),\quad 0\le i<M,\qquad
+ V=\sum_{j=0}^{d/2-1}X^j+\sum_{i=0}^{M-1}X^{a_i}.
+\]
+All marked positions lie below $d/2$ eventually. Membership follows by taking $i=\lfloor j/(2BM^2)\rfloor$, testing $i<M$ and checking equality, then flipping the interval bit if marked. Distinct ordered pairs have distinct nonzero differences. Division of a positive difference by $B$ reveals $i-j$ by integer division at the scale $2M^2$ and then $i+j$ from the remainder. Negative differences follow by symmetry. Different differences are separated by at least $B$.
+
+Let $J=(1+X)F$ and $w=\wt(Q)\le3$. Eventually $\deg J<B/2$. Expand
+\[
+ (1+X)FQV=JQ\sum_iX^{a_i}+FQ(1+X^{d/2}).
+\]
+For each ordered pair of distinct shifts in $Q$, at most one ordered pair of distinct marks can have overlapping translated $J$ supports. Indeed their difference must be within $\deg J$ of the specified shift difference. At most $w(w-1)$ marks are first members of such collisions. Equal shifts never collide between marks. The $2w$ translated boundary copies of $F$ can each meet at most one mark per shift in $Q$, spoiling at most $2w^2$ more marks. Each remaining mark contributes a disjoint nonzero translate of $JQ$, even if its own shifts overlap internally. Hence
+\[
+ 2\wt(FQV)\ge M-w(w-1)-2w^2>K^4\cdot2
+\]
+eventually. This proves the claim.
+\end{proof}
+\textbf{TR75. Scope and oracle check.} This selector differs from an interval at only $M$ positions, but their effect on the product can be global. No prediction bound follows for this selector. The unresolved question is whether arbitrary compact selectors yield a useful cancellation for every generator. With PSPACE-complete oracle access for generators and ordinary predictors, prefix search can construct the hard language above and the same transfer defeats D. This identifies a limitation of an oracle lift. It supplies no nonalgebrizing proof of D \cite{aw}.
+\newpage
+\section*{6. Allowing arbitrary compact selectors}
+\textbf{Hypothesis C (open).} For every generator, infinitely many $m$ admit a selector of weight between $d/3$ and $2d/3$ and a predictor for its product with advantage at least $2^{-\lfloor m/4\rfloor}$ over random guessing. The selector address circuit and predictor together have at most $s=2^{\lfloor 2m/5\rfloor}$ gates. They may share gates on the same address. No difference condition is imposed.
+
+\begin{theorem}[Conditional extension]
+$\mathrm D\Rightarrow\mathrm C\Rightarrow\mathrm P\ne\mathrm{NP}$.
+\end{theorem}
+\begin{proof}
+The first implication uses the fixed half-interval conclusion of Theorem 1 and one gate for its selector, choosing small $\eta$. For the second, fix any two-output circuit in the budget. On a uniform seed, the product for its fixed nonzero selector is exactly uniform on $d$ bits. In increasing row order, if $j$ is the first selected column, each equation has a fresh pivot $a_{d-1+i-j}$ and all other indices are smaller. The predictor's chance of the required agreement is therefore at most $\exp(-2d\cdot 2^{-2\lfloor m/4\rfloor})$ by Hoeffding. A joint padded description uses at most
+\[
+ s(2+2b)+2b,\qquad b=\lceil\log_2(m+s+2)\rceil
+\]
+bits. Its order is $O(md^{2/5})=o(\sqrt d)$. A union bound excludes every legal pair simultaneously on some seed. This handles selection after seeing the seed. There is no extra union over arbitrary messages.
+
+The prefix question asks for a seed completion defeating every bounded description. Evaluate both outputs at all addresses, check density, compute the product in $O(d^2)$ indexed bit operations and count agreements. A direct verifier uses $O(ds+d^2)$ indexed operations and $O(d+s)$ words. Sequential simulation remains polynomial in $d$. The second-level prefix predicate collapses under P = NP. At most $2d-1$ adaptive queries produce an eventual countergenerator to C. The unknown polynomial exponent is charged once per query. No small-space simulation follows.
+\end{proof}
+This condition includes the selector on page 5. Its single fixed choice alone would miss the freedom to adapt. We do not prove that C implies D, that the implication is strict, or that allowing this freedom provides an algorithm. A successful proof still needs to exploit how an ordinary generator computes its output. The counting argument alone does not do so.
+\newpage
+\bibliographystyle{unsrt}\bibliography{references}
+\end{document}

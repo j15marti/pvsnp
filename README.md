@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Dense Toeplitz cancellation · TR72–TR75 · December 21, 2026
+
+[Seven-page proof (PDF)](latex/TR72_dense_toeplitz/TR72.pdf) · [LaTeX](latex/TR72_dense_toeplitz/TR72.tex) · [Checks and ledger](latex/TR72_dense_toeplitz/)
+
+**Conditional only. P versus NP remains open.** For all uniform generators, the stated dense selector hypothesis with sparse filtered differences is equivalent to average-case simulation of E along subsequences. An explicit compact selector escapes these filters. Page 6 gives a separate sufficient condition for P ≠ NP allowing arbitrary compact selectors and vanishing prediction advantage. Both premises are open.
+
 ## Moving simulator indices and certificate search · December 21, 2026
 
 [Three-page paper (PDF)](latex/moving_index.pdf) · [LaTeX source](latex/moving_index.tex)
