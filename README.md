@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One bit below parity · Conditional P versus NP theorem · December 21, 2026
+
+[Five-page paper (PDF)](latex/one_bit_reconstruction_2026-12-21/OneBit.pdf) · [LaTeX source](latex/one_bit_reconstruction_2026-12-21/OneBit.tex) · [Finite checks](latex/one_bit_reconstruction_2026-12-21/check.py)
+
+**P versus NP remains open.** A decoder can recover any missing bit of a b²-bit table with b advice bits and b−1 other probes. If P = NP, every fixed polynomial-time decoder has a polynomial-time table generator that defeats exact recovery with one fewer advice bit and also defeats 7/8 accuracy with ⌊9b/20⌋ advice bits, for all sufficiently large powers of two b. **The converse hypothesis H is unproved.** Section 4 shows why its direct oracle extension fails even with multilinear access.
+
 ## Conditional separation from sparse recognition · December 21, 2026
 
 [Read the four-page proof (PDF)](latex/sparse_recognition_2026-12-21/Sparse_Recognition.pdf) · [LaTeX source](latex/sparse_recognition_2026-12-21/Sparse_Recognition.tex)

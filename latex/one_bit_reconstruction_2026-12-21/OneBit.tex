@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,hyperref}
+\definecolor{ink}{RGB}{22,62,92}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={One bit below parity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\N}{\mathsf{NP}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\gap}{\par\medskip}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{myheadings}\markright{\small\color{ink} P VERSUS NP \quad / \quad RECONSTRUCTION AND ADVICE}
+\begin{document}
+{\color{ink}\LARGE\bfseries One bit below parity\par}
+{\large A conditional separation from adaptive reconstruction\par}
+Research note \hfill 21 December 2026
+
+\textbf{Status.} The counting bound and the implication below are proved.
+Hypothesis H is open. This does not settle $\PP$ versus $\N$.
+The oracle test on page 4 rules out a direct oracle-uniform proof of H.
+No priority claim is made.
+
+\section*{1. An experiment with one missing bit}
+Put $b=2^r$, $N=b^2$, with $r$ a positive integer. A generator prints
+$y\in\{0,1\}^N$ on input $1^N$. Give an arbitrary encoder all of $y$
+and let it choose one advice string $a$ common to all targets. A fixed
+decoder $D$ gets $1^N$, $a$ and a target $i\in[N]$. It may adaptively
+read at most $b-1$ other positions of $y$ before guessing $y_i$.
+Each target starts fresh. All persistent table-dependent information,
+including program selection and any shared computation carried between
+targets, must fit into $a$. A probe to the target returns a fixed dummy
+bit. Timeouts and violations of the probe budget give a fixed output.
+
+Fix any deterministic polynomially clocked $D$ in advance. It can be a
+universal interpreter with code inside advice. The clock exponent may be
+arbitrarily large but is fixed before the generator. Advice lengths below
+are exact, so length cannot serve as an extra channel.
+Define two ways for $D$ to succeed on a table.
+\[
+\begin{array}{lcc}
+\hline
+\text{Mode}&\text{Advice bits}&\text{Correct targets required}\\ \hline
+\text{Exact}& b-1&N\\
+\text{Approximate}&\lfloor 9b/20\rfloor&7N/8\\ \hline
+\end{array}
+\]
+For sufficiently large $b$ the lengths distinguish the modes.
+A decoder with $b$ bits can always recover every bit by storing the parity
+of each of $b$ disjoint blocks of length $b$ and reading the remaining
+bits in the target block. This is the baseline from Yao's box problem [1].
+
+\textbf{Hypothesis H.} There exists such a fixed $D$ for which every
+deterministic polynomial-time generator admits a success in either mode
+at infinitely many of these lengths. Advice can depend on the length and
+the generator. No efficient encoder is required.
+
+\begin{theorem}
+If $\PP=\N$, for every such $D$ a single deterministic polynomial-time
+generator defeats both modes for all sufficiently large $r$.
+Consequently H implies $\PP\ne\N$.
+\end{theorem}
+The decisive distinction is between a randomly chosen hard table, which
+exists by counting, and a uniform algorithm printing hard tables.
+\newpage
+\section*{2. Counting with adaptive dependencies}
+Here the decoder may use arbitrary computation between probes.
+Fix a single advice string. For a uniform random table $Y$, write
+$S(Y)$ for the number of correct guesses among all $N$ targets.
+The guesses can have cycles of dependence and need not be independent.
+
+\begin{lemma}
+For at most $q<N$ other probes per target and $1/2<p\le1$,
+\[
+ \Pr[S(Y)\ge pN]\le
+ 2^{-N(1-H_2(p))/(q+1)},
+\]
+where $H_2$ denotes binary entropy with $0\log 0=0$.
+\end{lemma}
+\begin{proof}
+Append ignored probes until exactly $q$ distinct nontarget positions
+are read for each target. Repeats and dummy probes do not count toward
+this padded set. Fix an order $\pi$ and reveal the random bits in that
+order. Immediately before revealing $Y_i$, simulate target $i$ using
+only revealed bits. Stop at the first unavailable probe. Let $I_i=1$
+if the padded computation finishes, and zero otherwise.
+Both eligibility and the guess on eligible steps are determined by
+the revealed past. In particular the decoder cannot use the hidden
+bit to decide eligibility. Write $C_i$ for the actual correctness bit.
+
+For $\lambda>0$ put $a_\lambda=\ln((1+e^\lambda)/2)$.
+At each step the conditional expectation of
+$\exp(I_i(\lambda C_i-a_\lambda))$ is one. On eligible steps this follows
+from the fair next bit, and on ineligible steps the factor is one.
+Multiplying in reveal order and iterating conditional expectation gives
+\[
+ \mathbb E_Y\exp\left(\sum_i I_i(\lambda C_i-a_\lambda)\right)=1 .
+\]
+Now randomize $\pi$ independently and uniformly. For fixed $Y$, all
+actual adaptive probe sets are fixed. A target is eligible exactly when
+it comes last among itself and its $q$ probed positions. Thus
+$\mathbb E_\pi[I_i\mid Y]=1/(q+1)$ even if many targets read one hub.
+Jensen's inequality over orders yields
+\[
+ \mathbb E_Y\exp\left(\frac{\lambda S(Y)-Na_\lambda}{q+1}\right)\le1.
+\]
+Markov's inequality gives the claim on taking
+$\lambda=\ln(p/(1-p))$ for $p<1$ and a limit for $p=1$.
+\end{proof}
+\textbf{Sharpness check.} With fixed all-zero block parities, the baseline
+decoder succeeds on every target exactly when every block has even
+parity. For $q=b-1$ this has probability $2^{-b}$, attaining the
+single-advice exact bound. More generally its score is $b$ times a
+binomial variable with parameters $b,1/2$. The dependence penalty
+$q+1$ cannot simply be dropped.
+\newpage
+\section*{3. Alternating the two WRAPPERs}
+\textbf{First WRAPPER, recovering from the other outputs.}
+The decoder may exploit the true table away from the challenged bit.
+Apply the lemma with $q=b-1$. Taking a union over all advice strings,
+the fraction of tables admitting success in either mode is at most
+\[
+ 2^{b-1-b}+2^{\lfloor9b/20\rfloor-b(1-H_2(1/8))}
+ \le \tfrac12+2^{-\gamma b},
+ \qquad \gamma=1-H_2(1/8)-9/20>0.0064 .
+\]
+The last expression is below one for $b\ge256$. Thus there is a
+table defeating both modes. No assumption about sharing within a
+decoder execution enters this argument.
+
+\textbf{Second WRAPPER, selecting the table.}
+For a prefix $u$ of length at most $N$, ask whether
+\[
+ \exists y\in\{0,1\}^N\ \forall (h,a)\quad
+ [u\preceq y\ \land\ D\text{ misses the threshold for mode }h
+       \text{ with advice }a].
+\]
+Use a fixed length universal field with ignored padding for each
+mode. For fixed $y,h,a$ simulate all $N$ targets and count correct bits.
+All probes are answered from the existential table. Even a full linear
+scan per probe costs polynomial time. This fixed language on $(1^N,u)$
+belongs to $\Sigma_2^{\PP}$. There is no assertion about checking a
+superpolynomial timeout in polynomial time.
+
+\begin{proof}[Proof of Theorem 1]
+Under $\PP=\N$ the prefix language is in $\PP$. Start at the empty
+prefix and append zero whenever its extension is feasible, otherwise
+append one. For $b\ge256$ the counting proof initializes the invariant
+that some good extension exists. It survives each of $N$ steps.
+Use arbitrary output on other lengths. This is one polynomial-time
+generator for the chosen decoder. Its output contradicts H if $D$ is
+the decoder promised there.
+\end{proof}
+
+\textbf{Variant with generator-specific decoders.}
+Fix one polynomial clock for interpreting programs, allowing for
+simulation overhead. A fixed interpreter can pack a self-delimiting
+decoder code and padded advice into the exact mode. Thus it would
+also suffice that every polynomial generator admits some fixed decoder
+within that common simulation clock with $b-\omega(1)$ advice bits
+for exact recovery infinitely often. The unbounded saving absorbs
+its constant code length. Removing the common clock makes recovery
+trivial by rerunning each generator and invalidates the prefix argument.
+
+\textbf{Why the earlier diagonal route stops.}
+The previous construction used a superpolynomial simulation deadline.
+Its history addresses may be short even when verifying their contents
+is expensive. Here the selector checks only polynomially clocked runs.
+The price is the open assertion H about ordinary generators.
+\newpage
+\section*{4. Oracle test and limits of the conclusion}
+The hypothesis concerns ordinary programs. The following experiment
+tests the natural extension that also allows the generator and decoder
+to access an external oracle. It is separate from access to the table.
+
+\begin{proposition}
+There is one Boolean oracle $A$ and a length-indexed multilinear
+extension $\widetilde A$ for which the lifted H fails, even allowing
+the decoder both $A$ and $\widetilde A$ and giving the generator
+only $A$.
+\end{proposition}
+\begin{proof}
+Enumerate clocked decoders $D_e$ for $e\ge1$, with clocks bounded by
+$N^{c_e}$ at the designated large lengths, increasing $c_e$ as needed.
+Use a query tape on which writing an address is charged. A query
+to the extension of the length-$l$ slice must spell out $l$ field
+coordinates. For example, fix the field of three elements and use
+the unique multilinear extension of each Boolean slice over that field.
+Thus small queries depend only on short slices.
+
+Define the oracle in order of increasing slice length $l$.
+For each pair $(e,N)$ with $N=b^2$, $b=2^r\ge256$, reserve $N$ distinct
+addresses at length $l=N^{c_e+2}$. Use a self-delimiting header for
+$(e,N,i)$ and zero padding. Skip pairs whose headers do not fit.
+For each fixed $e$ all sufficiently large designated lengths fit.
+Unary coding of $e$ makes the set of reservations at any length finite.
+
+When assigning the slice, every external answer available to $D_e$
+on length $N$ is already fixed by strictly shorter slices. The counting
+lemma applies with these answers frozen. Put a table defeating $D_e$
+in its reserved addresses. Distinct reservations have distinct headers.
+Set unreserved bits to zero. For each fixed $e$, a polynomial-time
+$A$-generator prints the reserved table with $N$ queries of length
+$N^{c_e+2}$. It defeats $D_e$ at all sufficiently large scales.
+\end{proof}
+This shows that a proof of H valid under this oracle lift is impossible.
+It does not establish H in the ordinary world. The counting and selection
+steps themselves admit oracle versions. The proposition is a test of
+the missing premise, not a nonalgebrizing separation in the sense of
+Aaronson and Wigderson [2]. Their separation test for this problem
+requires considering $\N^{\widetilde A}\not\subseteq\PP^A$.
+
+\textbf{Open task.} Can an ordinary generator's finite program be used
+to save one advice bit within the common decoding clock? A generator
+may take a higher polynomial time than the decoder. The existence of
+a short program alone does not provide fast local predictions.
+\newpage
+\section*{5. A constructive test of the one-bit hypothesis}
+Partition a table into $b$ consecutive blocks of $b$ bits. Let $v(y)$
+be the $b$-bit vector of their parities. If $v(y)$ has even total parity,
+store its first $b-1$ bits and infer the last by XOR. Each target can
+then be recovered with $b-1$ probes. Exactly half of all tables pass.
+This matches the upper bound for the union of $2^{b-1}$ exact advice
+strings. The branch of the argument relying on counting is tight.
+
+An ordinary generator printing a single one followed by zeros defeats
+this specific decoder's exact mode at every size. Changing the inferred
+parity to odd merely exchanges the two halves. More generally, if a
+fixed exact decoder uses advice only to choose from a polynomial-time
+recognizable list of block parity vectors, and a missing vector can be
+printed in polynomial time, placing its bits at the starts of the blocks
+defeats that exact decoder. This explains why the theorem permits
+general adaptive schemes. Failure of one scheme does not refute H.
+
+\textbf{A further necessary condition.} For any proposed decoder for H,
+the language of prefixes extendible to a table defeating both modes
+must lie outside $\PP$. In fact it suffices for a generator to solve only
+the prefix queries on its own construction path at every sufficiently
+large scale. Thus a constructive refutation of H could be weaker than
+a general algorithm for $\Sigma_2^{\PP}$.
+
+\section*{Sources and scope}
+The model builds on Yao's box problem [1]. The exponential-moment
+proof treats all target executions on the same random table. No priority
+claim is made for the bound. The accompanying script checks finite
+examples independently of the complexity assumption.
+\begin{thebibliography}{9}
+\bibitem{yao} A. Nayebi, S. Aaronson, A. Belovs and L. Trevisan.
+\href{https://www.rintonpress.com/xxqic15/qic-15-1112/0901-0913.pdf}
+{Quantum lower bound for inverting a permutation with advice}.
+Quantum Information and Computation 15 (2015), 901--913.
+\bibitem{aw} S. Aaronson and A. Wigderson.
+\href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization:
+A new barrier in complexity theory}. ACM Transactions on Computation
+Theory 1 (2009).
+\bibitem{repo} Project precedents.
+\href{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-04_2300Z_RANGE_CHECKPOINT_AVOIDANCE.md}{RCA-1/2}
+and \href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_history.tex}{the encoded-history theorem}.
+The present argument replaces history certification with a scored
+decoder on an explicit table.
+\end{thebibliography}
+\end{document}

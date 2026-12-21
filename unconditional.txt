@@ -17064,3 +17064,5 @@ U3466 | C3 | Exact functional verifier versus globally invariant reconstruction 
 
 
 [U3474] Robust counterexample sets for Boolean wrappers (2026-12-21, unconditional, Theorems 2 and 3). For nonconstant cores of positive minimum size over binary AND/OR and unary NOT, at the exact strict minimum budget each fresh OR or AND wrapper bit adds one gate, r tests to the minimum distinct r-error cover (infinity allowed), and one to the fractional cover value. Proof: https://github.com/j15marti/pvsnp/blob/main/latex/Adaptive_2026-12-21/Adaptive.tex
+
+[U3475] Adaptive missing-bit prediction (2026-12-21, unconditional, Lemma 1). For a uniform N-bit table and one fixed advice string, a deterministic decoder reading at most q other bits per target gets a fraction p>1/2 correct with probability at most 2^(-N(1-H_2(p))/(q+1)) for the event of at least that score. The separation hypothesis remains open. Proof: https://github.com/j15marti/pvsnp/blob/main/latex/one_bit_reconstruction_2026-12-21/OneBit.tex
