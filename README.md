@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from adaptive fractional range coverage (ARC) · December 21, 2026
+
+[Seven-page LaTeX proof](latex/adaptive_range_coverage_2026-12-21.tex) · [Preceding relative-output criterion](latex/relative_output_rank_2026-12-21.tex)
+
+**Conditional only. P versus NP remains open.** A fixed fourth-level PH canonical source excludes polynomial-size sound range generators on arbitrarily overlapping output blocks, using exactly charged fractional load and range deficit. Under P = NP, this source lies in E and polynomial-cap certified range maps can be selected at minimum seed-domain size. The open ARC hypothesis asks for superpolynomial fractional deficit from indexed ordinary Boolean range, forbidden-word, or parity certificates, and implies P ≠ NP (hence FP ≠ FNP). RC implies ARC; shared unresolved hardware alone need not compress a range. The proof extends U1580 and U3472–U3473; 1,200 exact finite probability checks and 510 skip-map tests passed. LaTeX compiled locally. No nonrelativizing/nonalgebrizing closure is established; independent mathematical review pending.
+
 ## F26 · Conditional separation via 3DM with complete projections · December 21, 2026
 
 [LaTeX](latex/F26_projection_complete_2026-12-21/F26.tex) · [Five-page paper](latex/F26_projection_complete_2026-12-21/F26.pdf) · [Moment calculation](latex/F26_projection_complete_2026-12-21/F26.cpp) · [Padding check](latex/F26_projection_complete_2026-12-21/F26_check.py) · [Cost ledger](latex/F26_projection_complete_2026-12-21/ledger.csv)
