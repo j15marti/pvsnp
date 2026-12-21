@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\NP}{\mathrm{NP}}
+\title{A fixed, unconditionally rejecting source for a conditional separation from proof-carrying invariants}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} The implication $H_{\rm PC}\Rightarrow\PP\ne\NP$
+is proved below. $H_{\rm PC}$ is open. The contribution relative to the
+previous local-window note is a single specified program, fixed independently
+of complexity assumptions, whose rejection is an unconditional consequence
+of its proof gate. The price is a stronger certificate format: an explicit
+refutation of the local violation miter must accompany the invariant.
+No strict implication between the two coverage hypotheses, unconditional
+separation, or nonrelativizing/nonalgebrizing closure is claimed.
+
+\section{Source and certificate}
+Use the fixed ordinary universal simulator $U$ and the precise cyclic
+radius-one tableau encoding of
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_local_window_invariants.tex}{the local-window manuscript}.
+In particular, on an $n$-bit input $x$ it simulates the self-delimiting
+prefix program on the whole $x$ for $2^n$ simulated steps; malformed input
+or timeout returns zero. Its fixed implementation writes the answer at
+the origin and idles until a common actual horizon $T=2^{cn}$, with
+position addresses modulo $L=8T$. All relevant addresses have $O(n)$ bits.
+This is an ordinary machine, not an oracle machine.
+
+Use its three invariant conditions verbatim. A circuit $C(t,p,z)$ accepts
+permitted $w$-record words. The actual initial windows must be permitted.
+For each $t<T,p$ and $(w+2)$-record word $z$, the three permitted overlapping
+subwords at positions $p-1,p,p+1$ imply that the updated word at $(t+1,p)$
+is permitted. At $(T,0)$ all permitted words have a rejecting first record.
+Induction on authentic time proves that these conditions imply $U(x)=0$.
+The width is encoded in unary, including all bits of the word in the
+circuit input convention.
+
+Fix a deterministic polynomial-time compiler that constructs the ordinary
+Boolean circuit for a violation of any of the three conditions, with one
+challenge address, selector and word as input, from $(x,w,C)$.
+Use its explicit Tseitin gate clauses and assert the violation output.
+Call this CNF $F(x,w,C)$. Invalid challenge encodings have violation output
+zero; malformed certificate descriptions are rejected before compilation.
+The formula size and compiler cost are polynomial in $n+|C|+w$.
+By satisfiability preservation, $F$ is unsatisfiable exactly when the
+three conditions hold.
+
+Fix one elementary complete proof system: explicit resolution with
+weakening and optional tautological-clause axioms, on this CNF. A proof
+is a finite list of clauses with prior premises and pivot or weakening
+indices, ending in the empty clause. The checker is polynomial in the
+entire encoded formula and proof length. Standard resolution soundness
+applies; the additional rules are sound. Define the polynomial-time
+relation
+\[
+ R(x,y)=1
+\]
+if $y=(1^w,C,\pi)$ is well formed, and $\pi$ is an accepted refutation of
+the \emph{reconstructed} $F(x,w,C)$. The formula is not supplied as
+unauthenticated advice. Count the full serialized $y$, including width,
+circuit syntax, routing, clause literals, indices and proof framing.
+Thus
+\[
+ R(x,y)=1\quad\Longrightarrow\quad U(x)=0. \tag{1}
+\]
+This is a semantic soundness implication for all inputs and arbitrary
+candidate strings; it does not assume the candidate producer is correct.
+
+\begin{lemma}[Finite coverage and explicit upper bound]
+On each rejecting input $x$ of length $n$, an accepted $y$ exists with
+$|y|\le 2^{O(n)}$, for the fixed source encoding.
+\end{lemma}
+\begin{proof}
+Use the exact width-one singleton invariant. The finite table of the
+authentic time-position records has $2^{O(n)}$ entries; hardwire it
+as a lookup circuit of encoded length $2^{O(n)}$. The violation miter
+then has only $O(n)$ free challenge bits (including its selector and
+a constant-width word). Its Tseitin CNF has $2^{O(n)}$ encoded bits.
+For every assignment $a$ to the challenge bits, gate-by-gate
+propagation in the acyclic circuit forces the violation output to zero.
+Let $D_a$ be the clause blocking $a$. For each forced gate literal
+$\ell$, derive $D_a\lor\ell$ using the gate clauses and the corresponding
+derived clauses of its at most two predecessors, with weakening.
+At challenge inputs the appropriate clauses are tautological.
+Equivalently use the standard lifting of a unit-propagation refutation
+under input assumptions to a blocking clause. Resolve with the asserted
+output to derive $D_a$. This costs a polynomial in the encoded miter
+size for each $a$. Resolve the complete set of blocking clauses in
+binary assignment order to derive the empty clause. There are $2^{O(n)}$
+assignments; all literal lists and indices fit within the stated
+exponential bound. No efficient construction in $n$ is inferred.
+\end{proof}
+
+\section{One fixed search program}
+Define an ordinary program $G$ as follows. It runs stages $k=1,2,\ldots$.
+At stage $k$, enumerate all program descriptions of length at most $k$
+and all integers $0\le j\le k$. For each, run a fresh copy for at most
+$2^k$ simulated steps on $(x,1^{2^j})$. If it halts with an explicit
+candidate string, run the fixed checker $R(x,y)$. If that checker
+accepts, return one and halt. Otherwise continue. This program never
+returns zero by itself. Enumerate malformed programs harmlessly;
+output uses a standard bit-by-bit tape and thus has length at most the
+subsimulation time. No arbitrary candidate program can bypass the gate.
+The program code contains the fixed simulator and checker implementations;
+it need not know its own prefix. The input is passed unchanged to the
+checker.
+
+In a fixed conventional multitape model there is a fixed $d$ such that
+all stages through $k$ take at most $O((n+2^k+1)^d)$ ordinary simulated
+steps of $G$. Indeed there are fewer than $2^{k+1}(k+1)$ trials in the last
+stage, each charges unary-cap writing, input preparation, ordinary
+universal simulation, candidate output and deterministic proof checking.
+All are polynomial in $n+2^k+1$ with uniform exponents independent of trial
+code. Counters and stage enumeration are also included. Summing stages
+absorbs an additional polynomial factor. The outer fixed $U$ clock counts
+these steps, not only successes or oracle calls.
+
+Let $e_G$ be the self-delimiting prefix of precisely this $G$ and
+$x_n=e_G0^{n-|e_G|}$ for $n\ge\max(2,|e_G|)$. This defines one program and
+one padded input per length without knowing a SAT solver or its exponent.
+Let
+\[
+ \mu(n)=\min\{|y|:R(x_n,y)=1\}.
+\]
+
+\begin{theorem}[Unconditional rejection and acquisition obstruction]
+For every such $n$, $U(x_n)=0$, and $\mu(n)$ is finite.
+There is a fixed $\eta>0$ such that no fixed deterministic program
+can produce accepted $R(x_n,y)$ certificates in at most $2^{\eta n}$
+steps on infinitely many $n$. Also $\mu(n)=\Omega(n)$ unconditionally.
+\end{theorem}
+\begin{proof}
+If $U(x_n)=1$, its simulated execution of $G$ must have completed an
+accepted gate check $R(x_n,y)=1$. Equation (1) then implies $U(x_n)=0$,
+a contradiction. Hence the clock only ever returns zero, and the
+finite-coverage lemma supplies certificates.
+
+A fixed producer on input $x_n$ can be run by a trial program ignoring
+the unary cap ($j=0$). If a correct candidate is returned in time
+$t$, the first stage with $k$ at least its fixed description length
+and $\lceil\log_2(t+1)\rceil$ suffices. The total charged time until
+this candidate is verified is polynomial in $n+t+1$, with exponent
+$d$ after a fixed-model adaptation if necessary. Choose $\eta>0$
+sufficiently small before the lengths grow. On any sufficiently large
+length where the producer succeeds within $2^{\eta n}$, $G$ would halt
+with one in fewer than $2^n$ simulated steps, impossible.
+For the length bound, the fixed trial program enumerating every
+candidate of length at most its unary cap $s$ and checking it takes
+$2^{O(s)}(n+s+1)^{O(1)}$ steps. For a certificate of length $m$, choose
+the next power of two $m\le s\le2\max(1,m)$. The stage bound gives
+$2^{O(s)}(n+s+1)^{O(1)}$ total work. If $m\le\kappa n$ for a sufficiently
+small fixed $\kappa>0$ and large $n$, this fits $2^n$, a contradiction.
+\end{proof}
+
+\section{Conditional separation on this single source}
+\begin{theorem}
+If $\PP=\NP$, some $\delta>0$ satisfies
+\[
+ \mu(n)>2^{\delta n}
+ \qquad\text{for every sufficiently large }n.
+\]
+In particular the following one-source hypothesis implies $\PP\ne\NP$:
+\[
+ \tag{$H_{\rm PC}$}
+ \liminf_{n\to\infty}\frac{\log_2(2+\mu(n))}{n}=0.
+\]
+\end{theorem}
+\begin{proof}
+The bounded relation $\{(x,1^s):\exists y,\ |y|\le s,\ R(x,y)=1\}$
+is in NP. Under $\PP=\NP$, prefix search for a length-bounded witness,
+including length and delimiter bits, yields a fixed deterministic witness
+producer $A$ running in $(n+s+1)^{O(1)}$ time. We need this guarantee
+only when such a witness exists. It is a fixed program, independent of
+$n,s$. The universal stages of $G$ include it; no correct-solver code
+was needed to define $e_G$. For $m=\mu(n)$ choose $s=2^j$ with
+$m\le s\le2\max(1,m)$. Some stage $k=O(\log(n+s+1))+O_A(1)$ simulates
+$A$ long enough to get the witness and verifies it. The complete
+charged universal search time is bounded by $O((n+s+1)^b)$ for a fixed
+$b$, possibly much larger than the original search exponent.
+If $m\le2^{\delta n}$ for sufficiently small fixed $\delta>0$ with
+$b\delta<1$, this is below $2^n$ for all sufficiently large $n$.
+Then $U(x_n)=1$, contradicting unconditional rejection. The lower
+bound and the claimed implication follow.
+\end{proof}
+
+\section{What remains to be proved}
+The source has a very short \emph{mathematical argument} for rejection:
+any accepting gate would certify its own rejection. With a conventional
+primitive-recursive encoding of $U$, the finite tableau, the checker and
+the stages, this argument can be formalized in PA: resolution soundness
+uses induction on proof lines, local invariant soundness uses induction
+on the authentic time, and acceptance implies successful verification
+by the program's transition semantics. This assertion of formalizability
+is not a supplied or machine-checked PA derivation and is not used in
+the two theorems. It is a potential starting point for a compiler from
+a uniform arithmetic rejection proof into a local certificate and a
+resolution proof. Such a compiler must produce small \emph{descriptions},
+not merely recognize that rejection is true. The acquisition theorem
+also forbids a generally subexponential-time constructive compiler on
+this precise source. A size-only theorem with slow construction remains
+a possible independent hypothesis.
+
+The earlier $H_{\rm LW}$ spoke only of circuit size but quantified over
+all eventually rejecting prefixes. Here $H_{\rm PC}$ speaks of one known
+prefix but includes refutation size. Neither is claimed strictly weaker
+than the other. One must not infer polynomial resolution proof bounds
+from $\PP=\NP$: the Cook--Reckhow result is about existence of
+\emph{some} polynomially bounded propositional proof system, not the
+particular resolution verifier embedded in $G$. Replacing that verifier
+changes the source. The finite upper bound above and the conditional
+exponential lower bound leave an exponential-size gap, not a proof of
+$H_{\rm PC}$.
+
+The backwards exclusion obligations remain exactly those in the previous
+local-window note. Recursive reuse, nonlinear provenance, and address
+cancellation would have to produce an invariant \emph{and} a derivation
+of its local obligations whose joint serialized size is subexponential
+infinitely often. Expanded proof trees, independent exceptional facts and
+unshared evaluations are not free. A more powerful proof system such as
+extended resolution may be substituted from the outset, but this defines
+a different fixed source and a different open hypothesis.
+
+\section{Barrier and provenance audit}
+Witness search and the diagonal against a sound verifier are not, by
+themselves, a nonrelativizing argument. In a compatible oracle model
+with an oracle-authenticated verifier and an oracle-aware search
+interpreter the same logical reasoning can be repeated. Holding the
+ordinary verifier and simulator fixed does not let an oracle-based
+solver run in the source without paying for its oracle answers.
+An analogous distinction applies to low-degree extensions. Neither the
+explicit gate syntax nor the use of resolution proves that an eventual
+coverage argument is nonalgebrizing. A structural coverage theorem,
+with an explicit oracle and algebraic-oracle audit, is still missing.
+
+The prior project results U3067, U3081 and U3134 establish scoped
+fixed-source/adaptation and proof-checking/acquisition obstructions:
+\href{https://github.com/j15marti/pvsnp/blob/main/research/three_spine_agents/A2_cas_quantified_consistency/2026-12-16_050432Z_self_referential_fixed_source_exponent_frontier.md}{U3067},
+\href{https://github.com/j15marti/pvsnp/blob/main/research/three_spine_agents/A2_cas_quantified_consistency/2026-12-16_060305Z_self_referential_formal_reflection_cost.md}{U3081},
+\href{https://github.com/j15marti/pvsnp/blob/main/research/three_spine_agents/B5_circuit_proof_audit/2026-12-16_094601Z_self_referential_certificate_stream_rate.md}{U3134}.
+We keep their matched native clock hypotheses distinct; the present
+proof uses deterministic universal search, an explicit local-window
+miter, an ordinary exponential clock and NP bounded admission.
+The \href{https://github.com/j15marti/pnp/blob/main/research/coordination/2026-11-03_0704_LSPV1_BUDGETED_PROOF_SEARCH364_FIVE_ROLE_HANDOFF.md}{pnp budgeted proof search handoff}
+already separates witness extraction from proof coverage.
+
+Related standard results and practical formats:
+\href{https://www.cs.bu.edu/fac/Lnd/research/hard.htm}{Levin universal search};
+\href{https://www.cs.utoronto.ca/~sacook/homepage/cook_reckhow.pdf}{Cook and Reckhow (1979)};
+\href{https://github.com/Froleyks/certifaiger}{Certifaiger witness circuits};
+\href{https://github.com/marijnheule/drat-trim}{DRAT-trim proof checking};
+\href{https://eccc.weizmann.ac.il/report/2008/005/}{Aaronson and Wigderson, Algebrization}.
+The repositories were inspected through public documentation; none was
+run as a proof of the asymptotic coverage hypothesis. No priority claim
+is made for universal search or diagonalization.
+
+\end{document}
