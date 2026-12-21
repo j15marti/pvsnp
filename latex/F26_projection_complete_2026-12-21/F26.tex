@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Pclass}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\title{F26. Gate deletion on three-dimensional matching\\with complete pair projections}
+\author{Conditional separation criterion and finite checks}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The separation $\Pclass\ne\NP$ remains open. We prove it conditional on a local rewriting hypothesis H below. At side $2+3j$, the test uses at most $\lfloor\sqrt j\rfloor$ restrictions of one shared circuit. H asks that on sufficiently many scales the union of original gates deleted by those separate experiments can cover half the circuit. The proof pays for overlap and transfers only the saving guaranteed in a single experiment. We also prove a necessary simultaneous survival property under polynomial size. A separate finite calculation identifies the entire kernel of a cubic moment test. Neither the calculation nor the restriction construction establishes H.
+\end{abstract}
+\section{A promise that removes all three projection tests}
+An input is a dense $n\times n\times n$ Boolean tensor. A perfect matching consists of $n$ present triples using every vertex exactly once. Write $D_n$ for its existence bit. Let $\mathcal P_n$ require that every cross-part pair extends to at least one present triple. All three bipartite projections are then complete, even on negative inputs. Only correctness on $\mathcal P_n$ is required. Complementing the output handles UNSAT at the same cost.
+
+\begin{lemma}[Padding]
+For any $m,t\ge1$ there is a coordinate restriction from side $m+3t$ to side $m$ mapping every tensor into $\mathcal P_{m+3t}$ and preserving its answer.
+\end{lemma}
+\begin{proof}
+Give old vertices weight zero. In each part add $t$ vertices of weight $2$ and $2t$ of weight $-1$. Keep the old tensor. For every other triple set its bit to one exactly when its weight sum is nonnegative. Any pair extends using a new weight-two vertex. Every perfect matching has total weight zero, so can use only zero-weight triples. These are old triples and permutations of $(2,-1,-1)$. For each part match its $t$ positive vertices to $t$ negative vertices in each other part, partitioning each negative set between the other two parts. This completes any old matching and proves the converse by restriction.
+\end{proof}
+Consequently the promised problem retains NP hardness by $t=1$ and ordinary 3DM completeness \cite{karp}. The promise is polynomially checkable. Even $t$-fold pair coverage holds. In the recurrence we use only $t=1$, with arbitrary independent relabellings of the parts. A single padding takes $O((m+3t)^3)$ bit placements.
+
+\begin{proposition}[Two unconditional floors]
+At side two the promised minimum is three binary ANDs with free affine operations over $\F$. For $n\ge4$ it is at least $\prod_{i=1}^3(n-a_i)-1$ for positive integers $a_i$ summing to $n-1$.
+\end{proposition}
+\begin{proof}
+At side two group the eight cells into four complementary pairs. A negative input contains at most one cell per pair, and the promise requires at least four cells. Thus it has exactly one per pair. Conversely this condition excludes a matching. Complement the product of the four within-pair XORs. For the lower bound start from the four even-parity triples and freely add the four other cells. The answer is OR of those four bits.
+
+For the second assertion mark $a_i$ vertices in part $i$ and include precisely the triples meeting the marks. This is promised and negative. Any one unmarked triple completes a matching, since after taking it one can assign one marked vertex to each remaining edge, filling each part's vacant places bijectively with its remaining unmarked vertices. Freeing all unmarked triples gives an OR on the claimed product of bits. In either case OR on $r$ bits has Boolean degree $r$. A circuit with $s$ ANDs has degree at most $s+1$ by substituting formal AND slots in reverse order into the affine output, reducing squares after every substitution. Each substitution raises degree by at most one.
+\end{proof}
+
+\section{A local test with witnesses}
+Set $n_j=2+3j$. An ordinary circuit is a topological list of $s$ products of two affine forms in raw bits and earlier slots, with affine readout. Fan-out is unrestricted. The minima $S_j$ are for the promised function at $n_j$. In particular $S_0=3$ and $S_j\ge S_{j-1}$ by padding. Arbitrary Boolean circuits over a fixed complete bounded fan-in basis translate with constant factor in AND count. Dense affine descriptions require $O((n_j^3+s)(s+1))$ bits.
+
+For a current slot $i$, let $v(x)$ list one, all raw inputs and all earlier surviving values. Write $g(x)$ for that slot's value. On each promised input recompute the entire downstream circuit twice with that slot forced to zero and one. Let $L$ be the inputs on which the two outputs differ. A legal deletion substitutes $a\cdot v$ everywhere for this slot if
+\[
+                 a\cdot v(x)=g(x)\qquad(x\in L).
+\]
+Keep original slot IDs. This rule uses actual downstream observability as in U1659 \cite{u} and logic resynthesis \cite{odc}. The system is rebuilt after each edit. A circuit is locally irreducible if it admits no such deletion.
+
+\begin{lemma}[Exact test]
+A deletion is correct precisely when the displayed equations hold for the proposed affine replacement. If none works, there are at most $\dim(v)+1$ observable inputs whose vectors $v$ XOR to zero and whose $g$ bits XOR to one. Here $\dim(v)$ denotes the list length.
+\end{lemma}
+\begin{proof}
+Earlier values are unchanged. On $L$ changing the slot flips the output, and elsewhere it has no effect. Inconsistency is equivalent to $(0,1)$ belonging to the row span of $(v,g)$ over $L$. Take a basis from those rows and express the target in it.
+\end{proof}
+The observability test uses both answers. Demanding preservation on negative inputs alone would permit the constant rejecting circuit. One may restrict a circuit first and then delete until irreducible, with witnesses for every survivor in the final circuit. A witness for one slot need not persist through a later edit.
+
+\section{The conditional separation}
+An experiment at $j\ge1$ chooses a relabelled one-step padding from $n_{j-1}$ to $n_j$, substitutes it in the parent, and performs any sequence of legal deletions on $\mathcal P_{n_{j-1}}$. The record is the set of original IDs deleted. Different experiments start afresh. Put $K_j=\lfloor\sqrt j\rfloor$.
+
+\paragraph{Finite test at $j$.}
+For every locally irreducible correct parent with $s\le B_j=n_j(n_j!)^2$ slots, some list of at most $K_j$ experiments has union of records of size at least $s/2$. Repeated paddings with different legal edits are allowed. This test mentions neither minimum size nor an asymptotic lower bound. The cap includes an explicit enumeration circuit, since there are $(n_j!)^2$ matching monomials and binary OR costs one AND. There is always a locally irreducible candidate by deletion. Exhaustive enumeration decides each finite test, with no efficiency assertion.
+
+\paragraph{Hypothesis H (open).}
+Let $G$ consist of the indices passing this test. Assume
+\[
+ \limsup_{J\to\infty}\frac{1}{\log(J+1)}
+       \sum_{1\le j\le J,\ j\in G}\frac1{K_j}=\infty .
+\]
+Positive upper density suffices. Even a count growing faster than $\sqrt J\log(J+1)$ on a subsequence suffices. The choice of square root is a tradeoff parameter.
+
+\begin{theorem}
+H implies that ordinary 3DM has no polynomial-size Boolean circuit family, hence $\NP\not\subseteq\mathsf{P/poly}$ and $\Pclass\ne\NP$.
+\end{theorem}
+\begin{proof}
+Take a minimum promised parent. It is locally irreducible and below the cap. In every experiment with record $R$ the remaining circuit is correct on the smaller promise. Therefore
+\[
+ |R|\le S_j-S_{j-1},\qquad
+ \left|\bigcup_{b=1}^{k}R_b\right|\le k(S_j-S_{j-1}).
+\]
+At a passing index this gives $S_{j-1}\le (1-1/(2K_j))S_j$. At all other indices use monotonicity. Summing negative logarithms gives
+\[
+ \log(S_J/3)\ \ge\ \tfrac12\sum_{j\le J,\ j\in G}1/K_j .
+\]
+Since the input length is $(2+3J)^3$, H contradicts every polynomial bound along a subsequence. Any ordinary solver works on the promise. The language belongs to NP, and deterministic polynomial time admits polynomial-size circuits.
+\end{proof}
+\begin{proposition}[Simultaneous survival]
+If $S_J\le A(J+1)^d$ for all $J$, then apart from at most
+$2\sqrt J\log(A(J+1)^d/3)$ indices up to $J$, every minimum parent retains more than half of its original IDs in common across every list of at most $K_j$ experiments. For terminal experiments each common ID has an odd witness in each resulting circuit.
+\end{proposition}
+\begin{proof}
+At any exception the same union bound forces a logarithmic increment of at least $1/(2\sqrt J)$. Sum and use the exact test. The survivor set can depend on the list, and the functions at a common ID can differ.
+\end{proof}
+Under $\Pclass=\NP$ these counterexamples to the finite test at the nonexceptional indices can even be generated uniformly. A polynomial upper bound exists by circuit simulation. With a unary budget in this range, existence of a circuit with a specified encoding prefix and correct promised output has a fixed polynomial-hierarchy definition. Guess the circuit, universally check inputs and use the assumed polynomial decider. Under the collapse, binary search followed by prefix search constructs a minimum circuit in polynomial time. Given a list of paddings, a deterministic sweep can find independent observable rows by asking whether an observable input exists outside the current augmented row span, then recovering it bit by bit. Each such query is in NP. This produces witnesses for that sweep, without enumerating all lists or certifying minimality by those witnesses.
+
+\paragraph{Costs and a negative control.}
+With $r=n_j^3+s+2$, an evaluation including overrides takes $O(r^2)$ elementary Boolean operations in a dense array representation. A full scan per slot costs $O(2^{n_j^3}r^2)$ with incremental elimination. At most $(s+1)^2$ slot tests suffice per deterministic sweep with restart. These are proof-search costs. Searching all possible sweeps adds branching over slots and affine vectors. Under the collapse the row search needs $O(r^2)$ decision calls per slot, each of polynomial length with its own polynomial runtime. None of this work is counted as a lower bound on solver time.
+
+For ordinary bipartite perfect matching use unrestricted matrices at sides $2+3j$ and pad by three isolated matching edges. The same proof of simultaneous survival applies, starting with positive minimum since the side-two function contains AND. Polynomial augmenting-path algorithms therefore rule out the analogous H. With complete pair projections in the original three-dimensional problem every individual projection answer is constant. The marked construction shows why all three affirmative answers together are insufficient.
+
+\section{A finite limit on cubic bypasses}
+This calculation concerns the full side-three cube, outside the promise recurrence. Let $f=D_3$, $x_I=\prod_{i\in I}x_i$, and $M(I)=\bigoplus_x f(x)x_I$. Use columns $|J|\le3$ and rows $|I|\le k$ with entries $M(I\cup J)$.
+\begin{proposition}[Computer-assisted]
+At $k=4$ the kernel consists exactly of the span of the 36 matching monomials. For a cubic or lower degree multiplier $q$ outside that span, $\deg(qf)\ge23$. Order four is necessary for this conclusion about the kernel.
+\end{proposition}
+\begin{proof}
+Every matching monomial $p$ satisfies $pf=p$, and its moments through order four vanish since $3+4<27$. They are distinct basis elements. The accompanying \texttt{F26.cpp} generates all matchings, closes their masks upward by OR, performs the superset XOR transform, and reduces the resulting rows over $\F$. The ranks for $k=0,1,2,3,4$ are respectively
+\[
+                  1,\quad 28,\quad379,\quad3042,\quad3268.
+\]
+There are $3304$ columns. The upper bound $3304-36$ permits stopping as soon as it is attained. A nonzero row pairing gives $\bigoplus_x x_I q(x) f(x)=1$, the full monomial coefficient, proving the degree assertion.
+\end{proof}
+In general a Boolean polynomial vanishing on all negative inputs of a monotone function is spanned by monomials whose supports are positive. Indeed each negative support has only negative subsets, so Boolean inversion gives a zero coefficient there. The converse follows from monotonicity. For 3DM through degree $n$ these are exactly matching monomials. The finite result shows that just four moment orders beyond order zero detect this entire obstruction at side three.
+
+For a decomposition $f=h+qg$ with $\deg q\le3$, multiply by $1+q$. Unless $1+q$ belongs to the matching span, $\deg h\ge20$, requiring at least 19 ANDs in its cone. This exception is exact for the moment test. The two cones may share gates. There is no proof that an arbitrary circuit exposes enough low-degree controls, or that its cones can be added. The side-two script also checks every embedding of the 256 tensors for the fixed padding and the 35 promised cases, including both negatives.
+
+\paragraph{Barrier audit and remaining gap.}
+The missing statement is a lower bound on the frequency of successful local rewrites. Even a globally much cheaper child need not be reached by these moves. Thus the theorem is a sufficient criterion with an unproved structural premise. It does not demonstrate that the premise is true or that a proof evades both barriers \cite{aw}. For example, allow an oracle deciding 3DM, count a query as one slot, and permit affine replacement of its answer. A single query solves each parent. Its restricted answer cannot be replaced by an affine function on the child promise by the OR restrictions above. The same obstruction holds with access to an extension agreeing on Boolean queries. This diagnoses the failure of a direct oracle generalization. It does not establish a nonalgebrizing proof of H.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 F26\_check.py} and compile \texttt{F26.cpp} with GNU C++17 and optimization, assertions enabled. The latter uses a $2^{27}$-byte table and about 1.4 MB of pivot rows. See \texttt{ledger.csv} for provenance. The rank calculation is reproducible computational evidence with explicit code, without formal verification.
+\begin{thebibliography}{9}
+\bibitem{karp} R. Karp. \href{https://www.cs.umd.edu/~gasarch/BLOGPAPERS/Karp.pdf}{Reducibility Among Combinatorial Problems}. 1972.
+\bibitem{u} Project index U1659. \href{https://github.com/j15marti/pvsnp/blob/main/research/three_spine_agents/B5_circuit_proof_audit/2026-12-12_053412Z_reverse_hybrid_observability_substitution.md}{Reverse-hybrid observability substitution}, section 2. The single-edit argument is proved here.
+\bibitem{odc} \href{https://people.eecs.berkeley.edu/~alanmi/publications/2011/trets11_mfs.pdf}{Scalable Don't-Care-Based Logic Optimization and Resynthesis}. See also the \href{https://github.com/lsils/mockturtle/blob/master/include/mockturtle/algorithms/dont_cares.hpp}{mockturtle observability routines}.
+\bibitem{aw} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}.
+\end{thebibliography}
+\end{document}

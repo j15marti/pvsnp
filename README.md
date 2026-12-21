@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## F26 · Conditional separation via 3DM with complete projections · December 21, 2026
+
+[LaTeX](latex/F26_projection_complete_2026-12-21/F26.tex) · [Five-page paper](latex/F26_projection_complete_2026-12-21/F26.pdf) · [Moment calculation](latex/F26_projection_complete_2026-12-21/F26.cpp) · [Padding check](latex/F26_projection_complete_2026-12-21/F26_check.py) · [Cost ledger](latex/F26_projection_complete_2026-12-21/ledger.csv)
+
+**P versus NP remains open.** All three bipartite projections can be complete while the exact matching answer remains NP-hard to decide. Theorem 4 proves NP is outside P/poly if the local gate-deletion test succeeds sufficiently often (Hypothesis H, open). Proposition 5 bounds the exceptional scales under polynomial size. The side-three cubic moment calculation is separate. Neither barrier is resolved.
+
 ## Adaptive Horn refutations on a single fixed family · December 21, 2026
 
 [Six-page paper (PDF)](latex/adaptive_horn_2026-12-21/Adaptive_Horn.pdf) · [LaTeX source](latex/adaptive_horn_2026-12-21/Adaptive_Horn.tex) · [Finite checks](latex/adaptive_horn_2026-12-21/check.py)

@@ -1,0 +1,12 @@
+id,operation,provenance,charge,status
+01,pair-complete padding,F26 Lemma 1,O(n^3) placements,proved
+02,OR restrictions,F26 Proposition 2,degree minus one ANDs,proved
+03,adaptive affine substitution,U1659 and F26 Lemma 3,two downstream evaluations per tested input,proved
+04,terminal sweep,F26 Section 3,at most (s+1)^2 slot tests per deterministic sweep,proved
+05,union accounting,F19 and F23 restriction motivation plus F26 Theorem 4,credit union divided by list size,proved
+06,frequency H,F26 Section 3,no lower bound established,open
+07,simultaneous survival,F26 Proposition 5,logarithmic budget over scales,proved
+08,truth table and moments,F25_moments.cpp extended in F26.cpp,128 MiB plus pivot storage,computed
+09,side two,F26_check.py,256 tensors and up to 14400 permutation pairs each,computed
+10,oracle bypass,F26 barrier audit,one oracle slot,diagnostic
+11,selector background,j15marti/pnp research/hcl201/matching/2026-11-25_0205_M26.md,no transfer assumed,context
