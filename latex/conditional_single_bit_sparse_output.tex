@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\NP}{\mathrm{NP}}
+\title{Conditional separation from one authenticated bit of a fixed sparse output}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} We prove that a subexponential native local
+certificate for even one true zero bit of a fixed one-hot-or-zero output,
+infinitely often, implies $\PP\ne\NP$. The size hypothesis is open.
+This removes the sibling-to-individual transfer by defining a new
+ordinary multi-output source from the outset. A parameterized Hamming-ball
+version connects the remaining obstruction to Reed--Muller information
+sets and small indicator circuits. No unconditional separation or
+nonrelativizing/nonalgebrizing closure is claimed.
+
+\section{One multi-output source and its local grammar}
+Fix $m=m(n)=\max(2,\lfloor n/8\rfloor)$ and a fixed polynomial-time
+computable integer schedule $1\le d=d(n)<m$. The primary case is $d=1$.
+Define the allowed tag set
+\[
+ H_{m,d}=\{a\in\{0,1\}^m:|a|_1\le d\}.
+\]
+For the general theorem the simulator is parameterized by the fixed
+schedule; once fixed it is an ordinary universal machine $V$.
+In the encoding of the
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_local_window_invariants.tex}{previous local-window proof},
+replace the last single output bit by an $m$-bit output.
+On $n$-bit input $x$ simulate the self-delimiting prefix program on the
+whole $x$ for at most $2^n$ simulated steps. Return its explicitly
+written $m$-bit tag if it halts in time with a legal tag in $H_{m,d}$,
+and $0^m$ otherwise. Checking the tag length and weight is charged.
+The fixed single-tape implementation writes the $m$ bits at positions
+$0,\ldots,m-1$, then idles. A fixed actual horizon $T=2^{cn}$ with a
+sufficiently large constant $c$ covers simulation, output and setup.
+Represent a cyclic tape of $L=8T$ cells, as in the preceding manuscript,
+so one actual transition on cell records is a fixed radius-one ordinary
+Boolean rule and all relevant addresses need $O(n)$ bits.
+This is a new source encoding, not an assumed transfer of invariants
+from the earlier one-bit simulator.
+
+A plain certificate contains unary width $1\le w\le L$, an ordinary
+bounded fan-in Boolean circuit $C(t,p,z)$ on a $w$-record word,
+a query descriptor $P$, and two explicit witness tags $a_0,a_1\in
+H_{m,d}$ with $P(a_0)=0,P(a_1)=1$. All bits, including width, circuit
+wires, query encoding and the two tags, are charged. There are two
+query modes:
+\begin{enumerate}
+\item[] A bit query $P(a)=a_i$ or $a_i+1$ for $0\le i<m$,
+with final window starting at $p=i$ and allowed width $w\ge1$.
+\item[] An explicitly encoded Boolean predicate $P$ on the $m$ tag
+bits, with final window starting at $p=0$ and $w\ge m$.
+\end{enumerate}
+The first mode does not force a width-$m$ circuit. The second
+admits any ordinary Boolean predicate that has both values on
+the allowed tag set, without assuming low algebraic degree.
+Its two witness tags authenticate that condition in polynomial time;
+enumeration of the tag set is unnecessary.
+
+The three consistency conditions are precisely: include every
+authentic initial word; whenever the three adjacent length-$w$
+subwords of a length-$(w+2)$ word are permitted, allow the updated word
+under the native rule; for every allowed final word at the indicated
+output address, $P$ of its readout bits is zero. Readout of an authentic
+final record gives its tape bit, with a fixed convention on malformed
+records. All malformed certificate descriptions, including invalid
+witness tags, are rejected deterministically.
+
+Write $\operatorname{Valid}(x,y)$ for these conditions. The induction
+on authentic time from the preceding manuscript works verbatim,
+with the modified final condition, yielding
+\[
+ \operatorname{Valid}(x,y)\ \Longrightarrow\ P_y(V(x))=0. \tag{1}
+\]
+Existence of a violation is an NP challenge on one time, position and
+word; evaluating a challenge takes a fixed polynomial in $n+|y|+1$.
+Consequently the bounded language
+\[
+ B=\{(x,1^s): \exists y,\ |y|\le s,\ \operatorname{Valid}(x,y)\}
+\]
+is in $\Sigma_2^{\PP}$. Its prefix-restricted search variants have the
+same bound. For every true admissible predicate, a certificate exists
+of total size $2^{O(n)}+{\rm poly}(|P|)$ by hardwiring the actual
+time-position table, comparing to the exact word at the address, and
+using the appropriate width (one for a bit, $m$ for a full query).
+No efficient history reconstruction is assumed.
+
+\section{A fixed program searching for any contradicted observable}
+Use the finite candidate and verified-counterexample searches from
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_plain_invariant_rejection_census.tex}{U3491's rejection census},
+now applied to the modified predicate above. At parameter $k$, enumerate
+all ordinary program descriptions of length at most $k$, simulate
+each for at most $q=2^k$ steps on its explicit input, and inspect only
+explicit returned strings. To test a well-formed candidate of length
+at most $s$, run the same enumeration on the candidate to find a
+genuine consistency violation, accepting only directly verified
+counterexamples. Provisionally admit a candidate if none is found.
+This is not unconditional semantic authentication.
+
+Define one fixed ordinary program $G_d$:
+\begin{enumerate}
+\item[] Put $k=\lfloor\beta n\rfloor$ for a fixed small positive rational
+$\beta$ chosen below. In increasing $j=0,\ldots,k$, run candidate search
+on $(x,1^{2^j})$ and apply the above counterexample test to each
+well-formed output within the cap.
+\item[] At the first provisional admission, return the embedded tag
+$a_1$ (which has $P_y(a_1)=1$ and legal weight).
+If no candidate is admitted, return $0^m$.
+\end{enumerate}
+Both the source $V$ and its challenge predicate were fixed before
+the program $G_d$. The whole input is passed unchanged to the
+candidate and counterexample trials. The program does not need to
+know its own prefix or the exponent of any hypothetical solver.
+
+There are at most $k+1$ caps, fewer than $2^{k+1}$ outer trials per
+cap and fewer than $2^{k+1}$ counterexample trials per candidate.
+With the fixed uniform polynomial-overhead interpreter, their total
+cost, including all explicit input and cap writing, outputs,
+query and witness checks, malformed cases and failed trials, is
+$O((n+2^k+1)^r)$ for a fixed exponent $r$ independent of $\beta$.
+Pick $\beta>0$ with $r\beta<1$ (with strict slack).
+Every execution takes fewer than $2^n$ simulated steps for sufficiently
+large $n$, irrespective of provisional admission accuracy. Let
+\[
+ x_n=e_{G_d}0^{n-|e_{G_d}|},\qquad a_n^*=V(x_n).
+\]
+There is one fixed padded input at each length.
+Unconditionally $a_n^*\in H_{m,d}$. In the primary one-hot-or-zero
+case, there are $m+1$ possible tags, and at least $m-1$ output bits
+are zero at every large length. The finite range itself is not an
+assertion about which output is genuine.
+
+\begin{theorem}[Conditional authentication floor]
+Assume $\PP=\NP$. For the fixed source and schedule above, some
+$\delta>0$ satisfies: for every sufficiently large $n$, \emph{every}
+valid certificate $y$ of any admissible true zero query on $a_n^*$ has
+$|y|>2^{\delta n}$. In particular this holds for each true zero output
+bit with a width-one or larger local certificate.
+\end{theorem}
+\begin{proof}
+Under the collapse, the NP counterexample relation admits polynomial-time
+verified witness search. The $\Sigma_2^{\PP}$ bounded certificate
+admission and prefix variants collapse to $\PP$, providing a second
+fixed polynomial-time candidate producer whenever one exists.
+The two finite searches simulate these fixed code descriptions.
+With their (unknown) fixed exponents bounded by $b$, choose
+$0<\alpha<\beta$ with $b\alpha<\beta$.
+Uniformly for every sufficiently large $n$, on every candidate of
+length at most $2^{\lfloor\alpha n\rfloor}$, the inner search finds
+a genuine counterexample if the well-formed candidate is invalid,
+and the outer search finds a valid candidate within each such cap
+if one exists. This is exactly the safe-cap lemma of U3491, with
+the new finite polynomial challenge relation.
+
+Suppose any stage at or below $j=\lfloor\alpha n\rfloor$ makes an
+admission, and take the first actual admission. Because cap order
+is increasing, it is a safe admission, so (1) proves
+$P_y(V(x_n))=0$. But $G_d$ at that admission outputs its checked witness
+$a_1$ with $P_y(a_1)=1$. The clock fits and the tag is legal, so
+$V(x_n)=a_1$, a contradiction. Every safe stage is thus completed with
+no admission. Completeness implies no valid certificate of length
+at most $2^{\lfloor\alpha n\rfloor}$ exists. A later unsafe admission
+cannot reverse that conclusion. Choose any fixed $0<\delta<\alpha$
+and increase the length threshold.
+\end{proof}
+
+For $d=1$ let $\mu_0(n)$ be the minimum size over valid bit-query
+certificates proving an actual zero coordinate of $V(x_n)$.
+It is finite at every sufficiently large length because $m\ge2$
+and an exact history certificate exists. Thus the single-source,
+single-zero-bit hypothesis
+\[
+ \tag{$H_{\rm SB}$}
+ \liminf_{n\to\infty}\frac{\log_2(2+\mu_0(n))}{n}=0
+\]
+implies $\PP\ne\NP$. No explicit propositional refutation, proof of
+the full tag, or transfer to a separate sibling input is assumed.
+A more permissive sufficient hypothesis takes the minimum over all
+nonconstant-on-$H_{m,d}$ query certificates, including nonlinear ones.
+No strict logical implication between previous source-specific
+coverage hypotheses and this one is claimed.
+
+\section{Exact Reed--Muller boundary on the sparse tag set}
+The following is elementary finite algebra and independent of collapse.
+Use $\mathbb F_2$ and square-free monomials (Boolean multilinear
+polynomials). Let $D=\sum_{j=0}^d\binom mj$.
+Evaluation of degree-at-most-$d$ polynomials on $H_{m,d}$ is an
+invertible $D$-by-$D$ linear map. Indeed index rows and columns by
+subsets $T,S\subseteq[m]$ of size at most $d$, ordered by size then a
+common total order. The entry is $[S\subseteq T]$; the matrix is unit
+lower triangular. Consequently:
+\begin{enumerate}
+\item[] No nonzero degree-at-most-$d$ polynomial vanishes on the
+entire sparse tag set. A nonconstant polynomial of such degree has
+both values there (apply the result to it and its complement).
+\item[] Every set hitting both values of all such nonconstant
+polynomials has at least $D$ points: fewer nonempty evaluation rows
+have a nonzero kernel, which cannot consist of the constant-one
+polynomial. The empty set fails trivially.
+\item[] The least degree of a nonzero polynomial vanishing on
+$H_{m,d}$ is exactly $d+1$, witnessed by a monomial on $d+1$ coordinates.
+For $d=1$ the set $\{0,e_1,\ldots,e_m\}$ already has full affine span.
+Thus weight at most one certifies quadratic conservation but does
+not determine a nontrivial affine statement.
+\end{enumerate}
+
+There is also an explicit economical isolator for each supported tag
+$S$ of weight $r_0\le d$:
+\[
+ L_S(a)=
+ \left(\prod_{i\in S}a_i\right)
+ \left(\sum_{j=0}^{d-r_0} e_j(a_{[m]\setminus S})\right),
+\]
+where $e_j$ denotes the elementary symmetric polynomial of degree $j$
+and $e_0=1$. At $a=1_T\in H_{m,d}$ this is zero if $S\not\subseteq T$.
+Otherwise the sum counts all subsets of $T\setminus S$ modulo two,
+so it is one exactly if $S=T$. Hence $L_S$ is the indicator of $S$
+\emph{on the permitted set}, has total degree at most $d$, and has an
+ordinary XOR/AND circuit of $O(m(d+1))$ gates: compute the elementary
+symmetric coefficients by the descending recurrence
+$e_j\gets e_j+x e_{j-1}$, then multiply and sum. Encoded size is
+$O(m(d+1)\log(m(d+1)+2))$. Complementation and XOR of such indicators
+represent any subset of $H_{m,d}$, at the corresponding paid size.
+For $d=\lfloor\sqrt m\rfloor$ (with harmless small-length
+adjustments), $D=2^{O(\sqrt m\log(m+2))}$; consequently even an
+arbitrary predicate on this sparse support has a subexponential
+semantic representation by these indicators. For $d=1$ the individual
+indicators are simply $a_i$ and $1+\sum_i a_i$ for the zero tag.
+
+This supplies an explicit degree-optimal separator of any proper
+subset of the sparse tag set: choose an excluded supported tag $S$
+and use $L_S$. It has both values on the whole allowed set and
+vanishes on that proper subset. There is no hidden dense nullspace
+description required for this particular separator. What remains
+missing is a native invariant proving that the actual output is in
+the proper subset. The possible response tag set of the program,
+when provisional admissions are treated as arbitrary well-formed
+candidates, is the whole $H_{m,d}$: the default is zero, and for any
+desired nonzero allowed tag take a coordinate query where it is one
+and include it as the positive witness. This is an abstract response
+range, not a claim that all such outputs occur on the actual input.
+Thus sparsity alone cannot authenticate a nontrivial observable.
+
+Finite controls for $1\le m\le8,\ 0\le d\le m$ checked 355,271
+entries of the triangular inclusion matrices and 355,271 indicator
+evaluations using the descending recurrence, with zero failures.
+These are finite algebra checks, not native simulator or asymptotic
+coverage tests.
+
+\section{Remaining proof obligation and barrier audit}
+To prove $H_{\rm SB}$, it suffices to produce a small permissive
+invariant proving one actual zero bit of the fixed one-hot-or-zero
+source infinitely often. The cheap aggregate statement that at
+least $m-1$ bits are zero does not pin an individual bit. Indeed
+each bit can be one in an allowed tag and zero in another.
+The sparse tag support and degree-optimal indicators remove
+representation and witness-cost issues for the query, not its
+computational provenance. A protected-output or early-freeze
+implementation would need to prove the individual bit before its
+own diagonal search cap expires. Tabulating the entire early
+computation provides no automatic contraction: the polynomial
+certificate acquisition overhead must still fit the early clock.
+Neither a free global proof of the total census nor an arbitrary
+support-level separator is a native local certificate.
+
+The diagonal argument itself uses ordinary bounded searches and
+conditional collapse. In compatible oracle models the corresponding
+search reasoning can be repeated if the challenge semantics and
+source simulator have the same access. Explicit finite gate rules do
+not automatically authenticate arbitrary oracle computations or their
+low-degree extensions. The Reed--Muller statements are themselves
+algebraic and therefore do not establish nonalgebrization.
+A structural source-coverage theorem with an appropriate barrier
+audit is still required.
+
+Project provenance: U3491's rejection census was used for the
+increasing-cap search discipline, not its sibling-specific result.
+Earlier Reed--Muller information-set work in
+\href{https://github.com/j15marti/pvsnp/blob/main/research/three_spine_agents/A1_cas_microscopic_decomposition/2026-12-15_095849Z_adaptive_degree_bounded_annihilator_hitting.md}{U2823}
+and
+\href{https://github.com/j15marti/pvsnp/blob/main/research/three_spine_agents/A1_cas_microscopic_decomposition/2026-12-15_120406Z_adaptive_native_local_rank_saturation.md}{U2843}
+already uses triangular Hamming-ball rank; the present application
+is a sparse-output diagonal and an explicit compact point isolator,
+not a novelty claim for interpolation. The pnp
+\href{https://github.com/j15marti/pnp/blob/main/research/main/2026-10-11_2148_MAIN_SYNTHESIS-0015.tex}{living synthesis}
+records related rank and source-transfer issues.
+For background, see
+\href{https://github.com/sagemath/sage/blob/develop/src/sage/coding/reed_muller_code.py}{Sage's Reed--Muller encoder},
+\href{https://ruudp.win.tue.nl/paper/29.pdf}{Heijnen and Pellikaan on generalized weights},
+\href{https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Complexity/Classes/NP/UniversalSearch.html}{CSLib's universal-search development},
+and Aaronson--Wigderson,
+\href{https://eccc.weizmann.ac.il/report/2008/005/}{Algebrization}.
+Public implementations were reviewed through source/documentation,
+not built or run as proofs of the open coverage hypothesis.
+\end{document}
