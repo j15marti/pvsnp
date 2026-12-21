@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathrm E}
+\newcommand{\NE}{\mathrm{NE}}
+\newcommand{\D}{\mathcal D}
+\title{Local rejection and asymmetric separation\\Eliminating distant validity checks}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Conditional only. We characterize the locally
+sound version of the joint index premise \cite{joint}. The construction
+uses one exceptional input. No hardness or barrier bypass is assumed
+to have been proved.
+
+\section{Statement without simulators}
+Let $\E=\mathrm{DTIME}(2^{O(m)})$ and $\NE=\mathrm{NTIME}(2^{O(m)})$
+on $m$-bit inputs. Put $\mathcal C_1=\NE$ and let $\mathcal C_2$ use
+an existential block followed by a universal block with strings and
+deterministic checking time bounded by $2^{O(m+1)}$. Define
+$\D=\mathrm{DTIME}(2^{O((m+1)^2)})$. Consider the open statement $P_i^*$:
+there are disjoint languages $A\in\mathcal C_i$ and $B\in\D$ such that
+\[
+ \nexists S\in\E\qquad A\subseteq S\subseteq\overline B.
+\]
+This is an asymmetric version of a disjoint-pair question \cite{flm}.
+If $\mathrm P=\mathrm{NP}$, padding with $2^{a(m+1)}$ symbols for a
+sufficiently large fixed integer $a$ puts the padded $A$ in
+$\Sigma_2^{\mathrm P}=\mathrm P$. Constructing the padding and running
+the decider gives $A\in\E$, itself a separator. Thus either $P_i^*$
+implies $\mathrm P\ne\mathrm{NP}$.
+
+\section{Local premise}
+Use linear-length, polynomial-time self-delimiting encodings with no
+compression of literal data. On input $x$ of length $n$, $U(x)$ runs
+the program prefix on all of $x$ for $2^n$ simulated steps, defaulting
+to zero on timeout or malformed code. Direct simulation takes $2^{O(n+1)}$
+time. An implementation $d$ has a read-only copy of its entire description,
+including literal data, and a unary exponent $c\ge1$. On $r$ it has
+$2^{c(|r|+1)}$ steps including initialization, defaulting to zero on
+timeout. Validity means equality with $U$ everywhere.
+
+Consider fitting $x=x_{e,d,n}=\langle e\rangle\langle d\rangle 0^*$
+padded to length $n$. Program $e$ uniformly rejects if at every sufficiently
+large $n$, $U(x)=0$ for every fitting valid $d$. A fixed type-one verifier
+$V(d,x,y)$ runs in polynomial time. Type two allows one universal
+polynomially bounded challenge with polynomial-time checking. Require
+\[
+ V(d,x,y)=1\quad\Longrightarrow\quad d(x)=0
+\]
+for \emph{every} syntactically correct implementation, even an invalid one.
+Let $J_i^{\rm loc}$ assert existence of one such verifier for which each
+uniformly rejecting $e$ has a sequence of fitting valid indices and
+accepted certificates with $n\to\infty$ and
+$|d|+\log_2(1+|y|)=o(n)$. Local here describes the soundness implication.
+It does not impose a particular gate-level proof calculus.
+
+\begin{theorem}
+For $i=1,2$, $J_i^{\rm loc}\iff P_i^*$. In the reverse direction the
+implementations can be required to agree with $U$ by construction off
+the single designated input, whether or not they are valid.
+\end{theorem}
+
+\section{Extracting a disjoint pair}
+Fix the verifier. Use strings encoding
+$(e,d,\operatorname{bin}(n),1^b,1^p)$ with
+$p=\lceil\sqrt{c(n+1)}\rceil$. Require correct syntax and fitting.
+Exclude malformed tuples from both sets. Define
+\[
+ A=[\exists y,\ |y|\le 2^b,\ V(d,x,y)=1],\qquad B=[d(x)=1].
+\]
+For tuple length $m$, $n+1\le p^2\le m^2$ and $b\le m$. Hence
+$A\in\mathcal C_i$. Direct simulation with polynomial overhead gives
+$B\in\D$ since $c(n+1)\le m^2$. Local soundness gives disjointness
+without a validity test. The extra unary field charges the clock.
+
+Suppose $S\in\E$ separates. Construct a program $e$ which reads its own
+prefix and the following index. Set $b=\lfloor n/K\rfloor$. Return zero
+unless syntax is correct and $|d|,p\le b$. Otherwise return the separator
+bit on the tuple above. The tuple length on this branch is at most
+$C(|e|+3n/K+\log_2(n+2)+1)$ for a fixed coding constant $C$.
+Choose $K$ large enough for the fixed exponential time constant of $S$,
+including simulation overhead. Then after fixing $e$ the entire run
+fits within $2^n$ uniformly for large $n$. Parsing and computing the
+integer square root take polynomial time.
+
+On a valid index, a return of one implies $U(x)=d(x)=1$, placing the
+tuple in $B$, contrary to separation. Thus $e$ uniformly rejects.
+On its promised sequence $c\le |d|=o(n)$, hence $p=o(n)$, and the
+witness fits $2^b$ eventually. The tuple belongs to $A$, forcing a
+return of one. This contradiction proves $P_i^*$.
+
+\section{Realizing a pair with just one exceptional input}
+Fix $A,B$ as in $P_i^*$. For any $e,w,n$ with $|w|=m$ construct a
+canonical index $d$ containing the literal tuple $(e,w,\operatorname{bin}(n))$.
+Use unary $c=C_0(1+\text{data length})$ for a sufficiently large fixed
+$C_0$. Then $|d|=O(1+|e|+m+\log(n+2))$. For fitting data and $n\ge m$
+let $x_*=x_{e,d,n}$. Implement
+\[
+ d(r)=
+ \begin{cases}
+ 1_B(w),&r=x_*,\\
+ U(r),&\text{otherwise}.
+ \end{cases}
+\]
+Compare the encoded length with $|r|$ before expanding any padding.
+Use the read-only index to compare prefixes and check the zero suffix.
+On the special branch the $B$ decision costs $2^{O((m+1)^2)}$,
+within the clock since $n\ge m$ and $c\ge C_0(m+1)$. The ordinary
+branch and all initialization fit by choice of $C_0$. No search on
+longer inputs is involved. Exactly
+\[
+ d\text{ valid}\quad\Longleftrightarrow\quad U(x_*)=1_B(w).
+\]
+
+The verifier checks canonical code, clock, data, fitting, $n\ge m$ and
+$x=x_*$. It checks a witness for $w\in A$, with explicit padding of
+length $2^{a(m+1)}$ for a sufficiently large fixed $a$. Compare lengths
+in binary before doing expensive work. Thus the verification time and
+possible universal challenge length are polynomial in the supplied
+length. Total certificate size is $2^{O(m+1)}$. Disjointness forces
+$d(x_*)=0$ even for invalid indices. The verifier need never decide $B$.
+
+Fix uniformly rejecting $e$ and set $n=K(m+1)$ for any sufficiently
+large fixed $K$. All large $m$ fit. The function $F_K(w)=U(x_*)$ is in
+$\E$ for fixed $K,e$, extending by zero on short nonfitting inputs.
+On $B$, a value one would make $d$ valid and contradict uniform rejection
+for large $m$. Thus $\{w:F_K(w)=1\}$ avoids $B$ eventually.
+If it contained all but finitely many members of $A$, finite corrections
+would give an $\E$ separator. Hence infinitely many $w\in A$ have
+$F_K(w)=0$. At each such large $w$, $1_B(w)=0$, so $d$ is valid and
+an accepted certificate exists. Take increasing $K$ and sufficiently
+large successful $m$ for each. The joint charge divided by $n$ is at
+most $O(1/K)+o(1)$, proving the theorem.
+
+\section{Where the proof stops}
+The construction exploits the unary clock exponent growing with the
+payload. A fixed exponent would not generally pay for the quadratic
+exponent on $n=K(m+1)$. In the other direction dropping the square-root
+field could make the simulation cost exceed the claimed bound. This
+is why the asymmetric time bound appears.
+
+Time hierarchy alone can supply a $B\in\D\setminus\E$, but choosing
+$A=\varnothing$ gives a trivial separator. More generally if either
+side belongs to $\E$, that side or its complement separates. Taking
+$A=\overline B$ requires an independently hard language in
+$\mathcal C_i\cap\D$. No such lower bound is established here.
+The precise missing requirement is that every $\E$ language avoiding
+$B$ must miss infinitely many members of the same $A$.
+
+The reductions allow analogous oracle machines with a common oracle.
+For type one, a world with $\mathrm P\ne\mathrm{NP}$ but $\E=\NE$
+as discussed by Allender \cite{all} defeats coverage even though the
+desired separation holds there. The equivalence is no barrier bypass.
+Neither gate-level nonrelativization nor nonalgebrization follows from
+checking just one input \cite{aw}.
+
+\begin{thebibliography}{9}
+\bibitem{joint} Project note, \textit{Charging the simulator index},
+\texttt{joint\_index.tex}.
+\bibitem{flm} L. Fortnow, J. Lutz and E. Mayordomo, \textit{Inseparability
+and Strong Hypotheses for Disjoint NP Pairs}, arXiv:0902.2674.
+\bibitem{all} E. Allender, \textit{Limitations of the Upward Separation
+Technique}, 1990 manuscript.
+\bibitem{aw} S. Aaronson and A. Wigderson, \textit{Algebrization: A new
+barrier in complexity theory}, ACM Trans. Computation Theory, 2009.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Local rejection and asymmetric separation · December 21, 2026
+
+[Three-page paper (PDF)](latex/local_pair.pdf) · [LaTeX source](latex/local_pair.tex)
+
+**Conditional only. P versus NP remains open.** Local certificate coverage in the joint-index model is equivalent to an asymmetric disjoint-pair separation. The reverse construction needs just one exceptional input. The missing step is proving that no deterministic single-exponential separator exists for an eligible pair.
+
 ## HC51 · Shared proof addresses and a conditional separation of P and NP · December 21, 2026
 
 **P versus NP remains open.** [Read the paper (PDF)](latex/HC51_overlap_votes/HC51.pdf) · [LaTeX source](latex/HC51_overlap_votes/HC51.tex) · [Bibliography](latex/HC51_overlap_votes/HC51.bib) · [Finite checks](latex/HC51_overlap_votes/check.py) · [Research ledger](latex/HC51_overlap_votes/ledger.csv)
