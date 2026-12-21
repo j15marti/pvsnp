@@ -1,5 +1,12 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## CAUC-III · Exact characterization of the open compression hypothesis
+
+[LaTeX proof](latex/cauc_envelope_2026-12-21/CAUC_III.tex) · [CAUC-II](latex/cauc_envelope_2026-12-21/CAUC_Envelope.tex)
+
+**P versus NP remains open.** CAUC-II proved a one-way conditional separation. This update proves an unconditional equivalence. Q holds exactly when every language in E has circuit sizes with zero lower exponential rate. One fixed universal worker at one sufficiently large fixed clock exponent suffices. Widely spaced data cells and recomputation let us recover each answer from all windows containing that cell. Conversely, easy circuit slices give width-one certificates. This narrows the target and identifies its full difficulty. No new assumption is established and no barrier bypass is claimed. Independent review pending.
+
+
 ## TR88–TR91 · Conditional separation by cancellation · December 21, 2026
 
 [Paper (PDF)](latex/TR88_cancellation/TR88.pdf) · [LaTeX](latex/TR88_cancellation/TR88.tex) · [Finite checks](latex/TR88_cancellation/check.py) · [Results](latex/TR88_cancellation/results.txt) · [Ledger](latex/TR88_cancellation/ledger.csv)
