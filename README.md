@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation through conditional-context range coverage (CCRC) · December 21, 2026
+
+[Eight-page LaTeX proof](latex/conditional_context_coverage_2026-12-21.tex) · [Finite checker](latex/conditional_context_coverage_2026-12-21/conditional_context_check.js) · [Provenance and resource ledger](latex/conditional_context_coverage_2026-12-21/conditional_context_ledger.csv) · [Prior ARC proof](latex/adaptive_range_coverage_2026-12-21.tex)
+
+**Conditional only. P versus NP remains open.** Conditional degree restrictions can use unknown, repeatedly shared output contexts without charging their target capacity. Cyclic dependencies cost the sharp factor 1 + context size; ordered dependencies incur no such loss. A single canonical source handles arbitrary polynomial context widths via a fixed Sigma3 prefix language and charges entire relation descriptions. An ordinary degree-bound miter and all-witness failure miter allow existentially recognized ranges without a seed extractor. ARC implies the open CCRC coverage hypothesis; CCRC implies P ≠ NP. An explicit TQBF / multilinear-extension countermodel refutes the specified semantic oracle lift, not the ordinary hypothesis. 3,000 exact finite entropy checks, 500 semantic miter checks and seven parity controls passed. LaTeX compiled locally; independent mathematical review pending.
+
 ## Conditional separation from one plain invariant in a fixed rejection census · December 21, 2026
 
 [LaTeX proof](latex/conditional_plain_invariant_rejection_census.tex)
