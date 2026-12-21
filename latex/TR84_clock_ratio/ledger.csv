@@ -1,0 +1,6 @@
+ID,Claim,Status,Provenance,Cost or limit
+TR84,Canonical depth rank and unrank,Proved,TR80 plus level enumeration,Polynomial in explicit d
+TR85,C_b at most 2^(-b/10) U_b eventually,Proved,Closed predecessor subset,Relative to old bound only
+TR86,Prediction win saves at least floor(b/100) bits,Proved,TR84-85 and interval pivots,Mask description up to floor(b/12) with fixed clock
+TR87,W implies R implies separation,Conditional,Grid decoder and uniform unary padding,R open even with SAT decoder
+Control,PSPACE oracle keeps ratio bounded,Scoped,Interpolation by enumeration,No barrier escape

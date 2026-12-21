@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## TR84–TR87 · From prediction to a clock-ratio criterion · December 21, 2026
+
+[Six-page proof (PDF)](latex/TR84_clock_ratio/TR84.pdf) · [LaTeX](latex/TR84_clock_ratio/TR84.tex) · [Rank decoder, replay tests and ledger](latex/TR84_clock_ratio/) · [Previous TR83](latex/TR80_affine_minimizers/TR80.pdf)
+
+**Conditional only. P versus NP remains open.** TR83 required a single mask clock for every polynomial-time generator. This update proves that a winning prediction yields a polynomial-time decodable seed description, saving at least ⌊b/100⌋ bits eventually even with ⌊b/12⌋ mask bits. The new sufficient hypothesis R permits one bit saved, SAT-assisted decoding and a different clock for each requested exponent ratio. TR83’s W implies R. Proving that these ratios are unbounded remains open.
+
 ## CL30–CL34 · Weak monotone tests on finite HALF-CLIQUE samples · December 21, 2026
 
 [Paper (PDF)](latex/CL30_weak_tests/CL30.pdf) · [LaTeX](latex/CL30_weak_tests/CL30.tex) · [Bibliography](latex/CL30_weak_tests/CL30.bib) · [Checks](latex/CL30_weak_tests/CL30.py) · [Ledger](latex/CL30_weak_tests/CL30.csv)

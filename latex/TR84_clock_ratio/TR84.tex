@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\E}{\mathrm E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\color{teal}\bfseries TR84--TR87 \quad / \quad CONDITIONAL SEPARATION \hfill 21 December 2026}
+\begin{center}
+{\LARGE\bfseries Encoding a prediction win and relaxing\\[3pt] the common clock in a conditional P versus NP proof}
+\end{center}
+\textbf{Status.} We prove a polynomial-time decoding theorem and a conditional separation. The clock-ratio hypothesis below is open. A smaller numerical deficit does not establish a time lower bound. We claim neither an unconditional separation nor a barrier bypass.
+
+\section*{1. What changes from TR83}
+Write $d=2^m$, $N=2d-1$ and $s=2^{\lfloor2m/5\rfloor}$. All logs are base two unless indicated. TR83 \cite{prev} allowed a mask with $\lfloor s/2000\rfloor$ program bits and required a single clock $d^c$ working against every polynomial-time seed printer. Its union bound did not describe how to reconstruct a successful seed from the reduced count of circuits.
+
+We give an ordinary decoder for a prediction win with masks up to $\lfloor b/12\rfloor$ bits, where $s\le b\le 2s$. The saving is at least $\lfloor b/100\rfloor$ bits eventually, including the complete circuit, correction data, mask and headers. The mask clock is public. A separate argument, inspired by the project's one-bit grid decoder \cite{grid}, requires only one bit saved and permits a growing sequence of different polynomial clocks.
+
+Fix a deterministic universal multitape interpreter with optional SAT queries, with explicit query writing charged. A payload consists of a self-delimiting program and its data, all counted. Fix, for instance, $1^{|p|}0p$ followed by data. On input $1^d$ and payload $w$, stop the machine after $d^c$ steps. Denote the output by $D_c(d,w)$, with failure unless the run halts with exactly $N$ bits. No seed is supplied. The interpreter can simulate an ordinary fixed machine with polynomial overhead.
+ 
+\textbf{Hypothesis R (open).} For every positive integer $R$ there exists an integer $c\ge2$ such that every ordinary deterministic printer $G$ running in $O(d^{Rc})$ time on $1^d$ and printing $N$ bits satisfies, for infinitely many powers of two $d$,
+\[
+ \exists w,\quad |w|<N,\qquad D_c(d,w)=G(1^d).
+\]
+The payload and the successful lengths may depend on the printer. No efficient encoder is required.
+\begin{theorem}
+TR83's W implies R, and R implies $\mathrm P\ne\mathrm{NP}$. In fact W implies the version of R without SAT queries. No strict implication is claimed.
+\end{theorem}
+\newpage
+\section*{2. An index for actual shared circuits (TR84)}
+A legal circuit has $m$ address inputs, two free constants and two ordered outputs, a selector $v$ and prediction $p$. These are $d$-bit truth tables, with $d/3\le\mathrm{wt}(v)\le 2d/3$. Each binary AND, binary OR and unary NOT costs one. Fan-out is free. The budget $b$ is shared between outputs. The earlier count was
+\[
+ u_j=m+2+j,\quad D(u)=u(u+2),\qquad
+ U_b=\sum_{j=0}^b\left\lfloor u_j^2D(u_j)^j/j!\right\rfloor .
+\]
+Here $D(u)$ counts unary gates and the two unordered binary types with repeated arguments allowed. The symbol $D$ without a clock subscript denotes only this polynomial.
+
+\textbf{Depth ordering.} Put inputs and constants at level zero. Each gate has level one plus the maximum predecessor level. At each level sort the distinct gate descriptions by type and predecessor indices, using the preceding levels' canonical numbering. Identical gates can first be merged, preserving both outputs. We allow unused gates. We need no semantic minimization and do not charge for computing a minimum circuit. Level profiles also occur in exact synthesis \cite{percy}, and recursive counts in acyclic graph generation \cite{dag}.
+
+Suppose $j$ gates have been entered and the last level has $h$ nodes. Initially $(j,h)=(0,m+2)$. Put $u=u_j$ and $a=D(u)-D(u-h)$. These $a$ descriptions are precisely the legal choices for a gate at the next level. The number of completions is
+\[
+ C(j,h)=u^2+\sum_{t=1}^{\min(a,b-j)}\binom at C(j+t,t),
+ \qquad C_b=C(0,m+2).
+\]
+Stopping selects any ordered output pair. Continuing selects a nonempty subset of $t$ distinct gates. The recursion counts canonical syntactic descriptions, possibly many for one function pair.
+
+\textbf{Unranking.} Subtract the stopping block and successive continuation blocks until the rank falls in one. Divide the residual rank by $C(j+t,t)$. The quotient is a subset rank and the remainder is the suffix rank. Decode subsets by comparing with binomial counts for inclusion of the next item. The inverse operations also rank a given canonical circuit. There are $O(b^2)$ states and $O(b)$ possible sizes per state. Even direct scanning of $O((m+b)^2)$ choices per level is polynomial. Counts have $O((b+1)\log(m+b+2))$ bits by writing the remaining gate list with separators and output indices. The recursion is acyclic. Its costs are polynomial in $d$ including bit arithmetic.
+\newpage
+\section*{3. Acyclicity pays for the index (TR85)}
+\begin{theorem}
+Uniformly for $s\le b\le2s$ and large $m$, $C_b\le 2^{-b/10}U_b$.
+\end{theorem}
+\begin{proof}
+A canonical description with $j$ gates has $j!$ distinct labelings. Any label symmetry preserving the inputs, gate types and predecessor sets fixes level one by distinctness, then every subsequent level by induction. The canonical sorting recovers the description from each labeling. This uses syntactic uniqueness only.
+
+Allow all $u_j^2D(u_j)^j$ labeled descriptions including cycles. Choose gate sources independently, uniformly among the $D(u_j)$ possible descriptions. For an acyclic description some subset of $t=\lfloor j/10\rfloor$ gates is closed under taking internal predecessors, namely the first $t$ gates of any topological ordering. For $j\ge0.9b$ the probability of this necessary event is at most
+\[
+ \binom jt\left(\frac{D(m+2+t)}{D(m+2+j)}\right)^t
+ \le\left[\frac{ej}{t}\frac{D(m+2+t)}{D(m+2+j)}\right]^t
+ \le 3^{-t}.
+\]
+The bracket tends uniformly to $e/10<1/3$ since $m=o(b)$. Also $t\ge0.09j$ eventually. With $A_j=u_j^2D(u_j)^j/j!$, this portion contributes at most
+$2\cdot3^{-0.081b} U_b$, using $A_j\le2\lfloor A_j\rfloor$.
+For $j<0.9b$, the sum of $A_j$ is at most $\exp(0.9b\ln b+O(b))$ by enlarging the base to $D(u_b)$ and using Stirling at $\lceil0.9b\rceil$. Meanwhile $U_b\ge\lfloor A_b\rfloor=\exp(b\ln b+O(b))$. Since $0.081\log_2 3>0.1$, both contributions fit the claimed bound for large $m$.
+\end{proof}
+\textbf{Scope.} The saving is relative to $U_b$. It does not show that any particular circuit can lose a tenth of its gates. The point of the recurrence is to make the saving accessible to a decoder, which division by $j!$ alone does not accomplish.
+
+\textbf{Finite controls.} With $m=3,b=2$ the recurrence gives 52,735 syntactic descriptions and 216 distinct legal output pairs, agreeing with TR76's independent enumeration. With $m=20,b=256$ the measured $\log_2(U_b/C_b)$ is approximately 78.92 bits, before masks and headers. These small checks do not prove the asymptotic saving.
+\newpage
+\section*{4. Recovering the original seed (TR86)}
+Let $a$ have $N$ bits. A mask $z$ is zero or printed by a program of at most $\lfloor b/12\rfloor$ bits on $1^d$ in at most $d^{c_0}$ steps for a fixed integer $c_0\ge2$. For an interval $I$ of $n$ rows, a win means that the prediction matches
+\[
+ y_i=\sum_{j=0}^{d-1}(a+z)_{d-1+i-j}v_j\pmod 2
+\]
+on at least $k=k_{b,n}$ rows in $I$, where $k$ is the least integer in $[0,n+1]$ with
+\[
+ U_b H(n,k)<2^n,\qquad H(n,k)=\sum_{i=k}^{n}\binom ni.
+\]
+If $k=n+1$ no win is possible. Given an actual win, use these fields.
+\begin{center}
+\begin{tabular}{ll}
+Field & Maximum bits \\ \hline
+Budget, interval, mask flag and length & $O(\log d)$\\
+Mask program & $\lfloor b/12\rfloor$\\
+Canonical joint circuit rank & $\lceil\log C_b\rceil$\\
+Subset of matching rows in the interval & $\lceil\log H(n,k)\rceil$\\
+Remaining seed entries & $N-n$
+\end{tabular}
+\end{center}
+All variable lengths are recoverable. Encode the subset by size blocks then lexicographic rank. The program implementing the decoder, including $c_0$, takes constant space in the payload for fixed $c_0$. Combining the lengths gives
+\[
+ |w|\le N-n+\log(C_bH(n,k))+b/12+O_{c_0}(\log d)
+ \le N-b/60+O_{c_0}(\log d).
+\]
+Thus at least $\lfloor b/100\rfloor$ bits are saved eventually. This is a worst-case bound on the encoded length for each win.
+
+\textbf{Replay.} Compute the two tables from the circuit rank. The match subset gives all $n$ target bits by complementing the prediction on the other rows. Let $j_*$ be the first selected column. For each $i\in I$ omit the masked seed bit at $d-1+i-j_*$. All other contributing indices are smaller. Fill the $N-n$ supplied masked bits in position order, solve the omitted bits in increasing row order, then XOR off the mask. No omitted bit is guessed. The rank tables, circuit evaluation, interval decoding, $O(d^2)$ indexed elimination and clocked mask simulation take $d^{O(c_0+1)}$ time and at most that many bits of space, with polynomial sequential overhead. This proves W implies R by choosing one fixed decoder clock large enough for replay, independently of the printer and $R$.
+\newpage
+\section*{5. Why the ratio suffices (TR87)}
+For each $c$ there are $2^N-1$ strings of length below $N$, so some $N$-bit output is missing even if every string is accepted. This is the elementary range-avoidance step \cite{korten}. The role of uniformity is to bound the time exponent of finding a missing output simultaneously across clocks.
+
+Use one language with inputs $(1^d,1^T,z)$, asking whether
+\[
+ \exists x\in\{0,1\}^N\ \forall w\in\{0,1\}^{<N}\quad
+ [z\preceq x\ \land\ D(1^d,w;T)\ne x].
+\]
+Here $D(1^d,w;T)$ denotes the interpreter stopped at $T$, with failures unequal to every $x$. Simulation including SAT query writing is polynomial in the padded size with a SAT oracle. The language is in $\Sigma_3^P$ since the matrix lies in $\mathrm P^{\mathrm{NP}}$. The ordinary version needs only $\Sigma_2^P$.
+
+Under P = NP there is a single deterministic decider in time $O((d+T)^a)$ for some integer $a\ge1$. Crucially $a$ does not depend on $c$. Set $T=d^c$ and choose zero at each prefix if feasible and one otherwise. The initial prefix is feasible by counting. With $N$ calls, including padding and copying, time is $O_c(d^{ac+1})$ and peak workspace $O_c(d^{ac}+d^c)$. Choose $R=a+2$ before receiving the $c$ in the hypothesis. Since $ac+1\le Rc$, the printer is among those covered by R for that $c$, yet its output escapes at every length. This proves Theorem 1.
+
+\textbf{Equivalent formulation.} Let $e(c)$ be the least positive integer $k$ allowing some $O(d^k)$ ordinary printer that eventually avoids all shorter payloads for clock $c$, with infinity if absent. Then R is equivalent to $\sup_{c\ge2}e(c)/c=\infty$. Indeed R says that for every positive integer $R$ some $c$ has $e(c)>Rc$. The collapse would give $e(c)\le ac+1$ for all $c$. The earlier common-clock condition would force infinity at a single clock. Unbounded finite ratios would now suffice. We do not show that this possibility occurs.
+
+\textbf{What cannot be inferred.} A short description may need a long computation. If a printer runs well inside the interpreter clock, its fixed simulation program already covers it. This only gives a linear-scale obstruction with suitable simulation overhead. Time hierarchy alone supplies no superlinear lower bound on $e(c)$. The SAT oracle assists the decoder only. It does not solve the open premise by itself.
+\newpage
+\section*{6. Barrier and verification notes}
+\textbf{Oracle control.} Take a PSPACE-complete Boolean oracle $A$, and consider a generator with $A$ and a decoder allowed $A$ as well as SAT. The padded missing-prefix predicate is in PSPACE in the padded size by iterating the two quantified strings in polynomial space and simulating the clocked computation in that space. Hence a single polynomial-time $A$-oracle decider again gives a bounded exponent ratio. This remains true if the decoder can also query the multilinear extension of $A$ at each input length over an explicitly represented fixed finite field. Evaluate the extension in polynomial space by summing the interpolation terms over Boolean vectors one at a time. The generator needs only Boolean queries. This tests one concrete algebraic-oracle setting. It does not establish a nonalgebrizing separation \cite{aw}.
+
+\textbf{Comparison with earlier work.} The acyclicity count and depth decoder connect the old joint-circuit threshold to a literal compressed description. The grid note \cite{grid} uses interval codes for rational bets on another length scale. Here the circuit itself must be decoded. No policy of finding a winning circuit is assumed. Korten and Santhanam \cite{ks} study efficient generation of time-bounded incompressible strings under hardness assumptions. Their output lengths, deficits and success quantifiers matter. An infinitely-often incompressibility result alone does not contradict infinitely-often compressibility.
+
+\textbf{Verification.} Run \texttt{python3 check.py} with Python 3.10 or later. The script unpacks every circuit index for the listed small cases, checks uniqueness and distinct legal output counts, tests all nonzero selectors and nonempty intervals for $d=2,4$, and compares subset unranking with direct enumeration up to length 12. Run \texttt{python3 replay.py} for 24 round trips with supplied masks, including the first and last match ranks, at $m=9,b=8,n=450,k=320$. These finite controls vary the budget independently and do not charge a machine header. The tests cover components of the code, not a general implementation of the universal interpreter or a test of the asymptotic hypothesis.
+\small\setlength{\parskip}{1pt}\bibliographystyle{unsrt}\bibliography{references}
+\end{document}

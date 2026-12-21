@@ -1,0 +1,15 @@
+m, budget, descriptions, legal distinct pairs: 2 0 16 8
+m, budget, descriptions, legal distinct pairs: 2 1 616 26
+m, budget, descriptions, legal distinct pairs: 2 2 20056 48
+m, budget, descriptions, legal distinct pairs: 3 1 1285 60
+m, budget, descriptions, legal distinct pairs: 3 2 52735 216
+pivot reconstructions: 19272
+match patterns: 8190
+m, b, log2(U/C): 8 8 2.122
+m, b, log2(U/C): 10 16 3.8052
+m, b, log2(U/C): 12 16 3.3159
+m, b, log2(U/C): 15 64 15.1286
+m, b, log2(U/C): 17 64 13.7785
+m, b, log2(U/C): 18 128 33.7075
+m, b, log2(U/C): 20 256 78.9237
+24 successful round trips; m,b,n,k: 9 8 450 320
