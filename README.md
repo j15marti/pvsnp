@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from sparse implicit refutations · December 21, 2026
+
+[Read the proof (PDF)](latex/conditional_sparse_implicit_refutations.pdf) · [LaTeX source](latex/conditional_sparse_implicit_refutations.tex) · [Finite checker](verification/implicit_exclusion_check.py)
+
+**P versus NP remains open.** This note proves the conditional implication SIR ⇒ P ≠ NP. SIR is an unproved hypothesis requiring compact circuit-indexed resolution refutations for some false word on an inverse-polynomial fraction of blocks of specified succinct deterministic histories. If P = NP, the canonical source constructed in the manuscript admits such exclusions on only polynomially many blocks at any fixed polynomial certificate cap. The note also derives a finite-field rank-defect information bound and explicitly does not claim a nonrelativizing or nonalgebrizing closure.
+
 ## Recursive coloring and negative evidence · December 21, 2026
 
 [Proof (PDF)](latex/recursive_color_trace_2026-12-21/Trace.pdf) · [LaTeX](latex/recursive_color_trace_2026-12-21/Trace.tex) · [Exact checks](latex/recursive_color_trace_2026-12-21/check.py)

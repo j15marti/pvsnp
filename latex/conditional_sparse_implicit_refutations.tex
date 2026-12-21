@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{hypothesis}{Hypothesis}
+\title{Conditional separation of P and NP from sparse implicit refutations}
+\author{P versus NP research program}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove an implication from a specified, unproved hypothesis about circuit-encoded resolution refutations of false output-block assertions in succinct deterministic computation histories to $\mathsf P\ne\mathsf{NP}$. Under the opposite complexity assumption, only polynomially many blocks of an explicitly defined canonical table admit such refutations at any fixed polynomial description cap. The theorem does not prove its hypothesis, an unconditional separation, or a bypass of relativization or algebrization.
+\end{abstract}
+\section{Parameters and source}
+All circuits below use the fixed fan-in-two AND/OR/NOT basis, constants and unrestricted fanout. Circuit descriptions count gate types, wire indices and output indices. Put
+\[
+s=m^{\log_2^*m},\quad r=2\lceil\log_2(s+2)\rceil,\quad N=2^r,\quad b=\lceil\log_2(m+2)\rceil,\quad B=\lfloor N/b\rfloor.
+\]
+Ignore the final $N-Bb$ coordinates in block tests. A circuit $C(i,y)$ with $r+b$ inputs and one output is an exclusion rule: output one excludes $y\in\{0,1\}^b$ at block $0\le i<B$. Let $a(C)$ count blocks where at least one word is excluded. A rule is sound for $F$ if $C(i,F_i)=0$ for every actual block. An encoding length bound for $t$-gate circuits is
+\[
+d_t=O((t+r+b+1)\lceil\log_2(t+r+b+2)\rceil),
+\]
+with a fixed integer absolute constant chosen large enough that the number of such circuits is at most $2^{d_t}$. Set $L_t=d_t+2\lceil\log_2(t+2)\rceil+r+3$.
+\begin{lemma}[Sparse exclusion counting]
+There exists an $N$-bit table $F_m$ such that every sound exclusion rule $C$ of at most $s$ gates satisfies $a(C)\le 2^b L_t$. The lexicographically first such table is computable in time polynomial in $s$ with a fixed $\Sigma_2^\mathsf P$ oracle.
+\end{lemma}
+\begin{proof}
+For uniform $F$ the disjoint block labels are independent. A fixed rule with $a(C)$ active blocks is sound with probability at most $(1-2^{-b})^{a(C)}\le \exp(-a(C)2^{-b})$. If $a(C)>2^bL_t$, this is less than $2^{-L_t}$. Summing over all generators and $0\le t\le s$ gives probability at most $2^{-r-3}\sum_{t\ge0}(t+2)^{-2}<1$. For the canonical construction, a guessed explicit table and a universally guessed bounded-size circuit can be checked in polynomial time in $s$ by scanning $B$ block indices and all $2^b$ words; $N=\Theta(s^2)$ and $2^b=O(m)$. The prefix-extension query is fixed $\Sigma_2^\mathsf P$ on explicit unary $s$ and prefix, including all bits and circuit encodings. Repeat for the $N$ output bits. No compact-scale running time follows unconditionally.
+\end{proof}
+This is a direct block variant of the counting-source method U1580/LB000004; unlike U1656 and the sparse sample-admission compiler in the B3 report of December 12, it needs only disjoint uniform blocks and not an exact-recovery lemma for every distribution. It defines a new canonical table, not a new property of the earlier table.
+
+\section{An independently specified certificate model}
+A deterministic transducer $A$ on unary input $1^m$ produces exactly $N$ bits in time $m^{O(\log^*m)}$ for large $m$. Fix a sufficiently large explicit clock exponent for $A$ and a standard deterministic tableau-to-width-three-CNF compiler. The compact description of the resulting formula with block $i$ asserted equal to $y$ is denoted $D_{A,m,i,y}$. The clock has binary length $O(\log s)$; the actual formula has polynomial size in the clock and has a clause decoder computable in polynomial time in $m$ (local tableau rules, initial tape, fixed output coordinates and block assertion). Pad absorbing halts. Fix a uniform output convention, for example a designated $N$-cell output tape at the final time. Thus this formula is satisfiable exactly when $y$ is the actual output block. The construction uses the standard succinct Cook--Levin reduction, or equivalently indexed deterministic gates followed by a local Tseitin encoding.
+
+An implicit resolution certificate consists of finite ordinary circuits for the following data: a binary last-line address, literal incidence $P(j,v,\sigma)$ for each addressed clause, and metadata specifying either a source-clause address or two strictly earlier parent lines and a pivot literal. All circuit descriptions and address widths are explicitly counted. Source clauses must agree with the authentic decoder $D$. Every resolvent must equal the union of the two parents after removing the designated opposite pivot literals, both of which must be present. The designated last clause must be empty. Clauses are sets of literals, not lists; no deletion or trust in assertion labels is needed.
+
+\begin{lemma}[Verification at compact scale]
+For a supplied certificate and source decoder, validity is a fixed coNP predicate in their combined encoded length. Existence of a certificate of description length at most an explicitly unary cap is in fixed $\Sigma_2^\mathsf P$.
+\end{lemma}
+\begin{proof}
+A violation is witnessed by a line address and, for an occurrence disagreement, a literal address and polarity. Parent order, required pivot membership, source identity and the final empty clause are checked by evaluating the supplied ordinary circuits at these addresses. Syntax and address ranges are checked explicitly. All tests take polynomial time in the supplied lengths, so universal validity is coNP. Strict parent order proves soundness by induction over the finite expanded proof. Existentially guess the bounded circuit descriptions and universally check addresses. There is no exponential proof expansion in the verifier. Existence of an ordinary expanded resolution proof does not imply existence of a compact generator.
+\end{proof}
+
+\begin{hypothesis}[Sparse implicit refutation hypothesis, SIR]
+For every deterministic transducer of the stated output-length and time class, using its fixed ordinary tableau encoding, there exist constants $k,c$ such that, for infinitely many $m$, at least $B/m^c$ distinct blocks have some wrong $b$-bit output word whose assertion formula admits an implicit resolution refutation of total description length at most $m^k$ (including line and variable address lengths).
+\end{hypothesis}
+This is a hypothesis about proof compression for a specified class of deterministic circuit histories; it does not assume access to genuine output bits. The certificates may differ by block and need not be uniformly supplied. We do not assume a short proof for each wrong word, or an efficient uniform proof constructor.
+
+\section{Conditional separation}
+\begin{theorem}
+SIR implies $\mathsf P\ne\mathsf{NP}$. More precisely, if $\mathsf P=\mathsf{NP}$, the canonical transducer from Lemma 1 admits, for every fixed polynomial certificate cap, sound implicit exclusions on at most polynomially many blocks for all sufficiently large $m$.
+\end{theorem}
+\begin{proof}
+Assume $\mathsf P=\mathsf{NP}$. The polynomial hierarchy collapses, so the canonical table in Lemma 1 is produced by one fixed deterministic transducer in time $s^{O(1)}=m^{O(\log^*m)}$. Fix its actual finite code and a valid clock exponent before invoking SIR. For a fixed cap exponent $k$, let $R(m,i,y)$ say that an implicit resolution certificate of length at most $m^k$ exists for the actual source assertion formula. Lemma 2 gives a fixed $\Sigma_2^\mathsf P$ predicate using $1^m$, the block index and the proposed word, with the unary cap constructed in polynomial time. Under the collapse, this is in $\mathsf P$, hence has ordinary polynomial-size circuits $C_m(i,y)$ after hardwiring $1^m$. In particular $t=m^{O(1)}\le s$ eventually. By soundness, no correct block word is excluded. Lemma 1 gives
+\[
+a(C_m)\le 2^bL_t=m^{O(1)}.
+\]
+But SIR gives $a(C_m)\ge B/m^c=m^{\omega(1)}$ at infinitely many lengths, a contradiction. The assumption fixes all algorithms and exponents; the growing $s$ is never supplied as compact unary input to the exclusion checker.
+\end{proof}
+No uniform proof search is presupposed. The NP/PH search witnesses, descriptions, unary cap, clause decoder, line addresses, and circuit simulation of the fixed predicate are charged. The original expanded table generation is deliberately not claimed polynomial in $m$.
+
+\section{Basis-free extension of overlap accounting}
+For $X\in\mathbb F_2^v$ uniform, let $L_i$ be full-row-rank linear maps of rank $b_i$, $U_i=\operatorname{Row}(L_i)$, and $A_i$ arbitrary allowed sets in their images with densities $p_i>0$. For weights $0\le w_i\le1$ define
+\[
+\Delta(w)=\max_{W\le\mathbb F_2^v}
+\left(\sum_iw_i\dim(W\cap U_i)-\dim W\right).
+\]
+The finite-group optimal Holder--Brascamp--Lieb theorem of Christ gives
+\[
+\Pr[\forall i:L_iX\in A_i]\le
+2^{\Delta(w)}\prod_i p_i^{w_i}.
+\]
+Indeed its counting-measure constant is $\max_V2^{\dim V-\sum_iw_i\dim L_i(V)}$. Normalize by $2^v$ and replace $V$ by $W^\perp$, using $b_i-\dim L_i(V)=\dim(U_i\cap W)$. This also proves sharpness of the universal multiplicative constant by choosing subgroup-image indicators. For $X=(F,z)$ with $K$ auxiliary bits and at least $2^h$ witnesses per admitted $F$, the number of admitted source tables is at most $2^{N-(J-K+h)}$, where
+\[
+J=\sum_iw_i\log_2(1/p_i)-\Delta(w).
+\]
+This is invariant under a common invertible linear change of all input coordinates. A common bijection of the entire joint cube also preserves the counting bound when applied before the linear maps; actual computation of that bijection must be charged. It is not invariant under independent nonlinear changes for each bank. For a fixed adaptive binary tree, sum $2^{-J_\tau}$ over accepting paths $\tau$, counting all actually tested path predicates. If path length is $\ell_\tau$ and $J_\tau\ge J_0+\ell_\tau$ on every accepting leaf, Kraft's inequality gives total probability at most $2^{-J_0}$. Weight and branch selection are not free, nor is optimization over subspaces.
+
+\section{Finite checks}
+A Python audit enumerated all underlying Boolean inputs and all relevant subspaces in 720 random finite systems (dimensions two through five), then repeated each calculation after invertible row mixing. All exact rational rank-defect inequalities and mixing checks passed. A separate 400-formula finite resolution audit found 217 unsatisfiable cases, accepted their generated proofs and rejected every mutation replacing the final inference by a cyclic self-parent. These are finite controls on the rules, not a proof of SIR.
+\section{Barrier and scope audit}
+This conditional theorem is not a proof of SIR. In particular the standard succinct Cook--Levin construction does not compress refutations, and PH collapse does not imply compact proof generation for exponentially large formulas. Forward propagation of every authentic output bit would make the selected table accessible and cannot establish the required conclusion under the collapse. The certificate model uses actual ordinary Boolean syntax, but no theorem is proved that escapes the oracle or algebraic-oracle barriers. The implication may have relativized analogues with suitably relativized hypotheses. No claim of unconditional P versus NP separation, nonrelativizing or nonalgebrizing closure, or literature priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{christ} M. Christ, \emph{The optimal constants in Holder--Brascamp--Lieb inequalities for discrete Abelian groups}, arXiv:1307.8442 (2013).
+\bibitem{krajicek} J. Kraj\'i\v cek, \emph{Implicit proofs}, J. Symbolic Logic 69 (2004), 387--397.
+\bibitem{williams} R. Williams, \emph{Nonuniform ACC circuit lower bounds}, J. ACM 61 (2014), Article 2; succinct Cook--Levin construction.
+\bibitem{aw} S. Aaronson and A. Wigderson, \emph{Algebrization: A new barrier in complexity theory}, ACM Trans. Comput. Theory 1 (2009).
+\bibitem{archive} Research archive, \href{https://github.com/j15marti/pvsnp/blob/main/LowerBounds/00/LB000004.md}{LB000004/U1580}, U1656 and \href{https://github.com/j15marti/pvsnp/blob/main/research/three_spine_agents/B3_PH_adversarial_game/2026-12-12_053041Z_entropy_deficit_sparse_refutation.md}{B3 sparse canonical refutation hitting}.
+\end{thebibliography}
+\end{document}
