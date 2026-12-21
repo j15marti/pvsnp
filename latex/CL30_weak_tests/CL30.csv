@@ -1,0 +1,7 @@
+ID,Statement,Dependency,Status
+CL30,Directional gap at most (s+1)2^(-Omega(c)),CKR Section 2,Proved
+CL31,Shared paired lists against post-sample tests,CL30 and Hoeffding,Proved
+CL32,Information for randomized adaptive selection,CL30 and relative entropy,Proved
+CL33,Nonuniform separation,Open weak transfer W,Conditional
+CL34,Uniform separation,Open canonical search hardness,Conditional
+Checks,500 tail bounds and 6336 mask cases,CL30.py,Passed

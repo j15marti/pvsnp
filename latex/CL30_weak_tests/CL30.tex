@@ -1,0 +1,254 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{From exact polarity removal to weak monotone tests\\
+\large Directional domination, finite samples and information in adaptive repairs}
+\author{P versus NP research notes \quad CL30--CL34}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We sharpen the Harnik--Raz approximation calculation to bound even
+inverse-polynomial directional advantage. A single polynomial list of
+actual HALF-CLIQUE examples defeats every monotone test of a prescribed
+polynomial size on the free edges, including tests chosen after the list.
+We bound the mutual information needed to select a useful test. An
+open transfer requiring weak performance on finite lists suffices for
+a circuit separation. A separate uniform search criterion targets
+$\mathrm P\ne\mathrm{NP}$ directly. Both assumptions remain open.
+\end{abstract}
+
+\section{Directional domination}
+All logarithms are binary. Use even $M$ and the scale of the project note on scattered literals \cite{scat}, taking
+$p$ the least prime at least $\lceil\log M\rceil^3$. Put $k=\lfloor\sqrt p\rfloor$,
+$c=\lfloor k/(T\lceil\log p\rceil)\rfloor$, with an integer constant
+$T$ sufficiently large below. Thus $c/\log M\to\infty$.
+For a uniformly random polynomial of degree below $c$ over
+$\mathbb F_p$, let $Y$ be the incidence vector of its image on
+$1,\ldots,k$. Let $N$ be uniform on $\{0,1\}^p$.
+The monotone Harnik--Raz function $f$ accepts sets containing such an
+image of size strictly greater than $k/2$. Let $Y^+$ condition the
+polynomial on image size greater than $k/2$, and $N^-$ condition $N$
+on $f(N)=0$. Write $P_+$ and $P_-$ for the resulting laws.
+
+\begin{theorem}[CL30]
+For an absolute $\rho>0$, all sufficiently large $M$ and every
+fan-in-two monotone circuit $D$ of size $s$,
+\[
+ P_+[D=1]-P_-[D=1]\le (s+1)2^{-\rho c}.
+\]
+The direction matters. The reverse gap can be large.
+\end{theorem}
+\begin{proof}
+We give the details of the strengthening of \cite[Section 2]{ckr}.
+Constants can be propagated first. In their notation let $B$ be
+the absolute constant of Lemma 2.11. Take $T\ge\max(100B,16)$.
+By Lemmas 2.11 and 2.18, the trimmed closed approximator $A$
+has minterms of length at most $\lfloor c/2\rfloor$, with at most
+$(6Bc\log p)^\ell$ of length $\ell\ge1$, and
+\[
+ \Pr[D(Y)=1,A(Y)=0]+\Pr[D(N)=0,A(N)=1]\le s2^{-\Omega(c)}.
+\]
+Choosing $T$ larger than in their displayed parameters preserves
+this estimate. In the trimming sums of Lemmas 2.15--2.18 the ratio
+$6Bck\log p/p$ is at most $1/8$ and the product bound also has a geometric tail. Closure error is at most $p^{-c}$.
+Rounding changes only the absolute exponent.
+
+For clarity, the product tail follows by summing over minterms of
+lengths $i,j\le c/2$ whose union has size $\ell>c/2$. One must
+count distinct unions, since overlapping pairs need not have
+probability $(k/p)^{i+j}$. Apply the closed-function bound to
+the closure of the product as in Lemma 2.18: a lost positive has a
+minterm in that closure of size in $(c/2,c]$ because the original
+pair already supplies a witness of size at most $c$. The OR case
+has the same upper bound. This gives the claimed geometric tail
+directly.
+
+Pairwise independence and the collision bound give
+$\Pr[|Y|>k/2]
+\ge1-(k-1)/p$. A union bound gives
+$\Pr[f(N)=1]\le p^c2^{-k/2}=2^{-\Omega(k)}$.
+For any $\ell\le c$ prescribed coordinates, the probability all occur
+in $Y$ is at most $(k/p)^\ell$ by polynomial independence.
+If $A$ is nonconstant with minimum minterm length $r\ge1$, then
+\[
+ P_+[A=1]\le 2\sum_{\ell\ge r}8^{-\ell}
+ =\frac{16}{7}8^{-r}\le 2^{-r}\le\Pr[A(N)=1].
+\]
+The final inequality uses a single shortest minterm. Constant
+approximators satisfy the comparison directly. Conditioning $N$ to
+$N^-$ changes probabilities by at most $2^{-\Omega(k)}$.
+Conditioning the positive error event costs at most a factor two.
+Combine these bounds and decrease $\rho$ if necessary.
+\end{proof}
+
+\paragraph{Embedding.}
+Fix a star of $p$ edges in the $M$-vertex graph. As in \cite{scat},
+encode a polynomial-time verifier for a permitted image contained in
+a guessed set $y$ by a polynomial-size 3-CNF. Make a binary part per
+variable and a part of satisfying local assignments per clause, joining
+compatible choices across parts. A mandatory singleton center is joined
+to each choice $y_i=1$ by free bit $x_i$, with its other edges present.
+Thus a full transversal exists exactly when $\exists y\le x:f(y)=1$,
+equivalent to $f(x)=1$. With $L$ parts and $V$ vertices, add
+$M/2-L$ universal clique vertices and $M/2-(V-L)$ isolates.
+Both counts are nonnegative eventually since $V=\mathrm{poly}(p)$.
+All tests below operate on the free bits. A full circuit monotone on
+the star yields such a test by fixing the host.
+
+\section{Finite and adaptive versions}
+\begin{theorem}[CL31]
+Fix $D_0\ge1$, let $B_0=\lceil M^{D_0}\rceil$ and $\epsilon=1/M$.
+There are paired lists of $L=O(M^2 B_0\log(B_0+p))$ true positive
+and true negative examples on this host such that every monotone
+circuit of size at most $B_0$ has empirical positive acceptance minus
+negative acceptance at most $\epsilon$. Such lists exist with
+probability at least $1-\exp(-\Omega(B_0\log(B_0+p)))$ for sufficiently
+large constant in $L$ under independent conditioned sampling.
+\end{theorem}
+\begin{proof}
+CL30 bounds the population gap by $\epsilon/2$ eventually.
+There are at most $2^{O(B_0\log(B_0+p))}$ topologically encoded
+circuits, including their input addresses. Hoeffding's inequality
+for paired differences in $[-1,1]$ and a union bound give the result.
+The list can precede the choice of circuit. For sampling without a
+membership oracle, resample short polynomial images, and use uniform
+negative candidates. The chance that any negative label is wrong
+is at most $L2^{-\Omega(k)}=o(1)$. The high probability estimate
+above concerns conditioned sampling only.
+\end{proof}
+
+\paragraph{One list for all placements.}
+A single list on $p$ coordinates works for every compatible host
+projection, even if the placement and the test are both selected
+after inspection. Indeed any such test restricts to one of the
+circuits already counted. This includes any forbidden set touching
+at least $2p$ vertices. In its graph remove isolates and take a
+maximal independent set. Each side touches the other at every vertex.
+Use $p$ vertices from the larger side as leaves, assigning each a
+neighbor across the cut. Replace the one center by a mandatory singleton
+part per distinct neighbor as in \cite{scat}, fixing all other edges.
+The list is universal in token coordinates. The full graphs change
+with the host.
+
+\paragraph{A size control.}
+Any valid pair of lists of length $L$ has a perfect monotone test of
+size at most $L(p+1)$ by OR of the positive supports as conjunctions.
+A negative support cannot contain a positive one. This rules out
+unlimited post-sample circuit budgets.
+
+\begin{theorem}[CL32]
+Let $X$ be equally likely to come from $P_+$ or $P_-$ with its
+corresponding label $Z$. A randomized selector seeing $X$ chooses
+an index $J$ of a monotone circuit $D_J$ of size at most $s$ from
+an arbitrary fixed finite library. If accuracy is $1/2+\delta$ then
+\[
+ I(J;X)\ge \frac{2}{\ln 2}
+ \left(\delta-\tfrac12(s+1)2^{-\rho c}\right)_+^2 .
+\]
+If each test is sound on all negatives and a selector on positives
+alone achieves acceptance probability $\alpha$, then under that law
+\[
+ I(J;X)\ge \alpha\big(\rho c-\log(s+1)\big)-H_2(\alpha).
+\]
+\end{theorem}
+\begin{proof}
+Compare the joint law with the product of its marginals. In the
+product the test is independent and CL30 bounds its accuracy. The
+label is determined by $X$. Pinsker's inequality in bits proves the
+first claim. For the second use data processing onto the acceptance
+event. Its product probability is at most $(s+1)2^{-\rho c}$.
+Expand binary relative entropy and drop its nonnegative second
+cross-entropy term.
+\end{proof}
+For a circuit with negative literals each fixed mask of \cite{scat}
+keeps positive variables inside the mask and sets their complements
+to zero. Outside it set positives to zero and complements to one.
+The resulting test is bounded by $f(X\cap\mathrm{mask})\le f(X)$.
+CL32 therefore charges information even for correlated, randomized,
+partially successful mask choices. It does not charge that many gates.
+Without soundness, two constant tests and a selector computing the
+answer achieve perfection with one bit. This distinguishes the two
+claims and exposes the cost of the selector.
+
+\section{Two conditional routes}
+\paragraph{Weak sample transfer W (open).}
+Write $S_M$ for unrestricted minimum HALF-CLIQUE size.
+For some fixed integer $d\ge1$ and infinitely many even $M$, put
+$B=\lceil(M+S_M)^d\rceil$. On every valid paired list of length
+$L=\lceil C M^2 B\lceil\log(B+p)\rceil\rceil$ from the two supports above,
+some monotone test of size at most $B$ achieves empirical gap
+strictly greater than $1/M$. Here $C$ is a sufficiently large
+absolute constant as in CL31. Tests may depend on the entire list.
+They may err on both classes and have no off-list obligation.
+
+\begin{theorem}[CL33]
+W implies $\mathrm{NP}\not\subseteq\mathrm P/\mathrm{poly}$ and
+hence $\mathrm P\ne\mathrm{NP}$. The exact cover transfer in
+\cite{scat} with matching parameters implies W.
+\end{theorem}
+\begin{proof}
+Under a polynomial bound on $S_M$ the CL31 proof applies verbatim
+to $B$ and contradicts W. More quantitatively, the same sampling
+argument forces $(B+1)2^{-\rho c}>1/(2M)$ whenever W holds at
+a sufficiently large length. For the earlier cover condition, OR
+over all masks of its circuit. This computes $f$ exactly, with
+size bounded by $r(s+1)$ for $r$ masks and circuit size $s$.
+There $\log r=o(c)$ and $s\le(M+S_M)^{O(1)}$. Applying CL30 to
+the exact OR forces $\log(M+S_M)=\Omega(c)$, so the mask factor
+can be absorbed into a fixed polynomial. This gives W even with
+perfect tests. This comparison assumes the same prime and parameter
+choice in both hypotheses.
+\end{proof}
+
+\paragraph{Strength audit.}
+W implies $\log S_M=\Omega(c)$ on a subsequence. Conversely, a
+sufficiently large unrestricted budget can always pay for exact
+monotone DNF enumeration with at most $O(kp^c)$ gates. The log of
+this upper bound is $O(c\log p)$, leaving a quantitative gap.
+No strict logical separation between the two transfers is claimed.
+Unlike the fixed-target CL28 comparison, no limsup over fixed
+clique targets is needed.
+
+\paragraph{A uniform alternative (open).}
+Fix $B_0=M^3$ and the W list length at this budget with a fixed sufficiently
+large integer constant. Encode a list by its $2Lp$ bits in row
+order, positive then negative, with $0<1$. Let $A_M$ be the
+lexicographically first valid list satisfying CL31. Use zero strings
+at exceptional small lengths where none exists.
+\begin{theorem}[CL34]
+If no deterministic polynomial-time algorithm on $1^M$ prints
+$A_M$ for all sufficiently large even $M$, then $\mathrm P\ne\mathrm{NP}$.
+\end{theorem}
+\begin{proof}
+A proposed list has polynomial size. Positive support membership
+has polynomial witnesses (polynomial coefficients). Negative validity
+and the universal circuit test are coNP checks, by guessing a forbidden
+image or a violating circuit. A feasible prefix thus has a
+$\Sigma_2^P$ test, guessing the completion and positive witnesses
+before the universal checks. Under $\mathrm P=\mathrm{NP}$ this
+test is in P. Choose zero whenever the extended prefix is feasible,
+using one call per output bit. This charges all calls and output bits.
+\end{proof}
+Random sampling gives some successful list with high probability,
+not its lexicographic minimum. Hardness of that minimum is unknown.
+The argument uses a standard hierarchy collapse and supplies no
+independent reason for canonical search to be hard.
+
+\paragraph{Barrier audit and provenance.}
+The projection and CL30 use explicit monotone gates. An opaque
+oracle reading $X$ could decide $f$ by a reduction to a PSPACE-complete
+language, including via Boolean points of an algebraic extension.
+CL30 would fail if such tests were allowed. The prefix-search argument
+itself relativizes. These observations do not prove a nonrelativizing
+or nonalgebrizing resolution \cite{aw}. The project notes on sampled
+cuts motivated allowing post-sample choice. CL25 and the scattered
+literal note motivated the common host. All error, information and
+sample bounds are distinct from unrestricted running-time bounds.
+\bibliographystyle{plain}
+\bibliography{CL30}
+\end{document}

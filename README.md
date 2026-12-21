@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## CL30–CL34 · Weak monotone tests on finite HALF-CLIQUE samples · December 21, 2026
+
+[Paper (PDF)](latex/CL30_weak_tests/CL30.pdf) · [LaTeX](latex/CL30_weak_tests/CL30.tex) · [Bibliography](latex/CL30_weak_tests/CL30.bib) · [Checks](latex/CL30_weak_tests/CL30.py) · [Ledger](latex/CL30_weak_tests/CL30.csv)
+
+**P versus NP remains open.** CL25–CL29 required exact polarity removal. The [scattered-literal transfer](latex/scattered.tex) required covering all positives. CL30–CL34 instead allow a different test after each finite list is seen, two-sided errors and just a $1/M$ directional gap. The earlier exact cover condition implies this new sufficient condition at matching parameters. Strict logical weakening is unproved. A strengthened Harnik–Raz estimate gives a common hard list in token coordinates and an information bound for randomized mask selection. Transfer W still entails a strong unrestricted lower bound. A separate uniform criterion needs unproved hardness of printing the first valid list.
+
 ## HC54 · One-address restrictions and parity prediction · December 21, 2026
 
 [Six-page paper](latex/HC54/HC54.pdf) · [LaTeX](latex/HC54/HC54.tex) · [Checks and ledger](latex/HC54/)
