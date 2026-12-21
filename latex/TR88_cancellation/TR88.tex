@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\E}{\mathrm E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\color{teal}\bfseries TR88--TR91 \quad / \quad CONDITIONAL SEPARATION \hfill 21 December 2026}
+\begin{center}
+{\LARGE\bfseries From short descriptions to cancellation\\[3pt] between two sets of computations}
+\end{center}
+\textbf{Status.} The implication is proved. The premise C below is open. No unrestricted lower bound or barrier bypass is claimed.
+
+\section*{1. One fixed test, no missing output requirement}
+Fix a polynomial $q$ taking positive integer values and one deterministic polynomial-time predicate $V(1^n,x,u)$ with access to SAT, for $|x|=n$ and $|u|=q(n)$. Put
+\[
+ F_x=\{u: V(1^n,x,u)=1\}.
+\]
+Require every $F_x$ to be nonempty. These sets can overlap arbitrarily. A record $u$ need not identify $x$. For two strings $x,y$ allow an ordinary Boolean circuit with at most $(n+2)^b$ bits of description for a fixed integer $b$. It selects subsets $P\subseteq F_x$, $Q\subseteq F_y$ by flags on members and supplies forward and reverse functions on records. Require these functions to be inverse bijections between $P$ and $Q$. The empty pairing is always permitted. Write
+\[
+ A=F_x\setminus P,\qquad B=F_y\setminus Q.
+\]
+Call $x$ defeated if some $y$ and some such pairing satisfy
+\[
+ |A|>0,\qquad |A|\ge (1+1/n)|B|. \tag{1}
+\]
+This includes an exact injection of $F_y$ into $F_x$ leaving a single record unmatched when the inverse and image flag are also small.
+
+\textbf{Hypothesis C.} There exist fixed $V,q,b$ as above such that every deterministic ordinary polynomial-time printer $G$ of $n$ bits on $1^n$ has $G(1^n)$ defeated for infinitely many $n$. The competitor and pairing may depend on the output. The predicate and size bound must be fixed before the printer.
+
+\begin{theorem}
+The clock-ratio hypothesis R of TR87 \cite{prev} implies C, and C implies $\mathrm P\ne\mathrm{NP}$.
+\end{theorem}
+The second implication needs neither a compressed description nor a globally missing string. In particular it tolerates an exponentially small relative difference before cancellation. We prove inclusion of sufficient conditions and a strict difference of local tests. We do not separate the two global hypotheses. The use of hashing is related to approximate counting \cite{jer,approx}. We prove the needed certificate bounds directly.
+\newpage
+\section*{2. A sound substitute for an exact count comparison (TR88)}
+We cannot simply query (1) in the polynomial hierarchy. We construct a relation that accepts all pairs satisfying (1) and accepts only strict decreases. Put $q=q(n)$,
+\[
+ t=64(n+q+2)^3,\qquad m=qt,\qquad L=2(m+2).
+\]
+When $B$ is empty, check emptiness universally and exhibit one member of $A$. Otherwise exhibit one member of $B$ and use $S=B^t$ and $U=A^t$, viewed as subsets of $m$-bit strings.
+
+Guess an integer $0\le h\le m$ and $L$ binary affine maps $f_i$ from $m$ bits to $h$ bits. Require each $s\in S$ to be isolated by some $f_i$, meaning that no different member of $S$ has the same image under that map. Assigning the first isolating index and its image gives $|S|\le L2^h$.
+
+Guess $L$ further binary affine maps $g_j$ from $m$ bits to $H$ bits, where
+\[
+ H=h+\lceil\log_2(2L^2)\rceil.
+\]
+Require $\bigcup_j g_j(U)=\{0,1\}^H$. Then $L|U|\ge2^H\ge 2L^2 2^h$, so $|U|>|S|$. Taking roots and restoring equal parts proves $|F_x|>|F_y|$.
+
+\textbf{Completeness.} Under (1), $|U|/|S|\ge 2^{t/n}$ since $(1+1/n)^n\ge2$. Choose $h=\lceil\log_2(2|S|)\rceil$. Then $2^H\le16 L^2 |S|$ and $|U|\ge2^{H+1}$. Indeed with $r=n+q+2\ge4$, $L\le132r^4$ and $t/n\ge64r^2>\log_2(32L^2)$. In particular $H<m$.
+
+For a fixed $s$, a random affine map fails to isolate it with probability at most $(|S|-1)2^{-h}<1/2$. For a fixed target of a random $g_j$, the number of preimages in $U$ has mean $|U|2^{-H}\ge2$ and variance at most its mean by pairwise independence. The probability of zero is at most $1/2$. Independence across maps and a union bound give failure probability at most $(2^m+2^H)2^{-L}<1$. No sampled map is trusted.
+\newpage
+\section*{3. Selecting a safe output (TR89)}
+The test guesses $y$, the pairing and hash data. Check both inverse identities and membership on all flagged members, in both directions. Failure of isolation is witnessed by one $s$ and a list of $L$ collision partners, one for each map. Coverage asks universally for a target and existentially for a map index and a tuple mapping to it. These checks fit a fixed existential, universal, existential prefix over a polynomial-time matrix with SAT queries. Thus certified defeat is in $\Sigma_4^P$ and existence of a string extending a proposed prefix with no certified defeat is in $\Sigma_5^P$. These upper bounds need no promises on near ties.
+
+At every length a minimum-cardinality fiber has no certified defeat. Assuming $\mathrm P=\mathrm{NP}$, the fixed prefix language is in P. Starting at the empty prefix, append zero if a safe extension exists through zero and one otherwise. This gives one ordinary polynomial-time printer avoiding all certified defeats at every length. By completeness it avoids (1), contradicting C. We never need to find a global minimum or follow a possibly exponential chain of comparisons.
+
+\textbf{Charges.} The two families cost $O(L(m+1)^2)$ bits with $H=O(m)$. The universal collision list costs $O(Lm)$ bits. A coverage witness uses $m+O(\log L)$ bits. The pairing costs $(n+2)^b$ bits plus polynomial evaluation time. A matrix evaluation uses $O((L+1)t)$ record checks up to constant factors, polynomial circuit simulation, affine arithmetic and explicitly written SAT queries. There is no table of tuples. If the collapsed prefix decider costs $O(n^a)$ including internal work, the printer costs $O(n^{a+1}+n^2)$ time and $O(n^a+n)$ peak space by sequential reuse. The exponent is unknown and may depend on all fixed parameters.
+
+\textbf{A stronger necessary consequence.} C also forces a unary language in $\mathrm P^{\Sigma_5^P}$ outside P. Take bit $i$ of this same greedy construction with prefix oracle, encoded at unary length $n(n-1)/2+i$, $1\le i\le n$. An ordinary polynomial-time decider for these bits would yield a printer by $n$ calls at lengths at most $n^2$. This identifies a substantial remaining demand even without clocks.
+\newpage
+\section*{4. Embedding all clocks (TR90)}
+Recall R. For every integer $R\ge1$ there is an integer $c\ge2$ such that every ordinary $O(d^{Rc})$ printer on $1^d$ of $N=2d-1$ bits is covered infinitely often at dyadic $d$ by the fixed TR87 SAT interpreter in $d^c$ steps with some payload shorter than $N$. Header, data, query writing and output are charged.
+
+Use lengths $n=(2c+1)d^c$ for dyadic $d\ge2$. The odd part recovers $c$, and divisibility of the binary valuation by $c$ recovers the exponent of $d$. Reject malformed scales into a trivial case where every fiber consists only of the zero record. Use $q(n)=n+1$. At a valid length every fiber contains the zero record. Also accept a leading one, followed by the $N$-bit word $0^{N-|w|-1}1w$ and zero padding to length $n+1$, exactly when the clocked interpreter on $(1^d,w)$ prints the first $N$ bits of $x$. The single predicate runs in polynomial time with SAT since $d^c\le n$.
+
+Given a printer of time $O(n^a)$, $a\ge1$, choose $R=a+3$ and obtain $c$ from R. Simulate the printer at these lengths and truncate to $N$ bits. For fixed $c$, constructing the unary input, simulation on a fixed multitape machine and truncation fit $O_c(d^{Rc})$. Thus infinitely often the fiber has an extra member. Some $N$-bit prefix is missing by counting, so choose a competitor beginning with it. Pair just the zero records by equality. Then $B$ is empty and $A$ is nonempty. One constant exponent covers the simple pairing circuits. This proves R implies C.
+
+\section*{5. What the new test can see (TR91)}
+For $q=n+1$ take the entire record universe for $x\ne0^n$ and omit just $0^q$ for $x=0^n$. Pair all nonzero records by identity. Every nonzero output loses by one record despite full support and relative excess $1/(2^q-1)<1/n$. For $n\ge2$ most outputs cannot be covered by a particular short decoder if it has fewer than $2^{n-1}$ valid descriptions, yet all nonzero outputs lose. The zero printer survives. This example proves no asymptotic hardness.
+\newpage
+\section*{6. Where the proof stops}
+\textbf{A control with no short description.} Even for any fixed decoder with all $2^n-1$ possible shorter payloads, choose a missing $x$ and choose a simple distinguished minimum different from it. One of the two fixed versions of the example, with distinguished minimum $0^n$ or $1^n$, defeats missing strings at infinitely many lengths by pigeonhole. This compares tests on strings. The missing strings need not form a polynomial-time sequence.
+
+\textbf{The common rule matters.} If $V$ may be chosen after $G$, simply give $G(1^n)$ one extra record over a common singleton at each length. This satisfies the modified premise unconditionally. If comparisons need not be tied to the same cardinality function, cycles can leave no safe output. Even a correct comparison at almost every edge is insufficient for the minimum argument.
+
+\textbf{Oracle audit.} With a PSPACE-complete Boolean oracle available to printers and verifiers, all of the padded checks can be carried out in polynomial space by enumerating the quantified strings and recycling workspace. This holds also if the verifier can query multilinear extensions of the oracle over a fixed finite field, with explicit field elements. Sum the Boolean interpolation terms one at a time. A printer with the Boolean oracle therefore finds safe outputs at every length. As in TR87, the transfer does not supply a nonrelativizing or nonalgebrizing proof \cite{aw}. A missing step must use special features of an actual ordinary printer to force comparisons for a single fixed rule.
+
+\textbf{Research target.} For two candidate outputs one may now match records on shared computations and leave only a small directional imbalance among exceptions. This avoids an absolute bound on the common part. But a repeated gate pattern is not a bijection of activated records. Both inverse identities must hold, and the same fixed predicate must defeat every ordinary polynomial-time printer infinitely often. Neither hypothesis R nor C is established.
+
+\textbf{Reproduction.} Run \texttt{python3 check.py}. The checks concern finite pairings, the clock encoding and the isolation and coverage tests on small sets. They do not decide C.
+\small\bibliographystyle{unsrt}\bibliography{references}
+\end{document}

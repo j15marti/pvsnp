@@ -1,0 +1,6 @@
+ID,Source,Claim,Charge,Status
+TR88,Residual comparison,Isolation and coverage imply strict decrease,O(L(m+1)^2) map bits and O(Lm) collision bits,proved
+TR89,TR88,Safe prefix search,Sigma5 prefix and n adaptive calls,proved under P=NP
+TR90,TR87,Embedding of all clocks,n=(2c+1)d^c and fixed polynomial SAT predicate,proved implication R to C
+TR91,Full support control,Unit gap after pairing,O(q log(q+1)) description,proved local example
+C,Fixed predicate,Infinitely many defeats per printer,Fixed pairing exponent before printer,open

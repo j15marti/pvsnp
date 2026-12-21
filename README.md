@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## TR88–TR91 · Conditional separation by cancellation · December 21, 2026
+
+[Paper (PDF)](latex/TR88_cancellation/TR88.pdf) · [LaTeX](latex/TR88_cancellation/TR88.tex) · [Finite checks](latex/TR88_cancellation/check.py) · [Results](latex/TR88_cancellation/results.txt) · [Ledger](latex/TR88_cancellation/ledger.csv)
+
+**Conditional only. P versus NP remains open.** We prove [TR87’s clock-ratio hypothesis R](latex/TR84_clock_ratio/TR84.tex) ⇒ C ⇒ P ≠ NP. TR87 required recovery from a shorter payload. C permits every output to have records and distinct outputs to share them. A circuit pairs equal parts of two sets of records. Only the unmatched counts need an inverse-polynomial relative gap. A single extra record can suffice even when the original counts are exponentially large.
+
+**What changed in the proof.** Two families of affine maps certify a strict decrease after cancellation. A fixed prefix query finds an undefeated output under P = NP without following a long descent or comparing exact counts. The open step is to force infinitely many defeats of every polynomial-time printer with one fixed rule. The example separates the local tests. Strict separation of the global hypotheses and a barrier bypass remain unproved.
+
 ## One template for all clocks · Conditional refinement · December 21, 2026
 
 [Three-page LaTeX proof](latex/forbidden_record_2026-12-21/One_Template.tex) · [Previous forbidden-record theorem](latex/one_forbidden_record.tex)

@@ -1,0 +1,5 @@
+partial bijections 2840
+isolated sets, covering sets 113 6561
+ordered distinct pairs 56
+clock encodings 992
+unit gaps 12
