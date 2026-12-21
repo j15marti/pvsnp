@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Pclass}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\E}{\mathsf E}
+\title{Adaptive fractional range coverage implies $\Pclass\ne\NP$\\
+\large A conditional separation criterion with overlapping Boolean output blocks}
+\author{P versus NP research program}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A canonical Boolean table simultaneously defeats polynomial-size ordinary indexed generators of sound restricted output ranges on arbitrary overlapping blocks. The obstruction measures fractional packing of range deficits, rather than the absolute values, pairwise parity, proof lengths, or a predetermined disjoint partition. We prove existence by Finner's inequality and constructibility in polynomial expanded-table time with one fixed fourth-level polynomial-hierarchy oracle by encoding a sparse rational packing. Under $\Pclass=\NP$, this yields a source in $\E$. A single unproved hypothesis of succinct ordinary Boolean range-certificate coverage then implies $\Pclass\ne\NP$. The criterion weakens the preceding relative-output coverage hypothesis, and admits forbidden-word certificates and shared-interface maps. The coverage hypothesis, unrestricted lower bound, and nonrelativizing and nonalgebrizing closure are not established.
+\end{abstract}
+
+\section{Model and provenance}
+Use a fixed finite complete fan-in-two Boolean basis, arbitrary sharing and fanout, explicit circuit descriptions and ordinary bit-cost computation. The source is a function on $X_n=\{0,1\}^n$, with $N=2^n$ table entries and $n\ge1$. A block $S$ is a nonempty increasing list of at most $n$ distinct addresses, padded to a fixed $O(n^2)$-bit representation with size field $k=|S|$. A range generator $D$ is an ordinary multi-output circuit taking a block and an $n$-bit seed $z$. At seed zero its metadata give an active flag and an $(n+1)$-bit integer $M_S$. Only well-formed active blocks with $1\le M_S\le 2^k$ are used. On a seed $0\le z<M_S$, the first $k$ data bits give the word $G_S(z)$. The possible words form $R_S=\{G_S(z):0\le z<M_S\}$. Soundness for a table $h$ means $h|_S\in R_S$ for every active block. Surjectivity of the seed map onto a prescribed set or injectivity is not required. The generator is independent of the table at execution; it may have hardwired advice, charged in its description. All circuit sizes count internal gates, with inputs and output ports charged through the description bound below. Metadata evaluated at zero are used consistently for all seeds.
+
+The construction extends canonical relational counting U1580 \cite{btsr} and sparse block exclusion U3472 and basis-free nonlinear exclusion U3473 \cite{sir}. U3473 already contains a more general linear-projection counting inequality. The particular addition here is a fixed-level canonical prefix test for an exponentially numerous collection of arbitrary overlapping coordinate blocks and indexed nonlinear range maps, using sparse packings. It is distinct from the target-query adaptive-noise construction U3479 \cite{noisy}; the generator here does not query table bits. The prior neighboring parity hypothesis RC \cite{rc} is included through a matching argument. U0405--U0406 \cite{wir} supply indexed clause verification and matching identities, not an acquisition theorem.
+
+\section{Fractional range deficit}
+For an active block define the exactly dyadic nonnegative score
+\[
+ d_S=\max\left\{ k-\lceil\log_2 M_S\rceil,\ 1-M_S/2^k\right\}.
+\]
+Both terms are bounded above by $\log_2(2^k/M_S)$: the first by rounding, the second by $1-t\le-\log_2 t$ for $0<t\le1$. In particular $d_S\le k$. A packing has nonnegative weights $w_S$ satisfying $\sum_{S\ni x}w_S\le1$ for each $x\in X_n$. Its score is $J=\sum_S w_S d_S$. Denote the maximum score by $J(D)$, using zero for the empty active family.
+
+\begin{lemma}[Fractional range bound]\label{l:finner}
+For independent uniform table bits and fixed $D$ and feasible packing,
+\[
+ \Pr[D\text{ is sound}]\le \prod_S (M_S/2^{|S|})^{w_S}\le 2^{-J}.
+\]
+\end{lemma}
+\begin{proof}
+Apply the product-space inequality of Finner \cite{finner} to the indicator functions $f_S=\mathbf1_{h|_S\in R_S}$ and the fractional packing, omitting zero weights. For completeness, integrate a coordinate at a time. For the functions containing that coordinate use ordinary H\"older with exponents $1/w_S$ and a constant factor of exponent $1/(1-\sum w_S)$ when there is slack. Replace each such function by $(\mathbb E_x f_S^{1/w_S})^{w_S}$, still a function of the remaining coordinates. Retain the same weights; all remaining load inequalities hold. Induction yields $\mathbb E\prod f_S\le\prod (\mathbb E f_S^{1/w_S})^{w_S}$. For indicators $\mathbb E f_S\le M_S/2^{|S|}$, yielding the claimed estimate. Dropping any blocks outside the support of the packing only enlarges the event.
+\end{proof}
+
+\begin{lemma}[Sparse exact packing witness]\label{l:sparse}
+If $J(D)>B$ for a rational $B$, a witnessing packing can be specified by at most $N$ blocks and rational weights with $O(N\log(N+2))$ bits each.
+\end{lemma}
+\begin{proof}
+The finite linear program has one variable per active block, one unit-capacity row per address, and nonnegativity constraints. Each variable is bounded by one. An optimal vertex exists. At a vertex with $r$ positive weights, the tight capacity rows restricted to this support have rank $r$; otherwise a nonzero null direction permits sufficiently small perturbations of both signs while maintaining all slack and positivity, contradicting extremality. Thus $r\le N$. Choose $r$ independent tight rows. The positive weights solve an invertible $r\times r$ zero-one system with right side all ones. Cramer's rule and Hadamard's determinant bound give the claimed bit bound for numerators and denominators. The bits of the objective coefficients are $O(n)$ because the first score term is an integer and the second dyadic. Hence the score and every load comparison of a listed packing are exact in time polynomial in $N$, even by multiplying the denominators.
+\end{proof}
+
+\section{Canonical source and acquisition}
+\begin{theorem}[Overlapping nonlinear range obstruction]\label{t:source}
+For an absolute integer $K$, there are tables $h_n$ for which every sound size-$s$ ordinary generator satisfies
+\[
+ J(D)\le B(n,s):=K(s+n^2+1)\lceil\log_2(s+n^2+2)\rceil.
+\]
+The lexicographically first such table at length $n$ is constructible in time polynomial in $N$ with a fixed $\Sigma_4^P$ oracle on explicit padded inputs. In particular the bit language $h\in\E$ under $\Pclass=\NP$.
+\end{theorem}
+\begin{proof}
+For each $s\le N$, descriptions of size-$s$ generators with the specified ports number at most $2^{L(n,s)}$, where $L=K_0(s+n^2+1)\lceil\log_2(s+n^2+2)\rceil$ for an absolute $K_0$. This follows by specifying type, ordered predecessors and output wires, plus the prescribed port layout. For each generator with $J(D)>B$, fix an optimal packing independently of the random table. Lemma~\ref{l:finner} bounds its soundness probability by $2^{-B}$. Sum over generators and integer sizes; choosing $K-K_0\ge3$ makes the sum less than one. For $s>N$, no check is needed: $J(D)\le\sum_S w_S|S|\le N\le B(n,s)$. Existence follows.
+
+For the constructive claim, the prefix question takes $n$, an explicit prefix, and unary padding of length $N$ (reject malformed encodings). Existentially guess an $N$-bit extension $h$, universally challenge a description of $D$ with size at most $N$ and a packing $\mathcal Q$ encoded as in Lemma~\ref{l:sparse}, existentially choose a block $S$, then universally challenge an $n$-bit seed $z$. The regular deterministic matrix is
+\[
+\begin{split}
+ &\big[ D,\mathcal Q\text{ invalid or }J(\mathcal Q)\le B(n,s)\big]\\
+ &\quad\lor\big[S\text{ active for }D\ \land (z\ge M_S\ \lor\ G_S(z)\ne h|_S)\big].
+\end{split}
+\]
+Packing validity includes sorted distinct blocks, positive rational weights, activity, and all capacity constraints, tested without enumerating unlisted blocks. Universal challenges pad to polynomial length in $N$; the first disjunct covers malformed ones. The block in the second disjunct need not belong to the packing. If $D$ is unsound there exists a block outside its range, which witnesses every valid high-score challenge. If $D$ is sound, no such block exists, so precisely the high-score packings are forbidden. Lemma~\ref{l:sparse} ensures no violation is missed. All arithmetic, indexing and gate computations in the matrix take polynomial time in the expanded input length. There are four fixed quantifier blocks, irrespective of $n$, $s$ or the number of blocks. Greedy recovery makes $N$ paid prefix decisions; PH collapse makes each polynomial in $N$. The returned bit is therefore in $\E$. No enumeration of the $N^{\Theta(n)}$ possible block descriptors or of all seeds is performed by the deterministic matrix.
+\end{proof}
+
+\begin{corollary}[Sound certificate range acquisition]\label{c:acq}
+Under $\Pclass=\NP$, fix the canonical source in Theorem~\ref{t:source}. For any fixed sound bounded-certificate system with a verifier in a fixed level of PH, and a fixed polynomial cap on the entire certificate, the maximum fractional score of its certified range maps is $n^{O(1)}$.
+\end{corollary}
+\begin{proof}
+Soundness means every accepted certificate on block $S$ describes a valid $M_S,G_S$ for which $h_n|_S$ belongs to the image. Add an inactive marker for blocks with no certificate. For an active block, select the minimum integer $M_S$ among all witnesses satisfying the cap, and then a canonical witness with this minimum. The bound-existence predicate and the witness-prefix predicates are fixed PH languages; the cap is unary and polynomial in $n$, including address widths. Under collapse use polynomially many bitwise decisions to perform this selection, and evaluate the selected polynomial-size map on $z$. This combined ordinary polynomial-time procedure has a size-$n^{O(1)}$ circuit $D$. Selection may depend on the block but does not read the hard table. A smaller $M_S$ never decreases the score. Multiple certificates for the same block give only one packing variable, since merging their weights and using the smallest $M_S$ can only improve the score and preserves load. Thus every feasible certified score is bounded by $J(D)$ and Theorem~\ref{t:source}.
+\end{proof}
+
+\section{A specific ordinary Boolean certificate system}
+Let $C_n$ be a fixed polynomial-time gate-indexable ordinary circuit family of size $2^{O(n)}$, with topologically ordered gates and one output. Form $k$ copies with input assignments fixed by the block addresses. Their gate axioms are the actual constant-width truth-table CNF for each gate, authenticated by the family decoder. Define three allowed kinds of certificates. Each complete description, including all auxiliary circuit descriptions, proof-line index widths, gate addresses, and binary proof lengths, must fit a specified unary cap.
+\begin{description}
+\item[] \emph{Shared-interface range.} Supply a small Boolean extractor producing an $n$-bit seed from named genuine gate bits of the $k$ copies (constants also allowed), an $(n+1)$-bit bound $M$, a small map $G$ with $k$ output bits, and an indexed ordinary resolution proof refuting
+\[
+ \{\text{all authenticated fixed-input gate axioms}\}
+ \cup \{z\ge M\ \lor\ (o_1,\ldots,o_k)\ne G(z)\}.
+\]
+Use deterministic gate definitions and a true unit on the indicated disjunction to encode the latter formula. The extractor, comparator and map are charged. The proof establishes that the actual seed is valid and the actual output tuple equals its mapped word. It does not need to disclose the actual seed.
+\item[] \emph{Forbidden word.} Supply a word $y$ and an indexed resolution refutation of the authenticated gate axioms together with all $k$ output unit assignments equal to $y$. Return $M=2^k-1$ and the arithmetic skip map $G(z)=z+\mathbf1_{z\ge y}$ in the $k$-bit word ordering. Its image excludes exactly $y$.
+\item[] \emph{Relative parity.} For $k=2$, accept the indexed degree-two polynomial-calculus parity refutation of \cite{rc}, whose authenticated source is the two circuit copies over $\mathbb F_2$ with the asserted wrong parity. For certified correct parity $d$, return $M=2$, $G(0)=(0,d)$ and $G(1)=(1,1-d)$.
+\end{description}
+The small maps in the last two modes are constructed by the verifier, with descriptions polynomial in the cap and $n$. The ordinary indexed resolution format returns line type, source axiom index or earlier parent indices and pivot, and literal-membership bits. A universal challenge ranges over lines and literal indices, verifies the axiom or exact resolvent, required pivot membership, well-founded parent order, and final empty clause. Illegal literals are excluded by the fixed universe of variables. This is the width-independent local verification mechanism of U0405 in its resolution special case. The PC mode uses the authenticated degree-two coefficient checker of \cite{rc}. Every gate equation is indexed from the source, not chosen by an untrusted proof generator. Local verification of a supplied indexed proof is in coNP in the cap and $n$; existence of a proof is in $\Sigma_2^P$. Ordinary resolution and PC soundness and induction on line order establish soundness unconditionally. No claim of succinctness follows from that verification bound.
+
+\begin{hypothesis}[Adaptive range coverage, ARC]\label{h:arc}
+For every fixed polynomial-time gate-indexable ordinary Boolean family $C_n$ with size $2^{O(n)}$ on $n$ inputs, there exists a fixed integer $a$ such that infinitely many lengths $n$ admit a fractional packing of blocks of sizes $1$ through $n$, whose certified maps in the preceding system have total score at least $2^{\lfloor\sqrt n/2\rfloor}$, under the full per-block cap $n^a$.
+\end{hypothesis}
+The threshold can be replaced by growth faster than every polynomial along a family-dependent subsequence. No uniform acquisition of the certificates is assumed. ARC is open.
+
+\begin{theorem}[Conditional separation]\label{t:sep}
+ARC implies $\Pclass\ne\NP$ and thus $\mathsf{FP}\ne\mathsf{FNP}$ in the polynomially balanced search sense.
+\end{theorem}
+\begin{proof}
+Assume $\Pclass=\NP$. Compute the canonical source of Theorem~\ref{t:source} in deterministic time $2^{O(n)}$. A fixed deterministic algorithm can be simulated by a fixed-model Turing machine within another $2^{O(n)}$ bound. Unroll it as a padded space-time tableau with constant-arity local updates for each cell and time, fixed output convention and exponential horizon. The resulting ordinary circuit has $2^{O(n)}$ gates, and its gate type, predecessors and output address are uniformly computable in polynomial time on the binary indices of length $O(n)$. Apply ARC to precisely this family. Corollary~\ref{c:acq}, using its fixed coNP certificate verifier and the fixed cap furnished by ARC, bounds all certified packing scores by a fixed polynomial in $n$. This contradicts the stipulated superpolynomial score on infinitely many lengths. The usual SAT search-to-decision self-reduction gives the search consequence.
+\end{proof}
+
+\section{Comparison and the physical-circuit contraction target}
+The previous RC hypothesis \cite{rc} implies ARC: the hypercube graph of its certified neighboring pairs has maximum degree $n$. A maximal matching covers all participating vertices within distance at most one of its endpoints, so a matching has size at least the participating vertex count divided by $2(n+1)$. Each matched pair has score one in the parity mode. This exceeds the smaller ARC threshold eventually. The proof does not need to recover the correct parity at all in the other modes. A certified exclusion on a block of size $k$ has score at least $2^{-k}$; logarithmic-size blocks therefore pay only a polynomial density loss. An authenticated image generated by $r<k$ interface bits has $M=2^r$ and gives score at least $k-r$, even if none of the actual interface values can be found. This is the useful circuit-structure target: compress the number of possible output words while charging the proof that authenticates the compression.
+
+The target is not automatic. A controlled output $bH(x)$ has relative parity $H(x)$ when $b$ is flipped, despite a change localized to the final output gate after the input change. Its pair excludes words with the $b=0$ output equal to one, without learning $H(x)$, illustrating why exclusions can be easier. But adding a dummy control changes the hard source; it cannot deliver a free contradiction on the same table. Moreover a shared $k$-bit register with mutually unrestricted bits $u_1,\ldots,u_k$ and an address-controlled multiplexer can expose $u_i$ at lane $i$. Across the $k$ lanes its possible joint word ranges over all $2^k$ values as the common unresolved register varies. Hardware sharing, a common interface, or occurrence cancellation alone therefore gives no positive deficit. This is a control for inferences from an unresolved cut, not a counterexample to ARC for a fixed-input deterministic family.
+
+A direct sufficient subgoal is a polynomial-cap ordinary gate proof that on superpolynomially many fractionally packable blocks, the output factors through fewer unresolved interface bits than the number of output lanes, or that at least one word is impossible on logarithmic blocks. Circuit SAT sweeping and automatic test-pattern generation give local observability and fault-miter techniques \cite{abc,atalanta}; they supply practical candidate searches, not this universal coverage statement. The earlier range-checkpoint work RCA-1/2 \cite{rca} also identifies the need to charge the solver and avoid a circular exponent assumption. The present source uses neither a uniform exponent over increasing hierarchy depth nor a recursive free checkpoint.
+
+\section{Barrier and resource audit}
+The counting argument and fixed PH collapse alone are not a nonrelativizing or nonalgebrizing mechanism. They do not exploit an ordinary gate identity in any mandatory acquisition step. Ordinary gate truth tables and indexed formal refutations are the proposed location for such a mechanism: unbounded oracle gates do not have the same fixed local truth-table axioms, and Boolean word exclusions are not themselves sound statements about arbitrary low-degree extensions. Those observations do not prove that ARC can be established, nor that a future proof of it escapes algebrization as defined by Aaronson and Wigderson \cite{aw}. The same warning applies to natural-proofs claims.
+
+All shared work in a range map is charged once in its actual circuit description. The certificate cap restricts the actual indexed description, not the expanded proof size. The packing union bound charges information only up to the actual capacity of each table bit. The prefix construction is polynomial only in the expanded table length, and runs in E only under the explicit collapse assumption. No free computation history, compact proof acquisition, counting-class collapse, ETH/SETH, monotone-to-general transfer, or generic physical resource lower bound is asserted.
+
+Finite controls were executed using exact integer comparisons: 1,200 randomly generated hypergraph systems on two through eight bits with denominator-eight fractional weights satisfied the probability inequality of Lemma~\ref{l:finner}; all 510 skip maps for word sizes one through eight had exactly the intended image; full unresolved-register images were checked for eight sizes. These are sanity checks, not proof of asymptotic coverage. The mathematical proofs above are separate from the finite checks. ARC remains the missing structural statement.
+
+\begin{thebibliography}{10}
+\bibitem{finner} H. Finner, A generalization of H\"older's inequality and some probability inequalities, Annals of Probability 20(4), 1893--1901, 1992.
+\bibitem{btsr} P versus NP research program, U1580, Bidirectional time-space squeeze, Section 2, December 11, 2026. \url{https://github.com/j15marti/pvsnp/blob/eb679804617a2e4ad5b66e96c20b85a46184b81a/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_bidirectional_time_space_squeeze.md}
+\bibitem{sir} P versus NP research program, U3472--U3473, Conditional sparse implicit refutations, December 21, 2026. \url{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_sparse_implicit_refutations.tex}
+\bibitem{noisy} P versus NP research program, U3479--U3480, Adaptive exclusion, December 21, 2026. \url{https://github.com/j15marti/pvsnp/blob/main/latex/adaptive_exclusion_2026-12-21/Adaptive_Exclusion.tex}
+\bibitem{wir} P versus NP research program, U0405--U0406, Width-free relational resolution, December 10, 2026. \url{https://github.com/j15marti/pvsnp/blob/a96ac60ac83259cb1903fb8373760c5cf00742ee/research/time_indexing_agents/03_algebraic_certificates/2026-12-10_2130Z_width_free_relational_resolution.md}
+\bibitem{rc} P versus NP research program, Relative-output certificate coverage, December 21, 2026. \url{https://github.com/j15marti/pvsnp/blob/main/latex/relative_output_rank_2026-12-21.tex}
+\bibitem{rca} P versus NP research program, RCA-1/2, Range checkpoint avoidance, December 4, 2026. \url{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-04_2300Z_RANGE_CHECKPOINT_AVOIDANCE.md}
+\bibitem{abc} Berkeley ABC, logic synthesis and verification, open-source implementation. \url{https://github.com/berkeley-abc/abc}
+\bibitem{atalanta} Atalanta, automatic test-pattern generation and fault simulation. \url{https://github.com/hsluoyz/Atalanta}
+\bibitem{aw} S. Aaronson and A. Wigderson, Algebrization: A New Barrier in Complexity Theory, ACM Transactions on Computation Theory 1(1), 2009. \url{https://eccc.weizmann.ac.il/eccc-reports/2008/TR08-005/Paper.pdf}
+\end{thebibliography}
+\end{document}
