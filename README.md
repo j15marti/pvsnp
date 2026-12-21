@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Rare synthesis bursts (DCS-11) · Conditional magnification refinement · December 21, 2026
+
+[LaTeX proof](latex/rare_synthesis_bursts_2026-12-21/Burst_Magnification.tex) · [Bibliography](latex/rare_synthesis_bursts_2026-12-21/references.bib) · [Finite checks](latex/rare_synthesis_bursts_2026-12-21/check.py) · [Prior semantic-median proof U1874](research/three_spine_agents/B5_circuit_proof_audit/2026-12-12_193813Z_lsc_semantic_median.md)
+
+**Conditional only. P versus NP remains open.** DCS-11 improves the preceding DCS-10 cumulative-memory target: for the specified ordinary register-bounded exact truth-table minimization decision language, an exact uniform one-pass algorithm under P = NP needs only constant-word space outside O(n) input-free synthesis pauses, with aggregate pause time and peak space bounded by $2^{\lceil\log_2(n+2)\rceil^2}$, independent of the unknown polynomial exponent. Under the weaker assumption NP ⊆ QP, the same fast scan is possible with pause budget $2^{\lceil\sqrt n\rceil}$. Excluding the respective profile implies P ≠ NP or NP ⊄ QP. Both profiles have O(Nn) cumulative bit-rounds for N = 2^n, so their exclusion is a narrower lower-bound target than excluding all O(Nn) algorithms; strictness as a language class is not claimed. The sparse-set reduction check independently excludes a fast direct SAT-to-table transfer at a matched FLMV forbidden profile. The required ordinary lower bound remains open, and neither nonrelativizing nor nonalgebrizing closure is established. Compiled successfully locally; 14,706 rank transitions and 155,400 register-lane comparisons passed.
+
 ## Shared rectangle witnesses in HALF-CLIQUE · December 21, 2026
 
 [Four-page paper (PDF)](latex/rectangle_counts.pdf) · [LaTeX](latex/rectangle_counts.tex) · [Finite checks](latex/rectangle_check.py)
