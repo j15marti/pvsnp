@@ -1,0 +1,8 @@
+Step,Status,Cost or scope,Reference
+Restriction,Established,Smooth distribution minimax,U3499
+Coin test,Proved,w times 2^w copies per trial,HC53 Lemma 1
+Final majority,Proved,O(L times 2^L) wires,HC53 Lemma 1
+Cut expansion,Proved,One branch per assignment to marked outputs,HC53 Theorem 2
+Record search,Conditional on P=NP,Two counting budgets and padded search,HC53 Theorem 2
+Prediction,Open,Either option infinitely often,HC53 Y
+Oracle check,Scoped,Ordinary verifier fixed,U3495

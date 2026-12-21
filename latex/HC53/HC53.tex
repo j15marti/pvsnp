@@ -1,0 +1,89 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Weak parity prediction with a shallow amplifier}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC53 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Conditional theorem \quad / \quad Hypothesis Y is open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\raggedbottom
+\begin{document}
+\titleline{Weak parity prediction with a shallow amplifier}
+\boxtext{\textbf{Conditional result.} HC52's X implies Y, and Y implies $\PP\ne\NP$. The new option admits inverse-polynomial bias and a shared circuit with some unrestricted-depth gates. Y is open. Strict weakness relative to X is unknown.}
+\topic{The fixed verifier}
+Use exactly the unary hierarchy language and machine of HC52 \cite{prev,hc,chen,zak} in $\mathsf{NTIME}(2^n)$ outside $\mathsf{NTIME}(2^n/n)$. The projection verifier \cite{bsv} has $r=n+O(\log n)$ random bits and address bits, $t=\mathrm{poly}(n)\ge1$ queries and a polynomial-size 3-CNF on the answers. Its description is computable in polynomial time. On YES lengths let $\pi$ be the lexicographically first table passing every test. On NO lengths every table passes at most $n^{-10}$ of the tests. Let $D$ be the law of a uniformly chosen query slot on a uniform test, with multiplicities.
+
+A canonical printer takes $1^n$, runs in deterministic $2^{O(n)}$ time and prints $\pi$ or skips. It must print infinitely often and skip all NO lengths. All logarithms are binary unless marked otherwise. Prediction at parameter $h\ge2$ means guessing the XOR of $\pi$ on $k=8t(h+1)$ independent addresses from $D$ with success at least $1/2+2^{-h}$. Only the addresses are supplied.
+
+\topic{Parameters fixed before any printer}
+Fix integers $d\ge1,m\ge2$. Choose an integer $A>4$ so large that $4/A$ is below a Williams counting exponent for depth $d+20$ and modulus $m$ \cite[Theorem 1.2]{count}. No numerical exponent is assumed. Write $b=\lceil\sqrt{\lceil\log(n+2)\rceil}\rceil$ and $u=\lfloor(\log n)/A\rfloor$.
+\boxtext{\textbf{Hypothesis Y.} For every canonical printer, at least one of these options holds on infinitely many printing lengths. Circuits may be nonuniform. Size counts gates, ports and wires.
+
+\textbf{I.} Prediction at $h=b$ by ordinary $\ACC$ of size $2^{2^b}$ with fixed depth and modulus allowed to depend on the printer.
+
+\textbf{II.} Prediction at some integer $2\le h\le u$ by a circuit of size at most $2^{2^u}$ over AND, OR, NOT and $\mathrm{MOD}_m$. Up to $2^u$ marked binary Boolean gates may have arbitrary dependencies compatible with acyclicity. Removing them leaves depth at most $d$.}
+Option I is X up to finitely many lengths. Option II at $h=u$ has advantage between $n^{-1/A}$ and $2n^{-1/A}$ on a longer batch. Y may hold vacuously if no qualifying printer exists.
+\newpage
+\titleline{1 \quad The amplification bound}
+\begin{lem}
+For an ordinary predictor of size $S$ at $h$, there is a proof circuit passing at least half the tests, of size $(S+1)2^{O(2^h)}\mathrm{poly}(t)$ and at most five additional layers.
+\end{lem}
+\begin{proof}
+Put $\eta=2^{-h}$ and $\delta=1/(4t)$. Use the distributional XOR argument of U3499 \cite{prev,xor}. For any distribution $Q\le D/\delta$ pointwise write $D=\delta Q+(1-\delta)R$. Independently expand each draw by this mixture. The chance no draw uses $Q$ is at most $e^{-\delta k}<\eta$. In signs the correlation is at least $2\eta$, so conditioned on at least one $Q$ draw it is at least $\eta$. Fix the mixture choices and all inputs except the first $Q$ draw by averaging. Complement the answer if necessary to absorb the other labels. This gives a signed restriction of correlation at least $\eta$ on $Q$.
+
+Finite minimax against the polytope of such $Q$ gives one distribution over signed restrictions with expected correlation at least $\eta$ against every $Q$. Except on a set of $D$-mass less than $\delta$, pointwise correlation is at least $\eta/2$, since otherwise conditioning on the exceptional set contradicts this guarantee.
+
+\textbf{Replace exact majority.} Use a depth-two coin test, a standard approach to small bias \cite{coin}. At a good address the probability $p$ of a one is at least $(1+\eta/2)/2$ for label one and at most $(1-\eta/2)/2$ for label zero. Set $w=8/\eta$. OR together $2^w$ groups, each the AND of $w$ independently sampled restrictions. For label zero the false-positive probability is bounded by
+\[
+ 2^wp^w\le(1-\eta/2)^w\le e^{-4}.
+\]
+For label one the false-negative probability is at most
+\[
+ (1-p^w)^{2^w}\le\exp(-(1+\eta/2)^w)\le\exp(-e^2)
+\]
+by $\ln(1+x)\ge x/2$ on $[0,1]$. Both errors are below $1/16$.
+
+Take the least odd $L\ge\log(4t)$ independent coin tests. By a union bound over majority-sized subsets the probability of majority error is at most $2^L(1/16)^{L/2}\le\delta$. Use a monotone DNF for this final majority with $O(L2^L)$ wires. The complete charge is $O(Lw2^w(S+1)+L2^L)$, including constants in each restriction. Depth increases by one possible complement and four AND/OR layers. Fix all draws with error at most $2\delta$ under $D$. On a verifier test the expected number of errors is at most $2t\delta=1/2$. This suffices regardless of overlap.
+\end{proof}
+\newpage
+\titleline{2 \quad One printer defeats both options}
+\begin{thm}
+For each fixed parameter choice above, Y implies $\PP\ne\NP$.
+\end{thm}
+\begin{proof}
+For Option II enumerate assignments to the marked outputs. With these outputs replaced by constants, evaluate the unmarked network and check every marked gate equation in parallel. AND the checks with the candidate output and OR over guesses. Acyclicity ensures consistency gives the true output. Each binary relation on the two inputs and output can be checked by constant-size DNF with negations. The total size is $2^{O(2^u)}$ and depth at most $d+5$. The lemma therefore yields a proof circuit of depth at most $d+10$, modulus $m$, and size at most $B=2^{\lceil n^{2/A}\rceil}$ eventually. Option I yields a proof circuit of size at most $F=2^{2^{3b}}$ eventually with fixed depth and modulus.
+
+For fixed $j\ge2$ call a YES length hard if no proof circuit in the following union beats soundness. The first class permits size $F$, depth at most $j$ and any one modulus from $2$ to $j$. The second permits size $B$, depth at most $d+10$ and modulus $m$. Both use ordinary gates.
+
+Infinitely many lengths are hard for each fixed $j$. Otherwise guess a circuit, compose it with the projections and 3-CNF, and count accepting random strings exactly. NO lengths always reject. Hardwire the finite exceptions. For the first class $\log F=n^{o(1)}$, so a positive counting exponent suffices for each fixed depth and modulus. For the second the composite has depth at most $d+20$ and log size at most $n^{2/A}+O(\log n)$, within the chosen exponent. In each case Williams's time $2^{r-r^\epsilon}$ absorbs polynomial overhead, including nondeterministic machine simulation \cite{acc,count}. Descriptions take $2^{o(n)}$ time to guess and assemble. This contradicts the unary time hierarchy choice. The two classes are counted separately. Applying the possibly much smaller exponent for $j$ to both budgets would be invalid.
+
+Suppose $\PP=\NP$. Compute the largest $2\le j\le n$ witnessing hardness, or zero. With padding to $2^n$, existence of a perfect proof extending any prefix and existence of a circuit in the union beating soundness are NP tests by explicit enumeration of the $2^r$ tests. All size cutoffs use computable integer rounding. Recompute the scores up to $n$ and print the first perfect proof by prefix search only on positive strict records. This costs $2^{O(n)}$ including all earlier lengths. Records are unbounded. On sufficiently late records Option II is impossible by the second class, and every fixed choice for I is eventually excluded by the first. This contradicts Y.
+\end{proof}
+\newpage
+\titleline{3 \quad Scope and remaining difficulty}
+\topic{What is gained}
+The earlier exact majority charged log size of order $2^{2h}\ln(4t)$ for the vote alone. Here the added log size is $O(2^h+\log(2t))$. A sufficiently small inverse-polynomial bias would also fit a suitably retuned earlier budget. The distinct gain is the sharper cost together with the simultaneous two-class selection. No uniform exponent for all depths is assumed.
+
+\topic{Oracle test}
+Keep the ordinary verifier fixed. Add explicitly wired Boolean oracle gates. Take the U3495 tagged union of an EXPSPACE-complete language and the indexed canonical proof service \cite{hc}. The service enumerates $2^r$-bit tables in lexicographic order in exponential space. On every printing length, polynomially many queries and a parity gate predict the batch perfectly in Option I. For each finite field use the multilinear extension, evaluated by summing the Boolean cube indicators times the corresponding oracle bits. This takes exponential space on polynomial-length queries. Thus $\PP^A=\NP^A=\NP^{\widetilde A}=\mathsf{EXPSPACE}$, writing $A$ here for the oracle. The lifted hypothesis holds and both separation conclusions fail, including the extension direction of \cite{aw}. This diagnoses the counting step for the specified lift. It gives no proof of ordinary Y.
+
+\topic{Open transfer}
+A canonical printer may regenerate the table for every batch. This only gives exponential time, with no depth guarantee. Cutting a shared circuit helps only if the number of cuts and the residual depth meet the simultaneous limits. No argument here forces that structure.
+\small\raggedright\setlength{\parskip}{1pt}
+\bibliographystyle{unsrt}
+\bibliography{HC53}
+\end{document}

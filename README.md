@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC53 · Weak parity prediction with a shallow amplifier · December 21, 2026
+
+[Four-page paper](latex/HC53/HC53.pdf) · [LaTeX](latex/HC53/HC53.tex) · [Checks and ledger](latex/HC53/)
+
+**Conditional only. P versus NP remains open.** HC52’s X implies Y, and Y implies P ≠ NP. A shallow coin test lowers the amplification cost. The new option allows an inverse-polynomial advantage for fixed circuit parameters with a bounded number of marked gates. The printer-to-predictor step remains open.
+
 ## Global counting of surviving tables
 
 [LaTeX proof](latex/global_survivors.tex) · [Earlier pooled criterion](latex/pooled_exclusions.tex)
