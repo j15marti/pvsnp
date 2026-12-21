@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Choosing the simulator after the program · Conditional theorem · December 21, 2026
+
+[Three-page paper (PDF)](latex/simulator_choice.pdf) · [LaTeX source](latex/simulator_choice.tex)
+
+**P versus NP remains open.** A single indexed diagonal program defeats every valid implementation under P = NP at a common exponent. The open converse premise allows a different favorable implementation per program and exponent. A two-copy comparison shows why requiring every implementation would recover the earlier exponential-time circuit easiness assumption.
+
 ## CAS-15/16: Adaptive support-mask diagonal · December 21, 2026
 
 [LaTeX paper](latex/cas16_adaptive_support_2026-12-21/CAS16_Adaptive_Support.tex) · [Finite checks (Python)](latex/cas16_adaptive_support_2026-12-21/check.py)

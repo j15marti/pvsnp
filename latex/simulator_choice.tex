@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Choosing the simulator after the program\\A conditional separation and a window obstruction}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Conditional only.} We allow different implementations for
+each program and requested exponent. Requiring success on every implementation
+recovers the entire exponential-time easiness premise of the history note.
+No strict separation of premises or barrier bypass is claimed.
+
+\section{Implementation indices}
+Fix an ordinary deterministic program coding with self-delimiting prefixes.
+On $x$ of length $n$, let $U(x)$ be the answer of its encoded program on
+the whole string within $2^n$ simulated steps, zero on timeout or invalid
+code. A single-tape implementation takes $2^{O(n)}$ actual steps.
+
+A description $d$ specifies a finite alphabet, explicit radius-one local
+update table, conventional initial symbols (input at origin, one head,
+blank elsewhere), rejecting record test and positive unary integer $c$.
+Use a ring of $8T$ cells with $T=2^{cn}$. Valid implementations compute
+$U$ on every input of length at least two at the origin at time $T$.
+Standard single-tape simulation idling after output suffices. Validity
+is semantic and never tested by our algorithm. Use polynomial-time
+syntactic parsing. For program $e$ let
+$x_{e,d,n}=\langle e\rangle\langle d\rangle 0^*$ padded to length $n$,
+with self-delimiting codes. Only sufficiently large lengths matter.
+
+Use the certificates of \cite{lw}. Charge unary width $1\le w\le8T$ and
+all bits of an ordinary Boolean circuit $C(t,p,z)$ on time, position and
+$w$ records, including input and wire indices. Require all authentic
+initial windows to be allowed. For all $t<T$, positions $p$ and words
+$z$ of length $w+2$ require
+\[
+ \bigwedge_{i=0}^2 C(t,p+i-1,z[i:i+w])
+ \ \Longrightarrow\ C(t+1,p,F_w(z)),
+\]
+where slices are half open and $F_w$ applies the rule to consecutive
+triples. Positions are cyclic. Every allowed final window starting at
+zero must have a rejecting first record. Write $S(d,x)$ for minimum
+certificate length, infinite if none exists.
+
+\paragraph{Splicing principle.}
+Actual windows are allowed by induction. Starting the same induction
+at any time shows that any row with all windows allowed must evolve to
+rejection. A row evolving to acceptance must have a forbidden window,
+even if it differs from the authentic row in only one cell.
+
+\section{Program-dependent choice}
+Call $e$ robustly rejecting if for each valid $d$, $U(x_{e,d,n})=0$
+eventually, with threshold allowed to depend on $d$.
+Consider the open premise $H_{\rm choose}$. For every robustly rejecting
+$e$ and every integer $k\ge2$ there exists a fixed valid $d=d(e,k)$
+such that for infinitely many $n$,
+\[
+ S(d,x_{e,d,n})\le 2^{\lfloor n/k\rfloor}.
+\]
+The implementation must still compute $U$ on all inputs.
+\begin{theorem}
+$H_{\rm choose}$ implies $\mathrm P\ne\mathrm{NP}$.
+Under equality one robustly rejecting program and one fixed exponent
+defeat every valid implementation eventually, with individual thresholds.
+\end{theorem}
+\begin{proof}
+Define one language $Q(d,x,1^s)$ asking for correct syntax and a passing
+certificate of length at most $s$. Guess the certificate and universally
+test a time, position and word. Addresses need $O(cn+1)$ bits and words
+need $O((s+2)\log(2+|\Gamma|))$ bits for alphabet $\Gamma$. Explicit
+table access, initial words, circuit evaluations and arithmetic cost
+polynomial time in $|d|+n+s$. Hence $Q\in\Sigma_2^{\mathrm P}$ with
+fixed verifier independent of implementation and exponent.
+
+If $\mathrm P=\mathrm{NP}$, a deterministic decider $B$ for $Q$ takes
+$O((|d|+n+s)^a)$ time for fixed $a\ge1$. Choose integer $k>a+1$.
+Program $e$ skips its first prefix, parses the following $d$, writes
+$s=2^{\lfloor n/k\rfloor}$ in unary and returns $B(d,x,1^s)$.
+For each fixed valid $d$ this fits within $2^n$ simulated steps eventually,
+including copying, parsing and cap construction. On $x_{e,d,n}$ an answer
+one would force $U(x)=0$ by soundness and $U(x)=1$ by simulation. Thus
+the answer is zero and the cap fails eventually for each such $d$.
+\end{proof}
+No compiler or search for $d$ is used. Its code is charged in the input.
+Without supplying the index, the program could test the wrong verifier.
+
+\section{An adversarial implementation}
+Let $H_{\rm all}$ require the same bound for every fixed valid $d$.
+Put $\mathrm E=\bigcup_{a\ge1}\mathrm{DTIME}(2^{an})$ and let $G$ count
+minimum ordinary bounded fan-in gates with constants.
+\begin{theorem}
+$H_{\rm all}$ is equivalent to
+\[
+ \forall L\in\mathrm E\qquad
+ \liminf_{N\to\infty}N^{-1}\log_2(1+G(L_N))=0.
+\]
+For the forward direction the constant-zero program alone suffices.
+\end{theorem}
+\begin{proof}
+Fix $L\in\mathrm E$. Build a valid implementation $d_L$ that first
+constructs two copies of the table of $L_n$. At a checkpoint place first
+copy bits at $p_y=(2^n+1)(1+\operatorname{int}(y))$ for $n$-bit $y$.
+Keep at least $2^n$ blank cells between data cells and between this
+block and other data. The head, input, counters and control workspace
+are outside these gaps. Place the second copy beyond the block.
+A later scan compares the copies without repairing or recomputing them.
+On mismatch it writes acceptance at the origin and idles. On equality
+it computes $U(x)$ normally.
+
+Enumerate all $2^n$ strings, compute each bit in $2^{O(n)}$ time and
+use counters and sweeps to place and compare entries. Clear temporary
+marks before the checkpoint. The occupied interval and even a polynomial
+number in $2^n$ of full sweeps take $2^{O(n)}$ time. Choose $c$ large
+enough for genuine and one-bit-corrupted continuations without wraparound.
+On genuine runs the copies always agree.
+
+Take $e$ returning zero immediately. At a successful length for $k\ge2$,
+$w\le s=2^{\lfloor n/k\rfloor}<2^n$. Hardwire checkpoint time in
+$O(n)$ bits. On input $y$, for each $0\le j<w$ evaluate $C$ at this
+time and position $p_y-j$ on the word blank except for data bit one
+at offset $j$. Conjoin the answers. If $L_n(y)=1$ all tests are authentic.
+If $L_n(y)=0$ these are precisely the windows containing the changed
+cell after flipping that bit. All others remain authentic. The corrupted
+row evolves to acceptance, so the splicing principle forces a failed test.
+
+The circuit costs $O(w(s+n^2)+n^2)$ gates including copies, arithmetic
+and conjunction. Thus the liminf is at most $2/k$ for every $k$.
+Neither the checkpoint row nor a list of positions is supplied as advice.
+
+Conversely fix robustly rejecting $e$ and valid $d$. An indexed cell
+bit of the padded history is computable in $2^{O(n)}$ time. Encode time,
+position and record bit index in at most $Kn$ bits for fixed $K$.
+Define one language at length $N$ by $n=\lfloor N/K\rfloor$, using the
+necessary prefix and ignoring trailing bits, zero on invalid or short
+addresses. This belongs to $\mathrm E$. On easy lengths fix unused bits
+and query the constant number of record bits to obtain width-one equality
+tests for the exact row. These pass all checks eventually. Wiring and
+indices cost $O((g+n+1)\log(g+n+2))$ bits for $g$ gates, still
+$2^{o(n)}$ on the subsequence. This suffices for every fixed $k$.
+\end{proof}
+
+\section{Remaining obstacle}
+The history premise of \cite{hist} implies $H_{\rm choose}$.
+The reverse proof needs control of the implementation. We have not
+proved the two premises inequivalent. For the zero program a simulator
+can recognize its prefix and directly reject. For general robust rejection,
+other data on the same program prefix may require acceptance. Even on
+the designated padding, hardwiring an eventual threshold changes $d$,
+which can change the threshold. This self-reference remains open.
+Charging the local rule and its index does not establish a nonrelativizing
+or nonalgebrizing separation \cite{aw}.
+
+\begin{thebibliography}{9}
+\bibitem{lw} Project note, \textit{A conditional separation from permissive
+local-window rejection invariants}, \texttt{conditional\_local\_window\_invariants.tex}.
+\bibitem{hist} Project note, \textit{Weak prediction of a universal history
+and the exact cost of the hypothesis}, \texttt{conditional\_history\_list.tex}.
+\bibitem{aw} S. Aaronson and A. Wigderson, \textit{Algebrization: A new
+barrier in complexity theory}, ACM Trans. Computation Theory, 2009.
+\end{thebibliography}
+\end{document}
