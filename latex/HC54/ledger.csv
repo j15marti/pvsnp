@@ -1,0 +1,9 @@
+Step,Status,Cost,Source
+Hard lengths,Established,Separate fixed class budgets,U3495 and HC53
+Mixture,Established,Smooth address law,U3499
+Random marked position,Proved,At most eight times mean smooth slice error,HC54 Lemma 1
+Amplification,Established,Only selected circuits are stored,U3507
+Cut enumeration,Proved,O((R+1)(s+K+1)) gates and wires,HC54 section 3
+Entropy,Proved,Average joint entropy divided by list log capacity,HC54 section 4
+Uniform printer transfer,Open,No known guarantee of cheap restrictions,HC54 Z
+Oracle control,Scoped,Fixed verifier and tagged proof access,U3495

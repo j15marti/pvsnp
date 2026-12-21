@@ -1,0 +1,124 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={One-address restrictions and parity prediction}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC54 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Conditional theorem \quad / \quad Hypothesis Z is open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\raggedbottom
+\begin{document}
+\titleline{One-address restrictions and parity prediction}
+\boxtext{\textbf{Conditional theorem.} HC53's Y implies Z, and Z implies $\PP\ne\NP$. Z is open. The new criterion removes the global circuit bound on the batch predictor. Only an average over frozen contexts under each smooth test law is charged.}
+\topic{The problem and what changed}
+In HC53 a predictor with $K$ exceptional gates could cost $2^K$ copies to flatten. Many assignments may be impossible. More importantly, an entire predictor is unnecessary if the proof uses only a few of its restrictions. We prove an error bound for that substitution, including the bias from selecting a difficult coordinate. We then give a sufficient condition using the number of likely gate transcripts and a strict representation separation on a control distribution.
+
+Use the fixed unary machine of U3495 \cite{hc,chen,zak} for a language in $\mathsf{NTIME}(2^n)$ outside $\mathsf{NTIME}(2^n/n)$. Its polynomial-time specified projection verifier \cite{bsv} makes $t=\mathrm{poly}(n)\ge1$ queries with $r=n+O(\log n)$ random and address bits. A polynomial-size 3-CNF checks the answers. On YES lengths the first perfect table in lexicographic order is $\pi$. On NO lengths every table passes at most $n^{-10}$ of tests. Let $D$ be the address of a uniformly random slot on a uniformly random test. A canonical printer takes $1^n$, runs in deterministic $2^{O(n)}$ time and prints $\pi$ or skips, printing infinitely often and only on YES lengths.
+
+\topic{One-coordinate approximation}
+Let $\mathcal G$ be a finite class of Boolean functions on one address. Put $\delta=1/(4t)$. For any Boolean function $C$ on $k$ addresses define
+\[
+ \tau_{\mathcal G}(C)=\sup_{Q\le D/\delta}\frac1k\sum_{i=1}^k\E_{a_{-i}\sim D^{k-1}}
+ \min_{g\in\mathcal G}\Pr_{x\sim Q}[C(a_{-i};x)\ne g(x)].
+\]
+Here $Q$ ranges over probability laws dominated pointwise as indicated, and $x$ occupies position $i$. The minimizer may change with $Q$ and every frozen tuple. No small index selecting these minimizers is assumed. Write $\eta=2^{-h}$ for integer $h\ge2$ and take $k\ge8t(h+1)$. The two requirements at a printing length are
+\[
+ \Pr_{a\sim D^k}\left[C(a)=\bigoplus_{i=1}^k\pi(a_i)\right]\ge\tfrac12+\eta,
+ \qquad \tau_{\mathcal G}(C)\le\eta/32. \tag{1}
+\]
+The predictor is a mathematical witness. Its description can be arbitrarily large. Page 2 accounts for the only circuits that enter the final proof.
+\newpage
+\titleline{1 \quad Controlling selection bias}
+\begin{lem}
+Under (1), for every probability law $Q\le D/\delta$ pointwise, where $\delta=1/(4t)$, some $g\in\mathcal G$ or its complement has sign correlation at least $\eta$ with $\pi$ under $Q$.
+\end{lem}
+\begin{proof}
+Use the mixture idea of U3499 \cite{prev,xor}. Write $D=\delta Q+(1-\delta)R$. Draw independent indicators $B_i$ of mean $\delta$ and then draw each address independently from $Q$ if marked and $R$ otherwise. Put $M=\sum_iB_i$, $\mu=k\delta$. On $E=\{M\ge\mu/8\}$ choose $I$ uniformly among the marked positions. Chernoff gives
+\[
+ \Pr(E^c)\le e^{-49\mu/128}\le 2^{-(h+1)}=\eta/2.
+\]
+For each frozen tuple fix a minimizing circuit independently of the marks. Let $e_i(a)$ indicate its disagreement with $C$ at the full tuple. Although the marks are correlated with the addresses, we have
+\[
+ \Pr(E,\ e_I=1)=\E\left[\mathbf1_E\frac{\sum_i B_i e_i}{M}\right]
+ \le \frac8\mu\sum_i\E[B_i e_i].
+\]
+The fraction is taken as zero outside $E$. Use minimizers for this $Q$. Conditional on $B_i=1$ the frozen tuple still has law $D^{k-1}$ and the active address has law $Q$. Thus the last bound is at most $8\tau_{\mathcal G}(C)$.
+
+In sign notation the original correlation is at least $2\eta$. Discarding $E^c$ and substituting the selected circuit leaves unnormalized correlation at least
+\[
+ 2\eta-\eta/2-16\tau_{\mathcal G}(C)\ge\eta .
+\]
+Fix the marks, selected index and frozen addresses by averaging. The active address still has law $Q$. Absorb the other labels by one possible complement.
+\end{proof}
+\topic{Why the smooth law matters}
+A plain average under $D$ of at most $\eta/(128t)$ suffices by domination. An average of $\eta/32$ under $D$ alone cannot justify the displayed calculation. For example, let $D$ be uniform on $4t$ points, let the label indicate one point and let $C$ compute exact parity of the labels. With constants as $\mathcal G$, every slice has ordinary error $1/(4t)$, yet a law splitting its mass equally between the special point and one other point gives error $1/2$. The same $Q$ must be used across contexts in our definition.
+\newpage
+\titleline{2 \quad The conditional separation}
+Fix $d,m,A$ as in HC53 \cite{last}. Thus $d\ge1,m\ge2$, and $4/A$ lies below a Williams counting exponent for depth $d+20$ and modulus $m$, with integer $A>4$. Put $b=\lceil\sqrt{\lceil\log_2(n+2)\rceil}\rceil$, $u=\lfloor(\log_2 n)/A\rfloor$. Count gates, wires and ports including constant wires. All classes below are ordinary $\ACC$ with unrestricted fanout.
+
+\boxtext{\textbf{Hypothesis Z (open).} For each canonical printer, on infinitely many printing lengths (1) holds for some $C,k,h$ under one of the following options, fixed across that subsequence.
+
+\textbf{I.} $h=b$ and $\mathcal G$ has printer-dependent fixed depth and modulus and size bound $2^{4\cdot 2^b}$.
+
+\textbf{II.} $2\le h\le u$ and $\mathcal G$ has depth at most $d+5$, modulus $m$ and size bound $2^{4\cdot 2^u}$.}
+\begin{thm}
+$\mathrm{Y}\Rightarrow\mathrm{Z}\Rightarrow\PP\ne\NP$.
+\end{thm}
+\begin{proof}
+For Y take exact slices. In II enumerate the assignments to HC53's at most $2^u$ marked outputs and check their binary equations in parallel. A constant-size DNF per equation, conjunction and final OR add at most five layers. The size fits the stated bound eventually. I needs only hardwiring.
+
+By Lemma 1 and finite minimax, a distribution on signed members of $\mathcal G$ has average correlation at least $\eta$ against every admissible $Q$. Outside a set of $D$-mass less than $\delta$ the pointwise correlation is at least $\eta/2$, since otherwise condition $D$ on that set. Apply the coin construction of U3507 \cite{last,coin} directly to these members. With $w=8/\eta$, OR $2^w$ groups of $w$ independent copies ANDed within each group. For label zero the false-positive probability is at most $(1-\eta/2)^w\le e^{-4}$, and for one the false-negative probability is at most $\exp(-(1+\eta/2)^w)<1/16$. Majority of the least odd $L\ge\log_2(4t)$ independent trials errs with probability at most $2^L16^{-L/2}\le\delta$.
+
+Fix draws with total $D$-error at most $2\delta$. The resulting proof passes at least half the tests by the union bound. Its size is $O(Lw2^w(S+1)+L2^L)$ for slice size $S$, with five extra layers including signs and majority DNF. Only sampled circuits are stored. Neither $C$ nor a dictionary of all contexts enters this bound.
+\newpage
+\titleline{3 \quad Selection and feasible transcripts}
+The two resulting proof budgets are eventually $F=2^{2^{3b}}$ with fixed depth and modulus, and $B=2^{\lceil n^{2/A}\rceil}$ with depth at most $d+10$ and modulus $m$. Use the two-class argument of HC53. For each fixed $j\ge2$ infinitely many YES lengths have no proof beating soundness in either the $B$ class or the $F$ class with depth and modulus bounded by $j$. Otherwise guess a circuit and count accepting tests exactly after composing with the projection verifier. The first budget permits the fixed depth $d+20$ counting exponent, and $\log_2 F=n^{o(1)}$ permits separate exponents for each of the finitely many other classes. Williams's $2^{r-r^\epsilon}$ bound \cite{count} absorbs polynomial simulation costs \cite{acc}. Hardwiring finitely many exceptions contradicts the hierarchy.
+
+Under $\PP=\NP$ compute the largest such hardness index $j\le n$ or zero. With padding to $2^n$, proof-prefix existence and existence of a circuit beating soundness are NP tests by guessing and enumerating the $2^r$ tests. Recompute all scores through $n$ and print the first perfect proof by prefix search on positive strict records only. This costs $2^{O(n)}$. Unbounded records defeat both options of Z, a contradiction.\end{proof}
+
+\topic{How to use gate data}
+After freezing a tuple, suppose a circuit has size $s$ and depth $d$ after cutting any number $K$ of binary gates. For a list of $R$ possible cut-output vectors accept if some listed vector passes all gate equations and yields output one. Acyclicity forces every passing vector to be the true vector by induction. Each branch uses $O(s+K+1)$ wires and gates including the hardwired vector, with explicit repeated wires counted. The total cost is
+\[
+           O((R+1)(s+K+1)),\qquad\text{depth at most }d+5 .
+\]
+Error under $Q$ is at most the omitted transcript mass. In II, $s\le2^{2^u}$ and $R\le2^{2^u}$ suffice if for each $Q$ the mean omitted mass across frozen contexts is at most $\eta/32$. The list may depend on the context and $Q$. Exceptional contexts can use constant zero with a full unit of error charged. Marking every gate in a truth-table lookup does not force such concentration.
+
+\topic{Reverse implication on the records}
+On the selected lengths under the collapse, every predictor meeting the advantage requirement must eventually violate the slice bound for each fixed option. Thus some common smooth law forces average error above $\eta/32$, even with the best separate circuit per frozen tuple. This leaves the existence of the required accurate slices unresolved.
+\newpage
+\titleline{4 \quad Entropy, controls and barrier scope}
+For the size-bounded cut circuits of II, let $T_{i,a_{-i}}$ denote the transcript with active address sampled from $Q$. An explicit sufficient condition is
+\[
+ \sup_{Q\le D/\delta}\frac1k\sum_i \E_{a_{-i}\sim D^{k-1}}
+ H_2(T_{i,a_{-i}})\le \eta\,2^u/32,
+\]
+where $H_2$ is Shannon entropy in bits. Keep every transcript of probability at least $2^{-2^u}$. The list has at most $2^{2^u}$ entries. The omitted mass is at most the entropy divided by $2^u$ by summing the surprisal over omitted vectors. This counts joint uncertainty even with arbitrary dependencies. For example $K$ copies of the same cut bit have at most one bit of joint entropy. Taking the actual two vectors also gives zero error even when the entropy criterion is too stringent.
+
+\topic{A strict separation of representation costs}
+For a control take $k\ge n$ blocks with independent uniform first bits. Apply any Boolean function of the first bits of the first $n$ blocks. Every one-block slice is constant, a projection or its complement. Nevertheless some such functions cannot even be approximated to error $1/4$ by global binary circuits of size $2^{n/2}$ on polynomially many input bits. Indeed fix all unused inputs by averaging. There are $2^{O(n2^{n/2})}$ circuit descriptions on $n$ bits and each Hamming ball covers at most $2^{h_2(1/4)2^n}$ tables, with binary entropy $h_2(1/4)<1$. Their product is below $2^{2^n}$ eventually. Polynomial wiring overhead also converts the smaller fixed-modulus HC53 circuits to binary circuits within this budget.
+
+This control separates the representation requirements. It establishes no advantage on the actual parity target and no strict logical separation between Y and Z.
+
+\topic{Oracle audit and missing step}
+Keep the ordinary verifier fixed. Give the slice circuits explicitly wired Boolean oracle gates. For the tagged EXPSPACE-complete oracle $A_0$ of U3495, an indexed canonical proof bit is one query. Exact parity slices are that bit or its complement, so lifted Z holds. Enumerating all proof tables takes exponential space, as does evaluating the multilinear extension over each finite field by summing the weighted Boolean cube. Hence $\PP^{A_0}=\NP^{A_0}=\NP^{\widetilde A_0}=\mathsf{EXPSPACE}$. Both universal lifts fail for this convention \cite{aw}. This locates the reliance on ordinary counting. It does not prove Z, which can hold vacuously if no canonical printer exists. Printing the table alone gives no established bound on its slice errors.
+\newpage
+\titleline{Research notes}
+The construction combines the hard lengths of U3495, the XOR restriction step of U3499 and the shallow amplifier of U3507. The main change is that circuit selection occurs after freezing the context. Selecting an unusual coordinate can bias which contexts are sampled. Lemma 1 pays for that bias without storing the selection rule. The supplied checker tests the selection inequality on small distributions and compares joint transcript lists with exhaustive enumeration.
+\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{HC54}
+\end{document}

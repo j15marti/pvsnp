@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC54 · One-address restrictions and parity prediction · December 21, 2026
+
+[Six-page paper](latex/HC54/HC54.pdf) · [LaTeX](latex/HC54/HC54.tex) · [Checks and ledger](latex/HC54/)
+
+**Conditional only. P versus NP remains open.** HC53 required a small global batch predictor. HC54 permits an arbitrarily large one with small approximations after freezing all but one address. Only average error over frozen contexts is charged for each common smooth address law. Lemma 1 bounds selection bias by a factor of eight. For cut circuits the enumeration cost now depends on the number of likely joint transcripts, with omitted probability charged explicitly. The control separates representation costs, while strict logical weakness of Z relative to Y is unknown. HC53’s Y implies Z, and Z implies P ≠ NP. The printer-to-prediction step remains open.
+
 ## One forbidden partial assignment on an eventual-zero computation
 
 [Three-page conditional proof](latex/one_forbidden_record.tex) · [Previous global survivor bound U3506](latex/global_survivors.tex)
