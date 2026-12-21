@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Robust counterexamples under adaptive queries · December 21, 2026
+
+[Proof (PDF)](latex/Adaptive_2026-12-21/Adaptive.pdf) · [LaTeX](latex/Adaptive_2026-12-21/Adaptive.tex) · [Finite checks](latex/Adaptive_2026-12-21/check.py) · [Ledger](latex/Adaptive_2026-12-21/ledger.csv)
+
+**Conditional separation.** Under P = NP, an efficient online labeler forces every n²-gate circuit to make at least ⌊L/10⌋ errors on L = 4n²⌈log₂ n⌉ adaptively chosen distinct addresses for all sufficiently large n. Hypothesis H says every efficient labeler can be defeated infinitely often. **H remains open.** The counting argument relativizes. Separately, U3474 proves exact repeated and fractional test costs at the minimum circuit budget, including alternating AND and OR wrappers.
+
 ## Three masked streams and a conditional P vs NP result · December 21, 2026
 
 [Proof (PDF)](latex/three_masked_streams_2026-12-21/Triangle.pdf) · [LaTeX](latex/three_masked_streams_2026-12-21/Triangle.tex) · [Exhaustive small checks](latex/three_masked_streams_2026-12-21/check.py)

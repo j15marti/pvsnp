@@ -1,0 +1,150 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{teal}{HTML}{006B66}
+\definecolor{navy}{HTML}{142F49}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Robust counterexamples under adaptive queries}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\raggedbottom\emergencystretch=2em
+\newcommand{\hd}[1]{\par\vspace{6pt}{\sffamily\large\bfseries\color{teal}#1\par}}
+\newcommand{\banner}[1]{{\sffamily\small\color{teal}\bfseries 21 DEC 2026\quad /\quad CIRCUIT COMPLEXITY\quad /\quad #1\par}}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\eqp}{\PP=\NP}\newcommand{\nep}{\PP\ne\NP}
+\newcommand{\done}{\hfill$\square$}
+\begin{document}
+\banner{01\quad CONDITIONAL SEPARATION}
+{\color{navy}\sffamily\huge\bfseries Robust counterexamples under adaptive queries\par}
+{\large A conditional implication for $\PP$ versus $\NP$ and exact costs of Boolean wrappers\par}
+\textbf{Status.} The implication from Hypothesis H is proved below. H is open.
+The counting argument relativizes. The gate identities depend on the ordinary basis.
+No unconditional or barrier-evading separation is claimed.
+
+\hd{A game with a fixed input domain}
+Put $s=n^2$, $L=4s\lceil\log_2 n\rceil$ and $r=\lfloor L/10\rfloor$ for sufficiently large $n$.
+At each of $L$ rounds a challenger presents a fresh $n$-bit address $x_i$.
+It sees all previous labels. A deterministic uniform algorithm assigns an irrevocable bit $y_i$.
+After the last round the challenger may select \emph{any} circuit $D$ with at most $s$ gates, after seeing everything.
+The labeler wins if
+\[
+ \min_{|D|\le s}\ \#\{i:D(x_i)\ne y_i\}\ \ge r.
+\]
+We count two-input AND and OR and unary NOT, with free constants, wires and fan-out.
+All gates are jointly available. There is no restriction on depth, sharing or uniformity of $D$.
+The labeler pays for initialization, indices, storage, computation and each reply.
+
+\textbf{Hypothesis H (open).} For every deterministic uniform labeler with polynomial initialization and polynomial worst-case time per round in $n$, there are infinitely many $n$ admitting a legal play and a circuit of at most $n^2$ gates with fewer than $r$ errors.
+Neither a computational bound on the challenger nor an efficient method to find $D$ is assumed.
+
+\textbf{Theorem 1.} If H holds, then $\nep$. In fact, $\eqp$ gives one deterministic polynomial-time labeler that wins every legal play for all sufficiently large $n$.
+
+\hd{Counting shared circuits once}
+Discard gates outside the output cone. Traverse recursively from the output in fixed operand order. A first visit to a gate writes a fresh flag, its two-bit operation and its children. A terminal or a previously visited gate writes a reference flag and an index. Mark gates at first visit, reject cyclic references and pad valid strings with zeros. With at most $s$ fresh gates there are at most $2s+1$ visits and at most $s+1$ references. Thus a sufficient description length is
+\[
+ d=4s+1+(s+1)\lceil\log_2(n+s+2)\rceil.
+\]
+Decoding takes polynomial time. Duplicates are harmless. For our parameters $d/L\to1/2$.
+This count charges shared subcircuits only on first visit and charges each later use.
+\newpage
+\banner{02\quad THE ONLINE ARGUMENT}
+\hd{A potential that tolerates errors}
+For $h$ rounds left let $B(h,j)=\sum_{i=0}^{\min(j,h)}{h\choose i}$, zero for $j<0$.
+After a prefix let $e_D$ count errors on it and set
+\[
+ W=\sum_{D}B(h,r-1-e_D),
+\]
+summing over valid descriptions. At the presented address form both child counts $W_0,W_1$.
+Each circuit predicts a definite bit. Pascal's identity gives $W_0+W_1=W$, regardless of future addresses.
+This identity counts abstract error masks, so the challenger need not fix an address order in advance.
+At the end $W$ counts descriptions having fewer than $r$ mistakes.
+
+Initially $W\le 2^d B(L,r-1)$. For $0<p\le1/2$, weighting the binomial sum by $p^i(1-p)^{L-i}$ gives $B(L,\lfloor pL\rfloor)\le 2^{L H_2(p)}$, where $H_2$ is binary entropy.
+Since $H_2(1/10)<0.4690$, for large $n$ we have $d+\log_2 B(L,r-1)+1<L$.
+It suffices to choose a child whose weight is at most $2^{1/L}W/2$ at every step. Then $W_{\rm final}<1$, hence zero.
+
+\hd{Implementing the choice under $\eqp$}
+Here is a self-contained approximate comparison, related to approximate counting [1].
+Each child weight is the cardinality of a polynomial-time recognizable set of $u=d+L$ bit strings. A string encodes a valid description and an error mask of the allowed weight, zero-padded beyond the remaining horizon.
+Take $t=8L(u+10)^2$, $a=tu$, $k=a+1$. For a child of weight $M$ use its $t$-fold Cartesian power $E$ of size $M^t$ on $a$ bits.
+
+Test emptiness first and choose an empty child when possible. Otherwise find the smallest $b\in[0,a]$ for which $k$ binary linear maps to $b$ bits exist such that each $z\in E$ is isolated by at least one map. Isolation means no other member has the same image under that map. The predicate has fixed polynomial-hierarchy depth, with explicit matrices, a universal $z$, a map index and a universal competitor. All lengths are polynomial. Under $\eqp$ these tests are deterministic polynomial time.
+
+Each map isolates at most $2^b$ elements. Conversely at $b=\lceil\log_2(2|E|)\rceil$ a random linear map fails to isolate any fixed member with probability at most $1/2$, by a union bound. With $k$ independent maps the probability of missing any member is at most $2^a2^{-k}<1$. If this $b$ exceeds $a$, use the identity. Thus
+\[
+ M^t/k\le 2^b\le4M^t.
+\]
+Choose the smaller $b$. Its weight is at most $(4k)^{1/t}$ times the smaller weight. Since $L\le u$, $4k\le36(u+10)^4$ and $\log_2(4k)\le t/L$. This proves the required bound, including all polynomial overhead.\done
+\newpage
+\banner{03\quad EXACT GATE AND SAMPLE COSTS}
+\hd{Repeated detection under a wrapper}
+Let $f$ be nonconstant, $s(f)$ its minimum size, $b\ge1$ a strict gate budget.
+Write $\tau_r(f;b)$ for the fewest \emph{distinct} test inputs on which every circuit of size $<b$ makes at least $r\ge1$ errors, or infinity if impossible.
+Write $F(x,y)=f(x)\lor y_1\lor\cdots\lor y_m$ on fresh inputs.
+The AND version uses neutral bit one and reverses the anchor label.
+
+\textbf{Theorem 2 (unconditional).} $s(F)=s(f)+m$. For $b\ge1$,
+\[
+ \tau_r(f;b)\le\tau_r(F;b+m)\le\tau_r(f;b)+mr.
+\]
+At $b=s(f)\ge1$ the upper bound is exact, including infinite values.
+The upper construction works on partial labeled samples as well.
+
+\textbf{Proof.} Each fresh variable remains essential after setting preceding variables to zero. Each restriction removes at least one gate by constant propagation, since the remaining function is nonconstant. Appending $m$ OR gates matches this lower bound.
+
+Wrap each core candidate of size $<b$ using all $m$ OR gates. All its errors lie on the neutral slice. Thus the neutral slice of any valid test set must itself be a core test set. At the exact budget, omitting just $y_j$ from a wrapped minimum solver costs at most $b+m-1$ gates. That candidate errs only where $f(x)=0$ and $y=e_j$, the $j$th unit vector. These disjoint slices require $mr$ additional tests.
+
+Conversely, put a core test set on the neutral slice. The constant-one candidate forces at least $r$ distinct negative examples. Choose $r$ of them and copy each to every unit slice with label one. Suppose a candidate of size $<b+m$ makes fewer than $r$ errors overall. For each $j$ at least one of the $r$ disjoint opposite-label pairs across the neutral and $j$th slices is correct on both endpoints. Thus $y_j$ remains essential after any preceding neutral restrictions. The residual core has a correct negative anchor and a correct positive example, since the constant-zero candidate also requires $r$ positives. Consequently restriction removes at least $m$ gates. The remaining circuit of size $<b$ violates the core guarantee. For AND interchange zero and one throughout the anchor argument.\done
+
+\textbf{Consequence.} After the game in Theorem 1, apply $m$ OR or AND steps in any order, using $b=s+1$. Each step adds $r$ tests and raises the exclusion budget by one gate. A fresh anchor set can be selected by scanning the current labels. The resulting $L+mr$ distinct tests defeat all circuits with at most $s+m$ gates at least $r$ times. Generation is polynomial for polynomial $m$. The error fraction may fall to $r/(L+mr)$.
+
+\textbf{Sharp caveat.} For two-bit XOR, $s(f)=4$. At $b=3,r=1$, the core and one-bit OR wrapper both have test minimum four at their respective strict budgets. Indeed the four core points are required because deleting any one permits a two-gate interpolant (OR, NAND or one asymmetric conjunction). The same four points on the neutral slice suffice after wrapping: any candidate with at most three gates would restrict to a three-gate XOR, which is impossible. The gate enumeration checks this last minimum. 
+\newpage
+\banner{04\quad MINIMAX AND THE REMAINING STEP}
+\hd{An exact transformation of the game value}
+At strict budget $s(f)\ge1$ define $\rho(f)$ as the least total nonnegative weight on inputs giving each smaller circuit error weight at least one.
+Equivalently $1/\rho(f)=\max_P\min_D\Pr_{x\sim P}[D(x)\ne f(x)]$, by normalization.
+This is the input side of the circuit-input game [2,3].
+
+\textbf{Theorem 3 (unconditional).} For the wrapper of Theorem 2,
+\[
+ \rho(F)=\rho(f)+m,\qquad
+ \epsilon(F)=\frac{\epsilon(f)}{1+m\epsilon(f)},\quad \epsilon=1/\rho.
+\]
+\textbf{Proof.} The same disjoint slices give the lower bound. Put optimum core weights on the neutral slice. Choose a subweight of total one on negative examples, possible by testing the constant one. Copy that subweight to each unit slice. A candidate of total error weight below one must be correct on both endpoints of some positive-weight pair for each $j$. Otherwise the paired errors alone cost at least one. Both labels survive on the neutral slice by the constant candidates. Gate elimination now gives the contradiction from Theorem 2. For AND use positive anchors.\done
+
+Thus $\rho-s$ and, when finite, $\tau_r-rs$ are invariant under alternating wrappers at the exact budget. The robust sample size is linear in added variables. These wrappers alone cannot multiply the excess.
+
+\hd{Where the separation attempt stops}
+The labeler chooses the answers. It has no right to change an answer of SAT. A fixed-address run constructs a polynomial-size partial table hard at one fixed gate exponent. The labeler's unrestricted polynomial running time can exceed that exponent. A direct simulation therefore gives no contradiction. H requires defeating every efficient labeler by finding a legal path with a cheap approximate interpolant. This is a specific open lower bound on a total online task, with no SAT oracle in its definition.
+
+The comparison argument works relative to a common oracle if the corresponding hierarchy collapses. The wrapper proof uses the ordinary gate basis. A single unbounded-arity OR oracle gate charged as one gate already breaks the additive size identity for a projection core and $m>1$. This example does not establish failure of algebrization in the Aaronson--Wigderson sense [4]. No nonrelativizing, nonalgebrizing proof of H is supplied.
+
+\hd{Checks and provenance}
+The accompanying Python program enumerates gate sets on two and three variables and tests 448 budget, polarity and error combinations. It also walks all 40,320 orders of eight addresses for five elementary predictors with exact child counts. These are finite checks. The next page gives sources and a negative control.
+\newpage
+\banner{05\quad CONTROLS AND SOURCES}
+\hd{A negative control for adaptive addressing}
+Even the wrapped version of the online game has precisely the same algorithmic issue if the labeler must provide the specified extension after the core rounds. Theorem 2 extends a winning core play at polynomial cost. Conversely, wrapping any successful core interpolant gives a candidate that makes exactly its original mistakes and none at the added tests. This converse works even when the wrapper operations are selected after the core labels. Added tests cannot repair a losing core play.
+
+The freedom to choose addresses alone cannot prove H. With unlimited computation, the exact smaller-child rule wins against every adaptive order under the binomial condition, unconditionally. More generally an efficient address strategy forcing $r-1$ or fewer errors would have to exploit the running time of the labeler. A counting argument over final address sets alone cannot suffice.
+
+The sharper general sufficient condition for the labeler is
+\[
+ 2^{d+1}\sum_{i=0}^{r-1}{L\choose i}<2^L.
+\]
+For $s=n^2$ and $L\sim c s\log_2 n$, any fixed error fraction $0<p<1/2$ with $c>2/(1-H_2(p))$ is attainable under the collapse. The factor two in the numerator comes from $\log_2 s\sim2\log_2 n$. No optimality is asserted.
+
+\hd{Project connections}
+The \href{https://github.com/j15marti/pvsnp/blob/main/research/sequential_handoffs/2026-12-06_CVE_OHD_online_halving_diagonal.md}{CVE-OHD argument} and the \href{https://github.com/j15marti/pvsnp/blob/main/latex/online_prediction_2026-12-21/Online_Prediction.tex}{online prediction manuscript} treat exact mistakes. Here a binomial potential tracks simultaneous approximate agreement after every possible address choice. The \href{https://github.com/j15marti/pvsnp/blob/dd24f9330ec6981a7878d23dd7f0f3840cffb529/research/three_spine_agents/B1_lsc_conditional_synthesis/2026-12-13_002026Z_global_anchor_minimum_prefix.md}{U1917 control} instead maintains realizability against a predictor. The \href{https://github.com/j15marti/pnp/blob/main/research/agents/lspv-1/2026-11-04_1905_LSPV-1_FEASIBLE_ANTICHECKER_B3_406.md}{pnp feasibility note} motivates charging the construction. None of these records is needed as a lemma. For gate-based refuters see [5]. No priority claim is made.
+
+\hd{Selected references}
+\small
+[1] L. Stockmeyer. On approximation algorithms for \#P. SIAM Journal on Computing 14 (1985), 849--861. \href{https://doi.org/10.1137/0214060}{Article}.
+
+[2] R. Lipton and N. Young. Simple strategies for large zero-sum games with applications to complexity theory. STOC 1994. \href{https://arxiv.org/abs/cs/0205035}{Preprint}.
+
+[3] B. Chapman and R. Williams. The circuit-input game, natural proofs, and testing circuits with data. \href{https://people.csail.mit.edu/rrw/itcs-single-column.pdf}{Manuscript}.
+
+[4] S. Aaronson and A. Wigderson. Algebrization: A New Barrier in Complexity Theory. \href{https://www.scottaaronson.com/papers/alg.pdf}{Manuscript}.
+
+[5] M. Carmosino, N. Dang and T. Jackman. Constructive separations from gate elimination. \href{https://arxiv.org/abs/2604.23958}{Preprint}, 2026.
+\end{document}
