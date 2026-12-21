@@ -1,5 +1,12 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from split checkpoint compression · December 21, 2026
+
+[LaTeX proof](latex/cauc_split_checkpoint_2026-12-21/CAUC_Split_Checkpoint.tex) · [Proof commit](https://github.com/j15marti/pvsnp/commit/8fd96cb502653a7b709a21ed7bda1844f7fbc998)
+
+**Conditional implication only; P versus NP remains open.** In the Circular Adversarial Unary Clock (CAUC) model, assuming P = NP, a single fixed ordinary machine has nonhalting self-tagged executions at every sufficiently large fixed even clock exponent whose split-checkpoint certificate cost exceeds a fixed positive power of its clock. The fixed Sigma-4 admission test allows independently chosen interval circuits with shared authenticated boundary records; it does not require a global history circuit or uniform construction of the interval certificates. The paper proves that the stated infinitely-often subpower coverage hypothesis H implies P ≠ NP. H remains unproved; neither nonrelativization nor nonalgebrization is established. A second exact Sigma-2 test trades the extra alternations for paid short-window replay. Independent proof review and LaTeX compilation are pending.
+
+
 ## Conditional separation from weak prediction on cubic expanders · December 21, 2026
 
 [Read the six-page proof (PDF)](latex/port_prediction_2026-12-21/Port_Prediction.pdf) · [LaTeX source](latex/port_prediction_2026-12-21/Port_Prediction.tex) · [Finite checks](latex/port_prediction_2026-12-21/check_ports.py)
