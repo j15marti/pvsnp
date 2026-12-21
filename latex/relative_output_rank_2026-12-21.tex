@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathsf E}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\Pclass}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\title{Relative-output certificate coverage implies $\Pclass\ne\NP$\\\large Conditional separation criterion and rank obstruction}
+\author{P versus NP research program}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove an implication from a precisely specified, unproved structural coverage hypothesis for indexed degree-two polynomial-calculus refutations of wrong relative outputs of exponentially large ordinary Boolean circuits to $\Pclass\ne\NP$. The hypothesis concerns only a superpolynomial number of distinct input endpoints of neighboring-pair certificates; neither absolute output certificates nor connectedness of the certified pairs is required. The counting argument specializes the existing U1580 effective-rank theorem to signed graphs and to an $\E$-time canonical table under $\Pclass=\NP$. The coverage hypothesis remains open. This is not a resolution of P versus NP and does not establish a nonrelativizing or nonalgebrizing mechanism.
+\end{abstract}
+
+\section{Model and provenance}
+Circuits use a fixed finite basis of fan-in-two Boolean gates with arbitrary sharing and fanout, input sources and constants. Size counts internal gates; the input arity is always specified, and descriptions include gate types, predecessor indices, and output indices. All verifier inputs, index widths, proof-generator descriptions and witness caps are charged in the explicit input length. No assumption about ETH, SETH, cryptography, or counting-class collapse is used. We use the standard $\E=\mathrm{DTIME}(2^{O(n)})$ convention. The ordinary polynomial hierarchy collapses to P if P=NP.
+
+The counting proof below is a signed-graph specialization and change of scale of the existing U1580 relational counting theorem \cite{btsr}. The local relational gate argument credits U0405 and U0406 (WIR-1) \cite{wir}. We do not claim priority for relational counting, polynomial calculus, or succinct circuit verification. The additional target here is polynomial-cap relative-output certificate coverage, not a bound on a complete solver or history.
+
+\section{A single table avoiding partial relative-output predictors}
+Let $X_n=\{0,1\}^n$, $N=2^n$, and add an anchor $*$ with prescribed bit $h(*)=0$. A two-output circuit $D$ takes a pair of encoded vertices and returns an acceptance bit and a label in $\F$. Invalid vertex codes and diagonal pairs are ignored. Each accepted ordered pair $(u,v)$ gives the undirected affine equation $h(u)+h(v)=b$. Multiple equal equations are counted once for graph connectivity, and inconsistent duplicate labels are retained as constraints. The circuit is sound for $h$ if every accepted pair has its true label. Let $r(D)$ be the rank of the associated incidence rows, after deleting the anchor column. Equivalently it is the sum of $|C|-1$ over connected components of the graph on all $N+1$ vertices, including isolated vertices. Deleting the anchor column leaves the rank unchanged: the columns of each connected component sum to zero, and removing one column of its incidence matrix does not change its column span.
+
+\begin{theorem}[Simultaneous relative-output hardness]\label{thm:hard}
+There is an absolute constant $K$ and a sequence of truth tables $h_n$ such that for every sound ordinary circuit $D$ of size $s$,
+\[
+r(D)\le B(n,s):=K(s+1)\lceil\log_2(2n+s+4)\rceil.
+\]
+Moreover, the number of distinct endpoints participating in nontrivial accepted pairs is at most $2B(n,s)$. For the lexicographically first sequence with this property, $h\in\E$ follows from $\Pclass=\NP$.
+\end{theorem}
+\begin{proof}
+For a fixed $D$, if its affine equations are inconsistent there is no compatible table. Otherwise they impose exactly $r(D)$ independent affine constraints on the $N$ independently uniform bits of $h$, so their probability of simultaneous satisfaction is $2^{-r(D)}$. The number of circuits of size at most $s$ with $2(n+1)$ inputs and two outputs is at most $2^{K_0(s+1)\lceil\log_2(2n+s+4)\rceil}$ for an absolute $K_0$, by counting descriptions. For each $s\le N$, the probability that some sound size-at-most-$s$ circuit violates the displayed bound is therefore at most $2^{-(K-K_0)(s+1)\lceil\log_2(2n+s+4)\rceil}$. Choose $K-K_0\ge3$; summing the bounds over $s\ge0$ is less than one. Sizes $s>N$ are automatic since $r(D)\le N$. This proves existence for every $n$. Each nontrivial connected component of $k\ge2$ vertices contributes $k-1\ge k/2$ to rank, giving the endpoint bound even for a disjoint matching. In particular no anchor value needs to be learned, and nothing is inferred from repeated or linearly dependent equations.
+
+For the constructive assertion use an explicitly padded input of length at least $N$ containing $n$ and a prefix. Existentially guess an $N$-bit extension; universally check every circuit description of size at most $N$, with an encoding length $O(N\log(N+2))$. The deterministic matrix evaluates the circuit on all $O((N+1)^2)$ ordered pairs, checks a mismatch or the rank condition, and handles invalid circuits and vertex codes. Graph connectivity and the rank calculation are polynomial in $N$, as is circuit evaluation on all pairs. This is one fixed $\Sigma_2^P$ prefix language in the \emph{explicit} padded input length, not in $n$. Under P=NP, $N$ paid greedy prefix decisions find the lexicographically first table in $N^{O(1)}=2^{O(n)}$ time; returning a requested bit is therefore in E. The exponent is fixed by the one prefix language and its actual collapsed algorithm.
+\end{proof}
+
+\begin{corollary}[Certificate-endpoint obstruction]\label{cor:cert}
+Assume P=NP and use the table in Theorem~\ref{thm:hard}. Fix any sound certificate predicate in a fixed level of PH for the relations $h_n(u)+h_n(v)=b$, with a fixed polynomial-length witness cap. Then at each length only polynomially many distinct vertices can participate in certified nontrivial pairs. The degree of the polynomial may depend on the predicate and cap but not on $n$.
+\end{corollary}
+\begin{proof}
+Let $A(u,v)$ test the existence of a bounded certificate for either label and $B(u,v)$ test the existence of one for label one. These are fixed PH languages; under P=NP they have polynomial-time deciders. Compile the two deciders into ordinary circuits and combine them, charging both; their joint size is $n^{O(1)}$. Soundness excludes two contradictory labels on any pair. Theorem~\ref{thm:hard} bounds the number of distinct endpoints by a polynomial. No adjacency, connectedness, fixed orientation, absolute-bit advice, or uniform placement of the certified pairs is necessary.
+\end{proof}
+
+\section{A concrete ordinary Boolean proof system}
+For a fixed, polynomial-time indexable layered or topologically ordered family $C_n$ with $n$ inputs and at most $2^{cn}$ gates for some constant $c$, write its Boolean gate equations over $\F$. A binary gate $z=f(u,v)$ has equation $z+f(u,v)=0$, where $f$ is the unique multilinear polynomial of degree at most two on its two formal Boolean input slots. Repeated actual predecessor variables may be treated by ordinary substitution, retaining formal squares if necessary. Include fixed input constraints. For a pair of inputs $x,y$ use two gate copies, and assert that the output parity is the wrong bit $1-d$ by adding $o_x+o_y+1-d=0$. All source axioms are authenticated by the family decoder, not by the proof generator.
+
+\begin{lemma}[Linear-length degree-two refutations]\label{lem:degree}
+For the true parity $d=C_n(x)+C_n(y)$ the preceding system has an ordinary polynomial-calculus refutation of degree at most two and length $O(|C_n|+n)$ using multiplication only of linear lines by variables, linear combinations, and source axioms.
+\end{lemma}
+\begin{proof}
+Propagate the true predecessor values $u=a,v=b$ with previously established equations $u+a$, $v+b$. For an AND gate,
+\[
+z+ab=(z+uv)+v(u+a)+a(v+b).
+\]
+The analogous identity for $f(u,v)=\alpha+\beta u+\gamma v+\delta uv$ follows by adding the linear terms and multiplying the two indicated terms by $\delta$. Thus every gate's value follows using a constant number of degree-two lines. Topological induction on each copy yields the two true output units. Adding both to the asserted wrong parity yields the polynomial 1. Every gate is authenticated at most once per copy; no sharing multiplicity is charged again.
+\end{proof}
+
+An indexed proof is encoded by ordinary Boolean circuits returning line metadata and coefficients: a line index, a rule type, previously numbered parents, scalar coefficients or a multiplier variable, the authentic axiom ID if applicable, and a coefficient query on a monomial of total degree at most two. The line-index width and the full circuit descriptions are explicitly bounded and charged. The verifier checks every legal line, monomial and boundary index through a universal challenge. For multiplying a line by a variable it checks the parent has zero quadratic coefficients, and checks the resulting coefficients by formal monomial division. Linear combinations, source coefficients, backward parent indices and the exact final constant polynomial 1 are all checked coordinatewise. The arithmetic and comparisons use addresses of polynomial length, not entire expanded polynomials. Thus the supplied-index predicate is coNP in its explicitly encoded parameters. Existence of an index under a unary polynomial cap is in $\Sigma_2^P$. The induction on proof-line order establishes unconditional soundness. This verification claim does not yield a compact index for an arbitrary proof.
+
+\begin{hypothesis}[Relative-output coverage, RC]\label{hyp:rc}
+For every fixed polynomial-time indexable ordinary fan-in-two Boolean family $C_n$ of size $2^{O(n)}$ on $n$ inputs, there is a fixed integer $a$ such that, for infinitely many $n$, at least $2^{\lfloor\sqrt n\rfloor}$ distinct input vertices participate in at least one neighboring pair $x,y$ (Hamming distance one) whose correct output parity has an indexed degree-two refutation as above. The complete proof-generator description and all index widths must be bounded by $n^a$, including the line count encoded in binary. No uniform procedure for choosing these pairs or constructing their individual generators is demanded.
+\end{hypothesis}
+
+The exponential-in-square-root threshold may be replaced by any superpolynomial endpoint count along a sequence of lengths for each family, with the same fixed polynomial cap. Ordinary explicit degree-two refutations exist by Lemma~\ref{lem:degree}; RC concerns their succinct descriptions, possibly noncanonical, and is \textbf{unproved}.
+
+\begin{theorem}[Conditional separation]\label{thm:separation}
+Hypothesis~\ref{hyp:rc} implies $\Pclass\ne\NP$ (and hence $\mathsf{FP}\ne\mathsf{FNP}$ in the usual search sense).
+\end{theorem}
+\begin{proof}
+Suppose P=NP. Construct $h\in\E$ by Theorem~\ref{thm:hard}. Unroll its fixed deterministic exponential-time algorithm as a Boolean circuit family on $n$ input bits, of size $2^{O(n)}$: for example use a single-tape time-space tableau, padded to a fixed exponential horizon, with a constant-size local Boolean update circuit for each cell. The polynomial overhead for the fixed-model simulation still gives an exponential with a fixed linear exponent. A gate's type and predecessors are recoverable by arithmetic on its binary time, position and local-gate indices in polynomial time in $n$; the fixed output location and padding are part of the source. Thus this is a family covered by RC.
+
+The fixed coNP verifier of an indexed refutation of the wrong output parity, with the fixed unary cap $n^a$, is a sound relation-certificate scheme. Corollary~\ref{cor:cert} bounds the participating vertices by a fixed polynomial. RC supplies at least $2^{\lfloor\sqrt n\rfloor}$ on infinitely many lengths for precisely this family, violating that bound. The contradiction refutes P=NP under RC. Search-to-decision self-reduction gives the stated FNP consequence.
+\end{proof}
+
+\section{Noncanonical relational certificates and the remaining bridge}
+The ordinary gate-difference identity
+\[
+f(u,v)+f(u',v')=\beta(u+u')+\gamma(v+v')+
+ \delta\big(v(u+u')+u'(v+v')\big)
+\]
+authenticates equality of matched gates without knowing either gate value. In particular identical copies with a common input have a uniform indexed relational degree-two proof by topological induction. U0406 gives a related signed correspondence and resolution compilation. This is genuinely different from a canonical proof that writes every gate value. For a controlled gate $b\wedge f(x)$, however, the relative output between $b=0$ and $b=1$ is exactly $f(x)$. A single localized input modification can thus carry the entire hard value, rather than yield a cheap relation certificate. Padding by dummy bits would force easy relations but would destroy the relative-hardness property and cannot be a free change of the source.
+
+Under the marked assumption P=NP, there is an exponential gap for a prescribed gate-indexed canonical propagation proof: let a fixed algorithm output the entire table $h_n$ of Theorem~\ref{thm:hard} on input $1^n$, feed all its table cells into a parity tree, duplicate the circuit, and XOR the two parity outputs. This ordinary exponential-size circuit has output zero, with a polynomial-size indexed equality derivation using the matching identity above. A generator for the prescribed canonical proof containing one distinguished value line for each table-cell gate would decode $h_n(x)$ by querying that line's constant coefficient. The line index for each output cell in the padded tableau is computable in polynomial time in $n$. The anchor-pair case of Theorem~\ref{thm:hard} forces the resulting full evaluator to have size $\Omega(2^n/n)$, so this canonical generator cannot be polynomial size. The lower bound is for the prescribed indexed proof, not for all refutations. This control illustrates both a real escape from complete-history reconstruction and why it alone does not prove RC for distinct hard inputs.
+
+\section{Barrier and scope audit}
+The counting, rank and PH substitution parts are combinatorial and can be adapted to oracle circuits when their full query-wire descriptions are charged. They are not a demonstrated nonrelativizing hinge. The local degree-two identities exploit the fixed ordinary Boolean gate basis; arbitrary oracle gates need not admit them, but that observation does not prove RC or a nonalgebrizing separation. In the sense of Aaronson and Wigderson \cite{aw}, no algebraic-oracle countermodel analysis establishing the required bypass has been completed. The missing step is the structural RC coverage theorem for the actual ordinary circuit family, with one fixed cap. No implication from low algebraic degree, explicit proof length, uniqueness, or PH collapse to such coverage is claimed.
+
+\section{Finite audit and provenance ledger}
+The finite audit enumerated all $3^{10}=59049$ labeled/absent-edge configurations on five vertices (one anchor fixed). All 13729 consistent configurations had exactly $2^{4-r}$ compatible assignments; all 59049 endpoint-rank checks passed. The ordinary gate-difference identity passed all 256 combinations of binary gate truth function and paired input values. These are finite identity tests, not evidence of asymptotic coverage.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Result & Status & Provenance\\
+\midrule
+Relative rank bound & Scoped counting & U1580; Theorem~\ref{thm:hard}\\
+Certified endpoint bound & Conditional on P=NP & Corollary~\ref{cor:cert}\\
+Signed gate cancellation & Scoped identity & U0405--U0406\\
+Degree-two refutation & Explicit construction & Lemma~\ref{lem:degree}\\
+RC coverage & Unproved & Hypothesis~\ref{hyp:rc}\\
+Separation implication & Conditional theorem & Theorem~\ref{thm:separation}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{btsr} P versus NP research program, U1580, \emph{Bidirectional time-space squeeze with retained semantic rank}, December 11, 2026. \url{https://github.com/j15marti/pvsnp/blob/eb679804617a2e4ad5b66e96c20b85a46184b81a/research/closure_expansion/20_formal_closure_synthesis/2026-12-11_bidirectional_time_space_squeeze.md}.
+\bibitem{wir} P versus NP research program, U0405--U0406, \emph{Width-independent indexed extended resolution and signed relational cancellation}, December 10, 2026. \url{https://github.com/j15marti/pvsnp/blob/a96ac60ac83259cb1903fb8373760c5cf00742ee/research/time_indexing_agents/03_algebraic_certificates/2026-12-10_2130Z_width_free_relational_resolution.md}.
+\bibitem{aw} S. Aaronson and A. Wigderson, \emph{Algebrization: A New Barrier in Complexity Theory}, 2008. \url{https://www.scottaaronson.com/papers/alg.pdf}.
+\end{thebibliography}
+\end{document}
