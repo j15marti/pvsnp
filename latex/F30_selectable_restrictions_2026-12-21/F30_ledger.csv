@@ -1,0 +1,15 @@
+id,operation,provenance,charge,status
+01,full affine fibers,F30 Theorem 1 extending U3510,one distinct AND per eliminated direction with offset carried by surviving signals,proved
+02,independent residual,F30 Theorem 1,add only a required free-coordinate-independent target,proved
+03,quadratic slope comparison,F29 Section 3 and F30 Corollary 2,exact 3h and 4h plus separate residual at arbitrary depth,proved
+04,weighted target,U3484 and U3489,3(m-2)^2 free positions,proved
+05,selector tests,F30 Theorem 3,one fixed test per position and no summing paths,proved
+06,section enumeration,F30 Section 1,2^k options per fixed deterministic rule,analysis cost
+07,affine bypass,F22_Reconciliation.md section 4 and F30 Section 4,rank modulo affine child signals after pivots and before reverse pass,proved
+08,reverse pass,F29 Theorem 3,count only further net savings from disjoint replacements,proved
+09,baseline correction,F30 Theorem 4,subtract 12m-11 on selectable branch and maximize against F29,proved
+10,condition S,F30 Theorem 4,frequency of excess savings unproved,open
+11,control script,F30_check.py,195 selector tests at both extrema plus 16 target extrema and 256 prefix paths,verified
+12,earlier matching audit,j15marti/pnp research/final-proof/reviews/TETRA Matching.md,charged child-credit gap remains,context only
+13,oracle and gate context,j15marti/pvsnp research/three_spine_agents/B1_lsc_conditional_synthesis/2026-12-13_212303Z_hamming_isolation_and_oracle_free_tail.md,restricted transfer only,context only
+14,implementation context,lsils/mockturtle include/mockturtle/properties/mccost.hpp and berkeley-abc/abc src/opt/pa/paEvaluate.cpp,explicit product counts and candidate cost review,no code imported

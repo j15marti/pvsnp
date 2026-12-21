@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\MC}{\mathop{\rm MC}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\PP}{\mathcal P}
+\title{F30. Arbitrary-depth slope elimination and selectable restrictions for three-dimensional matching}
+\author{An additive theorem and a conditional separation criterion}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We remove the single-layer hypothesis from F29's common isotropic subspace bound. In fact the corresponding charge adds to the cost of any simultaneously required output independent of the eliminated variables. For pair-complete three-dimensional matching we construct tests permitting every branch of a binary elimination tree of depth $3(m-2)^2$. A fixed child input can be anchored at any point of its free fiber. This yields an alternative based only on affine dependencies among actual circuit signals. The need to force sufficiently many such dependencies remains open. Neither P versus NP nor the two barrier requirements are resolved.
+\end{abstract}
+
+\section{Elimination without a depth restriction}
+For resident Boolean inputs, $\MC$ counts binary ANDs with constants, affine operations over $\F$ and unrestricted fan-out free. Each paid slot is a product of affine forms in inputs and earlier slots. Outputs are affine readouts. All minima are nonuniform and correctness on a promise is exact. We distinguish auxiliary outputs genuinely required by the problem from values that an analyst would like a circuit to produce.
+
+\begin{theorem}[Variation of slopes]\label{slopes}
+Separate the input into parameters $x$ and $k$ free bits $w$. Suppose a circuit with $s$ slots must give, on each of some test fibers containing the whole free cube, outputs
+\[
+                  F(x,w)=b_x+A_xw .
+\]
+Set $r=\dim\operatorname{span}\{\operatorname{rows}(A_x+A_y):x,y\text{ tests}\}$. On a target family of parameters, also with whole free cubes, suppose a required readout is $G(x)$ independently of $w$. It can be the same readout as on the tests or a separate one. Then
+\[
+               s\ \ge\ r+\MC(G\text{ on the target}).
+\]
+Target parameters may themselves be affine encodings of live child inputs. The conclusion then holds for the induced child problem. For each of the first $r$ pivots either setting of the chosen factor is legal, regardless of earlier choices.
+\end{theorem}
+\begin{proof}
+At a node after $l$ pivots the original variables have the form
+\[
+                 w=h(x)+Lu,\qquad \rk L=k-l,
+\]
+where $L$ is constant at that node and $u$ is the remaining free vector. Here and below $\rk$ denotes binary rank. Initially $L$ is the identity. If no slot reads $u$, the test output has the same slope in $u$ on every fiber, since the readout is affine and all slots are independent of $u$. This would give $(A_x+A_y)L=0$ for all tests, impossible for $l<r$ by the dimension of the common kernel.
+
+Choose the first slot reading $u$, and in one of its factors choose a free coordinate with nonzero coefficient. Earlier slots depend on $x$ alone. Solve that factor for this coordinate at either constant value. The resulting graph is affine in the remaining free bits with a parameter-dependent offset and a fixed injective linear part. Substitution at every later use preserves the displayed invariant. Bypass the chosen slot by zero or the other factor. All formulas use only inputs and earlier surviving slots. In particular a possibly nonlinear $h(x)$ has not been supplied free of charge. The bypassed slots are distinct, and the transformed circuit is the original evaluated on this graph.
+
+After $r$ pivots set the remaining free coordinates to zero and restrict to the target. The transformed circuit still gives $G$ with at most $s-r$ slots.
+\end{proof}
+
+\paragraph{A full tree.}
+If $r=k$, fix any deterministic rule for choosing the slot, factor and coordinate at each node. For every fixed $x$ the two children partition the current free cube into equal halves. The $2^k$ leaves therefore correspond bijectively to the $2^k$ original values of $w$ at that $x$. Given one anchor $(x_*,w_*)$, follow the actual factor values along its path to retain that point. The same path specifies a possibly different $w$ at each other $x$. There is no claim of independent pointwise choices or of different residual functions on the target.
+
+\section{The F29 independence bound survives arbitrary sharing}
+Let a vector of quadratics on a full input space $V$ have alternating polars $B_i$. Suppose $W\subseteq V$ satisfies $B_i(W,W)=0$ for every $i$. Choose a complement $X$ of $W$ and write the input $x+w$. On each fixed $x$ the output is affine in $w$, since its polar on $W$ vanishes. Its slope difference from the fiber at zero is the vector of forms $B_i(x,\cdot)|_W$. Hence Theorem~\ref{slopes} gives, for arbitrary depth,
+\[
+ \MC(F(x,w),G(x))\ \ge\
+ \dim\operatorname{span}\{B_i(v,\cdot)|_W:v\in V,\ i\}
+ +\MC(G).
+\]
+Taking $G$ constant removes the layer restriction in U3510 \cite{f29}. A reachable affine subcube suffices by restricting to that cube, with $G$ then measured on the surviving parameter domain. Equality of quadratic polynomials on a truncated promise alone does not imply that an arbitrary deeper circuit agrees off that promise.
+
+\begin{corollary}[Exact direct sums for the two F29 families]
+Let $A,B,C$ be inner products of disjoint pairs of $h$-bit strings. Take $x$ to contain the three left strings and $w$ the three right strings. For any $G(x)$,
+\[
+ \MC(A+B,A+C,G(x))=3h+\MC(G).
+\]
+For $2h$-bit strings $a,b,c$,
+\[
+ \MC(a\cdot b,a\cdot c,G(a))=4h+\MC(G).
+\]
+\end{corollary}
+\begin{proof}
+In the first case varying just one left string at a time spans all $3h$ right coordinates in the row differences. In the second case take $w=(b,c)$ and vary $a$ to span all $4h$ coordinates. Separate direct implementations with one product per coordinate attain both bounds. The three nonzero scalar combinations in each family all cost $2h$ by the same argument on their slopes and direct inner-product formulas.
+\end{proof}
+More generally, for the output vector of all entries of an $a$ by $b$ variable matrix times a $b$-bit vector, take the matrix as the free input. The exact cost is $ab$, plus the full cost of any required function of the vector. The proof uses no claim that a scalar matching solver must materialize those outputs.
+
+\section{A scalar 3DM test for every free coordinate}
+Write $\PP_n$ for dense tripartite tensors where every pair from different parts has a completion. Let $S(n)$ be the minimum cost of deciding whether disjoint present triples cover every vertex, on $\PP_n$. Complementation handles rejection for free. U3484 and U3489 \cite{f26,f27} use different target and test tensors. In U3489 the test is OR, for which only the branch containing its unique zero keeps odd weight. We instead use a family of coordinate tests.
+
+\begin{theorem}[Selectable restrictions]\label{sel}
+For $m\ge 3$ a single fixed set of $k=3(m-2)^2$ cells at side $m+3$ admits a target giving any promised side-$m$ decision, independently of these cells. For every free cell $e$ a promised test gives precisely $w_e$ for every setting of all $k$ bits. Every minimum parent therefore admits all $2^k$ pivot paths of Theorem~\ref{slopes} with the target as anchor family.
+\end{theorem}
+\begin{proof}
+In each part reserve two of the $m$ old labels, called $h$ and $g$. The other $m-2$ old labels are active. Add $p$ and two low labels. Free the triples with one $p$ and two active labels, in all orientations.
+
+On the target give $p$ weight two, the lows weight minus one, and all old labels weight zero. Keep the promised old child and set every other nonfree exterior cell according to nonnegative total weight. Old pairs extend inside the child, a low with an old or another low extends with $p$, and any pair containing $p$ can use a low. Every perfect matching has total weight zero, so uses only old edges and permutations of $(2,-1,-1)$. The latter cover all nine new vertices. The free bits have strictly positive weight and cannot affect the answer.
+
+On the test switch the weight-two role to $h$, leaving $p$ at zero. Include all nonnegative triples touching a nonzero-weight vertex. These fixed entries cover every pair by extending with $h$ in the remaining part. Every free bit is now internal to the zero-weight cube. As before, matching on this cube is necessary and sufficient, since all nonzero-weight vertices can be covered separately.
+
+Suppose $e=(p,y,z)$ with $y,z$ active. In the zero-weight cube fix the edge $(g,p,p)$ to one. After setting aside this edge and $e$, put an arbitrary fixed perfect matching on the leftover vertices. Set all other nonfree entries in the cube to zero. No leftover edge contains a $p$. The first-part $g$ has only the fixed edge, so the other two $p$ vertices are consumed. Of the remaining free edges only those through the first-part $p$ can be used. All other first-part vertices must take their prescribed edges. This leaves exactly $y,z$ to pair with $p$. Thus the answer is $w_e$. Permute the parts for the other cases. The target at any one fixed child gives the zero slope, so together with the tests the rank is $k$.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Parent side & U3489 pivots & Selectable pivots & Difference\\
+\midrule
+7 &49&12&37\\
+8 &76&27&49\\
+9 &109&48&61\\
+11&193&108&85\\
+\bottomrule
+\end{tabular}
+\end{center}
+The difference is $g_m=12m-11$. U3489 retains the stronger guaranteed count. The new theorem buys the freedom to choose every factor value at this explicit cost. At side 11 there are $2^{108}$ sections, not $2^{108}$ separate computations one may charge.
+
+\section{Charging whole-circuit dependencies}
+After a selectable path, specialize to the live child and retain all $s-k$ unpivoted slots initially. Let $R_\sigma$ be the dimension of their span as functions on the child promise modulo affine child functions. A single forward pass retains exactly $R_\sigma$ slots. Whenever a slot is affine in inputs and earlier retained slots on the promise, substitute that expression at all uses. Induction preserves the original values of all subsequent slots. Thus
+\[
+             Z_\sigma=s-k-R_\sigma
+\]
+is a genuine additional saving even across different depths. This implements the affine dependency technique of the earlier F22 notes. It may take exponential analysis to discover the identities. No slot in $Z_\sigma$ is also a pivot.
+
+A small control illustrates path dependence. For a prefix $p_i=w_i x_i$, $q_i=(x_i+p_i)y_i$ with the $p_i$ first, pivot on $w_i$ in index order. The residual rank modulo affine functions is $k-|\sigma|$ because the nonzero $q_i$ are distinct monomials. The all-zero branch preserves all of them. The all-one branch preserves none. This is a prefix example only. It proves no loss frequency for a minimum matching solver.
+
+\paragraph{Why independence is not automatically an extra saving.}
+If a tested tuple is $F(x,w)=(x_iw_i)_i$ and the target asks for $G(x)$ as another output, the slope charge adds by Theorem~\ref{slopes}. But if a target output is itself a linear combination of the tested products, adding its standalone cost can count the same gates twice. For instance the inner product and the list of its $k$ component products jointly cost $k$, although each task alone costs $k$. A conditional argument must exhibit the preserved target and independent fibers, or explicitly exhibit a cheaper residual circuit.
+
+\section{Conditional separation with the reservation cost paid}
+Use $n_j=2+3j$, $m=n_{j-1}$ and $b_j=3m^2+1$. As in F29 put $P_0=3$, $P_j=P_{j-1}+b_j$ and $E_j=S(n_j)-P_j+1$. The side-two exact value and U3489 give $E_0=1$ and $E_j\ge1$. Let $H_j$ denote F29's maximum extra credit after its short pivots. That pass preserves actual downstream uses and charges disjoint rewrites in reverse order \cite{f29}.
+
+For $j\ge2$, on a minimum parent take one selectable path. After the affine pass, optionally apply the F29 reverse procedure to the retained circuit, crediting only its additional net savings $Q_\sigma$. Define
+\[
+ B_j=\max\left\{ H_j,\ \max_\sigma (Z_\sigma+Q_\sigma-g_m)\right\},\qquad B_1=H_1.
+\]
+The inner maximum includes minimum parents, labels and legal pivot policies. Each candidate is one actual experiment. The alternative U3489 and selectable routes are never added.
+
+\begin{theorem}[Conditional transfer]
+If
+\[
+ \limsup_{J\to\infty}\frac{1}{\log(J+1)}
+               \sum_{j=1}^J\frac{B_j}{E_j}=\infty, \tag{S}
+\]
+then $\mathsf{NP}\not\subseteq\mathsf{P/poly}$ and $\mathsf P\ne\mathsf{NP}$. F29 condition C implies (S).
+\end{theorem}
+\begin{proof}
+The selectable route gives a child with at most
+$S(n_j)-k-Z_\sigma-Q_\sigma$ slots. Since $k=b_j-g_m$, the better of the two routes gives $E_j-E_{j-1}\ge B_j$. Therefore
+\[
+           \log E_J\ge\sum_{j=1}^J B_j/E_j
+\]
+by $\log x\ge1-1/x$. The dense input length $n_J^3$ is polynomial in $J$. Ordinary 3DM is in NP and any polynomial-size Boolean decider also works on the promise, with constant AND overhead for a fixed bounded fan-in basis. Polynomial time admits polynomial-size circuits. Finally $B_j\ge H_j$ termwise.
+\end{proof}
+
+\paragraph{A rank-only target.}
+For example it suffices that for some fixed $c>0$, at every sufficiently large scale one selectable section of some minimum parent satisfies
+\[
+      Z_\sigma\ge 12m-11+cE_j\log\log(j+3)/j .
+\]
+This uses neither a quadratic representation of the whole residual nor a search for connected cancellations. Conversely, for polynomial size, the sum of the normalized positive parts of $Z_\sigma-(12m-11)$ over any choice of one section per scale is $O(\log J)$. Exponentially many available sections need not differ in rank. The rank target and (S) are open. Strict logical weakness relative to C is not proved.
+
+\paragraph{Search cost under the contradiction assumption.}
+With $N$ input bits and $s$ slots, dense evaluation takes $O((N+s+1)^2)$ bit operations. The affine rank uses evaluation rows of one, the raw child and surviving slot values on promised inputs. Subtract the raw augmented rank from the combined rank. Obtaining a full basis by enumeration may take $2^{m^3}$ trials, and $2^k$ paths are available for a fixed policy. Under $\mathsf P=\mathsf{NP}$ one can optimize the rank-only test in polynomial time. Polynomial-size parent circuits exist by simulation. With a polynomial unary size bound one can ask for a promised correct parent of a given size by guessing it and checking all inputs with the assumed decider. The fixed-level polynomial hierarchy collapses, so minimum size and a prefix search are available. Given a path, a new evaluation row outside a present span is an NP search, with polynomially many successful extensions. Guessing a minimum circuit of the known size, labels and a polynomial path and checking the resulting rank is therefore also polynomial under the collapse. This does not prove that a favorable path exists. None of these search expenses is charged as a solver lower bound.
+
+\paragraph{Controls and barrier audit.}
+Ordinary bipartite matching with valid isolated-edge padding has polynomial circuits by augmenting paths, so any valid relative savings telescope to at most a logarithmic budget with unit baseline. A second control is the selector $w_i$ with one-hot control bits $x_i$ and an all-zero target. It has all slope directions, yet $\sum_i x_iw_i$ needs only $k$ products. Slope coverage alone cannot force a superpolynomial bound. An oracle gate may read all free coordinates without exposing a binary factor to solve. A 3DM oracle, even with access to an extension agreeing on Boolean queries, bypasses the matching pivot proof. This identifies a model-specific step. It does not establish either required barrier escape \cite{aw}.
+
+\paragraph{Checks.}
+Run \texttt{python3 F30\_check.py} with assertions enabled. For sides 7, 8, 9 and 11 the script tests every selector for the fixed labeling at the two extremal masks (only the desired bit on, or only that bit off). Monotonicity gives the rest. Two representative children per size are checked at both target extremes. The script also computes ranks on all 256 prefix paths for $k=8$ and the two slope examples through $h=4$. The general claims are proved above. See \texttt{F30\_ledger.csv} and \texttt{F30\_results.txt}.
+
+\begin{thebibliography}{9}
+\bibitem{f26} Project U3484. \href{https://github.com/j15marti/pvsnp/blob/main/latex/F26_projection_complete_2026-12-21/F26.tex}{F26, Sections 1--2}. Weighted padding and the side-two value.
+\bibitem{f27} Project U3489. \href{https://github.com/j15marti/pvsnp/blob/ad8b0d82344584415624e8a853d190e7157ef169/latex/F27_collective_replacement_2026-12-21/F27.tex}{F27, Theorem 1}. Forced pivots with complete pair projections.
+\bibitem{f29} Project U3509 and U3510. \href{https://github.com/j15marti/pvsnp/blob/a5f4a36d7a3478bd05fe7aaeae7377bab0640c28/latex/F29_joint_cancellation_2026-12-21/F29.tex}{F29, Theorems 1--3}. Joint costs and the baseline transfer.
+\bibitem{vector} J. Boyar and M. Find. \href{https://www.nist.gov/publications/multiplicative-complexity-vector-value-boolean-functions}{Multiplicative complexity of vector valued Boolean functions}. Background on vector outputs.
+\bibitem{aw} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}.
+\end{thebibliography}
+\end{document}

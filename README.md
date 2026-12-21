@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## F30 · Arbitrary-depth elimination and selectable 3DM restrictions · December 21, 2026
+
+[Six-page paper](latex/F30_selectable_restrictions_2026-12-21/F30.pdf) · [LaTeX](latex/F30_selectable_restrictions_2026-12-21/F30.tex) · [Finite checks](latex/F30_selectable_restrictions_2026-12-21/F30_check.py) · [Cost ledger](latex/F30_selectable_restrictions_2026-12-21/F30_ledger.csv) · [Results](latex/F30_selectable_restrictions_2026-12-21/F30_results.txt)
+
+**P versus NP remains open.** F30 removes F29’s single-layer restriction for the common isotropic subspace lower bound on a full cube. Both example families retain their exact 3h and 4h costs at arbitrary depth, plus the full cost of a required output independent of the eliminated variables.
+
+**What changes for 3DM.** F27’s odd-weight OR argument selects one branch at each pivot. Theorem 3 builds separate promised coordinate tests so that either branch works at all 3(m−2)² pivots from side m+3 to m. This permits choosing a section to expose affine dependencies across depths. Theorem 4 credits only one section, deducts the 12m−11 fewer guaranteed pivots, and retains the F29 route as an alternative. F29 condition C implies the new condition S. Sufficient growth, strict logical weakness and both barrier escapes remain unproved.
+
 ## Pruning failed repairs and intermediate proof sizes · December 21, 2026
 
 [Three-page PDF](latex/local_repairs/Pruning.pdf) · [LaTeX](latex/local_repairs/Pruning.tex) · [Earlier separate repairs](latex/local_repairs/Repair.tex)

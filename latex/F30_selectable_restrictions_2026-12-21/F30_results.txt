@@ -1,0 +1,9 @@
+side 7 selector tests 12 extremes 24 gap 37
+side 8 selector tests 27 extremes 54 gap 49
+side 9 selector tests 48 extremes 96 gap 61
+side 11 selector tests 108 extremes 216 gap 85
+prefix probe rank histogram [(0, 1), (1, 8), (2, 28), (3, 56), (4, 70), (5, 56), (6, 28), (7, 8), (8, 1)]
+h 1 slope ranks 3 4
+h 2 slope ranks 6 8
+h 3 slope ranks 9 12
+h 4 slope ranks 12 16
