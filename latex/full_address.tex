@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{153753}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\textcolor{ink}{COMPUTATIONAL COMPLEXITY}}\rhead{\textcolor{accent}{Conditional result}}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\hdr}[1]{\section*{\color{ink}#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Cancellation across several related runs}\\[6pt]
+{\large Full-address queries and a conditional separation}\\[6pt]
+Research note $\cdot$ 21 December 2026
+\end{center}
+\textbf{Status.} We prove a weaker sufficient condition for $\PP\ne\NP$.
+The condition is open. We show strict improvement for general block
+functions, leaving strictness for the designated universal function open.
+The argument still relativizes.
+
+\hdr{1. What changes}
+Keep the exact universal interpreter and input convention of
+U3504~\cite{old}. Write
+\[
+ B=n^{\max(2,\log^* n)},\quad h=\lceil\log n\rceil,\quad
+ m=\lfloor n/h\rfloor,\qquad U(X)=\bigoplus_{i=1}^h f_i(X_i).
+\]
+The $h$ disjoint blocks have $m$ bits each, with leftover bits ignored.
+Program $i$ in length-lexicographic order runs on $(1^n,X_i)$ for
+$\lfloor B/(2h)\rfloor$ universal multitape interpreter steps. Invalid
+programs, invalid outputs and timeouts give zero. Simulation overhead
+for each fixed program is polynomial. All logarithms are binary.
+
+For a list $V$ of $n$-bit masks define its projected supports
+\[
+ A_i=\{a\in\{0,1\}^m:\ \#\{v\in V:v_i=a\}\text{ is odd}\}.
+\]
+Write $v_i$ for block $i$ of mask $v$. Cancel multiplicities separately
+in each block. Define $G_V(X)=\bigoplus_{v\in V}U(X\oplus v)$.
+
+\textbf{Open hypothesis M.} At infinitely many lengths there exist
+a list with every $A_i$ nonempty and a Boolean circuit $C$ with SAT
+gates predicting $G_V$ on uniform $X$ with advantage $B^{-o(1)}$.
+The total bit cost of $C$ and the explicit list is $B^{o(1)}$ along
+the same sequence. Charge constants, gate names, routing and every
+query bit. Shared subcircuits are allowed. $C$ receives only $X$.
+
+\begin{theorem}
+Hypothesis M implies $\PP\ne\NP$.
+\end{theorem}
+The old shift premise takes $V=(0,v)$ with $v$ changing a short prefix
+of every block. Here even the last bit suffices. There is no common
+prefix condition, no requirement that individual masks move every
+block, and no fixed bound on the number of runs apart from bit cost.
+
+\newpage
+\hdr{2. Why the old table fails}
+The previous proof used a program reading only the first $k$ bits
+of a block. A query changing just bit $k+1$ copies its answer exactly.
+We instead construct a function on the entire block, while checking
+its prediction scores on much shorter lists of inputs.
+
+\begin{lemma}[Full-address prediction bound]
+Let $L=2^k$, with $k$ divisible by eight and $k\le m$. Put
+$S=L^{1/4}$ and $K=L(S+1)$. Use a $K$-wise independent random
+Boolean function $F$ on $m$ bits. Fix a set of $L$ distinct targets
+and a fixed deterministic predictor making at most $S$ adaptive
+queries to $F$ per target. It may query anywhere except the target
+itself, where a fixed dummy zero is returned. Then
+\[
+ \Pr[\text{accuracy}\ge 1/2+L^{-1/8}]
+ \le 2^{-L(1-H_2(1/2+L^{-1/8}))/(S+1)} .
+\]
+\end{lemma}
+\begin{proof}
+Run the predictor separately on all $L$ targets, also reading each
+true label for scoring. The combined experiment examines at most $K$
+distinct positions. Each feasible transcript fixes the values of just
+those positions, hence has the same probability under a uniform
+table. This remains true with adaptive addresses and repetitions.
+
+For a uniform table condition on all values outside the target set.
+We now have a missing-bit decoder on $L$ independent bits with fixed
+external data, so U3475~\cite{one} applies. For completeness, pad
+each run to $S$ distinct other targets by ignored reads. Reveal the
+target bits in a random order. Before revealing bit $j$, let $I_j$
+indicate whether its padded prediction can be completed from earlier
+bits, stopping at the first unavailable read. If $C_j$ is correctness
+and $a=\ln((1+e^\lambda)/2)$, then for $\lambda>0$ each factor
+$\exp(I_j(\lambda C_j-a))$ has conditional mean one. For fixed labels
+the actual padded sets are fixed, so each $I_j$ has mean $1/(S+1)$
+over orders. Jensen applied to the product's exponent yields
+$\mathbb E\exp((\lambda\sum C_j-La)/(S+1))\le1$.
+Optimizing Markov's bound gives the claim.
+\end{proof}
+The exponent in the bound has magnitude $\Omega(L^{1/2})$ since
+$1-H_2(1/2+u)\ge 2u^2/\ln 2$. Independence is needed for the
+combined experiment on one set at a time, not simultaneously across
+all sets.
+
+\newpage
+\hdr{3. Building the hard program under equality}
+For now take $m\le L^{1/4}$ and $k\le m$. Each target set is a slice
+$\{(z,w):z\in\{0,1\}^k\}$ for fixed $w$. There are $2^{m-k}$ slices
+and fewer than $2^{S+1}$ ordinary circuit descriptions of at most $S$
+bits including full-address function gates. Every gate has positive
+encoding cost. By Lemma 1, the probability that some circuit reaches
+the threshold on some slice is at most
+\[
+  2^{m-k+S+1-\Omega(L^{1/2})}<1
+\]
+for large $L$. A single function defeats every circuit on every slice,
+so it defeats them on uniform inputs by averaging.
+
+\textbf{Succinct representation.} Use a random polynomial of degree
+below $K$ over $\mathbb F_{2^m}$ and read one fixed coordinate in a
+polynomial basis. Distinct evaluation points give independent uniform
+field values up to $K$ by interpolation, then independent bits.
+The description takes $Km$ coefficient bits plus the modulus. An
+irreducible monic degree-$m$ modulus exists and can be included in
+the search. Irreducibility is checked in polynomial time by repeated
+squaring and polynomial gcd against $x^{2^j}-x$ for
+$1\le j\le\lfloor m/2\rfloor$, since a reducible polynomial has a
+factor of degree at most $m/2$. No enumeration of the full domain
+is required.
+
+\textbf{Cost of selection.} On explicit unary parameters $L,m$,
+extension of a prefix of this description is in $\Sigma_2^P$.
+Guess the remaining bits, check the modulus, universally select a
+circuit and a suffix, ignore malformed challenges and simulate all
+$L$ runs, evaluating every query by polynomial arithmetic. Disallow
+self-reads by the dummy convention. Thresholds are integral after
+multiplication by $L$. This is polynomial in $L+m$ even with bit-level
+arithmetic and sequential tape scans. If $\PP=\NP$, the polynomial
+hierarchy collapses and prefix search gives a deterministic
+polynomial-time generator, including all $Km+O(m)$ prefix decisions.
+Use a default zero on unsupported small parameters.
+
+Choose a fixed program with integer parameter $r$ setting
+$k=8\lfloor\lfloor\log B\rfloor/(8r)\rfloor$. It generates the
+description and evaluates it at the entire block. Its interpreter cost
+is at most $C_r(n+L)^d$ with $d$ independent of $r$ by treating $r$
+as binary data in one algorithm. Choose $r>2d$. Then
+$L=\Theta(B^{1/r})$, $m\le L^{1/4}$ and $k\le m$ eventually.
+Since $n=B^{o(1)}$, the program fits its cap and its fixed index
+$i_*$ occurs at every sufficiently large length.
+
+\newpage
+\hdr{4. The surviving term}
+\begin{lemma}[Projection and recovery]
+For arbitrary block functions, a predictor of $G_V$ with advantage
+$\epsilon$ gives, for every $i$ with $A_i\ne\varnothing$, a predictor
+of $f_i$ with advantage at least $\epsilon$ using at most $|A_i|-1$
+other evaluations of $f_i$. The description overhead is polynomial in
+$n$ and the original total bit cost.
+\end{lemma}
+\begin{proof}
+Over $\mathbb F_2$ one has
+\[
+ G_V(X)=\bigoplus_i\bigoplus_{a\in A_i} f_i(X_i\oplus a).
+\]
+Fix all other inputs by averaging to retain advantage. Their combined
+contribution is one hardwired bit. Pick any $b\in A_i$. On target $u$,
+feed $X_i=u\oplus b$ to the restricted predictor. XOR its answer with
+the constant and with $f_i(u\oplus b\oplus a)$ for all $a\ne b$ in $A_i$.
+None is a self-query and the translated input is uniform. Store the
+fixing, bit and offsets, charging $O(n(1+|V|))$ data bits plus routing.
+Different blocks may choose unrelated surviving terms.
+\end{proof}
+
+\textbf{Proof of Theorem 1.} Under equality, apply Lemma 2 to the
+program $i_*$ of Section 3. Replace explicit SAT gates in topological
+order by circuits for the assumed polynomial-time SAT solver. A
+description of length $s$ has at most $s$ such gates and each string
+has at most $s$ bits. Even quadratic simulation overhead in the solver
+time and polynomial serialization cost leave a bound $(n+s)^e$
+for fixed $e$, with full-address function gates retained.
+
+Choose $0<\delta<\min\{1/(4re),1/(8r)\}$. For all large lengths,
+$s\le B^\delta$ implies $(n+s)^e<L^{1/4}$, while
+$B^{-\delta}>L^{-1/8}$. The predictor would beat Section 3 on
+uniform inputs, a contradiction. Thus every list meeting the support
+condition and every circuit of combined size at most $B^\delta$ has
+advantage below $B^{-\delta}$ eventually. $\square$
+
+\textbf{A further weakening.} It even suffices that each fixed program
+separately admit, at infinitely many lengths of its own, a
+$B^{o(1)}$-bit predictor with SAT gates, $B^{-o(1)}$ advantage and
+adaptive access to its own values away from the target. Apply this to
+$i_*$. Lemma 2 shows M implies this premise. The lengths need not
+synchronize and no uniform procedure for selecting predictors is assumed.
+
+\newpage
+\hdr{5. External information and adaptive queries}
+The new local bound permits a second extension of U3504. Consider
+an adaptive predictor $D$ of $U$ with explicitly wired probes to $U(Y)$.
+Fix all inputs outside block $i$. For each external block $j\ne i$
+choose a finite dictionary $T_j$ of addresses with true labels.
+Let $E$ be the event that every external address of each probe is in
+its dictionary and every local probe differs from the local target.
+No short-prefix test is imposed. Define
+\[
+ \beta_i=\left|\mathbb E[\mathbf1_E(-1)^{D(X)\oplus U(X)}]\right|
+\]
+on this fixing. The cost includes all dictionaries, not just the
+number of probes.
+
+\begin{lemma}[Dictionary replay]
+There is a local predictor using at most the original number of probes,
+with advantage at least $\beta_i/2$ and description polynomial in
+$n$, the circuit description and $\sum_{j\ne i}(m+1)|T_j|$.
+\end{lemma}
+\begin{proof}
+Store the other inputs and their combined output bit. Check each
+dictionary by equality comparisons before querying the local function.
+Abort on a miss or self-query. On a hit, combine stored answers with
+the local answer to supply the exact global bit. Induction preserves
+all later addresses until the first abort. On success orient the result
+by the sign of the expectation and correct the fixed bit. On failure
+the better constant contributes nonnegative correlation. Each lookup
+can scan the entire dictionary, giving polynomial overhead.
+\end{proof}
+For a selected transcript as in U3504, additionally require that the
+ordered addresses match it exactly. More generally any explicitly
+charged acceptance circuit on the simulated history may further
+restrict $E$ by aborting. Thus the old replay premise is covered.
+At the other extreme, a binary dictionary at one external block can
+support $2^q$ sequences of $q$ probes, for example by using successive
+bits of the local input as indices when $q\le m$. All those sequences
+can now be retained together. This example concerns replay capacity,
+not prediction of the hard program.
+
+If every fixed block separately permits such a fixing and replay with
+total bit cost $B^{o(1)}$ and $\beta_i\ge B^{-o(1)}$ infinitely often,
+Section 4 gives separation. Unrestricted external functions may still
+carry the target itself by copying inputs between blocks. The dictionary
+cost prevents free use of this channel. Physical recomputation of $q$
+global answers could cost $O(q(B\log B+\mathrm{poly}(n)))$. The
+argument uses an oracle lower bound and asserts no physical speedup.
+
+\newpage
+\hdr{6. Is the new premise really easier?}
+For general block functions the answer is yes. For $m\ge 2$, take a
+two-dimensional subspace $W$ of $\mathbb F_2^m$. In each coset choose
+a uniformly random four-bit labeling of even parity, independently
+between cosets. Call the result $f$. For every $x$,
+\[
+                  \bigoplus_{a\in W}f(x\oplus a)=0 .
+\]
+Yet some such $f$ defeats all small predictors of every nonzero
+single derivative.
+
+To see this, fix $v\ne0$ and a predictor with no access to $f$.
+The two labels at $x,x\oplus v$ are independent fair bits, even in
+one coset. Hence each signed correctness term has mean zero.
+If $v\in W$, group terms by coset. Otherwise pair each coset with
+its translate and group by those pairs. Group means are independent,
+lie in $[-1,1]$ and have equal group sizes. There are at least
+$2^{m-3}$ groups. Hoeffding bounds the probability of absolute
+correlation at least $2^{-m/8}$ by
+$2\exp(-2^{3m/4-4})$. A union bound over all shifts and all
+descriptions of length $2^{m/3}$, including SAT gates, succeeds for
+large $m$. For a block example use $f$ in one block and zero elsewhere,
+copying the four offsets to each block. Other inputs of a putative
+single-shift predictor can be fixed by averaging. This is an existence
+example, not a construction of the clocked universal program.
+
+\textbf{Barrier audit.} The reasoning relativizes with a fixed oracle
+available throughout. With a PSPACE-complete oracle $A$ and its
+multilinear extension $\widetilde A$, one has
+$\PP^A=\NP^{\widetilde A}=\mathsf{PSPACE}$~\cite{aw}.
+Extension values can be computed in polynomial space by enumeration.
+Thus the hard program can use $A$ even against tests allowed extension
+access. A proof of the open premise must fail in this model. Neither
+the field representation nor Boolean XOR supplies that missing step.
+
+\begin{thebibliography}{9}\small
+\bibitem{old} \href{https://github.com/j15marti/pvsnp/blob/main/latex/related_history.tex}{U3504. Predicting a computation from related runs}, Sections 1--4.
+\bibitem{one} \href{https://github.com/j15marti/pvsnp/blob/main/latex/one_bit_reconstruction_2026-12-21/OneBit.tex}{U3475. One bit below parity}, Lemma 1.
+\bibitem{aw} S. Aaronson and A. Wigderson.
+\href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}.
+\end{thebibliography}
+\end{document}

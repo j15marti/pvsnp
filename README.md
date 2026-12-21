@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Cancellation across several related runs · Conditional improvement · December 21, 2026
+
+[Six-page proof (PDF)](latex/full_address.pdf) · [LaTeX source](latex/full_address.tex) · [Previous single-shift proof](latex/related_history.pdf)
+
+**P versus NP remains open.** The previous theorem required a shift changing a short prefix in every block. The new proof removes that restriction and allows the XOR of many shifted outputs. After cancelling repeated offsets within each block, at least one term must survive in each. The earlier premise implies this one. Section 6 exhibits general block functions for which four terms cancel perfectly even though every nonzero single derivative in the active block is hard to predict. Strictness for the designated universal function remains open.
+
+The hard program now uses the entire address and resists adaptive probes anywhere except the target itself. Section 5 allows many external transcripts to share one charged dictionary of answers. The predictor remains conjectural and the proof still relativizes.
+
 ## F29 · Joint quadratic costs and connected cancellations · December 21, 2026
 
 [Five-page paper](latex/F29_joint_cancellation_2026-12-21/F29.pdf) · [LaTeX](latex/F29_joint_cancellation_2026-12-21/F29.tex) · [Finite checks](latex/F29_joint_cancellation_2026-12-21/F29_check.py) · [Cost ledger](latex/F29_joint_cancellation_2026-12-21/F29_ledger.csv) · [Results](latex/F29_joint_cancellation_2026-12-21/F29_results.txt)
