@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Marked vertices under low-rank errors · Conditional extension · December 21, 2026
+
+[Six-page proof (PDF)](latex/port_scores_2026-12-21/Port_Scores.pdf) · [LaTeX](latex/port_scores_2026-12-21/Port_Scores.tex) · [Exact checks](latex/port_scores_2026-12-21/check_scores.py) · [Previous port theorem](latex/port_prediction_2026-12-21/Port_Prediction.pdf)
+
+**P versus NP remains open.** With $a=\lceil\sqrt n\rceil$, weighted reconstruction lowers the sufficient clean prediction bias from $2^{-a}$ to $2^{-3a}$. It also handles unknown rank-$r$ error signs at bias $\sqrt r\,2^{-3a}$ and permits quantified tests under an explicit growth bound. **Hypothesis R remains unproved.** For ordinary circuits both bias criteria are equivalent to subexponential exact recovery, so no strict weakening is claimed. Theorem 3 unconditionally excludes the earlier affine strategy and bounds real rank and AND count.
+
 ## Adaptive circuit tests near full capacity · December 21, 2026
 
 [Proof (PDF)](latex/Adaptive_capacity_2026-12-21/Capacity.pdf) · [LaTeX](latex/Adaptive_capacity_2026-12-21/Capacity.tex) · [Finite checks](latex/Adaptive_capacity_2026-12-21/check.py) · [Ledger](latex/Adaptive_capacity_2026-12-21/ledger.csv) · [Previous adaptive-labeling proof](latex/Adaptive_2026-12-21/Adaptive.pdf)

@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,xcolor,hyperref}
+\definecolor{ink}{RGB}{14,76,96}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\poly}{\operatorname{poly}}
+\title{\color{ink}Predicting marked vertices through low-rank errors\\
+\large Weighted reconstruction and a conditional separation of P and NP}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} The sufficient condition below is open. This paper
+does not prove $\PP\ne\NP$ unconditionally. It sharpens the prediction
+theorem of \cite{ports} and rules out the affine strategy suggested there.
+No priority claim is intended.
+
+\section{What changes}
+
+In the earlier cubic graph family every maximum independent set gives the
+same relative membership bits at the marked vertices. For a marked vertex
+$v_i$ and reference $v_0$ the bit is $[v_i\in I]\oplus[v_0\in I]$.
+We use the same Sudan--Trevisan--Vadhan (STV) construction and specify the
+ordinary binary coordinate convention below. Put $a=\lceil\sqrt n\rceil$.
+The old hypothesis H required an ordinary circuit of $2^{o(n)}$ AND gates
+with free affine operations to predict a uniform marked bit with advantage
+$2^{-a}$ over chance along an unbounded subsequence.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Previous H & Sufficient here\\
+\midrule
+Clean prediction advantage & $2^{-a}$ & $2^{-3a}$\\
+Row signs & fixed & arbitrary, unobserved\\
+Sign error matrix of rank $r$ & identity action & advantage $\sqrt r\,2^{-3a}$\\
+Extra operations & affine & also budgeted quantified tests\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, rank $2^{4a}$ is allowed at the old bias. Rank always
+means real matrix rank of the actual signs, not sign-rank. No efficient
+description of the errors is assumed. A single ordinary weak predictor
+already implies an exact ordinary circuit at subexponential scale by the
+reconstruction below. Thus a looser numerical threshold alone does not
+prove a strict weakening of the asymptotic existence question. Quantified
+tests enlarge the allowed descriptions. Whether they strictly enlarge
+the successful predictors here is unknown.
+
+\section{The marked array}
+
+The underlying $m=\Theta(n)$ bit address indexes a cell bit of the full
+deterministic history $V_n$ from \cite{ports,history}. It includes a
+program input of length $n$, a time, a position and a record bit. A fixed
+ordinary universal simulator runs the program on its entire padded input
+for $2^n$ simulated steps, defaults to zero and idles after writing its
+answer at the origin. A fixed $2^{O(n)}$ horizon suffices. Initial and
+invalid addresses and a constant-radius local transition determine all
+bits uniquely. The table contains both symbols, for example in its initial
+input records.
+
+Use STV Lemmas 23 and 25 \cite{stv} with $k=2^m$,
+$\eps=2^{-a-1}$ and outer parameter $\delta=\eps^3/4$. Take a binary
+field of size $q$ a power of two of order $m^2/\delta^3$ and a grid
+alphabet of size $h$ a power of two of order $\max(m,1/\delta)$.
+Write $v=\lceil m/\log_2 h\rceil$. Place the history on the first $k$
+points of the grid in binary order, pad by zeros and interpolate over
+$\FF_q$ with individual degree $<h$. The resulting nonconstant polynomial
+$P$ has total degree at most $D=v(h-1)$. In particular
+\[
+ \log_2 q=9a+O(\log n),\quad v=O(\sqrt n),\quad
+ D/q=O(2^{-6a} n^{-3/2}),\quad v\log_2 q=\Theta(n).
+\]
+Rounding field and grid sizes upward changes only constants. Use a
+fixed binary basis, ordinary lexicographic order and zero-based row-major
+addresses. The marked signs are exactly
+\[
+ B(x,w)=(-1)^{\langle P(x),w\rangle},\qquad
+ x\in\FF_q^v,\quad w\in\mathbb F_2^{\log_2 q}.
+\]
+The inner product uses the binary coordinates of the field value. The
+graph realization is Theorem 1 and Sections 4--5 of \cite{ports}.
+The argument here needs only this array identity. In that realization
+a deterministic encoder circuit is constrained by gate equations and a
+reference-relative NAE formula. Complementary triangle pairs force the
+relative output of each variable cycle. Even after odd path subdivision
+the number of selected vertices on an original cycle minus its internal
+conflicts equals its number of runs of ones, forcing alternation at
+equality. The shared core adds a constant for every feasible exterior
+selection. No optimum is singled out by advice. Arbitrary inefficient
+permutations of labels are outside our convention.
+
+\section{Conditional result}
+
+An admissible predictor $F(x,w)\in\{-1,1\}$ is the sign of a nonuniform
+Boolean circuit of total description length $2^{o(n)}$, with ordinary
+gates and optionally gates evaluating quantified Boolean circuits. Each
+such test has a fixed explicit prenex prefix of at most $b_n$ blocks
+and an explicit ordinary Boolean matrix, with earlier signals as free
+inputs. Count the entire descriptions, wiring and bound variables.
+Take $L_n\ge2$ bounding each test length. Require
+\[
+ \text{for every fixed }c>1,\qquad c^{b_n}\log_2(L_n+2)=o(n).
+ \tag{1}
+\]
+For example $L_n\le 2^{n^{0.8}}$ and $b_n=o(\log n)$ suffice.
+Any number of tests within the total budget can be composed in a DAG.
+An ordinary $s$-AND circuit with free affine operations has an
+$O((s+n+1)^2)$-bit normal form by writing each operand as an affine
+form of the inputs and previous AND outputs.
+
+\medskip
+\noindent\textbf{Hypothesis R.} On an unbounded subsequence there are
+admissible predictors and arbitrary error signs $E(x,w)$ of real rank
+$r\ge1$ such that
+\[
+ \Pr[F(x,w)=E(x,w)B(x,w)]\ \ge\ \tfrac12+\sqrt r\,\lambda,
+ \qquad \lambda=2^{-3a}. \tag{2}
+\]
+All probabilities on coordinates are uniform. The error signs are
+not inputs to the circuit. A rank-one row sign may vary arbitrarily
+from row to row. In particular mean absolute row correlation at least
+$2\lambda$ suffices by choosing these signs after the fact.
+
+\begin{theorem}\label{main}
+R implies $\PP\ne\NP$. More generally the same conclusion holds if
+$\lambda^{-1}=2^{o(n)}$ and $\lambda^2/(D/q)\to\infty$.
+\end{theorem}
+
+\begin{lemma}\label{clock}
+If $\PP=\NP$, every admissible predictor has an ordinary circuit of
+size $2^{o(n)}$, whereas $V_n$ needs size $2^{\Omega(n)}$ eventually.
+\end{lemma}
+\begin{proof}
+Under the collapse a single fixed polynomial-time Circuit-SAT decider
+has polynomial-size circuits at every length. To remove an innermost
+block, regard the remaining free bits as constants in a query circuit
+description, wire these constants from the free inputs and apply the
+decider. Negate the matrix and the result for a universal block. Description
+length $l$ grows to at most $(l+2)^c$ for one fixed sufficiently large
+$c$, including circuit simulation and wiring. Iteration costs at most
+$(L_n+2)^{C^{b_n+1}}$ per test for fixed $C$. Use (1) and add sizes,
+retaining shared outputs. This argument needs a fixed exponent bound
+per elimination, not a uniform collapse of arbitrary QBF.
+
+For the second claim recall the diagonal clock \cite{ports,history}.
+Ask on $(x,1^s)$ whether some ordinary size-$s$ circuit (size at most
+$s$) produces the full correct history at length $n=|x|$ with final
+answer zero for $x$. Existentially guess the description and universally
+check one local history address plus the final bit. By uniqueness this
+$\Sigma_2^P$ language under the collapse has a fixed ordinary decider
+of time $O((n+s)^d)$. A fixed program constructs $s=2^{\lfloor\beta
+n\rfloor}$ in unary for rational $0<\beta<1/d$ and returns that decider's
+answer. On its padded self-input it finishes inside the clock for all
+large $n$. If a size-$s$ history circuit exists, the answer is its own
+complement. This proves the claimed eventual bound.
+\end{proof}
+
+\section{Unknown sign errors to nonnegative scores}
+
+Give functions of $w$ the uniform inner product. Let $e_1,\ldots,e_r$
+be an orthonormal basis of the real row space of $E$, and write
+$\chi_y(w)=(-1)^{\langle y,w\rangle}$. Define
+\[
+ S_x(y)=\left(r^{-1}\sum_{j=1}^r
+      \langle F_x\chi_y,e_j\rangle^2\right)^{1/2}.
+\]
+For each row $\sum_y S_x(y)^2=1$ by Parseval since multiplication
+by signs preserves norms. Each $E_x$ is a unit vector in that space.
+Projection and (2) imply
+\[
+ \EE_x S_x(P(x))\ \ge\
+ \EE_x|\langle F_x B_x,E_x\rangle|/\sqrt r\ \ge 2\lambda .
+ \tag{3}
+\]
+Thus we never store the exponentially many row choices. Only $rq\le q^2$
+basis entries are needed.
+
+Here are explicit precision conventions for the displayed $\lambda$.
+Round every basis entry toward zero with absolute error at most $q^{-3}$.
+Entries have magnitude at most $\sqrt q$. Each inner product changes
+by at most $q^{-3}$ and so does the normalized Euclidean norm above.
+Compute that norm to further absolute error at most $q^{-3}$ by rational
+bisection. Subtract $2q^{-3}$ and clip below at zero. This produces
+rational scores $s_x(y)\le S_x(y)$ within $4q^{-3}$. Hence
+$\sum_y s_x(y)^2\le1$ and $\EE s_x(P(x))\ge 3\lambda/2$ eventually.
+For the general statement one can round $\lambda$ down to a dyadic
+within a factor two. The asymptotic ratio still diverges. The same
+precision suffices. Building a score row costs $\poly(q,n)$ gates
+and calls to $F$ (meaning at most that many copies of its circuit).
+There is no implicit exact real arithmetic.
+
+\section{Weighted recovery on a quadratic curve}
+
+We adapt the anchor argument of U2664 \cite{anchor} to weighted
+interpolation as in Koetter--Vardy \cite{kv}. We include the proof since
+replacing all scores by a single guessed symbol loses a power of the bias.
+
+Fix any target $z\in\FF_q^v$ and choose independent uniform vectors $u,v'$
+to form $c(t)=z+ut+v't^2$. There are $M=q-1$ nonzero parameters.
+Any two distinct nonzero evaluations are independent uniform vectors
+by the two-by-two determinant. Set $d=2D$. The true polynomial
+$R(t)=P(c(t))$ has degree at most $d$. By pairwise independence and
+Chebyshev's inequality its score
+$\sum_{t\ne0}s_{c(t)}(R(t))$ is at least $M\lambda$ except with
+probability at most $4/(M\lambda^2)=o(1)$.
+
+\paragraph{List size.}
+List all degree-at-most-$d$ polynomials scoring at least $M\lambda$.
+If there are $l>0$ candidates, their one-hot evaluation vectors have
+squared norm $M$ and pairwise inner products at most $d$. The complete
+score vector has squared norm at most $M$. Cauchy--Schwarz gives
+\[
+ (lM\lambda)^2\le M(lM+l(l-1)d),\qquad
+ l\le\frac{M-d}{M\lambda^2-d}=O(\lambda^{-2}).
+\]
+The denominator is positive eventually by the hypothesis on $\lambda$.
+
+\paragraph{Computing the list.}
+Set $K=q^2$, and assign integer multiplicity
+$m_{ty}=\lfloor K s_{c(t)}(y)\rfloor$ to $(t,y)$. A listed polynomial
+collects multiplicity at least $M(K\lambda-1)$. Interpolate a nonzero
+bivariate $Q(T,Y)$ with weights $(1,d)$ and weighted degree
+$W=\lfloor MK\lambda/2\rfloor$. Impose the vanishing of coefficients
+of total degree below $m_{ty}$ in $Q(t+T,y+Y)$. These linear constraints
+work in every characteristic. Their count is at most
+$M(K^2+K\sqrt q)/2$ by the row norm bound. There are at least
+$W^2/(2d)$ monomials by summing over powers of $Y$. The latter exceeds
+the former eventually since $M\lambda^2/d\to\infty$. Solve by Gaussian
+elimination. For every listed $R$, $Q(T,R(T))$ has more roots counted
+with multiplicities than its degree, so vanishes identically.
+
+Extract roots coefficient by coefficient. At each node divide out the
+maximal common power of $T$, branch on each field root $b$ of the
+nonzero specialization at $T=0$, and substitute $Y=b+TY'$.
+If $b$ had multiplicity $j$, the new common power is at most $j$ by
+the term $T^j(Y')^j$. After normalization the next specialization has
+degree at most $j$. Therefore the sum of degrees of specializations
+at each level is at most the initial $Y$-degree. Children are bounded
+by the preceding sum, including terminal constant nodes. After $d+1$
+coefficients test the recovered polynomials directly. No true candidate
+is lost. Field scans, degrees, bit precision and all linear algebra
+cost $\poly(q,n)$ per list, aside from copies of the predictor.
+
+\paragraph{A single hidden validation point.}
+Independently choose $t_*\ne0$ uniformly, a uniform vector $y_*$ and
+a uniform $v'$. For each target $z$ solve
+$u=(y_*-z-v't_*^2)/t_*$. For fixed $z$ the curve has the distribution
+above and is independent of $t_*$. Use the true value $P(y_*)$ as
+nonuniform advice. Form the list without exposing the anchor position
+to the list algorithm. Conditional on the curve, any false candidate
+passes validation at $t_*$ with probability at most $d/M$.
+The total error is at most
+\[
+ \frac{4}{M\lambda^2}+
+ \frac{M-d}{M\lambda^2-d}\frac{d}{M}=o(1).
+\]
+Use a unique passing candidate's value at zero and a default on failure.
+Repeat independently $O(v\log q)$ times and take a majority.
+A union bound over $q^v$ targets fixes one common bank of anchors and
+directions for all targets. This charges $O((v\log q)^2)$ advice bits,
+in addition to the rounded basis. The reconstruction is nonuniform.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Under $\PP=\NP$, Lemma~\ref{clock} supplies ordinary predictor circuits.
+The construction uses $2^{o(n)}$ ordinary gates since $q=2^{O(\sqrt n)}$.
+Restricting the exact $P$ evaluator to systematic grid points gives
+$V_n$ with only polynomial address conversion, contradicting the lemma.
+\end{proof}
+
+\section{Unconditional limits and equivalences}
+
+\begin{theorem}\label{rank}
+Let $F$ have real rank $s$ as a sign matrix. For any rank-$r$ error
+signs the absolute correlation with $EB$ (entrywise product) is at most
+$\sqrt{srD/q}$. For clean prediction with $g$ AND gates and free affine
+operations it is at most $2^g D/q$.
+\end{theorem}
+\begin{proof}
+A uniformly random row of $B$ is a Walsh character $\chi_y$ with probability
+at most $D/q$ for each $y$, by the polynomial zero bound applied to
+$P-y$. The row space of $FE$ has dimension at most $sr$ by taking
+products of basis vectors. The mean squared norm of the projection of
+$B_x$ onto that fixed space is at most $srD/q$ by summing over the
+orthonormal Walsh basis. Each $(FE)_x$ is a unit vector in it.
+Cauchy--Schwarz proves the first claim.
+
+For the second, any full-address affine sign has the form
+$\pm\chi_b(x)\chi_y(w)$. Orthogonality on $w$ bounds its correlation by
+$\Pr[P(x)=y]\le D/q$. In the normalized AND description, each of the
+$2g$ operands is an affine input form plus a linear combination of
+previous ANDs. The output sign is one affine sign times a Boolean sign
+function of these $2g$ forms. Its Fourier support lies in one coset of
+their span, of size at most $2^{2g}$. Its Fourier $\ell_1$ norm is at
+most $2^g$ by Parseval. Sum the individual correlation bounds.
+\end{proof}
+
+In particular a clean predictor for H requires
+$g\ge5a+\tfrac32\log_2 n-O(1)$ unconditionally. At the new clean
+threshold the bound becomes $3a+\tfrac32\log_2 n-O(1)$. Even with the
+allowed error signs, (2) forces
+$s\ge4\lambda^2 q/D=\Omega(n^{3/2}2^{3a})$.
+These are restricted lower bounds. Matrix rank can be large for very
+cheap Boolean circuits, including the ordinary inner product function.
+
+\paragraph{Exact recovery versus prediction.}
+For ordinary circuits R, H and exact subexponential circuits for the
+marked array along a subsequence are equivalent. Indeed H implies R,
+and the entire recovery proof for ordinary predictors uses no collapse.
+From the resulting $P$ circuit one computes $B$ by one inner product.
+The reverse implication is immediate. With quantified gates, the same
+argument preserves the gate model by making copies of the original tests.
+The genuine unresolved extension is whether allowing such tests makes
+a successful small predictor possible. No strict separation is asserted.
+In particular polynomial graph generation time in the graph order is
+exponential in the prediction parameter and does not suffice.
+
+\section{Oracle audit and reproducibility}
+
+For the concrete lift that keeps the graph fixed, let $O$ be complete
+for deterministic exponential time under polynomial many-one reductions.
+Then $\PP^O=\NP^O=\mathsf{EXP}$ by simulation of all branches. The
+ordinary marked bit on $(1^n,i)$ is in $\mathsf{EXP}$, so an $O$-gate
+predictor computes it exactly with polynomial wiring. Thus the implication
+with oracle-enabled R fails. With a multilinear extension $\widetilde O$,
+Boolean queries still suffice and $\NP^O\subseteq\PP^{\widetilde O}$.
+This falsifies the corresponding asymmetric lift \cite{aw}. The essential
+ordinary step is embedding the collapsed decider in a fixed simulator.
+These examples do not settle the lift that changes the simulated history,
+nor prove a general nonalgebrizing separation. The interpolation argument
+itself uses algebra and supplies no such conclusion.
+
+\paragraph{Finite audit.}
+Run the script \texttt{check\_scores.py} with Python 3.10 or later. Over
+$\mathbb F_{11}$, thirty weighted lists (including ambiguous ones) were
+checked against all 1,331 polynomials of degree at most two
+each. The tests retained 45 candidates in total. They also check all 256
+eight-sign rows, 2,048 Walsh correlations, a rank-two error example,
+42 anchor bijections and 210 pairwise-independence bijections. These
+finite identities do not test the asymptotic hypothesis.
+
+\begin{thebibliography}{9}
+\bibitem{ports} Research repository.
+\href{https://github.com/j15marti/pvsnp/blob/439b978a82de9df915223fb5d7ee20adcf78679b/latex/port_prediction_2026-12-21/Port_Prediction.tex}{Weak prediction on cubic expanders and a conditional separation of P and NP}.
+Sections 1--6, December 2026.
+\bibitem{history} Research repository.
+\href{https://github.com/j15marti/pvsnp/blob/d77be99508ac9b6624e56416f4b93fc0e3d6ad36/latex/conditional_history.tex}{A conditional separation from approximation of one encoded computation history}.
+\bibitem{stv} M. Sudan, L. Trevisan and S. Vadhan.
+\href{https://lucatrevisan.github.io/pubs/stv-full.pdf}{Pseudorandom generators without the XOR lemma}.
+See Lemmas 23 and 25 for the grid and concatenation parameters.
+\bibitem{anchor} Research repository, unconditional index U2664.
+\href{https://github.com/j15marti/pvsnp/blob/89bc12d215cb14e3256fd7abc0b4a8b750bf6f31/research/three_spine_agents/C4_cas_diagonal_magnification/2026-12-14_225518Z_adaptive_double_anchor_field_list_recovery.md}{Double-anchor field list recovery and quotient-folded witness admission},
+Sections 2--4. We adapt the anchoring and root routine, with weighted
+scores and one validation point.
+\bibitem{kv} R. Koetter and A. Vardy.
+\href{https://www.site.uottawa.ca/~zhcheng/RS_soft_decision.pdf}{Algebraic soft-decision decoding of Reed--Solomon codes}.
+IEEE Transactions on Information Theory 49 (2003).
+\bibitem{aw} S. Aaronson and A. Wigderson.
+\href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A new barrier in complexity theory}.
+ACM Transactions on Computation Theory 1 (2009).
+\end{thebibliography}
+\end{document}
