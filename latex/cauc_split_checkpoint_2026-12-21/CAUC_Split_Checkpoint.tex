@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Pp}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\bad}{\operatorname{cost}}
+\title{Circular Adversarial Unary Clock:\\Conditional Separation from Split Checkpoint Compression}
+\author{P versus NP research notes}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a conditional separation from a sparse-checkpoint certificate
+hypothesis, with independently chosen interval circuits rather than a
+single global execution-history circuit. Under $\Pp=\NP$, one fixed
+ordinary machine, supplied its own padded code and any sufficiently large
+fixed clock exponent, has an eventually nonhalting execution whose
+split-checkpoint certificate description cost is at least a positive
+power of the clock. The exponent is independent of the clock degree.
+Consequently an infinitely-often subpower coverage hypothesis implies
+$\Pp\ne\NP$. The coverage hypothesis is open and is not a consequence
+of PH collapse. No unrestricted separation or nonalgebrization bypass
+is claimed.
+\end{abstract}
+
+\section{Machine and charge conventions}
+Use deterministic one-work-tape machines with a fixed finite alphabet
+for each program, ordinary local steps and a separate append-only clock
+track. The track receives one tick per worker transition; it does not
+supply computational advice. A physical append costs a constant per
+step on a dedicated tape. Equivalently count worker transitions with a
+fixed constant-factor physical clock overhead; all strict inequalities
+below absorb that factor. A halt is a successful worker completion;
+an externally imposed timeout is not a successful halt.
+Halting states are absorbing for purposes of the tableau.
+
+A fixed self-delimiting encoding allows inputs containing a machine
+description $e$, an integer tag $k$ in binary, and arbitrary padding.
+For fixed $e,k$, let $x_{e,k,n}$ denote the length-$n$ string formed by
+these prefixes and zero padding, for every sufficiently large $n$.
+The entire string is the input, not just its prefix. Let $k$ be even,
+$B=n^k$, $L=n^{k/2}$, and $J=B/L=n^{k/2}$. The clock is physically
+unary during execution; its horizon is supplied in binary to the
+certificate test. No unary history is provided to that test for free.
+
+\section{Split certificates}
+Cells of a tableau contain tape symbols and either no head or the
+machine state at the head. The next cell record is determined by its
+three immediately preceding neighbors. On malformed neighborhoods
+extend the local rule arbitrarily. The true initial configuration is
+well formed and induction therefore never encounters malformed
+neighborhoods. Use positions from $-B-1$ through $n+B+1$, with
+blank exterior. No genuine head can reach the exterior by time $B$.
+
+For an actual nonhalting execution of $M(x)$ up to $B$, define
+$\bad(M,x,B,L)$ to be the smallest integer $s$ for which both
+of the following exist:
+\begin{enumerate}
+\item[] A single ordinary acyclic bounded-fan-in Boolean circuit $C$
+of description length at most $s$, whose inputs are a block boundary
+index $j$ and position $p$, and whose outputs are the record at
+time $jL$, for $0\le j\le J$.
+\item[] For each $0\le j<J$, an ordinary circuit $D_j$, independently
+chosen, of description length at most $s$, returning the record at
+time $jL+u$ and position $p$, for $0\le u\le L$.
+\end{enumerate}
+Charge the full gate/wire encoding, port counts and address bits.
+A circuit is evaluated on a supplied address; no expanded table
+is materialized. The maximum of individual description sizes is
+charged for this mathematical existence predicate, not the sum over
+all blocks. A real algorithm must still pay for any circuits it
+chooses to materialize. Define cost to be infinity on halting runs
+if a nonhalting certificate is requested.
+
+This is a weaker coverage requirement than a single full-history
+circuit, up to fixed polynomial addressing overhead. A full-history
+circuit supplies $C$ by substituting $t=jL$ and each $D_j$ by
+substituting $t=jL+u$. The reverse need not have a small
+explicit uniform selector for $j\mapsto D_j$; we do not claim
+a formal strict separation between the representations.
+
+\begin{lemma}[Fixed-level admission]\label{lem:admit}
+The language $Q(M,x,\operatorname{bin} B,\operatorname{bin} L,1^s)$
+asserting an exact nonhalting split certificate of cost at most $s$
+belongs to $\Sigma_4^\Pp$. Invalid encodings, nonpositive block
+lengths, or nondivisibility are rejected.
+\end{lemma}
+\begin{proof}
+Use the quantifier pattern
+\[
+ \exists C\ \forall j\ \exists D\ \forall(u,p).
+\]
+All lengths are polynomial in the physical input size: circuit
+descriptions have at most $s$ bits, and addresses use
+$O(\log(B+n+2))$ bits. Reject malformed circuits; guard out-of-range
+universal addresses. For valid $j,p$, check both endpoint equalities
+$D(0,p)=C(j,p)$ and $D(L,p)=C(j+1,p)$. At $j=0$ check
+$D(0,p)$ against the explicit initial input and blank cells.
+At each valid $0\le u<L$, check the ordinary local update from
+$D(u,p-1),D(u,p),D(u,p+1)$ to $D(u+1,p)$, with exterior blank.
+At every valid $u,p$ forbid a halting state. The finite transition
+table of $M$ is explicitly encoded, and evaluating circuits and
+address arithmetic costs a fixed polynomial in the physical query
+length. The same existential $C$ is used for every block.
+Induction over steps within a block and then over blocks proves
+that all certified records are genuine, so every accepted certificate
+proves nonhalting. Conversely, actual circuits representing all
+these records pass every test. No search over all blocks or addresses
+is performed inside the deterministic predicate.
+\end{proof}
+
+\section{A single clock-diagonal machine}
+\begin{theorem}[Conditional positive-power split-certificate floor]
+\label{thm:floor}
+If $\Pp=\NP$, there are one fixed ordinary deterministic machine $D$
+and an integer $r\ge2$, both independent of $k$, such that for every
+fixed even $k\ge2r$ and all sufficiently large $n$,
+$D(x_{D,k,n})$ has not halted by $B=n^k$ and
+\[
+ \bad(D,x_{D,k,n},n^k,n^{k/2})
+       > n^{\lfloor k/r\rfloor}
+       \ge B^{1/(2r)}.
+\]
+The threshold in $n$ may depend on $k$.
+\end{theorem}
+\begin{proof}
+Under $\Pp=\NP$, the single language of Lemma~\ref{lem:admit}
+has a fixed deterministic polynomial-time decider $A$.
+Compile it to the same ordinary work-tape model, including all
+simulation overhead. A machine can parse the prefix and tag of
+$x$, measure $n$, compute $B,L$ in binary, compute
+$s=n^{\lfloor k/r\rfloor}$, write $1^s$, and run $A$ on the
+resulting query. Repeated binary multiplication, explicit copying
+and unary output cost a fixed polynomial in
+$n+s+\log B+|M|$; the degree is independent of the numerical
+tag $k$ and of the fixed divisor $r$. Choose an integer $q$
+large enough to bound this combined preparation and fixed-decider
+execution by $O((n+s+\log B+|M|)^q)$, and then choose an integer
+$r>2q$. The divisor is hardwired only after choosing the degree.
+On any valid input, $D$ runs this procedure with the encoded $M$.
+If $A$ answers yes it halts successfully; if no, it enters a
+nonhalting loop. The unary clock advances during every stage,
+including constructing the cap and the negative loop.
+Malformed inputs may halt immediately.
+
+Take the padded self-input $x_{D,k,n}$, which contains the fixed
+code of this very machine. For each fixed even $k\ge2r$,
+we have $s\ge n^2$, $\log B=O_k(\log n)$ and the time to the
+answer and the possible immediate halt is
+$O_k(n^{q\lfloor k/r\rfloor})=o(n^k)$.
+The constant factor clock overhead is harmless. If $A$ answers
+yes, Lemma~\ref{lem:admit} says that $D$ does not halt by $B$,
+but $D$ halts before $B$, a contradiction. Hence $A$ answers no.
+The machine then does not halt by $B$; by exactness of the
+admission test, its true nonhalting trace has no split certificate
+at that cap. Finally $\lfloor k/r\rfloor\ge k/(2r)$ for $k\ge2r$.
+No recursion theorem or evaluation of $D$ is used in constructing
+the local predicate: it checks the ordinary supplied transition
+table. This establishes the result for the same fixed $D$ for
+every stated clock degree.
+\end{proof}
+
+\paragraph{Minimum viable coverage hypothesis (H, open).}
+For every fixed ordinary deterministic machine $M$ and every
+rational $\epsilon>0$, if its own tagged padded inputs are
+nonhalting by $n^k$ for all sufficiently large $n$ for every
+sufficiently large even $k$, then for arbitrarily large even
+$k$ there exist infinitely many such $n$ with
+\[
+ \bad(M,x_{M,k,n},n^k,n^{k/2})\le n^{\epsilon k}.
+\]
+Only actual negative runs, self-tagged strings, and infinitely
+many lengths are required. The machine is fixed before $k$;
+the bound does not require construction or a common selector for
+the interval circuits.
+
+\begin{theorem}[Conditional separation]
+Hypothesis H implies $\Pp\ne\NP$.
+\end{theorem}
+\begin{proof}
+Assume equality, use the fixed $D,r$ of Theorem~\ref{thm:floor},
+and apply H with $\epsilon<1/(2r)$. It supplies arbitrarily
+large even $k$ and infinitely many lengths violating the floor,
+a contradiction.
+\end{proof}
+
+\section{Second route: short-window replay}
+One can dispense with the interval circuit witnesses when the
+window length $L$ itself is given in unary. Guess only $C$,
+universally quantify $(j,p)$, and replay the radius-$L$ light
+cone for the terminal cell $p$, starting from $2L+1$ evaluations
+of $C(j,\cdot)$. The triangular replay uses $O(L^2)$ local cell
+updates. Check against $C(j+1,p)$. Check $C(0,\cdot)$ against
+the genuine initial configuration and every record of the
+final row against halting states. Absorbing halting makes
+nonhalting at the final time equivalent to no earlier halt.
+These exact checks are in $\Sigma_2^\Pp$ in physical size
+$n+s+L+\log B+|M|$. This trades the extra quantifier blocks
+for explicit replay cost. Under collapse a fixed decider of
+degree $q_2$ is available; for $L=n^b$ dividing $B=n^k$ and
+cap $s=n^a$, the diagonal fits whenever
+$q_2\max(1,a,b)<k$ with strict slack for setup.
+It does not imply that a favorable $q_2$ or a short checkpoint
+circuit follows from collapse. All cells are covered by
+universal quantification, not by free reads.
+
+\section{Audits and remaining proof obligation}
+\begin{enumerate}
+\item[] The two-machine implementation can assign existential circuit
+proposals to the $\Sigma$ component, universal local checks to
+the $\Pi$ component and deterministic admission and reversal to
+the controller. The full admission has four blocks, not two.
+It belongs to fixed PH regardless of the number of windows.
+A separate polynomial degree for this language must be paid;
+the degree of a SAT solver alone is not the degree of this test.
+A fixed $n^{100}$ deadline is enough only if the actual charged
+exponents fit. No specific bound of 100 follows from collapse.
+\item[] Shared checkpoints are essential for this proof. Existentially
+choosing unrelated endpoints per interval cannot enforce genuine
+global execution. Conversely, mere existence of a short program
+printing the trace does not bound its random-access circuit size.
+\item[] No independent space or cumulative-memory lower bound is
+inferred. In a standard local implementation, peak used space
+is at most input plus actual time; cumulative occupied-cell time
+is at most actual time times peak space. Clock storage is counted
+if physically recorded; the negative branch may exceed the cap,
+which is not a successful halt. The proof never treats this
+upper budget as a lower bound on unrestricted SAT.
+\item[] The proof exploits explicitly encoded ordinary transition
+tables and exact Boolean local rules. Opaque oracle queries
+of length up to the horizon are not authenticated by the local
+three-cell rule. A purported algebraic analogue would also have
+to account for evaluating and validating extended-oracle queries.
+This identifies a source-sensitive point for investigation,
+not a demonstration of nonrelativization or nonalgebrization.
+Diagonalization and fixed-PH collapse alone do not overcome
+either barrier. H, not the local admission theorem, remains
+the substantive missing step. It may be false.
+\end{enumerate}
+
+\section*{Provenance and references}
+The clock exponent audit is already present in the project's
+\href{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-01_1806_CLOCK_DIAG_1.md}{CLOCK-DIAG-1}.
+The local authenticity method is related to U0155
+(\href{https://github.com/j15marti/pvsnp/blob/a96ac60ac83259cb1903fb8373760c5cf00742ee/research/bitmap_closure_agents/06_williams_transfers/2026-12-11_1209Z_address_sorted_snapshot_transfer.md}{address-sorted snapshots})
+and the prior \href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_history.tex}{conditional history} note.
+The split-window quantification relaxes the latter's single
+history-description assumption; no priority claim or independent
+formal certification is made. The Lean LRAT trimming implementation
+and CaDiCaL proof checking provide examples of checking supplied
+proofs, not guarantees of compact proofs:
+\url{https://github.com/leanprover/lean4/blob/e5bde115692e55d7d821988e708db7f52ea824e0/src/Lean/Meta/Tactic/BVDecide/LRAT/Trim.lean}.
+For context see Arora and Barak, \emph{Computational Complexity:
+A Modern Approach}, Chapter 5; Baker, Gill and Solovay,
+\emph{Relativizations of the P =? NP Question} (1975);
+Aaronson and Wigderson, \emph{Algebrization: A New Barrier
+in Complexity Theory} (2009); and R. Williams,
+\emph{Inductive Time-Space Lower Bounds for SAT and Related
+Problems} (2006).
+\end{document}
