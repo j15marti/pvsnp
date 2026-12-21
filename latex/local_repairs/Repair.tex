@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pclass}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\title{Separate repairs of local invariant failures on the same sparse-output computation}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Conditional result.} We keep the machine, search program,
+input and clock of \href{https://github.com/j15marti/pvsnp/blob/d167c63c359fde291d5d97395073ca9463e83600/latex/conditional_single_bit_sparse_output.tex}{the single-bit manuscript}
+with $d=1$. We allow the proposed invariant to fail at many transitions.
+Each failure may have a different repair, with no small circuit assumed
+to choose the repairs. If the core and the largest individual repair
+have subexponential descriptions simultaneously along a subsequence,
+then $\Pclass\ne\NP$. This condition remains open. We prove an implication
+from the earlier hypothesis to this one. Strictness is unknown.
+
+\section{Fixed model}
+Use the same fixed choices of the ordinary simulator $V$, search program
+$G_1$, and padded input $x_n=e_{G_1}0^{n-|e_{G_1}|}$. The simulated clock is
+$2^n$. The actual radius-one tableau has horizon $T=2^{cn}$, cyclic
+length $8T$, and fixed record alphabet $\Gamma$. The output at the
+origin and following cells has length $m=\max(2,\lfloor n/8\rfloor)$
+and weight at most one. A width $w$ atom $v=(t,p,u)$ denotes the claim
+that word $u\in\Gamma^w$ occurs at position $p$ at time $t$.
+An initial fact is an authentic time-zero atom. Every legal transition
+test $e$ has three premise atoms $A(e)$, the three overlapping subwords
+of a word in $\Gamma^{w+2}$ at the preceding time, and conclusion $h(e)$,
+its updated central word. Time strictly increases. For a chosen
+coordinate $i$, let $B_i$ contain every terminal atom at $p=i$
+whose first record reads as one. All tests on one address take
+polynomial time in $n+w$. A set of excluded atoms $E$ proves bit $i$
+zero if it avoids initial facts, contains $B_i$, and satisfies
+\[
+ h(e)\in E\ \Longrightarrow\ A(e)\cap E\ne\varnothing
+ \quad\text{for every }e.
+\]
+Indeed the complement contains all authentic windows by induction.
+It is precisely a permissible local invariant for the bit query,
+with the original two legal query witnesses $0^m$ and the unit vector
+at $i$.
+
+\section{Local repairs and their union}
+Supply a circuit $K$ marking excluded atoms, avoiding the initial
+facts and containing $B_i$. It can violate the transition condition.
+A defect is an $e$ with $h(e)\in K$ and $A(e)\cap K=\varnothing$.
+An auxiliary circuit $D$ is admissible relative to $K$ if it avoids
+initial facts and
+\[
+ h(f)\in D\ \Longrightarrow\ A(f)\cap(K\cup D)\ne\varnothing
+ \quad\text{for every transition }f.
+\]
+A repair of $e$ is such a $D$ meeting $A(e)$. It need not meet any other
+defect or contain any terminal atom. It can rely on $K$ even where
+$K$ itself has defects. It may describe facts at exponentially many times.
+
+Count the full gate and wire descriptions in bits. Let $s\ge1$ bound
+the length of each $D$ separately. Define $R_s(K)$ to be the union
+of \emph{all} admissible $D$ of length at most $s$ for this input and
+width, including ones meeting no defect. Write
+$E_s=K\cup R_s(K)$.
+\begin{lemma}
+If every defect has a repair within $s$, then $E_s$ proves bit $i$
+zero. Conversely, if $E_s$ satisfies the exclusion condition, then
+every defect has such a repair.
+\end{lemma}
+\begin{proof}
+No initial fact belongs to the union. For a conclusion in $K$, a
+premise is in $K$ or a repair supplies one. For a conclusion in
+$R_s(K)$, select a circuit containing it. Admissibility supplies a
+premise in that circuit or in $K$. These two cases prove closure.
+The time induction above prevents circular support even when many
+circuits use the same core. Conversely a defect has no premise in
+$K$, so a premise in $E_s$ belongs to some admissible $D$.
+\end{proof}
+
+A useful simplification takes $K=B_i$. Every defect then concerns
+only the last transition. Its repair must exclude an immediate
+predecessor using its own earlier-time support, since $K$ has no
+earlier atoms. Thus even separate circuits for individual last-step
+challenges suffice. For a general core the shared earlier exclusions
+can reduce the burden on each repair.
+
+\section{Charged compilation}
+Let $\rho(n)$ be the minimum of $n+w+|K|+s$ over legal $i,w,K,s$
+satisfying the lemma's repair premise. Width and cap are unary.
+Let $\mu_0(n)$ be the previous minimum bit certificate length.
+Finite minima exist by the exact time-position table.
+\begin{theorem}
+For fixed polynomials $p,q$,
+\[
+ \rho(n)\le p(n+\mu_0(n))\quad\text{unconditionally},\qquad
+ \mu_0(n)\le q(\rho(n))\quad\text{if }\Pclass=\NP .
+\]
+\end{theorem}
+\begin{proof}
+Complement an old circuit to obtain a defect-free $K$ and set $s=1$.
+For the reverse bound consider a single fixed language on
+$(x,1^w,K,1^s,v)$ asking whether $v\in R_s(K)$. Guess the serialized
+$D$ and verify $D(v)=1$, then universally challenge one initial
+fact or transition for admissibility. Syntax and legal addresses
+are checked explicitly. Each challenge uses $O(n+w)$ bits and a
+constant number of ordinary circuit evaluations of polynomial cost
+in the full input length. This language is in $\Sigma_2^{\Pclass}$.
+Under collapse it has one deterministic polynomial-time decider.
+Unroll its computation on inputs of the required length into a
+bounded fan-in Boolean circuit, hardwire the fixed fields and leave
+$v$ free. A quadratic-size-in-time tableau simulation and logarithmic
+wire indices suffice with polynomial overhead. OR with $K(v)$,
+complement, and attach the coordinate and query witnesses.
+The lemma proves validity. The input bits, width, unary cap, routing,
+and unknown fixed simulation exponent are absorbed in $q$.
+No enumeration of the union occurs. The algorithm only decides
+membership in the union. It does not need to certify that the core
+satisfies the premise, or output a list of repairs.
+\end{proof}
+
+\begin{theorem}
+If $\liminf_{n\to\infty}\log_2(2+\rho(n))/n=0$, then
+$\Pclass\ne\NP$.
+\end{theorem}
+\begin{proof}
+Recall the conditional floor from the single-bit manuscript.
+The fixed program searches increasing unary caps $2^j$, $0\le j\le k$,
+$k=\lfloor\beta n\rfloor$. At each cap it tries all programs of length
+at most $k$ for $2^k$ steps to produce an original certificate and
+likewise searches for a directly checked violation. It returns a legal
+tag falsifying the first provisionally admitted query, or zero by
+default. The original fixed $\beta$ pays for both loops and all
+checking within the simulated clock. Under collapse the original
+bounded certificate search and counterexample search have fixed
+polynomial exponents. For some $\alpha>0$ sufficiently small both
+programs fit the trials at all caps through $2^{\lfloor\alpha n\rfloor}$.
+The first admission there would be valid and falsified by the actual
+output, impossible. Hence no original certificate at those caps exists.
+In particular $\mu_0(n)>2^{\delta n}$ eventually for some $\delta>0$.
+The preceding theorem contradicts this on the hypothesized subsequence.
+The program never searches for repairs and its code is unchanged.
+\end{proof}
+
+\section{Two attempts at coverage}
+\paragraph{A cut with bounded replay.}
+Suppose $K$ contains the bad terminal atoms and avoids initial facts.
+For each defect suppose some premise word is impossible after $r$
+steps from \emph{all} assignments of a local backward cone consistent
+with the earlier core. More precisely, at the base take the $2r+1$
+window positions around that premise. Allow all words outside $K$
+at those positions, or only the genuine initial words if the base is
+time zero. At each step keep the words outside $K$ obtained by a
+legal overlapping triple from the preceding allowed sets, shrinking
+the position interval by one on each side. If the target word is
+absent after $r$ steps, mark every absent word outside $K$ in that
+cone as $D$, and mark nothing elsewhere. At a noninitial base there
+are no such marks. At an initial base only false words are marked.
+At every later marked atom, every generating triple has a premise
+in $K$ or among the preceding marks. This proves admissibility.
+Repeated positions on the cyclic tape can be treated as separate
+copies and their marks united, since every marked copy has a full
+set of preceding positions. The table has at most
+$(r+1)^2|\Gamma|^w$ records and a direct lookup circuit costs this
+quantity times a polynomial in $n+w$. Thus for $w=o(n)$, a
+subexponential core and uniformly $r=2^{o(n)}$ across defects
+on the same subsequence suffice. Gaps and tables can differ per defect.
+
+\paragraph{A sharp failure of short replay.}
+For the binary identity rule copying the center, use width one,
+an all-zero initial row, and $K$ consisting solely of the false
+terminal one at the origin. Every triple at that final address with center one is defective. For the center-one, zero-neighbor
+triple, genuine zero neighbors cannot be excluded by a repair
+of all defects, by the union lemma. In fact any admissible $D$
+avoids authentic zeros by induction since $K$ does. Thus the
+center one at time $T-1$ must be marked. The same argument forces
+the entire earlier chain of ones at the origin. Replay from a
+positive-time unrestricted base retains the one, so needs depth
+$T-1$ to remove it. Yet the predicate marking all ones at the
+origin has a polynomial description and repairs every defect.
+This separates explicit short replay from small circuit repairs
+for this fixed core. It shows why an early freeze of the true
+output alone does not justify a short replay argument.
+
+\section{Scope}
+No source-specific bound on $\rho$ is proved. The union argument
+also works for compatible oracle versions of the local predicate
+under the corresponding collapse. It supplies no nonrelativizing
+or nonalgebrizing coverage argument. The decisive remaining work
+is to bound the largest individual repair for the actual search
+program, including how earlier trials can affect a later output.
+For context see the project's
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/cas16_adaptive_support_2026-12-21/CAS16_Adaptive_Support.tex}{U3478}
+on separate Horn support masks, and
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_plain_invariant_rejection_census.tex}{U3491}
+on the search clock. U3503 records the sparse output facts.
+Here the union closes a defective shared core on the original machine.
+See also \href{https://arxiv.org/abs/1910.12256}{Feldman et al.}
+on limitations of black-box inference and
+\href{https://eccc.weizmann.ac.il/report/2008/005/}{Aaronson and Wigderson}
+on algebrization.
+\end{document}
