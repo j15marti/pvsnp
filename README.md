@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One template for all clocks · Conditional refinement · December 21, 2026
+
+[Three-page LaTeX proof](latex/forbidden_record_2026-12-21/One_Template.tex) · [Previous forbidden-record theorem](latex/one_forbidden_record.tex)
+
+**Conditional only. P versus NP remains open.** The earlier construction chose its program after fixing a hypothetical polynomial-time search algorithm. The new template depends only on the checker and machine conventions. It eliminates refuted candidates by bounded simulation. Under P = NP, one positive exponent δ gives a certificate lower bound of 2^floor(δcn) for every clock 2^(cn) simultaneously at all sufficiently large n. The open premise now asks for one sequence of records of subpower cost in the clock on this particular template, conditional on uniform eventual zero. The previous coverage premise implies this one. No strict logical separation is claimed. The diagonal still relativizes and survives the PSPACE algebraic-extension test.
+
 ## HC55 · Weak prediction on finite samples · December 21, 2026
 
 [Six-page paper](latex/HC55/HC55.pdf) · [LaTeX](latex/HC55/HC55.tex) · [Checks and ledger](latex/HC55/)
