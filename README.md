@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from adversarial minimal circuit repair (AMCR-5) · December 21, 2026
+
+[Read the proof (PDF)](latex/amcr5_2026-12-21/AMCR5.pdf) · [LaTeX](latex/amcr5_2026-12-21/AMCR5.tex) · [References](latex/amcr5_2026-12-21/references.bib) · [Finite checks](latex/amcr5_2026-12-21/check.py) · [Cost ledger](latex/amcr5_2026-12-21/Ledger.csv) · U3477
+
+**Conditional only. P versus NP remains open.** One canonical source of zero/one-gate repairs excludes short retained states and bounded online time even with randomization, adaptive SAT-oracle queries and computational reuse. A fixed sound second-level semantic admission covering an unbounded number of positive repairs on arbitrarily high fixed padding exponents would imply P ≠ NP. This coverage hypothesis is open; deterministic NP admission of that scale is already excluded. The manuscript provides a matched oracle and algebraic-extension obstruction, not a nonrelativizing/nonalgebrizing separation. Finite regression checks passed.
+
 ## Sparse Toeplitz cancellation and a conditional separation (TR68, December 21, 2026)
 
 [Five-page proof (PDF)](latex/TR68_sparse_toeplitz/TR68.pdf) · [LaTeX](latex/TR68_sparse_toeplitz/TR68.tex) · [Finite tests and ledger](latex/TR68_sparse_toeplitz/)

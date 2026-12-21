@@ -1,0 +1,8 @@
+operation,scale,tests,result,scope
+finite_tables,16,65536,22739,toy canonical feasibility; no universal-machine enumeration
+mask_event_counts,16,14,14,exact 2^(1-k) for tested masks
+first_table_max_accuracy,16,14,5/8,randomized profile probabilities quarter-valued
+union_bound_m12_to60,12..60,49,49,randomized union contribution <1/4
+mask_union_prefix,0..99,100,6121/32768,finite sum <1/4; analytic infinite bound in paper
+zero_or_one_gate,2,2,2,free constants and AND gate
+exponent_boundary,20,35280,35280,strict boundary only

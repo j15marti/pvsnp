@@ -1,0 +1,338 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\EXP}{\mathsf E}
+\newcommand{\acc}{\operatorname{acc}}
+\newcommand{\poly}{\operatorname{poly}}
+\title{AMCR-5: Adversarial minimal circuit repair\\
+\large Vanishing prediction advantage, sparse semantic admission, and a conditional separation}
+\author{P versus NP research project}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single fixed source of one-gate repair challenges defeats short-state,
+time-bounded controllers even with adaptive SAT-oracle calls and private
+randomness. We prove an unconditional finite counting theorem and canonical
+construction in exponential time with a fixed polynomial-hierarchy oracle.
+Under the assumption $\PP=\NP$, construction is in $\EXP$. We derive an
+amortized retained-information versus time exclusion and a sharper one-sided
+admission bound depending on the actual controller description length.
+A fixed second-level semantic admission with bounded base exponent and merely
+unbounded positive coverage on arbitrarily high fixed padding exponents
+would imply $\PP\ne\NP$. This hypothesis is open; ordinary NP admission is
+already excluded in this particular model. No unconditional separation or
+nonrelativizing/nonalgebrizing proof is claimed.
+\end{abstract}
+
+\section{Model and predecessor work}
+Use a fixed effective universal encoding of deterministic and randomized
+bit machines with read-only advice and a SAT decision oracle.
+A description $z$ specifies program, initialized writable configuration,
+read-only data and all retained source bits. Count the complete self-delimiting
+binary representation, including indexing metadata. Input is an independent
+uniform fresh $m$-bit address $x$. The public parameters $m$ and the fixed
+clock are computable from the input length. The oracle is stateless; writing
+query bits and reading the returned bit cost steps. The bounded simulation
+uses at most one fair random bit per step and can be performed in
+$\poly(|z|+m+T)$ time with a SAT oracle for a $T$-step clock. Invalid codes,
+non-bit returns, or timeouts are interpreted as output zero. A fixed program
+may regenerate a source from public parameters, but may not read external
+source bits without charging them in $z$ or generating them within the clock.
+A persistent state is encoded before the fresh address is chosen. In
+particular, input-dependent advice cannot be supplied for free.
+
+This extends the range-avoidance viewpoint of project result
+\href{https://github.com/j15marti/pvsnp/blob/16c29f4233f358ee33527af0108f3b9372058cf6/research/three_spine_agents/B5_circuit_proof_audit/2026-12-13_163639Z_range_avoidance_signed_diagnostic_coverage.md}{U2208}
+(signed diagnostic coverage) and
+\href{https://github.com/j15marti/pvsnp/blob/19353a487f06004d90178f1b78b05ab91ff5baee/research/three_spine_agents/A1_cas_microscopic_decomposition/2026-12-14_015511Z_blockwise_advice_range_avoidance_high_audit.md}{U2349}
+(shared-advice range avoidance on Q1). Their source models are different:
+we do not transfer native Q1 lower bounds to general repair. The
+\href{https://github.com/j15marti/pnp/blob/main/research/review/spines/2026-10-21_CONTRACTION_ACQUISITION1.md}{CONTRACTION-ACQUISITION1}
+ledger explicitly charges parent-scale semantic queries. The local project
+report \emph{A More Permissive Contradiction Target: Materialized Children
+and Finite Resource Contraction} (October 14, 2026) supplies a conditional
+resource-contraction approach, not an all-input compiler. The
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/online_prediction_2026-12-21/Online_Prediction.tex}{online prediction note}
+shows the complementary phenomenon when targets have short descriptions.
+Modern all-length range avoidance is due to Li \cite{li}; we use a separate
+elementary counting and PH construction, not the historical flawed exponential
+claim in Kannan's theorem. No literature-priority claim is made.
+
+\section{One hard source simultaneously against all short states}
+Fix an integer $\kappa\ge 1$ once and for all. Write
+\[
+ L=2^m,\qquad T=L^\kappa,\qquad
+ B_m=\left\lfloor\frac{L}{16m^2}\right\rfloor,\qquad
+ k(s)=s+2\lceil\log_2(s+1)\rceil+4.
+\]
+For a description $z$ of length $s\le B_m$, let $p_z(x)$ be its
+probability of returning one under the clock (default zero), and let
+$d_z(x)$ be its output using zero random bits throughout. These are fixed
+functions of the description, independent of the target table $h$.
+Define
+\[
+ \acc(h,z)=\frac1L\sum_{x\in\{0,1\}^m}
+ \big(h(x)p_z(x)+(1-h(x))(1-p_z(x))\big),
+ \qquad S_z=\{x:d_z(x)=1\}.
+\]
+\begin{lemma}[Finite simultaneous exclusion]
+For all sufficiently large $m$, there exists a Boolean table $h$ with
+(i) $\acc(h,z)\le 1/2+1/(2m)$ for every $|z|\le B_m$; and
+(ii) for every $z$ with $|z|=s\le B_m$, if $S_z$ is monochromatic under
+$h$, then $|S_z|<k(s)$.
+\end{lemma}
+\begin{proof}
+Choose the $L$ bits independently and uniformly. For a fixed $z$,
+the summands are independent, each in $[0,1]$, with mean $1/2$.
+Hoeffding's inequality gives
+\[
+ \Pr\left[\acc(h,z)>\tfrac12+\tfrac1{2m}\right]
+ \le \exp(-L/(2m^2)).
+\]
+There are fewer than $2^{B_m+1}$ descriptions, so the union probability
+tends to zero. For the second condition, if $|S_z|\ge k(s)$, the
+probability of monochromaticity is $2^{1-|S_z|}\le 2^{1-k(s)}$.
+Summing over every binary string of each length gives
+\[
+ \sum_{s=0}^{B_m}2^s 2^{1-k(s)}
+ \le \tfrac18 \sum_{s\ge 0}(s+1)^{-2}<\tfrac14.
+\]
+For large $m$ the sum of both failure probabilities is less than one.
+The argument allows arbitrary nonuniform advice, obtained even by
+unbounded preprocessing. It also allows adaptive SAT-oracle queries.
+\end{proof}
+
+\begin{theorem}[Canonical source with paid simulation]
+There is one fixed language $H_\kappa\in\EXP^{\PH}$ (meaning
+exponential time with an oracle for one fixed PH language) with tables
+$h_m$, such that for all sufficiently large $m$, every $|z|\le B_m$
+satisfies
+\[
+ \acc(h_m,z)<\tfrac12+\tfrac1m,
+ \qquad
+ S_z\text{ monochromatic under }h_m\Longrightarrow |S_z|<k(|z|).
+ \tag{1}
+\]
+If $\PP=\NP$, then $H_\kappa\in\EXP$.
+\end{theorem}
+\begin{proof}
+The exact monochromatic-mask violation is decidable in time polynomial
+in $L$ with SAT oracle: run the zero-coin machine on all $L$ inputs,
+count its ones, and inspect the corresponding bits of $h$. No
+enumeration of all $z$ occurs in a single evaluation.
+
+For the randomized condition define a total PH predicate
+$\operatorname{Bad}(h,z)$ that is true if
+$\acc(h,z)\ge 1/2+1/m$ and false if
+$\acc(h,z)\le 1/2+1/(2m)$. In the gap either value is allowed.
+One trial chooses $x$ and fresh coins, performs the capped simulation,
+and checks its bit against the explicitly supplied table. Take
+$64m^2$ independent trials and threshold at $1/2+3/(4m)$.
+Hoeffding gives error at most $e^{-8}$ in either promised case.
+This is a polynomial-time randomized procedure with a SAT oracle on
+the expanded input (include $1^L$ in the encoding). The
+Sipser--G\'acs--Lautemann covering argument \cite{lautemann} supplies a
+total PH predicate: amplify by independent repetitions so that with
+$r$ total random bits the error is at most $1/(4(r+1)^2)$; this is
+possible with polynomial overhead since the base procedure has polynomial
+randomness length. Test whether there exist $r+1$ XOR shifts of the
+accepting random strings covering all $r$-bit strings. In the high case
+independent random shifts miss no string with positive probability
+by the union bound, and in the low case their total covered fraction
+is less than one. The predicate has fixed quantifier depth over
+a deterministic polynomial-time SAT-oracle computation. Thus it is
+a total PH language, not an assumed exact counting procedure.
+
+Ask whether a supplied prefix extends to an $L$-bit table such that
+for every $|z|\le B_m$ neither the mask violation nor $\operatorname{Bad}$
+holds. This adds fixed existential and universal blocks, hence remains
+in PH. By the lemma nonemptiness holds for large $m$.
+Using at most $L+1$ prefix queries, select the lexicographically first
+qualifying table, or all zero if none exists. This is one canonical
+table per $m$, computed in $L^{O(1)}$ time with a fixed PH oracle.
+Evaluate its entry at $x$. Under collapse, that oracle has a fixed
+polynomial-time implementation; therefore the table generator takes
+$2^{O(m)}$ time. Both bounds in (1) follow for sufficiently large $m$.
+\end{proof}
+In particular, no evaluation oracle for $H_\kappa$ itself is supplied.
+Granting one would destroy the model. Randomized profiles can be
+constructed conceptually without ever evaluating exact \#P probabilities.
+
+\section{One-gate repair and adaptive charging}
+For a challenge $x$, the trusted intended Boolean function is
+$f_x(u,v)=h_m(x)\land u\land v$. Allow free constants and ordinary
+bounded-fan-in gates including AND. An output switch is corrupted to
+constant one, so every fault is semantically nontrivial.
+The global minimum repair is zero gates for $h_m(x)=0$ and one AND
+gate for $h_m(x)=1$. Its size bit is $h_m(x)$. A source program for
+$H_\kappa$ is public, and the actual source circuit can be generated
+from a table by a multiplexer or disjunctive normal form; any loaded
+source bytes are paid. The explicit-description repair problem is a
+different model. Its minimum equivalent circuit predicate belongs to
+$\Sigma_2^P$, computed by $\exists D\ \forall y[D(y)=C(y)]$ with
+the size budget supplied in unary. Collapse implies ordinary exact
+minimization in FP via size and prefix queries, not base-scale locality.
+
+\begin{corollary}[Persistent-state and time exclusion]
+Suppose a correct randomized repair controller persists across
+rounds with a full encoded program and state of at most $B_m$ bits
+immediately before each fresh uniform challenge. It may use arbitrary
+workspace after the challenge and arbitrary previous processing.
+Conditionally on any such state, the probability of taking more
+than $T$ steps is at least $1/2-1/m$ for a zero-error controller.
+For a controller with probability of incorrect repair at most
+$\eta$ on the fresh challenge given that state, the lower bound is
+$1/2-1/m-\eta$.
+For $R$ rounds satisfying these hypotheses the expected total online
+work is at least $R T(1/2-1/m-\eta)$.
+\end{corollary}
+\begin{proof}
+The capped computation returning zero on timeout is a profile in (1).
+Every correct completed repair within the clock yields the correct
+size bit. Thus its probability is at most $\acc(h_m,z)$.
+The complement consists of timeout or incorrect repair, proving the
+bound. Conditional expectation at each round and linearity of expectation
+give the cumulative bound, without independence of states or resets.
+Fresh coins and challenges are independent given the current state.
+For a deterministic controller, a state-aware adversary can select
+a bad address at every round where the state cap holds; finding that
+address by explicit simulation costs $\poly(L,T)$ with SAT oracle.
+This adversary's work is not an uncharged contribution to M2's cost.
+\end{proof}
+Set $n=2^j$, $m=dj$ for fixed integer $d>0$. Then $L=n^d$ exactly.
+An encoded-state bound $n^{b+o(1)}$ and online expected-time bound
+$n^{t+o(1)}$ for exact repair are excluded whenever
+\[
+ b<d,\qquad t<\kappa d.
+\]
+Equivalently the necessary exponent region, with both resources
+measured at the same base scale, is
+$\max\{b,t/\kappa\}\ge d$ (no claim at equality).
+This improves the earlier circuit simulation bound $G+O(QB)$ only
+for the new constructed source and specified machine model.
+No universal physical information-transfer bound is inferred.
+In particular $d$ cannot be silently varied inside the running time
+of a fixed polynomial algorithm on a large explicit source.
+
+\section{Sparse semantic admission: the minimum viable target}
+For each fixed $d$, put $n=2^j$, $m=dj$ as above. A binary admission
+predicate $J(1^n,d,x)$ is sound if accepting implies $h_m(x)=1$ at
+these parameters (it may reject arbitrarily many true positives).
+It receives no precomputed source answers. Its meaning is to certify
+that the minimum repair has one gate.
+
+\begin{theorem}[Bounded one-sided admission]
+For any fixed $J\in\PP^{\SAT}$ that is sound, and any integer $d$
+sufficiently large relative to its fixed runtime exponent, there exists
+a constant $C_{J,d}$ such that at all sufficiently large $j$
+\[
+ \#\{x\in\{0,1\}^{dj}:J(1^{2^j},d,x)=1\}\le C_{J,d}.
+ \tag{2}
+\]
+The statement is unconditional for the canonical $H_\kappa$.
+\end{theorem}
+\begin{proof}
+Fix a deterministic oracle machine for $J$ with time $N^q$ up to a
+constant, increasing $q$ to absorb the input construction and simulation
+overhead. For each fixed $d$ a fixed program $z_d$ on an $m$-bit address
+computes $j=m/d$ (reject if invalid), constructs the unary base parameter,
+and runs $J$ with hardwired $d$. On its progression $m=dj$ its time is
+$O_d(n^q)$, since $d\log n=O_d(n)$. If $\kappa d>q$, this fits the clock
+eventually. Its code length $s_d$ is constant in $j$; eventually
+$s_d\le B_m$. By soundness its output-one set is monochromatic. Apply
+(1) to obtain (2) with $C_{J,d}=k(s_d)-1$.
+\end{proof}
+For deterministic NP-verifiable certificates of length polynomial in
+$n+\log d+m$ with a universal exponent, the bounded-existence test is
+in NP, hence in $\PP^{\SAT}$. Therefore they cannot satisfy unbounded
+positive coverage on arbitrarily high $d$, even without collapse. It
+would be incorrect to propose that excluded condition as a plausibly
+true independent hypothesis.
+
+\begin{hypothesis}[Sparse second-level admission, open]
+There exists a single ordinary $\Sigma_2^P$ predicate $J$ that is sound
+on the fixed canonical source $H_\kappa$ and for unboundedly many fixed
+positive integers $d$ satisfies
+\[
+ \limsup_{j\to\infty}\#\{x\in\{0,1\}^{dj}:J(1^{2^j},d,x)=1\}=\infty.
+ \tag{SA}
+\]
+The input is exactly the compact parameter/address encoding. The
+witness and universal challenge lengths and branch verification times
+are polynomial in its length with fixed exponents independent of $d$.
+\end{hypothesis}
+\begin{theorem}[Conditional separation]
+Hypothesis (SA) implies $\PP\ne\NP$.
+\end{theorem}
+\begin{proof}
+Assume $\PP=\NP$. Then $\PH=\PP$, hence the fixed $J$ is in
+$\PP\subseteq\PP^{\SAT}$. Its polynomial exponent is fixed.
+Choose a fixed $d$ from the unbounded set in (SA) so large that the
+preceding theorem applies. Equation (2) contradicts the unbounded
+limsup. No infinite iteration or computable extraction of the
+polynomial exponent is needed.
+\end{proof}
+The same implication holds for a fixed higher PH level, but not
+automatically for variable-depth alternation. The target is unbounded
+positive coverage, not a positive density, not all inputs, not
+uniformly available witnesses. Input-specific witnesses are legal;
+their sound existential use must be charged. A proof solely using
+ordinary deterministic NP certificates is excluded already. A sound
+small quantified proof for only finitely many addresses per fixed
+$d$ is insufficient.
+
+\section{Attempted acquisition and barrier audit}
+Explicit circuit minimization restores an old minimum without increasing
+its gate count. A visible original circuit or full truth table may
+contain $\Omega(L)$ description bits; it cannot be treated as an
+unpaid input to the compact controller. Shannon cofactoring reduces
+individual subproblem lengths, but the full table has $L$ entries.
+Obtaining one relevant cofactor without reproducing the source is
+precisely semantic acquisition. Cook--Levin tableau certificates for
+the expanded generator have length polynomial in $L$, not in the
+base $n$ with exponent independent of $d$. Algebraic consistency
+checks and interactive proofs can shorten a verification transcript
+but do not establish short, sound strategies or compact quantified
+proofs of the source bit. Neither approach proves (SA).
+
+For practical exact synthesis, Berkeley ABC's SAT-based combinational
+equivalence checking \cite{abc} is relevant for finite regression
+checks, not a proof of uniform minimization or short semantic
+admission. The accompanying finite checker audits the counting
+constants, monochromatic masks and randomized profile arithmetic;
+it does not test asymptotic witness availability.
+
+The exclusion and conditional implication use bounded simulation,
+counting and PH queries. They relativize when oracle access and
+resource charging are matched, so a closing derivation of (SA)
+must be nonrelativizing. For a concrete obstruction to a blanket
+relative admission principle take $A=\mathsf{TQBF}$:
+$\PP^A=\NP^A=\mathsf{PSPACE}$. The same construction for $A$-machines
+with their relative SAT oracle proves the analogue of (2) and rules
+out relative (SA). For a matched algebraic lift, an oracle answering
+the multilinear extension of $A$ over finite fields with polynomial-bit
+representations is computable in PSPACE: enumerate the Boolean cube,
+evaluate $A$ on each point, accumulate the basis-weighted field sum,
+and reuse space. With $A$ and this extension supplied,
+$\PP^{A,\widetilde A}=\NP^{A,\widetilde A}=\mathsf{PSPACE}$.
+The same matched-lift proof excludes its corresponding admission
+principle. This is a countermodel for that specified combined-oracle
+formulation, not a demonstration of nonalgebrization in every
+asymmetric sense of Aaronson--Wigderson \cite{aw}. No nonrelativizing
+or nonalgebrizing acquisition is proved, and the natural-proofs
+barrier \cite{rr} remains unaddressed. In particular, deriving (SA)
+from collapse is the actual open problem; the conditional theorem is
+not a solution of P versus NP.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
