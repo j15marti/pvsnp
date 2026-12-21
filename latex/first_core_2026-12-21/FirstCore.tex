@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\FC}{\mathsf{FirstCore}}
+\newcommand{\poly}{\mathrm{poly}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\qedsymbol}{QED}
+\begin{document}
+\begin{center}
+{\Large\bfseries First small conflicts in a truth-table stream}\\[4pt]
+{\large A conditional separation criterion with all deletion witnesses}\\[5pt]
+Research note, 21 December 2026
+\end{center}
+\textbf{Status.} The implication $H\Rightarrow\PP\ne\NP$ is proved below.
+The time lower bound $H$ remains open. The proof uses a finite counting
+lemma and a relativizing simulation. It does not resolve either oracle barrier.
+
+\section*{1. A decision problem at a fixed scale}
+Let $n\ge 4$, $N=2^n$, $s=n^2$. Use ordinary Boolean circuits with $n$
+inputs, constants, binary AND and OR, unary NOT, and arbitrary reuse. A circuit
+has at most $s$ gates. For definiteness let $w=\lceil\log_2(n+s+2)\rceil$,
+$L=s(2+2w)+w$ and $K=3L$. Store $s$ topologically ordered records with two
+type bits and two $w$-bit addresses, and a final output pointer. Allow unused
+gates and pad with dummy gates. Check all pointers. There are at most $2^L$
+valid codes. All lengths are determined by $n$.
+
+After a unary header $1^n0$, the stream gives $N$ labels $y_x$ in address
+order $0,\ldots,N-1$. A conflict is a set of at most $K$ seen addresses whose
+labels no size-$s$ circuit realizes simultaneously. The decision problem
+$\FC$ asks whether such a set exists in the full stream. The stronger online
+task signals at its first possible prefix and returns an inclusion-minimal
+conflict $A$ and a size-$s$ circuit $D_a$ matching $A\setminus\{a\}$ for
+each $a\in A$. It must report no conflict if there is none. It need never
+print an answer for a hypothetical unseen continuation.
+
+\textbf{Hypothesis $H$ (open).} No deterministic machine with one one-way
+read-only input tape that may pause and one two-way read/write work tape
+decides $\FC$ in worst-case time $O(N^{1.01})$ on well-formed streams.
+The machine has a fixed finite description. Work space is unrestricted.
+
+\begin{theorem}
+If $\PP=\NP$, the stronger online task has a uniform deterministic algorithm
+with $\poly(n)$ work space, initialization, worst-case time between labels,
+and final reporting cost, including all witness generation. Consequently
+$H$ implies $\PP\ne\NP$. The same implication holds with any fixed exponent
+$1+\epsilon>1$ replacing $1.01$.
+\end{theorem}
+The proof combines small prefix descriptions with an anti-checker argument
+\cite{mmw,ops}. The extra requirement here is exact detection of a bounded
+conflict at the first failing prefix, even when earlier prefixes already
+have no single size-$s$ explanation. The lower-bound premise concerns only
+the final decision. No hardness of printing a long output is assumed.
+
+\newpage
+\section*{2. Why the prefix remains short}
+\begin{lemma}
+Every prefix with no conflict agrees on all its addresses with the strict
+majority of $r=16(n+1)+1$ size-$s$ circuits, with repetition allowed.
+\end{lemma}
+\begin{proof}
+Start with all valid codes $V$. While a seen address has at most
+$3|V|/4$ codes predicting its observed label, retain just those predicting
+it correctly. A selected address cannot be selected again while $V$ is
+nonempty. Emptying $V$ in at most $K$ rounds would exhibit a conflict.
+But after $K$ rounds the number left would be at most
+$2^L(3/4)^{3L}=(27/32)^L<1$. Hence the process stops earlier with a
+nonempty set and agreement strictly above $3/4$ at every seen address.
+Draw $r$ independent uniform codes from that set. At any one address the
+probability of an incorrect majority is at most $\exp(-r/8)$ by the
+bounded independent trials inequality. Since $2^n\exp(-r/8)<1$, some
+tuple works on the whole prefix.
+\end{proof}
+This existence proof makes no algorithmic assumption. It does not charge
+an enumeration of $2^L$ codes to the online algorithm. A majority tuple
+has $rL$ bits and can be evaluated deterministically in polynomial time in $n$.
+
+\section*{3. Auditing the first failure}
+Assume $\PP=\NP$. Retain a tuple $R$ for the current conflict-free
+prefix of length $i$, initially any valid tuple. When the next bit $b$
+arrives define the compact predicate
+\[
+ g(x)=\begin{cases}\operatorname{Maj}(R)(x)&x<i,\\ b&x=i.\end{cases}
+\]
+Outside this domain set $g=0$. Evaluate the question
+\[
+ \exists A\subseteq[0,i],\quad 1\le |A|\le K,\quad
+ \forall d\in\{0,1\}^L:\quad
+ \neg\operatorname{Valid}(d)\ \lor\ \bigvee_{a\in A}(d(a)\ne g(a)).
+\]
+Here $A$ is an explicit sorted list with a length field. Validity of the
+list is part of the existential check. The disjunction runs over a
+polynomial number of addresses. This is a fixed $\Sigma_2^P$ question
+on $\poly(n)$ bits, including a unary $n$.
+
+If the answer is yes, recover a list by fixing its encoding one bit at a
+time and testing existence with that prefix. Delete entries while conflict
+persists. Monotonicity of inconsistency makes one pass sufficient. Every
+remaining list contains the new address, as no earlier prefix had any
+conflict. For each remaining $a$, the list without it is consistent.
+Find a matching code by ordinary NP prefix search. That code must fail at
+$a$. Thus the witnesses are distinct. All labels come from $g$.
+
+\newpage
+If the answer is no, ask for a tuple $R'$ of valid codes satisfying
+\[
+ \forall x\in\{0,1\}^n,\quad x\le i\ \Longrightarrow\
+ \operatorname{Maj}(R')(x)=g(x).
+\]
+The lemma guarantees existence. This is another fixed existential-universal
+search with a polynomial-length answer. Recover it by the same bitwise
+procedure and discard $R$. Induction proves exactness at every update.
+No previous table bit has to be fetched again.
+
+\textbf{Cost and conclusion of Theorem 1.}
+The polynomial hierarchy collapses under $\PP=\NP$. Only a fixed finite
+list of predicates, including their prefix variants, is used. Each has
+a fixed polynomial-time deterministic decider under this assumption.
+The list, both tuples, tests, addresses, counter and at most $K$ witness
+codes take polynomially many bits in $n$. The number of calls per update
+is polynomial in $n$. Simulating each local computation on one work tape
+inside this polynomial-size region increases the polynomial exponent only.
+The input head can pause. For decision, after the first conflict the machine
+can consume the rest of the stream in an absorbing state. Initial work,
+all updates, minimization, witnesses and reporting together cost
+$N\poly(n)=N(\log N)^{O(1)}$. This contradicts $H$ and proves the theorem.
+\hfill$\mathrm{QED}$
+
+\section*{4. Relation to minimally unsatisfiable 3-CNF}
+The conflict is minimal in its labeled examples. A literal 3-CNF core can
+also be produced under the same bound. For each $a\in A$ make a fresh
+copy of a Boolean verifier for $\operatorname{Valid}(d)\land[d(a)=g(a)]$
+using the same code bits $d$ and private auxiliary wires. Use gate
+equivalences and require each output true. Convert clauses of width one
+or two to width three with fresh padding variables and all sign choices
+on the padding, after simplifying repeated literals and removing tautologies.
+For fixed $d$ each block is extendible exactly when its predicate holds.
+The resulting polynomial-size formula is UNSAT. Removing a whole block
+makes it satisfiable via $D_a$. Therefore every unsatisfiable subformula
+meets every block. Greedy clause deletion and SAT witness search under the
+collapse produce a genuinely minimally UNSAT exact 3-CNF and every individual
+clause-deletion witness. The surviving subformula need not enforce the
+full original verifier on arbitrary assignments. Sample witnesses and
+clause witnesses are separate outputs.
+
+\textbf{Lower endpoint.} A decision tree with $k$ leaves can fit arbitrary
+labels on $k$ distinct addresses by recursively splitting a nonconstant
+coordinate. Four gates per internal multiplexer suffice. Hence every
+conflict has more than $\lfloor s/4\rfloor+1$ examples. Conversely $L+1$
+fixed addresses admit a missing labeling by counting when $L+1\le N$.
+The conflict sizes are thus confined to a short range relative to $N$.
+
+\newpage
+\section*{5. Testing the remaining implication}
+\textbf{Unconditional linear lower bound.}
+
+Take the all-zero stream. It is conflict-free. If a deterministic decider
+halts on it after consuming fewer than $N-(L+1)$ labels, append a missing
+labeling on $L+1$ unread addresses and fill other positions arbitrarily.
+The answer changes on an indistinguishable input. Thus worst-case time
+is $\Omega(N)$. This leaves a gap to $H$.
+
+\textbf{What a space argument can prove.} Even without a collapse one
+can enumerate all lists and codes using polynomial space in $n$, and
+find the next majority tuple by exhaustive search. Thus small state alone
+is attainable unconditionally. Likewise, on the subsets of one fixed
+minimally UNSAT formula, a bit vector of clauses seen realizes the
+exponential family of distinguishable subsets in linear memory.
+
+\textbf{Finite controls.} The accompanying script enumerates every stream
+of eight bits for the 16 affine functions on three variables. There are
+16 no-conflict streams and 240 with a first minimal conflict of size four.
+It checks deletion witnesses and the retained population invariant.
+For a separate class of 16 unit vectors, the all-zero stream has no
+12-example conflict despite failing to equal any vector. These are
+finite tests of the abstract counting argument, not circuit lower bounds.
+
+\textbf{Oracle audit.} With an oracle available to the updating machine,
+the same simulation works from a corresponding relativized collapse for
+the fixed ordinary circuit task. In particular a PSPACE-complete oracle
+can perform all compact searches. The algebraic extension barrier of
+Aaronson and Wigderson \cite{aw} remains. Fixing an ordinary gate alphabet
+does not overcome it. Any proof of the time premise sufficient for an
+unconditional separation must address these barriers. No such proof or
+claim of novelty is made here.
+
+\begin{thebibliography}{3}\small
+\bibitem{mmw} D. McKay, C. D. Murray and R. Williams.
+\href{https://people.csail.mit.edu/rrw/MCSP-MKTP-stoc19.pdf}{Weak Lower Bounds on Resource-Bounded Compression Imply Strong Separations of Complexity Classes}. STOC 2019.
+\bibitem{ops} I. C. Oliveira, J. Pich and R. Santhanam.
+\href{https://theoryofcomputing.org/articles/v017a011/}{Hardness Magnification Near State-of-the-Art Lower Bounds}. Theory of Computing 17, 2021.
+\bibitem{aw} S. Aaronson and A. Wigderson.
+\href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}. ACM Transactions on Computation Theory, 2009.
+\end{thebibliography}
+\end{document}

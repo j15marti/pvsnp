@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation from the first small conflict · December 21, 2026
+
+[Four-page proof (PDF)](latex/first_core_2026-12-21/FirstCore.pdf) · [LaTeX](latex/first_core_2026-12-21/FirstCore.tex) · [Finite checks](latex/first_core_2026-12-21/check.py)
+
+**P versus NP remains open.** Under P = NP, a one-pass algorithm can detect the first small sample that no size-n² circuit fits, minimize it, and generate every deletion witness using polynomial time in n per incoming label of a 2ⁿ-bit truth table. It can also produce a minimally UNSAT 3-CNF. A worst-case time lower bound excluding O(N^1.01) for even the final decision on the specified one-work-tape model would imply P ≠ NP. **That lower bound is unproved.** The simulation relativizes and the algebrization barrier remains open.
+
 ## Conditional separation from relative-output certificate coverage · December 21, 2026
 
 [Compiled LaTeX source](latex/relative_output_rank_2026-12-21.tex) · [Proof commit](https://github.com/j15marti/pvsnp/commit/821630ecb792d20b7662e23ffbc5498d395df45d).
