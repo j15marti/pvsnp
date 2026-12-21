@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\NP}{\mathrm{NP}}
+\title{A fixed rejection census for conditional separation from one plain local invariant}
+\author{P versus NP research notes}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status.} The implication $H_{\rm RC}\Rightarrow\PP\ne\NP$
+is proved below. $H_{\rm RC}$ is an open one-certificate coverage hypothesis
+on a fixed tagged family. The ordinary permissive local-window certificate
+has no attached refutation. An individual provisional admission need not be
+sound without a complexity collapse; the exact rejection census is instead
+unconditional. No unconditional separation, priority claim, or barrier
+bypass is claimed.
+
+\section{Source and plain certificate}
+Use the fixed ordinary simulator $U$, clock and cyclic radius-one tableau of
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_local_window_invariants.tex}{the local-window manuscript}.
+On $n$-bit input $x$, $U$ simulates its self-delimiting prefix program on
+the whole $x$ for $2^n$ simulated steps; malformed input or timeout
+returns zero. The actual horizon is $T=2^{cn}$ and the cyclic tape has
+$L=8T$ cells for a fixed $c$. Time and position addresses use $O(n)$ bits.
+
+A plain certificate $y=(1^w,C)$ is a well-formed unary width
+$1\le w\le L$ and bounded fan-in circuit specifying permitted local
+windows. It must include every authentic initial window, be closed under
+the three overlapping predecessor windows and the actual nonlinear
+local update, and permit only a rejecting first record at the final
+origin. Count the entire encoded $y$ including width, gate types, wires,
+indices and framing. For each $x,y$, a fixed polynomial-time predicate
+$\operatorname{Bad}(x,y,z)$ tests a violation of one of the three
+conditions at a well-formed challenge of length $O(n+|y|+1)$.
+Malformed certificates are rejected separately and malformed challenges
+are not violations. No replay over exponentially many addresses is
+required to evaluate a single challenge. Put
+\[
+ \operatorname{Valid}(x,y)=\operatorname{WellFormed}(x,y)\land
+ \forall z\,\neg\operatorname{Bad}(x,y,z),
+\]
+with the indicated challenge bound. Induction on authentic time in the
+original local-window note proves
+\[
+ \operatorname{Valid}(x,y)\Longrightarrow U(x)=0. \tag{1}
+\]
+The bounded admission language
+\[
+ Q=\{(x,1^s):\exists y,\ |y|\le s,\ \operatorname{Valid}(x,y)\}
+\]
+is in $\Sigma_2^{\PP}$. Every rejecting input has a finite plain certificate
+of size $2^{O(n)}$: hardwire the finite authentic record table as a
+width-one singleton circuit. This gives no subexponential guarantee.
+
+\section{Two finite searches without trusted solver answers}
+Fix a conventional uniform ordinary universal interpreter with
+polynomial simulation overhead in program length, input length and the
+number of simulated steps. All outputs are explicit bit strings.
+Set $q=2^k$. A trial enumeration runs every program description of
+length at most $k$ for at most $q$ simulated steps on the specified
+input, in deterministic lexicographic order. Ignore malformed or
+nonhalting trials. Their output lengths are bounded by the trial time
+(up to fixed encoding constants).
+
+For given $x,y,k$, the counterexample search $\mathcal D(x,y,k)$ runs
+that enumeration on $(x,y)$ and returns a counterexample only if
+direct evaluation verifies $\operatorname{Bad}(x,y,z)$ on its output.
+If none is found, return not found. This answer is \emph{not}
+unconditional evidence of validity.
+
+For given $x,s,k$, with $1\le s\le q$, enumerate programs on $(x,1^s)$.
+For every halted, well-formed candidate $y$ of length at most $s$,
+call $\mathcal D(x,y,k)$. Provisionally admit the first candidate with
+no counterexample found; otherwise report no provisional admission.
+A trial program cannot declare its own output valid.
+
+The joint finite cost is $(n+q+1)^{O(1)}$ with fixed exponents:
+fewer than $2^{k+1}$ outer trials, fewer than $2^{k+1}$ inner trials per
+candidate, each charging interpreter overhead, prepared inputs, unary
+cap writing, outputs, parsing, direct challenge evaluation, counters
+and failures.
+
+\begin{lemma}[Safe small caps under collapse]
+Assume $\PP=\NP$. For any fixed $\beta>0$, take $k=\lfloor\beta n\rfloor$.
+There is $0<\alpha<\beta$ such that for all sufficiently large $n$,
+all $n$-bit inputs $x$ and all integer caps
+$1\le s\le2^{\lfloor\alpha n\rfloor}$, provisional admission is sound and
+complete for $Q(x,1^s)$.
+\end{lemma}
+\begin{proof}
+Existence of a violating challenge is an NP question. Under the
+collapse, bounded witness search by prefix queries supplies a fixed
+ordinary polynomial-time program $B$ finding a genuine violating
+challenge whenever one exists. Also $Q$ and its prefix-restricted
+certificate-existence tests are in $\Sigma_2^{\PP}=\PP$, so a fixed
+ordinary polynomial-time program $A$ supplies a valid certificate
+within $s$ when one exists, using prefix and length search. It may
+return any failure string on negative instances.
+Fix an exponent $b$ bounding both runtimes by $O((n+s+1)^b)$ on
+relevant inputs, including fixed model conversion. Choose $\alpha$
+with $b\alpha<\beta$.
+For large $n$, both code lengths fit $k$ and both runtimes fit $q$,
+uniformly for all such $x,s$ and $|y|\le s$. Every invalid well-formed
+candidate is therefore blocked by $\mathcal D$; every existing valid
+candidate can be found by a trial of $A$ and cannot be blocked by a
+false challenge.
+\end{proof}
+
+\section{A fixed program with an unconditional rejection census}
+Fix $\gamma=1/4$ and $\ell=\lfloor\gamma n\rfloor$.
+Define program $G$ on input $x=u a$ with $|a|=\ell$.
+It saves $a$ only for its final comparison and performs the following
+common deterministic calculation using $(n,u)$:
+\begin{enumerate}
+\item[] For $j=0,\ldots,k=\lfloor\beta n\rfloor$ in increasing order,
+let $s=2^j$.
+\item[] For every $\ell$-bit tag $b$ in lexicographic order, apply
+provisional admission to $(ub,s,k)$.
+\item[] At the first provisional admission select $a^*=b$ and end the
+common calculation. If none is admitted select $a^*=0^\ell$.
+Return one exactly when $a=a^*$.
+\end{enumerate}
+The enumerated canonical trial input $ub$ is the only sibling tag
+visible to a trial program. The common calculation does not depend on
+the saved original tag. Resets, preparation, comparisons and all
+I/O are ordinary and charged. The source and invariant checker and
+both search procedures were fixed before choosing this program.
+
+Select $\beta>0$ sufficiently small independently of any complexity
+assumption. The common work, including $(k+1)$ caps, $2^\ell$ tag trials
+per level, the two nested program enumerations and all checking and
+routing, has bound
+\[
+ O(2^\ell(n+2^k+1)^d)
+\]
+for a fixed $d$ independent of $\beta$ and $k$. The polynomial number
+of levels and tag construction are absorbed into $d$. Choose rational
+$\beta>0$ with $\gamma+d\beta<1$. Thus total runtime is strictly below
+$2^n$ simulated steps for all sufficiently large $n$, on all siblings
+regardless of admission accuracy. Independent timeouts cannot distort
+the census.
+
+Let $e_G$ be the fixed self-delimiting encoding of this program. At
+every sufficiently large length take
+\[
+ u_n=e_G0^{n-|e_G|-\ell},\qquad x_{n,a}=u_n a
+ \quad(a\in\{0,1\}^{\ell}).
+\]
+All suffixes have the same parsed program and length. Selection is
+identical across siblings and the outer clock cannot expire.
+
+\begin{theorem}[Exact unconditional census and easy semantic circuit]
+For all sufficiently large $n$, precisely one sibling $x_{n,a_n^*}$
+is accepted and the other $2^\ell-1$ siblings reject.
+The decision function on the tag cube is the equality test
+$a\mapsto[a=a_n^*]$, with an ordinary nonuniform bounded fan-in circuit
+of $O(\ell)$ gates and $O(\ell\log(\ell+2))$ description bits.
+\end{theorem}
+\begin{proof}
+The shared deterministic selection halts within the clock and produces
+the same single tag on every execution. Each sibling returns its
+equality comparison to that tag. Hardwire the selected bits and AND
+the equality literals to obtain the semantic circuit. No uniform
+algorithm finding the tag or certificate authenticating the selection
+is inferred from this circuit.
+\end{proof}
+
+\section{Conditional obstruction on every rejecting sibling}
+Let $\lambda(x)$ be the minimum plain certificate length, infinite
+on acceptance. Define
+\[
+ \nu(n)=\min\{\lambda(x_{n,a}): U(x_{n,a})=0\}.
+\]
+This is a finite nonempty minimum for all sufficiently large $n$.
+
+\begin{theorem}[Conditional separation]
+If $\PP=\NP$, some $\delta>0$ satisfies
+\[
+ \lambda(x_{n,a})>2^{\delta n}
+ \quad\text{for every rejecting sibling $a$ at every sufficiently
+ large $n$}.
+\]
+In particular the hypothesis
+\[
+ \tag{$H_{\rm RC}$}
+ \liminf_{n\to\infty}\frac{\log_2(2+\nu(n))}{n}=0
+\]
+implies $\PP\ne\NP$.
+\end{theorem}
+\begin{proof}
+Assume $\PP=\NP$. Apply the safe-cap lemma to the already fixed $\beta$,
+obtaining $\alpha$. All stages $j\le\lfloor\alpha n\rfloor$ are safe
+simultaneously across every tag and candidate in their caps.
+If a safe stage makes a provisional admission, take the first
+admission in the actual common process. Earlier caps are also safe by
+increasing $j$. Safe admission and (1) imply its sibling $x_{n,b}$
+rejects. But the program then selects precisely $b$ as $a_n^*$,
+so the exact census implies $U(x_{n,b})=1$, a contradiction.
+Hence no safe stage admits, and all safe stages complete.
+Completeness implies no valid certificate at the safe cap
+$2^{\lfloor\alpha n\rfloor}$ on any sibling.
+On every rejecting sibling take any fixed $0<\delta<\alpha$
+and sufficiently large $n$. Later unsafe stages may select arbitrary
+tags but cannot reverse the sound exclusion at earlier stages.
+The resulting lower bound contradicts $H_{\rm RC}$.
+\end{proof}
+
+\section{Contraction target and aggregate-to-individual obstruction}
+Only one rejecting sibling needs a subexponential-size circuit
+along an infinite subsequence; no uniform construction and no
+explicit proof length are assumed. In contrast to $H_{\rm PC}$ of
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_proof_carrying_fixed_source.tex}{the preceding proof-gated fixed-source note},
+the source has an exact rejection census rather than a designated
+always-rejecting input. In contrast to $H_{\rm LW}$, the requirement
+addresses one fixed tagged family, not every eventually rejecting
+prefix. No strict implication between these different source-specific
+hypotheses is asserted.
+
+The family has many negatives and a simple equality decision circuit
+in either universe. Conditional on collapse, every individual local
+rejection invariant is nevertheless exponentially large. An exact
+aggregate census or a small semantic decision circuit is not an
+authentication of a particular genuine reject in the unchanged
+source. A promising narrower target is to authenticate only one bit
+of the common selected tag and transfer it through the terminal
+comparison to a sibling of opposite bit. To obtain a theorem the bit
+certificate must be embedded in the unchanged native local-window
+grammar, with the actual address routing, common computation
+provenance and comparison transfer charged. Neither the equality
+circuit nor at-most-one acceptance establishes this compression.
+
+A finite abstract check enumerated monotone availability masks over
+three cap levels for two through five tags, with either one or two
+safe levels and every arbitrary later admission mask. Of 74,880
+cases, 3,788 were consistent with the selected accepting tag having
+no genuine rejection certificate; all consistent cases had empty
+safe availability masks. This checks only the abstract selector,
+not the native simulator or the asymptotic theorem.
+
+\section{Resource and barrier audit}
+No oracle calls occur. Under the marked collapse, candidate and
+counterexample witness programs have fixed unknown exponents. Their
+exponents determine the safe fraction $\alpha$ only in the proof;
+the executed program knows neither. At large potentially unsafe caps,
+absence of a counterexample expressly is not a negative certificate.
+Increasing cap order, common sibling selection and the strict
+physical clock protect the earlier safe-cap result. Repetition of
+overlapping work is fully charged; no free sharing, advice, or
+table access is assumed.
+
+The logic generalizes to a compatible oracle model if simulator,
+verifier and universal search have the same oracle semantics and
+challenge and admission relations lie in the corresponding classes.
+The fixed ordinary transition rule here does not authenticate arbitrary
+oracle answers or their low-degree extensions. Thus a structural
+coverage theorem still must overcome relativization and algebrization;
+ordinary gates and a census alone do not do so.
+
+The project precedents include U2056's
+\href{https://github.com/j15marti/pvsnp/blob/main/research/three_spine_agents/C5_cas_lsc_integration/2026-12-13_065836Z_dirty_family_census_diagonal.md}{dirty-family census}
+using a physically encoded correct count and nondeterministic membership
+evidence, and U3483's fixed proof-gated source cited above. Here there
+is deterministic common selection and an exact output census without
+count advice or an explicit proof gate.
+\href{https://github.com/j15marti/pnp/blob/main/research/agents/tmr-4/2026-11-14_0447_TMR4_INDUCTIVE_MIRROR_CERTIFICATE019.md}{pnp's TMR-4/019}
+establishes exact erasure under a checked mirroring invariant for a
+restricted controller, not individual certificate coverage in this
+source.
+
+Related research and implementations:
+\href{https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Complexity/Classes/NP/UniversalSearch.html}{CSLib Frontier's formal Levin search};
+Feldman et al.,
+\href{https://arxiv.org/abs/1910.12256}{Complexity and Information in Invariant Inference};
+Feldman and Shoham,
+\href{https://arxiv.org/abs/2208.07451}{Invariant Inference With Provable Complexity From the Monotone Theory};
+\href{https://github.com/Z3Prover/z3/blob/master/src/muz/spacer/spacer_context.cpp}{Z3 Spacer};
+\href{https://github.com/berkeley-abc/abc}{Berkeley ABC};
+and Aaronson--Wigderson,
+\href{https://eccc.weizmann.ac.il/report/2008/005/}{Algebrization}.
+The public implementations were inspected through documentation or source;
+none was built or run on the diagonal source. Hoare-query lower bounds
+are restricted-model results, and monotone theory algorithms require
+structural conditions not established here.
+
+\end{document}
