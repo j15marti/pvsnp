@@ -1,5 +1,12 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conditional separation via Toeplitz codes (TR63, December 21, 2026)
+
+**P versus NP remains open.** [Proof (PDF)](latex/TR63_toeplitz/TR63.pdf) · [LaTeX](latex/TR63_toeplitz/TR63.tex) · [Checks and ledger](latex/TR63_toeplitz/)
+
+Theorem 1 proves that a deterministic construction lower bound (Hypothesis H, open) would imply P ≠ NP. Almost all seeds work. Under P = NP, prefix search constructs one in polynomial time. Theorem 3 gives an unconditional tradeoff for low rank, shared Boolean gates and column errors on good seeds. The argument leaves the oracle barriers open.
+
+
 ## Conditional result from local matrix compression · December 21, 2026
 
 [Four-page proof (PDF)](latex/patch_compression.pdf) · [LaTeX source](latex/patch_compression.tex)

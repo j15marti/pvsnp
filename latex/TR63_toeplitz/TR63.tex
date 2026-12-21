@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\TT}{\operatorname{tt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\color{teal}\bfseries TR63--TR67 \quad / \quad CONDITIONAL RESULT \hfill 21 December 2026}
+\begin{center}
+{\LARGE\bfseries A conditional separation of P and NP\\[4pt] from uniform Toeplitz construction hardness}
+\end{center}
+\textbf{Status.} Hypothesis H below is open. We prove an implication, give a restricted obstruction to construction, and identify where the argument would need a new idea. No unconditional separation or escape from the oracle barriers is claimed.
+
+\textbf{Parameters.} Let $m$ grow, $N=2^m$, $d=N/2$, $s=\lfloor N/(32m)\rfloor$ and $t=\lfloor N/16\rfloor$. Work over $\F$. A seed $a$ consists of $N-1$ bits indexed from zero. Set
+\[
+ T_a[i,j]=a_{d-1+i-j}\quad(0\le i,j<d),\qquad W_a(v)=(v,T_av).
+\]
+A table is indexed by the binary address in increasing order. Circuits have binary AND and OR, unary NOT, free constants and unrestricted fan-out. Every gate costs one. Call $a$ good if
+\[
+ \forall v\ne0\quad\forall C\text{ of size at most }s
+ \qquad \dist(W_a(v),\TT(C))>t.
+\]
+Here $v$ has $d$ bits, $C$ has $m$ inputs and distance counts bit differences.
+
+\textbf{Hypothesis H (open).} For every deterministic polynomial-time algorithm producing a seed on input $1^N$, infinitely many powers of two $N$ have a nonzero message whose word is within $t$ bits of a size-at-most-$s$ circuit table. The message and approximating circuit may depend on the algorithm and length. No efficient method of finding them is required.
+
+\begin{theorem}[TR63]
+If H holds, then $\mathrm P\ne\mathrm{NP}$. More precisely, $\mathrm P=\mathrm{NP}$ gives a single deterministic polynomial-time generator of good seeds at all sufficiently large powers of two.
+\end{theorem}
+The distinction is uniformity. Almost every seed is good. One fixed seed per length as advice would suffice for existence even without a collapse. H asserts failure of deterministic construction despite that density. It is a substantive lower-bound assumption, with no independent proof here.
+
+\textbf{Why use a whole space?} The $2^d$ words form a systematic linear code. The difference of any two distinct words is hard even after $t$ adversarial changes. This simultaneously controls exponentially many choices of a shared correction, using only $N-1$ seed bits. The single word for the first unit vector already gives a hard table. The converse from a single hard table is not established.
+\newpage
+\section*{Counting the forbidden seeds and constructing a survivor}
+\begin{lemma}[TR64]
+Each table $y=(v,b)$ with $v\ne0$ belongs to the code of exactly $2^{d-1}$ seeds. Those seeds form an affine flat of codimension $d$.
+\end{lemma}
+\begin{proof}
+Let $j$ be the first nonzero coordinate of $v$. Equation $i$ of $T_av=b$ has pivot $a_{d-1+i-j}$ with coefficient one. All other contributing indices are smaller. Leave the $d-1$ nonpivots arbitrary and solve the $d$ pivots in order. If $v=0$, the table is irrelevant since only nonzero messages count.
+\end{proof}
+\begin{proof}[Proof of Theorem 1]
+With $b_0=\lceil\log_2(m+s+2)\rceil$, a padded gate list and output index use $B=s(2+2b_0)+b_0$ bits. For large $m$, $B\le N/8$. Let $V=\sum_{j=0}^t\binom Nj$. The binomial expansion with success probability $1/16$ gives $V\le 2^{Nh_2(1/16)}$, where $h_2$ is binary entropy and $h_2(1/16)<0.338$. For each circuit description and each error vector $e$ of weight at most $t$, split $\TT(C)+e$ into halves. The first half fixes the only possible message. By the lemma, a uniform seed fails with probability at most
+\[
+ 2^B V\,2^{-d}\le 2^{-0.037 N}.
+\]
+There is no union factor for messages. Intersections of the forbidden flats only decrease the bound.
+
+For a prescribed prefix, ask whether there exists a seed completion such that for every legal circuit and nonzero message the distance exceeds $t$. Evaluating $N$ addresses, multiplying a binary matrix and counting discrepancies require polynomial time in $N$. The query is in $\Sigma_2^P$. Under $\mathrm P=\mathrm{NP}$ it is in P. Extend by zero whenever possible, otherwise by one. Existence maintains the invariant through $N-1$ decisions. Finite initial lengths can use arbitrary seeds.
+\end{proof}
+\textbf{Exact range formulation.} Encode a circuit, an error rank among $V$ possibilities and $d-1$ nonpivot bits. Unrank errors by weight and lexicographic order using binomial counts. Solve the pivots as above. Send invalid encodings and zero first halves to the zero seed, which is bad for large $N$ by the zero circuit and a unit message. Every bad seed has a preimage. This explicit map has $B+\lceil\log_2 V\rceil+d-1$ input bits and $N-1$ output bits, a linear stretch in the additive sense. H is precisely the absence of an eventual deterministic polynomial-time range avoider for this map. This relates the argument to explicit construction work \cite{korten}.
+\newpage
+\section*{A restriction on unrestricted shared circuits}
+\begin{theorem}[TR65]
+For a good seed suppose $T_a=R+G+E$, where $R$ has rank $r<d$, the columns of $G$ are computed jointly on $m-1$ address bits by a circuit of $g$ gates with $d$ outputs, and each column of $E$ has weight at most $u$. Then
+\[
+ \boxed{\quad g+4r+1>s\quad\text{or}\quad (r+1)(u+1)>t.\quad}
+\]
+\end{theorem}
+\begin{proof}
+Among any $r+1$ columns of $R$ there is a nonempty dependent subset with indicator $v$ of weight at most $r+1$. Compute the table $(0,Gv)$ from the shared circuit by XOR of the selected outputs and an AND with the high address bit. An XOR costs at most four gates via $(x\lor y)\land\neg(x\land y)$. The distance to $W_a(v)$ equals $\wt(v)+\wt(Ev)\le(r+1)(u+1)$. Goodness excludes the conjunction of the two small bounds.
+\end{proof}
+A sharper form uses any nonzero kernel vector, its actual XOR cost, and the actual error after cancellation. For $G=E=0$, the zero circuit suffices, so a good matrix has rank at least $t$. Even full rank alone is insufficient. The identity is Toeplitz and maps a unit vector to itself, giving distance two from zero. This is a restricted decomposition result. It does not establish matrix rigidity at Valiant's parameters or general circuit hardness for matching. Structured matrices can have nontrivial low-rank approximations \cite{dl}.
+
+\textbf{Resource accounting.} The circuit is charged once regardless of reuse. The chosen output indices may be hardwired since goodness quantifies over all circuits. They require $O((r+1)\log(d+g+m))$ description bits for the additional selections. No discovery is required for this existential contradiction. Given explicit matrices, ordinary elimination uses $O(d^3)$ binary operations and $O(d^2)$ bits to find a dependence. Obtaining a decomposition from a generator is an additional open problem. A polynomial-time generator can write $N-1$ arbitrary-looking bits and need not supply any such decomposition.
+
+\textbf{Scope of the computation.} The prefix algorithm makes $N-1$ calls on length $O(N)$ inputs. If a collapsed prefix decider takes $D(N)$ time and $S(N)$ space on these inputs, sequential construction costs $O(ND(N)+N^2)$ time and $O(N+S(N))$ peak bits, up to standard machine encoding. The polynomial exponent is unknown. A single verifier can use $O(N^2+Ns)$ indexed bit operations apart from logarithmic indexing costs. These bounds do not force a small-space SAT algorithm.
+\newpage
+\section*{Seed calibration, controls and what is missing}
+\textbf{TR66.} Here is the connection to the earlier calibrated merge argument. Fix a unary parameter $n$, budget $k=n^2$ and take the least power of two $N\ge128k\lceil\log_2(k+2)\rceil$. Then $m=\log_2 N$ and $s\ge k$ for large $n$. A good seed supplies $h=W_a(e_0)$ of circuit complexity $>k$. A deterministic polynomial-time good-seed generator would put the addressed first word in $\mathrm E=\mathrm{DTIME}(2^{O(m)})$, with the stated approximation hardness on every sufficiently large length.
+
+Assume separately a polynomial-time builder for two arbitrary legal size-at-most-$k$ children on at most $n-1$ common inputs. It returns a circuit within budget for their fresh-selector merge or correctly reports overflow. This raw input promise matters when comparing with Circuit-Min-Merge \cite{mmw}. Merge from leaves to test small explicit tables. Overflow at a descendant implies overflow at the root by restriction.
+
+For nonconstant $f$, adjoining a fresh AND pin increases minimum size by exactly one. Fixing that pin to one deletes at least its first gate and leaves $f$. Let $h_i$ keep the first $i$ bits of $h$ and zero the rest. Bisect opposite answers for the budget test on $z\land h_i$ to obtain adjacent accepted and rejected endpoints. No monotonicity is needed. The two unpadded complexities differ by at most $2m+3$ by XOR with a minterm. Thus the accepted table has complexity in $[k-2m-3,k-1]$ for large $n$. Rebuild it and add pins until overflow. The penultimate accepted circuit $B$ has minimum size $k-1$.
+
+Merge $\phi\land y$ at selector zero with $B$ at selector one on disjoint variables. For unsatisfiable $\phi$ the result is $t'\land B$ of cost $k$. Otherwise $y$ is essential and fixing it to zero deletes a gate and leaves that same function. Overflow decides SAT. Take $n$ a sufficiently large multiple of input length. The anchor uses $O(m)$ variables, $O(N\log N)$ calls and polynomial copying time. This argument assumes both procedures. The builder alone does not supply deterministic seeds by this proof.
+
+\textbf{TR67. Barrier audit.} The prefix search for ordinary circuits goes through under $\mathrm P^A=\mathrm{NP}^A$ with an $A$-assisted generator. The fresh-pin identity can fail with unit-cost oracle gates computing three-input AND, since two- and three-input AND then both cost one. This local failure does not establish a nonrelativizing separation. No argument defeats the algebraic-oracle test of Aaronson and Wigderson \cite{aw}. Proving H, or forcing the two small bounds in TR65 for a suitable dependence of every uniform generator infinitely often, remains open.
+\bibliographystyle{unsrt}\bibliography{references}
+\end{document}

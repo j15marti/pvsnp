@@ -1,0 +1,6 @@
+ID,Claim,Status,Provenance,Charge or gap
+TR63,H implies P unequal NP,Conditional,TR64 and PH prefix search,H open and N-1 prefix queries
+TR64,One affine flat per corrected table with nonzero first half,Proved,Triangular pivot proof and check.py,Rank d and N-1 seed bits
+TR65,Low rank plus shared circuits plus column errors,Proved,Kernel vector argument,Shared gates plus four per XOR and one selector
+TR66,Deterministic SAT via calibrated merge,Conditional,TR58 and U3464 and Circuit-Min-Merge,Needs generator and raw builder
+TR67,Oracle audit,Limited,Aaronson and Wigderson,Local gate failure only
