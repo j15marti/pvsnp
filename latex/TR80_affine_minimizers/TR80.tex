@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\E}{\mathrm E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\color{teal}\bfseries TR80--TR83 \quad / \quad CONDITIONAL RESULT \hfill 21 December 2026}
+\begin{center}
+{\LARGE\bfseries Affine families of Toeplitz minimizers\\[3pt] and simultaneous prediction across budgets}
+\end{center}
+\textbf{Status.} Two unconditional results bound the dimension of minimizing families and give simultaneous avoidance of many prediction tests. A uniform generator hypothesis would imply $\mathrm P\ne\mathrm{NP}$. The hypothesis and the oracle barriers remain open. No claim of priority is made.
+
+\section*{1. Model and statements}
+Let $d=2^m$ and $a\in\mathbb F_2^{2d-1}$. Put $T_a[i,j]=a_{d-1+i-j}$ for $0\le i,j<d$. A joint Boolean circuit takes an $m$-bit address and outputs a selector $v$ and a prediction $p$, each viewed as a table. Require $d/3\le\mathrm{wt}(v)\le2d/3$. Count each binary AND, binary OR and unary NOT once, with free constants and fan-out. The score counts matches between $T_av$ and $p$. Write $B_b(a)$ for the best score using at most $b$ gates and $M_b=\min_a B_b(a)$. Let $s=2^{\lfloor 2m/5\rfloor}$.
+
+\begin{theorem}[TR80]
+If $A$ is an affine space of seeds and $B_s(a)\le d/2+E$ throughout $A$, then $\dim A\le4E$ for large $m$. In particular an affine space of exact minimizers has dimension $O(\sqrt{ds\ln s})$.
+\end{theorem}
+This bounds affine spaces contained in the set, not its size or affine hull.
+
+For the second result retain the explicit TR78 threshold \cite{prev}. Let $u_j=m+j+2$ and
+\[
+ U_b=\sum_{j=0}^b\left\lfloor\frac{u_j^2[u_j(u_j+2)]^j}{j!}\right\rfloor,
+ \quad
+ k_{b,n}=\min\left\{k\in\{0,\ldots,n+1\}: U_b\sum_{i=k}^n\binom ni<2^n\right\}.
+\]
+Use a fixed deterministic universal machine with input $1^d$ and a separate program. For a fixed integer $c\ge2$, allow masks of length $2d-1$ printed within $d^c$ machine steps by programs of at most $\lfloor s/2000\rfloor$ bits, and always include zero.
+
+\begin{theorem}[TR81--TR82]
+For all sufficiently large $m$ one seed $a$ simultaneously has fewer than $k_{b,n}$ matches on every contiguous interval of $n$ rows, for every allowed mask $z$ applied as $a+z$, every integer $s\le b\le 2s$, and every legal circuit of size at most $b$. Under $\mathrm P=\mathrm{NP}$ such a seed can be generated deterministically in polynomial time in $d$ for each fixed $c$.
+\end{theorem}
+\newpage
+\section*{2. Turning rank into additional correct rows}
+Consider an affine space $Y\subseteq\mathbb F_2^d$ of dimension $r$. Select $r$ coordinate positions $I$ whose values freely specify $y\in Y$ by row reduction. There is a predictor $p$ with $\operatorname{poly}(m)$ gates and some $y\in Y$ whose number of matches is at least $(d+r)/2$.
+
+To see this, choose $x,w$ uniformly and independently in the field of size $2^{2m+2}$ and put $p_i=\langle w,x^i\rangle$, using a binary basis and ordinary binary dot product with $x^0=1$. This is a small-bias construction \cite{bias}. For any nonempty set $J$ of indices,
+\[
+ \left|\mathbb E(-1)^{\sum_{i\in J}p_i}\right|
+ =\Pr_x\left[\sum_{i\in J}x^i=0\right]<1/(4d).
+\]
+The polynomial is nonzero of degree less than $d$. Field multiplication by schoolbook arithmetic and repeated squaring with conditional multiplication suffice in $O(m^3)$ ordinary gates. The two field elements and modulus are fixed constants.
+
+Take the unique $y$ agreeing on $I$. At each $j\notin I$, $p_j+y_j$ is a constant plus a nonempty parity of predictor entries since $y_j$ depends affinely on $p_I$. Thus the expected signed score (matches minus mismatches) is greater than $r-1/4$. An integer score at least $r$ occurs. The construction chooses the member of the affine family after the predictor. It gives no such bound for a specified member. The pivot positions need not be read by the circuit. For an explicit basis, elimination costs $O(d^3)$ binary operations and $O(d^2)$ bits. Exhaustively trying the $O(d^4)$ field pairs and computing all entries and the affine completion for each is polynomial in $d$.
+
+\textbf{Proof of Theorem 1.} Use two fixed selectors, with ordinary generating polynomials
+\[
+ V_1=1+X+\cdots+X^{d/2-1},\qquad V_2=1+X^{d/2}V_1.
+\]
+Both are legal for $d\ge 8$ and use $O(m)$ gates. The stacked linear map $a\mapsto(T_av_1,T_av_2)$ is injective. Indeed its row spans correspond to polynomial multiples of the reversed selectors $X^{d-1}V_i(X^{-1})$ by polynomials of degree below $d$. The reversed polynomials are coprime since $V_2+X^{d/2}V_1=1$ and the second reversal has constant term one. Both reversals have degree $d-1$. The two $d$-dimensional row spans intersect in precisely the one-dimensional span of their product, by divisibility and the degree limit $2d-2$.
+
+The two image dimensions therefore sum to at least $\dim A$. The predictor above fits with either selector and bounds each image dimension by $2E$. Finally the TR78 binomial bound gives $M_s-d/2=O(\sqrt{ds\ln s})$ by Hoeffding.
+\newpage
+\section*{3. A count using compulsory connections}
+The following saving is relative to the explicit count $U_b$. It is not asserted to improve the best general enumeration of circuits. Let $N_b$ count distinct legal ordered output pairs. Uniformly for $s\le b\le 2s$ and sufficiently large $m$,
+\[
+ \boxed{N_b\le e^{-b/1000}U_b.}
+\]
+Choose a minimum joint circuit for each pair. No gate is unused, and two gates cannot compute the same function because the later could be replaced by the earlier. Thus labeled realizations number at least $j!$ for $j$ gates. Any automorphism fixing the inputs preserves the function of each gate, hence fixes the gates individually.
+
+For an upper count, give each gate two unordered sources with repetition and one of two binary types, or a single source for NOT. Allow cycles. The $j$ independent gate descriptions each have $u_j(u_j+2)$ choices. Include $u_j^2$ choices of ordered outputs. A given internal label is absent from a random gate's source list with probability
+\[
+ \frac{(u_j-1)(u_j+1)}{u_j(u_j+2)}.
+\]
+Thus the expected number $X$ of internal labels never used as sources is $j$ times the $j$th power of this ratio. For $b/2\le j\le b$ this is $(e^{-2}+o(1))j$ uniformly. Changing one gate description changes $X$ by at most two. A minimum circuit must have $X\le2$ because only the two outputs can consume these labels. By bounded differences \cite{mc},
+\[
+ \Pr[X\le2]\le \exp\left(-\frac{2(\mathbb EX-2)^2}{4j}\right)\le e^{-j/200}
+\]
+eventually, using $\mathbb EX-2\ge j/10$.
+
+Write $A_j=u_j^2[u_j(u_j+2)]^j/j!$. After division by $j!$, the large-$j$ contribution is at most $2e^{-b/400}U_b$, since $A_j\le2\lfloor A_j\rfloor$. For $j<b/2$, the sum is at most $\exp((b/2)\ln b+O(b))$ by enlarging the base to $u_b(u_b+2)$ and using Stirling at $\lceil b/2\rceil$. Meanwhile $U_b\ge\lfloor A_b\rfloor=\exp(b\ln b+O(b))$. Combining gives the claimed saving.
+
+\textbf{Which resource pays for adaptation?} The original count includes descriptions with many unconsumed gates. Their exclusion leaves a multiplicative margin for more tests at the original threshold. This is a counting argument. It gives no algorithm that deletes a positive fraction of any actual minimum circuit.
+\newpage
+\section*{4. One seed for the entire family of tests}
+For fixed $v\ne0$ and fixed $z$, a uniform seed gives a uniform product $T_{a+z}v$. In increasing row order the first selected column gives one fresh pivot per row. Restricting to any $n$ rows preserves independent uniform bits. For a fixed prediction, the probability of reaching $k_{b,n}$ on an interval is therefore less than $1/U_b$. There are at most $2^{1+\lfloor s/2000\rfloor}$ masks, including zero, $d(d+1)/2$ intervals and $s+1$ budgets. The union bound from page 3 is at most
+\[
+ 2^{1+\lfloor s/2000\rfloor}d^2(s+1)e^{-s/1000}=o(1).
+\]
+This proves simultaneous existence. The same calculation works for a fixed menu of length-preserving bijections of the same cardinality, since each preserves uniform measure. It does not cover arbitrary many-to-one transformations. Intervals with $k_{b,n}=n+1$ impose no restriction.
+
+\textbf{Corner edits.} Even after the mask, allow arbitrary overwriting of the first $h$ and last $k$ seed bits with $h+k<d$. Only the first $h$ and last $k$ rows can change, since row $i$ reads positions $i$ through $i+d-1$. Consequently the full score remains at most
+\[
+ h+k+k_{b,d-h-k}-1.
+\]
+For a single prefix, if $v_{d-1}=1$, its $h$ seed bits can set all $h$ affected product bits independently by triangular elimination. This is the last selector coordinate under our indexing. These edits have no hidden union cost, but the score allowance explicitly charges all affected rows.
+
+\textbf{Construction under collapse.} Given a seed prefix, ask if some completion passes every test. The universal challenge specifies the budget, interval, padded joint circuit and mask program (or zero). All descriptions have polynomial length in $d$. Simulate only through the fixed clock, treating invalid programs as zero. Compute the threshold by exact factorials, integer floors and binomial sums, and evaluate both outputs and the product. These use polynomial bit time. For example the integers have $O(d+s\log(s+m))$ bits and naive indexed circuit and product evaluation takes $O(ds+d^2)$ operations and $O(d+s)$ words beyond arithmetic and simulation. A fixed universal machine can be simulated in polynomial time in $d^c$ with at most polynomial space.
+
+The prefix predicate is in $\Sigma_2^P$ and becomes polynomial under P = NP. With decision cost $D_c(d)$ and workspace $S_c(d)$, greedy construction costs $O(d(D_c(d)+d))$ time and $O(d+S_c(d))$ peak bits. Initial exceptions may output zero. The resulting generator depends on $c$. There is no assertion that it runs within $d^c$.
+\newpage
+\section*{5. Conditional separation and the clock obstruction}
+\textbf{Hypothesis W (open).} There exists a single fixed integer $c\ge2$ such that every deterministic polynomial-time seed generator, on infinitely many powers of two $d$, admits an allowed mask, budget, interval and legal circuit reaching at least $k_{b,n}$ matches on that interval. The challenge can depend on the seed. Only the mask program has the additional time restriction. Its input is $1^d$, with no direct access to the seed.
+
+\begin{theorem}[TR83]
+W implies $\mathrm P\ne\mathrm{NP}$. The explicit TR78 sufficient hypothesis implies W.
+\end{theorem}
+\begin{proof}
+Under the collapse, apply Theorem 2 to the clock supplied by W. The resulting polynomial-time generator eventually avoids every challenge for that clock, contradicting W. For the second claim take the zero mask, the whole interval and budget $s$.
+\end{proof}
+No strict weakening is claimed. TR79's exact optimum plus one is a different threshold. This result does not prove its equivalence to W.
+
+\textbf{Why the clock cannot follow the generator.} If $c$ could depend on the generator, the mask could simply print the seed, using a fixed description eventually within the length allowance. The masked seed would be zero. A half-selector and constant zero prediction win every row, and $k_{s,d}\le d$ eventually because $\log_2 U_s=o(d)$. This proves the reversed quantifier order unconditionally and explains why it supplies no contradiction. Likewise, giving the mask unrestricted access to the seed trivializes the challenge.
+
+\textbf{Barrier check.} With a PSPACE-complete oracle for the generator and ordinary mask programs and predictors, the prefix predicate can be decided in polynomial oracle time. Such a generator can also use an algebraic extension agreeing on Boolean points. These tests expose a limitation of lifting W. Bounded fan-in matters in page 3's count. Neither observation supplies a nonrelativizing or nonalgebrizing proof of W \cite{aw}.
+
+\textbf{Finite control.} With $m=3$ and budgets $0,1,2,3,4$, exact minimum scores are $4,5,6,7,7$. Minimizer counts are $80,96,190,2011,4$. The adjacent intersections have sizes $0,5,49,4$. Thus separate exact optimizers need not share a seed. Run \texttt{python3 check.py} for the exhaustive enumeration, selector ranks and corner tests. The additional walk check concerns a possible alternative union bound and is not used in the proof.
+\bibliographystyle{unsrt}\bibliography{references}
+\end{document}

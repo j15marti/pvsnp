@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Affine minimizers and simultaneous prediction · TR80–TR83 · December 21, 2026
+
+[Five-page proof (PDF)](latex/TR80_affine_minimizers/TR80.pdf) · [LaTeX](latex/TR80_affine_minimizers/TR80.tex) · [Exhaustive checks and ledger](latex/TR80_affine_minimizers/)
+
+**Conditional separation only. P versus NP remains open.** The paper bounds the dimension of affine families of minimizing seeds and shows that one seed can simultaneously avoid the TR78 thresholds across gate budgets, row intervals and short clocked masks. Under P = NP such seeds can be generated in polynomial time for each fixed mask clock. The converse challenge hypothesis W remains open.
+
 ## Separate repairs for local invariant failures
 
 [Three-page PDF](latex/local_repairs/Repair.pdf) · [LaTeX](latex/local_repairs/Repair.tex) · [Earlier single-bit theorem](latex/conditional_single_bit_sparse_output.tex)

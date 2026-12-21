@@ -1,0 +1,6 @@
+ID,Claim,Status,Provenance,Charge or limitation
+TR80,Dimension at most four times score excess,Proved,Small bias and coprime selectors,Family member is chosen after predictor
+TR81,Joint circuit count saving,Proved,TR76 and bounded differences,Relative to explicit U only
+TR82,Simultaneous thresholds,Proved,TR81 and TR63 pivot uniformity,Clock fixed before generator
+TR83,W implies separation,Conditional,PH prefix search,W open
+Check,Adjacent minimizers can be disjoint,Exhaustive,m=2 and m=3,No asymptotic claim
