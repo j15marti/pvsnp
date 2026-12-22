@@ -1,0 +1,25 @@
+Index,Operation,Reference,Source,Scope and costs
+1,Projection source and ordinary witness model,U3495,https://github.com/j15marti/pvsnp/blob/9db9f0280ac02b9279df7d46cff0a4dd05689f85/latex/HC51_overlap_votes/HC51.tex,Fixed verifier and auxiliary lift. No assumption on ACC circuits.
+2,Partial gate claims,U3541,https://github.com/j15marti/pvsnp/blob/9db9f0280ac02b9279df7d46cff0a4dd05689f85/latex/HC61/HC61.tex,Signed claims used as optional seed facts. No coefficient model assumed.
+3,Local formal implications,U3555,https://github.com/j15marti/pvsnp/blob/9db9f0280ac02b9279df7d46cff0a4dd05689f85/latex/HC62/HC62.tex,Single-clause approach. The direction-specific communication test is separate from treewidth.
+4,Frozen-source oracle test,U3553,https://github.com/j15marti/pvsnp/blob/9db9f0280ac02b9279df7d46cff0a4dd05689f85/latex/acceptance_support_2026-12-22/Support.tex,Adapted only to the specified decoder lifts.
+5,Binary trees,U3557,https://github.com/j15marti/pvsnp/blob/9db9f0280ac02b9279df7d46cff0a4dd05689f85/latex/change_rank_2026-12-22/Changes.tex,Lemma 2 representation. No evaluator rank premise used.
+6,Equality test,U3562,https://github.com/j15marti/pvsnp/blob/9db9f0280ac02b9279df7d46cff0a4dd05689f85/latex/change_rank_2026-12-22/Changes.tex,Retained in the separate earlier option.
+7,Earlier aligned ranks,U3563,https://github.com/j15marti/pvsnp/blob/9db9f0280ac02b9279df7d46cff0a4dd05689f85/latex/change_rank_2026-12-22/Changes.tex,Theorem 14 and Proposition 15. Compare the projection branch only.
+8,Bipartition,pnp M49,https://github.com/j15marti/pnp/blob/c80172469dbd35352be87bb2ba149fc6424a87bc/research/agents/algebraic-sat-contraction/2026-12-06_M49_BCL_BIPARTITION_CUT_LIFT.md,Design comparison for a cut. No transferred bound.
+9,Split and list,pnp T5,https://github.com/j15marti/pnp/blob/c80172469dbd35352be87bb2ba149fc6424a87bc/research/agents/redteam/2026-11-19_1016_T5_CYCLE_MITM1/report.md,Design comparison for the join. Count duplicate transcript multiplicities.
+10,Circuit cuts,ABC,https://github.com/berkeley-abc/abc/blob/974660cebca7d71f57cfdc45039bcd4f4e3be6c7/src/bool/lms/lmsCuts.c,Implementation comparison only.
+11,Proof checking,CaDiCaL,https://github.com/arminbiere/cadical/blob/601d873c26b9061c6f35a5a39d59a18ed175010e/src/lratchecker.cpp,Implementation comparison only. The proof gives its own checks.
+12,Projection PCP,Chen section 5.1,https://chen-lijie.github.io/documents/Che19-journal-version.pdf,Source of hierarchy and PCP parameters.
+13,Low-read coloring,Borodin et al. page 10,https://www.cs.toronto.edu/~bor/Papers/lower-bounds-read-k-times-branching.pdf,Adapt to fragments of binary vector trees and repeated seed inputs.
+14,Transcript rectangles,Rao and Yehudayoff ch. 1,https://yehudayoff.net.technion.ac.il/files/2016/03/book.pdf,Factor transcript multiplicities after local validation.
+15,Algebrization,Aaronson and Wigderson Def. 2.3,https://www.scottaaronson.com/papers/alg.pdf,Separate ordinary oracle from extension oracle. No completed separation.
+16,Consistency,Lemma 1,Demands.tex pp. 3-4,Independent seed copies and signed projection intersections.
+17,Color and contract,Lemmas 3 and 4,Demands.tex pp. 5-6,Cost includes all cut vector dimensions and arbitrary repeated leaves.
+18,Decoder,Proposition 5,Demands.tex pp. 7-9,Charge statements and formal proofs or decompositions.
+19,Transcript matching,Lemma 6,Demands.tex pp. 10-11,One outcome per seed. Sorting may use exponential space.
+20,Hard lengths,Theorem 7 and Proposition 8,Demands.tex pp. 12-14,Unconditional for the fixed source and charged formats.
+21,Matching control,Proposition 9,Demands.tex pp. 15-16,Separate family. No logical separation of printer hypotheses.
+22,Printer implication,Theorem 10,Demands.tex p. 17,Conditional. Existence of sufficient certificates on printing lengths is open.
+23,Oracle test,Proposition 11,Demands.tex p. 19,Unconditional for stated lifts only.
+24,Reproduction,python3 check.py,results.txt,Deterministic finite checks. No general proof by enumeration.

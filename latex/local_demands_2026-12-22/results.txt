@@ -1,0 +1,6 @@
+Ordered signed projection pairs checked: 1296
+Covered demand families checked for extension: 7744
+Span tests, dot products, zero tests returning true, same-color cuts: 480 7680 302 236
+Transcript counts, two-way colorings, silent passes with crossings, false passes: 1536 308 64 0
+Balanced data cuts and matching rank checks: 1426
+PASS. Finite checks only. No test of the printer hypothesis or P versus NP.

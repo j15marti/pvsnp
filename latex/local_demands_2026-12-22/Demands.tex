@@ -1,0 +1,403 @@
+% Standalone. Compile with Tectonic or twice with XeLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.97in,headheight=16pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{183449}
+\definecolor{teal}{HTML}{00665D}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Local demands for one proof table}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Local demands for one proof table}
+\fancyhead[R]{\small\sffamily\color{teal}PROJECTION QUERIES}
+\fancyfoot[L]{\small\sffamily 22 December 2026}
+\fancyfoot[R]{\small\sffamily Proof complexity \quad / \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\pc}{H_{\rm PC}}\newcommand{\rc}{H_{\rm rank}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\pg}[2]{\newpage{\small\sffamily\bfseries\color{teal}#1\par}\smallskip
+{\LARGE\sffamily\bfseries\color{ink}#2\par}\medskip}
+\begin{document}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\good}{\mathcal C}
+\newcommand{\HH}{H_{\mathrm{loc}}}
+{\small\sffamily\bfseries\color{teal}WITNESS COMPLEXITY \quad / \quad CONDITIONAL SEPARATION\par}
+\medskip
+{\raggedright\fontsize{25}{29}\selectfont\sffamily\bfseries\color{ink}Local demands for one proof table\par}
+\medskip
+{\large\itshape Independent variable trees, repeated inputs and shared circuits\par}
+\bigskip
+
+\textbf{Status.} The lower bounds in this paper are unconditional for a specified projection verifier and specified representations. The step from a uniform algorithm to a cheaply verifiable witness remains open. No separation of $\PP$ and $\NP$ is claimed.
+
+\hd{The question}
+Suppose a verifier asks three questions and needs just one true literal. Why compress a complete proof table, or even all three answers? We allow each occurrence to say when it wants to supply a true literal. Consistency is checked across \emph{different} seeds as well as within each test. The resulting proof table need never be written down.
+
+\hd{What changes}
+The earlier rank test U3563 aligned the address trees of all occurrences in a clause with one seed tree. We remove this alignment. Each occurrence may choose an unrelated tree, repeat variables and ignore as many true literals as it likes, subject to coverage. On infinitely many YES lengths, even these choices require exponential dimension if each tree has a linear number of leaves. Polynomial dimension requires at least $(1/6-o(1))n\log_2 n$ leaves in some tree.
+
+For ordinary circuits we give a second test working backwards from a failed clause. A public transcript can leave shared signals unresolved, and a pair of sorted lists counts exactly how often the remaining claims force acceptance. A third option combines partial choices with an explicit decoder and local proofs. An example separates the resulting certificate format from a requirement of low rank on every queried function.
+
+\hd{The conditional step}
+If every canonical exponential-time printer has infinitely many output lengths admitting one of the cheap certificates below, then $\PP\ne\NP$. The printer need not supply the certificate, and the certificate need not describe its particular output. We explain the quantifiers, the comparison with the earlier premise and the precise oracle tests on pages~\pageref{printerpage}--\pageref{oraclepage}.
+
+\pg{01 \quad THE SOURCE}{A projection verifier and a deadline}
+All logarithms are binary. Fix the unary hierarchy language used in the proof of Chen's Lemma~5.1 \cite{chen,zak}, as in U3495. Its machine is fixed independently of the candidate representation.
+\[
+ L\in\mathsf{NTIME}(2^n)\setminus\mathsf{NTIME}(2^n/n).
+\]
+The projection PCP of Ben-Sasson and Viola as used in \cite[Lemma 5.2]{chen} gives the following uniform family \cite{bsv}. From $1^n$ one writes in polynomial time a 3-CNF $V$ of polynomial size and a list of query maps
+\[
+ q_j:\bits^r\longrightarrow\bits^r,\qquad n\le r\le n+O(\log n).
+\]
+Each address coordinate is a constant, a seed bit or its negation. One may pad with ignored seed bits and fixed address coordinates. Truth tables are arbitrary functions $P:\bits^r\to\bits$. Their value is
+\[
+ \operatorname{val}(P)=
+ \Pr_{z\in\bits^r}\big[V(P(q_1(z)),\ldots,P(q_t(z)))=1\big].
+\]
+YES lengths admit a perfect table of value one. On NO lengths every table has value at most $n^{-10}$. We work at $n\ge2$ and treat smaller inputs separately. Refer to a literal by its occurrence $i$, its address map $q_i$ (reusing the slot map) and the bit $b_i$ it needs. Consecutive occurrences need not be distinct queries.
+
+\hd{The proof strategy}
+A sound certificate is an existential description implying value strictly above $n^{-10}$ for \emph{one} table. At a given length the verifier may guess any of several formats. All costs are on a fixed multitape model, including the guesses, encodings and tensor contractions. If the total nondeterministic time is $O(2^n/n)$ and there are only finitely many YES lengths with no accepted certificate, hardwire those exceptions. This decides $L$ within the excluded time. Thus a single union of fast tests gives infinitely many common hard YES lengths.
+
+The saving must pay for the $O(\log n)$ extra seed bits. A truth table that can be printed in $2^{O(n)}$ steps gives no such saving by itself. This distinction will be used twice.
+
+\pg{02 \quad FORWARD DIRECTION}{Choose only the literals that matter}
+Let $A_i$ be the set of distinct seed coordinates occurring in $q_i$. A demand is a function $D_i:\bits^{A_i}\to\bits$. Value one asks for bit $b_i$ at address $q_i(z)$. There is no assertion when the value is zero. A query with no active coordinates has a constant demand.
+
+\begin{lem}\label{glue}
+A perfect table exists exactly when demands exist satisfying both conditions below.
+\[
+\begin{aligned}
+ \text{Coverage}\quad&
+ \forall C,\ \forall z,\qquad \bigvee_{i\in C}D_i(z|_{A_i})=1.\\
+ \text{Consistency}\quad&
+ b_i\ne b_j,\ q_i(z)=q_j(z')\ \Longrightarrow\
+ D_i(z|_{A_i})D_j(z'|_{A_j})=0
+ \quad\text{for all } z,z'.
+\end{aligned}
+\]
+\end{lem}
+\begin{proof}
+Given $P$, use $D_i=[P(q_i)=b_i]$. Conversely at each address receiving at least one demand, assign the requested bit. Opposite requests would violate consistency. Give unrequested addresses arbitrary values. Coverage makes each clause true at every seed. The same construction works with any list of signed slots if only consistency is needed.
+\end{proof}
+
+\hd{Eliminating the second seed}
+In the second test start with two \emph{disjoint} copies of $A_i,A_j$. Equate the $r$ pairs of address coordinates. A graph traversal propagates binary equalities, complements and constants. A contradictory cycle or conflicting fixed value makes the test vacuous. Otherwise choose one free bit per unfixed connected component and express every variable as a constant or signed free bit. All choices give collisions, and every collision occurs. Each free component touches a coordinate equation, and an equation touches at most one free component. Thus there are at most $r$ free bits in total.
+
+Both tests now ask if a product of at most three functions vanishes on an $r$-bit cube, padding with ignored bits. Coverage uses the product of $1+D_i$ over $\FF$. Consistency uses two demands after substitution. The empty coverage product is one. Sharing the original seed between the two copies would be unsound. For example $q_1(z)=z$, $q_2(z)=1-z$ never agree at the same one-bit seed, yet their images coincide.
+\pg{03 \quad REPRESENTATIONS}{Repeated leaves and independent trees}
+A binary tree over $\FF$ has at each leaf a vector table on a named input bit or a constant vector. Each internal vertex maps its two child vectors bilinearly to a vector. A linear form reads the root. Write $B\ge1$ for the maximum vector dimension and $m\ge1$ for a bound on leaves per function, including constant leaves. Coefficients are explicit bits. The same bit may occur any number of times. There is no sharing of an internal vertex between two parents in this representation.
+
+A binary Boolean formula is included with dimension two. Represent a value by one of two basis vectors and define each gate on basis pairs by its truth table. A signed projection simply changes leaf tables or identifies their bit names. To complement a function, propagate an extra coordinate equal to one through every node by multiplication, then add it to the root output. The product of at most three possibly complemented functions therefore has at most $3m$ leaves and dimension at most $B+1$, joining their roots by scalar products in the sense of multiplication of scalars.
+
+\begin{lem}\label{trees}
+For a tree using each variable once, the least possible maximum dimension for $f$ equals the largest $\FF$-rank of its edge flattenings, with a minimum of one. A flattening has assignments below the edge as rows and all remaining assignments as columns.
+\end{lem}
+\begin{proof}
+A cut vector of dimension $B$ gives a factorization through $\FF^B$, since the remainder is linear in that vector. Conversely, for each subtree choose a basis of actual residual rows and store the coordinates of the current row. At a leaf this is an explicit two-entry table. At a parent expand the left residual in its basis with the right assignment fixed. In each resulting term expand the right residual while fixing the selected left representative. The coordinates are bilinear combinations of the parent coordinates of pairs of representatives. At the root use the actual value. Zero spaces can be padded by a dummy zero coordinate. This is the finite binary construction in U3557.
+\end{proof}
+
+The lemma is used only for read-once trees. After substitution the products may repeat variables even if their factors did not. Evaluating them as formal polynomials on independent copies of those leaves would give an incorrect identity test on the Boolean cube.
+
+\pg{04 \quad THE SPLIT}{Finding two sets of private variables}
+For an $r$-bit test with at most $3m$ leaves put
+\[
+ k=\lceil 3m/r\rceil,\quad
+ D=32k^2(k+1),\qquad
+ h=\left\lfloor\frac{r}{2(k+1)4^k}\right\rfloor .
+\]
+For the next two lemmas assume $r\ge32k(k+1)$.
+
+\begin{lem}\label{split}
+Cutting at most $D$ edges and coloring the resulting components red or blue permits a choice of $h$ variables occurring only in red and $h$ other variables occurring only in blue. Ignored variables can be assigned to either side. The data can be found in deterministic polynomial time.
+\end{lem}
+\begin{proof}
+At least $p\ge r/(k+1)$ variables occur at most $k$ times, since at most $3m/(k+1)\le kr/(k+1)$ occur more. Take $p$ to be their actual count. Set $b=\lfloor p/(16k)\rfloor\ge p/(32k)$. Give each original leaf weight one. Repeatedly remove a deepest remaining subtree of weight at least $b$, leaving a stub of weight zero. Stop when the remainder has weight less than $b$ or the root is removed. Each piece has weight at most $2b$ by binarity. The number of cuts is at most $3m/b\le D$.
+
+The support of a low-occurrence variable is the set of pieces it meets. Give each absent variable a distinct imaginary piece. Each support has size at most $k$ and meets the supports of at most $2bk\le p/8$ variables, counting itself. At least $p^2/2$ ordered pairs have disjoint supports.
+
+Color pieces independently with equal probabilities. For each such pair the chance of all red for the first and all blue for the second is at least $4^{-k}$. If $X,Y$ count the all-red and all-blue variables, some coloring has $XY\ge p^2/(2\cdot4^k)$. Both counts are at most $p$, so each is at least $h$. Fixing one color at a time to maximize conditional expectation works. Sum over ordered pairs, giving probability zero to conflicts and $2^{-j}$ to $j$ remaining forced colors. All arithmetic is polynomial. This adapts the coloring idea of \cite{brs}.
+\end{proof}
+
+\pg{05 \quad THE CHECK}{Testing a product on the Boolean cube}
+\begin{lem}\label{span}
+Given an explicit test tree as above of dimension at most $B+1$, vanishing on every Boolean input can be decided deterministically in time
+\[
+       2^{r-h}\,\poly\big(r+m+(B+2)^{D+1}\big).
+\]
+The algorithm permits an unrelated tree and split for every test.
+\end{lem}
+\begin{proof}
+Pick exactly $h$ private variables of each color by Lemma~\ref{split}. Enumerate the $2^{r-2h}$ settings of all remaining variables. Fix one setting. Index a vector by tuples $\lambda$ specifying one coordinate on each cut edge. Its length is at most $(B+1)^D$.
+
+For each red assignment $x$, form $u(x)_\lambda$ by evaluating the red components and multiplying their scalar values. For an incoming cut insert the basis vector with the indicated coordinate. On an outgoing cut take that coordinate of the computed vector. At the root apply the given form. Define $v(y)$ for blue assignments in the same way. A missing product equals one. Multilinearity at each cut gives the actual value
+\[
+                          F(x,y)=\sum_\lambda u(x)_\lambda v(y)_\lambda.
+\]
+This sum is over all cuts, including those between pieces of the same color. Repeated occurrences of a bit always receive the same Boolean value. Once the exterior variables are fixed no component reads a private bit of the other color.
+
+Stream $2^h$ vectors per side into two linear bases over $\FF$. Every value is zero precisely when every pair of basis vectors on opposite sides has dot product zero. A nonzero dot product between linear combinations requires a nonzero entry among the actual pairs. All contractions, elimination and basis comparisons require only polynomial work per assignment in the displayed parameters. A multitape machine can scan the whole basis for each update. It never needs random access to an exponentially long list of assignments. Multiplying by the number of exterior settings proves the bound.
+\end{proof}
+
+For $m=O(r)$ the saving in the exponent is linear in $r$. The constants can be small. The purpose of the split is to save enough time to beat the hierarchy deadline while allowing different variable orders.
+\pg{06 \quad SHARED DECODING}{Separating choice from computation}
+A more permissive format allows one unknown table $Q$ and a supplied, unrestricted ordinary Boolean circuit $E(a,y)$ of fan-in at most two. The decoded table is $P(a)=E(a,Q(a))$. Charge the circuit with all wires. The following data accompany it.
+
+\hd{Demands and seed facts}
+Use a slot for each query occurrence, allowing extra signed projection slots if useful. Supply masks $v_{i,b}(z|_{A_i})$ for both possible values of $Q(q_i(z))$. A missing mask means zero. Enforce pairwise consistency as in Lemma~\ref{glue}, including opposite signs of the same slot. Supply any further Boolean labels on the seed. All masks and labels are explicit trees as on page 4. Write $v(z)$ for their combined list.
+
+Supply a 3-CNF $H(z,v)$ of facts. Check $H(z,v(z))$ for all seeds using one product test per clause as in Lemma~\ref{span}. Raw seed literals have one leaf. An empty conjunction is allowed.
+
+\hd{A set of seeds large enough to suffice}
+Choose $J\subseteq[r]$ with $2^{|J|}<n^{10}$. For each $j\in J$ designate a label $g_j$ whose tree reads only $z_{\bar J}$. Put $G(z,v)=\bigwedge_{j\in J}[z_j=g_j]$. The graph of the actual labels has exactly $2^{r-|J|}$ seeds. Use $J=\varnothing$ for exact acceptance.
+
+\hd{One implication per original clause}
+On independent formal variables $z,v,y$, certify the following for each verifier clause $C$:
+\[
+ G(z,v)\ \land\ H(z,v)\ \land\
+ \bigwedge_{i,b}\big(v_{i,b}\Rightarrow y_i=b\big)
+ \quad\Longrightarrow\quad C\big((E(q_i(z),y_i))_{i\in C}\big).
+\]
+Use the original signs in $C$. An absent mask is the constant zero here too. Formal $y_i$ need not agree even at equal addresses. Thus this last test is allowed to be stronger than semantic validity. No evaluation of a tree on the formal labels is assumed.
+
+\pg{07 \quad LOCAL PROOFS}{Checking a shared decoder}
+\begin{prop}\label{hybrid}
+The data on the preceding page imply the existence of one table of value at least $2^{-|J|}>n^{-10}$ if the displayed implications are valid.
+\end{prop}
+\begin{proof}
+Glue the actual demands to get $Q$ by Lemma~\ref{glue}. Use $v=v(z)$ and $y_i=Q(q_i(z))$ in every implication. The antecedents hold on the whole graph of the labels. Every original clause is then satisfied by the same decoded table $E(a,Q(a))$ throughout that graph. No completeness of the masks outside the graph is required.
+\end{proof}
+
+\hd{Two permitted checks}
+For each implication build its negation as a constraint system using the antecedent clauses, ordinary gate equations for the decoder copies and the requirements that all literals of $C$ fail. Instantiate projections by signed wires or constants. Omit unused variables and gates. Choose either of the following.
+
+\textbf{Explicit proof.} Supply an extended-resolution refutation of the ordinary truth-table CNF. Allow fresh acyclic gate definitions with their full truth-table clauses, weakening and binary resolution, ending in the empty clause. Check names, freshness, earlier parents, pivots and every resulting clause. The extensions preserve satisfiability. All records have polynomial checking cost in their explicit length.
+
+\textbf{Small incidence width.} Supply a tree decomposition of the bipartite graph with one vertex per variable and one per relation, with every incident pair adjacent. Check edge coverage and connected nonempty occurrence sets. Let $w$ be the maximum bag size over all such checks, zero if absent. Replace each relation vertex in every bag by its variables. Each relation has at most three variables, so bags now have size at most $3w$. Variable subtrees remain connected because incidence edges had a common bag. Assign each constraint to a bag containing its scope. Starting at the leaves, keep bag assignments satisfying the local constraints and having a compatible surviving assignment in each child. Induction on the decomposition shows the root is empty exactly for unsatisfiability. Comparing tables by full scans costs $2^{O(w)}$ times a polynomial in the expanded input size.
+
+\pg{08 \quad BUDGET}{One test for all local certificates}
+The pure format of Lemma~\ref{glue} can be checked directly without any formal implications. It also embeds in the decoder format by setting $E(a,y)=y$ and using coverage as $H$. The failed literals force their respective demands false, giving a constant number of resolutions per clause. The additional labels also permit partial gate claims as in U3541. For a gate $t=f(l,r')$ and trial child values $a,b$, include the clause
+\[
+ \neg v_{t,1-f(a,b)}\ \lor\ v_{l,1-a}\ \lor\ v_{r',1-b}
+\]
+on claim labels for that evaluation. Require input claims to imply their actual input bits or to activate the corresponding table demands. Topological induction forbids each wrong claim by the row for the true children. Include original coverage on the output claims. The implications admit polynomial refutations by deriving correctness of each claim in order, using the constant-size truth table on each gate and its two children. This option does not require computing unclaimed internal values as labels.
+
+\hd{Charging convention}
+Let $W\ge1$ count all explicitly supplied bits including trees, coefficients, variable indices, slots, facts, decoder gates, proofs, decompositions and delimiters. Use binary length-prefixed lists and dense tensors, with no implicit generators. Expanded tests have length polynomial in $n+W$. Let $m,B$ be the actual maxima for individual trees, each at least one. Include raw literals. Put $\ell(u)=\lceil\log_2(u+2)\rceil$. For a sufficiently large fixed integer $K$ use the budget
+\[
+ \boxed{\quad r\ge32k(k+1),\qquad
+ K\big[\ell(n+W)+(D+1)\ell(B)+w\big]\ \le\ h.\quad} \tag{1}
+\]
+Here $k,D,h$ are defined on page 5. No parameters are chosen using the unknown set of hard lengths.
+
+By the preceding checks, total time is at most
+\[
+ 2^{r-h+c[\ell(n+W)+(D+1)\ell(B)+w]}
+\]
+for a fixed $c$. This includes all pairs of masks, all products, verification of syntactic restrictions and ordinary proof checking. Take $K$ large enough that the saving exceeds $r-n+2\log n$ eventually. Guess sizes first, reject impossible headers, bound all guessed records by $2^{O(r)}$ and impose the hierarchy clock on every branch, including malformed ones.
+\pg{09 \quad BACKWARD DIRECTION}{Certify only the gates needed for acceptance}
+Let $A$ be one ordinary circuit on $r$ address bits of encoded length $S$. For each verifier clause take the projected copies of $A$ and a constant number of gates computing its failure bit. Retain internal sharing. Use an actual output gate even for a constant or wire. Negations can be wire signs. Drop gates with no path to this output.
+
+Color computed gates red or blue. A seed bit is private to a color if it enters only that color. Assign unused bits arbitrarily to one side each. Write $a,b$ for the private bit counts. A seed bit entering both colors is exterior. A crossing gate has a consumer of the other color. Its output before any wire signs has one identity regardless of the number of consumers.
+
+\hd{A transcript for partial claims}
+Guess a fixed sequence of red and blue speakers, with $s_R,s_B$ bits sent by each. For every bit supply a deterministic Boolean circuit reading only the speaker's private bits, exterior bits and earlier messages. Public decoding circuits read only exterior bits and the completed transcript. For each crossing gate decode a claim in $\{0,1,*\}$ where $*$ leaves both values possible. Use a total encoding, with a spare code meaning $*$. Let $U$ be the explicit length of this clause's coloring, schedule, circuits and wiring. Charge every transmitted bit and every decoder.
+
+Each side starts with its known input values and the decoded possible sets for incoming gates. Process its own gates in topological order. At a gate take the image of the product of the parent sets under the gate truth table, respecting wire signs. At an outgoing gate require this computed set to be contained in the decoded set. The side owning the output must also obtain the singleton $\{0\}$ there. Call the seed certified for this clause when both sides pass.
+
+\hd{Why this is sound}
+For a certified seed the actual value of every gate belongs to its computed set, and at each crossing also to its decoded set. Induct in the original global gate order. For an incoming wire the earlier producer has already justified its inclusion. Thus even claims about later messages cannot create circular justifications. The actual failure bit is zero. Incorrect or incomplete transcripts on other seeds need no repair.
+
+\pg{10 \quad TWO LISTS}{Count certified seeds exactly}
+\begin{lem}\label{gate}
+For a fixed clause with the supplied data one can count the certified seeds in deterministic multitape time
+\[
+         2^{r-\min(a-s_R,b-s_B)}(n+S+U+2)^{O(1)}.
+\]
+\end{lem}
+\begin{proof}
+For each of the $2^{r-a-b}$ exterior settings, enumerate on red all $2^{a+s_B}$ private assignments and guesses for the \emph{incoming} messages. Compute red messages in schedule order. Decode the claims and perform red's local check. For each pass append the entire transcript to a list, retaining repetitions. On blue do the same with $2^{b+s_R}$ possibilities.
+
+Sort both lists. For each transcript multiply its two multiplicities and sum these products. For the fixed exterior bits every matched pair defines one private assignment on each side. By induction on the schedule every message equals the actual deterministic message for that joint assignment. Conversely a certified seed produces one matching pair through its unique transcript. This is the rectangle property of deterministic transcripts \cite{rao}, restricted by the two local checks.
+
+A fixed number of tapes suffices for merge sorting by doubling run lengths. The number of passes, record sizes, individual simulations and arithmetic on counts have polynomial cost in $n+S+U+2$. Lists may use exponential space. Multiplying the sum of the two list lengths by the exterior count gives the claimed time bound.
+\end{proof}
+
+\hd{The circuit certificate}
+Guess one common $A$ and data for each clause $C$. Let $p_C$ be its certified fraction. Require
+\[
+ \min(a-s_R,b-s_B)\ge K\ell(n+S+U)\quad\text{for each }C,
+ \qquad \sum_C(1-p_C)<1-n^{-10}.                       \tag{2}
+\]
+Every parameter except $S,n,K$ can vary by clause. The union bound gives $\operatorname{val}(A)>n^{-10}$. Increase $K$ to pay for all clauses and meet the same deadline as (1). Check size headers before reading records and enforce the global clock. Handle constant verifiers directly.
+
+An exact option sends one bit per crossing gate in topological order. Each speaker simulates its own gates using earlier incoming bits. All gate sets are singletons and the data have length polynomial in $n+S$. Thus on a perfect circuit every clause has $p_C=1$ with these messages, although its cost can violate (2).
+
+\pg{11 \quad LOWER BOUNDS}{One subsequence for both directions}
+Let $\good(n)$ mean that a local certificate satisfying (1), a circuit certificate satisfying (2), or the earlier alignment test retained on page~\pageref{oldpage} passes. In the local format the weight of the proof includes every supplied hint. Use the same fixed $K$ throughout.
+
+\begin{thm}\label{hard}
+Infinitely many YES lengths have $\neg\good(n)$. On all sufficiently large such lengths the following conclusions hold simultaneously.
+
+\textbf{Local choices.} For every pure consistent covering family realized by binary trees with at most $m$ leaves each and dimension $B$, if $m\le Cr$ for a fixed $C$, then $\log(B+2)=\Omega_C(n)$. If $B\le n^c$ for fixed $c$, then
+\[
+                      m\ \ge\ (1/6-o(1))\,n\log n.
+\]
+The same bounds apply to any perfect table computed directly by one binary tree, including trees with repeated leaves.
+
+\textbf{Shared gates.} Write $M>0$ for the number of clauses. Every address circuit $A$ has a clause for which every coloring and protocol with the saving in (2) satisfies
+\[
+                        1-p_C\ \ge\ (1-n^{-10})/M.
+\]
+In particular, for every perfect $A$ this clause has $\min(a-s_R,b-s_B)\le c_0\ell(n+S)$ with a fixed $c_0$ for every exact one-bit-per-crossing coloring.
+\end{thm}
+\begin{proof}
+The union test is sound on NO lengths by Lemma~\ref{glue}, Proposition~\ref{hybrid} and Lemma~\ref{gate}. All three branches fit the deadline. The hierarchy argument on page 2 gives the common subsequence, and if each clause admitted a protocol beating the displayed loss with the required saving then (2) would pass. The exact option has $\ell(n+S+U)=O(\ell(n+S))$.
+
+For pure choices take standard dense encodings so that $W\le\poly(n+m+B)$ and $w=0$. When $m\le Cr$, $D$ is bounded and $h=\Omega_C(n)$. Failure of (1) gives the dimension bound. For polynomial $B$, suppose $m\le(1/6-\epsilon)n\log n$ with fixed $0<\epsilon<1/6$. Then $k\le(1/2-3\epsilon)\log n+1$, $h=\Omega(n^{6\epsilon}/\log n)$ and the left side of (1) is $O(\log^4 n)$. Both requirements hold eventually, a contradiction. For a single perfect table substitute each projection into its tree and complement as needed. The leaf count stays unchanged and dimension rises by at most one.
+\end{proof}
+
+\pg{12 \quad SEMANTIC CONSEQUENCES}{A single query that is hard on every tree}
+For $f$ on named bits let $\rho(f)$ be the minimum, over all read-once binary trees on these bits, of the largest binary flattening rank, with value at least one. The minimization is independent for every function.
+
+\begin{prop}\label{rank}
+There is $\delta>0$ such that on the hard lengths of Theorem~\ref{hard}, eventually every perfect $P$ satisfies
+\[
+    \max_i\rho\big(P(q_i(z))\big)\ \ge\ 2^{\delta n},
+       \qquad \rho(P)\ \ge\ 2^{\delta n}.
+\]
+The first maximum uses just the occurrences in the verifier. It suffices to use active seed coordinates.
+\end{prop}
+\begin{proof}
+Take the best tree separately for each projected answer. Delete ignored variables by fixing them, contracting constant subtrees and absorbing unary linear maps. A constant requires only one leaf. By Lemma~\ref{trees} and complementation, these give demands on at most $r$ leaves with dimension at most $1+\max_i\rho(P(q_i))$. Apply Theorem~\ref{hard} with $C=1$. Applying the single-table assertion to a best tree of $P$ proves the second inequality. Decrease $\delta$ to absorb constant factors.
+\end{proof}
+
+\hd{What is gained over alignment}
+U3563 allowed a different seed tree for each clause. Its address trees were made by replacing each seed leaf by all the address positions that read it, adjoining constants and ignored leaves. A bound on those ranks gives small demand trees by evaluating each replacement subtree twice, once per bit value. This remains a valid sufficient construction. Here even unrelated choices for the three occurrences, with no common ordering inside the clause, cannot avoid the hard lengths. No condition is imposed on answers outside each query image.
+
+The conclusion also rules out short Boolean formulas in the stated leaf range. It places no such leaf bound on a shared circuit. Unfolding a directed acyclic graph can duplicate an internal computation exponentially often. The gate test on pages 10 and 11 retains that sharing but requires a favorable cut, which need not exist. The two arguments cannot be interchanged.
+\pg{13 \quad COMPARISON}{Retaining the earlier quantitative threshold}\label{oldpage}
+The time saving from Lemma~\ref{span} can have a worse constant than the aligned test. We retain the earlier test separately so no previous admissible exponent has to be decreased. Fix one of the thresholds $B_0=2^{\lfloor\delta_0 n\rfloor}$ of U3563, chosen so that its polynomial test takes $O(2^n/n)$ time. Here are the details justifying that option.
+
+For each occurrence guess a full-address tree of the aligned form on page 13 with tensors of dimension at most $B_0$. Check shapes, leaf correspondence and dimensions. Compare each candidate function with the first on the entire address cube. Fix unused dummy leaves to zero before comparison and use only that restriction throughout. The functions therefore share one well-defined table. We recall the comparison argument of U3562.
+
+For two read-once computations $A,B'$ on the same named variables, build at each node of $A$ a basis of its attainable vectors with realizing assignments. At a leaf try both assignments. At a parent the pairs of child representatives span by bilinearity. For each candidate assignment $x$ at a node, express its vector in that basis with coefficients $d_j$ and representatives $x_j$. Check
+\[
+                 B'(x,u)=\sum_j d_jB'(x_j,u)
+\]
+for all exterior assignments $u$. The restrictions on the right and left have the same tree of $B'$. Compute their sum by direct sums of vectors with blockwise bilinear maps. Its attainable root span, computed as above, tests zero. Check the root representatives against $A$. These tests are necessary by linearity. They suffice by induction, expanding the left child first and the right child second inside $B'$. At each node the coefficient of each representative is the coordinate of the true vector by bilinearity. The argument includes empty bases and is polynomial in the explicit tree sizes.
+
+After substitution, collapse every group of coordinates reading the same bit into its two-entry table. Absorb fixed coordinates and insert ignored leaves as needed. In each clause multiply the failure bits on the common seed tree by tensor products, of dimension at most $(B_0+1)^3$. Test zero by the same attainable-span procedure. This proves soundness and polynomial cost in $n+B_0$. Lemma~\ref{trees} gives completeness for the specified aligned ranks. This justifies the third branch used in Theorem~\ref{hard}.
+
+\pg{14 \quad A SEPARATING EXAMPLE}{An easy circuit with high rank in every order}
+Let $b\ge3$ and let $y$ encode a selector in $\{0,\ldots,b-1\}$ using $\lceil\log b\rceil$ bits. Define, with the empty product equal to one,
+\[
+ F(y,x)=\prod_{\substack{0\le i<j<b\\ i+j\equiv y\pmod b}}(1+x_ix_j)
+ \qquad (x\in\bits^b),
+\]
+setting $F=1$ for invalid selectors. For fixed $y$ the pairs form a matching, since $j$ is determined by $i$. Testing the selector against each pair's index and combining the enabled terms gives a uniform polynomial-size Boolean circuit.
+
+\begin{prop}\label{control}
+Every read-once binary tree for $F$ has an edge of binary rank at least $2^{2b/9}$. There is a uniform polynomial-size projection verifier with a unique perfect table forcing this rank on a pure demand, while admitting a polynomial-size decoder certificate with no demands.
+\end{prop}
+\begin{proof}
+Give just the data leaves weight one. Descend to a deepest node with weight greater than $2b/3$. A larger child has between $b/3$ and $2b/3$ data leaves. The corresponding cut splits at least $2b^2/9$ pairs. Some selector has $t\ge 2b/9$ crossing pairs. Fix its bits and zero all data except endpoints of those pairs. Since the selected edges form a matching, the restricted matrix up to permutations is
+\[
+              \begin{pmatrix}1&1\\1&0\end{pmatrix}^{\otimes t}.
+\]
+It has rank $2^t$ over $\FF$. Restricting rows and columns cannot increase rank.
+
+For the verifier use addresses $(g,y,x)$ where $g$ is a binary gate tag. Pad the seed by the tag length, ignoring its extra bits. At each payload $(y,x)$ query gate tags with that same payload. For each input gate, two unit clauses force its answer to equal the input bit by using projections with that payload bit fixed respectively to zero and one. Each query covers all payloads with the indicated bit. Force constant gates and unused tags by units. For each binary gate forbid the wrong output for each of the four possible child pairs by a clause of length three. This forces exactly the whole evaluation at each payload.
+
+\newpage
+{\small\sffamily\bfseries\color{teal}15 \quad THE EXAMPLE CONTINUED\par}
+\smallskip
+{\LARGE\sffamily\bfseries\color{ink}Forcing a demand, then avoiding it\par}\medskip
+Add a separate copy tag $A'$ for the output $A$ and clauses
+\[
+                       (A\lor\neg A'),\qquad(\neg A\lor A').
+\]
+They force equality. By Lemma~\ref{glue} every consistent covering family must be compatible with the unique table. In the first clause, exactly one literal is true. Thus the positive demand on $A$ equals $F$ at every payload. The same restriction to the output tag proves the lower bound for the full table on any address tree, applying the balanced cut to the data leaves alone.
+
+For a decoder ignore the latent bit, evaluate the entire circuit on the payload and multiplex by tag, using the same signal for the output and copy tags. Take $H$ empty, all demands absent and $J$ empty. For each clause the decoder copies have constant tags. Unit propagation reduces each selected multiplexer to its tagged signal, using the two implication clauses for equality if the signal is variable. For input units the selected payload bit is fixed. For gate and copy clauses derive equality between corresponding payload-gate signals in the copies in topological order. The inputs are identical signed wires. Each induction step is a constant-variable consequence of the two truth tables and the child equalities, so it has a constant-size resolution derivation by branching on those variables and resolving back. The final failed clause contradicts the common gate row or equality. This gives polynomial total proof length and satisfies (1) for large $b$ with the scale parameter $n=b$.
+\end{proof}
+
+\hd{Meaning of the comparison}
+This family separates formats on explicit projection instances. It also shows why a proof of a universal rank upper bound from efficient computation alone would fail. The decoder can explain every gate constraint locally while its computed function has high rank. The example does not give a lower bound for all repeated-leaf trees. Nor does it show a strict logical separation between two hypotheses about the particular unary language $L$. In the latter problem the verifier family is fixed before any printer or witness is chosen.
+
+\pg{16 \quad CONDITIONAL RESULT}{What a uniform printer must supply}\label{printerpage}
+Call a deterministic machine a canonical printer if on $1^n$ it runs in $2^{O(n)}$ time, outputs either the lexicographically first perfect table in address order or a skip symbol, and prints a table infinitely often. It must skip on NO lengths.
+
+\hd{Hypothesis $\HH$ \ \ (open)}
+For every canonical printer, infinitely many of its printing lengths satisfy $\good(n)$. The good certificate may describe a different proof, possibly reaching only the graph of seeds on page 7. This is a condition on the intersection of two sets of lengths.
+
+\begin{thm}\label{printer}
+If $\HH$ holds, then $\PP\ne\NP$. Consequently some polynomially balanced NP search relation has no deterministic polynomial-time solver.
+\end{thm}
+\begin{proof}
+Assume $\PP=\NP$. Pad each length query by a string of $2^n$ ones. Testing $\good(n)$ is then in polynomial time under this assumption because its nondeterministic checker meets the hierarchy deadline. Equivalently use the bounded certificate tests directly with their explicit exponential caps. Choose the finite initial range separately.
+
+Testing existence of a perfect table with a specified prefix is also in padded NP. Guess its $2^r$ bits, check the prefix and enumerate all seeds, scanning the table whenever needed. Even full repeated scans take $2^{O(n)}$ time, polynomial in the padded length. Thus this predicate too is deterministically decidable in $2^{O(n)}$ time under the assumption.
+
+Skip if there is no perfect table or if $\good(n)$ holds. Otherwise find the first perfect table by trying a zero extension at each successive bit and using one exactly when zero is impossible. The $2^r$ sequential decisions still take total time $2^{O(n)}$. By Theorem~\ref{hard} this prints infinitely often. No printing length satisfies $\good(n)$, contradicting $\HH$. For search, a polynomial solver for satisfying assignments, with its output checked, would decide SAT.
+\end{proof}
+
+The old printer premise implies $\HH$ at its original fixed admissible threshold by the retained option. We have no proof of the converse or of strict logical weakening on this fixed source. Like the old premise, $\HH$ can hold vacuously if canonical printers do not exist.
+
+\pg{17 \quad THE GAP}{The missing upper bound in both directions}
+\hd{Forward from a computation}
+The prefix algorithm on page~\pageref{printerpage} can make exponentially many adaptive calls. Each call is polynomial on an already exponentially padded input. Even a circuit for the entire procedure can cost $2^{cn}$ gates with uncontrolled $c$. Extracting a particular answer or a choice of a true literal need not inherit a linear number of leaves, a small cut dimension or a cheap decoder verification. Replacing a table by one label per address leaves the cost of obtaining those labels to be proved.
+
+\hd{Backward from rejection}
+A falsified clause needs at most three answers. One may work back through only the gates needed to force their signs. Consistency removes the cost of a second seed. The split reduces work only when enough variables remain private after the common signals have been paid for. A single computed bit can be used many times at no additional interface cost, but a large number of different crossing bits can exhaust the saving. Neither the three answers nor the number of output wires bounds this interface. A transcript may leave irrelevant signals undecided and even fail on some seeds, provided the total loss stays below (2). Theorem~\ref{hard} gives a precise necessary condition on every coloring of some clause when a perfect circuit exists.
+
+\hd{A sufficient construction to seek}
+For instance, on infinitely many printing lengths of each printer it would suffice to exhibit some compatible collection of masks and auxiliary labels with $m=O(n)$, $\log(B+2)=o(n)$, $\log(W+2)=o(n)$ and $w=o(n)$, including proofs of all formal implications. Indeed $k,D$ would be bounded and $h$ linear, so (1) would hold. No individual address computation for a full table is required. This construction remains unknown.
+
+\hd{Why the earlier invariant is separate}
+The binary-rank compiler for a rejecting time-space diagram in U3557 remains useful for a different source. It requires ranks of allowed local records along that computation. The projection queries here provide no map taking such records to consistent proof-address demands within (1). Conversely the present hard witness theorem gives no rank lower bound for that fixed computation. Simply switching sources at the unproved step would leave the main implication unsupported.
+\pg{18 \quad ORACLE TEST}{Where the bounded-arity argument fails}\label{oraclepage}
+Following U3495 and U3553, freeze $L$ and the ordinary projection verifier. In a specified lift of the decoder option, allow Boolean oracle gates as single relation vertices, charging every port. Interpret the small-incidence test \emph{semantically} as unsatisfiability and a valid decomposition. In the extension version allow the oracle's multilinear extension at Boolean points. Keep the ordinary budget. Allow printers the corresponding oracle access, still requiring the same ordinary perfect tables.
+
+\begin{prop}\label{oracle}
+There is a tagged oracle $O$ such that the lifted printer premise is true in both versions while
+\[
+          \PP^O=\NP^O=\NP^{\widetilde O}=\mathsf{EXPSPACE}.
+\]
+\end{prop}
+\begin{proof}
+One tag is complete for exponential space under polynomial reductions. Another returns the bit at address $a$ of the lexicographically first perfect table for $1^n$, returning zero if none exists. Enumerating tables and checking seeds uses exponential space. A gate queried on $(1^n,a)$ therefore supplies a decoder ignoring the latent bit.
+
+On YES lengths take empty facts, no demands and all seeds. A clause failure uses at most three oracle relations with signed input wires and constant ports. Keep the relation vertices and their output variables together, adjoining one seed variable at a time. The output constraints have constant size. This gives constant incidence bag size, polynomial description and true semantic unsatisfiability. Hence every printing length qualifies eventually.
+
+At Boolean points the extension agrees with $O$. At a general finite-field query of polynomial written length, evaluate the multilinear polynomial by summing over the Boolean cube with field arithmetic, using exponential space. Exhaustively simulating polynomial nondeterminism stays in that space. The complete tag gives the reverse inclusions.
+\end{proof}
+
+Thus these two lifted implications fail. The bag expansion on page 8 used arity at most three. A single oracle relation can involve every seed bit, so the same expansion has no constant bound. This locates a dependence on ordinary gates. It is a test of the stated lifts, not a proof of the missing premise or a barrier classification of a completed separation in the sense of \cite{aw}.
+
+\pg{19 \quad SOURCES}{Proof dependencies and scope of checks}
+\hd{Project lineage}
+U3495 (HC51) fixes the hierarchy source. U3541 (HC61) supplies the partial gate claims. U3555 (HC62) motivates isolating single clauses and charging an ordinary proof of the last implication. U3553 supplies the earlier frozen-source incidence test. U3557, U3562 and U3563 supply respectively the binary tree representation, the equality test and the earlier alignment criterion. The companion ledger gives exact source locations. All mathematical steps used here are stated in the paper or attributed to published work.
+
+The split-and-list and bipartition notes in the companion research archive suggested charging the exterior variables separately from the messages. ABC cut enumeration and CaDiCaL's proof checker provide implementation comparisons. No implementation is taken as a theorem about the representations used here.
+
+\hd{Validation limits}
+The companion script checks small projection collisions and consistent choices, cut contractions with repeated variables, gate interfaces and matching ranks. All 1,536 transcript counts matched enumeration. Sixty-four individual seed evaluations were certified with crossings present and no messages. These are finite tests of selected identities. They do not certify asymptotic constants, formalize the proof, decide the hierarchy language or establish the printer premise. There is no claim of priority for the techniques.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{chen} L. Chen. \href{https://chen-lijie.github.io/documents/Che19-journal-version.pdf}{Non-deterministic quasi-polynomial time is average-case hard for ACC circuits}. Journal version, Section 5.1, Lemmas 5.1 and 5.2.
+\bibitem{zak} S. \v{Z}\'ak. \href{https://doi.org/10.1016/0304-3975(83)90015-4}{A Turing machine time hierarchy}. Theoretical Computer Science 26 (1983), 327--333.
+\bibitem{bsv} E. Ben-Sasson and E. Viola. \href{https://eccc.weizmann.ac.il/report/2014/017/}{Short PCPs with projection queries}. ICALP 2014, 163--173.
+\bibitem{brs} A. Borodin, A. A. Razborov and R. Smolensky. \href{https://www.cs.toronto.edu/~bor/Papers/lower-bounds-read-k-times-branching.pdf}{On lower bounds for read-$k$-times branching programs}. Computational Complexity 3 (1993), 1--18. See the coloring argument on p.~10.
+\bibitem{rao} A. Rao and A. Yehudayoff. \href{https://yehudayoff.net.technion.ac.il/files/2016/03/book.pdf}{Communication Complexity}. Early draft, Chapter 1, pp.~18--20.
+\bibitem{aw} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A new barrier in complexity theory}. ACM Transactions on Computation Theory 1 (2009), Definition 2.3.
+\end{thebibliography}
+\endgroup
+\end{document}

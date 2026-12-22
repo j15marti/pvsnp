@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Local demands for one proof table · December 22, 2026
+
+[20-page paper](latex/local_demands_2026-12-22/Demands.pdf) · [LaTeX](latex/local_demands_2026-12-22/Demands.tex) · [Finite checks](latex/local_demands_2026-12-22/check.py) · [Results](latex/local_demands_2026-12-22/results.txt) · [Source ledger](latex/local_demands_2026-12-22/ledger.csv) · [Earlier aligned test](latex/change_rank_2026-12-22/Changes.pdf)
+
+**Conditional separation. P versus NP remains open.** This advances the projection-verifier argument in Theorem 14 and Proposition 15 of the earlier rank paper. Each literal may now choose an independent variable tree, repeat inputs and request an answer only when needed. Opposite requests are checked for collisions even across different seeds. A shared decoder can instead justify acceptance by local proofs. The old aligned test remains available at its original threshold.
+
+**Unconditional results for the fixed verifier.** On infinitely many YES lengths, Theorem 7 forces exponential dimension for consistent covering demands with linearly many leaves per tree. Polynomial dimension requires at least (1/6 − o(1)) n log₂ n leaves in some tree. Proposition 8 forces a single projected answer of exponential binary cut rank on every read-once tree for each perfect table. Proposition 9 shows why this alone gives no general circuit lower bound.
+
+**Working backward from a failed clause.** Lemma 6 counts certified seeds using two sorted lists of messages. The circuit can leave irrelevant signals undecided. Each direction pays separately for its transmitted bits, and all encoding and checking costs are charged. Theorem 10 still needs the open printer hypothesis on page 17. Proposition 11 shows why two specified oracle versions of the argument fail. Neither barrier has been overcome for a full separation.
+
 ## The rank of permission changes in a rejecting computation · December 22, 2026
 
 [22-page paper](latex/change_rank_2026-12-22/Changes.pdf) · [LaTeX](latex/change_rank_2026-12-22/Changes.tex) · [Checks](latex/change_rank_2026-12-22/check.py) · [Results](latex/change_rank_2026-12-22/results.txt) · [Source ledger](latex/change_rank_2026-12-22/ledger.csv) · [Earlier local support proof](latex/acceptance_support_2026-12-22/Support.pdf)
