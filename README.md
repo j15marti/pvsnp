@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC58 · Eliminating shared proof coefficients · December 22, 2026
+
+[Seven-page paper](latex/HC58/HC58.pdf) · [LaTeX](latex/HC58/HC58.tex) · [Checks and ledger](latex/HC58/)
+
+**Conditional only. P versus NP remains open.** HC57 imposed a coefficient mass bound and a margin of 2/K. HC58 permits arbitrary real weights on a finite address list and any strict gain over soundness. A rational linear solve eliminates those weights. Clause witnesses still need short descriptions. Counting uses at most six grouped features, up to eighteen primitive factors. With k address features, at most k+1 rows expose infeasibility for each fixed inconsistent system. HC57’s M implies S, and S implies P ≠ NP. S remains open. Strict logical weakness is unknown.
+
 ## Short local derivations for a fixed rejecting computation · December 22, 2026
 
 [Eight-page paper](latex/ranked_clauses_2026-12-22/Ranked.pdf) · [LaTeX](latex/ranked_clauses_2026-12-22/Ranked.tex) · [Checks and ledger](latex/ranked_clauses_2026-12-22/) · [Earlier fixed-source theorem](latex/conditional_proof_carrying_fixed_source.tex)

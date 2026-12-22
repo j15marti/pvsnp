@@ -1,0 +1,163 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Eliminating shared proof coefficients}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC58 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Conditional theorem \quad / \quad Hypothesis S is open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\raggedbottom
+\begin{document}
+\titleline{Eliminating shared proof coefficients}
+\boxtext{\textbf{Conditional result.} HC57's M implies S, and S implies $\PP\ne\NP$. S is open. The new test eliminates all coefficients of the shared answer function by linear algebra. It needs no bound on their magnitude or precision, and accepts any strict gain over soundness.}
+
+\topic{Source and quantifiers}
+Use the fixed unary machine of U3495 and U3532 \cite{hc,mom,chen,zak}. Its language $L$ belongs to $\mathsf{NTIME}(2^n)$ but lies outside $\mathsf{NTIME}(2^n/n)$. On $1^n$ the projection verifier \cite{bsv,chen} is generated in polynomial time. It reads polynomially many proof bits at addresses $q_i(z)$ given by signed projections and constants from a uniform seed $z$. Seeds and addresses have $r=n+O(\log n)$ bits. The acceptance rule is a polynomial-size 3-CNF on these slots. On YES lengths a perfect proof exists. On NO lengths every Boolean proof passes at most a fraction $s=n^{-10}$ of tests.
+
+A canonical printer takes $1^n$, uses deterministic $2^{O(n)}$ time, prints the lexicographically first perfect table or skips, skips NO lengths and prints infinitely often.
+
+\topic{One real value per address}
+Choose a list of Boolean address features $a$ and allow $h=x^Ta$ for \emph{arbitrary} real $x$. For occurrence $i$ in clause $C$ use sign $\sigma_{Ci}=+1$ for a positive literal and $-1$ for a negative literal. Occurrences in sums are counted with multiplicity. Choose nonnegative functions $B,U_C,W_{Ci}$ on seeds in the format on page 2. Require for every seed and clause
+\[
+ \boxed{\quad 1-B(z)+U_C(z)=
+ \sum_{i\in C} W_{Ci}(z)\sigma_{Ci}h(q_i(z)).\quad} \tag{1}
+\]
+Call these data successful if $\E[1-B]>s$. No table labels are input to the test.
+\boxtext{\textbf{Hypothesis S.} For each canonical printer there is a fixed budget choice admitting successful data on infinitely many printing lengths.}
+As in HC57, this can hold vacuously if no printer exists. The paper establishes neither the existence of such printers unconditionally nor the transfer in S.
+\newpage
+\titleline{1 \quad Exact soundness and budgets}
+\begin{lem}
+The proof $\mathbf1[h\ge0]$ passes with probability at least $\E[1-B]$.
+\end{lem}
+\begin{proof}
+If it fails, one clause has all its signed values nonpositive, including any tie at a false negative literal. Equation (1) forces $1-B\le0$ there. On every passing seed $1-B\le1$. Take expectations.
+\end{proof}
+The shared value can have completely different magnitudes at different addresses. Each clause may support its own choice of literal. Negative rewards are charged. The sign gate is used only for this mathematical implication.
+
+\topic{Finite budgets}
+Fix the same parameters as HC57. Choose depth $d\ge1$, modulus $m\ge2$ and an integer $A>4$ with $4/A$ below a Williams counting exponent for depth $d+20$ and modulus $m$. Put $b=\lceil\sqrt{\lceil\log_2(n+2)\rceil}\rceil$. Define $K$ by
+\[
+\begin{array}{c|c|c|c}
+ &K&\text{address depth}&\text{seed depth}\\ \hline
+ \mathrm I &2^{2\cdot 2^{4b}}&D&D+1\\
+ \mathrm {II}&2^{2\lceil n^{3/A}\rceil}&d+18&d+19
+\end{array}
+\]
+In I the depth $D$ and modulus are fixed per printer. In II use $m$. Within a choice all features are ordinary Boolean $\ACC$ circuits of one modulus, size at most $K^2$ each, counting gates, ports and wires. Include constants. Each of $B,U_C,W_{Ci}$ is a sum of rationally weighted squares
+\[
+ \sum_j \lambda_j \left(\sum_k u_{jk} f_{jk}(z)\right)^2,
+ \qquad \lambda_j\ge0,\quad \lambda_j,u_{jk}\in\mathbb Q,
+\]
+where each $f_{jk}$ is a seed feature or a product of at most four seed features. Count such a product as one grouped feature. Its final AND is charged separately and merged with the counting AND. The depth table bounds the factors before grouping. Allow any fixed positive integer $e$ per printer and cap the total binary description at $(nK)^e$ bits. Use explicit lists, binary indices, signed numerators and positive denominators with length prefixes. Charge all circuits, occurrences, routing, rational constants and the address list. Only $x$ is omitted. Page 4 proves exact elimination.
+
+\topic{Why a strict gain suffices}
+Even the guaranteed gain $2/K$ in M is unnecessary for S. Exact rational comparison needs no estimate of the gap. This relaxation concerns the test. Strict separation of the printer hypotheses is unknown.
+\newpage
+\titleline{2 \quad Transforming the earlier hypothesis}
+\begin{thm}HC57's M implies S.\end{thm}
+\begin{proof}
+On successful lengths take the sparse rational lists $F,G$ supplied by HC57 Lemma 3 \cite{mom}, before optimizing $G$. Their sizes and bit lengths are polynomial in $n,K$. The earlier score is
+\[
+ J=\E[2G-G^2-64KG^2\sum_C V_C]>s+3/(2K),
+ \qquad V_C=\prod_{i\in C}d_i^2,
+\]
+where $d_i=1-F(q_i)$ for positive literals and $F(q_i)$ for negative ones. Take $h=2F-1$. Within each ordered clause set
+\[
+ t_i=2d_i,\quad y_i=1-t_i=\sigma_{Ci}h(q_i),\quad
+ P_i=\prod_{j<i}t_j,\quad T_C=\prod_{i\in C} t_i.
+\]
+Telescoping the successive squared prefix products gives
+\[
+ 1-T_C^2=\sum_i P_i^2(1-t_i^2)
+          =\sum_i P_i^2(2y_i-y_i^2).
+\]
+Set
+\[
+ B=(1-G)^2+KG^2\sum_D T_D^2+\frac1{K+1},
+ \qquad W_{Ci}=2K(GP_i)^2 .
+\]
+For each clause define
+\[
+ U_C=K\sum_i(GP_i y_i)^2+
+ (K+1)\left(G-\frac1{K+1}\right)^2+
+ K\sum_{D\ne C}(GT_D)^2 .
+\]
+The first sum pays for the squared $y_i$ terms. Expanding gives (1) exactly. Since $T_C^2\le64V_C$, the expected reward is at least $J-1/(K+1)>s$.
+
+Each expanded inner expression is a linear combination of products of at most four HC57 features, including projected address features. Each factor meets the seed depth bound even allowing one extra layer for signed inputs. Use the product convention on page 2. The expansion and repeated copying across clauses cost only a fixed polynomial in $n,K$, covered by some fixed $e$. The address list includes a constant for the shift in $h$.
+\end{proof}
+\newpage
+\titleline{3 \quad Eliminating the shared coefficients}
+For fixed finite data, stack all rows indexed by seed and clause. Write (1) as $Rx=v$, with
+\[
+ R_{zC}=\sum_{i\in C} W_{Ci}(z)\sigma_{Ci}a(q_i(z))^T,
+ \qquad v_{zC}=1-B(z)+U_C(z).
+\]
+The matrix can have exponentially many rows. Form only
+\[
+ H=2^{-r}R^TR,\quad b_*=2^{-r}R^Tv,\quad c_*=2^{-r}v^Tv.
+\]
+\begin{lem}
+Solve $Hx_*=b_*$. A solution always exists. Equation (1) is feasible over the reals exactly when $c_*=b_*^Tx_*$. In that case a rational solution of polynomial bit length in the finite budget and $n$ exists.
+\end{lem}
+\begin{proof}
+The kernels of $H$ and $R$ agree, so $b_*$ is orthogonal to the kernel of $H$. The minimum normalized squared residual is $c_*-b_*^Tx_*$. Zero forces every row to hold. For the bit bound clear all input denominators using a common product raised to a constant power and include $2^r$. Entries have polynomial bit length. Choose independent columns and use the determinant bound on minors, setting free variables to zero.
+\end{proof}
+\topic{Counting cost}
+Each entry of $R$ uses two grouped seed features and one projected address feature per term. Each term of $v$ uses at most two grouped features. Hence the Gram calculation uses at most six features per product \cite{sum}, of which at most four are grouped in a term of $R^TR$. This can mean up to eighteen primitive factors. The improvement concerns the elimination of $x$ and exact soundness. There is no general savings claim for the number of primitive factors.
+
+Flatten all product ANDs into the final counting AND. In II every input to it has depth at most $d+19$, so the depth is at most $d+20$. Circuit size is $O(K^2\mathrm{poly}(n))$ per count. The number of sums, counts, guesses and arithmetic operations, including rational elimination, is polynomial in $(nK)^e$ and $n$. The same method computes $\E B$. At no point are the rows enumerated in the fast test.
+\newpage
+\titleline{4 \quad Hard lengths and the separation}
+For fixed $j\ge2$ include both budgets with $e\le j$, and bound depth parameter $D$ and modulus in I by $j$. Call a YES length hard if no included data succeed.
+\begin{thm}
+For each fixed $j$ infinitely many YES lengths are hard. On these lengths every included choice with $\E B<1-s$ satisfies
+\[
+                        c_*>b_*^Tx_* .
+\]
+\end{thm}
+\begin{proof}
+Otherwise guess the finite data and run the exact test. Lemma 1 excludes all NO lengths. Hardwire finitely many YES exceptions. For each of the finitely many depth and modulus choices use Williams's exact counting theorem \cite[Theorem 1.2]{count}, as in U3495 and U3532. Its time is $2^{r-r^\alpha}$ for size up to $2^{r^\alpha}$ with a suitable fixed $\alpha>0$. In I, $\log K=n^{o(1)}$. In II, $\log_2 K=2\lceil n^{3/A}\rceil$ and $\alpha>4/A$. In either case all multiplicative overheads together have logarithm $o(r^\alpha)$, including machine simulation as in \cite{acc}. Thus the nondeterministic decision fits $2^n/n$, contrary to the choice of $L$. Lemma 3 gives the strict residual inequality.
+\end{proof}
+\begin{thm}S implies $\PP\ne\NP$.\end{thm}
+\begin{proof}
+Assume $\PP=\NP$. With padding to $2^n$ one can test whether a perfect table extends a prefix in NP by guessing the full table and enumerating seeds. One can also test existence of successful data for $j\le n$ in padded NP. Indeed $n\log(nK)$ need not be $O(n)$, so for this step restrict $j$ to values satisfying $(nK)^j\le2^n$ for both budgets. Every fixed $j$ eventually qualifies. Enumerate seeds and solve the polynomial-size rational system in padded polynomial time.
+
+On YES lengths compute the largest qualifying hard index, giving zero if none or on NO lengths. Print the lexicographically first perfect table by greedy prefix search only at positive strict records, recomputing earlier indices. All calls together cost $2^{O(n)}$ under the assumed collapse. Theorem 4 ensures unbounded records. The fixed parameters promised by S are eventually included at every record, contradicting hardness on infinitely many of them.
+\end{proof}
+\newpage
+\titleline{5 \quad Reverse test and limits}
+\topic{A local sufficient condition}
+Let $T$ be recognized by one eligible seed feature with $\Pr(T)>s$. Suppose for each clause there are eligible Boolean selectors partitioning $T$ among its occurrences, zero elsewhere. Impose one linear equation per selected occurrence, $\sigma_{Ci} h(q_i(z))=1$. Consistency suffices. Take $B=(1-\mathbf1_T)^2$, the squared selectors for $W$, and $U_C=0$. Each selected address must have the same demanded sign wherever selected. Even consistent signs can fail to lie in the chosen address span.
+
+For a list of $k$ address features, inconsistency of any fixed system (1) has a witness of at most $k+1$ rows. Take a basis of the coefficient rows and one row whose right side disagrees with its basis expansion. Consequently, on the hard lengths of Theorem 4 every permitted choice with $\E B<1-s$ admits such a short refutation. Each row is specified by a seed and clause index. Exact rank comparison verifies the refutation in polynomial time in the data size and $n$. It does not bound the number of changes needed to find different weights or selectors.
+
+\topic{Control and remaining gap}
+For a single positive literal with $h=2M-1$ constant, integer $M\ge2$, take $W=1/(2M-1)$ and $B=U=0$. Reward is one. HC57 with the same $F=M$ has optimized score $1/(1+64K(M-1)^2)$. This separates the tests on a fixed answer function only. The constant proof one also works in HC57.
+
+A printer may be able to generate a perfect table without supplying short selectors or squared functions. Expanding arbitrary selectors into seed indicators can cost $2^r$ terms. The linear solve removes shared coefficients only after the finite data have been supplied. No uniform compression theorem is proved.
+
+\topic{Oracle scope}
+As in U3495 \cite{hc,aw}, keep the verifier fixed and allow wired oracle gates. Tag an EXPSPACE-complete oracle $O$ with indexed first perfect proof bits, zero on NO lengths. Enumeration uses exponential space. The signed proof $h=2\pi-1$ uses one query and a constant. Select the first true literal per clause on YES lengths using fixed-depth oracle features in I. The reverse test applies to all seeds. Yet $\PP^O=\NP^O=\NP^{\widetilde O}=\mathsf{EXPSPACE}$ since evaluating the multilinear extension by cube summation uses exponential space. This refutes these specific lifts of the conditional implication. It supplies no proof of S.
+\newpage
+\titleline{Sources and verification}
+The checks exercise the telescoping transfer, both literal signs, repeated addresses, zero weights and rank-deficient systems. They do not prove S. The accompanying ledger separates the unconditional algebra, the hierarchy argument and the conditional step.
+\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{HC58}
+\end{document}

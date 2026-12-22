@@ -1,0 +1,13 @@
+ID,Operation,Status,Charge or scope,Source
+01,Projection verifier,Published input,Fixed unary machine and signed projections,U3495 and Chen Lemmas 5.1-5.2
+02,Rounding,Unconditional,Shared real value per address,HC58 Lemma 1
+03,Sparse lists,Conditional input,Polynomial in n and K,U3532 manuscript HC57 Lemma 3
+04,Transfer from M,Proved implication,Four primitive terms per group with repeated copying charged,HC58 Theorem 2
+05,Eliminate shared coefficients,Unconditional,Rational Gram solve with rank deficiency allowed,HC58 Lemma 3
+06,Product counts,Unconditional within budgets,Up to six grouped or eighteen primitive factors,Williams Theorem 1.2 and HC58 page 4
+07,Hard YES lengths,Unconditional within budgets,Fixed index for hierarchy,HC58 Theorem 4
+08,Record printer,Assumes P=NP,Description cap at 2^n and padded tests,HC58 Theorem 5
+09,Local refutations,Unconditional within budgets,At most k+1 rows for k address features,HC58 page 6
+10,Printer to certificate,Open,No selector compression theorem,Hypothesis S
+11,Oracle audit,Scoped,Fixed verifier with tagged oracle,U3495 and HC58 page 6
+12,Finite exact checks,Passed,12288 transfers and 729 singular systems,check.py
