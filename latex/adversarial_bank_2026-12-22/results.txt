@@ -1,0 +1,8 @@
+Minimum distance: all 65,535 nonzero four-variable ANFs passed.
+Degree bank: 512 fixed sections, 80 seeds, exact zero/nonzero tests passed.
+Block control: rank 64, 64 exact prefix refinements, all-ones bank 1, density 1/8.
+Point control: one tag-dependent check covers all tags through q=9.
+Hybrid: rank(full)=33, rank(tail)=8, one bank check plus 8 appends.
+Dynamic parity: 192 sections, 350 hashes, 67200 exact parity comparisons.
+Permutation list count: sufficient strict inequality verified for q=8..20.
+All finite checks passed; no matched-run coverage or P vs NP separation tested.

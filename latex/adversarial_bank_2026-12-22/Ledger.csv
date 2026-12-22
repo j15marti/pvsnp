@@ -1,0 +1,19 @@
+operation,charged resource,asymptotic bound,status,provenance
+fixed row preprocessing,ordinary serialized circuit,A,assumed availability,Refinement U3582
+adversarial selector,ordinary serialized circuit,v,assumed availability,Theorem 1
+indexed failure evaluation,ordinary serialized circuit,h,assumed availability,Refinement U3582
+seed list storage,advice bits,L*ell,proved existence for fixed family,Theorem 1
+seed density,truth table fraction,2^-k,proved classical minimum distance,Theorem 2
+full bank formula,serialized bits,(L*(h+v+1)+1)*poly(b),proved conditional on representations,Theorem 1 and page 4
+outer SAT projection,ordinary circuit,(A+(L*(h+v+1)+1)^p)*poly(b),proved under solver assumption,page 4
+hybrid bank generation,ordinary circuit,L*(E_s+1),charged assumption,Theorem 3
+hybrid extraction,ordinary circuit,(R_W+1)*(E_r+1),charged assumption,Theorem 3
+hybrid SAT rounds,ordinary circuit,(R_W+1)*((c_0+L*(c_s+1)+(R_W+1)*(c_r+1))^p+(h+1)^p)*poly(b),proved cap given rank,Theorem 3
+affine coefficient evaluator,ordinary circuit including ports,c,assumed availability,Theorem 5
+affine parity bank,hash count,O((D+1)*(ell+1)),proved existence for fixed family,Theorem 5 and U0921
+affine elimination,gate count,O(J*poly(b)),proved fixed layout bound,Theorem 5
+affine projection,ordinary circuit,(A+(c+J+1)^p)*poly(b),proved under solver assumption,Theorem 5
+outer verifier,native multitape time,(B^tau+1)^p*poly(b)+poly(N),proved o(B) when p*tau<1,matched verifier U3582
+exact local coverage,logical implication,equation (3),open on matched source,Tag Projection
+matched circuit-size availability,serialized policy cap,B^tau,open,conditional hypothesis H_bank
+oracle list hard relation,description and list length,2^(q/3),proved counting interface test,page 9

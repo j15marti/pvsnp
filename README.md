@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Adversarial check banks and dynamic affine parity · December 22, 2026
+
+[Conditional paper (PDF)](latex/adversarial_bank_2026-12-22/Bank.pdf) · [LaTeX](latex/adversarial_bank_2026-12-22/Bank.tex) · [Finite checks](latex/adversarial_bank_2026-12-22/check.py) · [Results](latex/adversarial_bank_2026-12-22/results.txt) · [Resource ledger](latex/adversarial_bank_2026-12-22/Ledger.csv) · [Previous U3582–U3583](latex/rank_refinement_2026-12-22/Refinement.tex)
+
+**Conditional separation only.** The enlarged hypothesis H_bank retains the prior direct tag-SAT and rank-refinement branches (the latter by L=0). It adds a rank-free branch where a charged, tag-dependent adversarial selector hits every bad tag and its composite failure function has low Boolean degree in the seed bits, not the tag bits. A single fixed bank of O(2^k poly(b)) seeds then gives one exact residual SAT query, even with enormous original check rank. The hybrid leaves only a sparse exceptional domain for triangular-rank refinement. An additional dynamic XOR-of-affine-indicators route, transferring earlier U0921, detects arbitrarily sparse nonzero sections by odd parity in a fixed bank of affine hash buckets, with charged shared coefficient generation and Gaussian elimination. All three routes retain the same matched clock and marked-policy verifier.
+
+**Significant format improvement.** U3602–U3605 give exact bank and hybrid compression, a high-rank/low-seed-degree control, a collapsing-oracle list-counting test and the dynamic affine parity transfer. Strict logical weakening on the actual matched run remains unproved. SAT-derived selectors alone can incur a p-squared exponent, so P=NP and PH collapse have not supplied the required affordable ordinary coverage. Neither nonrelativization nor nonalgebrization is established.
+
+**Finite checks.** All 65,535 nonzero four-variable ANFs, 512 fixed sections, a rank-64 hostile refinement control, point selectors through q=9, a rank-8 hybrid tail, and 67,200 exact affine parity comparisons passed. These checks do not establish asymptotic representation coverage.
+
 ## Witness frontiers and one fixed adversarial SAT miter · December 22, 2026
 
 [Conditional paper (PDF)](latex/witness_frontier_2026-12-22/Frontier.pdf) · [LaTeX](latex/witness_frontier_2026-12-22/Frontier.tex) · [Defective circuit](latex/witness_frontier_2026-12-22/defective.json) · [SAT miter](latex/witness_frontier_2026-12-22/defective.cnf) · [Repaired circuit](latex/witness_frontier_2026-12-22/repaired.json) · [UNSAT miter](latex/witness_frontier_2026-12-22/repaired.cnf) · [Checks](latex/witness_frontier_2026-12-22/check.py) · [Results](latex/witness_frontier_2026-12-22/results.txt) · [Cost ledger](latex/witness_frontier_2026-12-22/ledger.csv) · [Previous U3584–U3585](latex/exact_descent_2026-12-22/Descent.tex)

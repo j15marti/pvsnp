@@ -1,0 +1,258 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,geometry,hyperref,fancyhdr,booktabs}
+\geometry{left=.9in,right=.9in,top=.93in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=30pt}
+\definecolor{navy}{HTML}{17334B}
+\definecolor{accent}{HTML}{096B67}
+\definecolor{ice}{HTML}{EFF7F5}
+\definecolor{muted}{HTML}{475F72}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={Adversarial check banks}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{muted}P versus NP\quad /\quad Research note}
+\fancyfoot[L]{\small\sffamily\color{muted}22 December 2026\qquad Adversarial check banks}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\raggedbottom\emergencystretch=2em\linespread{1.06}
+\newcommand{\topic}[2]{{\sffamily\bfseries\color{accent}#1\par}\vspace{1pt}{\color{navy}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{navy}#1}\par\nobreak}
+\newcommand{\boxit}[1]{\par\vspace{4pt}\begingroup\setlength\fboxsep{11pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}\endgroup\par\vspace{2pt}}
+\newcommand{\SAT}{\mathsf{SAT}}\newcommand{\UNSAT}{\mathsf{UNSAT}}
+
+\newcommand{\pp}{\mathsf{P}}\newcommand{\np}{\mathsf{NP}}\newcommand{\co}{\mathsf{coNP}}\newcommand{\ph}{\mathsf{PH}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\pl}{\operatorname{polylog}}
+\newcommand{\ok}{\hfill$\square$}
+\newcommand{\plink}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\F}{\FF_2}
+\newcommand{\TV}{\operatorname{TV}}
+\begin{document}
+\topic{01\quad / \quad CONDITIONAL SEPARATION}{Adversarial check banks}
+{\large From index-dependent Boolean degree to an exact paired SAT policy}
+
+\boxit{\textbf{Status.} We improve the coverage criterion of Rank-bounded counterexample refinement (U3582--U3583). We prove exact, nonuniform check compression for a fixed ordinary relational network, with a hybrid bound that retains the original rank criterion. The necessary coverage on the designated self-input is open. No unconditional P versus NP result or completed barrier bypass is claimed.}
+
+\hd{Reverse the direction of refinement}
+Previously the candidate tag $t$ was fixed first, a failed check $i$ obtained by SAT search, and a function of $t$ retained. The number of refinements was bounded by the rank of those functions. Now let an adversarial ordinary circuit $I(x,t,r)$ name a check, given the real row $x$, candidate tag $t$, and seed $r$. The same circuit is used on every row (edge addresses are part of $x$). Set
+\[
+                 G(x,t,r)=H(x,I(x,t,r),t).
+\]
+Here $H=1$ means failure of the named genuine check; invalid indices return zero. A failure of $G$ is always a failure of the original relation, regardless of the choice of $I$.
+
+The key new sufficient condition concerns the degree of $G$ in the seed bits, \emph{not} the tag bits. If every bad admissible tag has a nonzero seed section, and every such section has Boolean degree at most $k$, a single bank of
+\[
+                  L=O(2^k\poly(b))
+\]
+seeds detects every bad tag on every row. Here $B=N^{\max(2,\log^*N)}$ and $b=\lceil\log_2 B\rceil$. The bank is hardwired into the guessed policy, not a freely supplied oracle or a random verifier.
+
+\hd{Resource headline}
+Let shared row preprocessing cost $A$, ordinary evaluation of $H$ cost $h$, and the index circuit cost $v$, after the preprocessing. With fixed input lengths $\poly(b)$ and a correct multitape 3-SAT solver of time $O(m^p)$, full bank coverage gives an exact projection of size
+\[
+ \boxed{\displaystyle K\le [A+(L(h+v+1)+1)^p]\poly(b).}
+\]
+The outer clock admits this if $A\le B^{a+o(1)}$, $h+v+1\le B^{\alpha+o(1)}$, $2^k\le B^{\lambda+o(1)}$ and
+\[
+           \max\{a,p(\alpha+\lambda)\}<\tau<1/p .
+\]
+Neither actual rank nor the number of original checks enters. The new condition is not a consequence of solver correctness.
+
+\newpage
+\topic{02\quad / \quad THEOREM 1}{A universal bank for one fixed family}
+At each length fix the complete network, including any advice and preprocessing. Let the combined bit length of row and tag be at most $D=\poly(b)$, and the seed length be $\ell=\poly(b)$. Fixed framing can pad these inputs. Let $\Omega_x$ be the domain satisfying the base condition $Q_x(t)$. A tag in this domain is bad iff some $i$ satisfies $H(x,i,t)=1$.
+
+For a threshold $0<\delta\le1$ define
+\[
+ d(x,t)=\Pr_{r\in\{0,1\}^{\ell}}[G(x,t,r)=1],
+ \qquad W_x=\{t\in\Omega_x:d(x,t)<\delta\}.
+\]
+All genuine tags passing every check have $d=0$. There is no assumption about the number or rank of the other tags in $W_x$.
+
+\hd{The simultaneous hitting lemma}
+There exists a single list of at most $\lceil (D+1)/\delta\rceil$ seeds $r_1,\ldots,r_L$ such that, for every $x$ and $t\in\Omega_x$ of density at least $\delta$, some $G(x,t,r_j)=1$. In particular
+\[
+             \Omega_x\cap\bigcap_{j=1}^L\{t:G(x,t,r_j)=0\}
+                   \ \subseteq\ W_x.
+\]
+Proof: independently sample the indicated number of uniform seeds. The probability of missing a fixed dense pair is at most $(1-\delta)^L\le\exp(-\delta L)$. There are at most $2^D$ combined inputs (including the edge field). The union bound is less than one, since $D\ln 2-(D+1)<0$. Choose one successful list. The statement is deterministic existence, not an average over later uses. $\square$
+
+\hd{Correctness without probabilistic admission}
+If every bad admissible tag is dense, the retained tests have exactly the same common passing set on $\Omega_x$ as the entire original family. No valid tag is lost, because every retained failure is a named genuine failure. A bad tag cannot survive by the simultaneous hitting lemma. Thus a single 3-SAT query on
+\[
+                  Q_x(t)\land \bigwedge_{j=1}^L\neg G(x,t,r_j)
+\]
+returns the exact challenge-existence bit. If $Q_x$ has empty domain, the same formula is unsatisfiable.
+
+The bank may depend on the fixed network and length, but not on the subsequently tested row or tag. It costs $L\ell$ bits plus its ports. We do not assume a fast construction of a successful bank. Within the matched diagonal, the outer verifier checks the resulting ordinary policy, not a probabilistic assertion about this list.
+
+\newpage
+\topic{03\quad / \quad THEOREM 2}{Boolean degree gives a density guarantee}
+Every nonzero multilinear Boolean polynomial $P(r)$ of degree at most $k$, over $\FF_2$ on $\ell$ variables, is one on at least $2^{\ell-k}$ inputs for $0\le k\le\ell$. This is the Reed--Muller minimum-distance bound [1].
+
+For completeness, take a degree-$d$ monomial of maximum degree in $P$. Fix arbitrarily the $\ell-d$ variables outside its support. The coefficient of that full $d$-variable monomial remains one, since no monomial of larger degree exists that could contribute to it. The XOR of the $2^d$ values of the restricted polynomial is its full-monomial coefficient: every proper monomial contributes an even number of ones. Thus at least one input in each such fiber is one, giving at least $2^{\ell-d}\ge2^{\ell-k}$ ones. The constant nonzero polynomial case has density one. A monomial attains equality.
+
+Apply this to the seed section $G(x,t,\cdot)$. We obtain the following sufficient premise for exact coverage:
+\[
+ \begin{split}
+ t\in\Omega_x,\ \exists i\ H(x,i,t)=1
+ &\ \Longrightarrow\ \exists r\ G(x,t,r)=1,\\
+ \deg_r G(x,t,r)&\le k\quad\text{on each such section}.
+ \end{split}                                                    \tag{1}
+\]
+The first requirement is essential. Low degree on an identically zero seed section does not detect a failure! For the identity index map $I(x,t,r)=r$ the first requirement holds by definition; otherwise it is the adversarial coverage question.
+
+\hd{A syntactic ordinary certificate for the degree bound}
+Suppose the composite $G$ is built with XOR, NOT, binary AND and constants, and at most $m$ AND gates syntactically depend on seed inputs. With $x,t$ fixed, seed-independent gates are just scalars. The degree is at most $m+1$. To see this, replace the first seed-dependent product by an independent variable $z$. Inductively the remaining output has degree $\le m$ in the seeds and $z$. Write it $A+zC$ with $\deg C\le m-1$. Substituting the first product of affine seed expressions gives degree $\le m+1$, and Boolean multilinearization can only decrease it. For zero products the output is affine. This includes any sharing of gate outputs. We count dependent ANDs in the entire composite, including the selector, not merely in the downstream check.
+
+Thus $m=o(b)$ suffices for $L=B^{o(1)}$, provided the nonzero-seed requirement holds. A priori bounds on arbitrary tag-dependent nonlinear gates are unnecessary in this mode.
+
+\newpage
+\topic{04\quad / \quad ACCOUNTING}{Two representation bounds without rank}
+Assume a shared row preprocessor of serialized size $A$ emits the data and fixed-layout evaluator ports needed by $H$, of length $h$, and $I$, of length $v$. Alternatively include all access in $h+v$. The base-test length is $\poly(b)$. All sizes are at most $B^{O(1)}$. All $x,t,i,r$ fields are $\poly(b)$ bits. No random access into a long vector is free.
+
+\hd{Build the formula and its adversary jointly}
+Fix the bank chosen by Theorem 1. Compute the preprocessor once. For each stored seed, instantiate the ordinary selector circuit on $x,t,r_j$, wire its output to the actual check evaluator, and assert zero on the latter's output. The tag bits are free variables of one ordinary CNF. The input data of every instance are supplied with unit clauses from the preprocessor. The base condition is also encoded by gate equations and an asserted output. Tseitin conversion uses at most a constant number of width-three clauses per bounded-fanin gate; variables and indices have $O(\poly(b))$ bits. Repeated input ports, constants, all copies and the final output conjunction are paid. Thus the residual formula length is
+\[
+                         (L(h+v+1)+1)\poly(b).
+\]
+Its satisfiability is exactly existence of a genuine tag under (1). Forming the formula for the changing real row is a fixed Boolean circuit operation with linear size in this length up to framing factors. The SAT decision can be unrolled using the multitape oblivious simulation bound [2], and serialization adds polylogarithmic overhead. This proves the size on page 1. The same bound permits fixed-layout recovery of a witness by $\poly(b)$ prefix queries if desired; the relational policy only needs its existence bit.
+
+This is a construction in the ordinary NP-complete language 3-SAT together with the ordinary index and projection circuits. The selected residual formulas themselves need not belong to an NP-hard promise family. Neither learning a universally correct SAT solver nor computing actual history bits has been assumed.
+
+\hd{Compare exponents}
+At $p=4,\tau=.24$, $a=.21$, $\alpha=.04$, $\lambda=.01$, the sufficient exponent is $\max(.21,4(.04+.01))=.21$. The outer verifier's cap has time exponent $.96$. The previous rank bound need not fit for $d\ge.048$. The new region permits even $R=B^{\Theta(1)}$ with a small seed degree. When $k=o(b)$, the rank-free condition reduces to $a<\tau$ and $\alpha<\tau/p$. There is no analogue of the factor $(R+1)$ in the circuitized SAT calls in this full-coverage mode.
+
+\newpage
+\topic{05\quad / \quad THEOREM 3}{Hybrid banks followed by rank refinement}
+A bank need not hit every bad tag. Use Theorem 1 to remove dense tags and then apply the exact refinement procedure of U3582 on the survivors. Assume each failure found by searching the \emph{original} evaluator $H$ has a charged extractor producing a short Boolean circuit $g$ containing the candidate in its one set, with $g(t)=1$ only if some original check fails for $t\in\Omega_x$. One fixed original check suffices as in U3582; permitting a certified tag-dependent selector broadens the format because inclusion in the union suffices. The proof of inclusion is a premise of the extractor, not inferred from a candidate failing at one point.
+
+Let $R_W$ bound the binary span dimension of possible extracted functions on $W_x$, simultaneously for all $x$. It suffices to bound their span along the actual deterministic loop. Initially retain the bank failures. Then repeat the U3582 loop: SAT on retained zero constraints and $Q_x$, followed, if satisfiable, by a prefix search for a failed original check. If none exists return a genuine tag; if one exists extract and append $g$. Every candidate is in $W_x$. At the $j$th append the new function is one at that candidate and every previously appended function is zero there. Hence the triangular evaluation minor on $W_x$ has full rank, and at most $R_W$ appends occur. All retained constraints preserve all genuine tags; the final stopping test is exact. This holds for arbitrary hostile choices of candidate and counterexample.
+
+\hd{The charged hybrid}
+Let $c_s$ be the length of each seed-restricted failure circuit after fixed-layout compilation or a sound extraction, $E_s$ its per-seed generation cost, $c_r$ the length of each appended refinement, $E_r$ its extraction cost, and $c_0$ the base-test length. The bank lemma applies to the actual emitted seed failure functions if these are not the whole $G$, with $d$ correspondingly defined on those functions. Charge:
+\begin{equation}
+\begin{split}
+ K \le \big[ A+L(E_s+1)+(R_W+1)\big(&
+ (c_0+L(c_s+1)+(R_W+1)(c_r+1))^p\\
+ &+(h+1)^p+E_r+1\big)\big]\poly(b).
+\end{split}\tag{2}
+\end{equation}
+This follows by fixed padded slots, one bank production and at most $R_W+1$ circuitized SAT/refinement rounds, as in the previous paper. Thus the expensive extraction/synthesis of bank tests is not repeated. The original search remains on $H$, not the bank. Setting $L=0$ and $W_x=\Omega_x$ recovers the previous rank-refinement bound exactly. This is a monotone extension of the old format, not a substitution of an unrelated hard problem.
+
+\newpage
+\topic{06\quad / \quad FORMAT SEPARATIONS}{When rank and density point in opposite directions}
+Take $k$ blocks of $r$ binary coordinates each for $i$ and $t$, and define
+\[
+         H(i,t)=\prod_{j=1}^k\left(\sum_{a=1}^r i_{j,a} t_{j,a}\right)
+                \quad\text{over }\FF_2 .
+\]
+Require exactly one selected bit in each tag block. There are $r^k$ admissible tags. All are bad. On this tag domain the $r^k$ unit-per-block indices form an identity evaluation submatrix; therefore the binary rank is exactly $r^k$. Every seed section, with $i$ used as the seed, has degree $k$ and density $2^{-k}$. A hostile exact-check loop can choose a remaining unit tag and its matching unit index each time, appending $r^k$ individual restrictions; in fact least-bitstring prefix search for the index does this for every admissible tag. The old rank bound is tight for that trajectory. In contrast Theorem 1 needs only $O(2^kkr)$ seeds (and in this special example the all-ones index works alone). This is an exponential difference between the two specific compilation routes, not a lower bound on the decision problem.
+
+With $r=\lfloor b\rfloor$ and $k=\lfloor c b/\log b\rfloor$, fixed $c>0$, the rank is $B^{c+o(1)}$ while the guaranteed bank length is $B^{o(1)}$. Here the tag and index widths are $\poly(b)$ and evaluation is ordinary polynomial in those widths.
+
+\hd{An adversarial selector beats the old point-indicator control}
+For $H(i,t)=[i=t]$ on $q$ bits all tags are bad and the original evaluation matrix is the identity. Every constant-index bank plus original exact single-check refinement needs $2^q$ distinct indices in total before proving no tag. The tag-dependent selector $I(t,r)=t$ makes $G=1$ everywhere. One seed and a constant residual now suffice. More generally one can name a countercheck $I(x,t)$ whenever the ordinary Boolean structure exposes the index directly. The proof pays for computing that index. This solves the earlier point-indicator control in the broader representation, not arbitrary relations.
+
+\hd{Why the bank is not a universal low-degree hitting set}
+A list required to hit \emph{every} nonzero degree-$k$ polynomial on $\ell$ seed bits must contain at least $D_k(\ell)=\sum_{j\le k}{\ell\choose j}$ points (for $k\le\ell$). Values on fewer points are fewer homogeneous linear constraints than the dimension of the squarefree coefficient space, so there is a nonzero null polynomial. Theorem 1 only hits the sections of one fixed network, at most $2^D$ of them. No uniform polynomial identity test or deterministic universal generator is inferred.
+
+\newpage
+\topic{07\quad / \quad THEOREM 4}{Same matched clock, forward and backward}
+The previous verifier [3, pp. 5--7] is kept unchanged. Fix a correct ordinary multitape SAT solver $S$ of exponent $p$, and rational $0<\tau<1/p$. For $x_e=1^{|e|}0e1^{N-2|e|-1}$ the genuine 3-CNF $F_e$ encodes acceptance of $e(x_e)$ with witness length and native time at most $B$. It has regular bit access and polynomial-in-$B$ expanded size. Let $C_e$ be the ordinary regular closed Boolean circuit for $S(F_e)$. Its gate accessor uses only the fixed layout, not the computed answer. The pair $\mathrm{Def}(C_e)\land[o=0]$ and $\mathrm{Def}(C_e)\land[o=1]$ shares the exact circuit gate equations. Exactly one has a model, necessarily unique, by induction over gates. Its companion is UNSAT. This paired presentation borrows the forward/backward idea of CAS-17 [4] without changing the verifier, clock or hard instance.
+
+The prior Tag Projection network on $C_e$ has bounded real scopes of at most $b$ gates, nonempty rows shared by edges, increasing timestamps, bounded incoming lists and paid short accessors. Write
+\[
+ J_e(z,t)=Q_z(t)\land\forall i\,\neg H(z,i,t).
+\]
+For every block and outgoing edge require
+\[
+ G_{\rm block}(x)\land J_e(x_e,t)
+       \ \Rightarrow\ \bigvee_{a\ \mathrm{incoming}}\exists u\,J_a(x_a,u).
+                                                               \tag{3}
+\]
+Require an existential challenge for report value one. These exact implications and the gate accessors are coverage premises, not consequences of the check-bank lemma.
+
+Theorems 1--3 (and the affine parity bank on page 11) compute the very same existential challenge bits as the previous proof. Its ordinary marked-pattern moves inspect missing real gates, close a failed local equation, or move to a failed incoming restriction in an earlier block. Inspecting a missing gate and moving to an earlier block decrease the binary rank; a closed branch has no child. The general Rule A expansion decreases the descending topological pattern measure. Thus the same policy, of size $K\poly(b)$, soundly rejects output one. Auxiliary bank indices are not passed between blocks.
+
+The fixed proof gate $V$ guesses at most $s=\lfloor B^\tau\rfloor$ bits of an ordinary marked policy and checks the bad-state 3-CNF for unsatisfiability using $S$. It checks all marked states, all genuine branches and the marked root, not the proposed bank construction. The native-time bound is $(s+1)^p\poly(b)+\poly(N)=o(B)$. For actual $e=V$, any successful witness would make $F_V$ SAT while the sound policy makes the correct $S(F_V)$ return UNSAT. Therefore $F_V$ is UNSAT and no admitted policy can exist within the cap. This contradiction needs affordable coverage of that very rejecting run.
+
+\newpage
+\topic{08\quad / \quad THE CONDITIONAL SEPARATION}{An enlarged coverage hypothesis}
+\boxit{\textbf{Hypothesis $H_{\rm bank}$ (open).} For each correct ordinary deterministic polynomial-time multitape 3-SAT solver $S$ with fixed exponent $p$, there is a fixed rational $0<\tau<1/p$ and an unbounded sequence of lengths on its corresponding matched source at which the exact network (3) exists and has either the full bank coverage of (1) meeting the strict size inequality of page 1, or a hybrid with bound (2) below $B^\tau$ with strict exponent slack. The dynamic affine parity bank of page 11 meeting the same cap is an additional full-coverage option. The prior direct tag-SAT residual-generator branch is also retained.}
+
+If $\pp=\np$, take one such correct solver. The policy produced at sufficiently large lengths in this sequence has encoded length $<B^\tau$, including framing and mark/move circuits. The same proof gate would accept it, which contradicts page 7. Therefore
+\[
+                  H_{\rm refine}\ \Longrightarrow\ H_{\rm bank}\
+                     \Longrightarrow\ \pp\ne\np .
+\]
+The first implication follows by taking $L=0$ and the earlier rank/extractor bound (or the retained direct generator). The second is a proved conditional implication. Section 6 gives strict representation and algorithm-trajectory improvements on controls; strict logical weakening of the coverage premise on the actual diagonal computations is unknown.
+
+\hd{Attempt to obtain the adversarial selector under collapse}
+Under $\pp=\np$, prefix SAT search on $\exists i\,H(x,i,t)$ supplies a genuine failing index whenever one exists. It can be circuitized with size $(h+1)^p\poly(b)$ after preprocessing. Treating this selector as seed-independent makes every nonzero seed section a constant one. That would close the density question alone. But the resulting outer tag projection can cost $(h+1)^{p^2}\poly(b)$, not $(h+1)^p\poly(b)$. At $p=4$ and $h=B^{.04}$ this has exponent $.64$ (already outside $\tau=.24$). The collapse does not supply the required cheap ordinary selector. This returns exactly the resource gap, rather than proving the upper bound by circularly granting a fast witness search.
+
+Neither does adding arbitrary further auxiliary gates reduce seed degree for free. A correct countercheck must hit a true failure, not a locally inconsistent computation guessed by the adversary. Dropping gate equations or replacing conjunction by an unchecked randomized test can create false failures, invalidating (3).
+
+\hd{Backward target}
+For the full-bank route, it is now enough to design ordinary paired check circuits and selectors for the matched computation with $a<\tau$, $\alpha+\lambda<\tau/p$, and (1). A particularly useful target is $o(b)$ seed-dependent AND gates with a selector hitting each bad fiber. This need not predict the full history or bound its rank. But (3) still must hold independently of the proof gate's exclusion.
+
+\newpage
+\topic{09\quad / \quad ORACLE TEST}{A collapsing oracle with hard selector lists}
+A generic transfer from short arbitrary check gates to cheap ordinary adversarial banks fails, even if every tag has a unique failure. Here is a precise interface test.
+
+Put $M=2^q$, and consider permutations $\pi$ of the $M$ tags. An ordinary sampler circuit and a fixed bank encoded in at most $s=\lfloor2^{q/3}\rfloor$ bits induce, for each tag $t$, a list of at most $L=\lfloor2^{q/3}\rfloor$ indices. For any fixed description there are at most $L^M$ functions $t\mapsto\pi(t)$ selected from its lists, so at most that many permutations. There are at most $2^{s+1}$ descriptions. But
+\[
+                   2^{s+1}L^M<M!
+\]
+for large $q$, for instance using $\log_2 M!\ge (M/2)\log_2(M/2)$. Hence some permutation is absent from every such list system. Choose the lexicographically first one at each sufficiently large $q$ (arbitrary defaults at small $q$). This defines a recursive Boolean relation $R_q(i,t)=[i=\pi_q(t)]$ by finite exhaustive enumeration of ordinary bounded encodings; no efficient algorithm for $R$ is claimed.
+
+Let $A$ be the tagged join of $R$ and a standard PSPACE-complete oracle problem relative to $R$ (bounded polynomial-space acceptance with an explicit unary space bound). Then $\pp^A=\np^A=\mathsf{PSPACE}^R$: simulate oracle queries within polynomial space relative to $R$, and the complete branch supplies the reverse inclusion. Lengthwise multilinear extensions over fixed finite fields are evaluable in polynomial space relative to $R$ by summing products over the Boolean cube one point at a time. With explicit field coordinates this gives $\np^{\widetilde A}=\pp^A$ as well.
+
+For each $q$, the single tagged $R$ query defines a failure evaluator with one oracle gate, query length $O(q)$, and exactly one failed index per tag. No small \emph{ordinary} encoded sampler plus bank as counted above covers all tags. This is also true when the oracle offers multilinear access, if the sampler is still ordinary. It is not a lower bound on oracle-aware selectors: an oracle-aware selector can use the complete branch and find the unique index by prefix search. Nor is it a countermodel to every conceivable extension of the conditional theorem.
+
+This audit locates the distinction needed for the research program. Ordinary Boolean degree and ordinary check-selector descriptions are not guaranteed by the existence of arbitrary oracle gates. The simultaneous hitting proof itself is combinatorial and does relativize for valid sections. We have not isolated a theorem forcing the needed coverage specifically on ordinary matched computations while evading the algebraic-oracle analogue. Both global barrier bypasses remain open [5].
+
+\newpage
+\topic{10\quad / \quad SOURCES AND AUDIT}{Provenance and scope}
+{\small
+[1] Reed--Muller minimum distance: e.g. Y. Bazlov, \plink{https://personalpages.manchester.ac.uk/staff/yuri.bazlov/code/notes/lecnotes.pdf}{Coding theory notes}, pp. 119--120. The weight bound here is classical and proved on page 3.\par
+[2] N. Pippenger and M. Fischer, \plink{https://research.ibm.com/publications/relations-among-complexity-measures}{Relations Among Complexity Measures}, JACM 26 (1979), 361--381.\par
+[3] \plink{https://github.com/j15marti/pvsnp/blob/main/latex/rank_refinement_2026-12-22/Refinement.tex}{U3582--U3583, Rank-bounded counterexample refinement}, December 22, 2026. Exact triangular-minor proof, matched verifier, and prior point-check control. The old verifier is not replaced by a new proof checker requiring bank certification.\par
+[4] \plink{https://github.com/j15marti/pvsnp/blob/main/latex/cas17_paired_diagonal_2026-12-22/CAS17_Paired_Diagonal.tex}{CAS-17, U3580--U3581}, paired polarity and ranked macro-support. Its fixed solver-independent program and admission language differ from our retained solver-specific source. Also reviewed \plink{https://github.com/j15marti/pvsnp/blob/main/latex/sat_moves_2026-12-22/Moves.tex}{Changing 3-CNFs, U3592--U3595} and \plink{https://github.com/j15marti/pvsnp/blob/main/latex/exact_descent_2026-12-22/Descent.tex}{Certified strict descent, U3584--U3585}; neither supplies affordable coverage here.\par
+[5] S. Aaronson and A. Wigderson, \plink{https://eccc.weizmann.ac.il/report/2008/005/}{Algebrization}, 2008/09.\par
+[6] P. Golia, S. Roy and K. S. Meel, \plink{https://arxiv.org/abs/2005.06922}{Manthan: A Data Driven Approach for Boolean Function Synthesis}, CAV 2020. The \plink{https://github.com/meelgroup/manthan}{public Manthan repository} includes independent Skolem checking. Its README reports implementation bugs affecting empirical results; neither benchmarks nor empirical performance are used as a theorem. The functional synthesis viewpoint motivates the tag-dependent adversary.\par
+[7] \plink{https://github.com/j15marti/pnp/blob/main/comments/grok-4.7/2026-11-28/code/2026-11-28_1603_ag2t_cegar.py}{pnp lazy AG solver}: failed-block refinement uses a problem-specific subset-sum checker. The pnp plan for planar defect transport and U2091-region dense sampling, U2373 witness elimination and U2683-region polynomial projection entries in the pvsnp unconditional index were considered. We use only the explicit elementary bank, degree and refinement proofs here; no transfer of their distinct clocks or source completeness is assumed.\par}
+\hd{Verification scope}
+The companion code checks minimum weight by exhaustive small truth tables, a bank over many row-dependent functions, the exact rank/hostile-loop control, the point selector, and the hybrid sparse tail. It also checks the growing counting inequality numerically and tests the dynamic affine parity calculations against enumeration. The finite checks do not test $H_{\rm bank}$ or establish asymptotic SAT solver bounds. In particular no ordinary SAT solver is presumed to implement the selected failure function of a succinct rejecting computation at the needed scale.
+
+\hd{Most direct next target}
+Construct the network and paired formulas together at the actual gate-address level. A successful construction must supply a sound local relation (3) and a short adversarial affine/nonlinear selector with affordable seed degree on its nonempty fibers, or a bank leaving a low-rank exceptional domain. Merely supplying a list of independently plausible local gates, or proving low degree after erasing all constraints that carry the rejecting information, is insufficient.
+
+
+\newpage
+\topic{11\quad / \quad THEOREM 5}{Sparse failures: a dynamic affine parity bank}
+This extends the parity-affine isolation calculation in earlier U0921 [8] to a changing real row and tag, with shared coefficient evaluation and a matched-clock bound. Unlike page 3, this mode permits arbitrarily small nonzero densities. Suppose there is a paid coefficient circuit giving, for every $x,t$,
+\[
+ G(x,t,r)=\bigoplus_{\nu=1}^J [M_\nu(x,t)r=d_\nu(x,t)].
+\]
+All matrices, including framing, use $\poly(b)$ rows and columns, and each term is an affine-system indicator over $\FF_2$. The seed width is $\ell=\poly(b)$. The representation must compute the actual named-check failure, and retain the nonzero-section implication in (1); no general conversion to this format is assumed.
+
+For a section with nonempty support of size $K_0$, choose $j=\lceil\log_2(2K_0)\rceil\in[1,\ell+1]$. A random binary $j\times\ell$ matrix $U$ and independent uniform $y\in\FF_2^j$ give pairwise independent bucket memberships. Let $Z$ count support points in $Ur=y$. Then $\mu=\E Z=K_0/2^j\in(1/4,1/2]$ and $\E Z(Z-1)\le\mu^2$. Since $[Z=1]\ge Z-Z(Z-1)$ for integer $Z\ge0$,
+\[
+             \Pr[Z\text{ odd}]\ge\Pr[Z=1]\ge 3/16.
+\]
+Choosing $j$ uniformly from $1,\ldots,\ell+1$ gives probability at least $3/(16(\ell+1))$. The argument of Theorem 1 therefore yields $O((D+1)(\ell+1))$ fixed hashes hitting every nonempty section by odd parity.
+
+For each hash, the parity of $G$ on its bucket is the XOR, over $\nu$, of parities of the affine systems formed by stacking $M_\nu$ with $U$ and right sides $d_\nu,y$. Each parity is one exactly when the stacked system is consistent and has column rank $\ell$. A fixed-layout binary elimination circuit computes this with $\poly(b)$ gates per term (including rank and consistency). A nonzero parity certifies at least one genuine failure; unlike a direct seed bank, it need not name a particular failed index. No genuine tag can be removed.
+
+If the shared coefficient evaluator has size $c$ including every coefficient port, the full hash-bank residual, with existential tag inputs and coefficient gates, has length $(c+J+1)\poly(b)$. One SAT decision gives the exact projection with
+\[
+                      K\le[A+(c+J+1)^p]\poly(b).
+\]
+The coefficients are computed once, not independently for each hash. The hash encodings, elimination, XOR, and all copied ports are paid. The hybrid theorem also applies to partial parity coverage by defining $W_x$ as the undetected domain. This mode covers the identity-index point test $G=[r=t]$ even without a tag-dependent selector. It can be high degree and exponentially sparse; it is a single affine indicator.
+
+{\small [8] \plink{https://github.com/j15marti/pvsnp/blob/a96ac60ac83259cb1903fb8373760c5cf00742ee/documents/parity_affine_isolation_2026-12-02_205919Z/manuscript.tex}{U0921, Parity-Affine Isolation}, earlier isolation calculation. Also reviewed \plink{https://github.com/j15marti/pvsnp/blob/b20b7d1146478576cfbd7298158622c8d5c55011/research/three_spine_agents/C4_cas_diagonal_magnification/2026-12-13_095332Z_density_sparse_checkpoint_filter.md}{U2106, Density/Sparse Checkpoint Filter}; it samples explicit output populations and uses a sparse correction dictionary. Here the sections change with the adversarial tag, and the exception mechanism is exact rank refinement. The isolation lemma is not new; its charged dynamic-coefficient transfer is the added route.\par}
+\end{document}
+
