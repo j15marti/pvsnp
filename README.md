@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Shared messages and five batches of Boolean repairs · December 22, 2026
+
+[Note PDF](latex/shared_messages_2026-12-22/Messages.pdf) · [LaTeX](latex/shared_messages_2026-12-22/Messages.tex) · [Finite checks](latex/shared_messages_2026-12-22/check.py) · [Results](latex/shared_messages_2026-12-22/results.txt)
+
+**U3663–U3664 are scoped results. P versus NP remains open.** A shared message must pay for every successful sample in an acyclic set after crediting private updates. With all other samples visible, one XOR can instead transmit the missing data. For direct reads, five offline trials can expose a linear number of independent repairs given a target assignment. These results refine channels 4 and 13 of the audit below. A general solver can read the input directly, and the five trials presuppose a satisfying assignment.
+
 ## Forbidden-region audit and dynamic SAT reconstruction · December 22, 2026
 
 [Audit PDF](latex/forbidden_region_audit_2026-12-22/Audit.pdf) · [LaTeX](latex/forbidden_region_audit_2026-12-22/Audit.tex) · [1,691-entry registry snapshot screen](latex/forbidden_region_audit_2026-12-22/registry_screen.csv) · [Newer U-index inventory](latex/forbidden_region_audit_2026-12-22/newer_index_screen.csv) · [Reproduction](latex/forbidden_region_audit_2026-12-22/ledger.py) · [LB040173](LowerBounds/04/LB040173.md)

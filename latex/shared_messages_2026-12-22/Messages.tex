@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\bits}{\{0,1\}}
+\title{Shared messages across verifier samples\\and five batches of Boolean repairs}
+\author{Research note on HC68 and HC69}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\noindent These are scoped combinatorial results. Neither proves compulsory
+compression for SAT. We use the common-list argument of U3647 and
+U3655--U3656 \cite{hc68,hc69} and the acyclic side-information method
+of Bar-Yossef et al.\ \cite{ic}. The target here is partial verifier
+success, even when there are many possible correct tables.
+
+\section{A shared message and private updates}
+Use binary logs, $S=2^{\lfloor m/\lceil\log(m+2)\rceil\rfloor}$,
+$\ell=\lceil(S+5)/\log m\rceil$ and $1\le R\le S^{O(1)}$.
+A verifier tests a Boolean address function on an $r$-bit seed,
+$r=m+O(\log m)$. Suppose every allowed fixed address function passes
+at most $2m^{-10}$ of uniform seeds. A list succeeds if the function
+passes at least one fifth of its $\ell$ positions.
+
+Fix a decoding scheme before drawing $R$ independent lists.
+A common binary message of length $B$ may specify a loop-free directed
+graph (opposite edges allowed) and decoder choices. Edge $j\to i$
+allows receiver $i$ to see list $j$ in full. It gets a private
+string of length $b_i$ and no other list access. Both kinds of strings
+may be chosen jointly after seeing everything. The decoder is fixed
+given those strings and the permitted side lists and produces one
+allowed address function, or fails. It gets the address, never a free
+seed or position. All parsing, routing and variable choices must be
+specified by the fixed scheme or counted in the strings. The graph
+depends only on the common string. The $b_i$ are actual string lengths,
+not additional inputs to other receivers.
+
+\begin{theorem}
+For sufficiently large $m$, with probability $1-o(1)$ one tuple of
+lists satisfies the following simultaneously for every choice of
+strings. Every nonempty induced acyclic subset $A$ of successful
+receivers satisfies
+\[
+ B+\sum_{i\in A}b_i\ \ge\ |A|S .
+\]
+Thus $B$ is at least the maximum acyclic weight with weights
+$(S-b_i)_+$, taking the empty set to have weight zero.
+\end{theorem}
+\begin{proof}
+For a fixed function a fresh list succeeds with probability at most
+$2^\ell(2m^{-10})^{\ell/5}\le 2^{-3S/2}$ eventually.
+Fix $A$, the common string and the private strings on $A$. Reveal
+all outside lists, then those in $A$ in topological order. At each
+step the function is fixed before the independent list is revealed.
+Thus joint success costs a factor at most $2^{-3S|A|/2}$ in probability.
+For $a=|A|$ the number of choices violating the bound is at most
+$R^a(aS+1)^{a+1}2^{aS}$. Summing the products over $a$ gives $o(1)$
+since $\log R=O(\log S)$. Delete nonpositive weights to obtain the
+last claim.
+\end{proof}
+\newpage
+\section{Scope and the reverse construction}
+On a sufficiently late HC68 clean YES interval with $m$ a power
+of two and fixed clock exponent, every circuit of encoding length
+at most $S^d$ for any one fixed $d$ meets the uniform premise.
+Indeed $S^{O(d+1)}=2^{o(m)}$ fits the exponential proposal cap.
+For success above $2m^{-10}$, $O((r+1)m^{20})$ independent translations
+give, by Hoeffding and a union bound over starting seeds, a mask
+list with success above $m^{-10}$ at every start. Even copying the
+circuit per mask fits, contradicting U3646--U3647. Hardwired inputs,
+history processing and workspace simulation must all fit the expanded
+circuit bound. This application does not assert infinitely many clean
+intervals. For the HC69 families in its Section 5 the single-list
+failure probability is at most $3\cdot 2^{S+1-3S/2}$ by the same estimate
+on their expansions. Thus every list can simultaneously have HC69's
+common challenge property. No efficient selection of this tuple is assumed.
+
+If all receivers succeed in chronological order using only earlier
+lists, even an omniscient encoder needs $RS$ bits in total. Suppose
+instead each receiver gets all other lists. Send the bitwise XOR of
+the $R$ raw lists, costing $r\ell$ bits. Each receiver uses at most
+$(R-1)r\ell$ binary XORs to recover its list (copy the message when
+$R=1$). For $R=m^2$ this message is $o(RS)$. If SAT has a fixed
+polynomial-time solver and the verifier has a perfect proof, form
+the sampled CNF identifying equal addresses. With $t=\mathrm{poly}(m)$
+occurrences per seed, sort at most $t\ell$ keys, use at most $t\ell+1$
+SAT decisions by prefix search, and store at most $(r+1)t\ell$ bits
+of address-answer pairs. Each lookup can scan the pairs using
+$O(rt\ell)$ gates. Sorting, formula construction, simulation and all
+lookups per receiver have polynomial cost in $S$ for a sufficiently
+large fixed $d$. The side lists cost $R(R-1)r\ell$ input bits if copied.
+This comparison concerns message size alone. With direct input access
+a solver can simply read its own $r\ell>S$ bits. Acyclic gate wiring
+does not force acyclic side information.
+
+\section{How many trials must expose the repairs?}
+On one HC69 common list use the identity address reader, with the
+common table as its only source of answers. Fix any satisfying assignment
+$T^*$ of the sampled 3-CNF. Delete tautologies and duplicate literals.
+Put $q=\lfloor\log(m)/1000\rfloor$ and $D_0=\lfloor S/100\rfloor$.
+By U3656, any prescriptions on at most $D_0$ distinct keys are met
+by a trial from HC69 Lemma 4 (the small-bias family in Section 4).
+Every such trial passes fewer than $\ell/5$ positions by Section 5.
+\begin{theorem}
+One can select $q$ clauses at each of more than $4\ell/5$ positions
+with pairwise disjoint nonempty sets of true keys across all selected
+clauses. At most five trial tables suffice to expose every selected
+clause as false, with each later trial preserving all earlier batches'
+true keys at their target values. A final table can restore them all.
+\end{theorem}
+\begin{proof}
+Scan positions once. Greedily take clauses whose true keys under
+$T^*$ avoid the previously selected true keys, stopping at quota or
+exhaustion. At most $3q\ell\le D_0$ keys occur in the selected clauses,
+including false literals. A trial agreeing with $T^*$ there passes
+every underfilled position, since every skipped clause there has a
+selected true key. This proves the count.
+
+Draw an edge from a clause to another if a false literal of the first
+uses a true key of the second. Outdegree is at most two by disjointness.
+Every induced undirected subgraph therefore has average degree at most
+four. Remove a vertex of degree at most four repeatedly and color in
+reverse order with five colors. For one color prescribe $T^*$ on all
+selected clauses' keys except that the true keys of this color are
+flipped. No false literal in the color changes, by the coloring and
+tautology deletion. Thus the whole batch fails. Every other batch has
+its true keys correct. Restore all keys for the final trial.
+\end{proof}
+
+\noindent Five is sharp for simultaneous falsification of a prescribed
+packing. On five keys modulo five use
+$x_i\lor\neg x_{i+1}\lor\neg x_{i+2}$ with all targets one.
+Each pair demands opposite values on some common key to fail.
+This does not assert sharpness on the hierarchy verifier.
+
+\paragraph{Ledger.}
+The packing has $\Omega(S)$ clauses. With the assignment supplied,
+sorting, key joins, greedy selection, coloring and the explicit
+prescriptions take polynomial time and space in $S$, including
+$O(q\ell(r+\log(t\ell+2)))$ bits for selected records. Existence of the
+short trial parameters does not give free synthesis. Under polynomial
+SAT search one may fix an irreducible polynomial as charged data or
+find one by SAT using polynomial-time irreducibility testing, then
+solve for the field parameters per batch by unrolling all prescribed
+reads at $O((r+1)(r+D_0+2)^2)$ gates per read plus wiring. A final
+trial restores the selected clauses only. These are offline batches
+given a target, not a five-step SAT algorithm or a bound on the number
+of sequential single-row updates. The unrestricted adaptive parity
+DAG need not have this conflict graph.
+
+\begin{thebibliography}{3}
+\bibitem{hc68} \href{https://github.com/j15marti/pvsnp/blob/main/latex/HC68/HC68.tex}{HC68}, Sections 10--10a and the clean interval theorem.
+\bibitem{hc69} \href{https://github.com/j15marti/pvsnp/blob/main/latex/HC69/HC69.tex}{HC69}, Sections 1, 4--6a, 11.
+\bibitem{ic} Z. Bar-Yossef, Y. Birk, T. S. Jayram and T. Kol,
+\href{https://research.ibm.com/publications/index-coding-with-side-information}{Index coding with side information}, IEEE Trans. Inf. Theory, 2011.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,2 @@
+Five clauses: 20 of 32 assignments fail exactly one, none fail two.
+Acyclic subset tests with specified decoders: 83518
