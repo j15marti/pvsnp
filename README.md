@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC56 · Linear certificates for finite sample prediction · December 21, 2026
+
+[Six-page paper](latex/HC56/HC56.pdf) · [LaTeX](latex/HC56/HC56.tex) · [Checks and ledger](latex/HC56/)
+
+**Conditional only. P versus NP remains open.** HC55 required a fitter for every 3B-position subset. HC56 replaces this with one list using fewer than M/20 bits beyond the input. Verify it by sorting the vote scores and testing their lowest ⌈13B/4⌉ at half the earlier margin. The new explicit pool test is in NP. Every HC55 winning pool passes, and an arbitrary labeled control passes only the new test. Strict separation on canonical printers is unknown. W implies V, and V implies P ≠ NP. The needed probability of obtaining a certificate remains unproved.
+
 ## CL40–CL44 · The equality case for long HALF-CLIQUE experiments · December 21, 2026
 
 [Paper (PDF)](latex/CL40_coordinate_odds/CL40.pdf) · [LaTeX](latex/CL40_coordinate_odds/CL40.tex) · [Bibliography](latex/CL40_coordinate_odds/CL40.bib) · [Checks](latex/CL40_coordinate_odds/CL40.py) · [Ledger](latex/CL40_coordinate_odds/CL40.csv)

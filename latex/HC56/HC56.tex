@@ -1,0 +1,152 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Linear certificates for finite sample prediction}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC56 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Conditional theorem \quad / \quad Hypothesis V is open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\raggedbottom
+\begin{document}
+\titleline{Linear certificates for finite sample prediction}
+\boxtext{\textbf{Conditional result.} HC55's W implies V, and V implies $\PP\ne\NP$. V is unproved. For an explicit labeled sample, the new test has one certificate shorter than one bit per twenty sample positions, excluding the input pool itself. An arbitrary labeled control separates the two finite tests. Strict separation of the printer hypotheses is unknown.}
+\topic{The fixed source}
+Keep the unary language and machine of HC55 \cite{finite,hc,chen,zak}, in $\mathsf{NTIME}(2^n)$ outside $\mathsf{NTIME}(2^n/n)$. Its projection verifier \cite{bsv} uses $r=n+O(\log n)$ random bits and address bits, $t=\mathrm{poly}(n)\ge1$ queries and a polynomial-size 3-CNF. On YES lengths let $\pi$ be the first perfect proof in lexicographic order. On NO lengths every table passes at most $n^{-10}$ of tests. A canonical printer runs on $1^n$ in deterministic time $2^{O(n)}$, prints $\pi$ or skips, skips all NO lengths and prints infinitely often.
+
+Let $D$ be the address law of a uniform slot in a uniform test. Keep exactly the fit budgets of HC55, listed on page 3. At a printing length choose $M$ independent addresses from $D$ with replacement and label them by $\pi$. Write $\mathcal G$ for the eligible fitters, $H$ for the bit budget per fitter and $\epsilon\le1/2$ for the correlation parameter. Define
+\[
+ B=\left\lceil128(H+n)/\epsilon^2\right\rceil,\quad
+ M=4tB,\quad m=3B,\quad q=\lceil13B/4\rceil,\quad
+ R=\left\lceil16M/(m\epsilon^2)\right\rceil .
+\]
+HC55 required every $m$-position subset to admit some fitter of sign correlation at least $\epsilon$. The new verifier takes a single list of $R$ fitters, repetitions allowed. For each position $i$ it computes
+\[
+ s_i=\frac1R\sum_{j=1}^R(-1)^{g_j(a_i)+\pi(a_i)}.
+\]
+Sort the scores in increasing order. A pool passes if some list satisfies
+\[
+                   \frac1q\sum_{i=1}^{q}s_{(i)}\ge\epsilon/2. \tag{1}
+\]
+\boxtext{\textbf{Hypothesis V.} For every canonical printer there is one fixed budget choice such that, on infinitely many printing lengths, the probability of a passing pool is at least $\exp(-B\epsilon^2/64)$.}
+The list may depend on all labels. V could be vacuous if there is no such printer.
+\newpage
+\titleline{1 \quad Compressing the family of fits}
+\begin{thm}
+Every HC55 winning pool passes (1), even with $m$ replacing $q$. Consequently W implies V.
+\end{thm}
+\begin{proof}
+Write $v_i(g)$ for the sign at position $i$. Consider a probability vector $p$ on positions with $p_i\le1/m$. We claim some $g$ has $\sum_i p_i v_i(g)\ge3\epsilon/4$. Independently retain each position with probability $mp_i$. For each $g$ the signed sum has mean $m\sum_i p_i v_i(g)$, variance at most $m$ and centered summands of magnitude at most one. This also holds for the count with signs all positive.
+
+With positive probability every signed sum and the count deviate from their means by at most $m\epsilon/8$. Indeed Bernstein's inequality and a union bound give failure probability at most
+\[
+ 2(2^H+1)\exp\left(-\frac{m\epsilon^2}{128(1+\epsilon/24)}\right)<1
+\]
+since $m\epsilon^2\ge384(H+n)$ and $n\ge1$. Add or delete at most $m\epsilon/8$ positions to reach count $m$. By HC55 some fitter scores at least $m\epsilon$ there. Undoing the edits and subtracting the concentration allowance proves the claim.
+
+Apply finite minimax to the capped probability vectors and the finite fitter class. A mixture of fitters has expected scores $z_i$ with $\sum_i p_i z_i\ge3\epsilon/4$ for every eligible $p$. Draw $R$ fitters independently from this mixture. The expected sum of squared deviations $\sum_i(s_i-z_i)^2$ is at most $M/R$. Fix a list attaining this bound. For any eligible $p$, Cauchy--Schwarz gives
+\[
+ \left|\sum_i p_i(s_i-z_i)\right|
+ \le\sqrt{M/(mR)}\le\epsilon/4.
+\]
+The uniform distribution on the worst $m$ scores is eligible. Increasing the number of lowest scores averaged can only increase their mean.
+\end{proof}
+\topic{What is charged}
+Using fixed-width records, the certificate requires
+\[
+ \frac{RH}{M}\le\frac{16H}{3B\epsilon^2}+\frac{H}{4tB}
+ \le\frac1{24}+\frac1{2048}<\frac1{20}.
+\]
+The pool itself occupies $M(r+1)$ bits. Verify the encodings, evaluate $MR$ circuits of size at most $S$, then sort integer vote sums and compare by integer arithmetic. This is polynomial in the explicit input size. Finding a list efficiently is a separate question. The argument uses finite-game sampling \cite{ly} and keeps the sample cost of boosting explicit \cite{boost}.
+\newpage
+\titleline{2 \quad From certificates to a proof circuit}
+Use base-two logarithms. As in HC53 \cite{last}, fix depth $d$, modulus $m_0\ge2$ and integer $A>4$ with $4/A$ below a Williams counting exponent at depth $d+20$ and modulus $m_0$. Put $b=\lceil\sqrt{\lceil\log(n+2)\rceil}\rceil$ and $u=\lfloor(\log n)/A\rfloor$. Use sufficiently large lengths.
+\[
+\begin{array}{c|c|c|c|c}
+ &\text{fit depth, modulus}&S&\epsilon&\text{proof size}\\ \hline
+ \mathrm I&\text{fixed per printer}&2^{2^{3b}}&2^{-b}&2^{2^{4b}}\\
+ \mathrm {II}&d+10,m_0&2^{\lceil n^{2/A}\rceil}&2^{-u}&2^{\lceil n^{3/A}\rceil}
+\end{array}
+\]
+Fitters are ordinary $\ACC$ circuits counting all gates, wires and ports. For modulus $m'$ take $H=64(S+1)\lceil\log(S+r+m'+2)\rceil$. This accommodates padded gate types, wire endpoints and output indices, so $|\mathcal G|\le2^H$. All pool and certificate lengths are $2^{o(n)}$.
+
+\begin{lem}
+If the passing probability reaches V's threshold, every law $Q\le D/\delta$, $\delta=7/(8t)$, admits a fitter of sign correlation greater than $\epsilon/4$ with $\pi$ under $Q$.
+\end{lem}
+\begin{proof}
+Otherwise write $D=\delta Q+(1-\delta)D'$ and mark independent draws from the first component. The expected mark count is $7B/2$. Having fewer than $q$ marks means having strictly fewer than $13B/4$, of probability at most $e^{-B/112}$ by Chernoff. Conditional on a sufficient mark pattern, the first $q$ marked positions have independent law $Q$. If (1) holds, their average ensemble score is at least $\epsilon/2$. Hence at least one constituent fitter has empirical correlation at least $\epsilon/2$ on those positions.
+
+Hoeffding's inequality for signs bounds the passing probability by
+\[
+ e^{-B/112}+2^H e^{-q\epsilon^2/32}< e^{-B\epsilon^2/64}.
+\]
+Here $B\epsilon^2\ge128(H+n)$ and $\epsilon\le1/2$. The union bound pays for individual fitters only, even when the list is selected after inspecting every label. This contradicts the premise.
+\end{proof}
+The first proof used minimax on the finite pool. The next step uses minimax on the population of all addresses. Confusing these two games would omit the cost of generalization.
+\newpage
+\titleline{3 \quad Conditional separation}
+\begin{thm}
+V implies $\PP\ne\NP$.
+\end{thm}
+\begin{proof}
+By Lemma 2 and finite minimax, a distribution on fitters has pointwise correlation at least $\epsilon/8$ outside a set of $D$-mass less than $\delta$. Otherwise condition $D$ on that set. Apply the U3507 amplifier \cite{last,coin}. At a good address the probability of predicting one is at least $(1+\epsilon/8)/2$ for label one and at most $(1-\epsilon/8)/2$ for label zero. OR $2^w$ groups of $w=\lceil32/\epsilon\rceil$ independent fitters ANDed within each group. The two error bounds are $e^{-4}$ and $\exp(-e^2)$, each below $1/16$.
+
+Take the least odd $J\ge\log(16t)$ independent trials. Their majority errs with probability at most $2^J16^{-J/2}\le1/(16t)$ on good addresses. Fix draws giving $D$-error at most $15/(16t)$. By the union bound the resulting circuit passes at least $1/16$ of tests. The cost including majority DNF is $O(Jw2^w(S+1)+J2^J)$ with four extra layers, within the proof budgets on page 3. This construction uses no table of certificates.
+
+Use U3519's hard-length argument \cite{finite}. For each fixed $j\ge2$, infinitely many YES lengths have no proof circuit beating $n^{-10}$ in either proof budget, with depth and modulus bounded by $j$ in I and depth $d+14$ and modulus $m_0$ in II. Otherwise guess a proof circuit and count accepting test seeds after composing it with projections and the 3-CNF. Soundness excludes NO lengths. Hardwire any finite exceptions.
+
+Williams's exact counting theorem \cite{count} gives time $2^{r-r^\alpha}$ with some fixed $\alpha>0$. For I the log size is $n^{o(1)}$ and the list of depth and modulus choices is finite. For II the composite has depth at most $d+20$ and log size at most $n^{3/A}+O(\log n)$. Count the classes separately. The savings absorb polynomial simulation overhead \cite{acc} and descriptions cost $2^{o(n)}$, contradicting the hierarchy.
+
+If $\PP=\NP$, compute the largest such hardness index $2\le j\le n$, or zero. With $2^n$ padding, existence of a proof extending a prefix and existence of a circuit beating soundness are NP tests by explicit enumeration of verifier seeds. Use the perfect-proof requirement in the prefix test. Recompute all scores through $n$ and print the lexicographically first perfect table by prefix search only on positive strict records. All padding, shorter lengths and search decisions cost $2^{O(n)}$. Records are unbounded. V yields infinitely many successful records for fixed parameters. Eventually the proof circuit above contradicts both-class hardness.
+\end{proof}
+\newpage
+\titleline{4 \quad A control separating the finite tests}
+\begin{prop}
+For either fixed fit budget at sufficiently large lengths, some consistently labeled pools pass (1) and fail HC55's finite test.
+\end{prop}
+\begin{proof}
+Take $M$ distinct addresses, possible since $\log M=o(n)$. Give the first $m$ independent fair labels. For any fixed fitter the probability of correlation at least $\epsilon$ there is at most $e^{-m\epsilon^2/2}$. After multiplying by $2^H$ the bound is still less than one. Fix a labeling defeating every fitter. The constant fitters in particular force its signed label sum to have absolute value less than $m\epsilon$.
+
+Give every remaining position label one and repeat the constant-one fitter throughout the certificate. Even the lowest $q$ scores average at least
+\[
+ \frac{q-m-m\epsilon}{q}\ge\frac{1-12\epsilon}{13}.
+\]
+For $\epsilon\le1/32$ this exceeds $\epsilon/2$. Yet the initial $m$ positions defeat HC55.
+\end{proof}
+The separation uses the larger trimmed set and relaxed margin. It concerns finite labeled inputs only. The addresses and labels need not come from the fixed verifier. In particular it proves no strict implication between the two printer hypotheses.
+
+\topic{An unconditional consequence}
+On infinitely many hard YES lengths per fixed budget, for each perfect table separately the probability that \emph{any} certificate passes is below $e^{-B\epsilon^2/64}$. Indeed Lemma 2 and the amplification step would otherwise give a forbidden proof circuit. The statement is simultaneous over all certificate lists on a sampled pool. It does not require the same pool to defeat every perfect table.
+
+\topic{What remains open}
+The new test is in NP on explicit labeled pools by the certificate bound. HC55 used a universal choice of subset followed by an existential fitter. No lower bound on the complexity of that earlier test is claimed. Even an efficient search algorithm on passing pools would not establish the required probability that a printer produces labels admitting such certificates. The sample is much smaller than the full proof, but direct table lookup on the sample still gives no guarantee of fitting within $S$.
+
+\topic{Oracle test}
+Keep the verifier fixed. Give fitters explicitly wired oracle gates and tag an EXPSPACE-complete oracle $O$ with the indexed canonical proof, computable in exponential space by enumeration. Repeating the one-query fitter gives score one. Evaluating the multilinear extension over each finite field by summing weighted Boolean cube entries preserves exponential space. Hence $\PP^O=\NP^O=\NP^{\widetilde O}=\mathsf{EXPSPACE}$. Both universal lifts fail for this convention \cite{aw}. This identifies the reliance on ordinary counting and gives no nonalgebrizing proof of V.
+\newpage
+\titleline{5 \quad What the certificate cannot encode}
+Suppose $t\ge3$ and fix the $M$ distinct addresses of the control. Under independent uniform labels the chance of passing is at most
+\[
+  2^{RH-M(1-h_2(q/M))}\le 2^{-M/20},
+\]
+for large $n$, where $h_2$ is binary entropy. Indeed, positive mean among the lowest $q$ scores forces fewer than $q$ nonpositive scores. Majority with fixed tie breaking thus mislabels fewer than $q$ positions. For each encoded list, count the label strings in the corresponding Hamming ball and take a union bound over the lists. Here $q/M\le 3/10$, $h_2(3/10)<0.9$ and $RH<M/20$. Since $M=4tB$, this probability is below the threshold in V. This calculation is a control, not a randomness claim about the canonical table. With repeated addresses, independent labels per occurrence would generally violate consistency.
+
+\topic{Verification and provenance}
+The argument builds on U3495, U3507, U3512 and U3519. The capped game is related to the project's \href{https://github.com/j15marti/pvsnp/blob/d7c34df21a499175d35671e8571962d0dfeb46b5/research/three_spine_agents/A5_cas_forbidden_region/2026-12-14_181436Z_adaptive_PCP_hardcore_sampler_inversion.md}{U2591}. Here the empirical game is converted to a finite uniform list by a squared-error estimate. The sample-to-population argument then counts individual circuits. The companion checker tests small score matrices, the control and numerical inequalities. It cannot establish the asymptotic premise.
+\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{HC56}
+\end{document}

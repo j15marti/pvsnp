@@ -1,0 +1,12 @@
+ID,Operation,Status,Resource,Provenance
+01,Subset to capped weights,Proved,All H-bit fitters and a count test by Bernstein,HC56 Theorem 1
+02,Short list,Proved,RH less than M/20 excluding input,HC56 Theorem 1
+03,Certificate verification,Proved,MR circuit evaluations plus sort and syntax checks,HC56 page 2
+04,Hidden marked positions,Proved,One union bound on individual circuits,U3519 and HC56 Lemma 2
+05,Population minimax,Proved,Pointwise correlation epsilon/8 except mass 7/(8t),U2591 comparison and HC56 Theorem 3
+06,Coin amplification,Proved,Four extra layers and charged DNF,U3507
+07,Record selection,Conditional on P=NP,All shorter indices and prefix tests,U3495
+08,Canonical pool probability,Open,No known transfer from printer,V
+09,Finite strictness,Scoped,Distinct addresses and arbitrary consistent labels,HC56 Proposition 4
+10,Oracle test,Scoped,Fixed verifier with indexed proof service,U3495
+11,Random label control,Proved for t at least 3,Count certificate lists and Hamming balls,HC56 section 5
