@@ -1,0 +1,25 @@
+Index,Operation,Reference,Source,Scope and costs
+1,Projection source,U3495,https://github.com/j15marti/pvsnp/blob/4d98848d20dfab7e91eed01dcd62547b97315275/latex/HC51_overlap_votes/HC51.tex,Same fixed verifier. Does not assume any small proof.
+2,Partial gate facts,U3541,https://github.com/j15marti/pvsnp/blob/4d98848d20dfab7e91eed01dcd62547b97315275/latex/HC61/HC61.tex,Local truth-table checks.
+3,Prior tests,U3564-U3569,https://github.com/j15marti/pvsnp/blob/4d98848d20dfab7e91eed01dcd62547b97315275/latex/local_demands_2026-12-22/Demands.tex,Sound earlier option with original cost. Separate tests for new branches.
+4,Seed cells,U3570-U3571,https://github.com/j15marti/pvsnp/blob/4d98848d20dfab7e91eed01dcd62547b97315275/latex/HC63/HC63.tex,Comparison with binary-field exact estimates. No cross-field inclusion assumed.
+5,Local proof structure,U3580,https://github.com/j15marti/pvsnp/blob/4d98848d20dfab7e91eed01dcd62547b97315275/latex/cas17_paired_diagonal_2026-12-22/CAS17_Paired_Diagonal.tex,"Local ranked support principle. Different source, no change to its hypothesis."
+6,Boundary rectangles,pnp M49,https://github.com/j15marti/pnp/blob/c80172469dbd35352be87bb2ba149fc6424a87bc/research/agents/portfolio-kernel/2026-12-06_0946Z_M49_PBR_PARTITION_BOUNDARY_RECTANGLES.md,"Comparison for charging rectangle interfaces, different model."
+7,Contraction,pnp DP13,https://github.com/j15marti/pnp/blob/c80172469dbd35352be87bb2ba149fc6424a87bc/research/hcl208/potential/2026-11-24_1845_DP13.md,"Related design comparison, no transfer of the endpoint bound."
+8,Causal rectangles,pvsnp B2,https://github.com/j15marti/pvsnp/blob/9db9f0280ac02b9279df7d46cff0a4dd05689f85/research/three_spine_agents/B2_lsc_direct_lower_bound/2026-12-14_092248Z_cacc_asymmetric_cut_causal_rectangle_volume.md,Restricted comparison model only.
+9,AIG windows,ABC,https://github.com/berkeley-abc/abc/blob/974660cebca7d71f57cfdc45039bcd4f4e3be6c7/src/opt/res/resStrash.c,Engineering comparison for local support only.
+10,Covered clauses,CaDiCaL,https://github.com/arminbiere/cadical/blob/601d873c26b9061c6f35a5a39d59a18ed175010e/src/cover.cpp,Implementation comparison. No free preprocessing.
+11,Tensor path ordering,cotengra,https://github.com/jcmgray/cotengra/blob/6d7f7578b6d6aaffe7cd4487f8c45992446b63fe/cotengra/pathfinders/path_basic.py,Comparison for contractions. No external optimizer used.
+12,Source,Chen section 5.1,https://chen-lijie.github.io/documents/Che19-journal-version.pdf,Hard unary language and projection verifier parameters.
+13,Contraction,O'Gorman,https://arxiv.org/abs/1906.00013,Relevant background on ordering. Lemma 4 proved directly.
+14,Sum product,Williams,https://arxiv.org/abs/1802.09121,Background for sums of features. All bit costs accounted.
+15,Oracle audit,Aaronson and Wigderson,https://www.scottaaronson.com/papers/alg.pdf,Tests of specified lifts only.
+16,Pairing,Explicit 3-CNF and gates,Paired.tex p. 2,Address variables are shared across seeds. Failure CNF uses a supplied circuit.
+17,Rounding,Lemmas 1-3,Paired.tex pp. 3-5,"Numerical disagreement normalizations, exposed weights and coefficient precision."
+18,Product sums,Lemma 4,Paired.tex pp. 6-8,"At most 2l or 6l leaves, separate orders, charge table sizes."
+19,Disjoint boxes,Lemmas 5-7,Paired.tex pp. 9-13,"All references, targets, paths and relevant local gate assertions charged."
+20,Hard clauses,Theorem 8 and Proposition 9,Paired.tex pp. 14-15,Unconditional for the stated certificates. Does not separate unrestricted solvers.
+21,Approximation,Theorem 10 and Proposition 13,Paired.tex pp. 16 and 20,Normalized L6 error. Approximate spectral norm consequence for projected signs.
+22,Conditional implication,Theorem 11,Paired.tex p. 18,Printer premise open. Previous test retained.
+23,Bounded input ports,Proposition 12,Paired.tex p. 19,Semantic oracle versions only.
+24,Example and tests,python3 check.py,pair.json and results.txt,Finite synthetic three-bit control only. Not the hierarchy verifier.

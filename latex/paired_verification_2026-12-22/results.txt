@@ -1,0 +1,6 @@
+Paired seed, clause and candidate checks: 128
+Score checks, positive minority losses, strict passes at 1/8: 480 360 120
+Exact dyadic sum comparisons across piece orders: 2688
+Tree and list configurations, accepted: 52488 16
+Local gate checks, nonconstant partial passes: 864 72
+PASS. Finite examples only. No hierarchy or printer hypothesis is tested.

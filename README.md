@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Verifying a candidate SAT assignment from both directions · December 22, 2026
+
+[21-page manuscript](latex/paired_verification_2026-12-22/Paired.pdf) · [LaTeX](latex/paired_verification_2026-12-22/Paired.tex) · [Example formula and circuits](latex/paired_verification_2026-12-22/pair.json) · [Checks](latex/paired_verification_2026-12-22/check.py) · [Results](latex/paired_verification_2026-12-22/results.txt) · [Source ledger](latex/paired_verification_2026-12-22/ledger.csv)
+
+**Conditional separation. P versus NP remains open.** Starting with [Local demands](latex/local_demands_2026-12-22/Demands.pdf), we build an explicit width-three SAT instance and clause-failure circuits on the same proof addresses. The circuit supplies witness bits for a specified instance. The succinct generator is the input to the fast verifier. Theorem 11 retains the earlier local-demand option and still requires an unproved assertion about the output lengths of canonical proof printers.
+
+**Forward verification.** Approximate scores can disagree across cells. Lemmas 1–4 charge disagreement by address frequency and evaluate the losses through separately ordered tensor contractions. On infinitely many YES lengths, Theorem 10 bounds the total mass of disjoint easy cells by 2/n^10 for any common codimension below (1/3 − γ)n with fixed positive γ. Each local approximation uses a real combination of explicitly described dyadic trees with the stated normalized L6 error. [HC63](latex/HC63/HC63.pdf) used exact binary-field tests up to n/5. The representation models differ. Proposition 13 gives a further bound on the Fourier spectral norm of nearby signs.
+
+**Backward verification.** The checker pays for the assignment circuit once and for the local proofs actually supplied. Theorems 8 and 11 allow sparse partial gate proofs on disjoint boxes without a small algorithm generating the communication protocol. Proposition 9 counts the input assignments left after observing crossing values. Proposition 12 tests two specified oracle lifts. There is no unrestricted circuit lower bound or completed barrier escape. The example and tests are finite controls. Independent review is pending.
+
 ## Certified strict descent and joint SAT circuit repair · December 22, 2026
 
 [Conditional proof](latex/exact_descent_2026-12-22/Descent.pdf) · [LaTeX](latex/exact_descent_2026-12-22/Descent.tex) · [Checks](latex/exact_descent_2026-12-22/check.py) · [Results](latex/exact_descent_2026-12-22/results.txt) · [Ledger](latex/exact_descent_2026-12-22/ledger.csv)
