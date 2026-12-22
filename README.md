@@ -1,4 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
+## One deterministic clock and a SAT error test · December 22, 2026
+
+[Research note PDF](latex/Counterexamples/Counterexamples.pdf) · [LaTeX](latex/Counterexamples/Counterexamples.tex) · [Bibliography](latex/Counterexamples/Counterexamples.bib) · [234-source inventory](latex/Counterexamples/inventory.csv) · [Resource ledger](latex/Counterexamples/ledger.csv) · [Checks](latex/Counterexamples/check.py) · [Results](latex/Counterexamples/results.txt)
+
+**P versus NP remains open.** Start with Section 9, Theorem 9. One fixed deterministic program tests proposed proofs of its own timeout. If it halts by its cap, the last SAT query it recorded is a false NO. Under P = NP the selected solver eventually stabilizes, and a description small enough to fit the search clock would force that impossible halt. The missing theorem is an upper bound on the minimum charged description in the eventual-timeout case. Section 9 gives a sufficient rate depending on the candidate clock.
+
+**What changed.** The construction combines the fixed source of U3483, CAS-17 training and the U3657 projection argument. It allows separate local answers, charges the circuits for choosing them when printed, and avoids requiring an attached resolution proof. Sections 1–8 give a separate, unconditionally satisfiable family recording errors in all returned proposals. Sections 10–14 test sharing, compare the earlier approaches and explain the limits of the fixed-source oracle tests. U3669–U3671 cover the scoped results. No strict implication between the different earlier hypotheses or barrier escape is claimed.
 
 ## A decision query for mixed gate dimension · December 22, 2026
 

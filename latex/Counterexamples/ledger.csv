@@ -1,0 +1,12 @@
+component,what_is_charged,excluded_shortcut,status,location
+Tableau compiler,Program and self-input plus O(n)-bit addresses and polynomial local access,Reading an exponential table for free,Construction,Section 1
+Affine fibers,Row gates and extra directions plus separately bounded row and kernel witnesses,Assuming coefficient access evaluates a dense form,Unconditional sufficiency,Sections 2 and 3
+Polynomial calculus,Degree and row and line widths plus all indexing circuits,Ignoring degree overflow,Unconditional sufficiency,Section 4
+Semantic descriptions,One per block and bounded local responses,None of the selector circuits assumed free in the printer,Fixed polynomial hierarchy depth,Section 4
+Printed proposal,Entire unary cap plus serialized response circuits plus wiring,Assuming local witnesses already have a global selector,Search under P=NP,Sections 5 and 6
+Counterexamples,Simulation and guessing and verification inside external clock,Trusting candidate without an independent violation test,Unconditional,Section 5
+Final query,All query bits and decision cost and recording,Assuming correctness from training alone,Early emission forces a real false NO,Section 7
+Timeout mode,Direct deterministic tableau and its independent certificates,Using self-justifying proof rules,Unconditional reduction,Section 8
+Minimal target,Self-input training and doubling plus full validation and final SAT call,Reading a constant timeout bit as a proof,Open vanishing-rate bound,Section 9
+Control examples,Dense dependencies after restriction and explicit data acquisition,Transferring a restricted observation cost to arbitrary SAT,Unconditional controls,Section 10
+Oracle tests,Ordinary source remains fixed while direct circuits gain queries,Claiming a full barrier escape from one failed lift,Scoped negative tests,Section 11

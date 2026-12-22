@@ -1,0 +1,6 @@
+Affine images | 5,036 cases passed
+Extensions | 1,048,576 cases passed
+Abstract soundness | 87,380 cases passed
+Polynomial identities | 6,280 cases passed
+Quadratic and parity controls | 2,728 cases passed
+Finite checks only. No collapse or asymptotic size bound is tested.

@@ -1,0 +1,347 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=15pt,headsep=18pt,footskip=28pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,xcolor,fancyhdr}
+\usepackage[T1]{fontenc}
+\definecolor{ink}{HTML}{132F47}
+\definecolor{sea}{HTML}{00665F}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}COMPLEXITY THEORY\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{ink}22 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Counterexamples and short descriptions}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\Bad}{\mathsf{Bad}}\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\F}{\mathbb F_2}\newcommand{\len}[1]{\lvert #1\rvert}
+\newcommand{\heading}[1]{\par{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\src}[2]{\href{https://github.com/j15marti/pvsnp/blob/75b43eaa9b69987dedbb81007f73ec5eb971fe87/#1}{#2}}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\ex}{\mathsf{EXPSPACE}}
+\newcommand{\block}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{sea!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\begin{document}
+{\sffamily\color{sea}\bfseries PROOF STRATEGY \quad / \quad STATUS: OPEN}\par
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}A satisfiable formula that demands\\errors in its own proposed proofs\par}
+{\large\color{ink}Uniform search, backward extension and the remaining size question\par}
+\bigskip
+\heading{What the construction proves}
+We construct a single family $F_n$ of ordinary, exponentially long 3-CNFs with polynomial-time clause indexing. Each formula is satisfiable for all large $n$. An accepting assignment contains a counterexample to \emph{each} proposed proof printed by a short program within a fixed exponential time limit. This includes proposals that describe an assignment and proposals that merely guarantee that some assignment exists.
+
+The central distinction is between printing a proof and proving that one exists. We rule out fast printing of a complete valid proposal on this family unconditionally. If $\PP=\NP$, even existence is ruled out at a smaller exponential scale. The second assertion follows by searching an explicit bounded-quantifier predicate. Neither assertion by itself separates the classes.
+
+\block{\textbf{Open target for the satisfiable family.} Let $K_n$ be the minimum description cost for the single designated block of Section~\ref{sec:blocks}, allowing separately chosen local responses. Prove for this specific sequence of blocks that
+\[
+                 \liminf_{n\to\infty}\frac{\log_2(2+K_n)}{n}=0 .
+\]
+This suffices for $\PP\ne\NP$. No algorithm finding the descriptions is required. In fact we need this bound only in the eventual-timeout case. Each sufficiently late emission gives a SAT error (Corollary~\ref{err}).}
+
+\heading{Why use this family?}
+A delayed hierarchy argument must align true instances, affordable verification, and the simulated solver's clock. Here all sufficiently late instances are true by soundness. The only remaining alignment is size on an infinite subsequence. The direct mode allows arbitrary Boolean sharing. A backward representation can forget every history except a nonempty set of extendible prefixes. Sections~\ref{sec:fib} and~\ref{sec:blocks} give two ways to reduce the structural work further.
+
+\heading{Shortest route}
+For the minimum version go directly to Section~\ref{minimal}. It uses one deterministic timeout tableau and one SAT error test. Its size parameter $J_n$ can even be tested against a positive rate tied to the simulated clock.
+
+\heading{Scope}
+The underlying decision problem is ordinary 3-SAT. The promised sequence alone has the constant YES decision algorithm. Its role is to convert a proposed uniform SAT algorithm into a forbidden search procedure. We show precisely how two fixed-source oracle lifts fail. We do not establish an unconditional, nonrelativizing or nonalgebrizing separation. The final pages compare the previous routes and record the barrier tests.
+
+\pg{An ordinary source with independent parts}\label{sec:source}
+Fix a binary encoding of deterministic printers, and a universal nondeterministic machine $U$ with polynomial simulation overhead. A string $x$ of length $n$ begins with a length-framed program. For every binary string $p$ of length at most $\lfloor\log_2 n\rfloor$, run the program on $(x,p)$ for at most $2^n$ simulated steps. A malformed program rejects. Use the ordinary bounded accepting-computation formula for each run. Set
+\[
+          F_x=\bigwedge_{|p|\le\lfloor\log_2 n\rfloor}F_{x,p}
+\]
+on disjoint variables. Thus $F_x$ is satisfiable exactly when \emph{every} block has an accepting path. There are fewer than $2n$ blocks. The program used later is the same in every block. The separate $p$ is data.
+
+\heading{A concrete indexing convention}
+Use a fixed finite-alphabet one-tape simulation with an input track, a clock and a bit of nondeterministic choice at each time. A multi-step transition can be split into finitely many binary choices. After the simulated time cap the head returns to the origin with a latched answer. Choose a power-of-two horizon $H=2^{cn}$ covering this fixed overhead and $8H$ circular cells with the start at the origin. The active portion cannot wrap around to meet itself. Require the initial row and the accepting flag at the final origin.
+
+A cell in the next row is a fixed Boolean function of three current records and the time's shared choice bit. Encode each such Boolean function by a constant-size circuit with fan-in two and its Tseitin clauses, with equivalence in both directions. The initial row forces well-formedness, and induction forces every next row to be the chosen legal successor. Conversely an accepting path fills all gate variables. Clauses have width at most three. Pad unused slots by tautologies, with at least one variable in each block. This is the usual tableau construction \cite{cook}.
+
+A block, time, position, gate type and local offset require $O(n)$ bits. Given $x$ and a clause address, the indices and signs follow by fixed field parsing, binary arithmetic and input-bit access in polynomial time. Use disjoint fixed-length address fields, padding extra blocks by a trivial accepting formula, and unused variables by free bits. Thus the lengths are $2^{O(n)}$ and the decoder is fixed \emph{before} the program in $x$ is chosen. This removes any recursive call to an undecided satisfiability predicate.
+
+\heading{A checkable proposal}
+Write $\Bad(x,y,c)$ for a fixed deterministic polynomial-time error test, with $|c|\le b(n+|y|)$ for a fixed polynomial $b$. Malformed proposals have a designated error. Validity means no error exists. The requisite soundness is
+\[
+                   (\forall c\ \neg\Bad(x,y,c))\ \Longrightarrow\ F_x\in\SAT .
+\]
+The direct mode of $y$ is an ordinary circuit returning one bit per variable index. An error is a clause it falsifies. The additional mode below certifies existence without returning bits. No oracle gates are admitted.
+
+\pg{Backward verification by affine fibers}\label{sec:fib}
+Work inside one block with $N$ variables and a fixed order. Allow a different order through charged circuits for a permutation and its inverse, checked on every index. A cut $i$ has a conjunction $D_i$ of rows on the first $i$ variables, where $D_0$ is true and $D_N$ is exactly the block formula. Endpoints are defined by the checker. Interior rows are Boolean circuits on at most $w$ affine forms on the prefix over $\F$. One ordinary circuit supplies the local Boolean description, offsets and any requested coefficient from a cut, row, slot and position. Coordinate forms include all raw literals. Pad rows by true predicates.
+
+\heading{The local implication}
+For every $i<N$ and ordered pair $j_0,j_1$ of next rows (repetition allowed), let $E_b$ mean that row $j_b$ fails after the new bit is fixed to $b$. It suffices to certify
+\[
+               E_0(u)\wedge E_1(u)\quad\Longrightarrow\quad
+               \text{some row of }D_i\text{ fails at }u.                 \tag{1}
+\]
+Indeed, if both choices failed from a prefix satisfying $D_i$, picking one failed row for each would violate (1). Induction constructs a full satisfying extension. No requirement is made to retain all prefixes that can succeed.
+
+\heading{The local responses}
+For each pair choose at most $s$ extra affine forms with explicitly supplied offsets and small circuits giving their coefficients. Include both sets of child forms after substitution. For every assignment $\lambda$ to this combined list on which both children fail, require either an inconsistency certificate or a single old row that fails on the \emph{entire} fiber of $\lambda$. The old row may depend on $\lambda$.
+
+\begin{lem}[Exact test for a fiber]\label{lem:fiber}
+The response can be checked by existentially listing affine dependencies and then universally inspecting one column or one vector of form values. The list length is polynomial in the number of forms, independent of the prefix length.
+\end{lem}
+\begin{proof}
+Write the combined list, adjoining the suggested old row's forms if present, as $Au+b$ with $m$ entries. Supply at most $m$ vectors $d$ with $d^\top A=0$. Check each equality one column at a time. Universally inspect $v\in\F^m$ agreeing with $\lambda$ on the original entries and satisfying all $d^\top v=d^\top b$. Require that no such $v$ exists for inconsistency, or that the old row fails on every such $v$. All actual evaluations survive the checks. Conversely a basis of the left kernel makes the surviving set exactly the image, since $(\ker A^\top)^\perp=\operatorname{im} A$. This proves completeness for the stated test. The checker never constructs the whole matrix.
+\end{proof}
+\pg{What has to survive sharing?}
+\begin{prop}[A sufficient rank bound after substitution]\label{rank}
+Fix the pair and let $L$ be the span of the linear parts of its substituted forms. Suppose a collection of old rows has failure sets covering the joint failure set. If the span of all their linear parts modulo $L$ has dimension $s$, then $s$ additional forms suffice for this pair. They can be selected from old slots.
+\end{prop}
+\begin{proof}
+Choose representatives of a basis modulo $L$. Fixing their values and the child values fixes every selected row's inputs, including its offsets. In a nonempty joint-failure fiber take one point, use the covering property to pick a failed old row, and observe that it fails everywhere on the fiber. Empty fibers use Lemma~\ref{lem:fiber}. Each representative costs one old index and slot, with the original coefficient circuit reused. No list of the entire cover is printed.
+\end{proof}
+Minimize this sufficient rank over all covering subfamilies, orders and valid descriptions. In particular, duplicated forms and old rows outside the cover cost no extra direction. The fiber test itself can cost less than this sufficient bound. A count of wires across a chosen implementation cannot force a lower bound on this minimum.
+
+\heading{A tight example for a specified transition}
+Take old variables $z,x_1,\ldots,x_s$ and old rows $(z\lor[x\ne a])$ for all $a\in\F^s$. The next system has just $z=1$, ignoring the new bit. For $z=0$ exactly one old row fails at each $x$. Fewer than $s$ extra linear observations leave a fiber with two distinct $x$'s. No old row fails on that whole fiber. Exactly $s$ suffice, even though $2^s$ distinct old rows are needed over the fibers. Replacing the old system by its equivalent single row $z=1$ reduces the cost to zero. This is why no lower bound is inferred for the minimized problem.
+
+\heading{Relation to previous projection arguments}
+With coordinate forms, old clauses and at most one covering row per consistent pair of bad raw patterns, the argument contains the following earlier case. Keep completed clauses and blockers of all minimal nonextendible pinnings for the unfinished clauses. A violated previously completed clause covers the pair immediately. Otherwise the union of the two failing patterns, if consistent, cannot extend to satisfy the old unfinished clauses, since either fresh bit violates one of their consequences. It contains a minimal bad pinning. Its blocker covers the whole fiber. This requires the sound, complete and short index of U3657, not the ability to enumerate minimal pinnings for free.
+
+For an XOR chain with all inputs first and even parity required, the exact input projection excludes all odd strings. Any raw CNF for it needs $2^{N'-1}$ clauses of width $N'$ on $N'$ inputs, since freeing one bit allows both parities. One affine row suffices. A full chain can keep total parity after the last input and add one running-prefix equality per auxiliary bit. Each forbidden pair in an insertion either violates a retained equality or asks the fresh parity bit to disagree with its unique value for both choices. At the final cut use the actual clauses, whose violation conflicts with one of the neighboring equalities, using their forms as additional observations. A final unused dummy bit allows this check after all real insertions.
+
+\pg{A second local test and the exact charge}\label{sec:cost}
+\heading{Nonlinear rows}
+As an alternative for a whole block let $D_i$ consist of indexed multilinear equations $P=0$ of degree at most $d\ge3$ in the Boolean ring over $\F$. A row index and a sorted list of at most $d$ prefix positions determine a coefficient by a charged circuit. A final clause is represented by the product of its literal-failure indicators set to zero, with repeated variables reduced using $x^2=x$. This product has degree at most three.
+
+For each pair in (1), a local response is an indexed polynomial-calculus refutation \cite{cei} from the old equations and the two failure equations $P_b(u,b)+1=0$. Circuits indexed by line number give the rule, earlier operands and, on request, any monomial coefficient. The allowed rules are axioms, the zero polynomial, addition and multiplication by one variable. Insist on strictly earlier references and a final constant $1$ interpreted as $1=0$. Require zero coefficients above degree $d$.
+
+\begin{lem}[Coefficient check]
+Universal tests of one line and one monomial through degree $d+1$ suffice for soundness.
+\end{lem}
+\begin{proof}
+For an old monomial $S$, substitution of the fresh bit gives coefficient $c_S+b c_{S\cup\{i+1\}}$, before toggling the constant for failure. For multiplication by $x_j$ the answer is zero when $j\notin S$, and otherwise $c_S+c_{S\setminus\{j\}}$. Addition is pointwise. At degree $d+1$ compare with zero, which rejects overflow. No allowed rule raises degree by more than one. All equalities are consequently identities of Boolean functions. A common solution would make every line vanish, contradicting the last line. This proves (1).
+\end{proof}
+
+\heading{Two levels of description}
+Let $K(x,p)$ be the least $K\ge1$ such that block $p$ has one of the three descriptions with budget $K$. For the whole formula take the maximum over its blocks. In a direct block the circuit gives a satisfying assignment. In the other modes an outer description gives the indexed systems. A local response may be chosen separately after its challenge, as in Section~\ref{sec:fib} or above. Bound each serialized outer description and each response separately by $K$, including address fields it declares, gates, wiring, constants, line and row index widths, unary $w,s,d$, and all routing. The standard input and tableau addresses cost $O(n)$ in the verifier. No succinct circuit may declare an uncharged exponential number of input pins. A line or row index of $k$ bits refers to $2^k$ slots, padding by zero lines or true rows as needed.
+
+The semantic decision problem, given $(x,1^K)$, has fixed prefix
+\[
+ \exists\,\text{descriptions}\quad
+ \forall\,\text{pairs}\quad\exists\,\text{forms or proof}\quad
+ \forall\,\lambda\quad\exists\,\text{row and dependencies}\quad
+ \forall\,\text{local checks}.
+\]
+The matrix is polynomial in $n+K$. Include block and cut in each pair. Shorter modes pad unused moves. Syntax, order and range are checked as well. The total outer cost is $O(n(K+1))$ up to framing. At this stage no circuit for selecting arbitrary local responses has been assumed.
+\pg{A single fixed family of counterexamples}\label{sec:machine}
+\heading{The actual error predicate}
+Complete the definition of $\Bad$ from Section~\ref{sec:source}. A printed $y$ contains a unary bound $K$, the descriptions and ordinary circuits selecting the later existential responses as functions of the earlier challenges. These circuits are charged in full in $|y|$ and need not themselves fit $K$. All responses must fit their semantic bounds. An error is a failing syntactic test or a tuple of universal choices that makes the polynomial-time matrix false after using the supplied response circuits. Invalid universal encodings are ignored. Fix polynomially padded domains and a sufficiently large polynomial $b$ once and for all. Thus the error check is deterministic in time polynomial in $n+|y|$. By the preceding inductions a valid $y$ implies $F_x\in\SAT$.
+
+\heading{The program in the input}
+Fix a small rational $\alpha>0$ and $L=2^{\lfloor\alpha n\rfloor}$. The following single program $G$ runs on $(x,p)$. It simulates the deterministic printer coded by $p$ on $(x,p)$ for $L$ steps. If the printer halts, take its output $y_p$. A timeout or invalid printer gives a fixed malformed string. Guess one string $c$ of length at most $b(n+|y_p|)$ and accept precisely when $\Bad_p(x,y_p,c)$. Here the output tag selects either the whole-formula test $\Bad$ above or its restriction to a proof of block $p$ alone. The latter uses exactly the same rules, restricted to the designated block. Both modes imply satisfiability of block $p$ whenever valid.
+
+The simulation, clocks, output, guessing and checking take at most $C(n+L)^a$ steps with fixed $a,C$ for this implementation. Choose an integer $m>2a$ and implement $\alpha=1/m$ by integer division. The degree $a$ can be fixed independently of $m$ by using the same counter routine. For large $n$ this fits $2^n$ steps. Let $x_n$ be the framed code of $G$ padded with zeros to length $n$ and $F_n=F_{x_n}$. There is no call from $\Bad$ to $G$ other than inspecting the syntax of the tableau via the independent decoder.
+
+\begin{thm}[Simultaneous counterexamples]\label{th:hard}
+For all sufficiently large $n$, $F_n$ is satisfiable, and no printer of length at most $\lfloor\log_2 n\rfloor$ outputs a valid global or own-block $y$ on $(x_n,p)$ within $L$ steps.
+\end{thm}
+\begin{proof}
+If some printed $y_p$ were valid, soundness would make block $p$ satisfiable in either mode. It would have an accepting computation, exhibiting a counterexample to that same $y_p$. Hence every output has a counterexample. The time bound lets each block guess and verify its own counterexample. The disjoint union of their accepting tableaux satisfies $F_n$.
+\end{proof}
+
+The result is unconditional. Hardwiring the assignment tables gives $K(x_n,p)\le 2^{O(n)}$ at these lengths. A valid global proposal is available that way. The theorem restricts the resources for printing it.
+
+
+\pg{Reducing all blocks to one designated computation}\label{sec:blocks}
+\begin{lem}[From separate responses to a printed proposal]\label{lem:search}
+If $\PP=\NP$, there is a uniform deterministic algorithm that, on $(x,p,1^K)$, reports absence of a budget-$K$ block description or prints a valid own-block $y$. Its time, including output, is polynomial in $n+K$ with a fixed exponent.
+\end{lem}
+\begin{proof}
+The prefix in Section~\ref{sec:cost} has fixed depth. Starting from its polynomial matrix, eliminate an existential block by the Cook reduction and a correct SAT algorithm, and a universal block by negating the counterexample test. Every step has polynomial overhead. Search for the first outer description in lexicographic order by fixing one bit at a time and testing the remaining quantified statement. Pad the strings to their prescribed lengths.
+
+Now do the same for each later existential move, on input the preceding universal choices, with the previous moves computed as necessary. This gives deterministic polynomial-time response algorithms, totalized with defaults off the winning histories. On the chosen true outer description, induction on the moves gives a winning response to every valid challenge. Compile their clocked computations into ordinary Boolean circuits, hardwiring $x,p,K$ and the chosen description. A polynomial-size tableau unrolling suffices and can be printed in polynomial time. Include all these gates and $1^K$ in $y$. There is no uncharged universal table of responses.
+\end{proof}
+
+\heading{Fix the printer without knowing a SAT algorithm}
+Use the finite training idea of CAS-17. Enumerate deterministic SAT programs paired with polynomial clocks, including multiplicative constants. Make a fixed dovetailed enumeration of candidate and finite-input pairs. Clock the run, compute the exact answer by exhaustive search and permanently mark an index on a disagreement. The first $n$ steps of this enumeration, recomputed from scratch, give the least unmarked index $i(n)$. If a polynomial SAT algorithm exists, all indices below the first correct one are eventually marked and the first correct one never is.
+
+Fix one printer $p_0$. On $(x,p)$ it performs that training and runs the construction in Lemma~\ref{lem:search} with candidate $i(n)$, for $K=1,2,4,\ldots$, with the following final check on any reported success. Construct the ordinary 3-CNF $Q(x,p,y)$ encoding $\exists c\,\Bad_p(x,y,c)$ by a deterministic Cook reduction for the proposed own-block $y$. Ask the very same clocked candidate about $Q$. Halt and print $y$ only if the answer is NO. Otherwise continue doubling. Candidate answers are totalized to bits. Use a uniform syntactic compiler from each clocked candidate to its search and response programs. For every fixed correct candidate the usual time bounds are effective by composition of the clocks. All work, including this final check, counts against the external cap.
+
+\block{Set $K_n=K(x_n,p_0)$. The string $p_0$ has constant length and occurs for all sufficiently large $n$. All other blocks can be deleted when studying this target. Even the designated block remains unconditionally satisfiable by the same proof.}
+\pg{The separation criterion and what it does not give}
+\begin{thm}[Single-block implication]\label{th:main}
+If $\PP=\NP$, then for some $\delta>0$ and every sufficiently large $n$,
+\[
+                             K_n>2^{\delta n}.
+\]
+Consequently $\liminf_n \log_2(2+K_n)/n=0$ implies $\PP\ne\NP$.
+\end{thm}
+\begin{proof}
+Under the assumption, $i(n)$ has stabilized to a fixed correct program. With it the cost of training and all trials through any power of two $K$ is at most $C(n+K)^a$ for fixed $a\ge1,C$, absorbing simulation and the number of trials. Take $\delta=\alpha/(3a)$. If $K_n\le2^{\delta n}$ the first adequate power is at most $2^{1+\delta n}$. The total cost through that trial is less than $2^{\lfloor\alpha n\rfloor}$ for large $n$. The correct final check on that valid proposal returns NO. The printer would output a valid certificate for its own block, contrary to Theorem~\ref{th:hard}.
+\end{proof}
+
+\begin{cor}[An actual false negative or a timeout]\label{err}
+For each sufficiently large $n$, if the designated printer emits $y$ within its cap, the last SAT call before printing is a false NO on the explicit formula $Q(x_n,p_0,y)$. Every satisfying assignment of its block supplies the challenge needed to construct a witness to that error. If there are infinitely many such emissions, $\PP\ne\NP$.
+\end{cor}
+\begin{proof}
+Printing requires NO. Theorem~\ref{th:hard} supplies an error $c$, recorded on the accepting path. Run the deterministic error checker on it to fill the Cook variables. This satisfies $Q$. Under equality, the training candidate is eventually correct, so only finitely many such calls can occur.
+\end{proof}
+
+\block{\textbf{A narrower sufficient target.} It suffices to show that if the designated printer eventually always times out, then the designated blocks have descriptions of vanishing lower exponential rate. On those lengths the malformed default has a fixed error. Only the simulation leading to timeout remains potentially expensive. A timeout alone proves no description bound.}
+\heading{The two costs}
+An explicit formula of length $M=2^{\Theta(n)}$ may take $M^t$ time to solve under equality. This is compatible with all the conclusions above. The contradiction uses polynomial time in $n+K_n$, with an arbitrarily large fixed exponent. Even a bound $K_n\le2^{0.01n}$ would leave a gap for unknown $a$. An infinite subsequence of vanishing rates suffices. No rate of convergence or computable choice of good lengths is needed.
+
+\heading{A warning about constructive strategies}
+A fast printer of complete, valid global proposals on infinitely many lengths would already contradict Theorem~\ref{th:hard}, independently of equality. A structural proof of the open target can instead leave choices nonuniform, or give a small semantic description with no efficient way to select all responses. A printer for one \emph{other} designated block is not excluded by the theorem. Only the exact self-input or the global assertion is protected.
+
+
+\pg{How far does the timeout simplification go?}
+For a fixed printer $p$ define $T_{x,p}$ by the deterministic bounded simulation that accepts exactly when $p(x,p)$ has not halted by the end of step $L$. Use a separate deterministic tableau, with a clock and a final timeout bit. Its clause decoder is polynomial in $n$ and its length is $2^{O(n)}$. This compiler inspects the syntax of a bounded computation. It never determines its outcome to print a clause.
+
+\begin{prop}[A certificate for timeout alone]\label{tout}
+One may add a fourth own-block mode in the definition of $\Bad_p$: apply any of the three tests directly to $T_{x,p}$. Fix this choice before coding $G$ and $p_0$. All preceding theorems hold for the resulting family, with the minimum also taken over this mode. Thus the only upper bound needed in the eventual-timeout case can concern a deterministic timeout tableau alone.
+\end{prop}
+\begin{proof}
+A valid certificate in the fourth mode entails actual timeout. In that event $G$ selects its malformed default, where an error exists by definition. Consequently block $p$ has an accepting path. This implication uses only the designated error for malformed input, independently of any claim about the validity of the proposed proof. The test for a timeout-tableau certificate uses the three original tests and never recursively invokes the fourth mode. Its semantic prefix has the same fixed bound. Thus soundness, search, timing with a suitably small fixed $\alpha$, and the final error check all follow verbatim. In particular, if a printer manages to emit a timeout proof for itself before the clock expires, that proof is false.
+\end{proof}
+
+\heading{A specific target for an ordinary gate argument}
+For the all-YES family take the four-mode version. Conditional on eventual timeout, the output bit of the timeout tableau is constant. Applying (1) still requires a short certificate that this bit agrees with legal transitions. An effective first attempt is to keep the clock, pending call and simulated return gates, and delete work cells that cannot influence a halt before the cap. With the usual local tape rules a cell at distance greater than the remaining number of steps from every possible reader can be discarded. This follows by induction since dependencies move at most one cell per step. At mid-run the remaining distance is still of order $L$. This elementary pruning supplies no vanishing exponential rate.
+
+One also cannot assert that the last answer is correct just by giving the candidate's code. A proof by SAT self-reduction would have to justify the answers on the actual query sizes and all necessary descendants. If the argument assumes soundness of an added proof rule to verify that very rule, the proof of Theorem~\ref{th:hard} becomes circular. The fourth mode avoids this by testing an independent deterministic tableau.
+
+\pg{The minimum version needs only one deterministic clock}\label{minimal}
+The counterexample family explains how to keep every block satisfiable. For a separation attempt alone, the following smaller construction removes the outer nondeterministic machine altogether.
+
+\begin{thm}[Deterministic alternative]\label{minimaltheorem}
+There is a fixed deterministic program $D$, receiving $(d,1^n)$ with $d$ its own framed code on the designated inputs, with the following properties. Write $T_n$ for the ordinary 3-CNF of the statement that $D(d,1^n)$ has not halted by $2^n$ steps. Let $J_n$ be the minimum cost for $T_n$ in the three original modes of Sections~\ref{sec:fib}--\ref{sec:cost}, with $J_n=\infty$ if it is unsatisfiable. Then
+\[
+\begin{array}{ll}
+ D\text{ halts by the cap} &\Longrightarrow\text{a recorded SAT answer is a false NO},\\
+ \PP=\NP &\Longrightarrow\exists\delta>0\ \forall n\gg1:
+                       \quad 2^{\delta n}<J_n<\infty .
+\end{array}
+\]
+Here the simulation history for a deterministic run can use a fixed choice sequence of zeros.
+\end{thm}
+\begin{proof}
+First fix the ordinary decoder of a deterministic timeout tableau for any code $d'$ on $(d',1^n)$. It is the convention of Section~\ref{sec:source}, with the timeout flag asserted, and with horizon enlarged by a fixed polynomial in the code length if needed. Use the printer of Section~\ref{sec:blocks}, targeting \emph{only} this timeout tableau for the code supplied as data. Loop on the doubling budgets forever unless the clocked SAT candidate says NO on the explicit counterexample formula for the proposed proof. In that case halt, retaining the query and answer. Fix the resulting code $d$. The budget $2^n$ is applied externally, including all query formation, record keeping and simulation.
+
+If the program halts within the cap, the formula whose proof was offered is false. Soundness of the test implies a counterexample exists, so this particular NO is wrong. If equality holds, training stabilizes. The program cannot halt by the cap for large $n$, so $T_n$ is true and the finite table certificate exists. Lemma~\ref{lem:search} would make it halt by the cap if $J_n\le 2^{\delta n}$ with $\delta>0$ sufficiently small, a contradiction.
+\end{proof}
+
+\block{\textbf{Priority.} Prove that if this single deterministic machine eventually always times out, then $\liminf_n\log_2(2+J_n)/n=0$. Infinitely many early halts would themselves refute equality. This is a sufficient target, with no converse asserted. The all-YES family and this deterministic construction have different clocks and different formulas. No transfer of a size bound between them is presumed.}
+
+\heading{A weaker quantitative target with a computable scale}
+Let $a_n\ge1$ be the integer time exponent obtained by syntactically composing the current candidate's clock with the fixed search, circuit printer and final test. Take a conservative exponent for the total through any dyadic bound $K$, of the form $C_i(n+K)^{a_n}$ for a fixed correct candidate $i=i(n)$, including training. One can compute the exponent from the clock index alone. Its value stabilizes under equality, although the algorithm need never detect stabilization. In the eventual-timeout case it suffices to show
+\[
+ \liminf_{n\to\infty}\left(\frac{\log_2(2+J_n)}{n}-\frac{1}{a_n+1}\right)\le0 .
+\]
+Indeed under equality take the eventual $a$ and choose $1/(a+1)<\gamma<1/a$. Infinitely many lengths satisfy $J_n\le 2^{\gamma n}$. The necessary doubling and search cost is then $O(2^{a\gamma n})<2^n$ for large such $n$, a contradiction. A zero lower rate suffices for this test. A positive rate tied to the actual exponent may also suffice. This is a relaxation of the numerical demand, without a claim of strict logical separation.
+\pg{Two stress tests for the structural step}
+\heading{Exact projection can be unnecessarily expensive}
+Let $x_1,\ldots,x_{2r}$ precede all auxiliary variables of a gate encoding of
+\[
+                     q(x)=\bigoplus_{j=1}^r x_{2j-1}x_{2j}=1 .
+\]
+At that cut exactly the zeros of $q$ are forbidden. Every affine flat $a+V$ contained in the zeros has $\dim V\le r$. Indeed the second difference in $u,v\in V$ gives
+\[
+  0=\sum_j(u_{2j-1}v_{2j}+u_{2j}v_{2j-1}).
+\]
+The bilinear form is nondegenerate, so $V\subseteq V^\perp$. There are $2^{2r-1}+2^{r-1}$ zeros, by summing the signs $(-1)^q$ independently over the pairs. Any exact cover by forbidden affine flats therefore needs more than $2^{r-1}$ flats, regardless of how many equations one allows in each. This counts flats, not arbitrary nonlinear predicates. The assignment with only the first two bits set, and its gate values, is easy. The winning-prefix rule avoids paying for the exact projection.
+
+\heading{Why exact control of the clock still matters}
+Take any truth table $T$ of $D=2^m$ bits and another string $z$ of length $D$. Form unit clauses fixing $x_i=T_i$, impose $y_0=0,y_D=1$, and impose
+\[
+                y_i=y_{i-1}\oplus x_i\oplus z_i .
+\]
+For each setting of the two input variables to this gate add the single 3-clause forbidding the wrong output. The choice of its output sign depends only on $z_i$. This family is solved by a scan computing the XOR of all $T_i,z_i$, and the unique satisfying assignment when it exists can be streamed. Yet every control bit can flip acceptance.
+
+For most $T$, a circuit answering the $x_i$ on $3D/4$ addresses needs $\Omega(\sqrt D)$ AND gates even with XOR and constants free. To see this, list $h$ AND gates in order. Each input is affine in the raw address and earlier ANDs. Including the output, at most $(2h+1)(m+h+1)$ bits describe these choices after padding. Each output covers at most $2^{H_2(1/4)D}$ tables at Hamming distance at most $D/4$, where $H_2$ is binary entropy. Taking $h=\lfloor\sqrt D/10\rfloor$ gives an exponentially small covered fraction. Conversely computing all indicators of each address half by a binary tree costs $O(\sqrt D)$ ANDs. For each first half, XOR the desired second-half indicators, multiply by the first-half indicator and sum. This matches the order.
+
+The table varies with the explicit input. A decoder with free access to that input has a different cost model. This example separates even acceptance-sensitive lookup difficulty from time to solve the explicit instance. It is not a lower bound on the designated $K_n$.
+\pg{Where an ordinary-circuit argument must enter}
+\heading{An oracle falsification test}
+Freeze the ordinary family, including $G$, the actual printer and the ordinary indexed CNFs. In a lifted representation let the direct assignment circuit use an oracle. Take an $\ex$-complete language $A$ under polynomial-time many-one reductions. Such a language can use a unary space exponent parameter. On $(M,x,1^k)$ decide acceptance within $2^k$ cells by a deterministic machine, stopping at the configuration count. Completeness follows by setting $k$ to a polynomial in the original length.
+
+The bit of the lexicographically first satisfying assignment to a designated block is computable in exponential space. Enumerate assignments using a $2^{O(n)}$-bit counter and scan clauses by index, with a default on empty instances. A polynomial-time reduction to $A$ gives ordinary circuits with oracle queries and description length polynomial in $n$ for this lookup. Hence the lifted zero-rate hypothesis holds. The same reasoning applies to $T_n$ whenever true, so the lifted eventual-timeout implication in Section~\ref{minimal} holds as well.
+
+Use also a multilinear extension $\widetilde A$ on each Boolean cube in a standard finite-field encoding, with polynomial-bit arithmetic for polynomial-length queries. On the Boolean cube it agrees with $A$. Elsewhere one may sum the multilinear interpolation terms over all cube points sequentially and reuse space. Thus both oracles can be simulated in exponential space on polynomial-length queries, while either can furnish the complete Boolean answers. By exhaustive path enumeration in the same space,
+\[
+           \PP^A=\NP^A=\PP^{\widetilde A}=\NP^{\widetilde A}=\ex.
+\]
+In particular the algebraic separation orientation $\NP^{\widetilde A}\not\subseteq\PP^A$ fails \cite{aw}.
+
+\block{\textbf{Interpretation.} With the source held fixed, both lifted size premises hold while both proposed lifted conclusions fail. The ordinary printer cannot call these helper gates. If one rebuilds the universal machine and the diagonal with a matching oracle, the soundness argument can run again, but the source changes. No proof that the missing ordinary upper bound evades both barriers follows from the fixed-source test.}
+
+\heading{A useful falsification criterion}
+Any proposed proof that uses only YES truth, compact input code and bounded arity must explain how it controls the cost of the functions at shared gates. A short index for a coefficient does not evaluate the whole affine form. A short gate-address program does not evaluate a long dependency chain. The local proof rules bypass these operations only when their exact certificates exist. A credible next argument must build such certificates for the specific checker, after charging the guessed counterexample, the solver simulation and every response. The theorem about this size remains missing.
+
+
+\pg{Comparing the earlier proof routes}
+The selection rule is to minimize what one must infer from a uniform SAT solver of unknown polynomial degree. The list below groups related conditional arguments by their unresolved implication. The accompanying source inventory records the manuscript snapshot. It is a screening index, not a claim of independent verification of every archived proof.
+
+\heading{First choice: fixed source with separate local responses}
+The \src{latex/conditional_proof_carrying_fixed_source.tex}{proof-gated source (U3483)} guarantees rejection by checking an explicit resolution refutation. \src{latex/cas17_paired_diagonal_2026-12-22/CAS17_Paired_Diagonal.tex}{CAS-17} uses eventual calibration and opposing labels. \src{latex/cas18_sparse_times_2026-12-22/CAS18_Sparse_Times.tex}{CAS-18 (U3607--U3609)} sharpens partial support and tracks sparse times. We keep training only in one designated printer. Guessing actual violations makes truth unconditional and permits a universal challenge in place of a supplied resolution proof. The source and certificate language have changed. There is no claim of strict implication between the old and new open hypotheses.
+
+\heading{Second choice: hierarchy and approximate witnesses}
+\src{latex/HC65/HC65.tex}{HC65 (U3610--U3613)}, \src{latex/HC66/HC66.tex}{HC66 (U3628--U3631)} and \src{latex/HC67/HC67.tex}{HC67 (U3632--U3637)} develop adversarial patterns, forced YES layers and charged local answers. \src{latex/HC68/HC68.tex}{HC68 (U3645--U3646)} synchronizes clocks. \src{latex/HC69/HC69.tex}{HC69 (U3655--U3660)} permits shared representations and tagged projection. Retain the latter and charge all selectors when they must be printed. The earlier route has a real advantage if only approximate coverage can be obtained. The present direct mode needs every clause correct. A small explicit exception list can be patched at its full address and data cost. A mere fraction of errors does not give such a list.
+
+\heading{Independent circuit route}
+\src{latex/F30_selectable_restrictions_2026-12-21/F30.tex}{F30 (U3514--U3515)} uses pair-complete three-dimensional matching, ordinary gates and selectable restrictions. It must force accumulated savings on minimized circuits. Its intended nonuniform conclusion is stronger than the requested uniform one. \src{latex/decision/Decision.tex}{The decision transfer (U3667--U3668)} places a mixed-dimension charge in an actual SAT decision circuit, but also bounds what that charge alone can prove with free preprocessing. Keep these as tests against hidden sharing. Restricted monotone or bounded-depth lower bounds would need a conversion for a general solver.
+
+\heading{Constructive direction}
+Guarded circulation and exact-one or NAE repair preserve useful local information. Showing polynomial total acquisition across all instances would support the opposite direction. An exact gadget, parity summary or short guard alone gives no such aggregate bound. The 3-CNF encoding here already has a transparent local decoder, so extra gadgets would add an avoidable translation obligation.
+\pg{Which resource inequalities can be used?}
+\heading{Time, space and histories}
+The \src{latex/shared_evidence_2026-12-21/Anchors.tex}{checkpoint argument (U3524)} excludes $\alpha'+j\beta<j+1$ under its stated restrictions on signed evaluation. With two layers and $j=1$ the time exponent must be below two even at subpower space. The analogous live-export comparison charges only writable data crossing cuts. A polynomial-time assumption imposes no such exponent cap, and it gives no bound on aggregate exports. More levels require a correspondingly cheap admission algorithm.
+
+The \src{latex/forbidden_region_audit_2026-12-22/Audit.tex}{reconstruction audit (U3661--U3662)} excludes simultaneous small products $(B+1)\max(P,Q)$ and $(R+1)Q$ on its parity family. The first counts common description times the larger preprocessing or query budget. The second counts private data times query cost. The parity decision on that family is easy. In its fixed-slot layout, the parity scan itself can store a small checkpoint every $\lceil\sqrt M\rceil$ steps on an input of length $M$. Its state has polylogarithmic length. At any requested time replay from that checkpoint and cache the resulting small state. Common description and preprocessing are $M^{1/2+o(1)}$, private cost zero and lookup polylogarithmic. This meets the first product scale up to subpower factors. For the scan this is a model check, without assuming the existence of a polynomial decider for arbitrary SAT.
+
+\heading{Shared and complementary computation}
+A joint SAT question can eliminate costly common functions. Pointwise,
+\[
+ (A\lor B\lor C)\land(\neg B\lor C\lor D)
+ = C\lor(\neg B\land A)\lor(B\land D).
+\]
+If $A=D$, the entire dependence on $B$ disappears. Canonical indexing removes identical descriptions, while minimization can remove even very different descriptions of the same function. This motivates charging additional directions only after substitution. All coefficient and response circuits themselves remain charged. \src{latex/shared_messages_2026-12-22/Messages.tex}{U3663--U3664} and \src{latex/acquisition/Acquisition.tex}{U3665--U3666} give separate message and acquisition tests for their specified interfaces.
+
+\heading{Remaining experiment and theorem}
+Seek a fixed order and a small circuit describing a winning family of rows for the designated block. After every pair of bad extensions, test which old violations remain distinct on its fibers. A subexponential index and subexponential additional dimension along the same infinite subsequence suffice by Proposition~\ref{rank}, provided all row descriptions and response bounds fit. The missing part is finding the covers or an alternative nonlinear certificate on the actual universal simulation. No ordinary SAT time bound supplies that fact.
+
+\pg{What to keep from the other conditional proofs}
+The following eight entries cover the separately titled \texttt{conditional\_} papers in the manuscript snapshot. Each has a different hypothesis. The comparisons concern the resources that would still have to be supplied.
+
+\heading{History prediction and exclusion}
+\src{latex/conditional_history.tex}{Approximate history} and \src{latex/conditional_history_list.tex}{list reconstruction} can tolerate prediction errors with adequate recovery information. Their required agreement and charged recovery data do not follow from fast explicit execution. Retain this alternative if a predictor for a real tableau has an advantage that pays for all anchors and corrections.
+
+\src{latex/conditional_sparse_implicit_refutations.tex}{Sparse implicit refutations} need authenticated exclusions of sufficiently many wrong output blocks. \src{latex/conditional_context_coverage_2026-12-21.tex}{Conditional-context range coverage} permits overlaps, but asks for a large certified packing on each family in its scope. These are useful when exclusions are available. The deterministic alternative asks about one family and has no density or packing parameter.
+
+\heading{Invariants and individual outputs}
+\src{latex/conditional_local_window_invariants.tex}{Local windows} permit many configurations. \src{latex/conditional_plain_invariant_rejection_census.tex}{The rejection census} supplies a rejection count while leaving a coverage question. \src{latex/conditional_proof_carrying_fixed_source.tex}{The proof-carrying source} verifies an attached refutation explicitly. Keep the idea of permissive sets. In the present argument every admitted prefix must have a continuation, while no rejected prefix needs an explanation.
+
+\src{latex/conditional_single_bit_sparse_output.tex}{One sparse output bit} already targets a single observable. A sparse semantic answer gives no upper bound on its native authentication cost. Similarly our one bit of timeout still requires a sound proof.
+
+\heading{Other tools considered}
+Dynamic indexing, typed lookup, hashing, parallel evaluation and canonical sharing can reduce descriptions if the answer functions already have structure. A collision-free index can name a gate without giving its value. Parallel depth leaves total size uncontrolled. The experiments on shared masks and positive exact-one constraints justify testing small local descriptions, with all address and witness costs included. None of those mechanisms alone forces the projection bound.
+
+\heading{Reference problems}
+3-SAT is used for syntax and local checking. The layered evidence languages are different decision problems with bounded alternation. They must not be silently identified with NP-complete problems. A parsimonious positive exact-one translation can be useful for a local gate identity, but must preserve the charged representations before it can improve the size argument.
+
+\clearpage
+\section{Provenance and scope of verification}
+\heading{How to read the accompanying files}
+The inventory lists all 234 tracked TeX files in a pinned repository tree, including component files and earlier versions. Each row has a path, blob identifier, a routing category and a source excerpt where available. A lexical match is not a proof-status determination. The main text compares the distinct routes at their strongest relevant premises. Historical work logs, private drafts and duplicate renderings have not each been independently certified.
+
+The finite checks exhaust small affine maps, test parity and quadratic examples, and enumerate a finite abstraction of the counterexample argument. They check local identities and boundary cases. They do not test a hypothetical SAT solver or furnish the missing asymptotic bound.
+
+\heading{Earlier working notes consulted}
+\src{unconditional.txt}{The unconditional results index} supplies the stable U numbers used in this note. For the constructive direction see
+\href{https://github.com/j15marti/pnp/blob/bb49be4eda0e084e6b486ed138598ed0eb595968/research/hcl201/guarded-dag/2026-11-24_2200_GD22.md}{GD22 on guarded repair}.
+For indexing see
+\href{https://github.com/j15marti/pnp/blob/bb49be4eda0e084e6b486ed138598ed0eb595968/research/agents/nonrelativizing/2026-12-02_024048_SUCCINCT_GUARDED_JUMP_TRACE_EQUIVALENCE.md}{GJT-1 on jump certificates}
+and
+\href{https://github.com/j15marti/pnp/blob/bb49be4eda0e084e6b486ed138598ed0eb595968/research/agents/short-query-compiler/2026-12-05_M49_IAP_INDEXED_AFFINE_PARITY.md}{M49-IAP on indexed parity}. The December 22 review notes motivated separating ordinary input acquisition from a superpolynomial lower bound.
+
+\heading{Relation to the literature}
+The argument uses the local tableau construction \cite{cook}, polynomial calculus \cite{cei} and the oracle distinction of Aaronson and Wigderson \cite{aw}. Circuit-indexed derivations are related to implicit proofs \cite{krajicek}. We verify local claims by bounded quantification and explicitly charge the response functions when used by the machine. Easy-witness results \cite{mw} motivate distinguishing description size from search. No general easy-witness theorem is assumed here.
+
+\bibliographystyle{plain}
+\bibliography{Counterexamples}
+\end{document}
