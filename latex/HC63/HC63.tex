@@ -1,0 +1,433 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Local proof claims on seed subcubes}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC63 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Conditional theorem \quad / \quad Hypothesis H63 is open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\raggedbottom
+\begin{document}
+\titleline{Local proof claims on seed subcubes}
+\boxtext{\textbf{Conditional separation.} H62 implies H63, and H63 implies $\PP\ne\NP$. H63 remains open. The unconditional theorem concerns local representations of proofs for one fixed verifier. It gives no unrestricted Boolean circuit lower bound.}
+\topic{Starting point}
+Use U3495's unary machine \cite{hc,chen,zak} for $L\in\mathsf{NTIME}(2^n)$ outside $\mathsf{NTIME}(2^n/n)$. On $1^n$ its polynomial-time generated projection verifier \cite{bsv,chen} uses a uniform seed $z$ of $r=n+O(\log n)$ bits. Each bit of an $r$-bit query $q_i(z)$ is a constant or a signed seed bit. A polynomial-size 3-CNF on the answers has perfect completeness on YES lengths and soundness $s=n^{-10}$ on NO lengths. A canonical printer runs on $1^n$ in deterministic time $2^{O(n)}$, prints the lexicographically first perfect table or skips, skips NO lengths and prints infinitely often.
+Use the same fixed verifier, padding to $r\ge n$ if necessary, and $n\ge2$. All logarithms have base two.
+
+\topic{Working backward from what suffices}
+To satisfy a clause we need only identify a true literal. A local claim asserts that one particular occurrence is true on some seeds. It incurs no obligation on seeds where the claim is silent. We check every potential disagreement, including between two different seeds, so that a single proof can honor all claims. No common ordering of the bits is needed.
+
+\topic{Working forward from the earlier proofs}
+HC62's U3554--U3555 \cite{prev} separates a counted guard from a proof about a shared Boolean circuit. U3563 \cite{trees} instead measures ranks of a whole proof table using trees aligned within each clause. U3564--U3567 \cite{demands} remove alignment for whole-cube demands. Here independent cells can use bits ignored by the query, and the counted guard remains available. We give a separate cost for checking arbitrary circuits on different groups of seeds under the hypothetical collapse.
+
+\boxtext{\textbf{Main unconditional bound.} On infinitely many YES lengths, in every partition into subcubes fixing $t\le\lfloor n/8\rfloor$ bits, at least a $1-n^{-10}$ fraction of cells require exponential rank for a local cover consistent with a given proof. This holds simultaneously for every proof. With complete answers the range extends to $t\le\lfloor n/5\rfloor$.}
+A second bound in Theorem~\ref{affine} forces $n-O(\log n)$ parity measurements in one term even for polynomial sums of arbitrary integer tables. Both results allow unrestricted sharing in the original computation.
+\newpage
+\titleline{1 \quad What the claims have to prove}
+A cell fixes $t$ coordinates of the seed and leaves $l=r-t$ bits free. Select disjoint cells of a common codimension $t$. They may fix different coordinates. Label every literal occurrence $i$ by its projected query $q_i$ and its required answer $b_i\in\{0,1\}$. For each selected cell $E$ give a Boolean function $f_{E,i}$ on its free bits. We write $f_i(z)$ when the cell is understood.
+
+\begin{lem}[Cell version of U3564]\label{glue}
+A single table can honor every active claim if and only if there is no pair with
+\[
+  b_i\ne b_j,\qquad q_i(z)=q_j(w),\qquad f_i(z)=f_j(w)=1. \tag{1}
+\]
+If in addition every clause has an active occurrence on every selected seed, the table succeeds on at least the selected mass.
+\end{lem}
+\begin{proof}
+At a claimed address choose its unique required value. Give every other address zero. A conflict would force both values. The coverage condition supplies a true literal in every clause.
+\end{proof}
+A claim may vary on a fiber of its own query. A perfect table $P$ gives the special choice $f_i(z)=[P(q_i(z))=b_i]$. In the \emph{complete} version we give the answer functions $P(q_i(z))$ locally and check equality whenever addresses agree, including within one occurrence at different seeds. In the \emph{partial} version we check only (1).
+
+\topic{Binary tree representations}
+A rooted binary tree uses each free bit exactly once. Leaves carry two vectors over $\F$, internal vertices carry explicit bilinear maps of their child vectors, and the output is a scalar. A final linear functional is allowed. Dimensions are at most $B$ and zero functions may use dimension one. The tree may change at every cell and occurrence.
+
+For an edge, write the truth table as a matrix whose rows and columns are assignments on its two sides. Define $\tau(f)$ as the minimum over all trees of the largest binary matrix rank at any edge, with a floor of one. This measure concerns only the local function after all substitutions. A binary tree on the full address need never be supplied.
+\newpage
+\titleline{2 \quad Two linear algebra tests}
+\begin{lem}\label{rep}
+A representation of dimension $B$ exists exactly when $\tau(f)\le B$. A single supplied tree can be tested for zero in polynomial time in its encoding length.
+\end{lem}
+\begin{proof}
+A cut factors the matrix through its edge index. Conversely for each subtree take the span of the functions of its variables obtained by fixing all others. The dimension is the corresponding cut rank. For an internal vertex, each such function belongs to the tensor product of its two child spaces. Indeed its columns belong to one space and its rows to the other, so in extended bases all other coefficients vanish. Expand the parent basis in this product and take $f$ at the root. Evaluating these bases gives the required bilinear maps. Pad zero spaces by zero coordinates.
+
+For testing, keep a basis of the span of attainable vectors at each node. At leaves use the two options, or one for a fixed bit. At a parent reduce the images of all pairs of basis vectors. Bilinearity and disjoint variables prove the invariant. At the root test the output functional on that span. This also works on either side of a cut with one open index by orienting the component toward that index. See U3562--U3563 \cite{trees} and the automata background \cite{auto}.
+\end{proof}
+\begin{lem}[U3562]\label{equal}
+Equality on two different trees with the same named bits is decidable in polynomial time.
+\end{lem}
+\begin{proof}
+Use the construction of \cite[Lemma 13]{trees}. For the first tree store realizing assignments for its bases, chosen among leaf options or pairs of child representatives. For every candidate $x$ at a vertex, express its vector in the basis with coefficients $d_j$ and representatives $x_j$. On the second tree $F$ check
+\[
+                       F(x,u)=\sum_j d_j F(x_j,u)
+\]
+for all outside assignments $u$. Restricted copies have the same second tree, so direct sums and Lemma~\ref{rep} suffice. Finally check both outputs at each root representative. Necessity follows by linearity. For sufficiency expand the two child assignments successively in the second function. Each resulting pair has been checked. Bilinearity gives exactly the parent's coefficients, inductively up to the root. An empty basis gives the zero sum.
+\end{proof}
+\newpage
+\titleline{3 \quad One clause, three different trees}
+\begin{lem}\label{cut}
+On $m$ common marked leaves of two binary trees there are disjoint sets $X,Y$ of size at least $m/6-O(1)$ separated by one edge in each tree. On three trees the guarantee is $m/18-O(1)$.
+\end{lem}
+\begin{proof}
+A tree with $m\ge3$ marked leaves has an edge leaving at least $m/3$ marks on either side. Move toward a component with more than half until there is none. At this vertex of degree at most three, the largest component has between a third and a half. The cases of at most two marks cost only additive rounding.
+
+For two trees take such a cut in both. The four intersections form a two by two array with all margins at least $m/3$. Entries at least $m/6$ meet both rows and both columns, hence include an opposite pair. Use these two intersections.
+
+For three trees split first into $A,D$, both of size at least $m/3$. In the second tree split the marks in $A$. Keep the majority side of $D$ and the opposite side of $A$, leaving sizes at least $m/6$ and $m/9$ respectively. In the third tree split the surviving $D$ and keep a majority of the surviving $A$ opposite it. Each side retains at least $m/18$ up to rounding.
+\end{proof}
+\begin{lem}\label{cover}
+Coverage of one clause on $l$ free bits costs at most
+$2^{17l/18}\operatorname{poly}(n,B)$ deterministic multitape time.
+\end{lem}
+\begin{proof}
+Check the product of at most three failure indicators for zero over $\F$. Complementation adds at most one dimension by direct sum with a constant. Pad with constant ones. Use Lemma~\ref{cut} on the $l$ bits. For each assignment outside $X,Y$, cutting each tree gives a dot product of vectors on the two sides. Their product is a dot product of tensor products of length at most $(B+1)^3$. Stream all left assignments into a basis and test every right vector against that basis. This costs
+\[
+       2^{l-|X|-|Y|}(2^{|X|}+2^{|Y|})\operatorname{poly}(n,B).
+\]
+All arithmetic is exact. This tests whether a violation exists, without cancellation between different assignments. Small cases use enumeration.
+\end{proof}
+\newpage
+\titleline{4 \quad Consistency across independent seeds}
+\begin{lem}\label{pair}
+For one pair of occurrences in any two cells, testing (1) costs
+$2^{5l/6}\operatorname{poly}(n,B)$. Comparing complete answers instead costs
+$2^{2l/3}\operatorname{poly}(n,B)$.
+\end{lem}
+\begin{proof}
+Use two independent copies of the free variables even within the same cell. Enforce equality of the two addresses bit by bit. Each equation pins a bit, compares constants or relates two bits across the copies by equality or negation. Propagate signs in connected components. Inconsistent equations exclude that pair. Pinned components have fixed values. Every remaining component is one of three types.
+
+\begin{center}\begin{tabular}{lll}\toprule
+Type & Variables used & Number\\\midrule
+Private & One unused seed bit & Unrestricted\\
+Simple & One bit from each copy & $m$\\
+Larger & At least three bits in total & $k$\\\bottomrule
+\end{tabular}\end{center}
+Thus $3k+2m\le2l$. Branch on the $k$ larger components and absorb signed substitutions in leaf tables. For complete answers, pad ignored leaves for private bits of the other side. Apply Lemma~\ref{equal} to the resulting functions on all remaining bits. This proves the second bound.
+
+For partial claims we need disjoint supports. Apply the two-tree part of Lemma~\ref{cut} to the $m$ simple components, each now occurring just once in each tree. Fix the other simple components outside $X,Y$. For each assignment on $X$, use Lemma~\ref{rep} on each of the two $X$ sides to compute the span of boundary vectors attainable as private bits vary. Take all tensor products of the two bases and merge into one span across assignments on $X$. Do the same on $Y$ and test orthogonality.
+
+Private bits are disjoint across the four pieces. Hence the two aggregate spaces are precisely spans of attainable products. A nonzero pairing of the spans implies a nonzero pairing of actual generators. For bounded $m$, enumerate the simple bits and test each remaining tree separately. The exponent is at most
+\[
+                     k+5m/6\le 5l/6.
+\]
+The tests require only counters, explicit trees and polynomial size linear algebra on work tapes.
+\end{proof}
+\newpage
+\titleline{5 \quad A density bound on hard cells}
+Call a partial cover \emph{honest for $P$} if every active claim agrees with $P$ at its address and every clause is covered everywhere on the cell. For the complete case require all answers from $P$ and success throughout the cell.
+\begin{thm}\label{mass}
+There is a rational $\delta>0$ with the following property on infinitely many YES lengths. Put $B=2^{\lfloor\delta n\rfloor}$. Fix any table $P$ and any disjoint family of cells of common codimension $t$.
+\[
+\begin{array}{l|c|c}
+ \text{Condition on a cell} & \text{Range} & \text{Maximum number of such cells}\\ \hline
+ \text{Honest partial cover with all }\tau\le B & t\le n/8 & s2^t\\
+ \text{Complete answers with all }\tau\le B & t\le n/5 & s2^t
+\end{array}
+\]
+The second row measures the answer bits themselves. Each occurrence may use its own tree. The conclusions hold simultaneously, including for all perfect tables.
+\end{thm}
+\begin{proof}
+Guess either type, $t$, a list of more than $s2^t$ disjoint cells and their trees. Require coverage and all pair comparisons in the chosen sense. Lemma~\ref{glue} or its complete analogue gives soundness. If either bound fails, the exhibiting cells give a successful guess by Lemma~\ref{rep}.
+
+The cost per length, apart from a fixed polynomial in $n,B$, is bounded by
+\[
+ 2^{t+17(r-t)/18}+
+ \begin{cases}2^{2t+5(r-t)/6}&\text{partial},\\
+               2^{2t+2(r-t)/3}&\text{complete}.
+ \end{cases} \tag{2}
+\]
+Nested scans over the explicit list pay even for pairs with no shared address. Check disjointness, tree formats and indices in these scans. Copy each current pair to separate work tapes. No random access is needed. The respective worst pair exponents are $47n/48$ and $14n/15$, up to $O(\log n)$. Coverage costs at most $43n/45+O(\log n)$. Choose $\delta$ small enough to leave a linear saving after all polynomial factors. The cost is eventually below $2^n/n$. If only finitely many YES lengths resisted both guesses, hardwire them, contradicting the hierarchy.
+\end{proof}
+\newpage
+\titleline{6 \quad What the rank bound distinguishes}
+\topic{Restriction, approximation and reconstruction}
+At $t=0$ the complete bound forces some projected answer of every perfect table to have exponential rank even on its own best seed tree. A U3563 aligned representation of a whole table restricts to such a tree by evaluating each replacement subtree twice, and absorbing constants. Thus U3563's sufficient data transfer at a common sufficiently small exponent. The exponents need not agree with a previously chosen numerical threshold.
+
+On each hard cell of the partial bound, every honest cover has an occurrence whose function differs on more than $\lfloor B/2\rfloor$ inputs from every tree of dimension at most $\lfloor B/2\rfloor$. Otherwise XOR the point corrections into each approximant on its own tree. Each point has rank one on every cut, contradicting hardness. This is an absolute error bound. The guaranteed fraction may vanish.
+
+Conversely a conflict-free partial list gives an ordinary address circuit of size $2^t\operatorname{poly}(n,B)$. For an input address, pin the seed bits read by a particular projection, checking constants and signs. Test whether any completion activates the claim by Lemma~\ref{rep} with the remaining leaves free. Implement this polynomial computation by a polynomial size Boolean circuit and OR over all positive claims. This realizes the default-zero completion of Lemma~\ref{glue}. It supplies no small tree in the converse direction.
+
+\topic{A strict difference between the representations}
+Take $2m$ payload bits $L_i,R_i$ and $\lceil\log(m+1)\rceil$ tag bits. For $0\le j<m$, tag $j$ requires the conjunction of $L_i=R_{i+j\bmod m}$ for all $i$. One other tag tests equality of the first two payload bits. Use a query with each tag fixed, ignoring the seed's tag bits. For a fixed tag $j$, the projected function has rank at most two on a tree grouping matched pairs.
+
+Every tree of a full table has an edge splitting the payload with $u\in[2m/3,4m/3]$ bits on one side. If these contain $a$ left and $b$ right bits, at least $mu-2ab\ge4m^2/9$ edges of the complete bipartite graph cross. The $m$ shifts partition those edges. One shift has at least $4m/9$ crossing pairs. Pin its tag and other pairs to obtain an identity submatrix of dimension at least $2^{4m/9}$.
+\newpage
+\titleline{7 \quad A hybrid with the shared circuit}
+\topic{Realizing the comparison as projection clauses}
+Force the equality tag on each of its four relevant two-bit inputs with the other bits zero, using unit clauses. For each shift $j$ require $F_j(0)=1$. For each matched pair $(u,v)$ enforce on all payloads $x$
+\[
+             F_j(x)\ \longleftrightarrow\
+             F_j(x_{u,v\leftarrow 0})\land [x_u=x_v].
+\]
+Here $F_j$ denotes the tagged table entry. Use the equality tag with all other bits zero and the three clauses for an AND gate. Induction on the number of nonzero pairs forces the claimed function. Zeroing a pair preserves the small local rank. This is a polynomial size verifier example, independent of the hierarchy source. It separates representation costs only.
+
+\topic{Combining HC62 with the local tests}
+Choose an address predicate $T$ that is constant or tests one fixed prefix. On $T=0$ retain HC62's shared circuit $C$, with exactly its permitted address signs. On $T=1$ use the local data. All seeds use the same partition. For each clause and each pattern of its at most three tag bits, choose one obligation.
+
+\textbf{Circuit obligation.} Under the HC62 guard $D$, on every seed of that pattern at least one literal with $T=0$ must be true according to $C$. Use one common refutation of $D$ together with a demand that some circuit obligation fail. Each failure flag implies the pattern and the falsity of all its circuit literals. Encode tag tests by ordinary gate clauses. For constant tags omit impossible patterns and tautological tag tests. If no circuit obligation exists the check is empty.
+
+\textbf{Local obligation.} On each selected seed of that pattern some occurrence with $T=1$ must be covered. Check all conflicts on selected cells, even away from the patterns that use them. In Section 10 this holds after paid deletions. Complete answers can serve as claims by comparing with the required bit. For trees, a prefix test and its negation split into at most $r+1$ disjoint subcubes by the first mismatch. Intersect the three resulting lists and the cell, propagate pins and use Lemma~\ref{cover}. This multiplies (2) by only a polynomial. When $T=1$ everywhere we may use just local obligations.
+
+\newpage
+\titleline{8 \quad Paying for the intersection}
+Let $g$ be a certified lower bound for the mass of seeds meeting all local obligations. In tree mode take $g$ equal to the number of selected cells divided by $2^t$. Use the ranges and $B$ of Theorem~\ref{mass}. On the circuit side use exactly HC62's two small budgets and its refutation rules \cite[pp.~2--3, 5--7]{prev}. In particular the guard is a CNF on seed and trial bits and signed tests. Address signs use common real coefficients. Only the guard can use trial bits or seed-local signs. The refutation treats sign inputs propositionally. Copies at a slot share their sign variables.
+
+Write $A,A^+$ for HC62's signed weight and absolute majorant and $T_D$ for its nonnegative penalty, at least one on a failed trial. Its square construction is unchanged. Define
+\[
+ m_z=\sum_u A(z,u),\quad \mu=\E_z m_z,\quad
+ \sigma^2=\E_z m_z^2-\mu^2,\qquad R_*=\min \E_z\sum_u A^+(z,u)T_D(z,u).
+\]
+The minimum is over the common sign coefficients. Set $p=1-g+s$. Require
+\[
+ \boxed{\quad g>s,\qquad \mu>\frac{R_*}{1-p}+\sigma\sqrt{\frac p{1-p}}.\quad} \tag{3}
+\]
+\begin{lem}\label{intersection}
+The two obligations and (3) imply success probability greater than $s$ for one ordinary Boolean proof.
+\end{lem}
+\begin{proof}
+Fix minimizing coefficients and let $I_z$ indicate that some trial of $D$ succeeds. For $x=\E I_z$, the pointwise penalty and covariance imply
+\[
+ \mu-R_*\le \E[I_zm_z]\le x\mu+\sigma\sqrt{x(1-x)} .
+\]
+If $x\le p<1$, divide by $1-x$. Both terms on the right of (3) are nondecreasing in $p$, a contradiction even when $p>1/2$. Thus $x>p$, so intersection with local success has mass at least $x+g-1>s$. Combine the actual circuit on $T=0$ with Lemma~\ref{glue} on $T=1$. Every clause succeeds on that intersection.
+\end{proof}
+In a pure local certificate use the empty guard, no trials, $A=1$ and zero penalty. Then (3) asks only for $g>s$. No list of the selected cells enters a counting circuit.
+\newpage
+\titleline{9 \quad Local circuits under a collapse}
+Here is another way to certify the same local obligations. Fix a common set $S$ of $t<r$ seed positions. For every pattern on $S$, give a separate ordinary fan-in-two Boolean DAG for all its partial claims, with unrestricted sharing within the DAG. Silent cells may be identically zero. Account for (1) globally, as detailed below. Count the seeds meeting all local obligations, even if a cell has only partial coverage. Use the following fixed polynomial hierarchy test, which becomes deterministic polynomial time under $\PP=\NP$.
+
+\begin{lem}\label{hash}
+Let an explicit Boolean circuit accept $N$ of the $2^l$ assignments. A fixed polynomial hierarchy predicate with a unary repetition parameter $k\ge1$ can certify $N\ge h$ for an integer $0\le h\le 2^l$. It never certifies a false bound and always certifies a true one if $h\le1$ or
+\[
+                        N^k>4(kl+1)(h-1)^k.
+\]
+\end{lem}
+\begin{proof}
+For $h=0,1$ accept trivially or ask for one witness. Otherwise put $m=kl$. Use the least integer $j$ with $2^j>(m+1)(h-1)^k$, rejecting if $j>m$. Ask whether $m+1$ affine binary maps from $m$ to $j$ bits exist whose images of the set of accepting $k$-tuples together cover all $j$-bit strings. This has quantifiers $\exists$ maps, $\forall$ targets, $\exists$ map index and accepting tuple. If $N<h$ counting rules it out.
+
+Under the displayed gap, $2^j\le N^k/2$. For a fixed target the hit count of a uniform affine map has mean at least two and variance at most its mean by pairwise independence. The probability of missing is at most one half. Independent maps and the union bound over at most $2^m$ targets give existence. This is the set lower bound method \cite{gs}.
+\end{proof}
+Apply the test to the conjunction of all local obligations in each cell, incorporating the actual tag pattern for every clause. Distinct seeds are counted once. If there are no conflicts, sum the certified $h$ values and divide by $2^r$ to obtain $g$. The next test lets us discard a charged set of seeds instead.
+\newpage
+\titleline{10 \quad Paying for disagreements}
+For each pair of a positive and a negative occurrence and each ordered pair of cells with intersecting query images, choose one endpoint. Let $D_e$ be the set of seeds at that endpoint that activate the claim and have at least one conflicting active partner in the other cell. Take independent seeds even inside a single cell. This charges a seed once per chosen endpoint, regardless of its number of partners there. Repeated charges across pairs are permitted.
+
+\begin{lem}\label{upper}
+For a fixed polynomial-time witness test with explicit polynomial witness bound on $l$ input bits with $N$ inputs admitting a witness, a fixed polynomial hierarchy test with unary $k$ certifies $N\le U$ soundly. It succeeds if $N=0$, $U=2^l$ or $(U+1)^k>4(kl+1)N^k$.
+\end{lem}
+\begin{proof}
+For $0\le U\le 2^l$, first allow the empty-set and full-budget checks. Otherwise set $m=kl$ and use the largest $j\le m$ with $(m+1)2^j<(U+1)^k$, failing if none exists. Ask for $m+1$ affine maps to $j$ bits such that every satisfying $k$-tuple is isolated by at least one of them among all satisfying tuples. Membership is existential. The map list, universal tuple tests and collisions with other tuples require only a fixed number of polynomially bounded quantifier blocks. In particular one may specify a collision witness for every map to demonstrate a failure of isolation at a given tuple.
+
+Each isolated tuple can be assigned a distinct map-index and image pair. Hence $N^k\le(m+1)2^j<(U+1)^k$. Under the gap, $2^j>2N^k$ unless $j=m$, when identity works. A random affine map fails to isolate a fixed tuple with probability at most $(N^k-1)2^{-j}$. Independent maps and a union bound suffice.
+\end{proof}
+Certify $|D_e|\le U_e$ by this test or exact emptiness. Use
+\[
+                       g=2^{-r}\left(\sum_E h_E-\sum_e U_e\right).
+\]
+Delete all claims on the union of the $D_e$. Every conflict loses at least one endpoint. At least mass $g$ still meets all local obligations. Lemmas~\ref{glue} and \ref{intersection} apply to the surviving claims. There is no need to compute a circuit for this deletion.
+\newpage
+\titleline{11 \quad Charging the overlap of the cells}
+For every positive occurrence $i$ and negative occurrence $j$, take the solution set of
+$q_i(z)=q_j(w)$ with independent seeds. Project this affine space onto $(z_S,w_S)$. Omit empty sets and call the resulting dimensions $d_{ij}$. Define
+\[
+  M=\sum_{i,j}2^{d_{ij}},\qquad
+  V_a=(1+2^t+M)(n+H)^a .
+\]
+Here $H\ge1$ bounds the largest encoded cell DAG, its count bound and its unary repetition parameter together. Also bound each projected pair record by $H$, including its chosen endpoint, upper bound and unary parameter. In circuit mode require $V_a\le2^n/n^{12}$. In tree mode use (2) instead. All encodings are explicit, including ports and binary indices.
+
+\begin{lem}\label{price}
+Under $\PP=\NP$ some fixed integer $a$ suffices to check the local circuit data deterministically in $O(V_a)$ time.
+\end{lem}
+\begin{proof}
+By Gaussian elimination compute a particular solution and a basis for each projected space. Enumerate the $2^{d_{ij}}$ projected pairs without duplication. Join each to its two cell descriptions and form the NP predicate for $D_e$ by guessing a partner seed. Use Lemma~\ref{upper} or a SAT emptiness check. Include equal cell indices. All omitted pairs are impossible by projection. The rank calculation has the same purpose as the projection in the restricted GATE297 argument \cite{gate297}. Its hypotheses on SAT instances are not used.
+
+Require the cell list in canonical order. Copy descriptions to requests by sorting and merging on cell identifier, then restore pair order. On a fixed multitape machine there are $O(n)$ passes under the cap. Padding a record to $O(n+H)$ bits and checking all fields costs a polynomial per request. Each SAT test and each count predicate in Lemmas~\ref{hash} and \ref{upper} has encoding and decision time polynomial in $n+H$ for fixed collapse algorithms. Choose $a$ large enough to absorb the full polynomial including tape simulation, construction of the local obligation circuits and arithmetic. Reject overbudget headers before expansion.
+\end{proof}
+The worst case pays for $2^{2t}$ pairs per occurrence pair. When the projected relation has dimension $t$, only $2^t$ pairs are charged for it. No algorithm for finding a favorable $S$ is assumed. It is guessed and checked.
+
+\newpage
+\titleline{12 \quad The conditional implication}
+Fix the same verifier and small-budget parameters as in HC62. Fix a sufficiently small rational $\delta$ as in Theorem~\ref{mass}, also absorbing the polynomial for tag patterns. Also allow Proposition~\ref{repeat} with one leaf ratio $b$ and valid parameters fixed once for this version of H63. For integer $a\ge1$ retain HC62's circuit budget
+\[
+                 W_a=W+\sum_i b_i^a\le 2^n/n^{12}. \tag{4}
+\]
+Count all expanded gates, ports, formula and proof records, including copied premises and references. The $b_i$ are full encoded SAT inputs of optional semantic steps. The pattern choices, prefix and mode take polynomial extra bits. Pay for actual gate and flag clauses in (4). In the all-circuit case with constant $T=0$, use the original HC62 formula verbatim and select the whole seed cube with no local obligations.
+
+A third local option uses the full seed cube with $T=1$ and empty guard. Permit the checks of Theorem~\ref{affine} below with a fixed $c$ and width cap $n-\lceil\log n\rceil^2$, including the corresponding point budget. Use one minus the summed uncovered probabilities for $g$. This cap eventually gives the required time saving for every fixed $c$.
+
+\boxtext{\textbf{Hypothesis H63.} For every integer $a\ge1$ and every canonical printer, some fixed HC62 small budget and fixed $c$ admit the data above satisfying (3), (4) and the applicable local budget on infinitely many printing lengths. The data need not represent the printed table.}
+\begin{thm}\label{main}
+$\mathrm{H62}\Rightarrow\mathrm{H63}\Rightarrow\PP\ne\NP$.
+\end{thm}
+\begin{proof}
+With $T=0$ and $g=1$, (3) is HC62's test exactly. There is no replication of the original refutation. This proves the first implication.
+
+Assume equality. Choose a common $a$ covering Lemma~\ref{price} and the SAT steps. For each fixed integer $j\ge2$ include both small budgets of HC62 with encoding exponent at most $j$ and with the variable depth and modulus of its first budget at most $j$. Include $c\le j$. Guess a certificate and use (2), Proposition~\ref{repeat}, Lemma~\ref{price} or the checks of Theorem~\ref{affine} for the local part. For the rest use the checking argument of U3554 \cite[Lemma 3 and Theorem 5]{prev}. The only formula changes are explicit tag gates and failure flags. Instantiating these costs polynomial time beyond the charged copies. Sign substitution is unchanged.
+
+
+\newpage
+\titleline{13 \quad Proof of Theorem \ref{main}, continued}
+\topic{Exact arithmetic}
+For clarity, record checking takes $O(Wn^4+\sum b_i^a)$ in addition to small-budget polynomial terms. The two moments count one and two trial blocks on a common seed. The penalty is a nonnegative weighted least-squares objective plus a constant. Its normal equations admit a rational solution by equality of the kernels of a design matrix and its Gram matrix. HC62's denominator and minor bounds are polynomial in $n,K$ in bit length for fixed $j$, where $K$ is its feature size parameter. Check (3) by positivity and squaring.
+
+Each expanded count still uses at most 28 primitive factors. Williams's Theorem 1.2 \cite{count} gives time $2^{L-L^\alpha}$ on $L=r+2q$ bits for the prescribed small circuits, padding unused trial bits and correcting the counts. In budget I, $q+\log K=n^{o(1)}$. In II, $q\le n^{4/A}$ and $\log K=O(n^{3/A})$ for the fixed $4/A<\alpha$ of HC62. Thus all polynomial multiplicative overhead is absorbed. In particular, neither the cell circuits nor their list are counted by this algorithm. Together the bounds give time $o(2^n/n)$. Lemma~\ref{intersection} excludes NO lengths. For every fixed $j$ infinitely many YES lengths therefore lack such certificates.
+
+\topic{Uniform selection}
+For $2\le j\le n$ include only indices with $(nK)^j\le2^n$ in both budgets, as in \cite[Theorem 6]{prev}. Every fixed index eventually qualifies. Existence of a winning certificate under the chosen collapse algorithms is in NP with padding to $2^n$. Use exhaustive seed and trial enumeration and rational elimination for this padded test. The index cap gives $n^c\le2^n$. Even explicit pairs of seeds fit polynomial padded time. All exponents used by the SAT and count-predicate deciders are fixed. Existence of a perfect table extending a prefix is in padded NP as well.
+
+Using equality, compute on YES lengths the largest qualifying index with no winning data, using zero otherwise or when none exists. Recompute earlier values. At positive strict records print the lexicographically first perfect table by prefix search. Skip elsewhere. The work including all earlier lengths is $2^{O(n)}$. Records are unbounded. H63 for this printer and $a$ supplies a fixed small budget eventually included at every record, a contradiction.\end{proof}
+\newpage
+\titleline{14 \quad A sufficient forward construction}
+\begin{prop}\label{forward}
+Suppose that for every canonical printer, on an infinite subsequence of printing lengths there are a fixed $\eta>0$, sets $S$ and ordinary local claim circuits as in Section 9 satisfying
+\[
+ \log(1+2^t+M)\le(1-\eta)n,\qquad
+ \max_E\{\text{encoded size of the circuit in }E\}\le 2^{o(n)}.
+\]
+Write $A_0$ for the fraction of seeds where every clause has a claim. Suppose some choice of endpoints gives
+\[
+                A_0-L_0>(1+\gamma)s,\qquad L_0=2^{-r}\sum_e |D_e|,
+\] for $0<\gamma\le1$ with $\log(1/\gamma)=o(n)$. Then H63 holds.
+\end{prop}
+\begin{proof}
+Use only local obligations. Put $\rho=\gamma s/4$. In a cell with $N$ covered seeds take $h=\lceil N/(1+\rho)\rceil$. For each pair take $U_e=\min(2^l,\lfloor(1+\rho)|D_e|\rfloor)$. Use $k=\lceil n^2/\rho^2\rceil=2^{o(n)}$ so $(1+\rho)^k>4(kr+1)$ eventually. Lemmas~\ref{hash} and \ref{upper} certify all bounds. Since $A_0,L_0\le1$,
+\[
+        g\ge A_0/(1+\rho)-(1+\rho)L_0\ge A_0-L_0-2\rho>s .
+\]
+For each fixed $a$, the cost is at most $2^{(1-\eta)n+o(n)}$. The integers are guessed and checked, so no efficient exact counting is assumed.
+\end{proof}
+In particular $t\le(1/2-\epsilon)n$ suffices for the overlap budget for fixed $\epsilon>0$, with no promise on the projections. An exponential number of unrelated circuits is allowed. Even at $t=0$ it suffices to give an ordinary subexponential address circuit with the stated success probability, using its true literals as claims. HC62's direct sufficient condition required perfection for that construction.
+
+\topic{Why a generic printer argument fails}
+Assuming $\PP=\NP$, there is a deterministic $2^{O(r)}$-time printer of $r$-bit functions whose restrictions to every subcube with $l\ge 3\log r$ free bits disagree with every fan-in-two circuit of size at most $\lfloor 2^l/l^2\rfloor$ on more than one quarter of that subcube, for all sufficiently large $r$. The next page proves this control. These are arbitrary functions, with no requirement of being proofs.
+
+\newpage
+\titleline{15 \quad The missing step and oracle tests}
+\topic{Proof of the printer control}
+On a fixed subcube a uniformly random table agrees with a given circuit on at least three quarters of the entries with probability at most $\exp(-2^l/8)$ by the independent-bit tail bound. The number of circuits in question is $2^{O(2^l/l)}$ by listing the two predecessors and truth table per gate and the output. The $3^r$ subcubes together still have total failure probability below one for large $r$. On padding to $2^r$, extension of a truth-table prefix to a table passing every test is a polynomial hierarchy question. Guess the table, universally quantify the subcube and circuit and compute the exact discrepancy by enumeration. Under equality, greedy prefix search costs $2^{O(r)}$. Use a default for the finitely many exceptions.
+
+This excludes a shortcut from uniform printability alone to small restrictions. The printed proof in H63 has an additional defining property. Moreover H63 permits different answers from those printed. The control does not disprove that hypothesis.
+
+\topic{Relativization and algebrization}
+Use the frozen-source test of U3493 and U3495 \cite{lift,hc,aw}. Keep the ordinary verifier and allow charged oracle gates in the small features. Tag an EXPSPACE-complete oracle $O$ with indexed bits of the first perfect table, zero on NO lengths. Explicit enumeration uses exponential space. The one-leaf construction of U3542 \cite[Theorem 6]{gate}, followed by \cite[Theorem 4]{prev}, gives H62 in this lift with syntactic proofs. The same constant-tag embedding gives H63. Yet
+\[
+                  \PP^O=\NP^O=\NP^{\widetilde O}=\mathsf{EXPSPACE}.
+\]
+Indeed polynomial length queries to the multilinear extension over explicitly represented finite fields can be evaluated by summing over the Boolean cube in exponential space. Boolean queries are a special case. Thus the specified relativized and extension versions of the conditional implication fail. The ordinary counting and hierarchy arguments have no such general lift. This test does not certify either property of a future unconditional proof.
+
+\boxtext{\textbf{Open step.} Derive local claims or hybrid data at the charged costs on the required printing lengths. The hierarchy guarantees difficult lengths. It does not extract low-cost certificates there. H63 could be vacuous if there are no canonical printers. Strict logical weakening of H62 is unknown.}
+\newpage
+\titleline{16 \quad Arbitrary tables of parity measurements}
+There is another way to check claims that needs neither trees nor a collapse. A sketch of width $d$ is a function of at most $d$ binary linear forms on the seed, given by its integer truth table and the forms. Constants in the forms can be absorbed into the table. We allow an arbitrary signed sum of sketches plus a separate list of point corrections. This measures information supplied to an arbitrary table, independently of any circuit layout.
+
+\begin{lem}\label{sketch}
+For three sketches of width at most $d\le n$, the sum of their pointwise product over $r$ bits can be computed exactly in deterministic multitape time
+\[
+       2^{(3-\omega)d+(\omega-2)r}\operatorname{poly}(n,b),\qquad
+       \omega=\log 7<3,
+\]
+where $b$ bounds the input bit length of each integer. A factor may instead be a list of at most $2^d$ exceptional points, zero elsewhere.
+\end{lem}
+\begin{proof}
+With a point list, generate requests for the other two values at its points and sort by table keys. Merge against the supplied tables and restore point order. This costs $2^d\operatorname{poly}(n,b)$. Otherwise use a basis for each sketch, rewriting its table by sorting if needed.
+
+Let $U_i$ be the three row spaces. Write $H$ for their common intersection of dimension $h$, and choose complements $X,Y,Z$ of $H$ in the three pairwise intersections. Relabel so that their dimensions satisfy $x\le y\le z$. The sum $W=H+X+Y+Z$ is direct. Indeed a relation would place each pair component in the third space, hence in $H$. In the quotient by $W$ the images of the $U_i$ have zero pairwise intersection. Any common class has representatives whose difference lies in $W$, and $W$ is the sum of its parts in those two spaces. Subtract those parts and the representatives coincide in the original intersection.
+
+Now take a basis for the space of relations $v_1+v_2+v_3=0$ among the three quotient images. Write $p$ for its dimension. Each coordinate projection is injective because pairwise intersections are zero. Lift the basis to triples summing to zero before quotienting by distributing the correction in $W$ among its contributing spaces.
+\newpage
+\titleline{17 \quad A three-way count in seed coordinates}
+Complete the projected bases to bases of the three quotient images and lift the extra vectors. Use these extra coordinates privately in each table. The only remaining dependencies are precisely the chosen $p$ relations, by the definition of their basis. Also $W\cap U_i$ consists just of $H$ and the two incident pair spaces, since the opposite pair contributes nothing outside $H$ there.
+
+Thus in independent binary coordinates the three sketches have the form
+\[
+ f_1(H,X,Y,u,\xi_1),\qquad f_2(H,X,Z,v,\xi_2),\qquad
+ f_3(H,Y,Z,u+v,\xi_3).
+\]
+Here space names also denote their coordinate values, $u,v$ have length $p$ and the $\xi_i$ are private. Sum out the latter and multiply the final result by the number of assignments to unused seed coordinates. All changes of basis use ordinary binary elimination and one table rewrite per factor.
+
+Apply the Fourier and matrix product idea of U2626 \cite{three} in these dual coordinates. For each value of $H$, Walsh transform the $p$-bit argument of each summed table. Orthogonality of characters replaces summation over $u,v$ by $2^{-p}$ times a sum over one common frequency of the product of the three transforms. For each frequency multiply the first two arrays over $X$ and take the entrywise inner product with the third. Block $Y,Z$ into groups of size $2^x$ and use Strassen multiplication \cite{strassen}. The exponent is
+\[
+ h+p+y+z+(\omega-2)x
+ \ \le\ (3-\omega)d+(\omega-2)r ,
+\]
+since $h+p+y+z\le d$ and $h+p+y+z+x\le r$. Walsh passes and table rewrites fit this bound.
+
+For multitape implementation, sort entries into block order, duplicating the two inputs as needed at cost $2^{h+p+y+z}\operatorname{poly}(n,b)$. In a square multiplication produce the seven child inputs by sequential scans at each level. Store the levels in order on tape and combine products in reverse levels, using sorts for each permutation. The number of entries over all levels is $O(7^x)$ per block. Intermediate sums, the one scalar multiplication per recursion leaf and the final inner products need $O(b+n)$ bits up to constant factors. Use exact integer arithmetic with the final power-of-two normalization.
+\end{proof}
+\newpage
+\titleline{18 \quad Almost all seed dimensions are necessary}
+\begin{thm}\label{affine}
+For each fixed integer $c\ge1$ there is a constant $C$ such that on infinitely many YES lengths no conflict-free family of Boolean claims has both properties below.
+\begin{enumerate}
+\item[] Each claim is a sum of at most $n^c$ sketches of width at most $d=n-\lceil C\log n\rceil$ and at most $2^d$ point corrections. Integers have at most $n^c$ bits.
+\item[] The sum of probabilities of uncovered clauses is less than $1-s$.
+\end{enumerate}
+The conclusion can hold on the same lengths as Theorem~\ref{mass}.
+\end{thm}
+\begin{proof}
+Guess the data on the full seed cube. For each integer sum $f$ test $\sum_z f(z)(f(z)-1)=0$. Each summand is nonnegative, so this is exactly Booleanity. Expand the product and apply Lemma~\ref{sketch} with a constant third factor. Compute uncovered clause counts by expanding products of at most three $1-f_i$. There are polynomially many terms, and the union bound gives coverage greater than $s$ if the second test passes.
+
+For opposite occurrences sum $f_i(z)f_j(w)$ over independent seeds constrained by equal addresses. Expand into pairs of terms. For one pair, project the affine equality system onto their two sketch keys, using the full seed as key for a point list. If nonempty its image has equations $Ax+By=e$ and each feasible key pair has the same multiplicity by rank-nullity. Sort the two sparse or full tables by $Ax$ and $e+By$, sum each group and multiply corresponding sums, restoring multiplicity. This costs $2^d\operatorname{poly}(n)$ even when both keys have $r$ bits but only $2^d$ nonzero entries. The final count vanishes exactly when there is no conflict.
+
+The total exponent before polynomial costs is at most $n-(3-\omega)C\log n+O(\log n)$. Take $C$ large enough to absorb every polynomial for this $c$ and the required hierarchy saving. Soundness follows by Lemma~\ref{glue}. Allow the machine to guess the tree method of Theorem~\ref{mass} as well, proving simultaneous hardness.
+\end{proof}
+Applying the result with exponent $c+1$ to literal indicators gives the following consequence for exponent $c$. Every perfect table on those lengths has a projected answer needing $n-O_c(\log n)$ forms in some summand in the absence of corrections. For negation use $1-f$.
+\newpage
+\titleline{19 \quad Which inference still fails?}
+\topic{A small circuit meeting the width scale}
+For $r=2m$ take the ordinary Boolean circuit
+\[
+             f(x,y)=\bigoplus_{i=1}^m x_i y_i .
+\]
+It has linear size and a constant-dimensional tree by pairing $x_i$ with $y_i$ and combining parity states. Yet every exact integer sum of $J$ sketches of width at most $d$ representing this function, without point corrections, has
+\[
+                               d+\log J\ge r .
+\]
+Indeed a sketch with row space $U$ is invariant under translations by $U^\perp$. Its real Walsh transform vanishes outside $U$, by translating by a vector that reverses the character. Thus the sum has at most $J2^d$ nonzero coefficients. In contrast,
+\[
+ \sum_{x,y}(-1)^{x\cdot y+a\cdot x+b\cdot y}=2^m(-1)^{a\cdot b}.
+\]
+Sum first over $y$, which selects $x=b$. Since $f=(1-(-1)^{x\cdot y})/2$, every nonconstant coefficient survives and the constant coefficient is positive for $m\ge1$. This control does not cover sparse corrections. It shows why large sketch width by itself cannot be turned into a Boolean gate count.
+
+\topic{Where to aim the forward construction}
+For a single address circuit, the width bound of U3555 concerns the rejection formula for one clause. Theorem~\ref{mass} instead lets a clause choose different local explanations, and Theorem~\ref{affine} tests sums with signed cancellation. None bounds the resources of all three ways of verifying claims on a particular printing length.
+
+Proposition~\ref{forward} offers a concrete remaining target. Choose seed positions so that the number of feasible pairs is affordable. On the resulting cells, produce small claim circuits for which the fraction of covered seeds still exceeds soundness by the stated margin after paying for disagreements. A raw lookup on all remaining bits, or a separate copy of an exponential computation in each cell, need not meet the budget. A polynomial-time SAT algorithm would speed up the checks, but the argument does not show that it supplies these circuits.
+\newpage
+\titleline{20 \quad Repeated leaves on separate cells}
+The concurrent local demands paper \cite{demands} already proves whole-cube hardness with independent trees and repeated inputs (U3564--U3567). Its demands depend only on seed bits used in the query. Our cell choices may use all free bits. The seed copies may thus leave more than $l$ free variables after address equality. The following extension handles this case.
+
+\begin{prop}\label{repeat}
+Fix any positive integer $b$. There exist rational constants $\eta_b,\delta_b>0$ such that the partial row of Theorem~\ref{mass} holds for $t\le\eta_b n$ with at most $bl$ leaves per claim, arbitrary repetitions and dimension at most $2^{\lfloor\delta_b n\rfloor}$. Replace the rank condition by existence of this representation.
+\end{prop}
+\begin{proof}
+By U3565 \cite[Lemmas 3--4]{demands}, for fixed $a$ a product of at most three trees of at most $aL$ leaves each on $L$ bits has a deterministic zero test in time
+\[
+           2^{(1-\lambda_a)L}\operatorname{poly}_a(n,B)
+\]
+for a constant $0<\lambda_a<1$. Indeed the split there takes $k=\lceil3a\rceil$ and saves $\lfloor L/(2(k+1)4^k)\rfloor$ bits using a constant number of cuts. Padding by unused variables is permitted. This checks coverage directly for $L=l$, also with tag pins by padding.
+
+For a pair solve the signed equations as in Lemma~\ref{pair}. Let $u$ count free components touching both seeds. There are at most $l-u$ private variables per seed. Set $\epsilon=\lambda_b/2$. If $u>(1-\epsilon)l$, the product uses at most $(1+\epsilon)l$ free bits. Pad to its ceiling and apply the test with $a=b$, saving a linear amount relative to $l$.
+
+Otherwise enumerate the $u$ common bits. On each side separately check nonvanishing over its remaining private bits, padding to $L=l-u$. The ratio of leaves to $L$ is at most $b/\epsilon$. Existence on both sides suffices by independence. With $a=\lceil b/\epsilon\rceil$ the exponent is at most $l-\lambda_a\epsilon l$. Thus all tests cost $2^{(1-\nu)l}\operatorname{poly}_b(n,B)$ for some $\nu>0$. Choose $\eta_b<\nu/(2(1+\nu))$, paying for all $2^{2t}$ pairs. Choose $\delta_b$ sufficiently small to absorb polynomial costs. Theorem~\ref{mass}'s hierarchy argument applies.
+\end{proof}
+\newpage
+\titleline{Sources and verification}
+GATE297 uses projection for a restricted SAT calculation. The implementation comparisons \cite{quimb,nx} separate contraction order from graph elimination. Neither heuristic supplies the common cuts or a certificate for the fixed verifier. The companion finite checks test the algebra, overlap and comparison example. They do not verify the asymptotic premise.
+\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{HC63}
+\end{document}

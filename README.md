@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC63 · Local proof claims on seed subcubes · December 22, 2026
+
+[22-page paper](latex/HC63/HC63.pdf) · [LaTeX](latex/HC63/HC63.tex) · [Checks](latex/HC63/check.py) · [Results](latex/HC63/results.txt) · [Ledger](latex/HC63/ledger.csv) · [HC62](latex/HC62/HC62.pdf) · [Whole-cube demands](latex/local_demands_2026-12-22/Demands.pdf) · [Earlier rank proof](latex/change_rank_2026-12-22/Changes.pdf)
+
+**Conditional separation only. P versus NP remains open.** Theorem 12 proves H62 ⇒ H63 ⇒ P ≠ NP. H63 retains HC62’s shared circuit and counted guard. It also accepts partial claims about individual literals. Each occurrence may choose a different tree and leave some seeds unanswered. The checks still enforce a single value per address across independent seeds. Proposition 13 permits separate ordinary circuits on different seed subcubes and charges both the overlapping pairs and the seeds lost to disagreements. The required construction on infinitely many printing lengths remains open. Strict logical weakening of H62 is unknown.
+
+**Unconditional bounds for the fixed projection verifier.** Theorem 7 extends the whole-cube comparison in U3567 to disjoint seed subcubes and allows claims to use bits ignored by their queries. On infinitely many YES lengths, in any partition fixing at most ⌊n/8⌋ bits per cell, at most an n⁻¹⁰ fraction of cells admit low-rank covers honest for any one fixed table. For complete answers the range extends to ⌊n/5⌋. Proposition 16 extends the density bound to repeated inputs for a smaller positive fraction of fixed bits. Theorem 15 adapts U2626 to show that polynomial sums of integer tables of parity measurements require nearly n measurements in some term under the stated correction budget. Section 19 explains why large width alone gives no unrestricted gate lower bound.
+
 ## Local demands for one proof table · December 22, 2026
 
 [20-page paper](latex/local_demands_2026-12-22/Demands.pdf) · [LaTeX](latex/local_demands_2026-12-22/Demands.tex) · [Finite checks](latex/local_demands_2026-12-22/check.py) · [Results](latex/local_demands_2026-12-22/results.txt) · [Source ledger](latex/local_demands_2026-12-22/ledger.csv) · [Earlier aligned test](latex/change_rank_2026-12-22/Changes.pdf)

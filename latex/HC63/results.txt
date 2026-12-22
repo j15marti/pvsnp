@@ -1,0 +1,12 @@
+affine_pairs 250
+boundary 600
+costs 25249
+cuts 564
+deletions 500
+density 1554
+matching_cuts 4408
+nonempty_projections 552
+projection_clauses 177792
+signed_pairs 800
+upper_rounding 1506
+walsh_joins 250

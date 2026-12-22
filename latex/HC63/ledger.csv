@@ -1,0 +1,19 @@
+ID,Operation,Scope,Charge or limit,Location,Provenance
+01,Projection verifier,Published input,Seed and address length n+O(log n) with signed projections,Opening,U3495 and Chen Lemmas 5.1-5.2
+02,Glue signed claims,Unconditional,Cross-seed consistency at each actual address,Lemma 1,HC51 and U3555 source
+03,Rank and equality,Unconditional,Binary field with explicit trees and repeated test costs,Lemmas 2-3,U3562 and U3563
+04,Three-tree coverage,Unconditional,2^(17l/18) times polynomial including streamed basis,Lemmas 4-5,Independent trees
+05,Independent-seed consistency,Unconditional,2^(5l/6) partial and 2^(2l/3) complete times polynomial,Lemma 6,Private spans and U3562
+06,Hard cells,Unconditional,All ordered cell scans with polynomial bit overhead,Theorem 7,U3495 and U3563
+07,Tagged matching comparison,Unconditional,Forced example only with linear exponent gap,Sections 6-7,Complete bipartite matchings
+08,Hybrid intersection,Unconditional,Common address prefix and HC62 counted guard,Lemma 8,U3554
+09,Certified mass lower and upper tests,Fixed polynomial hierarchy,Every unary repetition and length paid,Lemmas 9-10,Goldwasser-Sipser method and finite isolation
+10,Pair acquisition,Assumes P=NP for fast tests,Charge every projected pair and full local input to power a,Lemma 11,pnp GATE297 as comparison
+11,Hybrid separation,Conditional,H63 open and H62 transfer verbatim,Theorem 12,U3554 and Williams Theorem 1.2
+12,Net coverage criterion,Conditional,All projected pairs and endpoint losses with subexponential local descriptions,Proposition 13,Open extraction premise
+13,Oracle tests,Scoped,Fixed source and oracle-enabled features only,Section 15,U3493 and U3495
+14,Three sketch product,Unconditional,Walsh and Strassen with explicit tapes and exact signed arithmetic,Lemma 14,U2626 Sections 1-3
+15,Parity measurement width,Unconditional,Polynomially many integer tables with sparse corrections,Theorem 15,U2626 and U3495
+16,Inner product control,Unconditional,No corrections and no unrestricted gate lower bound,Section 19,Walsh support
+17,Finite tests,Deterministic checks,Boundary spaces and costs and restriction tests,check.py,See results.txt for exact counts
+18,Repeated leaf extension,Unconditional,Fixed leaf ratio and sufficiently small positive fraction of restricted bits,Proposition 16,U3564-U3567
