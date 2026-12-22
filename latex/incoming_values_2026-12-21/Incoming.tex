@@ -1,0 +1,419 @@
+% Standalone paper. Compile with Tectonic or twice with XeLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{163651}
+\definecolor{sea}{HTML}{00675D}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Incoming tape values and shared circuit evidence}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{ink}Incoming tape values and shared circuit evidence}\fancyhead[R]{\small\sffamily\color{sea}RESEARCH DRAFT}\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\FP}{\mathsf{FP}}
+\newcommand{\FNP}{\mathsf{FNP}}
+\newcommand{\head}[1]{\par\medskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\pg}[2]{\newpage\noindent{\color{sea}\small\sffamily #1}\par\vspace{4pt}{\raggedright\color{ink}\Large\bfseries #2\par}\medskip}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small COMPLEXITY THEORY \hfill 21 DECEMBER 2026}
+\par\bigskip
+{\raggedright\color{ink}\LARGE\bfseries Incoming tape values and shared circuit evidence\par}
+\smallskip
+{\large\itshape A conditional separation criterion and an unconditional tradeoff\par}
+\bigskip
+\noindent\textbf{Abstract.}
+A checkpoint proof often retains a tape cell at every boundary until the cell's final use. We give a proof in which the cell may disappear and reappear. A challenge to a reappearing cell descends to one earlier child. Inherited head comparisons justify the intervening copies. At the finest scale a decoder supplies states, heads and written symbols. A separate local mask finds the few past visits needed by each challenge. For the same evaluator and self-input, the previous nested-retention condition implies the new condition. Whether the new condition holds remains open.
+
+\head{Main implication.}
+Let $\mathcal H_{\rm suffix}$ be the simultaneous decoder hypothesis on page~\pageref{old}. Let $\mathcal H_{\rm in}$ be the incoming-value hypothesis on page~\pageref{hyp}. We prove
+\[
+ \boxed{\mathcal H_{\rm suffix}\ \Longrightarrow\
+ \mathcal H_{\rm in}\ \Longrightarrow\ \PP\ne\NP\
+ \Longrightarrow\ \FP\ne\FNP.}
+\]
+The last assertion uses the search convention on page~\pageref{learner}. A local example separates the information requirements. Strictness of the first implication for the fixed evaluator is unknown.
+
+\head{Unconditional result.}
+For a parent interval, count the tape positions changed by each child and scanned by a later sibling. Sum over the children and take the maximum over parents, denoted $P_*$. With $j$ layers, $H$ children per parent, bottom length $b$ and $T=bH^j$, the maximum mask cost for a true complementary computation is at most
+\[
+                  O_M\big((b+H+jP_*)\poly(n+t+d+j)\big).
+\]
+Here $d$ is the width of a time or position field. No additional list of nonblank incoming reads is required. The proof gives a lower bound on $P_*$ for correct fast evaluators.
+
+\head{A separate fixed-depth result.}
+A different wiring of the read gates makes recognition equivalent, up to fixed overhead, to predicting finite events and head positions. This statement concerns a three-block recognition test. Rewiring may change the evaluator's input. The main implication above uses the original wiring throughout.
+
+\pg{01 \quad MODEL}{What a signed assertion must prove}\label{model}
+All logarithms are binary. Frame a string $v$ as $1^{|v|}0v$. A description $z=(p,t,r,x)$ frames the first three fields, uses canonical binary integers and ends in the raw payload $x$. Put $m=|z|$ and $n=|x|$. Require $t\ge n+2$, $|p|\le t$ and $0\le r\le t$. A fixed interpreter runs $p$ for at most $t^6$ steps per request from $1^n$ and the request, without seeing $x$. It reports the root, gate validity, type, arity or the child at a requested pin. Gate and pin names use $t$ bits. A valid description specifies a finite acyclic circuit of constants, payload bits, NOT and arbitrary AND and OR gates of arity below $2^t$. Empty gates act as constants.
+
+\head{Budgets.}
+For an external integer $q\ge16$, define
+\[
+ w=\max\{\lceil m^{9/10}\rceil,\lceil\log t\rceil\},\qquad
+ s_i=2^{wq^{r+1-i}}\quad(1\le i\le r+1),\qquad S=s_1 .
+\]
+Require $q^{2(r+1)}w\le m$. With $b_0=1$, $b_{i+1}=2^{b_i}$, set
+\[
+ k=\max\{i:b_i\le q\},\qquad K=\lfloor\sqrt{k}\rfloor,\qquad
+ J=12+\lfloor\sqrt{\log k}\rfloor,\qquad D=S^{4K}.
+\]
+All parsing and arithmetic may use capped comparisons.
+
+\head{Masks.}
+A bounded-fan-in Boolean circuit marks signed gate names $(g,\sigma)$ claiming value $\sigma$. Charge all ports, gates, constants and binary wire indices in a fixed list encoding. Illegal marks fail. A marked leaf must be correct. A NOT requires the opposite child sign. A true AND or false OR requires every child with that sign. A false AND or true OR requires one such child. True signed leaves may be cited directly in shared proofs.
+
+\head{Shared rule.}
+When $r\ge1$ start with target $(\mathrm{root},1)$ and $J$ layers. Every mask has length at most $S$ and marks its target. With more than one layer left, give a separate proof one layer shorter for every mark, inheriting the current mask as well as all its ancestors. At the last layer justify every mark, including the target, by the local rules using the mask, its ancestors and true leaves. An inherited target still requires expansion.
+
+\head{Decreasing rule.}
+At stage $i\le r$ a mask of length at most $s_i$ marks the target. For each mark, a required child may be in that mask or independently certified at stage $i+1$. At $r+1$ allow only true signed leaves. Score all eligible valid zeros and every eligible valid one admitted by either available rule. A scored error means returning the wrong bit on such an input.
+
+\pg{02 \quad THE EVALUATOR}{From a scored error to a conditional separation}\label{learner}
+\begin{lemma}\label{collapse}
+The rules are sound. If $\PP=\NP$, a single deterministic machine is correct on all scored inputs in time at most $S^K$ for sufficiently large $q$ and $m$.
+\end{lemma}
+\begin{proof}
+Every mark in a successful shared tree recurs as a target down to a last mask. The union supplies a local justification for each mark. A first false mark in topological order is impossible. The same argument works for the decreasing rule with independent child proofs.
+
+For the time bound, under equality every fixed polynomial hierarchy test has a polynomial-time decider. The decreasing test guesses a mask, challenges a signed name and pin, and guesses a pin for a one-child rule when needed. Its matrix uses the preceding compiled child test. Compile from the inside out by unrolling a polynomial-time computation, with the target free. A common constant $c>1$ bounds lengths and construction times by $L_{r+1}\le s_{r+1}^c$ and $L_i\le(s_i+L_{i+1})^c$ after increasing $c$ for overhead. Since $s_{i+1}^q=s_i$, induction gives $L_i\le s_i^{2c}$ for large $q$.
+
+For the shared rule give the compiled predicate explicit ports for the target and $J$ padded ancestor masks. Use the three-block local test at the bottom. At each higher stage guess a mask and universally challenge a mark, calling the previous circuit with the new ancestor. A stage costs at most $(JS+t+m+L_{\rm prev})^c$ for a common enlarged $c$. The total cost $S^{c^{J+O(1)}}$ fits the bound since $c^{J+O(1)}=o(K)$. Global validity need not be decided on this promise.
+\end{proof}
+
+\head{Fixed learner $F$.}
+Fix the interpreter, efficient program encoding and length order throughout. Enumerate triples of a machine and lower thresholds for $q,m$. Test every triple on all eligible valid pairs above its thresholds with clock $S^K$, using zero for timeouts and nonbits. Finite expansion, evaluation and exhaustive proof search make each test effective. Sweep the first $i$ triples against the first $i$ inputs for increasing $i$. Delete triples making scored errors. On the current pair simulate the first $m$ steps from scratch and run the first survivor regardless of its thresholds. Use quadratic universal simulation with polynomial bookkeeping and outer cap $D$. The running time is $\poly(m)S^{2K}$ on eligible inputs for large parameters.
+
+Under equality a permanent survivor exists by Lemma~\ref{collapse}. The finitely many earlier failing triples are eventually deleted. Eligibility forces $m\to\infty$ as $q\to\infty$. Thus errors at arbitrarily large $q$ imply $\PP\ne\NP$. If every polynomially balanced NP search relation were solvable in polynomial time on its domain, clocking the SAT search and checking the assignment would decide SAT. This gives the stated search implication.
+
+\pg{03 \quad UNCHANGED WIRING}{A shorter active prefix inside the same circuit}\label{prefix}
+Use a fixed deterministic multitape machine with finite alphabets, one unit-speed head per tape, and control including its output. Halted rows are stationary and preserve every symbol. Row $u$ precedes transition $u$. A step writes or echoes the scanned symbol. For a cell $v$ suppress the tape and bit indices and use
+\[
+ H_{u,v}=[h(u)=v],\quad
+ R_u=\bigvee_v(H_{u,v}\land X_{u,v}),\quad
+ X_{u+1,v}=(H_{u,v}\land W_u)\lor(\neg H_{u,v}\land X_{u,v}).
+\]
+State, write and head updates use fixed transition logic and binary arithmetic. Read-only input positions can refer directly to initialization. The arguments also work with explicit echoes.
+
+\head{Diagonal convention.}
+Keep $F$, its wiring program $p$ and the row template fixed. For $q=\lfloor\log n\rfloor$, $r=1$, $t=(n+2)^4$, $a=\lceil n^{9/10}\rceil$, use
+\[
+ R=2^{\lceil 4Kq(a+1)/J\rceil},\qquad T=R^J .
+\]
+At length $n$ take $x_n$ to be the frame of $p$ padded with zeros. Inside the circuit, read a framed word $p'$ from the payload and reconstruct $(p',t,1,x)$ for the simulated input to $F$ with parameter $q$. One can use a payload selector over possible frame lengths, or form the indexed initialization directly. On the chosen payload the input is the actual $z_n=(p,t,1,x_n)$. The root complements the clocked answer. Use the same choices when comparing hypotheses.
+
+Here $m=n+O(\log n)$, $w\le a+1$ eventually, eligibility holds eventually, and $T\ge D$. With $d=\lceil\log(T+n+2)\rceil+O(1)$, time, position, tape and local gate type fit into $t$ bits since $d=n^{9/10+o(1)}$. Index arithmetic, including capped powers and integer roots, fits the accessor clock by ordinary binary algorithms. Initialization and any selected framing path have polynomial-size local descriptions.
+
+\begin{lemma}\label{slack}
+Set $L=\lfloor J/2\rfloor+1$ and $A=R^L$. The run halts strictly before $A$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+Since $R\ge S^{4K/J}$ and $L-J/2\ge1/2$,
+\[
+                    A\ge S^{2K+2K/J}.
+\]
+The extra factor dominates the polynomial bookkeeping of $F$. The original horizon remains $T$. We only change the proof partition.
+\end{proof}
+
+\pg{04 \quad INCOMING VALUES}{When a checkpoint may omit a cell}\label{hyp}
+Partition $[0,A)$ by a tree of equal-length child intervals at each split. Split the root at least once. Arity may vary by node and is a power of two. Each path has at most $J-2$ splits. Each path ends in a nonempty terminal interval. Its event proof will use two layers. No global circuit selecting the local decoders is assumed.
+
+For one node $I=[l,r')$ with children $C_i=[t_i,t_{i+1})$, $0\le i<f$, write $V_i$ for the cells scanned in $C_i$ on one tape and $V=\bigcup_i V_i$. Treat tapes separately. Require the following records.
+
+\head{Internal records.}
+Predict the control and all heads at internal boundaries. Use $P_0=V_0$, $Q_0=\varnothing$. At each later child entrance give two membership bits and the symbol at $t_i$ on $Q_i$, with
+\[
+ V_i\subseteq P_i\subseteq V,\qquad
+ P_i\cap\bigcup_{k<i}P_k\ \subseteq\ Q_i\ \subseteq\ P_i .
+\]
+Thus an omitted symbol in $P_i$ is allowed only on its first appearance among the sets. A decoder may always take $Q_i=P_i$ for $i>0$. No nesting is imposed. The sets $V$ and $V_0$ are intervals by unit speed, so their endpoints cost $O_M(d)$ bits. Clip both predicted sets to $V$. One may hardwire the final control of the node.
+
+\head{Terminal records.}
+For each transition time in this interval predict the pre-step control and heads and the symbols written or echoed. No previous-visit index, cell table or separate read symbol is required. For a read-only tape with direct initialization no write is needed.
+
+\head{Cost.}
+A circuit at $I$ receives the relevant child index and position or the transition time. Use a fixed dummy address for controls. Charge the complete encoded length $h_I$. Let $e_I$ count distinct keys giving an incorrect required field relative to a chosen valid system of sets and records. The membership bits are among the required fields. Define
+\[
+ \mathcal H_{\rm in}:\qquad
+ \max_I(h_I+d e_I)=o(S)
+\]
+simultaneously on an infinite subsequence of the specified self-inputs, allowing the tree and records to depend on the length. A value outside $Q_i$ need not be correct. For $P_i=V_i$ and the minimum $Q_i$,
+\[
+       \sum_i|Q_i|=\sum_i|V_i|-\left|\bigcup_i V_i\right|.
+\]
+Indeed a cell visited in $s$ children is charged on its last $s-1$ entrances. This counts recorded values only, not the cost of finding their addresses.
+
+\pg{05 \quad THE PROOF}{Following one challenge across omitted blocks}
+\begin{theorem}\label{in}
+The hypothesis $\mathcal H_{\rm in}$ implies that $F$ makes scored errors at arbitrarily large $q$. Consequently it implies $\PP\ne\NP$ and $\FP\ne\FNP$.
+\end{theorem}
+\begin{proof}
+\textbf{Correct the records first.}
+Store the exceptional keys and replacements, each of width $O_M(d)$. An $e$-entry dictionary takes $O_M(de)+\poly(n)$ encoded bits. For completeness, if $e<d^2$ use direct comparisons. Otherwise divide keys and payloads into chunks of width $\ell=\lfloor(\log e)/2\rfloor$. Compute equality to every possible pattern at each input chunk. Combine matches per key, group hit wires by each output chunk's stored pattern, and decode the unique hit by OR. The cost per chunk is $O(e+2^\ell\ell)$ gates. As $\log e=O_M(d)$ and $d\le\sqrt e$, wire indices cost $O(\log e)$ bits, absorbed by the chunk width. A hit flag selects the correction. Use the corrected circuit everywhere.
+
+\textbf{Entry invariant.}
+At a node with left time $l$, its entering control and heads are available from initialization or ancestor marks. For every cell scanned in the node, and at most one additional requested cell, there is a source at some $s\le l$. Its signed value $X_s$ is available from an ancestor or initialization and every selector of this cell on $[s,l)$ is inherited false. The different sources need not be indexed by a circuit. The last layer will use only a constant number on any one challenge.
+
+\textbf{Internal mask.}
+Mark its target, the boundary control and head bits at all child ends, $X_{t_i}$ on $Q_i$, and
+\[
+                       (H_{u,v},0)\qquad (u\in C_i,\ v\notin P_i).
+\]
+Use all tapes for selectors. Simple arithmetic finds the child containing $u$. A constant number of corrected lookups suffices. For a child scan in $Q_i$ the marked cell is a source. If the scan is in $P_i\setminus Q_i$, every earlier $P_k$ omitted that cell. All intervening selectors from $l$ through the time just before $t_i$ are therefore marked false. The parent's source works. The same reasoning covers a requested extra position in $P_i$, even if the child never visits it.
+
+\textbf{Where a challenge goes.}
+A selector challenge descends into the child containing its time. A right-boundary control challenge descends into the child ending there. If an earlier target is passed down, keep that very target marked and route its own challenge by the same rule. Interior selectors are justified from actual head bits at the terminal level.
+
+\pg{06 \quad THE PROOF, CONTINUED}{Why a reappearing value is sound}
+\textbf{Cell routing.}
+For a requested $X_{t_j,v}$, choose the greatest $i<j$ with $v\in P_i$. If there is no such $i$, take $i=0$. Descend into $C_i$ with the same target. The child's entrance has a source by the preceding invariant. In the fallback case the parent supplies it because $v$ lies in $V$ or is the one carried position. Every selector for $v$ on $[t_{i+1},t_j)$ is inherited false. The child may thus be asked for a value beyond its end.
+
+In general a carried target $X_{\tau,v}$ with $\tau\ge r'$ comes with inherited false selectors on $[r',\tau)$. Apply the rule with $j=f$ and retain $\tau$. The two gaps concatenate. No list of all skipped children or all ancestor decoders is needed. For example, if the cell is present at entrances 0 and 3 and absent at 1 and 2, the challenge at 3 descends to child 0.
+
+\textbf{Terminal event mask.}
+Mark the target, all correct control and head bits at step ends, the write bits and every signed head comparison in the interval. Endpoint data and the entering control can be hardwired, and left-edge controls used as premises are inherited. The mask is given by a constant number of terminal predictor copies and local arithmetic. Pad short paths by singleton masks repeating the target before starting the two terminal layers.
+
+\textbf{Last mask.}
+A control, movement or write challenge requires at most one transition's local gates and a fixed number of reads. Supply the actual scanned positions. For each needed cell value at time $u$, hardwire the last scan in the terminal interval strictly before $u$, if present. Its selector and write bit justify the new cell without the preceding symbol. Otherwise take the inherited source at or before the entrance. Mark the cell and multiplexer gates through the copy interval. Every intervening false selector is in the event mask or an ancestor. The same construction answers a carried cell, using the last scan before the interval ends and extending the copies to $\tau$. All these descriptions use interval comparisons, never one stored bit per step.
+
+For a zero read include every unscanned AND term with sign zero and justify it by its false selector. For the scanned term use the cell proof. A one read uses its scanned term alone. At a write or copy multiplexer the disabled arm uses the false enabling literal and the enabled arm uses its data bit. These rules work for both signs. Initialization is justified by the actual input or blank gates. A selector challenge expands the comparison using the head bits. All targets are expanded, including those already present in an ancestor.
+
+\pg{07 \quad COMPARISON}{The same run and a weaker data requirement}\label{old}
+\textbf{The frozen suffix.}
+In the top mask mark the positive root, the control and heads at $A$, and the cells scanned by the stationary heads there. The latter positions have already been visited in $[0,A)$ by Lemma~\ref{slack}. Challenge those claims by the preceding recursion. A separate challenge to the root repeats it to the last layer and supplies the stationary control, head, write, selector, read and scanned-cell assertions for the suffix using the inherited data at $A$. Use direct comparisons with the fixed positions and constant signed symbols. This works even when the halted transition examines the scanned symbols. Include the final complement and the selected framing gates.
+
+Each individual mask uses at most a fixed constant times the maximum corrected description length plus $\poly(n)$ bits, uniformly in $J$. Since $\poly(n)=o(S)$ the masks fit. If $F$ returns zero the complementary output is a scored one. If it returns one the complementary zero is scored automatically. Both cases give errors, proving the theorem by Lemma~\ref{collapse} and the learner argument.
+\end{proof}
+
+\head{Previous hypothesis $\mathcal H_{\rm suffix}$.}
+On the full $R$-ary tree of $J$ levels and horizon $T$, each internal interval has a circuit for the control and heads at all child right endpoints. It also predicts membership in sets decreasing along the endpoints, and the symbols on those sets. Each set contains all positions scanned from that boundary to the end of the parent. Child sets are contained in the parent's inherited starting set. The same maximum $h_I+d e_I=o(S)$ is required infinitely often.
+
+\begin{proposition}\label{transfer}
+$\mathcal H_{\rm suffix}$ implies $\mathcal H_{\rm in}$ on the identical lengths, after discarding a finite prefix.
+\end{proposition}
+\begin{proof}
+Patch the old circuits first. Retain the leftmost subtree of length $R^L$. Use its first $L-1$ splits as internal nodes. At a later child entrance take the old right-end set there, clipped to the node range, for both $P_i$ and $Q_i$. This covers the next child. Each remaining length-$R$ node becomes a terminal interval. At a step $u$ after the first, query the old control and heads at $u$, then the symbols at those heads. They are retained since $u$ itself is in the suffix. Compute writes by the transition function. Hardwire the first step's record. Looking up the written cell at $u+1$ instead could fail after a final write.
+
+Each new circuit uses constantly many old copies. The layer count is $L-1+2\le J$. The prefix reduction changes no payload or horizon. Thus the new systems meet the cost requirement.
+\end{proof}
+
+\pg{08 \quad QUANTITATIVE COMPARISON}{Smaller groups and a local separation}
+\head{Spending the remaining layers.}
+In the preceding comparison there are $L$ stages of arity $R$, counting the terminal event table as the last stage. There is one additional local proof mask. For any $J-L-1$ of those $L$ stages, factor
+\[
+ R=R_1R_2,\qquad R_1=2^{\lfloor(\log R)/2\rfloor},\qquad
+ R_2=2^{\lceil(\log R)/2\rceil}.
+\]
+Replace that stage by a split into groups and a split within each group. In a terminal stage, the latter is an event table restricted to the group. There are now $J-1$ stages and one last local mask.
+
+Every new boundary is an old boundary. An old suffix at the entrance of a group covers all scans in the group. At either type of internal node use the old circuit on the affine index of the old boundary, clipped to the new node's total range. Use exact first-child ranges. The old event construction works separately within each new terminal group. Thus the earlier hypothesis supplies these records as well. The new hypothesis permits independent circuits for different groups, with no requirement to select them efficiently. Only $2L+1-J\le3$ stages remain unsplit. This is a reduction in the number of distinct time indices at most stages. It gives no general size bound for the resulting circuits.
+
+\head{What disappears locally.}
+Consider a length-$B$ terminal interval entering with an arbitrary binary string in $B$ consecutive cells. A fixed machine sweeps right, overwriting each scanned cell by zero, independently of what it reads. State, absolute head and write data have a description of length $\poly(\log B)$ with positions starting at zero.
+
+For each $1\le u<B$ the old suffix at row $u$ must contain the cell scanned at $u$. Its symbol is the $u$th bit of the entering string, indexed from zero. Therefore the corrected old records determine $B-1$ arbitrary bits. Fewer than $2^{B-1}$ descriptions have length below $B-1$, so some entering strings require $\Omega(B)$ bits even allowing the correction dictionary. This example concerns the terminal decoder alone. It gives the entering tape as a parameter and makes no claim that a particular hard string occurs in the learner's run.
+
+\head{Why the proof still needs the sources.}
+A challenge can ask for a read even when the decoder omits the read value. The final mask must reach a genuine earlier write or initialization. On a new child entrance the first occurrence may reuse such a source across an arbitrarily long gap. A later occurrence, unless otherwise proved, requires the symbol in $Q_i$. The existence of these small simultaneous records is precisely the unproved part of Theorem~\ref{in}.
+
+\pg{09 \quad UNCONDITIONAL BOUND}{Pay only for changes with a later consumer}\label{changes}
+Consider any fixed machine in the row model. Split $[0,T)$ through $j\ge1$ levels, with $H$ equal children per parent, ending in chunks of $b$ steps. Thus $T=bH^j$. Distinguish the chunks from their parents. The last proof mask will handle all $H$ chunks of one such parent. For a parent $I$ with boundaries $t_0,\dots,t_H$ let
+\[
+ F_i=\bigcup_{k=i}^{H-1}V_k,\qquad
+ D_i=\{v:X_{t_{i+1},v}\ne X_{t_i,v}\}\cap F_{i+1}.
+\]
+Use writable tapes only in $D_i$, with a separate copy of these definitions per tape. Write
+\[
+              P_*=\max_I\sum_{\rm writable\ tapes}\sum_{i=0}^{H-1}|D_i|.
+\]
+Each list stores a child number, position and new symbol, including erasures. An endpoint change requires a visit, so the count is at most both the number of changes and the number of live exports. A write that a child undoes before its end contributes nothing at this scale.
+
+\begin{theorem}\label{live}
+For a true complementary root and $j$ shared layers, the maximum encoded mask length is at most
+\[
+           C_M (b+H+jP_*+1)(n+t+d+j)^{c_M}
+\]
+for constants depending on the fixed row implementation. This bound assumes polynomial-cost indexed initialization and $d$-bit time and position fields. It needs no bound on occupied space or on the number of nonblank incoming reads.
+\end{theorem}
+\begin{proof}
+\textbf{Reconstruction along a path.}
+For a node $I$, take the lists of each of its strict ancestors restricted to siblings before the child containing $I$. Concatenate in descent order and chronological order within each parent. Starting from initialization, apply each listed assignment. The resulting provisional tape agrees with the actual entering tape on every cell scanned in $I$. Indeed, each such cell has a later scan within each relevant ancestor, so every preceding sibling with a net change to that cell contributed its new symbol. This proves the claim by induction down the path.
+
+For a boundary $t_i$ of $I$, append the lists in $I$ for children before $i$. The result is exact on $F_i$ by the same argument. In particular it may be incorrect for a cell that has no further use. The incoming lists can be folded in advance to the last assignment per position. The complete set of records used by one mask has size at most $jP_*$, before accounting for key widths.
+\pg{10 \quad UNCONDITIONAL BOUND, CONTINUED}{Batched replay without a nonblank-read list}
+\textbf{Internal masks.}
+Use the suffix method for this theorem. Store controls, heads and suffix endpoints at each child boundary in $O_M(Hd)$ raw bits. Every suffix range on a tape is an interval or empty because the head moves by at most one. Mark control at right endpoints and cells in the corresponding suffixes. For a challenged endpoint cell also keep that one position throughout the node. Once the suffix ceases to include it, use its actual final symbol. This symbol is constant from then on. It is a claim to verify, never a premise for its own correctness. Each child receives its starting control, all cells it will scan and, when required, its one exceptional cell. This follows from suffix inclusion and the carried position. At the outer root use initialization and include the output complement.
+
+\textbf{Last mask.}
+An indexed membership test chooses a chunk by the time field. Retrieve its starting control and heads. Batch the radius-$b$ windows around them and one additional queried position together with the ancestor records and this parent's changes. Use chronological keys with inherited assignments first. For the chosen child $i$ retrieve the most recent assignment strictly before $i$ to each requested position, or use initialization.
+
+For example, sort the keys by tape, position and time, placing a request before changes of equal time. Propagate the most recent assignment within each group, then restore request order by tags. A bitonic network uses $O(m'\log^2(2+m'))$ comparators for $m'=O_M(b+jP_*+1)$ records \cite{batcher}. The fields and wire indices cost $\poly(n+t+d+j)$ bits. The windows are exact on every cell scanned from this chunk onward in the parent. Other cells in the windows cannot affect the simulated transitions. Batch retrieval avoids duplicating the entire lookup circuit for every cell.
+
+Replay the chunk, retaining the requested gate's local data, tracking the additional cell and testing for a scan of it from the queried row through the chunk end. Combine this with the stored later-sibling range. This tests membership in the remaining suffix of the parent at any row. Mark control, heads, reads, writes and their local gates, and mark cell values on that suffix plus the carried position. For the latter, after its final scan in the parent use the hardwired final value. Before that scan the reconstruction is exact. In particular, a cell untouched in the current chunk but needed later is supplied by the additional lookup. Every required predecessor cell is in the preceding suffix or is carried. Unscanned read terms use their false selectors. Disabled update arms are justified in the same way. The starting facts come from the preceding chunk within the mask, an inherited boundary or initialization.
+
+The time-to-circuit simulation \cite{pf} for the replay costs $b\poly(n+t+d+j)$ bits, including counters, gate selection and wiring. All other operations meet the stated bound. There are $j-1$ internal layers and one last layer. This also works for $j=1$.
+\end{proof}
+
+\pg{11 \quad CONSEQUENCES}{A necessary charge on diagonal computations}
+\begin{corollary}\label{power}
+Fix $q\ge16$, $r\ge1$, $1\le j\le J(q)$ and $0\le\beta<1$. Suppose a deterministic evaluator takes time $O(S^\alpha)$ with
+\[
+                       \alpha+j\beta<j+1.
+\]
+On the complementary inputs specified below, the condition $P_*=O(H S_0^\beta\poly(n))$ at infinitely many lengths forces infinitely many scored errors. Eventual correctness at these clocks requires $P_*\ge S/n^c$ eventually for some fixed $c$.
+\end{corollary}
+\begin{proof}
+Put $S_0=2^{q^r\lceil n^{9/10}\rceil}$. Choose rational $\gamma>\beta$ and $\epsilon>0$ with $\gamma+\epsilon<1$ and $\alpha<1-\epsilon+j(1-\gamma-\epsilon)$. Round $b=S_0^{1-\epsilon}$ and $H=S_0^{1-\gamma-\epsilon}$ down to powers of two. Set $T=bH^j$. Use the framed program construction of page~\pageref{prefix} with these fixed parameters and this horizon. Then $S_0\le S\le2^{q^r}S_0$ eventually and $d=O(n)$. The clock dominates the running time. Eligibility holds and the wiring fits the same interpreter bound.
+
+Under the proposed charge, every term in Theorem~\ref{live} is $o(S)$ after including the polynomial factors. Pad with singleton target masks to reach $J$ layers. The complementary root is therefore scored when true and is automatically scored when false. Either case gives an error. For the quantitative statement, $b+H$ times any fixed polynomial is $o(S)$. Eventual correctness thus requires the remaining term of Theorem~\ref{live} to exceed a fixed multiple of $S$.
+\end{proof}
+
+\head{Comparison.}
+Charging all changed cells and also charging every initially nonblank position read in a bottom chunk can only increase this resource. In particular a first sweep that writes arbitrary data on previously unused sites, with no later visits by any sibling, has zero live changes on that tape even if it occupies a large region. Repeated sweeps that preserve data have no net changes. The new estimate does not equate a change count with information content.
+
+\head{Optional predictable part.}
+One can store corrections relative to a fixed $\poly(n+t+d+j)$-size circuit per node predicting the XOR difference between its entrance symbol and each child entrance. For each cell consider only the entrances of children scanning it. Store changes to the residual XOR along this list, starting at zero. At a query combine the prediction and latest residual through that entrance with the parent's entering symbol. This formula is valid on those listed entrances. For a position needed later but absent from the current child, evaluate it at the first subsequent visiting child instead. The next page supplies the batched implementation and its cost.
+
+\pg{12 \quad RESIDUALS}{Discounting predictable writes}\label{resid}
+Let $G_I(i,a,v)$ be the predictor at node $I=[l,r')$. Use fixed binary encodings for the symbols. For each tape $a$ and position $v$, in increasing order of child indices $i$ for which $v\in V_{i,a}$, form
+\[
+        Z_i(a,v)=X_{t_i,a,v}\oplus X_{l,a,v}\oplus G_I(i,a,v).
+\]
+Compare each term with its predecessor in this subsequence, starting at zero. Store the new residual with index $i$ whenever it changes. Write $P_G$ for the maximum over nodes of the number of records in a node, summed over positions and writable tapes. Widths of the predictions and the XOR are the symbol width.
+
+\begin{proposition}\label{predict}
+Theorem~\ref{live} and Corollary~\ref{power} hold with $P_G$ in place of $P_*$ for any fixed polynomial bound on individual predictor lengths, adjusting the polynomial overhead. Zero prediction gives $P_G=P_*$.
+\end{proposition}
+\begin{proof}
+At the entrance to a visiting child $i$ recover the residual from the last change at or before $i$, defaulting to zero. XOR it with $G_I(i,a,v)$ and the node entrance symbol. Along an ancestor path every required cell is visited by the path child, so this formula applies at each ancestor. Sort separately at each level using the path child index there. XOR the recovered differences along the path. The batched sort places a change \emph{before} an equal-index request. Each window site needs at most one predictor evaluation per level. This costs $O_M(j(b+1)\poly(n+t+d+j))$ bits, within the stated polynomial overhead.
+
+For the replay windows correctness is needed only on actual scans in the chosen chunk. Elsewhere provisional bits cannot change its behavior by first-disagreement induction. For the extra position or an internal endpoint query, find the first visiting child from the boundary onwards. For a row inside a chunk start at that chunk entrance, then replay to the row. This uses one scan of the $H$ stored child ranges, each described by its two endpoints. Its entering value is the value at the boundary. If no such child exists only a carried position needs an answer, supplied as on page~\pageref{changes} and verified by the preceding transitions. Thus there is no cost $bH$.
+
+At zero prediction the first visit in the node has residual zero. A change between consecutive visiting entrances occurs exactly when the preceding visiting child changed the symbol. This is exactly the charge in $D_i$, including an erasure. Taking maxima proves equality.
+\end{proof}
+
+\head{Limit of explicit subdivision.}
+If $b$ and $H$ must both fit within $S$, then $bH^j\le S^{j+1}$. For the growing parameters $J=o(K)$. Even removing the entire edit charge would not make this explicit subdivision cover the available $S^{2K}$ simulation bound for $F$.
+
+\pg{13 \quad FIXED QUANTIFIER DEPTH}{A different circuit for reading a tape}\label{fixed}
+We now consider a separate language. For a valid circuit let $\rho$ be the minimum encoded length of a circuit $C(g,\sigma,w)$ whose existential projection on signed gates contains the positive root and is locally justified within itself or by true leaves. Include all witness ports in the cost. A first false assertion in gate order proves soundness. Use the syntax on page~\pageref{model} with $q=16$, $r=1$, $t=(n+2)^4$ and append a unary budget $1^S$ to the framed description. The language $L_{\rm rel}$ asks if $\rho\le S$, using the local rule also on malformed circuits, with malformed responses failing. No global acyclicity check is imposed.
+
+Guess the circuit and root witness, universally challenge a signed gate with witness and pin, then guess a child witness and a pin if the rule permits choice. Guard unused challenges. This is a $\Sigma_3^{\PP}$ test. We will keep this test and change the wiring of the computation presented to it.
+
+\head{Positive rails.}
+Introduce one gate $Q_u^q$ per possible control state, one gate $H_{u,a,v}$ per possible head position, and one gate $W^b_{u,a,k}$ for each possible value $b$ of write bit $k$. Only the actual alternatives need to be marked true. Use a fixed finite alphabet encoded in bits. For simplicity all tapes echo when unchanged. Initial cells use indexed bit literals of either sign. Use a sufficiently large reachable range for each head.
+
+For a specified read bit $b$ at time $u$, suppress $a,k$. Its truth is the conjunction over all positions $v$ of the following clauses, one initial clause and one for each $0\le s<u$:
+\[
+\begin{aligned}
+ A_{v,\bot}^b &=
+     \bigvee_{v'\ne v} H_{u,v'}\ \lor\ [X_{0,v}=b]\
+       \lor\ \bigvee_{r<u} H_{r,v},\\
+ A_{v,s}^b &=
+     \bigvee_{v'\ne v} H_{u,v'}\ \lor\
+     \bigvee_{v'\ne v} H_{s,v'}\ \lor\ W_s^b\
+       \lor\ \bigvee_{s<r<u} H_{r,v}.
+\end{aligned}
+\]
+Each line denotes one flat OR with the displayed individual pins. At the scanned position, if there has been no visit, the initial clause determines the answer. Otherwise the last previous visit fixes the bit. An earlier mismatch is resolved by a visit between the two times. This checks the read without requiring the recognizing circuit to name the last visit.
+
+The next page eliminates the read gates themselves. Flattening matters because deciding the truth of a separate OR for an entire interval could itself require a new prediction.
+
+\pg{14 \quad FIXED QUANTIFIER DEPTH}{Only the state, heads and writes remain}
+Let $\theta$ be the minimum encoded size of a nondeterministic circuit recognizing the true alternatives of $Q,H,W$ on valid indices. A query specifies one gate and the circuit accepts for some witness exactly for a true alternative. No separate cell or read query is needed. An echo can itself reveal a read.
+
+\head{Wiring a transition.}
+Enumerate the constantly many possible tuples $(q_*,r_*)$ of control and scanned bits, extending the transition function arbitrarily to invalid codes. For a proposed next-state or write alternative, exclude every tuple that would yield a different answer. The exclusion is the OR of all state alternatives different from $q_*$ and the read-bit mismatches to $r_*$. For a proposed next head position $v$ use every tuple and append the extra disjunct $H_{u,a,v-\delta_a(q_*,r_*)}$, with out-of-range positions false. Exactly the actual tuple has no state or read mismatch.
+
+Each mismatch is a conjunction of the clauses on page~\pageref{fixed} for the opposite bit. Distribute the OR over those conjunctions. This gives one AND over all relevant tuples and choices of one clause per read bit. Each child is a single flat OR containing the alternative states, the selected clauses' individual pins, and the optional head pin. All noninitial children of these ORs are event alternatives. There are constantly many time or address fields per name, hence $O_M(d)$ significant bits. Constructing a requested pin uses index arithmetic only. The acyclic order is current state and heads, then current writes and next control and heads. All references to earlier writes are strict in time.
+
+\begin{theorem}\label{event}
+For a true complementary output of this wiring, $\rho\le C_M\theta+\poly_M(n+t+d)$. If the output also requires the OR of alternatives in each event group to be true, its recognition cost $\rho_+$ satisfies $\theta\le C_M\rho_++\poly_M(n+t+d)$ and the same upper bound.
+\end{theorem}
+\begin{proof}
+Mark the true event alternatives. For every such output mark all its exclusion clauses true. A clause is identified by its output and indices, so membership needs only the output predictor. Each marked OR has a true event pin or a true initialization literal, and that pin is available. No rule requires a common selector for the true pins. Include the terminal OR of states giving complementary output one, and include any selected framing logic. For the optional coverage conditions, include each group OR. In the other direction every such group has precisely one true alternative, forced into the support unless directly initialized. Query the supporting circuit on the corresponding name.
+\end{proof}
+The optional checks preserve the Boolean value. The upper bound applies without them. The change from the multiplexer wiring may change the run on the self-input.
+
+\pg{15 \quad THE MISSING ESTIMATE}{What the fixed-depth route would have to prove}
+Fix an evaluator $U$ for $L_{\rm rel}$. Enumerate pairs of deterministic programs and integer clock exponents $e$, using clock $(l+2)^e$ on inputs of length $l$. Enumerate and remove pairs that err on any input, by finite exhaustive admission tests in fair order. Simulate the first $l$ steps of this process from scratch and use the first survivor. Truncate the procedure at $2^{\lceil\log(l+2)\rceil^2}$ simulated steps with default zero, allowing polynomial implementation overhead. Take $T=2^{\lceil\log(S+2)\rceil^3}$ in the complementary circuit, which dominates this cost eventually. The name widths remain below $t$ and the accessor arithmetic fits the same clock. Use a framed program prefix as before with the new wiring. The evaluator sees the actual description and unary budget.
+
+\begin{corollary}\label{last}
+If $L_{\rm rel}\in\PP$, the new self-inputs satisfy $\theta=\Omega_U(S)$ eventually. In particular $\theta=o(S)$ on an infinite subsequence implies $\PP\ne\NP$.
+\end{corollary}
+\begin{proof}
+The first correct pair survives and every earlier pair is eventually removed. The selected polynomial clock fits the cap eventually. An acceptance on the self-input would give a false root, contradicting soundness. Thus $U$ rejects, the root is true, and $\rho>S$. Apply Theorem~\ref{event}. Finally $\PP=\NP$ would put the three-block language in $\PP$.
+\end{proof}
+
+\head{Interpretation.}
+The criterion now concerns a nondeterministic graph of the positions and finite actions alone. On a given run, a predictor of all event and live-cell bits also predicts these alternatives, using a constant number of queries when head selectors are included. A polynomial upper bound of unspecified degree does not imply the required sublinear bound. The existence of a short accepting witness for a single query does not by itself produce one small circuit handling all queries.
+
+The run of $U$ on the new description may differ from its run on a conventional row description. Thus Corollary~\ref{last} is a separate sufficient condition, with no asserted implication from compression on a different input. In contrast, Proposition~\ref{transfer} keeps the program, the input and the execution fixed.
+
+\head{What remains open.}
+Neither $\mathcal H_{\rm in}$ nor the event bound in Corollary~\ref{last} has been established for the relevant learner. Local wiring results \cite{jmv} concern the cost of indexing constraints. The short proof systems of \cite{wx} use different resources. Neither supplies this event graph. No proof here establishes a nonrelativizing or nonalgebrizing separation in the sense of \cite{aw}. In particular, a test of one oracle extension of a learner cannot be carried over to a new sufficient condition without checking the condition itself.
+
+\pg{16 \quad A CONSEQUENCE FOR ONE LANGUAGE}{Indexing the learner by a single time}
+The event criterion has a consequence involving one ordinary language in $\mathsf E=\bigcup_{c>0}\mathrm{DTIME}(2^{cm})$. It helps specify the strength of the missing upper bound. Size below means binary description length, including witness ports.
+
+\begin{proposition}\label{hard}
+There is a fixed language $W_U$ decidable in $2^m\poly(m)$ deterministic time on $m$-bit inputs with the following property. If $L_{\rm rel}\in\PP$ and the actual stabilized learner runs in $O(S^c)$ steps on the new diagonal for some fixed integer $c\ge1$, then, at every sufficiently large $m$, any nondeterministic circuit deciding $W_U$ at length $m$ requires
+\[
+                         2^{m/c}/\poly(m)
+\]
+encoded bits. Some such $c$ exists under the stated membership assumption.
+\end{proposition}
+\begin{proof}
+Here $m$ denotes the query length only. Encode a payload length $n\le m^2$, field type, tape, bit index and proposed sign in a fixed header of $O(\log m)$ bits. Use the remaining bits for a single time index. Reject malformed headers and $S(n)>2^m$. Return whether the designated bit of the state, head coordinate or write at that time on the fixed self-input is the proposed bit. Continue halted configurations by the same stationary convention. Use a sign bit and magnitude bits for head coordinates, with enough bits for all times in the query. No position is part of the time field.
+
+The diagonal input can be generated in time $2^m\poly(m)$, including the unary budget. A fixed multitape machine simulates the actual $U$ directly with binary counters for time and positions within the same bound. No enumeration of the gates of the complementary circuit is required.
+
+For each large $m$ choose the largest $n$ with $c\log S(n)\le m-C\log m$, for a sufficiently large constant $C$ covering the header. The framed length is $n+O(\log n)$ with bounded successive increments, so $\log S(n)$ has bounded increments, $n\le m^2$ eventually and $\log S(n)=m/c-O_c(\log m)$. The time field therefore includes the halt time. Clamp later time indices to its largest representable time. In the row layout extend returned coordinates to the needed width, or compare them directly to the queried position.
+
+Using a circuit for $W_U$ at this length, guess the finite event bits and coordinate bits and check each proposed sign with its own witness. For every bit exactly one sign can succeed. This implements the graph defining $\theta$ with $\poly(m)$ copies and polynomial address overhead. Corollary~\ref{last} forces the claimed size. The polynomial running time of a stabilized pair follows from the cap and the fixed simulation overhead once a correct polynomial pair exists.
+\end{proof}
+An infinitely-often subexponential upper bound for this particular language would suffice. The time bound just proved does not supply one.
+
+\pg{17 \quad FINITE CHECKS AND REFERENCES}{Checks on the local mechanisms}
+The accompanying programs use only the Python standard library. They test local facts in the proofs. They do not test whether small decoders exist asymptotically.
+
+\head{Tape histories.}
+Enumerate the $3^5 2^6=15{,}552$ six-step binary histories on a blank tape. The last move has no effect on the scanned trajectory. Test two tree shapes and 768 further seeded histories through 48 steps, for 31,872 history and tree pairs per policy. The tests include nonnested supersets, pass-through at a first covered entrance, and a carried cell outside the selected child's range. The change lists count erasures.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Checked operation or observed case & Count\\
+\midrule
+Endpoint challenges with exact sets and all later entries supplied & 489,631\\
+First covered later entries omitted under exact pass-through & 84,179\\
+Nested origins in that pass-through test & 13,961\\
+Future-scanned boundary values reconstructed & 407,070\\
+Live changes stored, including 6,829 erasures & 46,095\\
+Disagreements on unpatched dead cells, allowed & 214,900\\
+\midrule
+Read alternatives in the flattened clauses & 82,944\\
+State and write alternatives & 4,096\\
+Head alternatives & 8,192\\
+Residual lookups on six-child sequences & 513,280\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the Boolean identities use three possible positions and all binary initializations, all four-step position and write strings, and all Boolean maps of a state bit and two read bits. The residual test ranges over all length-six sequences of no visit, final zero or final one and all binary predictions. All required equalities passed.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{batcher} K. E. Batcher. Sorting networks and their applications. \emph{AFIPS Spring Joint Computer Conference} 32, 307--314, 1968. \href{https://xlinux.nist.gov/dads/HTML/bitonicSort.html}{NIST algorithm entry}.
+\bibitem{pf} N. Pippenger and M. J. Fischer. Relations among complexity measures. \emph{Journal of the ACM} 26, 361--381, 1979. \href{https://doi.org/10.1145/322123.322138}{Article}.
+\bibitem{jmv} H. Jahanjou, E. Miles and E. Viola. Local reduction. \emph{Information and Computation} 261, 281--295, 2018. \href{https://doi.org/10.1016/j.ic.2018.02.009}{Article}.
+\bibitem{wx} R. Williams and Z. Xi. Short non-interactive proofs for time-space computations. \href{https://eccc.weizmann.ac.il/report/2026/378/}{ECCC TR26-378}, 2026. Preprint.
+\bibitem{aw} S. Aaronson and A. Wigderson. Algebrization. A new barrier in complexity theory. \emph{ACM Transactions on Computation Theory} 1, 2009. \href{https://www.scottaaronson.com/papers/alg.pdf}{Author PDF}.
+\end{thebibliography}
+\endgroup
+\end{document}

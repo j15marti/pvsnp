@@ -1,0 +1,48 @@
+Binary work-tape checks. The final move has no effect on the scanned trajectory.
+Exhaustive shapes (3,) and (2,3) use 2-step and 1-step terminals.
+Additional traces are seeded with 20261221 and use 2-step terminals.
+
+Coverage
+           768  additional seeded traces
+        15,552  exhaustive six-step traces
+        31,872  trace and tree pairs
+
+Exact next-child sets
+     1,539,656  absent-position false selectors
+       107,583  carried targets outside child range
+           194  declared cells returning after a gap
+       489,631  endpoint challenges
+             0  extra membership records
+       130,893  gaps starting from parent entrance
+        31,100  incomparable adjacent decoder sets
+       469,700  inherited copy steps
+       192,584  positive-length inherited gaps
+       386,082  required child entrance values
+       214,272  terminal reads
+
+Next-child sets plus extras
+     1,410,556  absent-position false selectors
+       208,235  carried targets outside child range
+           694  declared cells returning after a gap
+       563,790  endpoint challenges
+        60,168  extra membership records
+        97,168  gaps starting from parent entrance
+        20,266  incomparable adjacent decoder sets
+       343,126  inherited copy steps
+       151,741  positive-length inherited gaps
+       386,082  required child entrance values
+       214,272  terminal reads
+
+Changes on the ancestor path
+       407,070  future-scanned boundary values
+       876,130  independently justified carry values
+        92,119  live sibling exports
+        95,913  omitted final changes
+       386,082  required ancestor-path values
+     1,091,353  single-cell suffix exceptions checked
+         6,829  stored erasures
+        46,095  stored live changes
+       214,272  terminal reads
+       214,900  unpatched dead-cell disagreements
+
+All trajectory checks passed. No asymptotic claim is tested.

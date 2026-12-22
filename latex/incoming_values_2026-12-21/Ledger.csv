@@ -1,0 +1,17 @@
+ID,Pages,Operation,Cost or scope,Status,Source
+IN01,2–3,Shared learner and scoring,Explicit S-bit ancestor ports and S^K candidate clock,Reproved model,https://github.com/j15marti/pvsnp/blob/af1f367d3a58d9cab8ecd620f53511082591a5b4/latex/shared_evidence_2026-12-21/Anchors.tex
+IN02,4,Active prefix of the fixed execution,Retain the original T and charge all frozen suffix obligations,Clock estimate,Incoming.tex Lemma 2
+IN03,5–7,Patch decoder records,Constant copies plus d times the number of erroneous addresses,U3521 dictionary,https://github.com/j15marti/pvsnp/blob/af1f367d3a58d9cab8ecd620f53511082591a5b4/latex/signed_support_2026-12-21/Support.tex
+IN04,5–9,Route carried cell through omitted siblings,Independent challenge-specific previous writer and gap coverage,U3528 construction,Incoming.tex Theorem 3 and Proposition 4
+IN05,8–9,Nested suffix comparison,Same F and unchanged self-input,U3527 context and prior Theorem 1,https://github.com/j15marti/pvsnp/blob/af1f367d3a58d9cab8ecd620f53511082591a5b4/latex/trace_cuts_2026-12-21/Trace.tex
+IN06,5,Simultaneous decoder bound,Maximum over all required intervals on an infinite subsequence,Open,Incoming.tex incoming hypothesis
+IN07,10–11,Ancestor changes later scanned in the same node,At most j path lists plus H ranges plus b windows,U3529 extends U3524 and U3527,Incoming.tex Theorem 5
+IN08,11,Retrieval of replay windows,Sorting network over requests and changes,External method,https://xlinux.nist.gov/dads/HTML/bitonicSort.html
+IN09,11,Replay circuit,Polynomial address overhead multiplying number of steps,External method,https://doi.org/10.1145/322123.322138
+IN10,12–13,Residual correction,Polynomial predictor per level and one additional query,U3529,Incoming.tex Proposition 7
+IN11,14,Intervening-write test,Earlier explicit RAM interface,U3189 prior principle,https://github.com/j15marti/pvsnp/blob/59ec7039292bd8e0c6bf13c7ab074255750d16f3/research/three_spine_agents/B1_lsc_conditional_synthesis/2026-12-16_131603Z_self_referential_origin_free_value_checkpoints.md
+IN12,14–15,Existential bit witnesses,Earlier one-sign local tableau check,U2362 related interface,https://github.com/j15marti/pvsnp/blob/a87edca843faa234875a38029a081fb9e12acf15/research/three_spine_agents/C3_cas_speedup_space/2026-12-14_025102Z_one_sided_local_trace_high.md
+IN13,15,Flat Boolean clauses and coverage,No separate read or predecessor predictor. Different wiring input.,U3530,Incoming.tex Theorem 8
+IN14,16–17,Prediction for stabilized recognition learner,Exponential lower bound conditional on polynomial membership,Implication only,Incoming.tex Corollary 9 and Proposition 10
+IN15,18,Tape trajectory checks,Finite binary tape histories only,Executed,check.py and pass_check.py
+IN16,18,Read and transition formulas and residuals,Finite truth tables only,Executed,event_check.py

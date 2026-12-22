@@ -1,0 +1,6 @@
+    82,944  read rails
+     4,096  state and write alternatives
+     8,192  head alternatives
+     1,458  zero-predictor identities
+   513,280  residual lookups
+All tests passed. Finite identities only.

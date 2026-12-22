@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Incoming tape values and shared circuit evidence · December 21, 2026
+
+[Paper (PDF)](latex/incoming_values_2026-12-21/Incoming.pdf) · [Standalone LaTeX](latex/incoming_values_2026-12-21/Incoming.tex) · [Test guide and results](latex/incoming_values_2026-12-21/README.md) · [Research ledger](latex/incoming_values_2026-12-21/Ledger.csv)
+
+**Conditional proof only. P versus NP remains open.** Theorem 3 and Proposition 4 (pp. 5–9) give $\mathcal H_{\rm suffix}\Rightarrow\mathcal H_{\rm in}\Rightarrow\mathsf P\ne\mathsf{NP}$. The [previous suffix hypothesis](latex/trace_cuts_2026-12-21/Trace.tex) supplies the new records on the **same machine, wiring, payload and lengths**. Strictness on that family is unknown. The required simultaneous $o(S)$ bound remains unproved.
+
+**What changed.** A checkpoint may now omit a cell and restore it later. Each child needs a set covering its own scans, and a first occurrence can use an inherited symbol. False head comparisons across skipped blocks justify the copies. Terminal decoders give control, heads and writes. Each challenge can supply its own prior visits. The actual running time frees proof layers, allowing independent groups of roughly $\sqrt R$ children at all but at most three stages without changing the diagonal input.
+
+**Unconditional results.** U3528 records the interval construction. U3529 sharpens U3527 by charging only endpoint changes read by a later sibling, with no extra list of nonblank inputs. It also permits corrections to local predictions. U3530 treats a separate three-block recognition test with different read wiring. It gives an event-only cost comparison and a specific exponential-time language encoding the learner. Rewiring can change the self-input. Neither approach establishes a nonrelativizing or nonalgebrizing separation. Research draft, independent review pending.
+
 ## Local tape histories and signed evidence · December 21, 2026
 
 [Paper (PDF)](latex/trace_cuts_2026-12-21/Trace.pdf) · [LaTeX](latex/trace_cuts_2026-12-21/Trace.tex) · [Bibliography](latex/trace_cuts_2026-12-21/Trace.bib) · [Tests](latex/trace_cuts_2026-12-21/check.py) · [Results](latex/trace_cuts_2026-12-21/checks.txt) · [Ledger](latex/trace_cuts_2026-12-21/Ledger.csv)
