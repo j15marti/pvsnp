@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\EXP}{\mathsf{EXP}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\cost}{\operatorname{cost}}
+\setlength{\emergencystretch}{2em}
+\title{CAS-17: A paired SAT--UNSAT diagonal with ranked macro-support and proof portfolios}
+\author{P versus NP research program}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct one fixed, locally generated pair of ordinary width-three CNFs, sharing a deterministic computation tableau, with exactly one satisfiable member at each sufficiently large scale. Assuming $\PP=\NP$, the satisfiable member has no small indexed assignment circuit, while its unsatisfiable companion has no small adaptive support, indexed resolution, or ranked two-level support certificate. Even a short proof of the output bit in a fixed sound arithmetic theory is excluded. All bounds hold simultaneously at every sufficiently large scale. A single infinitely-often disjunction of these compression possibilities suffices for $\PP\ne\NP$. This weakens the universal CAS-16 premise: it applies to a fixed pair, and adds independently selectable certificates for each support vertex. We show an elementary explicit-source separation for the two-level mask format and counterexamples to specified oracle and algebraic lifts of the conditional implication. The compression disjunction is unproved, and no unconditional separation is claimed.
+\end{abstract}
+
+\section{Scope and predecessors}
+CAS-16 (U3478) establishes local support soundness, adaptive splits and a conditional Horn diagonal \cite{cas}. E37--E45 \cite{adaptive} independently give a fixed-family construction by finite error training of clocked SAT candidates, and analyze growing alternation and checkpoint costs. We use their finite-training method, not an assumption that arbitrary growing alternation collapses at a uniform polynomial exponent. Our new feature is a single matched ordinary SAT source pair and a joint admission test for forward and backward certificates, including a strictly rank-decreasing macro-support format. The source and all certificate checks are specified before training. We claim no priority for the classical tableau, diagonalization, or indexed-proof technique.
+
+\section{One computation, two ordinary CNFs}
+Fix a deterministic universal tape machine $U$ with binary latched output, initially zero, halting configurations frozen, and polynomial simulation overhead. Let $b(p,n)$ be its latched bit after $2^n$ steps on program $p$ and data $(p,1^n)$. For $|p|>n$ use a fixed default output zero and corresponding trivial layout. At ordinary lengths unroll the machine using the standard three-neighbor finite local transition function. Use a bounded tape interval of radius $2^n+O(n+|p|)$, with fixed boundary symbols. At time zero add one positive fact for the actual symbol of each cell. Encode all possible symbols by one-hot atoms $v_{i,j,a}$ indexed by time, cell and symbol. For every possible triple of predecessor symbols, use a private intermediate atom $z$ encoding the conjunction of the first two (a distinct atom may be used for each triple), and the rules
+\[
+ u\land v\to z,\qquad z\land w\to v_{\rm next}.
+\]
+The designated output cell's final symbol supplies a rule to exactly one of two output atoms $t_0,t_1$ depending on its bit. The positive rules form an acyclic Horn core $R_{p,n}$. Each head has only a constant number of candidate incoming rules, with a polynomial-time local accessor. A native rank strictly increases from premises to head, using time and intermediate layer; output atoms come last. All identifiers and clause slots have $O(n)$ bits, with polynomial-time valid-slot recognition and enumeration by address. This accessor never runs $p$.
+
+For each $b\in\bits$ define
+\[
+ H_b=R_{p,n}\land\neg t_b,\qquad
+ F_b=R_{p,n}\land E_{p,n}\land\neg t_{1-b},
+\]
+where $E_{p,n}$ adds pairwise at-most-one constraints for each cell's symbol atoms and for $t_0,t_1$, plus the reverse implications $z\to u,z\to v$ for every intermediate. All clauses have at most three literals; the source has at most $2^{O(n)}$ variables and clauses. The reverse implications are not treated as part of the ranked Horn core. The companion $H_b$ is literally a subformula of $F_{1-b}$, using the same IDs.
+
+\begin{lemma}[Matched polarity and unique model]\label{pair}
+For the actual bit $b_*=b(p,n)$, $F_{b_*}$ has exactly one satisfying assignment and $F_{1-b_*}$ is unsatisfiable. The least positive closure of $R_{p,n}$ equals the true-variable set of that assignment. Also $H_{b_*}$ is unsatisfiable.
+\end{lemma}
+\begin{proof}
+Inducting on time shows exactly one actual symbol is derived per cell. Exactly the intermediate atoms whose first two symbols are true are derived; no other intermediate has a satisfied defining pair. This also proves that exactly the actual output atom is derived. The least closure satisfies every at-most-one condition and reverse implication, hence satisfies $F_{b_*}$. In any model of the positive rules, the actual symbols, intermediate atoms and output atom are forced. The at-most-one constraints exclude every false symbol and the other output atom; the reverse implications exclude every false intermediate. Thus there is exactly one model. The opposite negative output unit contradicts the forced output. The same contradiction proves unsatisfiability of $H_{b_*}$. The default layout uses two output atoms with a fact for zero.
+\end{proof}
+The ambient explicit decision language is 3SAT (width at most three), an NP-complete problem. We do not claim that this promise family is NP-hard, nor that its succinct encoding is an ordinary NP input. The compact instance of the admission test below is $(p,1^n,1^s,b)$, not the expanded CNF.
+
+\section{Two-level support with independent local masks}
+Let $R$ be a source core of the preceding kind, with polynomial-time rank and head accessors and bounded incoming-rule count. For consistent branch pins let $P$ be its positive units and $J$ its negative units (including a forbidden output). Let $L$ be the least positive closure of $R+P$.
+A Boolean circuit $M$ marks an outer set $O$ of valid variable IDs. Require $O\cap J\ne\varnothing$.
+For each $v\in O$ permit a different circuit $C_v$ marking a local set $S_v$ with the following properties:
+\[
+ v\in S_v,\qquad \rho(u)\le\rho(v)\ \ (u\in S_v).
+\]
+Every $u\in S_v$ must be a pinned positive atom, a fact, an earlier outer marked atom ($u\in O$ and $\rho(u)<\rho(v)$), or the head of a genuine rule all of whose premises belong to $S_v$. The vertex $v$ itself cannot justify itself by the earlier-outer exception. Invalid IDs do not count as marked atoms. No shared library of all $C_v$ is required.
+
+\begin{lemma}[Ranked macro-support soundness]\label{macro}
+If every $v\in O$ has such a local set, then $O\subseteq L$. Conversely every subset of $L$ has local sets satisfying these conditions (without a description bound).
+\end{lemma}
+\begin{proof}
+Induct on the native ranks of outer vertices. Earlier outer atoms are already in $L$. For fixed $v$, induct on the native ranks inside $S_v$; every allowed base atom is in $L$, and a genuine rule derives its head from earlier premises. Hence $S_v\subseteq L$, so $v\in L$. For the converse take all atoms of $L$ of rank at most $\rho(v)$ as $S_v$. Every non-pinned derived atom has an incoming rule with earlier true premises. This works even when unrelated vertices have equal rank.
+\end{proof}
+Thus an admitted outer set meeting $J$ refutes the branch. The rank check is essential: without it, a cycle of mutually declared macro facts could certify an underived atom.
+
+Use the same adaptive selector $B$ as CAS-16: circuit description at most $s$ bits, depth at most $s$, and a variable queried at each step as a function of the prefix of binary answers and the level. Repeated contradictory pins make a branch empty. Invalid variable addresses reject. A consistent branch may choose its own $M$, and each marked vertex its own $C_v$, each with description at most $s$. Charge all gates, ports, wiring, selector depth and the unary bound. There is no constraint on the sum of the descriptions across branches or vertices.
+
+\begin{lemma}[Admission complexity and retention]\label{admission}
+Existence of a ranked macro-support certificate at bound $s$ is in $\Sigma_6^P$ on the compact instance with $1^s$. Ordinary CAS-16 support certificates of cost $s$ imply macro certificates of cost at most $\max\{s,\operatorname{poly}(n)\}$ up to fixed framing overhead.
+\end{lemma}
+\begin{proof}
+The blocks are $\exists B\,\forall a\,\exists M_a\,\forall v\,\exists C_{a,v}\,\forall u$. The polynomial-time matrix checks the branch pins by replaying $B$ at all prefixes, the forbidden-atom intersection, syntactic sizes, membership of $v$ in its local mask, ranks, and the local rule condition at $u$. All incoming-rule candidates can be checked directly. An unmarked $v$ or inconsistent branch needs only a dummy local circuit; malformed global or branch syntax is rejected independently of later choices. A satisfying full assignment can follow its own consistent path, so soundness of Lemma~\ref{macro} precludes admission on satisfiable inputs.
+For retention take $M_a$ equal to the original support mask, and for every marked $v$ choose a fact, pin or one supported rule. Mark $v$ and its at most two premises; those premises are earlier outer marks. Equality against at most three $O(n)$-bit IDs gives polynomial encoded cost. No global rule selector is needed.
+\end{proof}
+
+\section{Joint certificate portfolio}
+All modes concern the same claimed output bit $b$, with no change to the source after the choice of mode. Admission succeeds if any one mode succeeds.
+\begin{enumerate}
+\item[] Forward: an ordinary circuit on variable IDs gives a satisfying assignment to $F_b$. Universal challenge of a clause slot checks all actual clauses. This is a $\Sigma_2^P$ admission.
+\item[] Backward: an adaptive ranked macro-support certificate refutes $H_b$, hence $F_{1-b}$. This includes the previous CAS-16 format via Lemma~\ref{admission}.
+\item[] General refutation: adaptive splits followed by branch-specific indexed resolution refutations of $F_{1-b}$ with the path units. Use the same exact line, pivot and membership checks as E37--E45 \cite{adaptive}; axiom slots include the genuine additional clauses $E_{p,n}$. This mode has four quantifier blocks; no separate proof of indexed circuit correctness is required because every record is semantically checked.
+\item[] Arithmetic: an encoded formal proof of $\operatorname{Out}(p,n,b)$ in Peano arithmetic (PA), where $\operatorname{Out}$ is a fixed arithmetic formula expressing the bounded deterministic computation bit, including the default convention. Use a fixed standard proof calculus with polynomial-time syntactic proof checking and polynomial-length numeral encodings of the parameters. The formula does not list the tableau. Charge the entire proof length. Soundness here uses the ordinary standard-model soundness of PA in the metatheory, not a proof that PA proves its own soundness. This option can be omitted without affecting the other modes.
+\end{enumerate}
+Each successful mode proves $b=b(p,n)$, by Lemma~\ref{pair}, ordinary resolution soundness, Lemma~\ref{macro}, or arithmetic soundness respectively. Their finite disjunction is in $\Sigma_6^P$ by padding the lower-alternation modes. Denote the exact admission predicate by $A(p,n,b,1^s)$, and the minimum cost over all modes and both labels by $K(p,n)$. There is always some finite witness, since the actual full finite satisfying assignment has a hardwired circuit. The PA mode does not assert that all true statements have short or any PA proofs.
+
+\section{One fixed pair independent of the SAT exponent}
+\begin{lemma}[Finite training, from E37--E45]
+There is a polynomial-time algorithm $i(n)$ on unary $n$ which eventually stabilizes on a correct polynomial-time CircuitSAT decider if one exists.
+\end{lemma}
+\begin{proof}
+Enumerate clocked deterministic candidates (program, polynomial clock exponent), including every polynomial-time decider. Fairly enumerate finite inputs and compare candidate outputs to exact exhaustive CircuitSAT truth, using a fixed malformed-input convention. Run the fixed dovetailed error enumerator for $n$ steps, record verified errors and select the least positive index not yet eliminated. The bookkeeping and bounded replay have polynomial cost. Every incorrect candidate eventually has a verified error; the first correct candidate is never eliminated. No bound on stabilization time is used.
+\end{proof}
+
+Implement a fixed program $P_*$, on data $(p,1^n)$, as follows. Compute $i(n)$. For $b=0,1$ and $j=0,\ldots,\lfloor\gamma n\rfloor$, attempt $A(p,n,b,1^{2^j})$ by compiling its fixed six-block quantified circuit from the inside out with the chosen clocked CircuitSAT candidate. A universal block is eliminated by complementing an existential query. When the candidate is correct, the fixed finite number of circuit unrollings and explicit circuit-description writes have polynomial total cost in $n+2^j+|p|$, with an exponent depending on that candidate but independent of $j,n$. This is the standard fixed-PH collapse construction, paying every query and syntax operation.
+
+Cap each whole trial at $2^{\lfloor\gamma n\rfloor}$ steps, including unary-bound construction, compilation and simulated calls. If a completed trial accepts label $b$, return $1-b$ immediately; otherwise return zero after all trials. Implement the capped interpreter before fixing $\gamma=1/k$. The universal run including training, $O(n)$ trials, materialization, clocks and overhead is bounded by $(n+k+2^{\lfloor n/k\rfloor})^c$ for a fixed $c$ of the interpreter, regardless of the candidate's claimed clock. Choose a fixed integer $k>2c$ and place it in program code. For all sufficiently large $n$ the run finishes before $2^n$. Use the resulting fixed code $p_*$ as both program and data in the source layout. This chooses the entire pair without knowing a correct candidate, its exponent or the actual output. No step queries a genuinely succinct SAT problem as if it were explicit NP.
+
+\begin{theorem}[Simultaneous paired diagonal]\label{main}
+If $\PP=\NP$, the fixed program returns zero for every sufficiently large $n$, and there is a rational $\delta>0$ such that
+\[
+                K(p_*,n)>2^{\delta n}
+\]
+at every sufficiently large scale. In particular $F_0$ is uniquely satisfiable but its satisfying assignment has no circuit description within this bound; $F_1$ is unsatisfiable but neither the adaptive macro-support nor the adaptive indexed-resolution mode has such a description. No PA proof of the true bounded-output statement fits the same bound.
+\end{theorem}
+\begin{proof}
+Under equality, training stabilizes on a correct candidate. Every completed admission trial is then exact. If any accepts $b$, its soundness says the actual output is $b$, while the program returns $1-b$ within the actual clock. This is impossible. Hence the program returns zero. For some fixed $q$ all uncapped trials with this candidate take at most $O((n+2^j+|p_*|)^q)$ time, including the bounded interpreter overhead. Choose a rational $\delta_0>0$ with $q\delta_0<\gamma/2$. At $j=\lfloor\delta_0 n\rfloor$ both labels finish within the cap for all large $n$. Both reject; therefore no certificate of any admitted type fits $2^j$ bits. Take $\delta=\delta_0/2$ to absorb rounding. The paired model and refutation assertions follow from Lemma~\ref{pair}. The lower bound is exponential in the local scale $n$, not superpolynomial in the expanded CNF length; it cannot be read as an unrestricted 3SAT solver lower bound.
+\end{proof}
+
+\paragraph{New sufficient hypothesis $H_{\rm pair}$ (open).}
+If the output sequence of this one fixed program stabilizes, then for every rational $\epsilon>0$ infinitely many $n$ satisfy $K(p_*,n)\le2^{\epsilon n}$. No condition is imposed if the bit sequence does not stabilize. This is a disjunctive compression statement: at each good length any one mode suffices; the mode need not be the same across lengths. Theorem~\ref{main} gives
+\[
+                   H_{\rm pair}\ \Longrightarrow\ \PP\ne\NP .
+\]
+CAS-16's universal H implies $H_{\rm pair}$: if the output stabilizes at $b$, the ordinary family $H_b$ is eventually unsatisfiable and is in its source class. Apply H with a smaller positive exponent and Lemma~\ref{admission} to absorb polynomial encoding overhead. If it does not stabilize the new premise is vacuous. The new premise restricts attention to one pair and permits more certificate modes, but strict logical weakening is not proved. The earlier E37 fixed-family premise uses a different program/source and round budget; no inclusion between those two fixed-family premises is claimed.
+
+\section{Forward/backward compression tests and limits}
+\begin{proposition}[Module absorption]
+Suppose a ranked Horn core has an outer set with a compact membership circuit, whose marked vertices are either supported directly by earlier outer vertices or have a local derivation of bounded description from earlier outer marks and facts. If it includes the forbidden goal, the maximum of those individual local description lengths, outer length and encoding overhead bounds the no-split macro cost, regardless of the number of modules.
+\end{proposition}
+This is immediate by taking their individual local derivation sets as the $C_v$; their rank and source rules must be checked. It does not charge a nonexistent common local-circuit library.
+
+For a finite explicit-data control, choose $M=2^n$ independent bits $a_i$. Introduce two fact rails $x_i^0,x_i^1$ and only the fact $x_i^{a_i}$. Both rails imply $y_i$. Take fact $c_0$, rules $c_{i-1}\land y_i\to c_i$, and negative unit $\neg c_M$. With native ranks, an outer mask marks all $y_i,c_i$, and each marked node has a local mask of at most three IDs. Thus its macro description cost is polynomial in $n$ for every bit word. In contrast every flat, no-split support mask contains each selected fact rail and no false rail, since the entire collector chain is needed. The $2^M$ possible words force distinct flat masks. There are fewer than $2^{M}$ binary circuit descriptions of length at most $M-1$ only if encoding excludes some strings; without such a restriction the count is $2^M-1$, still strictly smaller. Hence some word requires at least $M$ description bits in the flat no-split format. This is a separation on explicit data, not on a uniform locally generated family (the independent bits may require a large source description), and not a separation against CAS-16's full adaptive format. Indeed bisection of this chain can exploit its known collector order.
+
+The main forward attempt is to put checkpoint states of the actual admission computation into $M$ and certify each intervening block locally. The backward attempt is to prove an inductive output-zero invariant without individual states. The former still needs a short circuit identifying authentic checkpoints. The latter can use the metamathematical observation in Theorem~\ref{main}, but translating it to an admitted short proof is not automatic. In particular, a proof inside PA that every admitted PA proof is true would require a reflection principle not granted by the construction. Replacing PA by a stronger fixed sound theory merely changes the proof checker and the corresponding reflection issue. An externally established correctness statement for a SAT decider is not a free finite arithmetic proof at budget $s$. Likewise a polynomial bound in the expanded formula length, as in Cook--Reckhow proof complexity \cite{cr}, does not imply a subexponential indexed-description bound.
+
+The calibration used in CAS-16 also applies: the assignment membership bit of the actual fixed pair is in $\mathsf E=\mathrm{DTIME}(2^{O(n)})$ by explicit tableau generation; sufficiently small infinitely-often circuits for every E language would imply $H_{\rm pair}$ through the forward mode. Fixed-width padding makes the input lengths of the bit language cover all scales. This is only a sufficient unproved assumption and is not used in the diagonal. The deterministic-tableau case is not an application of the nondeterministic easy-witness lemma \cite{mw}.
+
+Finite independent checks: 128 paired two-input Boolean gate model enumerations over all input bits and binary truth tables, 180 randomized ranked DAGs with pins, and 6,806 exhaustive outer-mask checks inside those random DAGs. They test the local identities, not the full universal-machine implementation, asymptotic compression or truth of either complexity separation.
+
+\section{Barrier audit}
+Lift the certificate formats by allowing ordinary $A$-oracle gates (or Boolean-encoded effective multilinear-extension gates) in assignment, support and resolution-description circuits, paying the full query wiring and lengths. The fixed source program and actual finite clauses remain ordinary. The arithmetic mode may remain unchanged. This defines a specific lift of $H_{\rm pair}$, not every possible oracle formulation.
+\begin{theorem}
+For an $\EXP$-complete oracle $A$ and its effective multilinear extension $\widetilde A$, both lifted compression hypotheses hold, but
+\[
+ \PP^A=\NP^A=\NP^{\widetilde A}=\EXP.
+\]
+Consequently the ordinary and algebraic lifted separation implications fail for these lifts.
+\end{theorem}
+\begin{proof}
+Completeness gives $\EXP\subseteq\PP^A$. Polynomial-length $A$ queries can be simulated in exponential time; enumerating polynomially many nondeterministic bits preserves exponential time. The multilinear extension on $m$ Boolean-coordinate field inputs equals $A$ at Boolean points, and is evaluable in exponential time in the full query encoding by summing over $2^m$ Boolean inputs, with effective field arithmetic. This proves the class equalities.
+For the fixed ordinary pair, compute the unique actual tableau assignment bit at a valid address in exponential time in $n$ by explicit simulation and local reconstruction. Also compute the actual output bit if needed. By $\EXP$ completeness this bit problem has polynomial-size $A$-oracle circuits (unroll its polynomial-time many-one reduction, then use one $A$ gate); $\widetilde A$ simulates them on Boolean points. Fix the scale input to $1^n$. At every sufficiently large scale the actual satisfiable member has such a polynomial-size assignment circuit; its label may be chosen separately at each length. The lifted disjunction is therefore true, even without stabilization. The asserted separations fail.
+\end{proof}
+This locates a nonrelativizing and nonalgebrizing distinction for the stated \emph{conditional implication}, in the sense of the explicit oracle tests, not a proof that the missing hypothesis has a barrier-escaping proof \cite{aw}. In a relativized diagonal with oracle-dependent source computation one cannot locally implement arbitrary long oracle operations using the same ordinary finite local rule. Nor does the construction establish a natural-proofs escape. No ETH or SETH is used.
+
+\begin{thebibliography}{9}
+\bibitem{cas} Project CAS-15/16 (U3478). \url{https://github.com/j15marti/pvsnp/blob/main/latex/cas16_adaptive_support_2026-12-21/CAS16_Adaptive_Support.tex}.
+\bibitem{adaptive} Project E37--E45. \url{https://github.com/j15marti/pvsnp/blob/main/latex/adaptive_horn_2026-12-21/Adaptive_Horn.tex}.
+\bibitem{cr} S. Cook and R. Reckhow. The relative efficiency of propositional proof systems. JSL 44 (1979), 36--50.
+\bibitem{mw} C. Murray and R. Williams. Circuit lower bounds for nondeterministic quasi-polytime: an easy witness lemma for NP and NQP. STOC 2018. \url{https://eccc.weizmann.ac.il/report/2017/188/}.
+\bibitem{aw} S. Aaronson and A. Wigderson. Algebrization: a new barrier in complexity theory. ACM TOCT 1 (2009).
+\end{thebibliography}
+\end{document}
