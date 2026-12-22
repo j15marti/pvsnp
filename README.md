@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## CAS-17 · Paired SAT/UNSAT diagonal with ranked macro-support · December 22, 2026
+
+[LaTeX paper](latex/cas17_paired_diagonal_2026-12-22/CAS17_Paired_Diagonal.tex) · [Finite checks (Python)](latex/cas17_paired_diagonal_2026-12-22/check.py)
+
+**Conditional only. P versus NP remains open.** Compared with CAS-16 (U3478), CAS-17 uses one fixed, solver-independent pair of ordinary width-three CNFs sharing a computation tableau. Under P = NP, one member is uniquely SAT and the other UNSAT, yet simultaneously no small indexed SAT assignment circuit, adaptive ranked macro-support, adaptive indexed resolution refutation, or PA proof of the actual output fits an exponential-in-local-scale budget. The new macro format permits independent local support circuits for every outer marked vertex; strict native ranks enforce soundness. A finite explicit-data family separates it from flat no-split support, not from the entire adaptive CAS-16 format. The new hypothesis H_pair needs only one admitted mode infinitely often on this fixed pair when its output stabilizes. CAS-16 H implies H_pair; strict logical weakening is unknown, and no comparison with the separate E37 fixed-family premise is claimed. Explicit EXP-oracle and multilinear-extension countermodels refute the specified lifted implications, not an unconditional barrier escape. LaTeX compiled locally; 128 paired model checks and 6,806 outer-mask checks across 180 DAGs passed. Independent proof review pending.
+
 ## Forward and backward certificates for one Horn computation · December 22, 2026
 
 [13-page proof](latex/horn_meeting_2026-12-22/Local_Horn.pdf) · [LaTeX](latex/horn_meeting_2026-12-22/Local_Horn.tex) · [Bibliography](latex/horn_meeting_2026-12-22/local_refs.bib) · [Tests](latex/horn_meeting_2026-12-22/check.py) · [Results](latex/horn_meeting_2026-12-22/check_results.txt) · [Ledger](latex/horn_meeting_2026-12-22/ledger.csv)
