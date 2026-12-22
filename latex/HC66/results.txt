@@ -1,0 +1,8 @@
+Three proposals, exhaustive soundness-compatible games: {'consistent': 54, 'outer SAT miss': 26, 'inner miss': 27, 'outer UNSAT': 1}
+Explicit error examples: trigger satisfiable only at 100, violation only at 1.
+XOR cancellation and integrated error: 196608 function, comparator and noise triples.
+Common-table routing: 4096 predictor triples, exact rational averaging.
+Prefix spread: 12288 failure sets, orderings and widths.
+Exact shared anchors: 54000 overlap patterns and truth tables.
+Program allocation: exact count for 18 finite time budgets.
+PASS. Finite checks only. Infinitely many satisfiable misses remain unproved.

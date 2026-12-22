@@ -1,0 +1,395 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={A forced YES block and one missed SAT instance}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC66 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}P versus NP remains open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem*{spread}{Proposition 2a}
+\newtheorem*{components}{Lemma 4a}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\raggedbottom
+\begin{document}
+\newcommand{\coNP}{\mathsf{coNP}}\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\bits}{\{0,1\}}
+\newcommand{\Lw}{L_{\mathrm{win}}}
+\newcommand{\size}{\operatorname{len}}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\WW}{W}
+\newcommand{\miss}{\bot}
+\newcommand{\cod}{\operatorname{codim}}
+\titleline{A forced YES block and one missed SAT instance}
+\boxtext{\textbf{Status.} The block construction and the finite dichotomy are unconditional. The separation is conditional. We have not proved that the selected 3-CNF is satisfiable infinitely often.}
+
+\topic{What changes from HC65}
+HC65 \cite{prev} located a transition between neighboring intervals under a collapse assumption. On the same unary language we schedule a different machine. Its first interval searches for a proposal that has survived a bounded attempt to find an error. Each later interval either reports that the outer search found nothing or challenges the proposal it did find. It also challenges a time-bounded list of indexed programs. Every challenge asks for explicit evidence of a violation.
+
+On every sufficiently late block assigned to this machine, every nonfinal interval is YES. For its starting length $B$ we construct a single ordinary 3-CNF $E_B$ on which a specified search algorithm returns no witness. Either $E_B$ is satisfiable or the algorithm successfully produces errors for \emph{every} eligible proposal over a long range of YES lengths. These statements are proved in Sections 4--6.
+
+\topic{How XOR can help}
+Compare answers on one verifier with an arbitrary common function, possibly taken from a different length. With enough independent alignments, XOR removes the common function. The remaining cost includes anchors for unresolved cosets, the circuits computing the differences and the conversion from query answers to a shared proof. Section 9 bounds the alignment sets if $E_B$ is unsatisfiable. No short circuit for the common function is needed.
+
+\topic{What does not follow}
+Knowing that an instance is satisfiable does not give a cheap description of its proof table. Failure of a clocked program to find a SAT witness does not certify unsatisfiability. An index or checksum does not implement an arbitrary lookup table. The construction isolates the cost of each of these steps. Sections 10--13 give a separate consequence of $\NP=\coNP$, limits on the argument and reproducible checks.
+\newpage
+\titleline{1 \quad The scheduled problem}
+Use U3613, specifically HC65 Sections 13 and 14a \cite{prev}. Write $\Lw(n)$ for the membership bit on $1^n$. A block starts at $B$ and is divided into layers. A layer beginning at $v$ has $\max(1,\lfloor\log_2(v)/8\rfloor)$ consecutive lengths. The last layer is the first starting at or beyond $2^{B^2}$. The next unused length starts a new block. Begin with $B=256$.
+
+The block numbered $b'$ starting from one is assigned the binary-branching nondeterministic machine of index $\nu_2(b')$ in the fixed enumeration. Here $\nu_2$ counts trailing zero bits. A fixed machine of index $i$ is thus scheduled on the progression $b'\equiv2^i\bmod 2^{i+1}$. For each layer $j$ let $a_j$ indicate any accepting computation on any of its lengths $n$ within $\lfloor2^n/\sqrt n\rfloor$ steps. With $J$ layers the language bits are
+\[
+       L_j=a_{j+1}\quad (j<J),\qquad L_J=1-a_1.
+\]
+The universal algorithm is fixed before we choose any probe. It uses delayed diagonalization \cite{zak,delay}. It simulates the next layer by transcript checking and determines the last bit by brute force on the first layer. Its time is $O(2^n)$. The separate short verifier on the last layer will not be needed.
+
+\topic{Which problem is NP-complete?}
+On input $1^m$ the ordinary projection generator of U3495 \cite{source,chen,bsv} builds in $\poly(m)$ time a verifier with uniform $r=m+O(\log m)$ bit seed $z$, $t=\poly(m)$ signed projection queries $q_i(z)$ and a 3-CNF $V_m$ on their replies. Pad so $r\ge m$ and $t\ge1$. Write
+\[
+ \Phi_m(X)=\bigwedge_{z\in\bits^r} V_m(X_{q_1(z)},\ldots,X_{q_t(z)}).
+\]
+On YES there is a perfect table. On NO every table passes at most $s_m=m^{-10}$ of the seeds. Each original address is reused literally. Explicit 3-SAT is the NP-complete language here. Neither the unary source nor our particular sequence of explicit formulas is claimed NP-complete.
+\newpage
+\titleline{2 \quad The cost of one backward step}
+This observation modifies the interpretation of HC65 Section 14b. There the cost of a certificate at length $m$ was
+\[
+  Z_a(m)=\sum_e (m+2+H_e)^a,\qquad Z_a(m)\le 2^m/m^{12}.
+\]
+Suppose the actual check, including sorting and record access, costs $O(Z_c(m))$ for a fixed $c$, on one admissible computation path per correct check. This checking premise is available under $\NP=\coNP$ in HC65. For any fixed $a\ge c$ and the same records,
+\[
+          Z_c(m)\le Z_a(m)/(m+2)^{a-c}.
+\]
+For $n$ in one layer and $m$ in its immediate successor, $m-n\le(\log_2 n)/4+O(1)$. Thus if $a\ge c+2$ the actual time for checking the successor records is $o(2^n/n^{12})$. Guessing the bits, comparing the larger budget and parsing all fields can be absorbed by fixing $c$ sufficiently large. Raising integers to a fixed power for this last comparison changes constant factors.
+
+\topic{Where replay stops}
+The normalized budget ratio in HC65 compares allowances. It is not a lower bound on time to replay a given record. In particular a compulsory factor-two gate saving does not follow from a one-bit length gap. What is missing is a sound rule turning this replay into accepted evidence for the preceding formula. Extending the checker by a fixed number of replays changes the algorithm on which the schedule diagonalizes.
+
+\topic{A different use of the same schedule}
+We arrange identical behavior on every layer after the first. Denote this common hit bit by $t_*$, including on the last layer. Directly from the definition,
+\[
+             L_1=\cdots=L_{J-1}=t_*,\qquad L_J=1-a_1.
+\]
+The value of $t_*$ can be forced using a search and a challenge. This does not require the scheduled program to decide $\Lw$ on other blocks. This local distinction is also important in U3234, U3244, U3309 and U3340 \cite{retire,graph,library,locked}.
+\newpage
+\titleline{3 \quad Building the proposal and its challenge}
+For sufficiently large block start $B$ set
+\[
+ h=\lceil\log_2(B+2)\rceil,\qquad b=\lfloor B/h^4\rfloor,\qquad K=2^b.
+\]
+Use any fixed rejecting conventions at small scales with $K<B$. A proposal $y$ has at most $K$ bits including a mode, delimiters and $1^m$ with $B\le m\le K$. Every target lies before the last layer. Syntax is decidable in $\poly(K)$ time. Build an explicit 3-CNF $G_y$ of size $\poly(K)$ whose satisfying assignments encode violations. Soundness means
+\[
+         G_y\text{ unsatisfiable}\quad\Longrightarrow\quad \Lw(m)=1.
+                                                               \tag{1}
+\]
+Only well-formed proposals enter the search. Use a fixed encoding of ordered gates and full addresses. Tseitin conversion enforces both directions of every gate, preserves the input witnesses and requires output one.
+
+\topic{Mode A. An ordinary circuit with unrestricted sharing}
+Supply a circuit $C$ for table bits, a nonempty list of seed masks $u_j$, and all ports. Let $A_C(z)$ denote success of the verifier at $z$ using $C$. The challenge guesses $x$ with
+\[
+           \frac1T\sum_{j=1}^T A_C(x\oplus u_j)\le s_m .       \tag{2}
+\]
+Averaging over $x$ proves (1). All comparisons use integer arithmetic. If success is at least $s_m+\epsilon$, some list of $T=\lceil 2(r+1)/\epsilon^2\rceil$ masks leaves no challenge, by independent uniform masks, Hoeffding and a union bound over $2^r$ starts \cite{prev}. Pay for all masks and copies. No search for this list is required to establish its existence.
+
+\topic{Mode B. An indexed sequence}
+Section 7 supplies a second mode with the same implication (1). This allows succinct transport of assignments without providing a direct lookup circuit for the terminal table. Both modes use explicit Boolean violation formulas. We do not put uncompiled polynomial hierarchy gates into $G_y$. Other fixed modes with the same interface may be installed before scheduling, at the cost of changing the machine index.
+\newpage
+\titleline{4 \quad One bounded search inside another}
+Adapt the witness portfolio of U3599--U3601 \cite{front}. Use a deterministic algorithm $\WW_B(H)$ on an explicit 3-CNF $H$. Let $N=B+|\operatorname{enc}(H)|+2$. Interpret all program strings of length at most $\lfloor\log_2 N\rfloor$ in length-lexicographic order, each for at most $N^h$ steps of one fixed deterministic universal interpreter with polynomial simulation overhead from a clean state. Supply $1^B,H$. Return the first actually verified satisfying assignment of $H$, or $\miss$ when none was produced. The parameter $B$ stays fixed throughout a block.
+
+The cost is $N^{O(h)}$ with absolute exponent constants. There are fewer than $2N$ programs and their outputs, syntax and assignments are checked explicitly. This is an ordinary bounded simulation even for programs attempting self-reference. Under $\PP=\NP$ a fixed polynomial-time witness finder by prefix search occurs in the list and fits the clock for every sufficiently large $B$, uniformly for all $H$. Therefore on that assumption a miss then implies unsatisfiability.
+
+\topic{An explicit trigger}
+Construct the ordinary 3-CNF $F_B$ for the existence of a well-formed proposal $y$ satisfying
+\[
+                      \WW_B(G_y)=\miss.                         \tag{3}
+\]
+Use $K$ input bits and an encoded actual length with canonical padding. Deterministically generate $G_y$ and simulate the bounded computation on its actual length. Unroll this test into a circuit and then a 3-CNF with an exposed copy of $y$. Square or other fixed polynomial simulation overhead suffices. Invalid padding rejects.
+
+Let $p$ be the satisfiability bit of $F_B$ and put $d=1$ if $\WW_B(F_B)$ returns a verified witness and $d=0$ otherwise. If $d=1$, read the uniquely selected proposal $y_*$ from that witness, using deterministic tie breaking. Then $p=1$ and $\WW_B(G_{y_*})=\miss$.
+
+\topic{Clocks}
+Construction of $F_B$ costs $2^{O(bh)}$. Running the outer portfolio, reconstructing $G_{y_*}$ and checking a proposed violation cost at most $2^{O(bh^2)}=2^{o(B)}$. Program indices, counters and all intermediate formulas are included. Neither computation enumerates all $2^K$ proposals.
+\newpage
+\titleline{4a \quad Charge provenance at the source}
+Install a second battery of tests in the later layers. Use a fixed deterministic universal multitape interpreter $I$ with a fresh start per call, polynomial overhead on fixed polynomial-time computations, binary program strings, explicit inputs and a bounded output convention. A self-delimiting header may precede raw advice bits, at unit length per bit. Time counts interpreter transitions. Set
+\[
+                   H=B-\lceil B/h\rceil,\qquad T_k=2^{H-k}.
+\]
+For each binary program $p'$ of length $0\le k\le H$ require witnesses for the following tests, using the same block input $1^B$ and clock $T_k$ for each use. This is a finite version of the resource allocation in U2275 and U2278 \cite{levin,errors}.
+
+\textbf{Proposal generation.} If the program in generator mode halts with a well-formed $y$, require a satisfying assignment for $G_y$. Ignore timeouts and malformed proposals. The length $m$ and all other information needed to construct $y$ must come from the program or its computation.
+
+\textbf{Direct bit access.} Parse a self-delimiting binary target $m$ from the program itself. Ignore invalid targets outside $[B,K]$. On a queried address $a$, run the program in bit mode on $(1^B,a)$ with this same target. Use its output bit or zero on invalid return or timeout. This defines a single total table. Require one seed on which that table fails the original verifier. The check resets the interpreter for every query. It pays for the target index, the full address and every use of the program.
+
+Let $M$ be the bit saying that all these demands and the stronger tests in Section 4b can be met. If all target lengths are NO, then $M=1$ by (1) and the seed soundness bound. Guesses for different programs can be concatenated on one accepting computation path. No efficient deterministic discovery is assumed.
+
+\topic{Cost of the list}
+The cost is bounded by
+\[
+   \poly(B,K)\sum_{k=0}^H2^k(1+T_k)
+             \le 2^{H+O(b+\log B)}.
+\]
+Use fixed tapes for the interpreter, a binary countdown, and clear a used region by a linear scan. Counters may cost a polynomial in $B$ per step. Generation, queries and explicit challenge verification cost fixed polynomials in $K$. Since $b=O(B/h^4)$ this total is $o(2^B/B^2)$.
+\newpage
+\titleline{4b \quad Many different errors per program}
+A stronger test fits the clock by paying for the actual target length $m$ rather than the largest allowed length $K$. In this additional test, a program of total length $k$ includes the self-delimiting target, a bit program and an optional list of reversible affine operations on the $r$ seed bits. Use bit flips, swaps and controlled bit flips. They specify a permutation $\pi$, with the empty list giving the identity. Ignore invalid syntax. The permutation selects the groups to test and does not change the verifier.
+
+For a sufficiently large fixed integer $C$ put
+\[
+        R_m=B-C\lceil\log_2(m+2)\rceil .
+\]
+For each $m\in[B,K]$, take every such program and all nonnegative integers $u,\ell$ with $k+u+\ell\le R_m$. Cap each bit call at $2^u$ interpreter steps, defaulting to zero as before. Require failing seeds $z$ representing at least
+\[
+                  \left\lceil(1-s_m)2^\ell\right\rceil
+\]
+distinct $\ell$-bit prefixes of $\pi(z)$. Guess the seeds in strictly increasing prefix order. Check the failures and the ordering while storing only one previous prefix. This test joins the conjunction defining $M$.
+
+\topic{Why the demand is legitimate}
+On a NO target at least $(1-s_m)2^r$ seeds fail, and a prefix accounts for at most $2^{r-\ell}$ seeds. Thus every demand can be met there. The individual witnesses need not be generated by a common algorithm. Each bit program has to use the same answer for a given address throughout the test.
+
+\topic{What it costs}
+For fixed $m,k,u,\ell$ the work is at most $(m+2)^d2^{k+u+\ell}$ for a fixed $d$. This pays for every program, seed, reset, bit call and permutation. There are at most $(m+2)^3$ triples. Choose $C>d+7$. The total over all targets is at most
+\[
+          O\left(2^B\sum_{m\ge B}(m+2)^{d+3-C}\right)
+             =o(2^B/B^2).
+\]
+The simple arithmetic for imposing the cutoff has fixed polynomial degree independent of $C$ and can be included before choosing $C$. This extra work fits on each later layer separately.
+\newpage
+\titleline{5 \quad A WRAPPER that forces YES}
+Define one ordinary nondeterministic machine $A$. Find the block and layer of the input length $n$ by the truncated arithmetic of U3613. Reconstruct $B$ and the same $F_B$ on every length.
+
+\textbf{First layer.} Guess and check a satisfying assignment of $F_B$.
+
+\textbf{Every other layer, including the last.} First satisfy all tests in Sections 4a and 4b. Run $\WW_B(F_B)$. If it misses, accept. Otherwise extract $y_*$ and guess and check a satisfying assignment of $G_{y_*}$.
+
+This is one fixed finite machine. The code of $A$ need not be supplied to itself. It uses the generator for the already fixed universal language. Generating a verifier for that language does not execute the machine scheduled in its definition. The total time is $\poly(n)+2^{o(B)}+2^{H+O(b+\log B)}+o(2^B/B^2)$ on every path. For all sufficiently large blocks this is below the cap at every $n\ge B$.
+
+\begin{thm}\label{force}
+On every sufficiently late block assigned to $A$, all nonfinal layers are YES. The last layer has membership $1-p$. Moreover if $d=1$, then $G_{y_*}$ is satisfiable.
+\end{thm}
+\begin{proof}
+Here $a_1=p$. The common hit bit on all other layers is
+\[
+ t_*=M\cdot\begin{cases}
+      1 & d=0,\\
+      \SAT(G_{y_*}) & d=1.
+     \end{cases}
+\]
+If $t_*=0$, every eligible target is NO since all are nonfinal. Thus $M=1$. If $d=1$, (1) also forces a violation of the returned proposal. Both cases now give $t_*=1$, a contradiction. This proves the claims, including the terminal bit by Section 1.
+\end{proof}
+\boxtext{\textbf{Polarity matters.} The later branch asks for an actual error against the returned proposal. When the portfolio misses, acceptance is a prescribed machine action. It is never treated as a proof that $F_B$ is unsatisfiable.}
+\begin{prop}\label{index}
+On these blocks, any program producing a violation-free proposal or giving perfect direct bit access has
+\[
+      |p'|+\lceil\log_2\max(1,T)\rceil>H ,
+\]
+where $T$ bounds generation or every bit computation, respectively.
+\end{prop}
+\begin{proof}
+Otherwise its entry in the list would have no witness, contradicting $M=1$. The target code is included. This is an interpreter bound, with no conclusion about arbitrary nonuniform circuit size.
+\end{proof}
+\newpage
+\titleline{5a \quad Error density and advice length}
+\begin{spread}
+On the blocks of Theorem~\ref{force}, take any test of Section 4b. Let $D$ be the set of failing seeds of its clocked table. Let $\rho$ be the fraction of all seeds in $D$. Then
+\[
+ \frac{|\{\operatorname{prefix}_{\ell}(\pi(z)):z\in D\}|}{2^\ell}
+       \ge 1-s_m,\qquad
+ \rho\ge(1-s_m)2^{\ell-r}.
+\]
+In particular, for $m=B+O(\log B)$ every polynomial-time bit program with $O(\log B)$ total description bits, including the target, fails on at least an inverse polynomial fraction of seeds. The exponent can depend on the time, description and length bounds.
+\end{spread}
+\begin{proof}
+Theorem~\ref{force} gives $M=1$. The two inequalities follow by counting the distinct prefixes certified by the test. Choose the identity permutation and $u$ large enough for all calls, so $u=O(\log B)$. With $\ell=R_m-k-u$ we have $\ell=B-O(\log B)$ and $r=B+O(\log B)$. This proves the last assertion.
+\end{proof}
+
+\topic{How adversarial is this test?}
+The permutation can depend on the program and on the target. Its cost is included in $k$. Most prefix classes have at least one error. This need not mean that most seeds fail. A set with just one seed per prefix illustrates the gap for one fixed ordering. The argument does not cover every arbitrary subset of addresses with no charge for describing it.
+
+\topic{Where a short index fails}
+For a violation-free proposal generated in time $\poly(K)$, Proposition~\ref{index} requires at least $B-O(B/\log B)$ program bits. A short index that points into a separately supplied dictionary has a different cost. The bound applies to the complete program with its data or the time required to generate them. It does not assert that all proofs have large ordinary circuit descriptions.
+\newpage
+\titleline{6 \quad A single missed 3-CNF}
+Generate the following explicit 3-CNF deterministically from $B$ on the assigned progression.
+\[
+                  E_B=\begin{cases}
+                  F_B & d=0,\\
+                  G_{y_*} & d=1.
+                  \end{cases}                                  \tag{4}
+\]
+\begin{thm}\label{error}
+For every sufficiently late assigned block,
+\[
+                 \WW_B(E_B)=\miss,\qquad \SAT(E_B)=p .
+\]
+If $E_B$ is unsatisfiable then $\WW_B(G_y)$ returns a genuine violation for every well-formed proposal $y$. If $E_B$ is satisfiable on infinitely many assigned blocks then $\PP\ne\NP$.
+\end{thm}
+\begin{proof}
+When $d=0$, the first two statements follow from the definition. Otherwise the selected witness of $F_B$ guarantees (3) and Theorem~\ref{force} guarantees that the selected challenge is satisfiable. If $p=0$ there is no proposal satisfying (3), so every search returns a checked violation. Under equality the portfolio is eventually correct on every explicit formula at these scales, including the one it helped generate. This excludes infinitely many satisfiable misses.
+\end{proof}
+\topic{A literal error witness}
+An assignment satisfying $F_B$ when $d=0$ witnesses a failure of the outer search. When $d=1$ a satisfying assignment of $G_{y_*}$ witnesses a failure of the inner search. Either can be checked by ordinary formula evaluation and deterministic replay. One can also carry a satisfying assignment down its prefix tree. At the first transition from a miss to success along this branch the parent prediction disagrees with the OR of the child predictions. At a complete assignment use direct evaluation. This is the local defect of U3585 \cite{descent}.
+
+The active proposal, if returned, is authenticated before use. The error distinction follows the earlier resource-clock and U2278 diagnostics \cite{clock,errors}. A timeout or an invalid output alone supplies neither witness. No unconditional infinitude is inferred from having a formula on which the program always reports a miss.
+\newpage
+\titleline{7 \quad Indexed provenance for earlier rows}
+Mode B is a forward version of the model transport in U3592 \cite{moves}. Related ideas include implicit proofs \cite{implicit}, affine summaries U0296 \cite{affine}, and indexed exclusions U3610 \cite{prev}. Fix the following concrete format before constructing $F_B$.
+
+Use $O(K)$-bit addresses for an enlarged Boolean assignment space. A bounded circuit names the slots of width-three formulas $D_j$ for $0\le j\le L$, where $L$ is in binary. Blank slots are allowed. Require $D_0$ to be empty and $D_L$ to equal $\Phi_m$ on its canonical indexed slots with blanks elsewhere. Include enough address bits to name the original seed and clause. Original proof addresses are embedded injectively by padding. Check these endpoint conventions by searching for a wrong slot.
+
+At step $j$ a circuit supplies a list of at most $K$ source addresses. The bits there select a branch. On this branch a common decoder specifies the new bit for each address by reading at most $K$ old bits and applying ordinary gates, including optional XOR corrections. Query addresses may depend on the step, branch and output address. For each target clause the decoder supplies at most $K$ old clause indices as supporting premises. All decoders, caps, wires and index lengths are physically included. The decoders have a fixed, polynomial evaluation bound in $K$.
+
+\topic{Challenge one step}
+Guess $j<L$, a target slot, control replies and the old values needed for the controls, premises and at most three output bits. Check equal-address consistency by comparing complete indices. Accept a challenge if the controls agree and the named premises hold but the target clause fails. Malformed rows or indices also yield challenges. The number of touched bits is polynomial in $K$. This gives the explicit $G_y$ of Section 3.
+
+With no violation, any model of $D_j$ fixes the same controls for every output. The decoder therefore defines one full model of $D_{j+1}$, since a failed target would give the challenge just described. Induction proves (1). The induction itself may have exponentially many steps. The verifier never computes a full intermediate assignment. The cost advantage requires an actual short decoder for \emph{all} steps and local justifications. Hashing a list of steps cannot substitute for one.
+\newpage
+\titleline{8 \quad Cancel a common unknown by XOR}
+Fix a perfect table $P$ for one target $m$. For each slot $i$ set $f_i(z)=P(q_i(z))$. Suppress $i$ for now. Let $g$ be any function on the same seed space, including a successor's answers after one fixed reindexing. It need not have a short circuit. For each available shift $s$ suppose a circuit $C_s$ computes
+\[
+                       f(z\oplus s)\oplus g(z)
+\]
+with error $\epsilon_s$ on uniform seeds. Choose a reference $s_0$. For $d_j=s_j\oplus s_0$ use the estimate
+\[
+     H_j(x)=C_{s_j}(x\oplus s_0)\oplus C_{s_0}(x\oplus s_0).
+\]
+The common term cancels, so the error for $f(x\oplus d_j)\oplus f(x)$ is at most $\epsilon_{s_j}+\epsilon_{s_0}$. The error events need not be independent. Include for free as mathematical directions the kernel of the linear part of $q_i$, whose differences are zero. Pay for all routing and basis data.
+
+\begin{lem}\label{integrate}
+Choose a basis of the resulting span $U$ starting with kernel directions, then independent $d_j$. If $U$ has codimension $k$, a circuit of length polynomial in $r,2^k$ and the total length of the chosen circuits predicts $f$ with error at most
+\[
+                       \frac12\sum_j(\epsilon_{s_j}+\epsilon_{s_0}). \tag{5}
+\]
+\end{lem}
+\begin{proof}
+In each coset fix an anchor and its true bit. To answer $x$, traverse its displacement to the anchor in basis order and XOR the predicted differences with the anchor bit. A lookup table, linear coordinate changes and at most $r$ circuit evaluations suffice. To bound the error, initially choose each anchor uniformly within its coset. Conditional on uniform $x$, the displacement is uniform in $U$ independently of $x$. Conditional on the displacement, each intermediate position is a fixed translate of a uniform point. Each basis vector is used with probability $1/2$. The union bound proves (5) in expectation, so one choice works. Store that choice in full.
+\end{proof}
+This adapts U1598 and U1797 \cite{face,cube} to common comparisons between different lengths. The chosen functions $g$ are eliminated entirely from the resulting circuit.
+\newpage
+\titleline{8a \quad Share exact anchors across slots}
+When the comparisons are exact, a common proof address can eliminate an unknown anchor. For each slot $i$, partition the seeds into cosets of its span $U_i$ from Lemma~\ref{integrate}. Form one vertex $v$ per slot and coset. Its address set $A_v$ is the image of that coset under $q_i$. Join two vertices if their address sets intersect. Let $c$ be the number of connected components and $N$ the number of vertices.
+
+\begin{components}
+Given the chosen shifts and exact circuits, $c$ additional bits suffice to answer every reached address correctly. The decoding time is polynomial in $m,N$ and the total description length. Exactly $2^c$ assignments on reached addresses respect the resulting within-slot pair differences and all address identifications, before imposing the verifier clauses.
+\end{components}
+\begin{proof}
+Compute an ordered basis and one representative per coset by binary elimination. Within vertex $v$ integrate the exact differences from its representative to the requested preimage. This gives $P(a)=b_v\oplus h_v(a)$ on $A_v$, where $b_v$ is the unknown representative bit. Every preimage gives the same answer since the actual proof exists. All sets $A_v$ are affine. Solve linear systems to detect intersections and find a common address $a$ for each edge $vw$. It supplies
+\[
+                  b_v\oplus b_w=h_v(a)\oplus h_w(a).
+\]
+Starting from one bit per component, propagate over a spanning forest. A true choice exists, and every independent flip of a whole component preserves all differences and identifications. Each component contains an address, so different choices give distinct tables on the reached set. One can store an ordered list and use the first containing vertex for lookup. All intersection tests and evaluations cost polynomial time in the stated parameters.
+\end{proof}
+
+\topic{Consequence for the actual verifier}
+If $m,N$ are polynomial in $B$ and one $O(\log B)$-bit program computes the exact comparison data in polynomial time, then $c\ge B-O(B/\log B)$ on the blocks of Theorem~\ref{force}. Hardwire the correct $c$ bits and charge $O(\log B)$ more for code, target and delimiters. Proposition~\ref{index} gives $c+O(\log B)>H$ for this polynomial-time bit program when $c\le B$. For $c>B$ the claim already holds. This conclusion concerns descriptions of exact differences. Noisy comparisons may be wrong on an entire intersection, which motivates the next construction.
+\newpage
+\titleline{9 \quad One table for all occurrences}
+\begin{lem}\label{unify}
+For local predictors $A_i(z)$ of $f_i(z)$ with uniform errors $e_i$, one shared address circuit of polynomial overhead in the descriptions, $r$ and $t$ passes at least $1-\sum_i e_i$ of the seeds.
+\end{lem}
+\begin{proof}
+For each reached address $a$ let $w_i(a)=|q_i^{-1}(a)|$. It is zero or a power of two. Equalities, signs and constants decide membership in the image and identify all free seed positions. Choose $i$ in a fixed order with probabilities $w_i(a)/\sum_j w_j(a)$ using a common uniform threshold. Fill the unprescribed seed positions with a common independent fair tape and evaluate $A_i$. Unreached addresses default to zero. Once the threshold and tape are fixed this defines a single function at every address, including overlaps.
+
+Averaging its total error, weighted at $a$ by $2^{-r}\sum_j w_j(a)$, gives exactly $\sum_i e_i$. At some fixed choice this error is no larger, and a failed seed requires at least one wrong occurrence. All threshold endpoints have denominators at most $t2^r$. Distinct ones are separated by at least $(t2^r)^{-2}$. Choose a dyadic point of $O(r+\log(t+1))$ bits inside a successful open interval, since the finite set of endpoints has probability zero. Comparisons by integer multiplication, summing multiplicities and supplying the seed tape all cost polynomial size.
+\end{proof}
+
+\topic{A useful sufficient condition}
+Take at most $r+1$ selected shifts for each slot. If the codimensions $k_i$ are at most $q$, circuit lengths at most $2^q$, and every selected comparison has error at most $1/(64tr)$, Lemmas~\ref{integrate} and \ref{unify} give one table of size $\poly(m,2^q)$ passing at least $63/64$ of seeds. One may instead require the sum of the actual bounds (5) over all slots to be at most $1/64$. A constant error margin in (2) now requires only $O(r)$ masks.
+
+No relation between different $g_i$ is required. Within one slot the reference function must be the same in every comparison. Taking $g_s(z)=f(z\oplus s)$ separately would yield vacuous zero circuits.
+\newpage
+\titleline{9a \quad A quantitative reverse conclusion}
+\begin{thm}\label{shift}
+There is an absolute constant $c_0>0$ for this encoding such that, with $q=\lfloor c_0 b\rfloor$, on every sufficiently late assigned block with $E_B$ unsatisfiable, the following holds for every $B\le m\le 2^q$ and every perfect proof $P$. There is a slot $i$ such that for \emph{every} common comparison function $g$ the set
+\[
+ S_g=\{s:\ f_i(\cdot\oplus s)\oplus g(\cdot)
+   \text{ has a circuit of length }\le 2^q
+   \text{ and error }\le 1/(64tr)\}
+\]
+is empty or lies in an affine subspace of codimension greater than $q$, even after adding the kernel of the query. In particular $|S_g|/2^r\le 2^{-q-1}$.
+\end{thm}
+\begin{proof}
+Otherwise each slot has a comparison function and a nonempty shift set for which the span of the pair differences and the kernel has codimension at most $q$. Select a reference shift and a basis modulo the kernel. Section 9 gives a successful Mode A proposal of length $\poly(m,2^q)$, masks included. Choose $c_0$ smaller than the reciprocal of twice the fixed polynomial degree and less than $1/100$. The length is eventually at most $K$, contradicting Theorem~\ref{error}. The same $i$ works for all $g$ by negating the quantified premise.
+\end{proof}
+
+\boxtext{\textbf{Conditional consequence.} If the sufficient condition in Section 9 holds at one such length for each of infinitely many assigned blocks, then $\PP\ne\NP$. In particular it suffices to give comparisons with codimensions and log circuit lengths $o(b)$ at lengths with $\log m=o(b)$ along that subsequence.}
+
+\topic{Accuracy of the underlying proof circuits}
+More generally, let $D=2^{\lfloor b/100\rfloor}$. For $B\le m\le D$, if $E_B$ is unsatisfiable then every ordinary table circuit of length at most $D$ has success below $s_m+1/D$. Otherwise $O((r+1)D^2)$ explicit masks fit $K$ and furnish a violation-free Mode A proposal. This is a restriction on a proof table for a particular verifier, not a bound on the circuit deciding its unary membership.
+\newpage
+\titleline{10 \quad A separate exponential bound}
+The growing clock $h$ makes Theorem~\ref{error} a single fixed search. A different scheduled machine gives a stronger size conclusion under a collapse assumption.
+
+\begin{thm}\label{collapse}
+If $\NP=\coNP$, there is a constant $\gamma>0$ and one progression of blocks of the same source on which every sufficiently late block consists entirely of YES layers. For all $B\le m\le 2^{\lfloor\gamma B\rfloor}$ every ordinary table circuit of length at most $2^{\lfloor\gamma B\rfloor}$ has success below $s_m+2^{-\lfloor\gamma B\rfloor}$. The shift conclusion of Theorem~\ref{shift} holds there with $q=\lfloor\gamma B\rfloor$, decreasing $\gamma$ as necessary.
+\end{thm}
+\begin{proof}
+Fix the two proposal formats but make $K'=2^{\lfloor\lambda B\rfloor}$ for a small rational constant $\lambda$. On physical input $(1^B,1^{K'})$ let $P^+$ say that some well-formed proposal with this bound has no violation. This is a fixed $\Sigma_2^{\PP}$ test. Its complement also lies in $\PH$. Under the assumption $\PH=\NP$ \cite{ph}. Fix nondeterministic machines recognizing the two predicates in time $(B+K'+2)^c$ for one constant $c$. They handle a supplied cap as an input, so the exponent is chosen before $\lambda$.
+
+On the first layer run the positive machine and on all later layers the negative one. No other branch is needed. For $c\lambda<1/2$ both fit the HC65 clock including writing the padding. On blocks assigned to this code, all nonfinal bits are $\neg P^+$. A positive answer would certify a YES at a nonfinal length, impossible. Thus $P^+=0$ and the final bit is also one. Apply the same mask and shift bounds at this larger scale. The polynomial overheads are fixed, so a common positive $\gamma$ works after shrinking it.
+\end{proof}
+The new progression need not be the one in Theorem~\ref{force}. This proof uses the collapse only to implement two fixed levels of tests on the smaller physical scale. It does not assume short proofs on the expanded lengths.
+\newpage
+\titleline{11 \quad Where the approach can fail}
+\topic{A single XOR can hide the whole table}
+Take any Boolean function $f$ on $r$ bits, and set $g=f$. The zero-shift difference is zero. The same control works with a prescribed nonzero shift by defining $g$ as that translate. Even many cheap shifts can hide a hard quotient. For a surjection $\pi:\F^r\to\F^k$ and arbitrary $u$, let $f=g=u\circ\pi$. Every shift in $\ker\pi$ gives zero. Restricting along a linear right inverse of $\pi$ recovers $u$. In a coordinate projection this restriction only pins inputs. The quotient may thus carry an arbitrary $2^k$-bit word. Formula (5) charges precisely these anchors. The construction makes no unconditional claim about a pair of specific hierarchy tables.
+
+\topic{A generator for the alignments also has a price}
+Suppose the alignments, basis data, anchor choices, comparison circuits, shared routing tape and masks of a successful proposal can all be generated from one short program. If the complete encoder has cost within Proposition~\ref{index}, the resulting proposal is impossible. This includes a fixed polynomial-time encoder from $1^B$ with a target hardwired as a function of $B$. A nonuniform existence argument can evade this restriction. The bound on programs neither gives nor precludes the needed circuits with long independent advice.
+
+\topic{What repeated alternation cannot assume}
+The search is over \emph{all} charged proposals. The challenge to a returned witness uses the same decoded proposal and actual formula. Allowing each local verifier to pick an independent table could satisfy mutually inconsistent claims. The terminal table in Lemma~\ref{unify} and the common controls in Section 7 prevent this. The affine WRAPPER results U0296 and U2192 \cite{affine,diagnostic} do not establish compact summaries for arbitrary Boolean computations. U3474 \cite{adaptive} gives a separate warning about fresh AND/OR wrappers that preserve the excess in a minimum-circuit test.
+
+The portfolio can miss a satisfiable input even though the complete truth value of its own execution is deterministic. A theorem making this happen on infinitely many selected $E_B$ would be sufficient. Neither a large formal number of rows nor a long execution of the supplied program proves it.
+\newpage
+\titleline{12 \quad Oracle and extension checks}
+\topic{Test the transfer precisely}
+Keep the source and its ordinary verifiers fixed. State the sufficient shift condition on the already assigned blocks in Theorem~\ref{force}. Allow the comparison circuits to use charged oracle gates. Take a Boolean oracle $O$ joining an EXPSPACE-complete language with the first perfect table bit at $(1^m,a)$, returning zero on NO. Exhaustive table enumeration uses exponential space, as in U3495 and HC65 \cite{source,prev}.
+
+On every eligible YES length take the first perfect table, $g_i=0$ and the zero shift and all coordinate shifts. Each shifted query answer uses one oracle gate with polynomially many wires. The span is full and error zero, so the lifted shift premise holds. Yet
+\[
+             \PP^O=\NP^O=\NP^{\widetilde O}=\mathsf{EXPSPACE}
+\]
+for the usual multilinear extension over explicitly represented finite fields. Sum over the Boolean cube to evaluate an extension query in exponential space. Enumerating all nondeterministic branches stays in that space. Boolean queries give the reverse inclusion. The specified fixed-source oracle and extension lifts of the shift implication therefore fail \cite{aw}.
+
+\topic{Limits of that test}
+In the ordinary proof each violation test must compile to an explicit Boolean 3-CNF of charged length. An arbitrary oracle truth table does not have such a guarantee. If the oracle is also allowed inside the scheduled computation, the language being diagonalized has changed. The above argument is not an analysis of every such lift. It is not a certification of an unconditional nonrelativizing or nonalgebrizing separation.
+
+\topic{One remaining statement that suffices}
+It is enough that, infinitely often on the specified progression, the counterexample search fails for even one well-formed proposal, whether or not the proposal is itself valid. That statement is exactly $p=1$. The more structural route in Section 9a would give a valid one. Conversely, any proof relying on the existence of an inexpensive candidate produced by one uniformly fast short program must account for Proposition~\ref{index}. The candidate's generation and the search for an error in it are different costs.
+\newpage
+\titleline{13 \quad Reproducibility and provenance}
+\topic{Finite checks}
+The companion program tests the WRAPPER truth table and the implication that a violation-free proposal forces a YES target. It exhausts small three-proposal games, including portfolios that miss valid witnesses. It writes two small 3-CNFs exemplifying a missed trigger and a missed violation. The example portfolios are finite deterministic choices. They are not runs of the asymptotic universal simulation.
+
+The XOR check varies both the function and common comparison table and tests the ordered reconstruction bound with deliberately introduced errors. A separate repeated-query check compares uniform seed error with the multiplicity-weighted common table. The enumeration also checks prefix coverage, sharing of exact anchors and the cost of a small program schedule. These checks cannot decide the infinitude question.
+
+\topic{What we retain}
+The record ledger names each operation and its proof obligation. Exact integer addresses, full input bits and deterministic ordering define identity. A SHA-256 digest marks each canonical example record and artifact for reproducibility. Neither equality of digests nor difficulty of finding collisions is used as a mathematical premise. Short indices still require an implementation of their decoder and a budget for generating and using the records.
+
+\topic{Comparison with previous work}
+The ordered proof-chain implementation in CaDiCaL and the accounting of replaced logic in ABC \cite{cad,abc} inform the implementation checks. The earlier \emph{pnp} checkpoint and provenance audits \cite{pnp,index} separate address lookup from acquisition. Witnessing lower bounds for all small SAT-solving circuits \cite{pich} is a different objective from the particular proof-table tests here. No independent formal certification or priority claim is made.
+
+\boxtext{\textbf{Open.} The construction supplies a sequence of missed formulas. It remains possible on the present evidence that every sufficiently late one is unsatisfiable and the inner program finds an authentic violation for every proposal.}
+\newpage
+\titleline{References}
+\begingroup\fontsize{9.5}{11}\selectfont\setlength{\parskip}{0pt}
+\let\oldbib\thebibliography\renewcommand{\thebibliography}[1]{\oldbib{#1}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}
+\renewcommand{\refname}{}
+\makeatletter\renewcommand{\section}{\@ifstar{\@gobble}{\@gobble}}\makeatother
+\bibliographystyle{unsrt}
+\bibliography{HC66}
+\endgroup
+\end{document}

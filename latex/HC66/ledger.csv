@@ -1,0 +1,20 @@
+ID,Operation,Scope,Charge or limit,Proof,Provenance
+01,Fix the language and projection generator,Established,Full expansion costs 2^r poly(m),Section 1,U3495 and U3613
+02,Replay a successor,Conditional,Actual checking exponent c separate from budget exponent a,Section 2,HC65 Sections 6 and 14b
+03,Translate verification failures,Unconditional soundness,Explicit masks and gate records in length K,Section 3,HC65 Section 6
+04,Implement bounded witness search,Unconditional algorithm,Input length to O(h) power and deterministic tie breaking,Section 4,U3599 to U3601
+05,Build the trigger,Unconditional,Size 2^O(bh) and nested search 2^O(bh^2),Section 4,Bounded simulation
+06,Schedule indexed programs,Unconditional,2^(H+O(b+log B)) including resets input and checking,Section 4a,U2275 and U2278
+06b,Challenge distinct failing prefixes,Unconditional on assigned blocks,Program and permutation length plus time exponent and prefix width bounded by R_m,Proposition 2a,Section 4b
+07,Force nonfinal YES membership,Unconditional on assigned blocks,Later layers guess real violations,Theorem 1,U3613 plus constructed machine
+08,Bound generator and bit access,Unconditional restricted,Program length plus log time exceeds H,Proposition 2,Fixed interpreter
+09,Choose a single missed formula,Unconditional on assigned blocks,Its satisfiability equals trigger satisfiability,Theorem 3,U3585 and U3601
+10,Separate classes,Conditional,Infinitely many chosen formulas must be satisfiable,Theorem 3,Open
+11,Transport models by indexed rows,Unconditional soundness,All decoders controls and premise indices,Section 7,U0296 and U3592
+12,Integrate XOR shifts,Unconditional,All circuit copies and one anchor per coset,Lemma 4,U1598 and U1797
+12b,Share exact anchors,Unconditional,One bit per connected component before verifier clauses,Lemma 4a,Section 8a
+13,Merge overlapping slot answers,Unconditional,Multiplicity weighting plus finite threshold tape,Lemma 5,Section 9
+14,Exclude many cheap shifts,Scoped implication,Requires unsatisfiable selected formula,Theorem 6,Common reference per slot
+15,Exponential hardness on another progression,Conditional,Assumes NP equals coNP,Theorem 7,Two fixed PH tests
+16,Oracle diagnostic,Scoped,Frozen ordinary source only,Section 12,U3495 and Aaronson Wigderson
+17,Finite examples and checksums,Finite,Full records compared before hashing,Section 13,check.py

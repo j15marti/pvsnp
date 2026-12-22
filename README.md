@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC66 · A forced YES block and one missed SAT instance · December 22, 2026
+
+[Manuscript PDF](latex/HC66/HC66.pdf) · [LaTeX](latex/HC66/HC66.tex) · [References](latex/HC66/HC66.bib) · [Finite checks](latex/HC66/check.py) · [Results](latex/HC66/results.txt) · [Ledger](latex/HC66/ledger.csv) · [Records](latex/HC66/records.json) · [Checksums](latex/HC66/manifest.json) · [HC65](latex/HC65/HC65.tex)
+
+**Conditional separation only. P versus NP remains open.** HC65 located a crossing between adjacent intervals under a collapse assumption. HC66 schedules a different machine on the same unary source. Theorem 1 forces every nonfinal interval to be YES on its own sufficiently late blocks, unconditionally. Proposition 2a forces an inverse-polynomial fraction of failing seeds for every polynomial-time proof lookup program with a logarithmic description near the start of such a block. The cost includes the program, target, repeated calls and any chosen seed permutation. This is a bound on proof lookup in the specified model.
+
+**The remaining question is whether the missed formula is satisfiable infinitely often.** Theorem 3 selects one explicit 3-CNF per assigned block on which a fixed bounded witness search returns no assignment. If the formula is unsatisfiable, the search finds a real violation of every eligible proposal. Theorem 6 then forces one proof slot to have very few inexpensive XOR comparisons against any common reference. Exact comparisons can share one anchor per connected component of overlapping address sets. The experiments check finite games and counting identities. They do not establish infinitude or an unrestricted circuit lower bound.
+
 ## Local tables for projection verifiers · December 22, 2026
 
 [Manuscript PDF](latex/local_tables_2026-12-22/Local.pdf) · [LaTeX](latex/local_tables_2026-12-22/Local.tex) · [Example](latex/local_tables_2026-12-22/example.json) · [Expanded instance, assignment and failure circuit](latex/local_tables_2026-12-22/expanded.json.gz) · [Checker](latex/local_tables_2026-12-22/check.py) · [Results](latex/local_tables_2026-12-22/results.txt) · [Ledger](latex/local_tables_2026-12-22/ledger.csv)

@@ -1,0 +1,23 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "HC66.bib": "eb9fa88f428194e6b06dc690571104c72bc1f761a80c8f536076000df19fd2e8",
+    "HC66.pdf": "87c4af1189d304772899e8025592571cafba648f5754f1ef344f10205f957d1b",
+    "HC66.tex": "8391f61fad5d65908dfdbc279a4568f70afbce7c0c0643a11bb67de1a5ea5350",
+    "check.py": "87450ab331d98d583c79cf0ea463b681b7549ea050ae1eaf9c417b1c107c4851",
+    "ledger.csv": "d7ee79c3ba1c7ca08372bfe8dd15d7aa6641b6c3c76aef481f6882e84ddeb036",
+    "missed_trigger.cnf": "28c588c6ec61a2973fa59f0a7de7497edd3c00b67e00bcd10bf8c5f35da8626f",
+    "missed_violation.cnf": "6642f3ff4fae6f869a53f303bc768802cec0a16af731686c6bf03f342cf0489e",
+    "records.json": "f0ed435aa1ea5d8fa1bbd666d088e65264729564720f651a5f826ee7609023eb"
+  },
+  "records": [
+    {
+      "digest": "cd87f911b74cbde6796c8f13504358746d387b36e1f0877fc21b2e2897c20d65",
+      "id": 0
+    },
+    {
+      "digest": "fe1baf855e50bbe62d644666022ec7465e9489d06b7f9e8bfea026e66e019baf",
+      "id": 1
+    }
+  ]
+}
