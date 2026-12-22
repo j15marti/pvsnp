@@ -1,0 +1,424 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Repair rank in shared Boolean circuits}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC69 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}P versus NP remains open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\raggedbottom
+\begin{document}
+\newcommand{\coNP}{\mathsf{coNP}}\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\bits}{\{0,1\}}
+\newcommand{\Lw}{L_{\mathrm{win}}}
+\newcommand{\size}{\operatorname{len}}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\WW}{W}
+\newcommand{\miss}{\bot}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\Cls}{\mathcal{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\Rk}{R_d}
+\newcommand{\txt}[1]{\textnormal{#1}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\mc}{\operatorname{MC}}
+\newcommand{\expspace}{\mathsf{EXPSPACE}}
+\newcommand{\supp}{\operatorname{supp}}
+\titleline{Repair rank in shared Boolean circuits}
+\boxtext{\textbf{Status.} We prove structural statements about ordinary circuits on the common challenges of HC68. The unrestricted lower bounds on these challenges require a block without a search error. A separate unconditional theorem gives common challenges against restricted arithmetic circuits. Whether every fixed SAT search must fail remains open.}
+
+\topic{The circuit}
+Consider $(A\lor B\lor C)\land(\neg B\lor C\lor D)$ with arbitrary common subcircuits. After simplification the output is a selector with an override. We determine which replies can change it and prove a lower bound on repairs when the selector reads overlapping parity constraints. In one important case the paid repairs are edges of a forest.
+
+\topic{Two ranks}
+The first rank measures the linear equations on a shared unknown table needed to force successful verification. A small-bias construction lets a short program realize any consistent low-rank history. This converts failures into provably new equations. The second rank is computed on the actual address set after deleting arbitrary exceptions. Minimizing it over all binary circuits gives exactly the multiplicative complexity of the partial function. Both bounds allow common gates and arbitrary fan-out. Their units differ.
+
+\topic{Two more tests}
+A projection construction indexes minimal inconsistent partial assignments at each cut. Its index width does not multiply at each elimination. A long chain of the proposed circuits illustrates the gain. For the joint-verifier approach we give a separate unconditional interval theorem and show how to handle even unrestricted multiplicity on the clean intervals for promised finite outputs.
+
+Sections 1--3 specify the problem and gate inequality. Sections 4--7 give the repair argument. Sections 8--11 cover the projection, joint tests and conditional implication. Sections 12--14 give access tests, the clock diagnosis and reproducibility details.
+\newpage
+\titleline{1 \quad The question on the actual verifier}
+Fix the ordinary unary source of U3613 \cite[Sections 13--14a]{source} with the refined terminal verifier. At length $m$, let $r=m+O(\log m)\ge m$ be the seed and address width, $t\ge1$ the polynomial number of literal occurrences, and $s=m^{-10}$. All logs are binary. The verifier is a 3-CNF $V_m$ on answers at signed projections $q_i(z)$ of a seed $z$. Write
+\[
+           \Phi_m(P)=\bigwedge_{z\in\bits^r}V_m((P(q_i(z)))_i).
+\]
+On YES some table passes every seed. On NO every table passes fraction at most $s$ \cite[Lemma 5.2]{chen}. The NP-complete problem is explicit 3-SAT. No completeness is assumed for this unary indexing.
+
+\topic{Exactly what HC68 supplies}
+Use U3646--U3647 \cite[Theorems 6--8 and 12]{hc68}. The portfolio $W_k$ checks witnesses returned by all programs of at most $k$ bits with a polynomial clock of exponent $k$, including a zero test. If the maximum length of a scheduled block is $M$, call it clean when no missed parent with a successful restricted child has encoding length at most $2^M$. This implies exact SAT search up to that bound. The exponent increases by one on each unclean assigned block. All expenditure on earlier blocks is charged during replay.
+
+On every sufficiently late clean assigned block there is a YES interval $[v,2v]$. No valid HC68 proposal there fits $K_v=2^{b_v}$ bits, where $b_v=\lfloor v/(C_0(k+1)^6)\rfloor$ for the fixed sufficiently large compiler constant. In particular this excludes a shared address circuit supplied with masks such that at every start more than fraction $s$ of the translated seeds pass. It also excludes Mode E chains of Section 8 below.
+
+\topic{Scale}
+Choose an integer $S$ growing faster than any polynomial in $m$ with $S^{16}\le K_v$. HC68 uses $2^{\lfloor b_v/16\rfloor}$. Write
+\[
+               l=\lceil(S+5)/\log m\rceil .
+\]
+We will select a list $\Q$ of $l$ original seeds, counting repeated positions separately. It need not be the first list chosen by the older search.
+\newpage
+\titleline{2 \quad Where the common selector matters}
+Use $\oplus$ for addition in $\F$. Multiplication on bits means AND. As in U3650 \cite[Sections 1--2]{sel}, for the four-port circuit let $G$ denote its output. Direct evaluation at the two values of $B$ gives
+\[
+\begin{split}
+ G &=(A\lor B\lor C)(\neg B\lor C\lor D)\\
+   &=C\lor\big((\neg B\land A)\lor(B\land D)\big)\\
+   &=C\lor\big(A\oplus B(A\oplus D)\big),\\
+ G|_{B=0}\oplus G|_{B=1}&=(1\oplus C)(A\oplus D).
+\end{split}
+\]
+These are identities on the four port values. Thus $B$ matters precisely when $C=0$ and $A\ne D$, and there $G=A\oplus B$. The XOR of cofactors is computed by intervening at the port. If a wire also drives $A,C,D$, changing that wire may have a different effect. Section 6 handles the full dependency graph.
+
+\topic{What is charged}
+The selector and OR cost at most two additional binary ANDs over XOR and constants. All work inside $A,B,C,D$ remains charged. With $C=0$, $A=x_1$, $D=1\oplus x_1$ and $B=x_1\oplus f(x)$ this same shape computes every Boolean $f$. Conversely $C=1$ hides all internal computation. No count of copies of this shape can by itself force expensive computation.
+
+\topic{A residual formula}
+Fix ordinary circuits for $A,C,D$ and key generation on an address $x$. Let $B$ read a bit from one shared table $T$. After substitution each literal is constant or a signed table bit. Remove satisfied clauses and false literals. Identical keys must have identical values on every seed. With $B$ instead a parity of table entries, a nonconstant literal is a parity equation. It is this literal, with its actual sign and key dependencies, that can permanently repair a failed clause.
+
+The question is whether enough of these equations can be shared cheaply. We first give a bound that does not need any prescribed port decomposition.
+\newpage
+\titleline{3 \quad Minimize over equivalent circuits}
+For a finite set $X\subseteq\bits^r$ and partial truth vector $y$ on $X$, take any acyclic ordinary Boolean circuit with gates of fan-in at most two agreeing with $y$ there. Let $h_X$ denote the rank over $\F$ of all its gate-value columns on $X$, modulo the span of the input columns and the constant column. Let $h_X(y)$ be the minimum over all such circuits, with no cost-free advice or oracle gates. Use zero for empty $X$.
+
+\begin{thm}\label{gate}
+$h_X(y)$ equals the minimum number $\mc_X(y)$ of binary AND gates with free XOR and constants for the partial function. There is an ordinary circuit agreeing on $X$ with encoding length $O((r+h_X(y)+2)^2)$.
+\end{thm}
+\begin{proof}
+An AND may add at most one dimension, and XOR and negation add none. In the other direction, scan any given circuit in topological order. Keep a new signal only when its column enlarges the span. The two arguments of each retained gate are affine forms on inputs and earlier retained signals, on $X$. Every two-input Boolean operation has the form $a\oplus bu\oplus cv\oplus duv$. Thus a retained signal costs at most one AND. The final output is affine in the retained system. This proof only asserts existence. It never supplies the test set $X$ to the synthesized circuit.
+
+For $n=r+h_X(y)+2$ group the ordered inputs and retained signals in consecutive groups of $\lfloor\log n\rfloor$ bits. When a group is complete compute all its subset XORs by adding one bit to an earlier subset per gate. Each needed affine form uses one sum per complete group and at most $\log n$ ungrouped available bits. No edge refers to a later signal. There are $O(n)$ forms and $O(n/\log n)$ groups. Total gate count is $O(n^2/\log n)$ and wiring costs $O(\log n)$ bits per binary gate.
+\end{proof}
+This uses the affine operand normalization behind U2810 \cite{flags} and classical multiplicative complexity \cite{boyar}. Restriction before minimization allows arbitrary simplification, common subexpressions, cancellations and changes of implementation. Rank here concerns actual gate-value columns. It is not the rank of the output vector alone.
+\newpage
+\titleline{3a \quad An inequality after arbitrary omissions}
+For the moment suppose that every ordinary address circuit of length at most $S$ passes fewer than $l/5$ positions of $\Q$. Such a list is supplied by U3647 and is chosen with additional properties in Section 5.
+
+\topic{Pay only for selected literals}
+As in U3650--U3652 \cite{sel}, at each sampled clause select just one literal to be true. Require consistency of the resulting requests at equal addresses across all clauses and positions. Ignore every unselected read. Any assignment respecting these requests satisfies the sample. Every satisfying assignment permits such a selection.
+
+\begin{thm}\label{robust}
+Let $J$ be at least half the positions, $X$ the distinct addresses of any consistent selection on $J$, and $y$ the requested bits on $X$. For every omitted set $E\subseteq X$ put $h=h_{X\setminus E}(y|_{X\setminus E})$. For an absolute encoding-dependent constant $c>0$ and sufficiently large parameters,
+\[
+                  (r+h+2)^2+|E|\log(t+2)\ \ge\ cS .                 \tag{1}
+\]
+\end{thm}
+\begin{proof}
+Synthesize the circuit of Theorem~\ref{gate}. Its wrong addresses in $X$ form a subset of $E$, of size $e$. For $e>0$ use $\lceil\log(8t)\rceil$ independent binary linear hashes to a power of two in $[2e,4e)$. In each array mark all buckets meeting the wrong set. Flip the answer when every hash reports a marked bucket. The repair never misses an error. A fixed correct address is changed with probability at most $1/(8t)$, by a union bound for one hash and independence across hashes. A seed still passes whenever all its selected requests survive. Thus some fixed choice passes at least $7|J|/8$ of the positions, more than $l/5$. If $e=0$ no repair is needed.
+
+In the HC68 format pay literal arrays at one bit per position plus ports, matrices and logic. Total length is at most $O((r+h+2)^2+e\log(t+2))+\poly(m)$. Here $e\le lt$, so indexing widths are $O(m+\log t)$. This must exceed $S$. Since $\poly(m)=o(S)$ we obtain (1).
+\end{proof}
+In particular with no omissions any ordinary binary DAG agreeing on those addresses needs $\Omega(\sqrt S)$ independent columns beyond the affine inputs. On an implementation of Section 2 using its two-AND expression, all but at most two of the required dimensions arise inside the shared subcircuits. An arbitrary fan-in gate must first be charged as operations in the stated basis.
+\newpage
+\titleline{3b \quad Why the rank scale is relevant}
+\begin{prop}\label{upper}
+On any $D\ge1$ distinct addresses of arbitrary width, every prescribed bit vector has a circuit using $O(\sqrt D)$ ANDs and free XORs and constants.
+\end{prop}
+\begin{proof}
+Use the exact dictionary of U3647 \cite[Section 10a]{hc68}. A linear hash to $2^b\in[2D,4D)$ buckets isolates at least half the keys for some choice, by averaging. Store one flag and one bit per bucket. Recurse on nonisolated keys. A required query takes its first flagged answer. Each stored key has such an answer, and no earlier level can supply a wrong one.
+
+For each array split its $b$ input bits in two groups of nearly equal size. Compute all indicator functions on each group by extending bit prefixes with AND. There are $O(2^{b/2})$ such gates in total. A table lookup is the XOR over the left strings of the left indicator times a sum of the appropriate right indicators. This costs $O(2^{b/2})$ more ANDs for an arbitrary table. The hash itself is linear. Combine flags and answers with constant cost per level. The sum over geometrically decreasing sizes is $O(\sqrt D)$.
+\end{proof}
+
+\topic{Interpretation}
+This is a gate-count assertion with free linear operations. Theorem~\ref{gate} supplies a separate physical encoding bound. For example, the square-root lower scale in (1) is of the natural order when the number of distinct required addresses is itself of order $S$. Neither bound controls the time to find the circuit from scratch.
+
+The common challenge writes $l$ whole seeds, all their clauses and a dictionary of the original addresses. Its physical length can exceed $S$. A polynomial algorithm on the explicit instance is allowed to spend much more than $\sqrt S$ gates. This is why (1) alone does not settle the clock question.
+\newpage
+\titleline{4 \quad A short generator for linear repairs}
+Let $T$ be a table on $w$-bit keys. Regard it as a vector of $N=2^w$ bits. A record of previous repairs can prescribe parity equations on $T$. A rank-$d$ consistent system may involve arbitrarily many distinct keys.
+
+\begin{lem}\label{bias}
+For any integer $D\ge0$ one family of tables with $O(w+D+1)$ description bits meets every nonempty affine subspace of codimension at most $D$. Given a description, one bit is computable by a Boolean circuit of size polynomial in $w+D+1$.
+\end{lem}
+\begin{proof}
+Take $b=w+D+2$, an irreducible degree-$b$ binary polynomial, and two field elements $a,z$ in the corresponding polynomial basis. Charge all three objects. Use the classical small-bias construction of Alon, Goldreich, H{\aa}stad and Peralta, as in U3373 \cite{aghp,biasprev},
+\[
+                 T_i=\langle\operatorname{bits}(a),
+                              \operatorname{bits}(z^i)\rangle,
+                 \qquad 0\le i<N,\quad z^0=1 .
+\]
+For any nonzero parity mask $u$, averaging $(-1)^{u\cdot T}$ over uniform $a$ gives zero unless $\sum_i u_i z^i=0$. The polynomial is nonzero of degree below $N$. Averaging over $z$ gives bias below $2^{-D-2}$. Expand the indicator of $d$ independent equations as the product of $d$ factors $(1\pm(-1)^{u\cdot T})/2$. Every nonconstant term is a nonzero parity. Thus acceptance differs from $2^{-d}$ by less than $2^{-D-2}$, positive for $d\le D$.
+
+Repeated squaring with the $w$ bits of $i$ and schoolbook polynomial multiplication and reduction takes $O((w+1)b^2)$ elementary bit gates per table read. A fixed irreducible polynomial exists for each $b$. For malformed descriptions use a total default evaluation, for example reduction by the supplied monic polynomial even when reducible.
+\end{proof}
+The parameter update may replace the whole table. Only its previously certified equations must be preserved. The history of equations can cost far more bits than the parameters of a compatible table.
+\newpage
+\titleline{5 \quad One list for the expanded family}
+Take $D_0=\lfloor S/100\rfloor$ and $w\le m^2$. Use a fixed binary format containing a Boolean query DAG of description at most $S/3$. A node can read $T$ at an explicitly wired key computed by earlier gates. Charge all ports and wires. An affine query is a list of reads and an optional constant, returned as a single XOR. Dependencies on previous query replies may be adaptive. When discussing these grouped queries only their combined reply is available outside the group. Primitive single-bit queries are also allowed.
+
+\begin{thm}\label{list}
+On the clean interval of Section 1 there exists one list of $l$ original seeds on which each of the following passes fewer than $l/5$ positions.
+\begin{enumerate}
+\item[] (i) Every ordinary HC68 address circuit with encoding length at most $S$.
+\item[] (ii) Every query DAG above using any table of Lemma~\ref{bias} with $D=D_0$.
+\item[] (iii) Every integer circuit of Section 10 with description at most $S/3$ and promised finite output list as specified there.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+For (ii) the data, generator and framing take at most $S$ bits eventually. Expanding the at most $S$ reads gives encoding length below $S^6$ by Lemma~\ref{bias}. For (iii) use the total expansion in Section 10, including on inputs violating the promise. For (i) use the given description. Each family has fewer than $2^{S+1}$ encodings. Each resulting circuit has uniform success below $s+1/S$. Otherwise $O((r+1)S^2)$ masks, by Hoeffding and a union bound as in U3647, give an excluded Mode A proposal within $K_v$, even charging copies.
+
+Take $l$ independent seeds. For each encoding the probability of at least $l/5$ successes is at most $2^l(2m^{-10})^{l/5}\le m^{-l}$. A union bound over all three families is below one. As in HC68 Lemma 5, the predicate that a list exists passing all encoding tests has two quantifier blocks over a fixed polynomial-time matrix. Bounded SAT search on a clean block can produce such a list at cost $(m+S+2)^{O((k+1)^2)}$. This generation claim requires all compiled queries to fit the clean bound. For fixed $k$ this holds at the scale of Section 11. List existence at the larger scales does not require generation.
+\end{proof}
+\newpage
+\titleline{6 \quad A ratchet for independent repairs}
+Fix a query DAG of Section 5 and any table $T^*$ making a set $J$ of positions pass. No efficient circuit for $T^*$ is assumed. Put $q=\lfloor(\log m)/1000\rfloor$. Keep a count, initially zero, for each position in $J$.
+
+\begin{thm}\label{progress}
+There is a process recording independent parity equations true of $T^*$. At every step a currently failed clause supplies the next equation. The process gives $q$ independent increments to each of more than $|J|-l/5$ positions if $|J|\ge l/5$. Independence holds jointly across all the positions. For $J$ the entire list this forces $\Omega(S)$ increments.
+\end{thm}
+\begin{proof}
+Use any table of Lemma~\ref{bias} satisfying the recorded equations. Such a table exists because the rank never exceeds $ql\le D_0$ for sufficiently large $m$. Theorem~\ref{list} says that fewer than $l/5$ positions pass. As long as a position of $J$ below quota fails, choose one and a failed clause. Some literal true under $T^*$ is false under the trial. One can insist on the literal of any fixed consistent selection supported by $T^*$. Compare that literal's two computations in topological order. The first different query reply has identical incoming keys in both computations. Record its parity equation with the value under $T^*$ and increment that position.
+
+If the parity row belonged to the span of previous rows, both tables would have to agree on its answer. Thus rank increases exactly by one. The process stops in at most $q|J|$ steps. At termination every position below quota in $J$ passes the last trial. There are fewer than $l/5$ such positions.
+\end{proof}
+
+\topic{What is monotone}
+The rank is permanent. A later change in an earlier query may redirect the computation and break the same clause again. The log should store position, clause, literal, node, evaluated keys and target reply. The bound is on the number of independent replies. Obtaining them, storing their provenance and finding successive trials are separate costs. With explicit $T^*$ replies on demand, one may exhaust the short generator descriptions or solve for a compatible description by bounded SAT when its query fits.
+\newpage
+\titleline{6a \quad When a repaired clause stays repaired}
+For the selector of Section 2 take $A,C,D$ and all parity-query keys independent of $T$. The active literals reduce to fixed parity equations. A true constant literal cannot belong to a failed clause.
+
+\begin{prop}\label{forest}
+In this model one can make every selected clause permanently true in Theorem~\ref{progress}. If the selector is $T(u)\oplus T(v)$, the selected comparisons form a forest on keys. For a single-key selector one can instead save all true keys of a selected clause. The resulting nonempty true-key sets, each of size at most three, are pairwise disjoint.
+\end{prop}
+\begin{proof}
+Choose one true literal in a failed clause and require its equation. The old trial disagrees, so the row is new. Later trials satisfy that very literal. For two-key comparisons a cycle sums to zero in the incidence rows, contrary to independence. Loops have zero row and cannot be selected.
+
+For single reads, every key of a literal true under $T^*$ in the failed clause must be unpinned. Otherwise the clause would already pass. Pin them all. At most $3ql\le D_0$ equations are used. The same stopping argument applies with the quota counting clauses.
+\end{proof}
+
+\topic{Can the agreeing table be found?}
+For an explicit list of positions and a proposed DAG, guess all queried replies for all occurrences on those positions. Evaluate the wiring and check equality of replies at equal addresses, using the primitive reads even inside parity nodes. This is polynomial in $S+m$ with all traces expanded. Every such consistent set extends to some table by assigning arbitrary remaining values. Thus on a clean block with sufficient query budget, $W_k$ can obtain a satisfying trace if one exists. A table obtained this way can be completed by zero. The proof of Theorem~\ref{progress} also works with a fixed table chosen by existence alone.
+
+These are errors in trial answers to the verifier. A missed satisfiable SAT formula would be an error of the search portfolio itself. The trial process does not establish the latter.
+\newpage
+\titleline{7 \quad What hashing gives for XOR}
+Let $\mathcal A$ consist of the tables making one fixed Section 5 DAG pass at least $l/5$ positions. By Theorem~\ref{list}, it contains no nonempty affine subspace of codimension $\le D_0$. This is a constraint on the region of all successful repairs, with no requirement to follow the process of Section 6.
+
+\begin{prop}\label{fourier}
+For any nonnegative, nonzero real function $g$ supported in $\mathcal A$, with normalized Walsh coefficients on the entire table cube,
+\[
+            \sum_{u\ne0}|\widehat g(u)|\ \ge\
+                      2^{D_0+2}\, \mathbb E_{\rm uniform}g .
+\]
+\end{prop}
+\begin{proof}
+No generated table lies in the support. Average the Fourier expansion over the generator of Lemma~\ref{bias}. The constant term is the uniform mean. The absolute contribution of all remaining terms is at most $2^{-D_0-2}$ times their coefficient norm.
+\end{proof}
+
+\topic{The distinction between two XOR questions}
+The comparison $T(x)\oplus T(x+u)$ at a single $x$ is one constraint on a table. A predictor for $D_u T$ must predict across many $x$. For example, disjoint pairs along a single fixed nonzero $u$ already give $2^{w-1}$ independent edges on $w$-bit keys. Their number supplies no density of distinct directions. Even for that one direction the answers on the pairs may be chosen arbitrarily.
+
+The quotient construction U3636 \cite[Section 11]{hc67} applies once many predictors of known error and cost exist. Here is a different sufficient condition on the common list. Suppose candidate address answers are obtained by XORing predicted differences along charged paths to anchors. Encode unknown anchor bits and shared correction bits in $T$. For fixed paths, the required equations on $T$ are linear. If at least $l/5$ positions can be forced by a consistent system of rank at most $D_0$, with the surrounding DAG within Section 5, Lemma~\ref{bias} supplies an excluded trial. This criterion allows sparse directions when many paths reuse the same independent corrections. Obtaining such a representation for the actual list is open.
+\newpage
+\titleline{8 \quad A projection index without repeated growth}
+Use any order on the $N=2^r$ proof variables with charged circuits for position and inverse. At cut $i$ let $H_i$ be the conjunction of original clauses containing a variable after $i$. A partial pinning $p$ of earlier variables is bad if $H_i$ has no model extending it. Unpinned variables, including earlier ones, are free. The clause $B_p$ forbids precisely this pinning. For minimal bad pinnings these are prime implicates of the projection of $H_i$ onto the first $i$ variables. This uses ordinary propositional forgetting \cite{forget}.
+
+\begin{thm}\label{block}
+Suppose $\Phi_m$ is satisfiable. At every cut let every inclusion-minimal bad pinning have at most $w$ pins and a tag of at most $b$ bits accepted by a single circuit $R(i,p,\text{tag})$ of length $L$. Assume every accepted pinning is bad. Then there is an HC68 Mode E chain of description length $\poly(m,w,b,L)$ including the order circuits in $L$, independent of the number of cuts except for their index widths.
+\end{thm}
+\begin{proof}
+At stage $i$ use the original clauses completed by $i$ and every $B_p$ for an accepted record, padding unused rows with truth. A row index has a type bit and either an original clause ID or at most $w$ signed addresses and a tag. Duplicate clauses are harmless. The initial formula has no constraints since $\Phi_m$ is satisfiable. The final formula is exactly $\Phi_m$ since $H_N$ is empty.
+
+Insert one bit at a time. Consider any one or two nonblank new-stage clauses whose fresh parts admit no common choice. Remove the fresh literals and form the union of their old literals. If tautological, the test is met. If an already completed original clause occurs, the union contains it. Otherwise falsely setting every literal of the union gives a consistent partial pinning. No extension satisfying $H_i$ is possible. Such an extension would satisfy every newly completed original clause and also every next-stage blocker, since it satisfies $H_{i+1}$. Its chosen bit would then satisfy all fresh parts, a contradiction. The pinning thus contains a minimal bad one at cut $i$. Its accepted blocking clause is included in the union, exactly as Mode E requires.
+\end{proof}
+\newpage
+\titleline{8a \quad Which tags actually suffice?}
+The membership circuit in Theorem~\ref{block} need not certify that a pinning is minimal. It may accept any sound records as long as all minimal bad pinnings have some record. No list of all records or canonical tag selector is required. The universal Mode E test checks local inclusion using the guessed data, paying for the quantifiers as in U3645--U3646. It need not trust the semantics used to prove existence of these data.
+
+\begin{prop}\label{local}
+Suppose that under any bad pinning, some subfamily of $H_i$ is already inconsistent under those pins and has at most $d$ distinct remaining variables, including unpinned earlier variables. On a clean block, within the physical SAT bound, the required circuit has length $(m+d+2)^{O(k+1)}$ and the pattern and tag lengths are polynomial in $m+d$.
+\end{prop}
+\begin{proof}
+View each residual clause failure as a multilinear polynomial over $\F$ in the remaining variables. Its degree is at most three. A basis of at most $R_d=\sum_{j=0}^3\binom dj$ original residual failures preserves their common zero set by U3645 \cite[Theorem 2]{hc68}. Retain the original clause IDs as tag. Among the given pins, at most $3R_d$ occur there. These pins alone give a bad pattern. If the starting pinning was minimal they are all of it.
+
+Check the original IDs and their membership in $H_i$, apply the pins, count unpinned variables, compactly renumber and reject the tag unless $W_k$ misses the residual conjunction. Cleanliness makes this test exact at the charged length. Unroll the bounded verification as a single shared circuit.
+\end{proof}
+
+\topic{Where a hash enters}
+A hash can index retained records. For the full construction even that is optional. Use the actual signed addresses and clause IDs, compare them on every use and pay $O((w+1)(r+1)+b)$ bits per pattern index including framing with fixed bounds. This is additive in the current data. There is no recursive tuple of predecessor IDs. A narrow pattern still needs a short way to identify it or certify it at every cut.
+\newpage
+\titleline{9 \quad Two chains testing the indexing claim}
+\topic{A compact chain}
+Take $N$ variables in order. For each $j<N$ use the proposed circuit with
+\[
+        A=\neg x_j,\quad B=x_{j+1},\quad C=0,\quad D=x_j .
+\]
+It enforces equality. Add the final unit $x_N$. The unique model is all ones. At a proper nonempty cut $i$ the suffix forces just $x_i$ among the earlier variables. There is one minimal bad pinning, $x_i=0$. Its blocker is indexed by comparing the supplied address with $i$. All cut and clause logic has size polynomial in $\log N$.
+
+At cut one the pin $x_1=0$ has no inconsistent subfamily using fewer than $N$ clauses. Every forward propagation clause and the terminal unit are necessary. Deleting the propagation from $j$ to $j+1$ permits zeros through $j$ and ones afterward. Deleting the terminal unit permits all zeros. Thus the semantic pattern condition is useful even when a local contradiction must mention an exponentially long chain.
+
+\topic{A limit of the width criterion}
+Take $n$ early variables $x_1,\ldots,x_n$ and later bits $z_0,\ldots,z_n$. Pin both endpoints $z_0=z_n=0$ and use width-three clauses enforcing $z_j=z_{j-1}\oplus x_j$. At the cut after the $x$ variables, every odd full assignment to $x$ is a minimal bad pinning. Any missing bit can be chosen to restore even parity. The description of the formula and a perfect model are short, but $w=n$ in this order. Storing a hash of an odd word does not explain how a local incidence circuit recovers its literals.
+
+This example also explains the quantifier on the order. A different order interleaving the intermediate bits has small frontiers. A lower bound for one order would not preclude all Mode E descriptions. A proof of the sufficient condition needs only one suitable order at each required length.
+\newpage
+\titleline{10 \quad Combining the two verifier arguments}
+The infinitely many hard lengths of the joint-verification manuscript and the assigned intervals of HC68 need not intersect. To work on the very same list use the following direct translation.
+
+\begin{prop}\label{integer}
+In Theorem~\ref{list}(iii) allow a charged integer sum-product DAG of length $\le S/3$ on the address bits with explicit signed binary constants, affine integer sums and products. Its output on each queried address must lie in an explicitly listed set of integers with Boolean labels, included in the length. The number of listed values can grow. No bound on formal input multiplicity or the size of intermediate integer values is needed.
+\end{prop}
+\begin{proof}
+If the maximum signed list length per value is $b$ bits, use arithmetic modulo $2^{b+2}$. Two distinct listed integers cannot coincide modulo this number. Addition and multiplication preserve residues at every gate. Compare the last residue to the list and give a fixed default on no match. For every promised address this recovers exactly the desired bit. For Boolean outputs alone, reduction modulo two suffices.
+
+With at most $S$ gates and $b\le S$, schoolbook modular arithmetic and all list comparisons use less than $S^6$ bits of ordinary circuit encoding for large $S$. This defines a total ordinary expansion even for a malformed promise, by using defaults for bad syntax. Theorem~\ref{list} included these expansions when counting descriptions. A successful promised circuit would make its expansion succeed on the same positions.
+\end{proof}
+
+\topic{What is gained}
+It suffices for the expansion to agree on the selected literal requests alone. The proof does not check the promise by enumerating the table. The common challenge already excludes its total expansion. Unrestricted multiplication and repeated squaring are allowed in this transfer. It uses the clean-interval premise. An unrestricted algorithm for summing these circuits over all seeds would be a much stronger result.
+
+In particular a perfect proof cannot have such a short integer address implementation on this list. Arbitrary circuits computing SAT on the full written instance have a different input and a different budget.
+\newpage
+\titleline{10a \quad A separate unconditional interval result}
+Use the fixed source of Section 1 with a different scheduled machine. For an integer circuit as in U3640 \cite[Section 6C]{joint}, let multiplicity be one at an input leaf, coordinatewise maximum at sums and coordinatewise addition at products, with scalar edge coefficients paid. Use the precise nonempty-slot convention there. Fix a constant $K\ge1$ and allow total root multiplicity at most $Kr$ and Boolean output. No fan-out bound is imposed.
+
+\begin{thm}\label{restricted}
+There are constants $\gamma,\epsilon>0$ and a progression of blocks such that each sufficiently late block of this progression contains a YES interval $[v,\lfloor(1+\epsilon)v\rfloor]$. At each length $m$ there is one list of $l$ groups of $O(t\log m)$ original seeds each, with $S=2^{\lfloor\gamma m\rfloor}$ and $l$ as in Section 1, on which every such address circuit of length at most $S$ passes fewer than $l/5$ groups. A group passes if all its seeds pass.
+\end{thm}
+\begin{proof}
+Use U3639--U3640's full-cube summation algorithm on at most three factors with signed substitutions. Guess one address circuit, validate syntax and multiplicities and test Booleanity on all addresses by summing $h(h-1)$. Compute the expected number $D$ of failed clauses per seed by summing the products of the false-literal indicators. All addresses use the same circuit, so there is no agreement loss. Accept if $D<1/2$. This implies success greater than $1/2$, hence YES at large lengths. The time is $2^{(1-\delta)m}\poly(S+m)$ for fixed $\delta>0$. Choose $\gamma,\epsilon$ small so that the full time with polynomial overhead fits $2^{(1-\delta')v}$ for some $\delta'>0$ when $m\le(1+\epsilon)v$.
+
+From a layer start $v$ guess any such target in the block. A future-target hit persists to the next layer. A current-target hit implies the next layer is hit by the source rule, except at the last layer. The remainder of the argument follows on the next page.
+\renewcommand{\qedsymbol}{}\end{proof}
+\newpage
+\titleline{10b \quad Making a list without the clock premise}
+\begin{proof}[Completion of Theorem~\ref{restricted}]
+In U3613 \cite[Sections 13--14a]{source} the membership bit of a layer is the hit bit of the next one, with final membership the complement of the first hit bit. Thus the first layer cannot be hit. The final layer is YES. Its short perfect table is a sum of disjoint point indicators padded with one-valued leaves, with root multiplicity at most $r$ and description $2^{m^{o(1)}}$. A window reaching the last layer can therefore hit. At the layer immediately before the first hit all targeted lengths are YES and the window ends before the last layer, by the suffix argument of U3646. The target lengths include $[v,\lfloor(1+\epsilon)v\rfloor]$. Every proposed circuit there has $D\ge1/2$ or failed validation.
+
+There are at most $t$ nonempty clauses. A Boolean circuit in the class therefore fails on at least $1/(2t)$ of uniform seeds. Group $\lceil24t\log m\rceil$ independent seeds. Group success has probability at most $\exp(-12\log m)\le m^{-10}$. Use $l$ independent groups and the same union bound as in Section 5. This gives one list for the entire class at the given length.
+\end{proof}
+
+\topic{An ordinary decision question}
+In either list construction the sampled clauses have a common satisfying assignment. If a single answer bit must be the final decision, order the distinct queried addresses, fix a minimum-weight satisfying assignment with a unique minimum, and ask if a satisfying assignment at that threshold has a one at the queried address. For existence one may simply use distinct binary place weights. The query equals the selected bit on the sampled address set. Charge the full instance, the ordering and the weights, potentially quadratic in the number of distinct addresses for explicit binary place weights. This uses the decision idea of U3641 \cite[Theorem 8]{joint}. It gives no superpolynomial lower bound in the expanded physical input size.
+
+The grouped theorem is unconditional for the stated multiplicity class. The ungrouped clean theorem handles unrestricted multiplicity. The arguments do not identify their progressions. The grouped theorem also prohibits agreement just on one consistent literal selection covering a fifth of the groups.
+\newpage
+\titleline{11 \quad A sufficient condition at powers of two}
+Fix the scale
+\[
+ S_m=2^{\lfloor m/\lceil\log(m+2)\rceil\rfloor},
+ \qquad l_m=\lceil(S_m+5)/\log m\rceil.
+\]
+Here are three alternatives for an ordinary YES length $m$. All asymptotic bounds are uniform along the lengths on which they are used.
+
+\topic{I \quad Repair a sample}
+For every list of $l_m$ seeds, on at least half its positions there is a consistent selection of one true literal per clause, with requested bits $y$ on distinct selected addresses $X$ and an exceptional set $E\subseteq X$, satisfying
+\[
+           h_{X\setminus E}(y|_{X\setminus E})^2+
+                    |E|\log(t+2)=o(S_m).
+\]
+\topic{II \quad Force a sample by affine conditions}
+For every such list there is a Section 5 query DAG such that a consistent system of at most $\lfloor S_m/100\rfloor$ independent parity constraints on its shared table forces passage of at least $l_m/5$ positions. The positions may vary with the table.
+
+\topic{III \quad Index all cuts}
+For $\Phi_m$ there is an order and a single tagged description as in Theorem~\ref{block} with $w,b,L=2^{o(m)}$ as upper bounds. One may instead use the local hypothesis in Proposition~\ref{local} with $d=2^{o(m)}$ and order size $2^{o(m)}$.
+
+\begin{thm}\label{cond}
+If at every sufficiently large power-of-two YES length at least one of I, II or III holds, then $\PP\ne\NP$.
+\end{thm}
+\begin{proof}
+Under equality the clock stops at a fixed exponent. Every sufficiently late assigned block is clean. Its interval contains $m=2^{\lceil\log v\rceil}$ and $K_v\ge 2^{\lambda m}$ for a constant $\lambda>0$. Thus $S_m^{16}\le K_v$ eventually. The same list of Theorem~\ref{list} rules out I by (1) and II by Lemma~\ref{bias}. III gives a valid Mode E proposal of length $2^{o(m)}$, also impossible. In the local variant the bounded checks fit because $k$ is fixed.
+\end{proof}
+\newpage
+\titleline{11a \quad The minimum construction target}
+It is possible to replace the universal list quantifier in I and II by one particular family without knowing $v$. For each $m$ and positive integer $k$ construct the following explicit predicate using $S_m,l_m$ of Section 11. Existentially choose the seed list, universally quantify an encoding with one of the three family tags, and check the bound of Theorem~\ref{list} using the total expansions. The evaluator is deterministic and polynomial in $m+S_m$ after the two quantifiers. Declare invalid encodings to pose no test.
+
+Compile this predicate by the deterministic two-level rule of HC68 Lemma 5, using the bounded portfolio $W_k$ in fixed order and retaining its outer witness. Define $Q_{m,k}$ to be that decoded list if an outer witness of the correct syntax is returned, and the all-zero list otherwise. No knowledge of a clean interval enters this definition. The list can be wrong on other lengths.
+
+\begin{prop}\label{one}
+It suffices in Theorem~\ref{cond} that for every sufficiently large fixed $k$ and all sufficiently large power-of-two YES lengths, one of I or II holds just for $Q_{m,k}$, or III holds at that length. The threshold in $m$ may depend on $k$.
+\end{prop}
+\begin{proof}
+If the clock stops at $k_*$ then $W_{k_*}$ solves every explicit formula by the parent-child test and unbounded block lengths. The same holds for every fixed $k\ge k_*$ by monotonicity. Fix one such $k$ beyond the hypothesis threshold. Its two-level evaluation is exact. At each selected dyadic length the list exists by Theorem~\ref{list}. The returned list therefore meets the bound at that length irrespective of whether $k=k_*$. Apply the preceding proof.
+\end{proof}
+
+This does not assume a fast verifier for arbitrary truths about the source. It bounds the cost of generating a particular finite test. Under equality even solving its explicit sampled formula would cost at most $(m+S_m)^{O_k(1)}$. Neither such a time upper bound nor the short generator supplies the $o(\sqrt{S_m})$ nonlinear rank in I when $E$ is empty.
+\newpage
+\titleline{12 \quad One oracle for both access tests}
+The previous fixed-source test U3495 \cite[Proposition 6]{hc51} can be applied to Theorem~\ref{cond}. Keep the ordinary unary language, the projection verifier and its YES lengths fixed. Enlarge the answer circuits in I by charged oracle gates, counting one output column for each Boolean reply. This defines a particular lift of an auxiliary hypothesis. It does not rebuild the hierarchy with oracle machines.
+
+\begin{thm}\label{oracle}
+For this lift the conditional implication fails both with ordinary oracle access and in the mixed access direction $\NP^{\widetilde A}\not\subseteq\PP^A$ of Aaronson and Wigderson \cite[Definition 2.3]{aw}.
+\end{thm}
+\begin{proof}
+Use a tagged union $A$ of an $\expspace$-complete language and a service returning at $(1^m,x)$ the bit at address $x$ of the first perfect proof, or zero if none exists. The second tag is in exponential space by enumerating all tables in order and checking every seed. For each explicitly represented finite field take the multilinear extension
+\[
+ \widetilde A(z)=\sum_{x\in\bits^a} A(x)
+         \prod_{i:x_i=1}z_i\prod_{i:x_i=0}(1-z_i).
+\]
+Evaluate this by streaming over Boolean points in exponential space. A polynomial-time computation with either kind of query, including all nondeterministic branches, can be simulated in exponential space. Boolean points recover the complete tag, so
+\[
+      \PP^A=\NP^A=\PP^{\widetilde A}=\NP^{\widetilde A}=\expspace .
+\]
+On every YES length and every seed list the service gives the entire satisfying answer function with polynomial wiring, no exceptions and at most one extra independent column. Thus lifted I holds and both proposed separation conclusions fail. The oracle can also be used inside the selector of Section 2 by setting $B=x_1\oplus P(x)$, $A_{\rm port}=x_1$, $D=\neg x_1$ and $C=0$. Two address queries give any requested derivative.
+\end{proof}
+A response column of an arbitrary oracle does not have a two-input algebraic normal form in earlier wires. This is the precise point where Theorem~\ref{gate}'s ordinary synthesis argument loses its justification.
+\newpage
+\titleline{12a \quad A direct test of gate synthesis}
+The previous conditional implication fails in the specified lift even if there are only finitely many clean blocks in the ordinary construction. One can also test the gate inequality on a separate fixed family unconditionally.
+
+\begin{prop}\label{counter}
+There is a family $f_r$ of Boolean tables on $r$ inputs such that even after arbitrary deletion of at most a quarter of the cube, its ordinary minimum rank from Theorem~\ref{gate} is $\Omega(2^{r/2})$. One additional tag in the oracle of Theorem~\ref{oracle} supplies the same family with rank at most one. The four class equalities persist.
+\end{prop}
+\begin{proof}
+Write $N=2^r$. Circuits with at most $h$ ANDs have an affine normalization with at most $(2h+1)(r+h+1)$ coefficient bits, padding unused gates. The two operands of each ordered AND and the final answer are affine forms of inputs and earlier outputs. A radius-$N/4$ Hamming ball contains at most $2^{N H_2(1/4)}$ vectors by the binomial bound, where $H_2(p)=-p\log p-(1-p)\log(1-p)$. Since $H_2(1/4)<1$, for $h=\lfloor c\sqrt N\rfloor$ with small constant $c$ these balls do not cover the cube.
+
+Take the first table outside their union. Agreement after any allowed deletion with rank at most $h$ would synthesize a circuit with at most $h$ ANDs agreeing on at least $3N/4$ locations. This contradicts the choice of the table. Exhaustive enumeration of tables and coefficient strings uses exponential space in $r$. The same tagged construction and extension therefore apply.
+\end{proof}
+
+This example isolates a genuine failure of transferring ordinary gate cost to oracle gates. The constructed truth tables are separate from $\Phi_m$. There is no assertion that an explicit NP language realizes these hard tables. The restricted integer counting theorem also cannot be applied to arbitrary oracle outputs. The earlier growing-clock counterexample U3632 \cite{hc67} addresses a different converse about a search with a growing exponent.
+\newpage
+\titleline{13 \quad Can division by zero force an error?}
+The search in HC68 advances only on a verified parent-child defect. For a formula $H$ with children $H_0,H_1$, its error bit is
+\[
+      \neg w_k(H)\land(w_k(H_0)\lor w_k(H_1)),
+\]
+where $w_k$ reports a checked SAT witness. Along a satisfying path from a missed formula to a true leaf some edge has exactly this property. This logical equivalence is independent of an arithmetic representation of the search.
+
+\topic{Local trap}
+For a total Boolean simulation, division by a word $d$ first produces a flag $[d=0]$. The quotient on the zero branch may be a default word. A forced incorrect output on every trap would rule out only that implementation. A different solver can branch on the same flag, simplify the formula or avoid division. A trap need not certify even the satisfiability of its input.
+
+\topic{Global zero test}
+A stronger proposal is to define $d$ to be the number of satisfying assignments of $H$. Then a zero flag decides UNSAT. Computing that flag already performs the relevant decision. Similarly, let $d$ count verified parent defects up to a bound. Division by $d$ has a zero denominator precisely on a clean range. Its existence then gives no positive defect. Computing the denominator or its zero bit carries the search cost.
+
+\topic{The two progress measures}
+Theorem~\ref{progress} increases a rank on a finite list. It can stop with many confirmed repairs, while $W_k$ remains correct. The HC68 clock increases its exponent only on evidence of an actual SAT error. A proof converting a long rank history to a failed computation of the portfolio must use more than the existence of the history. Even an efficient solver of the explicit list is allowed to perform all these repairs.
+
+The local parent-child equivalence also applies to explicitly wired oracle circuits by pinning inputs. For the oracle in Section 12 a fixed polynomial witness finder exists by prefix search. Thus a mechanism based solely on this local equivalence cannot guarantee unbounded progress in both access models.
+\newpage
+\titleline{14 \quad Reproduction and limitations}
+\topic{Finite checks}
+Run \texttt{python3 check.py} from the paper directory with Python 3.10 or later and assertions enabled. The selector tests exhaust all four-port truth rows and signed three-literal examples including repeated keys. The quota and forest programs exercise changing trial tables. The gate tests compare partial-function minima under gate generation and independent-column generation. The small-bias tests enumerate a tiny family and check affine coverage. The projection checks compare completed clauses and suffix blockers on satisfiable instances, test the equality chain, and verify an interpolation identity on small two-tag examples.
+
+The files \texttt{results.txt}, \texttt{ledger.csv} and \texttt{manifest.json} separate outputs, resource hypotheses and copy checks. None of the tests simulates the asymptotic hierarchy schedule. No claim of formal verification or of priority is made.
+
+\topic{Source and model discipline}
+The exact MUX handling in Berkeley ABC and bounded elimination in CaDiCaL \cite{abc69,cad69} are implementation comparisons. The earlier project analysis of multilinear extension access \cite{mer} motivates specifying exactly which objects depend on an oracle. No implementation or simulation result is used as an asymptotic premise.
+
+\boxtext{\textbf{Remaining step.} For the particular lists of Proposition~\ref{one}, force an inexpensive satisfying partial function after omissions, or a low-rank affine region of successful repairs, or a compact family of sound suffix blockers. The first two statements must concern acceptance on the sampled clauses, with the indicated physical circuit budgets. The third must hold at every cut of a single order. None has been proved for this source.}
+\newpage
+\titleline{References}
+\begingroup\fontsize{9.5}{11}\selectfont\setlength{\parskip}{0pt}
+\let\oldbib\thebibliography\renewcommand{\thebibliography}[1]{\oldbib{#1}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}
+\renewcommand{\refname}{}
+\makeatletter\renewcommand{\section}{\@ifstar{\@gobble}{\@gobble}}\makeatother
+\bibliographystyle{unsrt}
+\bibliography{HC69}
+\endgroup
+\end{document}

@@ -1,0 +1,15 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "HC69.bib": "8f57342839bd1d7381043c9f3955d50df7356883e5929f346df3e8c39dfc291d",
+    "HC69.pdf": "d5432d9f9bb663199a2bbd2b89fa0b8571c8eec8d9bbdd0211055f3a265e12de",
+    "HC69.tex": "12abcc25b3d68a3f5fb7b7c58f5165caeea5218a9a9c489860f206160a0cafcf",
+    "check.py": "2c1e64d22da55eb6cda964002af0895e19c3777ec0079fffea4afd7a7c8fd249",
+    "forest69.py": "32b2488f3e23d962341a365bcbedf7c276276026af38384934a4a61b5bc25e1e",
+    "gates69.py": "b729229008063c3cbb15d62cc78da2ddc79ee57e2df6261432b92bd3cebda239",
+    "ledger.csv": "fe3457973275cc46050f3cb1ff50f267ddc61ce83108728d95605ba0ce271543",
+    "project69.py": "4f92a8cb739001d63bd7b34ac3f6785fc958cf476f9870773010e0a329444237",
+    "results.txt": "5763a9be4e83e2287d9991a652b32adbc09c6bb2a6a8bb501adc078dbc89e60e",
+    "select69.py": "c9cc91f97cae5e50cca56fc5a4c9d55f0ed938114901fef5d78a6fd0561caa4b"
+  }
+}

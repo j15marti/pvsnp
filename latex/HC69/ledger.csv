@@ -1,0 +1,21 @@
+id,operation,status,charge,scope_or_remaining_question,reference
+01,Choose one true literal,Unconditional equivalence,Requests identified at exact addresses,Only addresses used in the selection count,U3650
+02,Port intervention,Unconditional identity,All surrounding circuitry and every changed fanout,Port derivative holds when other ports are fixed,Section 2
+03,Eliminate dependent gate values,Unconditional equality,Rank modulo inputs on the retained domain,Minimize over ordinary binary DAGs only,Theorem 1 and U2810
+04,Compile affine gate operands,Unconditional synthesis,All grouped sums and acyclic wiring,No mask for the retained domain is provided,Theorem 1
+05,Repair residual exceptions,Implication of a common challenge,Fingerprints and marked arrays and all lookup ports,Requires consistent selected requests on half the list,Theorem 2 and U3647
+06,Upper control by retrieval,Unconditional in model,All ANDs in the indicators and outputs and selectors,XOR free only in this gate metric,Proposition 3
+07,Encode linear constraints,Unconditional existence,Field description and both elements and all reads,Generator selection may need search,Lemma 4 and U3373
+08,Find common list,Existence on HC68 clean interval,Three encoding families and masks and expansion and all SAT levels,Deterministic generation additionally requires bounded exact calls,Theorem 5
+09,Adaptive repair,Implication of list property,All query addresses and all replies and records,Monotone rank can coexist with exact SAT search,Theorem 6
+10,Static selector and XOR,Implication of list property,Every fixed parity row and all input keys,Holding one equation permanently repairs its literal only for fixed queries,Proposition 7
+11,Spectral support,Implication of list property,Entire Walsh norm and mean,Independent edge replies need not give derivative coverage,Proposition 8
+12,Index every stage,Unconditional compiler,Order and inverse and all pins tags and shared recognition circuit,Width and sound tag cost for actual source unknown,Theorem 9
+13,Local contradiction tags,Conditional exact compilation,All referenced clauses and residual unpinned variables and SAT evaluation,Requires small contradictions and clean bound,Proposition 10 and U3645
+14,Finite integer outputs,On the enlarged common list,All constants and output labels and modular arithmetic,No multiplicity cap but agreement required on selected addresses,Proposition 11
+15,Grouped interval,Unconditional restricted,Multiplicity and summation cost and all seeds in each group,Different scheduled progression and fixed multiplicity limit,Theorem 12 and U3639 U3640
+16,Single dyadic list,Conditional separation,Full list generation at fixed search exponent,Any one alternative on all required lengths suffices,Theorem 13 and Proposition 14
+17,Oracle and extension access,Unconditional test of one lift,Charged query wires and extension evaluated in exponential space,Fixed ordinary source only,Theorem 15 and U3495
+18,Separate rank countercontrol,Unconditional counting family,All normalized coefficient bits and complete table enumeration,No NP realization proved,Proposition 16
+19,Division by zero,Diagnostic,Charge denominator and trap handling,No verified SAT error follows from trap,Section 13
+20,Reproducibility,Finite only,Four executable modules and captured output,No asymptotic claim from trials,Section 14

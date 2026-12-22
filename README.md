@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC69 · Repair rank in shared Boolean circuits · December 22, 2026
+
+[Manuscript PDF](latex/HC69/HC69.pdf) · [LaTeX](latex/HC69/HC69.tex) · [Bibliography](latex/HC69/HC69.bib) · [Finite checks](latex/HC69/check.py) · [Results](latex/HC69/results.txt) · [Resource ledger](latex/HC69/ledger.csv) · [Checksums](latex/HC69/manifest.json) · [HC68](latex/HC68/HC68.tex) · [Shared selectors](latex/shared_selectors_2026-12-22/Selectors.tex)
+
+**P versus NP remains open.** Theorem 13 and Proposition 14 reduce this route to one designated list per power-of-two length and fixed exponent. It would suffice to produce a cheap consistent selection with few exceptions, a low-rank affine region of successful repairs, or a compact certificate system for the unfinished clauses at every cut. Those constructions remain open for the actual verifier.
+
+**What changes from HC68.** After selecting only one true literal per sampled clause, minimize the rank of the internal gate values over all equivalent binary circuits on the retained addresses. Theorems 1 and 2 give an exact multiplicative-complexity interpretation and a tradeoff with arbitrary omissions. On the enlarged clean-block challenge, each failed trial in Theorem 6 forces a new independent parity equation. With two-address XOR selectors the recorded comparisons form a forest. A trial failure need not be a missed satisfiable instance of the SAT search.
+
+**Projection and scope.** Theorem 9 indexes all stages without recursively multiplying predecessor indices, provided minimal nonextendible patterns have small width and sound shared tags. Theorem 12 proves a separate unconditional interval bound for bounded formal multiplicity. Theorem 15 refutes both oracle lifts of the stated fixed-source conditional implication. It does not prove the ordinary premise.
+
 ## What a shared selector must certify · December 22, 2026
 
 [Manuscript PDF](latex/shared_selectors_2026-12-22/Selectors.pdf) · [LaTeX](latex/shared_selectors_2026-12-22/Selectors.tex) · [Finite checks](latex/shared_selectors_2026-12-22/check.py) · [Results](latex/shared_selectors_2026-12-22/results.txt) · [Ledger](latex/shared_selectors_2026-12-22/ledger.csv) · [Prior work on overlapping verifiers](latex/joint_acceptance_2026-12-22/Joint.tex)

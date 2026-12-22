@@ -1,0 +1,18 @@
+select69.py
+Selector truth rows: 16. Signed triple and witness cases: 131072
+Quota checks: 24 runs, 11 positions, 10 saturated per run, 480 verified failed clauses. Finite controls only.
+forest69.py
+XOR controls: 16 runs, 240 independent forest edges. Finite only.
+gates69.py
+Partial tables on three inputs: 6561 by minimum rank {0: 3073, 1: 3360, 2: 128}
+Small-bias check: 16384 seeds, 254 outputs, worst absolute bias 896/16384. Affine two-equation systems: 129540 minimum seed count: 3712
+Repeated multiplication, signed list decoding: 462 cases.
+PASS. Finite controls only.
+project69.py
+Projected blockers: {'formulas': 2853, 'steps': 8559, 'tuples': 21296, 'incompatible': 7064, 'projected': 1384}
+Equality chain: 9 variables, 8 proper nonempty cuts, one singleton blocker per cut, at least 9 clauses in a local contradiction at cut 1.
+PASS. Finite checks only.
+Selector rows, exact extension split and IP, columns 2 matrix pairs 16
+Selector rows, exact extension split and IP, columns 3 matrix pairs 64
+Selector rows, exact extension split and IP, columns 4 matrix pairs 256
+Selector rows, exact extension split and IP, columns 5 matrix pairs 1024
