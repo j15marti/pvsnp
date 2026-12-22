@@ -1,0 +1,16 @@
+ID,Operation,Status,Resource or scope,Source
+01,Projection verifier,Reused,Fixed unary source and signed projection queries,U3495 and Chen Lemmas 5.1 and 5.2
+02,Gate claims,Unconditional,Four local clauses per gate and slot with shared ports,Lemma 1 and LSPV-3/441
+03,Failure estimate,Unconditional,Failure-restricted Cauchy inequality,Lemma 2
+04,Prior transfer,Proved implication,One address leaf and no internal gates,HC60 Theorem 3 and HC61 Theorem 3
+05,Elimination,Unconditional within budgets,Rational solve and up to 24 primitive factors,U3535 and HC61 Theorem 4
+06,Hard lengths,Unconditional within budgets,Counting per fixed search index,U3536 and HC61 Theorem 4
+07,Record printer,Assumes P=NP,Padded tests with description cap,Theorem 4
+08,Backward trace compilation,Structural,Fixed regions with charged frontiers and branching bits,Page 5
+09,Joint completion,Unconditional,Independent low-degree polynomial per distinct cut signal,Lemma 5
+10,Original HC60 projection,Structural,Zero residual when theta beats soundness,Theorem 6
+11,Reverse bound,Unconditional within budgets,Simultaneous over all eligible cuts of all perfect DAGs,Theorem 6
+12,Arbitrary depth variant,Structural,Fixed-depth seed claim circuits and all copies charged,Proposition 7
+13,Uniform printer to usable gate claims,Open,No general extraction theorem,Hypothesis G
+14,Oracle audit,Scoped,Fixed verifier with wired oracle gates,U3493 U3495 U3540 and page 9
+15,Exact finite checks,Passed,1024 gate cases and 65808 ranks and 8192 reconvergent cases and 800 scalar checks,check.py

@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC61 · Shared gates and partial proof traces · December 22, 2026
+
+[Ten-page paper](latex/HC61/HC61.pdf) · [LaTeX](latex/HC61/HC61.tex) · [Checks and ledger](latex/HC61/) · [Previous HC60](latex/HC60/HC60.pdf)
+
+**Conditional only. P versus NP remains open.** HC60 used one linear sign and a fixed fractional improvement. HC61 allows an arbitrary-depth Boolean DAG within the description cap. Each slot can leave unused gates silent. Four local clauses per gate and slot check every assertion. The sharper test requires no fixed fractional margin. J implies G, and G implies P ≠ NP. Strict separation of the hypotheses is unknown.
+
+**Gate structure.** Theorem 6 forces exact HC60 projection when bounded branching traces across a fixed number of regions have enough joint completion probability. Repeated demands for the same cut signal at the same address are paid once. On infinitely many hard YES lengths, every eligible decomposition of every perfect proof circuit obeys the reverse bound. Proposition 7 drops the region limit with short supplied claims. Extracting such data from arbitrary uniform printers remains open.
+
 ## Gate splits in ranked resolution · December 22, 2026
 
 [12-page paper](latex/gate_splits_2026-12-22/Splits.pdf) · [LaTeX](latex/gate_splits_2026-12-22/Splits.tex) · [Checks and provenance](latex/gate_splits_2026-12-22/) · [Earlier ranked version](latex/ranked_clauses_2026-12-22/Ranked.pdf)

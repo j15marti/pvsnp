@@ -1,0 +1,207 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Shared gates and partial proof traces}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC61 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Conditional theorem \quad / \quad Hypothesis G is open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\raggedbottom
+\begin{document}
+\titleline{Shared gates and partial proof traces}
+\boxtext{\textbf{Conditional result.} HC60's J implies G, and G implies $\PP\ne\NP$. G is open. A candidate may use a Boolean circuit of arbitrary depth and fan-out within its description budget. Only asserted gate values require local justification. Separately, Theorem 6 gives a sufficient internal gate condition for HC60 itself, and a quantitative reverse bound on every cut in its scope.}
+
+\topic{Source}
+Use U3495's unary machine \cite{hc,chen,zak} for $L\in\mathsf{NTIME}(2^n)$ outside $\mathsf{NTIME}(2^n/n)$. On $1^n$ its polynomial-time generated projection verifier \cite{bsv,chen} uses a uniform seed $z$ of $r=n+O(\log n)$ bits. Each bit of an $r$-bit query $q_i(z)$ is a constant or a signed seed bit. A polynomial-size 3-CNF on the answers has perfect completeness on YES lengths and soundness $s=n^{-10}$ on NO lengths. A canonical printer runs on $1^n$ in deterministic time $2^{O(n)}$, prints the lexicographically first perfect table or skips, skips NO lengths and prints infinitely often.
+
+
+\topic{The target in HC60}
+For each query use the same real function $h$ of an address. It is a linear combination of charged Boolean features. Write $\sigma_{Ci}$ for the sign of a literal at occurrence $i$ in clause $C$. With charged nonnegative seed functions $B,U_C,W_{Ci}$ define
+\[
+ b_C=1-B+U_C,\quad \delta=1-\E B-s,\qquad
+ Q=\E_z\sum_C\left(b_C-\sum_{i\in C}W_{Ci}\sigma_{Ci}h(q_i(z))\right)^2.
+\]
+Here and below expectations are uniform in $z$ and $N=2^r$. With $R$ the matrix of weighted features and $b$ the stacked target, $N\min Q=\|b\|^2-\|P_R b\|^2$, where $P_R$ is orthogonal projection onto the column space. U3538's manuscript \cite[Theorem 3]{signed} characterizes J by $\delta>0$ and $\min Q\le(1-\eta)\delta^2$ for some fixed $\eta>0$ and budget on infinitely many printing lengths per printer.
+
+\topic{Two directions}
+Pages 2--4 allow additional gate claims and replace the constant relative margin by an exact rational test. Pages 5--7 work inside an arbitrary circuit for a perfect proof. They compile short branching traces to $\min Q=0$ in the original model even with opaque cut wires, provided the joint completion probability beats soundness. Page 8 removes the region limit with supplied local claims. No theorem here forces such traces for every printer.
+\newpage
+\titleline{1 \quad Partial claims at shared gates}
+A candidate proof is an acyclic fan-in-two circuit $C_*$ with unrestricted fan-out and an arbitrary truth table per gate. Its leaves are Boolean tests $\mathbf1[h_j(a)\ge0]$ of the common address $a$, with independent or tied real coefficients. Gates and leaves are fixed before the verifier seed. At slot $i$ the actual evaluation uses $a=q_i(z)$.
+
+For each slot and internal gate $g$, introduce two seed-local claim bits $P_{ig0},P_{ig1}$. Each is the sign test $\mathbf1[y(z)\ge0]$ of a charged linear combination of Boolean seed features. Both may be off. For a leaf, the two claims are the actual test and its complement, with the test representing value one. A complement is a negated Boolean literal, including at a tie.
+
+\topic{Local clauses}
+In the verifier replace a literal by the output claim for its requested value. For each gate $g=f(u,v)$, each $i$ and each pair $(a,b)\in\{0,1\}^2$, put $d=1-f(a,b)$ and add
+\[
+             \neg P_{igd}\ \vee\ P_{iu,1-a}\ \vee\ P_{iv,1-b}. \tag{1}
+\]
+Repeated input ports are allowed. This adds four clauses per gate and slot. A gate reused along many paths needs one pair of claims per slot. The construction uses the gate-local truth-table method \cite{lspv} and the idea of local certification \cite{flow}. No flow theorem is assumed.
+
+\begin{lem}
+On any seed satisfying (1), each asserted claim is true of the actual circuit. Passing all augmented clauses implies that the ordinary proof computed by $C_*$ passes that seed.
+\end{lem}
+\begin{proof}
+Induct in topological order. For actual children $(a,b)$ both alternative claims in their row are false by induction, so the wrong claim at $g$ is forbidden. No correct claim has to be asserted unless required elsewhere. A satisfied original clause has a true asserted literal.
+\end{proof}
+
+For example an AND gate can certify zero with only one zero child asserted. Certifying one needs both one children. A branch outside all required justifications can stay silent. Seed-dependent claims need not agree on what to disclose at the same address, but they cannot certify opposite values on two fully valid seeds.
+\newpage
+\titleline{2 \quad The new criterion}
+Use every augmented clause as a row in the expression on page 1. Replace each signed $h$ by the underlying signed real expression of its literal, using $-h$ for negation, and give each row its own $U,W$. Use a single $B$ on all rows. Call the mean sum of squared residuals $Q_G$. All real coefficients remain linear unknowns. Let $p$ be acceptance of the ordinary circuit proof for these coefficients.
+
+\begin{lem}
+If $p\le s$ and $\delta>0$, then $(1-s)Q_G\ge\delta^2$.
+\end{lem}
+\begin{proof}
+On an ordinary failure some augmented clause fails by Lemma 1. Every signed score there is nonpositive, including ties. Its residual is at least $1-B$. Write $F$ for ordinary failure, $f=\Pr(F)$ and $Y$ for the sum of squared residuals on a seed. Then
+\[
+ f-\E B\le \E[\mathbf1_F(1-B)]\le\E[\mathbf1_F\sqrt{Y}]\le\sqrt{fQ_G}.
+\]
+For $f\ge1-s>\E B$ the function $(f-\E B)^2/f$ is increasing. This gives the claim.
+\end{proof}
+\boxtext{\textbf{Hypothesis G.} For every canonical printer, some fixed budget on page 4 admits candidate data on infinitely many printing lengths with
+\[
+             \delta>0,\qquad (1-s)\min Q_G<\delta^2.
+\]
+There is no fixed fractional saving requirement. As with J, G may be vacuous if no printer exists.}
+
+\begin{thm}
+J implies G.
+\end{thm}
+\begin{proof}
+Use one leaf and no internal gates. Then $Q_G=Q$ and the description fits after increasing the fixed encoding exponent if needed. Apply HC60's population characterization.
+\end{proof}
+The new threshold even accepts $\min Q_G=\delta^2$ when $\delta>0$. The factor $1-s$ is sharp for the scalar failure estimate: take $B=0$ and $Y=\mathbf1_F$ at $p=s$. This observation concerns the inequality alone.
+\newpage
+\titleline{3 \quad Hard lengths and separation}
+As in HC58, fix depth $d\ge1$, modulus $m\ge2$, and an integer $A>4$ with $4/A$ below a Williams counting exponent at depth $d+20$ and modulus $m$. Put $b=\lceil\sqrt{\lceil\log_2(n+2)\rceil}\rceil$. Use either row
+\[
+\begin{array}{c|c|c|c}
+ &K&\text{address depth}&\text{seed depth}\\ \hline
+ \mathrm I &2^{2\cdot 2^{4b}}&d_0&d_0+1\\
+ \mathrm {II}&2^{2\lceil n^{3/A}\rceil}&d+18&d+19 .
+\end{array}
+\]
+In I fix $d_0$ and a modulus per printer. In II use $m$. Each primitive feature is a Boolean $\ACC$ circuit of the chosen modulus and size at most $K^2$ counting gates, ports and wires. Include constants. Each nonnegative function is a sum of $\lambda(\sum_j u_j f_j)^2$ with rational $u_j$ and rational $\lambda\ge0$. Each $f_j$ is a product of at most four primitive seed features. Charge the grouping AND separately and merge it into the final counting AND.
+
+Charge the circuit, port indices, all feature lists, coefficient identifications, generated rows and all rational weights to $(nK)^e$ bits for fixed integer $e\ge1$ with explicit binary encodings as in U3535 \cite{shared}. The seed scores use linear combinations of the same grouped features. Omit only the real unknowns, one per listed independent coefficient.
+
+\begin{thm}
+For each fixed $j\ge2$, infinitely many YES lengths admit no winning G data with $e\le j$ and $d_0$ and modulus in I bounded by $j$. Moreover G implies $\PP\ne\NP$.
+\end{thm}
+\begin{proof}
+Guess the finite data. Stack the residuals as $b-Rx$. Compute $R^TR,R^Tb,b^Tb$ and $\E B$ by product counting \cite{sum}. Each term of a row uses at most twelve primitive factors (two groups in $W$ and one in a score). At most 24 occur after squaring. Flatten all grouping ANDs into the counting AND. In II projection adds at most one layer and the final depth is at most $d+20$. Each count uses size $O(K^2\mathrm{poly}(n))$. As in U3535, solve $R^TRx=R^Tb$ exactly, valid even for singular systems. Clearing constant powers of the input denominators and $N$ and bounding minors gives polynomial bit lengths in $n,K$ for fixed $j$.
+
+Williams's Theorem 1.2 \cite{count} gives $2^{r-r^\alpha}$ time up to size $2^{r^\alpha}$ for each fixed class. In I, $\log K=n^{o(1)}$. In II $\alpha>4/A$. As in U3536 \cite{tape,acc}, all multiplicative overheads have log cost $o(r^\alpha)$. Lemma 2 excludes NO lengths. Finitely many hard YES exceptions would give a $2^n/n$ nondeterministic decider.
+
+If $\PP=\NP$, use $2^n$ padding. For $2\le j\le n$ with $(nK)^j\le2^n$ for both budgets, existence of winning data is in padded NP by seed enumeration and exact linear algebra. So is perfect table extension. Compute the largest qualifying hard index on YES lengths or zero if none or NO. Recompute earlier indices and print the first perfect proof by prefix search at positive strict records only. This costs $2^{O(n)}$ in total. Every fixed index eventually qualifies, so records are unbounded. G contradicts their hardness.
+\end{proof}
+\newpage
+\titleline{4 \quad Compiling the internal gate structure}
+Here we return to HC60 itself. Fix \emph{any} finite fan-in-two DAG computing a perfect proof on a YES length. Its size and fan-out are unrestricted. Cut some wires and identify repeated uses of the same cut signal. Regard the $u$ resulting distinct signals as opaque Boolean functions of the address. The upper circuit must compute the original proof when these functions are restored.
+
+\topic{Shared frontiers}
+Arrange the upper circuit into $L$ successive regions, each with at most $m_*$ output wires. Each region reads the preceding frontier, address bits, constants and cut signals. Carrying a wire across a region counts it on the next frontier. The last output is the proof bit. A region can have arbitrary internal depth and sharing. Write $w=r+u+m_*+2$.
+
+For a requested output value in a region, traverse backwards in fixed order, processing each demanded gate once. At a binary gate of desired value $d$, one can demand both inputs of a pair giving $d$, or a smaller partial assignment forcing $d$. Use only inclusion-minimal forcing assignments. If none exist the trace fails. If there is one, no choice bit is needed. Otherwise use a fixed binary index of length $\lceil\log_2 k\rceil$ for $k$ alternatives. Reject invalid indices and conflicts. Stop at region inputs. This is the local justification principle used in circuit reasoning \cite{abc}. Our measure counts branching decisions rather than all nonzero gates \cite{energy}.
+
+\topic{Two output indicators per frontier wire}
+Retain all successful traces costing at most $b_*$ bits per requested output value. Their bit strings are prefix-free by deterministic traversal, so there are at most $2^{b_*}$. Each leaves a conjunction of at most $w$ signed input demands. A desired value is certified by the OR of these conjunctions, using earlier indicators for frontier demands. Evaluate both polarities independently. No earlier indicator is copied per path. For any fixed replacements of the cut signals, induction shows that an asserted value equals the true upper-circuit value. Both indicators can be off.
+
+The number of gates, ports and wires for this construction, outside cut replacements, is $O(Lm_*2^{b_*}(w+1))$. Depth adds two per region plus input negations. Compiling the original DAG could take time proportional to its size times the trace enumeration. We use only existence of the compressed conjunction lists. Neither that compilation time nor the original topology is available for free to a uniform algorithm.
+\newpage
+\titleline{5 \quad Paying for hidden values}
+A seed $z$ admits a justification if for each verifier clause we can choose a true literal and recursively retained traces certifying its required proof bit at its queried address. Use the actual hidden functions for this definition. All terminal address demands must hold. Let $m_z$ be the minimum number of distinct pairs
+\[
+                       (\text{cut signal},\text{address})
+\]
+demanded by such a collection over the entire seed. Use $m_z=\infty$ when none exists. Repeated requests for a pair pay once. Different addresses of the same signal can require different values.
+
+\topic{A common random completion}
+Choose an integer $H\ge1$ and $d_*=\lfloor\log_2 H\rfloor$. For each cut signal independently, choose a uniform multilinear polynomial over $\mathbb F_2$ on the $r$ address bits of degree at most $d_*$. It uses
+\[
+                            P=\sum_{j=0}^{\min(r,d_*)}\binom rj
+\]
+independent bits. Evaluate all monomials by AND and their sum by parity. Including ports and both polarities, $O(uP(r+1))$ size suffices. The draw is made once across all seeds. We will fix it by averaging. The next standard independence property \cite{indep} is proved here.
+
+\begin{lem}
+At any $m\le H$ distinct addresses for one signal the values are independent fair bits.
+\end{lem}
+\begin{proof}
+In any nonempty set of at most $H$ points, choose a coordinate separating the set and retain the smaller nonempty side. Repeat until a singleton remains. At most $\lfloor\log_2 H\rfloor$ choices suffice. Their signed coordinate product over $\mathbb F_2$ isolates that point within the set. Remove the point and repeat on the remaining set. These evaluation vectors form a triangular matrix with unit diagonal in removal order. The full evaluation map is onto.
+\end{proof}
+For $m_z\le H$, fix one minimizing collection before drawing. Its terminal demands agree with probability $2^{-m_z}$. On that event each selected literal is certified. Return one exactly when the final one-indicator fires, defaulting to zero. A certified zero excludes a simultaneous one, so negative literals are safe too. No independence between seeds or verifier clauses is used.
+\newpage
+\titleline{6 \quad Forcing the shared projection}
+Use budget I with modulus two. Fix $L$ and suppose
+\[
+             Lm_*2^{b_*}(w+1)+uP(r+1)\le K .
+\]
+The unused factor between $K$ and $K^2$ pays constant factors and polynomial wiring for the verifier at sufficiently large lengths. Define
+\[
+              \theta=\E_z[\mathbf1[m_z\le H]\,2^{-m_z}],
+              \qquad 2^{-\infty}=0.
+\]
+\begin{thm}
+For sufficiently large lengths, if $\theta>s$ then the original HC60 data can be chosen with $\delta>0$ and $P_Rb=b$. Conversely, for every fixed $L$ there are infinitely many YES lengths on which every perfect proof DAG and every such decomposition satisfy
+\[
+     \theta\le s,\qquad \Pr[m_z\le h]\le 2^h n^{-10}\quad(0\le h\le H).
+\]
+\end{thm}
+\begin{proof}
+By Lemma 5 and averaging, some fixed completion gives a Boolean answer circuit $F$ passing a fraction $p\ge\theta$. Its depth is constant in $L$. Set $h(a)=2F(a)-1$. Let $A(z)$ be the test acceptance bit and take $B=(1-A)^2$, $U_C=0$. Let $W_{Ci}$ be the square of the indicator that $A=1$ and this is the first true literal of $C$. Each is a permitted seed feature after choosing a sufficiently large fixed depth in I. Copies of $F$ cost polynomially many wires times $O(K)$, hence meet the cap eventually. These data give $b=Rx$ on every row, including rejected seeds where both sides vanish. Thus $\delta=p-s$ and the claimed projection is exact.
+
+Take Theorem 4's hard lengths for an index large enough to include the construction, which uses no internal claim gates in G. It excludes $\theta>s$ for all such choices simultaneously. On $m_z\le h$, each contribution is at least $2^{-h}$.
+\end{proof}
+
+In particular, take $H=\lceil10\log_2 n\rceil$. Then $P=n^{O(\log\log n)}=K^{o(1)}$. At most a fraction $1/n$ of seeds can have $m_z\le\lfloor9\log_2 n\rfloor$ under the size condition. The bound also permits $b_*$ growing with $n$ when the displayed cost fits. This is a statement about decompositions, not a lower bound on the number of gates of an unrestricted SAT solver.
+\newpage
+\titleline{7 \quad Arbitrary depth with local disclosures}
+There is a second use of the completion argument. It drops the region and branching limits, at the cost of supplying seed-local claim bits. This version forces G directly.
+
+\begin{prop}
+In I fix modulus two and a constant depth bound on the claim circuits. Allow an upper DAG of size at most $K$, including ports, on ordinary address bits, constants and $u$ cut signals, with $uP(r+1)\le K$. For every internal gate and slot supply the two claims as Boolean seed circuits of size at most $\sqrt K$ each. Draw the same random completions as on page 6. Let $\tau$ be the joint probability over seed and completion that all augmented clauses pass. For sufficiently large lengths, if $\tau>s$ then there are winning G data with $Q_G=0$. On infinitely many YES lengths every such choice has $\tau\le s$.
+\end{prop}
+\begin{proof}
+Fix a completion with success probability at least $\tau$. Give each Boolean input and claim $f$ the score $2f-1$. Compute the augmented acceptance bit by a single CNF on the claims and input tests. No evaluation of successive internal gates is required. The clause count is $O((1+K)\mathrm{poly}(n))$. Build each supplied claim once and use its output on all incident ports.
+
+Total size of the claim circuits in one acceptance feature is $O(K^{3/2}\mathrm{poly}(n))$. Compute the bank of cut replacements once per slot and share its outputs, adding $O(K\mathrm{poly}(n))$. Both fit $K^2$ together eventually. As on page 7, take $B$ to mark rejection and use the first true literal on accepted seeds for each augmented row. Each resulting seed feature fits the same bound with constant extra depth. Charge all copies across rows to the fixed description exponent. Theorem 4 gives the converse.
+\end{proof}
+
+\topic{A sufficient condition from the demanded leaves}
+For a fixed seed, suppose fixing $m\le H$ distinct cut-address values forces all augmented rows true under every completion of the remaining pairs. Take the least such $m$ or infinity. Lemma 5 implies $\tau\ge\E[\mathbf1[m\le H]2^{-m}]$. Such values can be supplied by requiring every asserted gate to have a forcing subset of child claims, continuing until fixed inputs or demanded cut values are reached, with all verifier clauses supported. This condition pays for unused claims too if they are asserted. Neither a short description of all internal values nor uniqueness of a justification is required.
+
+\newpage
+\titleline{8 \quad Controls and the open step}
+\topic{Separation on a fixed dictionary}
+Take four constant addresses $00,01,10,11$ with unit clauses demanding XOR on every seed. Restrict the address dictionary to $1,a_1,a_2$. A single linear sign cannot realize these answers since $h(00)+h(11)=h(01)+h(10)$, and a zero answer needs strict negativity. Thus the original positive-gap condition fails by Lemma 2. With one XOR gate on the input bits, constant local claims suffice. Give the bit tests and claims scores $\pm1$, take $B=U=0$ and select the first true literal of each augmented row. Then $Q_G=0$. Admitting XOR as an extra feature removes this separation. Strict logical weakness of G relative to J is unknown.
+
+\topic{Why the converse stops}
+An AND of $H$ distinct opaque constant-one signals can require $H$ terminals even on a single address. Sharing one signal at all ports reduces that count to one. Both circuits compute the same constant. Thus a bound for a poorly chosen cut cannot rule out a much better representation. Similarly, hardwiring all $2^r$ proof bits gives an unrestricted circuit on every hard length. Theorem 6 rules out a universal derivation from existence of that circuit alone.
+
+For a canonical printer one might obtain useful cuts by exploiting uniform generation. The missing theorem would supply either the compact partial claims of G or a decomposition with $\theta>s$ on infinitely many printing lengths per printer. We could not derive either condition from the uniform printer running in $2^{O(n)}$ time. No unrestricted separation is claimed.
+
+\topic{Oracle scope}
+Use U3495's fixed verifier lift and the scope distinction of U3493 and U3540 \cite{hc,lift,splits,aw}. Tag an EXPSPACE-complete Boolean oracle $O$ with indexed first perfect proof bits, zero on NO lengths. Table enumeration uses exponential space. With wired oracle gates, the single-leaf construction of Theorem 6 uses the oracle proof and has zero residual on YES lengths. Lifted G holds. Yet $\PP^O=\NP^O=\NP^{\widetilde O}=\mathsf{EXPSPACE}$ because the multilinear extension can be computed by cube summation in exponential space. Both specified lifts of the implication fail. Local truth-table reasoning alone gives no barrier bypass. Ordinary circuit counting is essential in Theorem 4.
+\newpage
+\titleline{Sources and verification}
+The companion program checks all binary truth tables and partial claims, the rank of small polynomial evaluation maps, a reconvergent trace and the scalar estimates. These checks do not decide G. The ledger identifies prior results and charged operations.
+\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{HC61}
+\end{document}
