@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Complementary circuits with one fixed reference
+
+[Three-page conditional proof](latex/complementary_comparison.tex) · [Previous one-record proof](latex/one_forbidden_record.tex)
+
+**P versus NP remains open.** The earlier premise required an authenticated forbidden partial assignment under a 2^n bit cap. This version also accepts an indexed proof of any explicit whole-table comparison that rejects at least one alternative right table with the actual left table fixed. The cap rises to 2^(2n) bits. The diagonal pays for computing the reference and searching the full witness. The old premise implies the new one through the retained record mode. Strict weakening is unknown. A hardwired complement loses the ability to reproduce the alternative. Compact proof existence and both barrier escapes remain open.
+
 ## HC60 · Common signed tests for adaptive repairs · December 22, 2026
 
 [Eight-page paper](latex/HC60/HC60.pdf) · [LaTeX](latex/HC60/HC60.tex) · [Checks and ledger](latex/HC60/)
