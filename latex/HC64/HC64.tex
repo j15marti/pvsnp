@@ -1,0 +1,397 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={From local SAT tests to proof circuits}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC64 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Conditional theorem \quad / \quad Hypothesis H64 is open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\raggedbottom
+\begin{document}
+\newcommand{\coNP}{\mathsf{coNP}}\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\bits}{\{0,1\}}
+\titleline{From local SAT tests to proof circuits}
+\boxtext{\textbf{Conditional results.} We prove $\mathrm{H63}\Rightarrow\mathrm{H64}\Rightarrow\PP\ne\NP$. A separate, stronger coverage condition implies $\NP\ne\coNP$. Both coverage conditions are open. No unconditional class separation is claimed.}
+\topic{A question about one expanded 3-CNF}
+Select $d$ proof addresses. Can we exclude even one of the $2^d$ words on these addresses by a small unsatisfiable subformula, or by showing that every solution with that word can be made lexicographically smaller? We ask this inside small coordinate subcubes of the proof table. The excluded word and its explanation may differ for every selection.
+
+\topic{Building in both directions}
+Forward, such exclusions suffice to construct exact local predictors for the first satisfying assignment. The construction uses a fixed polynomial hierarchy predicate and explicitly charged nonuniform advice. A hybrid argument lets the predictors query this predicate on two competing labels, without counting its witnesses.
+
+Backward, we build the proof variables and the local circuits simultaneously. Change just one free coordinate at a time between a clause's seed partition and a shared address partition. Each cell meets only two cells at the next seed layout. This replaces the quadratic comparison cost of HC63 for data satisfying the new intermediate constraints.
+
+\boxtext{\textbf{Unconditional bound.} For the fixed projection verifier, infinitely many YES lengths require expensive repeated-input trees on a weighted collection of ordinary address subcubes at every scale from $C\log n$ free bits to the full address length. The weights count actual queries and repetitions.}
+Theorem~\ref{approx} adds a weighted bound for approximate dyadic answers. These bounds concern trees of linear leaf budget. Our analogous conclusion about arbitrary small circuits with a fixed hierarchy predicate is conditional. Section 12 identifies the missing structural argument. Section 19 gives an executable 3-SAT example.
+\newpage
+\titleline{1 \quad One problem and its proposed solver}
+Fix the U3495 unary language $L\in\mathsf{NTIME}(2^n)\setminus
+\mathsf{NTIME}(2^n/n)$ and the same projection verifier used by HC63
+\cite{hc,chen,zak,bsv,prev}. On $1^n$ the generator takes polynomial time. A uniform seed $z$ has $r$ bits, where $n\le r\le n+O(\log n)$. Each query $q_i(z)$ has $r$ coordinates, each a constant or a signed seed bit. A polynomial size 3-CNF $V$ tests the answers. Index literal occurrences separately even if they use one query. Write $s=n^{-10}$ and take $n\ge2$. All logarithms have base two.
+
+\topic{The common set of variables}
+Introduce one Boolean variable $X_a$ for every address $a\in\bits^r$. For a literal occurrence $i$, let $b_i$ be its required answer. The expanded formula is
+\[
+       \Phi_n(X)=\bigwedge_{z\in\bits^r}\ \bigwedge_{C\in V}
+                     \ \bigvee_{i\in C} [X_{q_i(z)}=b_i].
+\]
+The same variable is reused at every equal address, including across seeds. $1^n\in L$ exactly when $\Phi_n$ is satisfiable. On NO lengths every table satisfies all the clauses at at most an $s$ fraction of seeds. On YES lengths let $P_*$ be the lexicographically first satisfying table in address order, using $0<1$.
+
+The ambient NP-complete problem is ordinary 3-SAT, allowing clauses of width at most three. We make no NP-completeness claim for the indexed family $\{\Phi_n\}$. Writing the expanded list takes $2^r\poly(n)$ bits in the direct layout. The short index is never handed to a 3-SAT solver as a substitute for the expanded instance.
+
+\topic{The target cost}
+A canonical printer runs on unary inputs in deterministic time $2^{O(n)}$, prints $P_*$ or skips, skips NO lengths and prints infinitely often. The printer is used only to choose lengths. A verification strategy for $L$ must fit the much smaller hierarchy clock. HC63, U3570--U3572, supplies our baseline \cite{prev}. U3582 and U3577 motivate asking for different local explanations at different failures \cite{refine,horn}.
+\newpage
+\titleline{2 \quad Aligning coordinates one at a time}
+Fix $1\le l\le r-2$. A layout keeps $l$ coordinates free and fixes the rest in all $N=2^{r-l}$ possible ways. Choose a single free set $A$ for the address layout. Use one seed layout $S_C$ for each clause $C$ of $V$.
+
+\begin{lem}\label{round}
+One can compute $S_C$ so each of its at most three queries varies in at most $l+2$ address positions in every cell. Each occurrence can then change the free seed set one coordinate at a time until the whole query image of each final cell lies in a single address cell. Throughout, at most $l+2$ address positions vary for that occurrence.
+\end{lem}
+\begin{proof}
+Let $w_i(j)$ count positions of $q_i$ reading seed bit $j$, in either polarity. Start with $x_j=(l+2)/r$ for all $j$. Then $\sum_j w_i(j)x_j\le l+2$. While more than three coordinates are fractional, choose a nonzero null vector on four of them for these at most three rows. Orient it so the sum of coordinates does not decrease and move to the first endpoint in $[0,1]^r$. Each step fixes a coordinate. Integer null vectors from constant-size minors have polynomial bit length. With a common denominator, each step multiplies it by at most the absolute pivot coefficient, so the bit cost stays polynomial.
+
+Discard the at most three fractional entries. Strictly less than three units of mass are lost when any remain. At least $l$ ones survive. Retain any $l$ as $S_C$.
+
+For occurrence $i$, at most $r-l$ seed bits appear outside $A$. Choose $l$ free bits avoiding them. Their total weight is at most $l$. Exchange the departing bits in nonincreasing weight order and the entering bits in nondecreasing weight order. Each step replaces one coordinate. The sequence of changes in total weight is nondecreasing, so its maximum total occurs at an endpoint. Use at most $l$ swaps.
+\end{proof}
+At each stage enlarge the varying address positions to $l+2$ by deterministic padding, keeping the remaining positions fixed as prescribed by the cell. At the address layout enlarge $A$ the same way. These are actual coordinate subcubes of the table. No affine change of coordinates is needed.
+\newpage
+\titleline{3 \quad The joint 3-SAT construction}
+For each occurrence $i$, let $S_{i,0}=S_C,\ldots,S_{i,k_i}$ be its path. At every stage and cell give a local Boolean function on the $l$ free seed bits. Write its value at $z$ as $Y_{i,j}(z)$. At each address cell give a local Boolean function on $A$, defining one table $X$. Each description may be completely different.
+
+In the full construction introduce the expanded variables $Y_{i,j,z}$ in parallel with $X_a$. Add the following constraints.
+\[
+\begin{aligned}
+ &\bigvee_{i\in C}[Y_{i,0,z}=b_i] &&\text{for each }C,z,\\
+ &Y_{i,j,z}=Y_{i,j+1,z} &&\text{for each adjacent pair and seed},\\
+ &Y_{i,k_i,z}=X_{q_i(z)} &&\text{for each occurrence and seed}.
+\end{aligned}
+\]
+Use two binary clauses for each equality. Extending a satisfying $X$ by its actual query answers satisfies all constraints. Conversely equality along each path recovers $\Phi_n$. This construction and the proposed circuit use identical variables and occurrences.
+
+\topic{The one-sided version}
+For each starting occurrence one may instead request the bit $b_i$ only when a claim is active. Check that every clause has an active starting claim, that active claims propagate by implication, and that a final active claim forces $X_{q_i(z)}=b_i$. A full answer function produces claims by comparison to $b_i$.
+
+\begin{lem}\label{cost}
+All tests reduce to $N\poly(n)$ local checks, each on at most $l$ free variables. For ordinary Boolean DAGs each failed check has an explicit 3-CNF encoding of size polynomial in $n$ and the incident description lengths.
+\end{lem}
+\begin{proof}
+One starting cell reads at most three functions. Adjacent layouts share $l-1$ free bits. Each old cell meets exactly two new cells. On each intersection pin the two exchanged bits and compare the functions. At the last step substitute the signed projections into the single appropriate address circuit. A violation is a Boolean circuit. For each gate use the clauses forbidding wrong input-output triples and require output one. This uses one variable per actual gate and charges every wire. Unsatisfiability excludes the violation.
+\end{proof}
+\newpage
+\titleline{4 \quad Paying only for tests actually used}
+Each seed selects one initial check per clause and one comparison per edge of each path, including the final edge. Call the failure probability of a check the mass of \emph{global} seeds selecting it and failing. Let $E$ be the sum of these probabilities. A seed passing all its checks succeeds under $X$. Thus $E<1-s$ suffices. This is a union bound even when failures are correlated.
+
+\topic{Absent cells}
+In either format a missing description can be counted once whenever its occurrence path visits that cell. In the full-answer format, require the clause test only when all its starting descriptions are present, and the comparison only when both endpoints are present. Default missing terminal address cells to zero. Any seed visiting no missing cell and passing the tested constraints succeeds. Charge each visit at its exact probability, allowing repeated charges. At the last edge this is the probability of the appropriate seed cell, which can be very different from the uniform address mass.
+
+Let $R_{i,j}(z)$ denote the enlarged address cube from Lemma~\ref{round} for the stage cell visited by $z$. Include one last index $j=k_i+1$ for the enlarged terminal address cell reached by $q_i(z)$. For a property $\mathcal B$ of such cubes put
+\[
+             W_l(\mathcal B)=\sum_i\sum_{j=0}^{k_i+1}
+                  \Pr_z[\,R_{i,j}(z)\text{ has }\mathcal B\,].        \tag{1}
+\]
+There is no normalization by the number of stages. The mass also depends on the chosen layouts. It is a sufficient bound on losses if we omit precisely the cells whose enlarged cubes are bad. Verification needs the supplied missing flags, not an algorithm deciding $\mathcal B$.
+
+\topic{Tape access}
+List all descriptions in stage and cell order. Generate requests with check identifiers and incident cell keys. Sort on cell keys, stream matching descriptions into the requests, sort back and check each record group. A terminal address description can have many requests. Each copy is charged. There are $O(n)$ merge passes under the exponential caps below. Neither a dense array lookup in one step nor a full scan per single request is assumed. The changing partitions in U1698 \cite{repart} motivated this accounting.
+\newpage
+\titleline{5 \quad An unconditional result at small scales}
+A binary tree over $\F$ has explicit vector tables on named bits or constants at leaves, bilinear maps at internal nodes and a final linear form. A bit may occur repeatedly. Its dimension is its maximum vector length. Use the repeated-input test of U3565 \cite[Lemmas 3--4]{demands}. On $l$ bits with at most $a l$ leaves per factor for fixed $a$, the product of at most three such trees can be tested for zero in time
+\[
+                 2^{(1-\lambda_a)l}\poly_a(n,B)
+\]
+for some $\lambda_a>0$, with dimension at most $B$ per tree. The proof cuts a constant number of edges so that two linear-size groups of variables are private to opposite sets of components. After fixing the other variables, a pair of spans tests all remaining products.
+
+\begin{thm}\label{tree}
+For every fixed positive integer $b$ there are $C,\delta>0$ such that on infinitely many YES lengths, for every perfect table $P$, every $C\log n\le l\le r-2$ and every legal choice of layouts from Lemma~\ref{round},
+\[
+                   W_l(\mathcal B_P)\ge1-s.
+\]
+A cube belongs to $\mathcal B_P$ when its restriction of $P$ has no tree of at most $b(l+2)$ leaves and dimension $2^{\lfloor\delta l\rfloor}$ or less.
+\end{thm}
+\begin{proof}
+Guess $l$, the layouts, missing flags and remaining local trees. Check layout sizes, weights, adjacency, terminal containment and all required constraints. Substitution into a tree may identify bits and introduce constants, but preserves the leaf count. For coverage check the product of literal failures. For equality test both opposing products. Complementing a Boolean output costs one extra dimension by propagating a constant. Pin exchanged bits and pad to $l$ variables. Take $a=3b$ and allow constant overhead.
+
+The total time including all copies is at most
+\[
+               2^{r-\lambda_a l}\poly_b(n,2^{\lfloor\delta l\rfloor}).
+\]
+Choose rational $\delta$ small and integer $C$ large to make this $o(2^n/n)$. If (1) were smaller, the good restrictions of the same $P$ would supply the trees, with missing mass below $1-s$. Soundness follows from Section 4. Hardwiring finitely many exceptions would contradict the hierarchy.
+\end{proof}
+\newpage
+\titleline{6 \quad Small tests on the expanded formula}
+Here is the forward construction. A pin is an address and a bit. Fix a list $\rho$ of pins and an integer budget $K$ supplied in unary. Say the pins are \emph{locally refuted} if they conflict directly, or there are at most $K$ indexed clauses of $\Phi_n$ whose conjunction with the pins is unsatisfiable. A clause index consists of its actual seed and its position in $V$. Rename the at most $3K+|\rho|$ touched variables. This is ordinary 3-SAT with units. The outer choice of clause indices and the unsatisfiability test together lie in $\Sigma_2^{\mathsf P}$ in the physical input length.
+
+\topic{A second way to rule out a word}
+A word may extend to a perfect table but fail to extend to $P_*$. Allow a proposed transformation $T$ of a table $P$. Given an address, a Boolean circuit lists at most $K$ addresses to read in $P$. Another Boolean circuit computes the new bit from the input address and the replies. Bound their total encoding by $K$ bits. The same circuits work for every address.
+
+Choose a pivot $a_*$. We need the following facts for every perfect $P$ extending $\rho$.
+\[
+\begin{array}{rl}
+ T(P)(a)\le P(a) & (a<a_*),\\
+ P(a_*)=1,\quad T(P)(a_*)=0, &\\
+ T(P)\text{ satisfies the clause indexed by }(C,z)&(\text{all }C,z).
+\end{array}                                                    \tag{2}
+\]
+For each individual fact and every assignment to all original bits it consults that would falsify the fact, require local refutation of $\rho$ extended by that assignment. Merge repeated addresses. The assignment uses at most $3K+2$ original bits. The refuting clauses may depend on the assignment. This is the local explanation principle of U3577 \cite{horn}, applied to a lexicographic decrease. Related dominance arguments appear in \cite{dominance}.
+
+Let $R_K(\rho)$ mean that neither a local refutation nor a transformation passing (2) exists. Use a fixed encoding and reject malformed pins. This test never solves the exponentially expanded formula as one short input.
+\newpage
+\titleline{7 \quad What the local test guarantees}
+\begin{lem}\label{admit}
+$R_K$ is a fixed polynomial hierarchy predicate. On any YES length it accepts every sample of $P_*$. On well-formed samples acceptance is hereditary under deleting pins. No assumption about extending other accepted samples is needed.
+\end{lem}
+\begin{proof}
+Existence of a decreasing transformation is expressible by choosing circuits and pivot, universally choosing an index and a failing local bit assignment, then choosing the small refuting subformula and universally ruling out a satisfying assignment. The number of blocks is fixed, and each string has polynomial length in the pin list, $n$ and $K$. A genuine satisfying table extending the pins cannot realize a locally refuted assignment. Hence every checked fact in (2) holds for that table. At earlier positions there is no increase. A strict decrease occurs by the pivot, so the transformed table is perfect and strictly earlier. It need not satisfy the pins. This contradicts minimality if the table was $P_*$. Both forms of rejection persist under adding pins, so acceptance is hereditary.
+\end{proof}
+
+\topic{Why the two tests differ}
+Take proof addresses $(i,x)$ for $i\in\bits$ and $x$ an $m$-bit string. Require $X_{0,x}=X_{1,x}$ for every $x$ by the two implication clauses. This uses projection queries. Every labeling of the addresses $(0,x)$ extends to a perfect table, so the ordinary local contradiction test accepts all such words, at any budget.
+
+The first perfect table is all zero. If a sample pins $X_{0,x}=1$, use pivot $(0,x)$ and reset both entries of this pair to zero. Copy all other entries. At earlier addresses and on the changed pair the facts follow immediately. Each unchanged clause justifies itself, and the pivot uses the pin. The encoding costs $\poly(m)$ bits. On this domain the new test excludes every word containing a one. It can also handle a pin on the second half by using the equality to justify the first bit.
+
+The example demonstrates a genuine change in the sample test. It gives no separation of hypotheses on the fixed hierarchy source. In particular, complexity of one selected separator cannot certify complexity of the cheapest separator \cite{tmr}.
+
+\newpage
+\titleline{8 \quad From rejected words to a circuit}
+Let $D$ be any nonempty set of addresses and $f=P_*|_D$. Draw $h$ addresses independently from a distribution $\mu$ on $D$ and assign independent fair bits. A repeated address with contradictory labels is rejected. Use the following condition for a parameter $\beta>0$.
+\[
+       \text{For every }\mu,\quad
+       \Pr_{\mu^h,\ \text{fair bits}}[R_K\text{ rejects}]\ge\beta.  \tag{3}
+\]
+\begin{lem}\label{hybrid}
+Under (3) there is a circuit for $f$ of encoded length polynomial in $n,h,K,1/\beta$, using a single level of parallel calls to $R_K$ and ordinary Boolean gates. It need be correct only on $D$.
+\end{lem}
+\begin{proof}
+Change labels one at a time from fair bits to the genuine bits in fixed order. The total increase in acceptance probability is at least $\beta$. Some position has expected increase at least $\beta/h$. Freeze the other input addresses and labels to realize at least this increase averaged over the remaining address. This uses independence. Let $A_0(x),A_1(x)$ be the acceptance bits for the two possible labels at this position. Predict the accepted label when they differ and toss a fair coin on a tie. The advantage at $x$ is exactly
+\[
+                   A_{f(x)}(x)-\tfrac12(A_0(x)+A_1(x)).
+\]
+Fix the tie rule deterministically to retain at least the average advantage. Thus for every $\mu$ one of the finite collection of context predictors has advantage at least $\beta/h$.
+
+By finite minimax there is a distribution over the predictors with that advantage at every $x\in D$. Sample $O((r+1)h^2/\beta^2)$ independent predictors, choosing an odd number. The independent-bit tail bound and a union bound over at most $2^r$ inputs give one exact majority. All contexts, unary caps, query wires, indices and majority gates have the stated polynomial cost.
+\end{proof}
+This implements a special case of the sample and prediction approach in U1636, U1656 and U1658 \cite{treelearn,batch,entropy}. The two tests per predictor suffice for (3). No approximate counting of completions is used. The contexts are nonuniform advice and will be charged separately in every cell.
+\newpage
+\titleline{9 \quad A sufficient test on small sets}
+Say that $d$ distinct addresses survive all labelings when every one of the $2^d$ assignments to them passes $R_K$. This says nothing about whether the assignments extend to full solutions.
+
+\begin{lem}\label{sauer}
+If no such $d$-set exists in $D$, then (3) holds for $h=2d-1$ and $\beta=1/2$.
+\end{lem}
+\begin{proof}
+Fix any ordered $h$-tuple of addresses. The accepted words form a family of subsets of its positions. A shattered set of $d$ positions would need distinct addresses and, by heredity, all their labelings would be accepted. Thus the family has VC dimension less than $d$. By the Sauer--Shelah lemma \cite{sauer} its cardinality is at most
+\[
+                  \sum_{j=0}^{d-1}\binom{2d-1}{j}=2^{2d-2}.
+\]
+Average over tuples. Repetitions introduce no extra labels.
+\end{proof}
+\topic{The two directions together}
+On a good enlarged address cube use Lemmas~\ref{sauer} and \ref{hybrid}. In each seed cell substitute the query map and the fixed coordinates into the resulting predictor. At the terminal address layout use the predictor restricted to the address cell itself. All predictors compute the same $P_*$ on the inputs used. No context for one cell is required to be a context for any other cell.
+
+Let $\mathcal B_{d,K}$ consist of enlarged cubes containing a $d$-set surviving all labelings. If
+\[
+                         W_l(\mathcal B_{d,K})<1-s,              \tag{4}
+\]
+we may omit these cubes and use exact comparisons throughout the others. Missing mass is the only loss. The predictor length per cell is $\poly(n,d,K)$, independent of the expanded formula length. The number of independently described cells, including every intermediate layout, is at most $2^{r-l}\poly(n)$.
+
+Condition (3) itself suffices on each retained cube. Lemma~\ref{sauer} gives a simpler combinatorial target. The two conditions need not be equivalent for fixed numerical parameters.
+\newpage
+\titleline{10 \quad The charged verifier}
+For an integer $a\ge1$ define an exchange certificate to consist of the layouts, the complete-answer or one-sided data of Sections 2--4, omitted-cell flags and explicit local descriptions of at most $H$ bits each. Allow arbitrary Boolean circuits with unrestricted sharing and a single parallel level of $R_K$ gates. Each such gate is for the current $\Phi_n$. Include all input lengths, delimiters, unary bounds and ports. Require all present checks to pass and total missing charge strictly less than $1-s$. One can also mark an individual check for omission, charging its entire seed mass, with no discount for overlaps. Include the guarded one-sided option defined in Section 15. Use
+\[
+                  Z_a=2^{r-l}(n+H+2)^a\le 2^n/n^{12}.          \tag{5}
+\]
+All choices must be made once for the entire certificate.
+
+\begin{lem}\label{costph}
+If $\PP=\NP$, some fixed $a$ suffices for deterministic checking of supplied exchange certificates in time $O(Z_a)$. If $\NP=\coNP$, some fixed $a$ suffices for nondeterministic checking in the same time.
+\end{lem}
+\begin{proof}
+Each local comparison is a fixed polynomial hierarchy test in $n+H$. One may guess a violating input and evaluate both circuits using the fixed predicate in Lemma~\ref{admit}, then complement the result. The presence of many cells does not increase the number of quantifier blocks. Under the first assumption $\PH=\PP$. Under the second $\PH=\NP=\coNP$ by induction on quantifier blocks \cite{ph}. In the second case guess accepting computation paths separately for every required successful check, using the same previously committed descriptions. An incorrect check has no accepting path.
+
+The cost of explicit clauses, duplicated descriptions, joins, bit arithmetic, simulation on a fixed multitape machine and all calls fits $2^{r-l}(n+H+2)^{O(1)}$ by Lemma~\ref{cost}. Choose $a$ after fixing the checking machines. Reject overbudget headers before expansion. A hardwired truth table for a generic $l$-bit function can cost $2^l$ bits per cell, exceeding (5).
+\end{proof}
+For every fixed $a$, the condition $l/\log n\to\infty$ and $\log(H+2)=o(l)$ suffices for (5), since $r-n=O(\log n)$.
+\newpage
+\titleline{11 \quad The improved conditional theorem}
+\boxtext{\textbf{Hypothesis H64.} For every integer $a\ge1$ and every canonical printer there are fixed HC63 budget parameters such that on infinitely many printing lengths either the HC63 data at exponent $a$ work or an exchange certificate satisfies (5). The choice of method may vary with the length.}
+\begin{thm}\label{sep}
+$\mathrm{H63}\Rightarrow\mathrm{H64}\Rightarrow\PP\ne\NP$.
+\end{thm}
+\begin{proof}
+Retain HC63 verbatim, including its budget parameters and caps. This proves the first implication. For the second suppose equality. Fix one exponent $a$ large enough for both Lemma~\ref{costph} and the checking algorithms in HC63 \cite[Theorem 12]{prev}. At each fixed HC63 budget index $j$, guess either type of certificate. HC63 gives nondeterministic time $o(2^n/n)$ for its method under equality. The new method has guessing and checking cost $O(2^n/n^{12})$. The additional one-sided option is checked as in Section 15. All successes imply membership in $L$ by soundness. Thus infinitely many YES lengths resist both methods for each fixed $j$.
+
+Use HC63's increasing finite index classes, including $2\le j\le n$ with $(nK_0)^j\le 2^n$ for both of its small-budget parameters $K_0$. Each fixed index eventually qualifies. With padding to $2^n$, existence of a certificate at a qualifying index is in NP under equality. HC63 supplies this test for its original branch. For the new branch one guesses every record and applies the fixed polynomial checking machines. Existence of a perfect table extending a prefix is in padded NP by enumerating the explicit formula.
+
+Under equality compute the largest qualifying index without either certificate on YES lengths, using zero for an empty choice or a NO length. Recompute earlier values. On positive strict records print $P_*$ by greedy prefix search and otherwise skip. Even with the $2^r$ prefix decisions the deterministic time is $2^{O(n)}$. The records are unbounded, while H64 for this printer eventually requires a certificate in a class already excluded. This is impossible.
+\end{proof}
+The first implication is by inclusion. The substantive gain is the additional construction below. Strict logical weakening on the fixed source is unknown.
+
+\newpage
+\titleline{12 \quad A target stated entirely in terms of pins}
+\begin{thm}\label{pin}
+Suppose every canonical printer has an infinite subsequence of printing lengths with legal layouts and positive integers $d,K$ satisfying
+\[
+        l/\log n\longrightarrow\infty,\qquad
+        \log(d+K+2)=o(l),\qquad W_l(\mathcal B_{d,K})<1-s.       \tag{6}
+\]
+Then H64 holds and $\PP\ne\NP$.
+\end{thm}
+\begin{proof}
+Use Section 9. With $H=\poly(n,d,K)$, (5) holds eventually for every fixed exponent $a$. Missing cells can be guessed. Their total charge and the agreement of every required predictor are checked. No estimate of the difficulty of deciding (6) is used by the verifier.
+\end{proof}
+\topic{Quantifiers that suffice}
+One may instead fix $d,K\le n^c$ for a fixed $c$ per printer and ask for successful cells at $l=\lceil A\log n\rceil$ for arbitrarily large fixed $A$, each on an infinite subsequence. The degree of the predictor polynomial is independent of $A$. Choose $A$ after the checking exponent in (5). In either formulation all required circuits are constructed as nonuniform objects from the pin property. There is no requirement to find their descriptions in polynomial time.
+
+The restriction to whole subcubes is convenient. For each stage cell one can take $D$ in Lemmas~\ref{hybrid} and \ref{sauer} to be just its actual query image. At the terminal layout take the address cell itself. Use the same weighted sum of bad events. Correctness is required only where the local function is used.
+
+\topic{What remains open}
+An accepting table gives a satisfying assignment for every local formula. This is the wrong direction for (6). We need to exclude sufficiently many competing assignments. Uniqueness alone gives only global exclusions. A global contradiction can require too many clauses, and a useful transformation in (2) has to be short and locally verifiable. We do not know how to establish (6) for the chosen verifier. As in HC63 the printer condition can be vacuous if no canonical printer exists.
+\newpage
+\titleline{13 \quad A separate NP versus coNP implication}
+\begin{thm}\label{reverse}
+Assume $\NP=\coNP$. There exist an integer $C$ and a rational $\delta>0$ such that on infinitely many YES lengths, simultaneously for all $C\log n\le l\le r-2$ and all legal layouts,
+\[
+                W_l(\mathcal B_{d,K})\ge 1-s,\qquad
+                d=K=2^{\lfloor\delta l\rfloor}.                 \tag{7}
+\]
+The same lengths can satisfy Theorem~\ref{tree} for any one fixed $b$.
+\end{thm}
+\begin{proof}
+Take $a$ for nondeterministic checking in Lemma~\ref{costph}. The length $H$ of the constructed predictors is bounded by a fixed polynomial in $n,d,K$. Choose $\delta$ small enough that the exponential part of $(n+H+2)^a$ is at most $2^{l/2}$ times a polynomial in $n$. Choose $C$ large enough to absorb that polynomial, $r-n$ and the divisor $n^{12}$. If (7) fails then (5) holds and an exchange certificate exists by Lemmas~\ref{admit}--\ref{sauer}. Nondeterministically guess and check it. Also permit the tree test. Both methods are sound. If only finitely many YES lengths lacked both, hardwiring them would contradict the hierarchy.
+\end{proof}
+\boxtext{\textbf{Separate sufficient condition.} If (6) holds on every sufficiently large YES length, then $\NP\ne\coNP$, hence $\PP\ne\NP$.}
+Indeed on the lengths in (7), eventually the actual $d,K$ of (6) are below the displayed budgets. Survival for a larger refutation budget implies survival for a smaller one. Restricting a surviving set to fewer points preserves survival by heredity. Thus every bad event in (7) is also bad in (6), a contradiction.
+
+Here the density is a sum of visit probabilities. If there are $J$ stages including multiplicities, some stage has bad mass at least $(1-s)/J$. This need not approach one. Theorem~\ref{sep} alone has no $\NP\ne\coNP$ conclusion. No nondeterministic canonical printer was used in this argument.
+\newpage
+\titleline{14 \quad A control against a generic extraction}
+The local contradiction rule alone can fail badly even on a unique satisfying assignment. Give the address space two blocks $(u,v)$, where $u$ indexes disjoint paths and $v$ is an $m$-bit position. Along each path impose equality between consecutive bits $X_{u,v}$ and $X_{u,v+1}$ and impose $X_{u,0}=0$.
+
+This is a projection verifier family. Use a seed $(u,y)$. For each possible trailing-one count $j<m$, query the pair whose positions have the first $m-j-1$ bits from $y$ followed respectively by $0\,1^j$ and $1\,0^j$. Add the two implication clauses per pair and the unit at the first position. Across all seeds the queried pairs are exactly the consecutive pairs. All extra copies repeat existing constraints.
+
+\begin{prop}\label{control}
+With $K<2^m$, the last positions of distinct paths survive every labeling under the ordinary local refutation rule, with the transformation rule disabled. Yet the solution is unique. The transformation rule of Section 6 excludes any such labeling containing a one for $K$ at least a sufficiently large polynomial in the address length.
+\end{prop}
+\begin{proof}
+For each path whose last position is pinned to one, a set of fewer than $2^m$ clauses must omit the starting unit or leave some edge without an enforcing direction needed to propagate zero. More explicitly, forcing the last bit to zero requires the unit and each clause $X_{u,v}\lor\neg X_{u,v+1}$. If the unit is absent assign the whole path one. If one such clause is absent, switch from zero to one at that edge. The other direction holds. Use zero on paths with no one pin.
+
+For the second assertion take the pinned last bit as pivot. Reset the entire selected path to zero and copy every other bit. There is no increase before the pivot. The pivot strictly decreases by its pin. All transformed clauses on that path are true by inspection and each other clause justifies itself. Address comparison and copying cost polynomially many bits. The new table need not honor the pin.
+\end{proof}
+
+\newpage
+\titleline{15 \quad Ignore a difficult but unused literal}
+There is a sharper option for H64. In one-sided mode use total descriptions with zero for an unused claim. Allow the starting coverage tests to be restricted to a common seed subcube $Z$ of mass greater than $s$. Enforce all implications and terminal tests everywhere. The circuits may also use gates for the predicate $\mathcal B_{d,K}$ on a given enlarged cube with unary $d,K$. These changes are included in H64.
+
+Membership in $\mathcal B_{d,K}$ chooses $d$ distinct addresses of the cube and universally quantifies their $d$ labels, then runs $R_K$. This costs a fixed number of hierarchy blocks, without listing $2^d$ words. Use parallel gates of either allowed type followed by ordinary circuitry. For a local violation one can evaluate them in polynomial time with a fixed hierarchy oracle and quantify the local input. The argument of Lemma~\ref{costph} is unchanged. A subcube is explicit and its mass is exact. In this option there are no charged omissions. Every seed in $Z$ must pass.
+
+\begin{prop}\label{one}
+The conclusion of Theorem~\ref{pin} still follows if we replace the last condition of (6) by this one. On every seed in such a $Z$, each clause has at least one true occurrence under $P_*$ for which \emph{every} stage, including the terminal address stage, lies outside $\mathcal B_{d,K}$.
+\end{prop}
+\begin{proof}
+At each occurrence test whether all cubes on its path for the current seed are good. This test uses only the seed, the polynomial list of layouts, the two caps and parallel hierarchy calls. It never looks up a circuit from a different cell. In a good cell request the required bit exactly when that path test passes and the local predictor gives the required answer. In a bad cell request nothing.
+
+For any fixed seed, either the whole path is silent or all its descriptions agree with $P_*$. Every active path ends in a good address cell, where we use the corresponding predictor. Set other terminal descriptions to zero. This proves all local requirements at cost $\poly(n,d,K)$ per description. The chosen true occurrence need not be supplied by a selector. The coverage test verifies the disjunction itself.
+\end{proof}
+Under $\NP=\coNP$ the hard lengths in Theorem~\ref{reverse} can forbid this option as well. On each proposed $Z$ some clause at some seed then has every true occurrence meeting a surviving $d$-set on its route.
+\newpage
+\titleline{16 \quad Stress tests and limitations}
+\topic{Checking the last proposition}
+For a propositional control take unit $X_0$ and clause $X_0\lor X_1$. If the second path is unavailable, set its claims to zero. Both clauses can still start active claims on the first path. Conversely, projecting every claim onto the same local seed copy would be unsound. Queries $z$ and $1-z$ on one bit never agree at the same seed, but opposite demands on both at all seeds are incompatible. The shared terminal address values exclude exactly this mistake.
+
+\topic{What the new circuit needs}
+If $t=r-l$ bits are fixed, the worst-case interaction term in HC63's direct pair procedure can reach $2^{2t}$ per occurrence pair. Here each transition costs at most $2^{t+1}$ intersections. There can be polynomially many transitions. The intermediate descriptions are an additional requirement. A short circuit for each endpoint need not provide short circuits between them. The local pin test is a sufficient source for all stages, with no claim that it is necessary.
+
+A hypothetical polynomial-time solver can decide the small local subformulas when supplied. It does not give the missing exclusion automatically. The easy witness results of Murray and Williams \cite{mw} use specific circuit-size hypotheses and input scales. Applying an expanded-length polynomial bound to $\Phi_n$ here can cost $2^{O(n)}$, too large for (5). The earlier U3582 refinement process \cite{refine} bounds learning from a small rank of failures. Point failures can still have full rank. That rank cannot be assumed small on these address sets.
+
+\topic{Oracle audit}
+Retain the fixed-source test of U3495 and HC63 \cite{hc,prev,aw}. Give the old small features ordinary wired oracle access. Tag an EXPSPACE-complete oracle $O$ with first perfect table bits, default zero on NO lengths. Enumeration uses exponential space. The old branch passes on every YES length. Yet $\PP^O=\NP^O=\NP^{\widetilde O}=\mathsf{EXPSPACE}$ for the standard finite-field multilinear extension since cube evaluation uses exponential space. Thus the specified oracle and extension lifts of the conditional implication fail. This diagnostic relies on retaining the earlier branch. It supplies no such conclusion for the pin condition alone or a future unconditional proof.
+\newpage
+\titleline{17 \quad Robustness on the same paths}
+The contemporaneous paired-verification paper U3586--U3590 \cite{paired} treats approximate answers on disjoint seed cells. It compares their addresses directly. We can use its sixth-moment idea on the changing layouts as well. We obtain a different weighting, with a lower bound for all $l$ down to $C\log n$.
+
+Let $J=\sum_i(k_i+2)$ count all visits per seed, including terminal ones. Assume at least one occurrence and ignore trivial constant clauses where appropriate. Set
+\[
+             \epsilon=\frac{s}{1024(r+1)J}.
+\]
+A stage cell is now asked for a dyadic approximation $U$ to the bit of a perfect table $P$ at its query. Use a sum of explicitly encoded dyadic trees with at most $bl$ leaves each, of total bit length at most $2^{\lfloor\delta l\rfloor}$ per description. These use real arithmetic on binary inputs with repeated leaves permitted, and all coefficients are supplied. Use ordinary binary rationals with power-of-two denominators written out. The cell is good if the normalized sixth norm of the error is at most $\epsilon$, under the uniform conditional seed distribution in that cell.
+
+At the terminal address cell use one function of its $l$ free address bits. Use the conditional distribution induced by choosing a uniform occurrence and a uniform seed and conditioning on reaching that address cell. A cell of zero exposure needs no test. Charge a bad terminal cell once for each visit to it, just as in (1). Denote the total expected number of bad visits by $W'$.
+
+\begin{thm}\label{approx}
+For fixed $b$ there exist $C,\delta>0$ such that on infinitely many YES lengths for every perfect table, all $C\log n\le l\le r-2$ and all legal layouts,
+\[
+                           W'\ge 1-2s .
+\]
+This can hold on the same lengths as Theorem~\ref{tree}. This concerns a weighted sum of errors of local descriptions. It does not give the per-partition density assertion of U3590 for the full range of $l$.
+\end{thm}
+\topic{The verification rule}
+Round each supplied terminal value to the nearer Boolean bit, breaking ties toward one. Use zero for missing cells. Let $M$ be the total missing charge computed from the flags. A negative literal with raw estimate $U$ has estimated truth $1-U$, and a positive one has $U$. For clause $C$ put $H_C$ equal to the product of squared estimated literal failure values at its start.
+\newpage
+\titleline{18 \quad Charging numerical error along a path}
+\begin{proof}[Proof of Theorem~\ref{approx}]
+Use zero contribution for a clause or edge touching a missing description in the corresponding test. Accept if
+\[
+ M+4096\sum_C\E H_C
+      +16(l+1)\sum_{\text{edges}}\E (U-V)^2<1-s,                \tag{8}
+\]
+where $U,V$ are the estimates at the two ends of a transition, including the final one. The sums use global seed weights. Outside missing visits, if the rounded proof fails a clause, its terminal literal estimates are at most $1/2$. If a starting truth exceeds $3/4$, the sum of squared differences on that path exceeds $1/(16(l+1))$ by Cauchy--Schwarz. Otherwise $H_C\ge (1/4)^6$. This proves soundness.
+
+For completeness omit exactly the bad cells. Extend errors by zero on absent descriptions. The sum of mean squared errors over all visits is at most $J\epsilon^2$ by the norm bound, including the terminal mixture. Each visit occurs in at most two edges, so the edge sum is at most $4J\epsilon^2$. For a covered start let $e_i$ denote the error of the literal estimate. Some literal is genuinely true. Hence
+\[
+       H_C\le\sum_{i\in C}|e_i|^2\prod_{j\in C,\ j\ne i}(1+|e_j|)^2 .
+\]
+With the omission convention this holds everywhere. H\"older gives a clause sum at most $16J\epsilon^2$. The terms beyond $M$ in (8) sum to less than $s$. Thus $W'<1-2s$ suffices.
+
+Expand into polynomially many products in the description length, of at most six trees on at most $l$ bits after pinning and substitution. To sum each product, use the variable split from U3565 \cite[Lemma 3]{demands} with at most $6bl$ leaves overall. It cuts a constant number of edges, leaving at least $\lambda_b l$ private variables on either side for a fixed $\lambda_b>0$ and large $l$. For each exterior assignment the sum of dot products is the dot product of the two vector sums. Multilinearity holds over the rationals. A common denominator divides a product of the explicit denominators across the constant number of copies. The numerator bit lengths are polynomial in the description size and $n$ by expansion into monomials. Thus the same time estimate as in Theorem~\ref{tree} applies with changed constants. Guessing this method too proves simultaneous hardness.
+\end{proof}
+\newpage
+\titleline{19 \quad Reproducing the CNFs and circuit}
+The finite example uses four address bits and is independent of the hierarchy verifier. Let $e_i$ be the $i$th unit vector. For each seed $z\in\bits^4$ impose the unit $\neg X_{0000}$ and for each $i$ the two clauses
+\[
+               X_z\lor X_{z+e_i},\qquad
+               \neg X_z\lor\neg X_{z+e_i}.
+\]
+Addition is binary. The clauses force a flip at every edge of the four-dimensional cube. Starting at zero yields the unique assignment
+\[
+         X_a=(a_1\oplus a_2)\oplus(a_3\oplus a_4).
+\]
+This uses three binary XOR gates. All applications of the decoder use the same circuit description.
+
+\begin{center}\begin{tabular}{lrrl}
+\toprule
+File & Variables & Clauses & Test\\\midrule
+\texttt{parity.cnf}&16&144&Unique satisfying assignment\\
+\texttt{joint.cnf}&832&1776&All route equalities and starts\\
+\texttt{wrong\_pin.cnf}&16&145&Unit propagation reaches conflict\\
+\bottomrule
+\end{tabular}\end{center}
+
+The starting free coordinates are $\{1,2\}$, followed by $\{2,3\}$ and $\{3,4\}$. The last pair is also free in the address layout. Use three occurrence variables per seed and literal and two clauses per equality. The assignment in \texttt{circuit.json} lists the original address bits first, then all route variables in the generation order. The circuit and CNF descriptions make no claim about discovering a solution for other 3-SAT inputs.
+
+Set $X_{1111}=1$ to create the negative control. The supplied trace uses one-based clause indices and signed forced literals. A final zero means that the indicated clause is empty under the preceding assignments. The script checks all $2^{16}$ original assignments independently of the circuit and checks the proposed joint assignment against every clause.
+
+Run \texttt{python3 check.py} in the paper directory to compare the examples with their reconstruction. The optional \texttt{--write} flag regenerates the four examples. The finite checks do not prove (6).
+\newpage
+\titleline{Sources and verification}
+The checks test layouts, finite routing assignments, local pins, numerical losses and the path control. Implementation comparisons include the handling of duplicate constraints in CaDiCaL \cite{cad} and the local acquisition discussion in \cite{lra}. These are not assumptions in the proofs. The cost ledger separates the unconditional statements from the open transfer.
+\begingroup\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{HC64}
+\endgroup
+\end{document}

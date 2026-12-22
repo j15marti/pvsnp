@@ -1,0 +1,17 @@
+ID,Operation,Status,Resource or limit,Location,Provenance
+01,Indexed 3-CNF,Published source,Full expansion costs 2^r poly(n) and is never free,Section 1,U3495 and Chen Lemmas 5.1-5.2
+02,Three-row rounding,Unconditional,At most l+2 moving address positions and at most l exchanges,Lemma 1,Explicit signed multiplicity matrix
+03,Joint instance and wiring,Unconditional,2^(r-l+1) intersections per exchange and all copied ports,Lemma 2,U1698 and U3570
+04,Missing data,Unconditional,Each missing event charged under actual seed visits,Section 4,U3571
+05,Coordinate tree hardness,Unconditional,Repeated leaves and fixed leaf ratio at logarithmic through linear scales,Theorem 3,U3565 and HC63 Proposition 16
+06,Local pin exclusion,Unconditional,Unary K and one fixed hierarchy test with no expanded input oracle,Lemma 4,U3577 and certified dominance
+07,Prediction,Unconditional with predicate gates,Every context and its two calls per vote,Lemmas 5-6,U1636 U1656 U1658 and Sauer-Shelah
+08,Charged checker,Conditional,Separate collapse exponents for deterministic and nondeterministic versions,Lemma 7,Fixed polynomial hierarchy
+09,Conditional separation,Conditional,H64 open and H63 retained,Theorem 8,HC63 Theorem 12
+10,Pin coverage,Open,All printers and infinite successful subsequences,Theorem 9,Equation 6
+11,Surviving sets,Conditional,Assumes NP equals coNP for hard lengths,Theorem 10,Strong coverage sufficient for NP unequal coNP
+12,Path control,Unconditional,Exponential small-clause cost versus polynomial transformation,Proposition 11,Explicit equality paths
+13,Single active occurrence,Conditional proof criterion,Unary sample caps in parallel and one common seed guard,Proposition 12,Section 15
+14,Barrier tests,Scoped,Only the inherited fixed-source lifts fail,Section 16,U3495 and HC63
+15,Approximate trees,Unconditional,Weighted visits and sixth norms with dyadic descriptions only,Theorem 13,U3565 and U3586-U3590
+16,Worked 3-CNF,Finite,All 65536 original assignments plus a supplied joint witness and unit trace,Section 19,check.py and results.txt

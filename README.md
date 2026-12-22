@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC64 · From local SAT tests to proof circuits · December 22, 2026
+
+[21-page paper](latex/HC64/HC64.pdf) · [LaTeX](latex/HC64/HC64.tex) · [Circuit and trace](latex/HC64/circuit.json) · [3-CNF](latex/HC64/parity.cnf) · [Joint 3-CNF](latex/HC64/joint.cnf) · [UNSAT pin](latex/HC64/wrong_pin.cnf) · [Checks](latex/HC64/check.py) · [Results](latex/HC64/results.txt) · [Ledger](latex/HC64/ledger.csv) · [Previous HC63](latex/HC63/HC63.pdf)
+
+**Conditional only. P versus NP remains open.** Theorem 8 gives H63 ⇒ H64 ⇒ P ≠ NP. HC63 is retained. The new construction builds a 3-CNF and a circuit assigning its variables together. Each seed partition changes one free coordinate at a time until it agrees with a shared address partition. For N cells per layout, each transition needs at most 2N comparisons instead of a possible N² direct cell pairs. The intermediate descriptions are fully charged and may be expensive. Strict logical weakening on the fixed source is unknown.
+
+**What improves.** Theorem 9 constructs local predictors from small rejected partial assignments. Rejection may use a small unsatisfiable subformula or a locally verified change that makes every competing solution earlier in lexicographic order. Proposition 12 needs just one true literal with an affordable path per clause on a common set of seeds. Obtaining this coverage on the fixed verifier remains open. A stronger all-sufficiently-large-YES-lengths assumption would imply NP ≠ coNP by Theorem 10. Neither class separation follows unconditionally.
+
+**Unconditional scope.** Theorems 3 and 13 give weighted lower bounds for exact and approximate tree representations from logarithmic through linear numbers of free coordinates. They do not imply unrestricted circuit lower bounds. Section 19 supplies an independent, small parity example with a three-XOR assignment circuit and a unit-propagation refutation after a conflicting pin.
+
 ## Changing 3-CNFs and their assignment circuits · December 22, 2026
 
 [Conditional proof (PDF)](latex/sat_moves_2026-12-22/Moves.pdf) · [LaTeX](latex/sat_moves_2026-12-22/Moves.tex) · [Example circuit](latex/sat_moves_2026-12-22/example.json) · [SAT](latex/sat_moves_2026-12-22/example_0.cnf) · [UNSAT](latex/sat_moves_2026-12-22/example_1.cnf) · [Checks](latex/sat_moves_2026-12-22/check.py) · [Results](latex/sat_moves_2026-12-22/results.txt) · [Cost ledger](latex/sat_moves_2026-12-22/ledger.csv)

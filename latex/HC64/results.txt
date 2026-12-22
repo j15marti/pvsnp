@@ -1,0 +1,13 @@
+adjacent_full_scans 790
+example_clauses 1920
+hybrid 500
+numeric_checks 32768
+path_subformulas 32904
+pin_patterns 729
+reset_pivots 138
+routes 2520
+routing_assignments 16384
+shattering_families 260
+swaps 4377
+terminal_full_scans 840
+unit_steps_including_conflict 17
