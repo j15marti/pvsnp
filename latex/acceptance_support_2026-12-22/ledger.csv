@@ -1,0 +1,21 @@
+id,operation,source,status,charged resource or limit
+01,Fixed rejecting program and proof gate,../conditional_proof_carrying_fixed_source.tex,U3483,Clock through all trials and entire explicit certificate
+02,Permitted windows,../conditional_local_window_invariants.tex,definition,Unary window length and all three local conditions
+03,Adaptive support,../cas16_adaptive_support_2026-12-21/CAS16_Adaptive_Support.tex,U3478 comparison,Acyclic condition is not assumed for the interval quotient
+04,Union of repairs,../local_repairs/Repair.tex,U3508 comparison,Different source and certificate model
+05,Pruning,../local_repairs/Pruning.tex,U3513 comparison,Different source and proof size metric
+06,Live changes,../incoming_values_2026-12-21/Incoming.tex,U3529 comparison,Change counts motivate event schedules
+07,Isolation and streaming,../gate_splits_2026-12-22/Splits.tex,U3539,Every serialized proof leaf and global references
+08,Oracle test,../gate_splits_2026-12-22/Splits.tex,U3540,Fixed source with auxiliary oracle gates only
+09,Width argument and aligned arithmetic,../unresolved_addresses_2026-12-22/Addresses.tex,U3543 and U3544,Controls and exceptional carry patterns
+10,Codeword comparison,../unresolved_addresses_2026-12-22/Addresses.tex,U3546 adaptation,Fixed predicate on a separate process
+11,Guarded Horn comparison,https://github.com/j15marti/pnp/blob/c80172469dbd35352be87bb2ba149fc6424a87bc/research/agents/nonrelativizing/2026-12-05_0408Z_FLMV_SINGLE_HEAD_GUARDED_HORN.md,comparison,No transfer of an algorithmic exponent
+12,Dependency closure,https://github.com/j15marti/pnp/blob/c80172469dbd35352be87bb2ba149fc6424a87bc/research/main/2026-11-05_0748_MAIN_DEPENDENCY-CLOSED-SLICE-B3-REFEREE364.md,comparison,Local support must include every required premise
+13,Spacer,https://github.com/Z3Prover/z3/blob/3d30d3a1ac0d59f46dfb429952bd77d05049e925/src/muz/spacer/spacer_context.cpp,implementation comparison,No guarantee on invariant size
+14,ABC,https://github.com/berkeley-abc/abc/blob/974660cebca7d71f57cfdc45039bcd4f4e3be6c7/src/proof/pdr/pdrCore.c,implementation comparison,No worst case bound assumed
+15,CaDiCaL,https://github.com/arminbiere/cadical/blob/601d873c26b9061c6f35a5a39d59a18ed175010e/src/checker.cpp,implementation comparison,The three-row fact concerns only the elementary checker in this note
+16,One owner and class completion,Support.tex pp. 3-8,conditional,Number of cases and short-data cap remain open
+17,Interval overlay and scheduling,Support.tex pp. 9-12,scoped unconditional,Multitape visits and explicit direct-layout certificate
+18,Loss path and uniform generation,Support.tex p. 13,scoped unconditional,Last nonrejecting time is implementation dependent
+19,Schedule criteria,Support.tex p. 14,conditional,Start predicate or labelled circuit is unknown
+20,Finite semantic controls,check.py,reproduce with python3 check.py,Small binary systems only and no test of the asymptotic running time

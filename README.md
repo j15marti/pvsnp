@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Discarding information irrelevant to acceptance · December 22, 2026
+
+[17-page paper](latex/acceptance_support_2026-12-22/Support.pdf) · [LaTeX](latex/acceptance_support_2026-12-22/Support.tex) · [Reproducible checks](latex/acceptance_support_2026-12-22/check.py) · [Results](latex/acceptance_support_2026-12-22/results.txt) · [Source ledger](latex/acceptance_support_2026-12-22/ledger.csv) · [Earlier address criterion](latex/unresolved_addresses_2026-12-22/Addresses.pdf)
+
+**Conditional separation. P versus NP remains open.** Theorems 2 and 3 keep the proof-gated evaluator and its explicit resolution checker. A conjunction can use a different predicate for each local case. Each predicate can have its own address partition and variable tree. Verification adds the costs of the cases. It need not bound the joint residual functions of all predicates. The previous forest premise suffices, and a control predicate exhibits an exponential representation gap. Strict weakness on the diagonal run is unknown.
+
+**Unconditional results.** For a fixed schedule of $M$ intervals at window length one, Theorems 4 and 5 decide whether any allowed symbol sets suffice, remove restrictions irrelevant to rejection, and construct a proof on success in $O(M^{3/2}\operatorname{poly}(n))$ deterministic multitape time with the direct numbering convention. Each interval predicate has constantly many residual states. The authentic computation gives $M\le L+2T$, still exponential. Proposition 6 forces losses of permitted words along one path ending at the output. The missing bound concerns the total description and verification cost across the factors. Proposition 10 tests two specified oracle extensions of the conditional argument.
+
 ## Verifying local windows with unresolved address bits · December 22, 2026
 
 [12-page paper](latex/unresolved_addresses_2026-12-22/Addresses.pdf) · [LaTeX](latex/unresolved_addresses_2026-12-22/Addresses.tex) · [Checks and ledger](latex/unresolved_addresses_2026-12-22/) · [Previous gate-split proof](latex/gate_splits_2026-12-22/Splits.pdf)

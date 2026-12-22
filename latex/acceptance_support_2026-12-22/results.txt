@@ -1,0 +1,9 @@
+Schedules with rule and initial row: 40864
+Candidate labels containing authentic occurrences: 683534
+Successful schedules: 8383
+Valid labels with path count below global loss-time count: 8884
+Strict enlargements after backward pruning: 5864
+Recursive forward comparisons: 108
+Recursive backward comparisons: 21
+Owner truth-table comparisons: 4368
+All finite checks passed. No asymptotic bound is inferred.

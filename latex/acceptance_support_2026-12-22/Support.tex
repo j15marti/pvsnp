@@ -1,0 +1,330 @@
+% Standalone. Compile with Tectonic or twice with XeLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.97in,headheight=16pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{183449}
+\definecolor{teal}{HTML}{00665D}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Local support for rejection}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Local support for rejection}
+\fancyhead[R]{\small\sffamily\color{teal}PROOF COMPLEXITY}
+\fancyfoot[L]{\small\sffamily 22 December 2026}
+\fancyfoot[R]{\small\sffamily Proof complexity \quad / \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\pc}{H_{\rm PC}}\newcommand{\rc}{H_{\rm rank}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\pg}[2]{\newpage{\small\sffamily\bfseries\color{teal}#1\par}\smallskip
+{\LARGE\sffamily\bfseries\color{ink}#2\par}\medskip}
+\begin{document}
+\newcommand{\hp}{H_{\rm parts}}
+\newcommand{\hf}{H_{\rm forest}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\old}{\mathrm{old}}
+\newcommand{\new}{\mathrm{new}}
+{\small\sffamily\bfseries\color{teal}LOCAL INVARIANTS \quad / \quad RESEARCH NOTE\par}
+\medskip
+{\raggedright\fontsize{24}{28}\selectfont\sffamily\bfseries\color{ink}Discarding information irrelevant\\to acceptance\par}
+\medskip
+{\large\itshape Separate local proofs for one fixed rejecting computation\par}
+\medskip
+
+\textbf{Status.} We prove a conditional separation and unconditional bounds for a specified implementation. We do not prove that a sufficiently small description of the required kind exists for the diagonal inputs.
+
+\hd{A change of question}
+The earlier forest criterion bounded the number of distinct functions remaining after partial assignments to a single invariant. Here the invariant may be a conjunction of many predicates. Each local obligation can use a different predicate, a different variable order and different case distinctions. Only the predicate doing the work enters that local proof. The original checker still receives a single explicit resolution refutation.
+
+Let $N$ count the leaves of the local proof trees and $s$ bound the short index circuit, individual predicates and local data. The search exponent $d$ is fixed on page~2. We show that the open condition
+\[
+ \boxed{\displaystyle \hp:\quad
+ \frac{n-d\log N}{\log(n+s+2)}\ \longrightarrow\ +\infty}
+\]
+along an unbounded sequence, subject to the requirements on pages~3--5, implies $\PP\ne\NP$. The earlier forest condition suffices for this transfer in the collapse argument. A separate criterion on page~7 requires no common circuit generating the completed predicates on the different XOR classes.
+
+\hd{What can be proved on the actual source}
+At window length one, a schedule of $M$ cell-time intervals permits an exact test for whether some choice of allowed symbols on the intervals proves rejection. There is no need to predict those symbols. A successful schedule yields an explicit proof of length $(M+1)\poly(n)$. The actual run always gives a successful schedule with $M=O(T)$ for physical horizon $T$, using only changes at individual cells. We prune restrictions backwards from rejection. The interval test takes $M^{3/2}\poly(n)$ time on deterministic multitapes.
+
+This remains exponential. We also prove a quantitative limit on fast uniform generation of successful schedules. It explains why throwing away data that the final answer does not mention is insufficient by itself.
+
+\pg{01 \quad THE SOURCE}{One accepting trial would suffice}
+All logs are binary. Fix the proof-gated source of U3483. We state the implementation details used below because both the physical tableau and the proof encoding matter.
+
+\hd{The computation}
+On a string $x$ of length $n$ the ordinary universal machine $U$ simulates a self-delimiting prefix program on all of $x$ for $2^n$ simulated steps. Invalid programs and timeouts yield zero. Its single-tape implementation writes the answer at the origin and idles to a fixed horizon $T=2^{cn}$ with sufficiently large fixed integer $c$. Positions are cyclic modulo $L=8T$, with no boundary interference on the honest run. Records in a fixed finite alphabet $\Gamma$ store a symbol and an optional head state. Write $X_t(p)$ for the authentic record. The deterministic radius-one update $f$ is total on triples.
+
+A circuit $C$ permits atoms $(t,p,z)$ with $z\in\Gamma^w$ and unary $1\le w\le L$. Let $I$ be the authentic initial atoms. Each legal old word of length $w+2$ gives three overlapping atoms $a_-,a_0,a_+$ at $p-1,p,p+1$ and a head $b$ at $(t+1,p)$ by applying $f$ to each successive triple. Let $B$ contain the words at $(T,0)$ whose first record does not signal rejection. Require
+\[
+ I\subseteq C,\quad C(a_-)\land C(a_0)\land C(a_+)\Rightarrow C(b),
+ \quad C\cap B=\varnothing .
+\]
+We identify a predicate with its true set. Induction includes every authentic window, hence proves rejection.
+
+\hd{The proof gate}
+The fixed compiler forms a Boolean circuit testing for a violation, with selector, time, position and word bits. Invalid challenges do not violate. The checker $R$ reconstructs its Tseitin formula with violation asserted. It accepts $y=(1^w,C,\pi)$ exactly for a well-formed explicit resolution refutation, with weakening and tautological axioms allowed. All data and references count.
+
+At stage $k\ge1$, program $G$ runs every program of length at most $k$ on $(x,1^{2^j})$ for all $0\le j\le k$, each from scratch for at most $2^k$ steps. It accepts and halts only when a halted candidate passes $R$. There is no other halt. Through stage $k$ the cost is $O((n+2^k+1)^d)$ for a fixed integer $d$, including all trials, unary inputs, bitwise output, simulation and checking.
+
+On $x_n=e_G0^{n-|e_G|}$ acceptance would certify its own rejection. Thus $U(x_n)=0$ unconditionally. The program times out. Finding a checked proof before this deadline would be contradictory.
+
+\pg{02 \quad WHERE ERASURE IS SOUND}{A rejected proof and a rejecting run}
+\begin{prop}\label{three}
+For a well-framed candidate rejected by the explicit local resolution checker, fix its header, line numbering, framing and at most three proof rows. All well-framed replacements of the other rows are still rejected.
+\end{prop}
+\begin{proof}
+If the final clause is nonempty, keep it. Otherwise a failed local check suffices. An axiom or malformed local reference is tested on its own row and fixed data. Weakening reads one earlier row and resolution reads two. Keep the offending row and its indicated valid parents. New failures earlier in the proof do not rescue it.
+\end{proof}
+The statement presumes the displayed rules and unchanged parsing. It does not give a constant \emph{bit} bound. It does not cover an interrupted checker. In particular it says nothing about the cost of showing which rows a producer actually wrote. Erasing all rows without a condition can admit a valid proof whenever the candidate length and remaining checking time allow one.
+
+\hd{Separate predicates}
+Write $C=\bigwedge_{i=1}^m C_i$. For each factor require $I\subseteq C_i$. For every transition and target $i$, allow either of two justifications
+\[
+ \begin{aligned}
+ \text{preservation: }&
+ \neg C_i(a_-)\vee\neg C_i(a_0)\vee\neg C_i(a_+)\vee C_i(b),\\
+ \text{blocking by }j\text{: }&
+ \neg C_j(a_-)\vee\neg C_j(a_0)\vee\neg C_j(a_+).
+ \end{aligned}
+\]
+For every bad terminal atom require $\neg C_j(b)$ for some $j$. Each justification uses only one factor, called its owner. If the three old atoms are permitted by $C$, no blocking justification is true. Consequently every $C_i$ permits the new atom. These rules are also semantically complete for a given valid conjunction: if the old atoms fail, choose a failing factor, otherwise use preservation for each target.
+
+\hd{What the rules save}
+A factor can fail to preserve itself on an enormous set of challenges. Whenever another factor already forbids their simultaneous premises, the first factor need not explain them. This uses the polarity of the window conditions. It is compatible with cyclic references between factors because induction advances actual time. The cost of specifying and checking the choices is crucial.
+
+\pg{03 \quad LOCAL TESTS}{One owner per case}
+Fix the direct layout of U3544. Compute all tests before selection. Keep the validity and violation flags, raw middle address, ripple increments and decrements, and separate copies of the window circuits. Place a balanced AND tree over factor outputs at each use of $C$. Keep the ordinary gates of different factors separate. There is no new proof rule.
+
+For the precise time exponent use direct block numbering. From component indices, local gate indices, lengths and prefix offsets one obtains the corresponding global gate and axiom numbers in polynomial time in the local data and index lengths. Ordinary sequential Tseitin numbering by component and local gate, with fixed types of interconnecting gates, has this property. Offset lists are built by scans and accessed by sorting. This convention is fixed before $G$. If only a polynomial-time black-box compiler is fixed, the near-linear serialization claim requires this additional layout property. Subexponentially many subexponential components can instead afford full polynomial scans of an identifiable direct layout.
+
+\hd{Two stages of case analysis}
+There is an initial task for each $i$, a step task for each $i$, and one terminal task. At the first stage a decision tree on individual challenge bits chooses an owner and one of the allowed justifications on page~3. Initialization always uses $i$. The terminal task chooses a factor refusing the proposed bad word. This choice is fixed on all further extensions of that leaf. The second stage may split further on individual wires of the direct test for that owner alone, including arithmetic wires. Each path has at most $s$ decisions, with no repeated variable on the path. Let $N$ count the combined leaves over all tasks.
+
+A local test consists of the actual gate definitions of the owner and common challenge logic with the appropriate validity conditions asserted, the path assignment, and the negation of the chosen justification. For example, a blocking test asserts all three old outputs of $C_j$. It has no hypothesis about another component. For initialization use the true initial word, for a step the four indicated windows, and for a terminal test a word with bad first record.
+
+\hd{Leaf bound}
+Require an explicit refutation of at most $s$ bits, or an unsatisfiable core of the restricted local test of gate-incidence treewidth at most $\lfloor\log(s+2)\rfloor$. In the latter option one may first derive unit literals with a checked derivation of at most $s$ bits and simplify. Count its indices and the decomposition in the local data. The incidence graph has a vertex per wire and per selected gate relation, joined at each occurrence, with units as unary relations. A core may discard relations. Every selected ordinary relation has scope at most three.
+
+\pg{04 \quad TRANSFER}{The additive proof bound}
+\begin{thm}\label{parts}
+Let $\hp$ require the slack on page~1 and an ordinary index circuit of at most $s$ bits specifying the data of pages~3--4. Given $i$ it prints $C_i$. Given a task and a partial path it prints the next test or the prescribed justification and stage information. All local interfaces, $w$, and individual predicate descriptions fit $s$. Leaf witnesses may be separate. Indices are explicit, and $s\ge n$. Then $\hp\Rightarrow\PP\ne\NP$.
+\end{thm}
+\begin{proof}
+First, every leaf has an ordinary proof constructible in polynomial time in $n+s$ from its witness. For the width alternative replace a relation vertex in every bag by its at most three variables. Occurrences stay connected because each incident variable meets that relation in a bag. Bags have size $O(\log(s+2))$. Eliminate variables by removing leaf bags, first deleting variables absent from their parent. Clique fill stays within bags. Recording all distinct non-tautological resolvents costs at most a polynomial in the number of variables times $3^{O(\log(s+2))}$. Eliminating a pivot preserves satisfiability since incompatible demands on it falsify a resolvent. Lift restrictions by adding the disjunction falsified by the fixed literals to every line and resolve against the derived units. This is the ordinary width argument of U3543.
+
+For the step target $i$ let $V$ be the step violation flag and $Y_i$ its new factor output. Under $V$ the three old conjunctions are true, so the relevant old factor outputs follow down their AND paths. Under $\neg Y_i$ a preservation test fails. A blocking test already fails under $V$. Thus each leaf derives $\neg V\vee Y_i$ guarded by the negated path, with at most logarithmic AND-path overhead per used output. More explicitly, reason under the path and the negation of the desired clause, derive the local assumption units and append the local contradiction. Discharge the assumptions by weakening each proof line with the guard, using tautologies for assumption lines. If a pivot occurs in the guard, weaken the parent containing that same sign to the guarded resolvent. Resolve sibling paths, retaining the appropriate child if the parent contains the split literal. Combining all $Y_i$ through their AND tree contradicts $V$. Initialization is identical with no old outputs. At the terminal flag every output must be true, contradicting the chosen factor. The three flag exclusions contradict asserted violation.
+
+Consequently the flat certificate has $N\poly(n+s)$ bits. The same multitape time suffices given the short data and witnesses. Stream the trees in depth-first order. Batch all requests for offsets or earlier lines, sort by source, merge with their directory and sort back by destination as in U3539. Each record has polynomial length since $\log N=O(s+\log m)$ and $\log m\le s$. A logarithmic number of merge passes suffices. No search call on the flat certificate is needed.
+
+\pg{05 \quad OBTAINING THE DATA}{Only short searches use the collapse}
+Assume $\PP=\NP$. At a unary cap $s$, guess the index circuit, $m$, field lengths and width. Use checked canonical encodings. Well-formedness and the leaf obligations are in a fixed level of the polynomial hierarchy. Universally challenge a task and proposed path. Replay the index circuit, reject a failed syntax or termination condition on a valid path, and demand an existential local witness at each leaf. Unsatisfiability of a small residual core can be checked by universally ranging over its assignments. No long conjunction need be written for this test. All short predicates with any prescribed prefix are in $\PP$ under the collapse.
+
+An upper bound on the actual number of leaves must also be obtained without enumerating an overlarge candidate. A ticket here is just a task and a valid full path with unique padding. For $b=0,\ldots,n$ ask for $b+1$ binary linear maps into $b+1$ bits isolating every ticket among tickets under some map. This is the U3539 test. If $N\le2^b$, a random map fails a fixed ticket with probability less than $1/2$ by a union bound. Independent maps suffice by a second union bound. Conversely assigning each ticket an isolating map and bucket is injective. Thus there are at most $(b+1)2^{b+1}$ tickets. Failure has a short witness consisting of a ticket and a distinct collider per map.
+
+Try $b$ in increasing order. Recover the outer data by prefix search and obtain local witnesses similarly as each leaf is visited. The first successful budget gives at most $4(n+1)N$ leaves relative to any feasible plan in the slack regime. Round $s$ up to a power of two, retaining the original interface widths, so feasibility persists. A single deterministic producer prints a candidate in $N(n+s+2)^{O(1)}$ steps. The first stage covering its code, unary cap and time costs at most
+\[
+ N^d(n+s+2)^{O(1)}<2^n
+\]
+eventually on the stated sequence. This contradicts page~2.
+\end{proof}
+
+\hd{Reading the budget}
+One need not bound the width of the conjunction. If there are $2^{o(n)}$ factors and first-stage leaves, each requiring at most $2^q\poly(n+s)$ second-stage cases and $s=2^{o(n)}$, then $q\le(1-\epsilon)n/d$ suffices. More generally the theorem charges the sum of the actual leaf counts. An exponentially large collection requires the short index circuit and pays for every printed leaf. An arbitrary exponential list is not free advice.
+
+\pg{06 \quad A SEMANTIC ENTRY CONDITION}{Completing only the requested values}
+Here is one way to supply the predicates on pages~3--4. It removes a common residual bound and the need to specify a generator of the completed tables. Use $2^{o(n)}$ total bits for a list of factors, their structural data and first-stage trees, and the auxiliary circuit below. All factors use the same $w=2^{o(n)}$. No second-stage proof is assumed.
+
+\hd{Independent partitions}
+For each factor $i$ take its own forest within time and position bits, with no edge between the fields and excluding the top time bit. Let $q_i\le(1-\epsilon)n/d$ be its edge count. The class of an atom is the vector $e$ of XORs on these edges. One root per component, together with $e$, recovers the raw address. For each $i$ use its own binary tree on these roots, the top time bit and the word positions. Under each subtree the word positions form an interval or are empty. A bottom-up table at a node reads a leaf letter or two child labels and emits one of $K=2^{o(n)}$ labels. A root output table gives a Boolean result. Tables may differ arbitrarily across classes.
+
+Each first-stage leaf imposes the signed disjunction of page~3 on its owner for all legal challenges in the leaf. For an initial or terminal test this is one literal. In a step test, the owner's occurrences may refer to distinct XOR classes. If they all lie in one class, assign the whole disjunction there. Otherwise a short auxiliary circuit on the task, leaf and challenge designates one participating class. Impose there only the disjunction of the literals in that class. No other class needs to resolve this challenge.
+
+\begin{thm}\label{completion}
+Suppose every $(i,e)$ separately admits some table of the stated size satisfying all its assigned disjunctions, on an unbounded sequence with the displayed budgets. Then $\PP\ne\NP$. The previous $\hf$ of U3544 suffices for this premise.
+\end{thm}
+\begin{proof}
+Any independent choices work because satisfying a subdisjunction satisfies its parent. Under $\PP=\NP$, for given $i,e$ choose the first table by prefix search. The question is existential over a table of polynomial length in $n+w+K$ and the short data, universal over challenges and tasks, with a polynomial check. Unroll this deterministic algorithm with the metadata fixed and $e$ free. It gives a subexponential row generator. For each possible row make a separate copy with its index fixed. Only the controls remain as inputs to these copies. The lookup on live labels is performed separately. The entire circuit for each factor costs $2^{o(n)}$ bits. We do not store the $2^{q_i}$ possible tables.
+
+\pg{07 \quad WIDTH AFTER SELECTION}{Why independent orders do not interact}
+Use the owner's $q_i$ control wires in the raw middle copy as second-stage splits. All copies are physically present in the direct test, even when the task is initialization or termination. The carry into the next bit of an increment is the present carry AND the current bit. A borrow uses the complemented bit. Each chain drops at most once. Split on the first drop in each of the constantly many shift and high-bit test chains, with polynomially many joint patterns. After the split a shifted bit is a literal of its raw bit. Each translated edge value is its old XOR plus the two flip bits modulo two. Constant-size resolution over its endpoints derives this value. Constant arguments are immediate, since edges stay within their field. The generators now evaluate by unit propagation.
+
+For clarity, let $\ell=\lceil\log(n+w+2)\rceil$. The direct initial decoder retains the low $\ell$ position bits and the flags for higher bits all zero or all one. Otherwise the window misses the input. Each initial record can be decoded locally using the low bits, increment by its offset, and the fixed padded input. Discard unused gates. Retain the low $\ell$ bits, flags, selector, top time bit, first word record and root outputs in all bags. Put the input and output labels of the owner's constant number of copies at each tree node in one bag. Scan lookup rows on attached paths with running accumulators and the interface labels. Hang each forest from its root-bit leaf, using constant-size bags per edge. Route the three old word inputs and the update through the corresponding word leaves. Only a constant number of raw records and validity wires cross any tree edge by the interval property. This gives width $O(\log(K+1)+\ell)$ as in U3544. Guard literals restrict individual inputs and do not increase this width.
+
+The resulting local proofs cost $2^{o(n)}$ bits per second-stage case by page~5. The index circuit can store the complete subexponential list of factors and first-stage trees. Hence under the collapse $\hp$ holds, contradicting Theorem~\ref{parts}. All exceptional carries were included. The high-coordinate version of U3544 can also be used separately for each owner.
+
+Finally $\hf$ assumes one short true invariant whose class restrictions have at most $K$ distinct outside functions at each subtree cut on a common tree. For one factor take preservation everywhere. On mixed challenges use the old circuit to select a true literal and its class. For each class identify two subtree assignments if their functions of outside variables agree. Substituting each child in turn shows that its two labels determine the parent label. These tables reproduce the old circuit, proving the comparison.
+\end{proof}
+
+The remaining expense is the assignment of mixed challenges and the existence of small tables for all assigned obligations. Strict weakness on this particular run is unknown.
+
+\pg{08 \quad AN UNCONDITIONAL TEST}{Which intervals may forget their contents?}
+Now specialize to $w=1$ on the unchanged rejecting run. Pick a set of positions including the origin. For each selected $p$ partition the integer times $[0,T]$ into nonempty consecutive intervals. There are $M$ intervals in total. A label $A_{p,J}\subseteq\Gamma$ gives the symbols allowed throughout $J$. Outside selected positions allow all symbols. We ask whether \emph{some} labels prove rejection.
+
+\begin{thm}\label{interval}
+There is an exact Horn test with $O(M)$ facts and rules for the fixed alphabet. A successful schedule yields an explicit invariant and ordinary resolution proof of total encoded length $(M+1)\poly(n)$. The unlabelled schedule can be tested and a certificate printed on deterministic multitapes in $(M+1)^2\poly(n)$ steps.
+\end{thm}
+\begin{proof}
+Use one Boolean variable per interval and symbol, meaning permission. Insert the authentic initial symbols at selected positions. For a selected target $p$ overlay the partitions at $p-1,p,p+1$ at time $t$ and that at $p$ at time $t+1$, on $0\le t<T$. Each outside position contributes a single unrestricted interval. In each constant stretch and for each $(u,v,z)\in\Gamma^3$ insert
+\[
+ A_{p-1}(u)\land A_p(v)\land A_{p+1}(z)
+       \ \Longrightarrow\ A'_p(f(u,v,z))
+\]
+using the indicated interval variables and deleting unrestricted premises. Require every nonrejecting terminal symbol at the origin absent. Each boundary occurs in at most four shifted lists. The total overlay size is linear, including the endpoints.
+
+Close the initial facts by these positive implications. All closed labellings contain this least one by induction on the additions. If a forbidden variable is reached, no labelling on the schedule works. Otherwise the least labelling works, because the overlay represents every transition. This is ordinary Horn propagation \cite{dg}, with cycles allowed. Use at most $O(M)$ synchronous passes, each implemented by sorting premise requests, merging the current truth table and grouping implications by head. Each pass costs $(M+1)\poly(n)$ because $\log M=O(n)$. We charge the passes rather than assuming constant-time random access.
+
+\hd{Removing restrictions irrelevant to the conclusion}
+Start at the absent terminal variables required for rejection. For every rule with a retained absent head choose just one absent premise and retain it. Iterate to closure, processing a retained head only once. Each such premise exists by the computed labelling. Now forbid only the retained variables. Initialization is still valid and every forbidden head still has a forbidden premise for every incoming rule. This yields a permissive invariant. Cycles in this backwards support do not matter because every concrete step advances time. This traversal fits the same quadratic budget.
+
+\pg{09 \quad FROM LABELS TO PROOFS}{A short proof for every successful schedule}
+Make one predicate per interval, computing
+\[
+  (p\ne p_*)\ \vee\ (t\notin J)\ \vee\ (z\in A_{p_*,J}).
+\]
+Use ordinary comparisons. Each factor has a constant number of residual functions on a suitable tree, with no XOR splits. For example, read $p$ and $t$ most significant bit first, then the symbol. A tree shaped as a comb uses the constant number of comparison states on prefixes, with individual bits on its side leaves.
+
+For a step task isolate $p=p_*$, splitting at the first mismatch. Off that address the target permits the head. At $p_*$ classify time by the overlay stretches for which $t+1\in J$, treating the complement separately. A binary prefix tree for the endpoints needs $O(n)$ vertices per endpoint, including tests for invalid times. Each actual stretch belongs to just one target interval. Test the constant number of record bits. For a permitted head use preservation. For a forbidden head use the retained premise as blocker. For an invalid word or time validity suffices. Initialization uses the initial fact and the terminal task uses the final interval at the origin. The total number of cases over all tasks is $(M+1)\poly(n)$.
+
+Each local contradiction has a polynomial proof in $n$. Sweep bit columns of the direct comparators, shifted addresses and equality tests together. Only a constant number of carry and comparison bits and fixed record outputs need cross a cut. For the initial decoder keep the $O(\log n)$ low bits and the two high flags as on page~8. Units on individual bits do not raise the width. Page~5 now applies. With supplied labels we can identify a blocker in each overlay by inspecting the three old labels. Sorting and merging endpoint lists gives the trees and the proofs in $(M+1)\poly(n)$ multitape time, using the numbering convention on page~4. Here the trees are supplied explicitly. No short index generating them is assumed.
+\end{proof}
+
+\hd{An unconditional bound for the diagonal run}
+Use all positions and the maximal constant runs of $X_t(p)$, allowing their unique authentic symbols. These labels work. At most the departure and arrival cells change in a single physical step, so
+\[
+ \boxed{M\le L+2T,\qquad |y|\le T\poly(n).}
+\]
+Generate the labelled list by sorting the initial records and the change log from a sequential simulation. Printing the unpruned proof takes $T\poly(n)$ time. The pruned labels have the same size bound. Nothing here bounds $M$ by $2^{o(n)}$.
+
+\pg{10 \quad FASTER CLOSURE}{A square-root boundary for interval rules}
+\begin{thm}\label{fast}
+The test, pruning and proof construction of Theorem~\ref{interval} take $O(M^{3/2}\poly(n))$ deterministic multitape time.
+\end{thm}
+\begin{proof}
+Use the positive implications, initial facts and one dummy occurrence per variable at its interval start. Call these events. An implication is dated at the first time of its overlay stretch. Every variable it mentions is at one of three adjacent positions and its interval contains the event date or its successor. These two properties survive taking arbitrary subsets of events.
+
+\hd{Partition a set of $h$ events}
+For $h$ above a fixed constant let $b$ be a power of two in $[\sqrt h,2\sqrt h)$. Partition the physical ring into strips of $b$ positions with a common offset. If $b>L$, use one strip. Otherwise $b$ divides $L$. At most two offsets out of $b$ split the positions of any event. Try the $b$ offsets by scans to leave $O(\sqrt h)$ crossing events as individual children. Sort the rest by strip and date, breaking ties deterministically. In each strip make consecutive children of at most $\lfloor h/2\rfloor$ events. There are only $O(1)$ cuts internal to strips. The number of strips need not be small.
+
+The interval of a variable in two time chunks of a strip contains the last date before the cut or its successor, since the interval is connected. At most $2b|\Gamma|$ variables do so at one cut. Different strips use different variables. Including all incidences of the crossing events, there are $O(\sqrt h)$ pairs of a child and a variable shared with another child. Indeed a variable in $j\ge2$ time chunks spans at least $j-1$ cuts, and a crossing occurrence adds at most one new child and one previously uncounted internal incidence.
+
+Group consecutive children greedily into groups of at most $\lfloor h/2\rfloor$ events. Two successive groups together exceed the capacity, so there are $O(1)$ groups. Grouping cannot increase shared incidences. Recurse on these groups down to constant size, leaving the events themselves unchanged. Construction costs $O(h^{3/2}\poly(n))$ at this node, including sorting. The sum is geometric since children have at most half the events and their sizes sum to $h$.
+
+\pg{11 \quad CHARGING REVISITS}{Saturating the pieces without random access}
+\hd{Persistent truth values}
+Each node keeps local copies of the variables occurring in its events. Initially all are false. On its first call saturate each child at least once. Send newly true parent variables into all children containing them and return newly derived truths to the parent. Revisit a saturated child only if it receives a new truth. At constant size compute ordinary closure. Copies and their flags persist between calls. After all pending work finishes each child has the same values as its parent on their common variables. Every asserted bit follows from the original facts, and every original implication is respected. This proves least closure.
+
+At a node of size $h$, a child visit after initialization is charged either to a newly communicated variable shared by children here or to a truth entering the node from outside. A variable private to one child need never be echoed back to its sender. Count actual changes only. The first kind costs $O(\sqrt h)$ visits over the entire lifetime of the node. For the second kind follow the new bit down the unique child containing it until it first branches. At a branch the transmissions can be charged to that node's own shared incidences. Each incidence sends a true bit at most once. Initial visits are charged separately.
+
+\hd{Sequential cost}
+Keep the subtree records contiguous, with keys and flags for each copy. A subtree of size $h$ events occupies $h\poly(n)$ bits since its depth is $O(\log M)=O(n)$. One visit can scan and sort the parent and child directories, reposition the heads and update the flags within $h\poly(n)$ time at the parent, apart from recursive work. On a path of private transmissions sizes decrease geometrically, so all scans down and back on that path cost at most the same order as its starting scan. Empty wake-ups are avoided by comparing flags in the scan following each return. Thus the total, including initialization, is at most
+\[
+ \poly(n)\sum_{\text{nodes }v}(1+\sqrt{h_v})h_v
+       = O(M^{3/2}\poly(n)).
+\]
+For pruning, select an absent premise by a sorted join and replace each relevant rule by the reverse unary implication to that premise. Seed the forbidden terminal symbols. Both event properties still hold, so a second closure has the same bound. Apply page~10.
+\end{proof}
+
+\pg{12 \quad A NECESSARY COST}{How much time information can disappear?}
+\begin{prop}\label{delay}
+For any valid invariant at any width, write $D_{t,p}$ for the permitted words at $(t,p)$. Call $(t,p)$ a loss if $D_{t,p}\not\subseteq D_{t+1,p}$. Trace a path back from $(T,0)$. From $(t+1,p)$ stay at $p$ at time $t$ if there is no loss. At a loss choose any of $p-1,p,p+1$ at time $t$. Let $r_*$ be the maximum number of losses on one such path. Every authentic origin record from time $r_*$ through time $T$ signals rejection. For $M$ intervals at $P$ selected positions, $r_*\le M-P$.
+\end{prop}
+\begin{proof}
+Let $a(t,p)$ be the maximum path count starting at $(t,p)$, initially zero. We prove that $D_{t,p}$ contains the authentic words at position $p$ from all physical times $s\in[a(t,p),t]$. At a loss the new count is $1+\max_{|i|\le1}a(t,p+i)$. Each required $s$ has the three overlapping authentic words at $s-1$ permitted at time $t$, so the update proves membership. Without a loss the count stays $a(t,p)$, the old words remain permitted, and the authentic next word follows by the update. At $(T,0)$ apply the terminal test. Each loss uses a distinct interval boundary on a path.
+\end{proof}
+
+If the last origin record failing the rejection test occurs at $\tau$, one path needs at least $\tau+1$ losses. Simultaneous changes far apart cannot be added together. One may replace losses by all scheduled boundaries for a necessary test without labels. This only gives a path more choices, including staying in place.
+
+For a dedicated rejection marker first set after timeout, a step-by-step simulator forces at least $2^n$ losses. The final-output specification alone does not require such a marker. A short circuit can express exponentially many changes by testing a clock bit.
+
+\begin{prop}\label{printer}
+No fixed deterministic multitape algorithm prints successful unlabelled schedules for this source in time $g$ with
+\[
+ d\log\big(g+M^{3/2}+n+2\big)\le(1-\epsilon)n
+\]
+infinitely often, for any fixed $\epsilon>0$.
+\end{prop}
+\begin{proof}
+Compose the algorithm with Theorem~\ref{fast}, ignoring the unary parameter. The running time on successful lengths is at most $(g+M^{3/2}+n+2)\poly(n)$. For large such lengths the stage covering this fixed program and time finishes before $2^n$. Its output would pass $R$, contrary to page~2.
+\end{proof}
+
+This bounds uniform acquisition. Existence of short schedules remains a separate question.
+
+\pg{13 \quad TWO SEARCH TARGETS}{How to use the schedule test under collapse}
+\begin{prop}\label{targets}
+Either of the following on an unbounded sequence would imply $\PP\ne\NP$, for fixed $0<\epsilon<1$.
+\end{prop}
+\textbf{Unlabelled version.} A single fixed polynomial-hierarchy predicate on $(x_n,p,t)$ describes the starts of a successful schedule with $M\le 2^{2(1-\epsilon)n/(3d)}$. Each selected position has a start at zero. Labels need not be described.
+
+\textbf{Labelled version.} A valid width-one predicate of circuit length $s=2^{o(n)}$ has at most $M\le 2^{(1-\epsilon)n/d}$ constant runs of its allowed symbol sets. Count all runs at the origin and at every position ever restricting a symbol, including the unrestricted gaps there. The other positions cost nothing.
+
+\begin{proof}
+Under the collapse, testing whether a prefix extends to a start in the first version takes polynomial time. A traversal visiting only prefixes with completions and their children lists all starts in $(M+1)\poly(n)$ time. Theorem~\ref{fast} and Proposition~\ref{printer} give a contradiction.
+
+In the second version the predicate itself is unknown. Use a unary cap rounded to a power of two as on page~6. Guess the circuit and check all local obligations universally. Define a ticket by a position, two endpoints and a constant alphabet subset. Require the position to count, the subset to be the allowed set throughout the interval, and any existing adjacent times to have a different set. This is a fixed polynomial-hierarchy test on short data. Every maximal run has exactly one ticket.
+
+Apply the isolation test on page~6 to this ticket set. Even with the extra quantifiers, finding an admissible circuit with the first feasible budget, then listing its tickets by prefix queries, takes $(M+1)\poly(n+s)$ time under collapse. There are at most $4(n+1)M$ tickets for the recovered circuit. Their labels already satisfy the local implications. The labelled construction on page~10 prints an accepted certificate within the same time bound. The search through the first stage covering this producer costs $(M+1)^d(n+s+2)^{O(1)}<2^n$, impossible.
+\end{proof}
+
+\hd{Which target to pursue}
+The first version can discard all symbol predictions. The second recovers the larger exponent by avoiding explicit closure. Both pay for every run. When Proposition~\ref{delay} precludes short schedules, Theorem~\ref{completion} still permits a predicate oscillating at every step with constantly many states. That is the reason to keep the factorized approach separate.
+
+
+\pg{14 \quad CONTROL FAMILY}{Separate factors can save exponential width}
+\begin{prop}\label{gap}
+There is a specified valid width-one predicate for a simple rejecting process with polynomially many constant-state factors and polynomial verification work by the local rules, whereas its single-tree representation with $q$ forest controls and $K$ labels satisfies
+\[
+ q+O(\log(K+1))\ge 2n .
+\]
+This concerns the same predicate on the two sides, not the smallest invariant of the process.
+\end{prop}
+\begin{proof}
+Use a binary alphabet, initially all zero, with the update copying the center and rejection signalled by zero. Take $k=2n$ and $b=32k$ independent low position bits in a sufficiently large ring. As in the distance argument of U3546, a systematic binary linear code of length $b$, dimension $k$ and distance above $b/4$ exists. For a uniform $31k$ by $k$ matrix $A$ and fixed nonzero $u$, $Au$ is uniform. The probability that its weight is at most $8k$ is at most $2^{8k}(3/4)^{31k}<2^{-4k}$ by applying Markov's inequality to $2^{-\mathrm{wt}(Au)}$. Take the union bound and use $(u,Au)$. Choose a coset $D$ excluding zero.
+
+Permit zero everywhere and one exactly on $D$ in those $b$ bits. One factor per affine check allows zero or requires that check. Each has a constant-state parity computation. Its center input alone proves preservation, and one check fails at the origin. The local tests have polynomial proofs by a bit sweep keeping parity and ripple states. No control edges are necessary.
+
+Conversely fix time, symbol one and the other position bits. For each fixed control vector encode its forest equations and bottom-up transitions as relations on bit variables. The primal graph has bags of size $a=O(1+\log K)$ by placing the child and output labels together and hanging forests from their roots, retaining the raw position vertices. Assign each of the $b$ free bits to a containing bag. A weighted tree centroid and another centroid in each remaining component of weight above $b/4$ remove at most four bags and leave weight at most $b/4$ per component.
+
+For fixed removed values, two projected solutions differing in any component would allow replacing that component alone, preserving all relations while changing between one and $b/4$ bits. This violates the distance. Hence $2^k\le2^q2^{4a}$. The all-zero singleton invariant is easy, so this is no lower bound on the optimal proof or on the evaluator of page~2.
+\end{proof}
+
+\pg{15 \quad BARRIER TEST}{Where ordinary gate structure matters}
+We apply the distinction of U3540 to the new implication. This is a specified test of a conditional argument. The source of page~2 and its entire authentic history stay ordinary. Only the auxiliary predicates and their local tests acquire oracle access. In particular the proof-search program is never given the oracle.
+
+\begin{prop}\label{lift}
+Allow a Boolean oracle relation as one gate vertex in the incidence graph, counting every port in the encoding. Alternatively allow its multilinear extension at Boolean points. In both lifts of $\hp$ a single recursive oracle $O$ makes the structural condition true at every sufficiently large length while
+\[
+ \PP^O=\NP^O=\NP^{\widetilde O}=\mathsf{EXPSPACE}.
+\]
+\end{prop}
+\begin{proof}
+Reserve one tag for an exponential-space complete language under polynomial-time reductions. Reserve a disjoint tag for each authenticated record-bit request $(1^n,t,p,j)$, returning the indicated bit of $X_t(p)$ on $x_n$. These bits are computable in exponential space by direct simulation. Return zero off the specified domains. To answer a multilinear query, sum over the Boolean cube with its usual interpolation weights in the explicitly represented finite field. This reuses exponential space. Polynomial-time nondeterministic computations with either interface can be explored exhaustively in exponential space, while either interface suffices for the complete language at Boolean points.
+
+Use $w=1$, one factor testing exact equality with the authentic record, and no splits. All three local tests are unsatisfiable with the true oracle. Sweep address columns while retaining the constantly many oracle relation vertices, their outputs, the word and selector bits and the ripple state. Process tag pins separately. The initial decoder on $x_n$ needs only comparisons with the input interval and the fixed exceptional positions, or retain the low $O(\log n)$ bits as on page~8. Thus incidence width is $O(\log n)$. A sufficiently large polynomial cap pays for this width, the ordinary index printing the tagged queries and the decompositions. The leaf count is constant.
+\end{proof}
+
+The broken inference is on page~5. Replacing a relation vertex by its whole scope can introduce the entire address. So this structural implication fails under the indicated Boolean and algebraic lifts. This does not certify that an eventual separation avoids every relativization, or that the missing ordinary bound has been obtained. We use the separation direction of the algebrization test in \cite{aw}.
+
+\pg{16 \quad REMAINING QUESTION}{What the evaluator still has to supply}
+\hd{The narrowest unresolved step in this argument}
+For the actual program, find a subexponentially described collection of factors, guard trees and mixed-class choices meeting page~7, or directly establish the total leaf budget on page~1. The harder cases include interrupted simulations and the contents of work tape cells capable of changing which proof is checked. Knowing a defective line in each finished candidate does not control those cells.
+
+The interval analysis proves constant residual complexity per factor without any assumption. It also charges one factor per interval. The missing estimate is on the number or joint description and proof cost of the necessary factors. The fixed output makes the authentic singletons valid. It supplies no small uniform generator of the individually relevant facts. In particular, no advantage follows from simply assigning an uncharged Boolean feature to an address.
+
+\hd{Sources and scope}
+U3483 fixes the self-input. U3539 supplies the count test and line routing. U3543 and U3544 supply the earlier width and address arguments. The distance comparison adapts U3546. The backwards selection parallels U3508 and U3513, with a different proof gate. The oracle experiment uses U3540. The accompanying ledger identifies original proofs, comparison sources and the scope of the finite checks.
+
+Relative induction in model checking \cite{ic3} motivates proving only needed claims. The flat proof construction uses case recombination \cite{hb}. The residual labels are related to tree decision diagrams \cite{tree}. Neither implementation heuristics nor the finite checks establish a bound on the diagonal sequence. This manuscript makes no claim of independent formal verification or priority.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{dg} W. F. Dowling and J. H. Gallier. \href{https://doi.org/10.1016/0743-1066(84)90014-1}{Linear-time algorithms for testing the satisfiability of propositional Horn formulae}. Journal of Logic Programming 1, 1984.
+\bibitem{aw} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A new barrier in complexity theory}. ACM Transactions on Computation Theory 1, 2009.
+\bibitem{ic3} A. R. Bradley. \href{https://theory.stanford.edu/~arbrad/papers/IC3.pdf}{SAT-based model checking without unrolling}. VMCAI, 2011.
+\bibitem{hb} M. Heule and A. Biere. \href{https://cca.informatik.uni-freiburg.de/papers/HeuleBiere-LPAR15.pdf}{Compositional propositional proofs}. LPAR, 2015.
+\bibitem{tree} F. Capelli, Y. Choi, S. Mengel, M. Mu\~noz and G. Van den Broeck. \href{https://doi.org/10.4230/LIPIcs.SAT.2026.10}{A canonical generalization of OBDD}. SAT, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
