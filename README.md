@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Short local derivations for a fixed rejecting computation · December 22, 2026
+
+[Eight-page paper](latex/ranked_clauses_2026-12-22/Ranked.pdf) · [LaTeX](latex/ranked_clauses_2026-12-22/Ranked.tex) · [Checks and ledger](latex/ranked_clauses_2026-12-22/) · [Earlier fixed-source theorem](latex/conditional_proof_carrying_fixed_source.tex)
+
+**Conditional only. P versus NP remains open.** Theorem 4 proves H_PC ⇒ H_rank ⇒ P ≠ NP for U3483's original program, input, checker and clock. The earlier hypothesis required a subexponential explicit refutation. The new hypothesis allows up to 2^⌊n/(4d)⌋ essential clauses, where d is the fixed search overhead exponent. Each clause can have its own short derivation. An earlier, stronger clause can replace a later one by weakening. A three-block search isolates essential clauses and pays separately to assemble the full explicit proof under P = NP.
+
+The two formats differ exponentially on ordinary expander contradictions. Strictness on the fixed computation and the required local upper bound remain open. Pages 7–8 separately extend the four-input error analysis to an equivalence test at constant excess AND count and show NP-completeness of finding whether an exposing square exists at polynomially growing excess. Neither barrier bypass is established.
+
 ## HC57 · Eight-factor tests for shared proof circuits · December 22, 2026
 
 [Six-page paper](latex/HC57/HC57.pdf) · [LaTeX](latex/HC57/HC57.tex) · [Checks and ledger](latex/HC57/)

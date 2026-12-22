@@ -1,0 +1,4 @@
+Prefix-tree proof lines checked: 1012
+Isolation sets checked: 162
+Circuit checks: 240 full column rank: 128 deficient: 112
+All assertions passed. No test establishes the asymptotic hypothesis.

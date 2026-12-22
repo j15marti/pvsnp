@@ -1,0 +1,213 @@
+% Standalone. Compile with Tectonic or twice with XeLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.97in,headheight=16pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{183449}
+\definecolor{teal}{HTML}{00665D}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Short local derivations for a fixed rejecting computation}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Short local derivations}
+\fancyhead[R]{\small\sffamily\color{teal}CONDITIONAL RESULT}
+\fancyfoot[L]{\small\sffamily 22 December 2026}
+\fancyfoot[R]{\small\sffamily Proof complexity \quad / \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\pc}{H_{\rm PC}}\newcommand{\rc}{H_{\rm rank}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\pg}[2]{\newpage{\small\sffamily\bfseries\color{teal}#1\par}\smallskip
+{\LARGE\sffamily\bfseries\color{ink}#2\par}\medskip}
+\begin{document}
+{\small\sffamily\bfseries\color{teal}RESEARCH NOTE \quad / \quad FIXED PROGRAM, EXPLICIT CHECKER\par}
+\medskip
+{\raggedright\fontsize{23}{27}\selectfont\sffamily\bfseries\color{ink}Short local derivations for a fixed\\rejecting computation\par}
+\medskip
+{\large\itshape A conditional separation with a bound on essential clauses\par}
+\medskip
+\textbf{Status.} We prove the implications
+\[
+ \boxed{\qquad \pc\ \Longrightarrow\ \rc\ \Longrightarrow\ \PP\ne\NP.\qquad}
+\]
+Both premises are open. Neither an unconditional separation nor a way past relativization and algebrization has been established.
+
+\hd{What changes}
+A fixed program searches for an explicit resolution proof certifying that its own bounded run rejects. Soundness forces rejection. The earlier condition $\pc$ asks that one whole certificate have $2^{o(n)}$ bits along a subsequence. We keep the program, input, clock and proof checker fixed. We change only the mathematical condition sufficient for producing that certificate under $\PP=\NP$.
+
+Let $d\ge1$ be an integer upper bound on the exponent of the fixed search overhead on page~2. Put $b=\lfloor n/(4d)\rfloor$. The new condition permits up to $2^b$ essential intermediate clauses. A short circuit recognizes clauses with ranks and existential witnesses. A clause is redundant if a strictly stronger clause is available no later, or the same clause is available earlier. Each remaining clause needs a short derivation from the formula and clauses of smaller rank. These derivations can be chosen independently.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Resource & Earlier condition & New condition\\
+\midrule
+Invariant description & $2^{o(n)}$ & $2^{o(n)}$\\
+Proof data charged locally & Entire proof & One derivation\\
+Essential conclusions & At most $2^{o(n)}$ & Up to $2^b$ in the set\\
+Proof organization & Explicit list & Local choices\\
+Original checker receives & Explicit proof & Explicit proof\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Why expansion can fit}
+We use a three-block search on short descriptions, then perform many separate short searches. The unknown polynomial exponent from $\PP=\NP$ applies to local size. Expansion is charged separately, even when all local proofs could be searched for in parallel. Linear maps isolate essential clauses so the global search cannot return an excessively large set.
+
+The formats separate on ordinary expander contradictions (page~6). Strictness on this particular computation remains unknown. Page~7 gives a separate limit on the four-input error test that motivated the search for a different argument.
+
+\pg{01 \quad THE UNCHANGED SOURCE}{Why the bounded run always rejects}
+Fix the conventions of the proof-carrying invariant construction (U3483), described here to specify the comparison. The result holds for each fixed implementation with these properties. Every logarithm is binary.
+
+\hd{Simulation and windows}
+On an $n$-bit input $x$, $n\ge2$, the ordinary universal machine $U$ simulates the self-delimiting prefix program on all of $x$ for $2^n$ simulated steps. Invalid input and timeout return zero. The actual single-tape implementation uses a polynomial simulation overhead. It writes the answer at the origin and idles to $T=2^{cn}$ for a fixed sufficiently large integer $c$. Use cyclic positions modulo $8T$, so the authentic computation has no boundary interference. There is a finite record alphabet, a radius-one update completed on malformed neighborhoods and a predicate for a rejecting record at the final origin.
+
+A unary width $1\le w\le 8T$ and an explicit circuit $C(t,p,z)$ describe permitted $w$-record windows starting at $p$. Require all initial windows to be permitted. For $t<T$, if the three consecutive $w$-windows in a word of length $w+2$ are permitted at $p-1,p,p+1$, the updated middle window must be permitted at $(t+1,p)$. At $(T,0)$ every permitted word must start with a rejecting record. Induction on time proves rejection. Compile the disjunction of violations with explicit challenge bits, rejecting invalid challenge codes. Use the fixed Tseitin encoding with asserted violation output to get $F(x,w,C)$. Its size is polynomial in $n+w+|C|$.
+
+The unchanged checker $R(x,y)$ reconstructs $F$ and checks $y=(1^w,C,\pi)$, where $\pi$ is an explicit resolution refutation with weakening and optional tautological axioms. Charge all literal lists, prior indices and framing. Thus $R(x,y)=1$ implies $U(x)=0$.
+
+\hd{The program and its clock}
+At stage $k=1,2,\ldots$, program $G$ runs each program of length at most $k$ for $2^k$ steps from scratch on $(x,1^{2^j})$ for every $0\le j\le k$. For each halted candidate it checks the explicit output with $R$, returning one on the first success. There is no other accepting path. Unary inputs, one-bit output steps, universal simulation, proof verification and all trials through stage $k$ cost at most $O((n+2^k+1)^d)$ simulated steps of $G$ for fixed $d$. This follows from polynomial overhead per trial and fewer than $2^{k+1}(k+1)$ trials at stage $k$.
+
+Write $x_n=e_G0^{n-|e_G|}$ for the unchanged prefix and padding. If $U(x_n)=1$, an accepted proof implies $U(x_n)=0$. Hence $U(x_n)=0$ at every valid length. Certificates exist by tabulating the authentic width-one run, then resolving on all $O(n)$ free challenge bits after propagation. This gives only $2^{O(n)}$ bits.
+
+\pg{02 \quad THE NEW CONDITION}{Which clauses have to be proved?}
+A clause is a set of literals over variables of the reconstructed formula $F$. Fix canonical binary encodings, padded to a common declared length with checked delimiters. A record $a=(r,D)$ consists of a nonnegative binary rank and a clause. Write $r(a)=r$ and $D(a)=D$.
+
+\hd{Admission and redundancy}
+For a budget $s$, use an ordinary bounded-fan-in circuit $A(a,z)$. A well-formed record is admitted if $A(a,z)=1$ for some witness $z$. Ignore invalid keys. Let $K$ be the finite set of admitted records. Define
+\[
+ a'\preceq a\quad\Longleftrightarrow\quad
+ r(a')\le r(a)\ \text{ and }\ D(a')\subseteq D(a).
+\]
+A distinct such $a'$ dominates $a$. Let $K_*$ be the minimal elements of $K$. Each clause occurs at most once in $K_*$ because its least rank dominates all later copies. Witness multiplicity never increases this count.
+
+Require an admitted empty clause and, for every $a\in K$, either a witnessed dominator or a local derivation of $D(a)$ from $F$ and admitted clauses of strictly lower rank. A local derivation is an explicit proof in the original rules with additional premise references. Every additional premise includes its full record and admission witness. It need not be minimal.
+
+The combined description of $(1^w,C,A)$ with all interface lengths, ports and wire indices costs at most $s$ bits. Each key, admission witness and local derivation, including all its extra references, has length at most $s$ separately. A dominator is given by a key and witness. A local derivation may vary with the record. There is no assumption that a short circuit lists the records or outputs the local proofs.
+
+\begin{lem}[Expansion]\label{expand}
+These conditions imply a valid ordinary refutation. Given the $L=|K_*|$ minimal records and one local proof per such record, it can be written in $O((L+1)^2\poly(n+s))$ steps when $\log(L+1)=O(n+s)$.
+\end{lem}
+\begin{proof}
+Some minimal record has the empty clause. Process the minimal records by increasing rank, stopping as soon as the empty clause is derived. A minimal record cannot exhibit a dominator. For each cited premise $a$, finite descent gives $a_*\in K_*$ with $a_*\preceq a$. Its rank is strictly below the current rank. Look up the previous physical line for $D(a_*)$ and weaken it to $D(a)$ if necessary. Then copy the local proof with renumbered references. No same-rank dependency occurs. Store final line indices with records. Sorting by repeated scans and scanning the list once per premise cost at most the stated bound, including literal copies, binary indices and output. The checker sees only ordinary proof lines. Each block prints at most $\poly(n+s)$ bits after renumbering. Thus the length bound is $(L+1)\poly(n+s)$ even though sequential lookups may cost more.
+\end{proof}
+
+\pg{03 \quad INDEXING AND SEARCH}{A small test for a large set}
+Set $b=\lfloor n/(4d)\rfloor$. Define $\nu(n)$ as the minimum local cap $s$ on page~3 for $x_n$ with $|K_*|\le 2^b$. Define $\mu(n)$ as the minimum complete length of $y$ accepted by $R(x_n,y)$. Both are finite by the single-record construction on page~5. The scale $n$ always denotes the original input length, including padding. Our hypotheses are
+\[
+ \pc:\ \liminf_n\frac{\log(2+\mu(n))}{n}=0,\qquad
+ \rc:\ \liminf_n\frac{\log(2+\nu(n))}{n}=0 .
+\]
+We never assume a polynomial-hierarchy test for the exact cardinality bound.
+
+\begin{lem}[Isolation]\label{hash}
+If $|K_*|\le2^b$, there exist $b+1$ binary linear maps from the key space to $\bits^{b+1}$ such that each element of $K_*$ is alone in its bucket among $K_*$ for at least one map. Conversely, this property implies $|K_*|\le(b+1)2^{b+1}$.
+\end{lem}
+\begin{proof}
+For two distinct keys a uniform binary matrix collides with probability $2^{-b-1}$. A fixed key collides with some other minimal key with probability less than $1/2$. Across $b+1$ independent maps the probability of failure for any key is at most $2^b2^{-b-1}<1$. Conversely assign each key its first isolating map and bucket. This is injective. The calculation uses only pairwise collision bounds within one map \cite{vv}.
+\end{proof}
+
+\begin{lem}[Three quantifier blocks]\label{admit}
+At unary cap $s$, existence of the package on page~3 with the isolation property in Lemma~\ref{hash} is in $\Sigma_3^{\PP}$. The same holds with any prescribed prefix of the outer guessed data.
+\end{lem}
+\begin{proof}
+Guess $1^w,C,A$, an empty record and witness, and all maps. Their descriptions use $\poly(n+s)$ bits. Reconstruct $F$ and check syntax. Universally challenge a key and witness. If valid, require an existential reply giving a witnessed dominator or a local derivation checked line by line.
+
+For isolation, failure would consist of an admitted key and a distinct admitted collider for it under each map, all minimal. Universally challenge such a tuple, including admission witnesses. If the keys are well formed and all required collisions and admissions hold, demand a witnessed dominator of at least one member of the tuple. This is exactly the negation of failure. A challenge tag combines the two tests into one universal block followed by one existential block. The colliders may differ across maps. The tuple still has polynomial length. Prefix constraints affect only the first block.
+\end{proof}
+\hd{The distinction between size and admission}
+The proof uses the cardinality bound to obtain a package passing the polynomial-hierarchy test. The test can then return a package larger by a factor of $2(b+1)$. Its guarantee concerns the minimal records alone. Materializing the entire set $K$ could take far longer.
+
+\pg{04 \quad MAIN THEOREM}{Paying separately for search and expansion}
+\begin{thm}\label{main}
+For the same $G,U,x_n,R$ and the same $2^n$ simulated-step clock,
+\[
+ \pc\ \Longrightarrow\ \rc\ \Longrightarrow\ \PP\ne\NP.
+\]
+In fact $\nu(n)=\Omega(n)$ unconditionally. If $\PP=\NP$, then $\nu(n)>2^{\delta n}$ eventually for some fixed $\delta>0$.
+\end{thm}
+\begin{proof}
+For a complete proof, let $A$ admit only the rank-zero empty clause. Give it the whole refutation as its local proof. Fixed encodings cost at most $\poly(n+\mu(n))$. Thus $\pc$ implies $\rc$.
+
+For the unconditional bound, a fixed producer on $(x,1^s)$ can enumerate every short invariant and admission circuit. For each candidate enumerate all keys, witnesses, possible dominators and local proofs by nested exhaustive loops. Only a fixed number of loops is needed. Test the bound on the explicitly enumerated minimal set. Lemma~\ref{expand} then yields a complete proof. There are at most $2^{O(s)}$ strings in each loop, so the entire producer costs $2^{O(s)}\poly(n+s)$. Choose a power of two $s$ rounding $\nu(n)$ upwards by at most a factor of two. If $\nu(n)\le\kappa n$ for sufficiently small fixed $\kappa$, then the producer and the stage overhead fit below $2^n$ for large $n$, contradicting rejection.
+
+Now suppose $\PP=\NP$. Every fixed level of the polynomial hierarchy collapses to $\PP$ by induction on the quantifier blocks. Lemmas~\ref{hash} and~\ref{admit} let a single deterministic producer recover an isolating package by bitwise prefix search at the same rounded cap. It may recover a different package with up to $(b+1)2^{b+1}$ minimal records.
+
+Enumerate only minimal records by descending the binary prefix tree. A prefix extends to a minimal record iff some extending key and witness are admitted and every possible dominator witness fails. This is a fixed $\Sigma_2^{\PP}$ test. At most $1+2sL$ prefix queries suffice for $L$ minimal records. Obtain one derivation per minimal record by NP prefix search. Lemma~\ref{expand} gives a producer of time at most
+\[
+ t_0=2^{2b}(n+s+2)^a
+\]
+for some fixed $a$, increasing it to absorb constants and polynomial factors. All calls use the short descriptions. No call searches over the fully expanded proof.
+
+At the first stage $k$ large enough for the fixed producer code, $j=\log s$ and its runtime, $2^k=O(t_0)$ for large $n$. The cost through verification is at most $2^{2bd}(n+s+2)^{O(ad)}$. Since $2bd\le n/2$, choosing $\delta>0$ sufficiently small makes this below $2^n$ whenever $\nu(n)\le2^{\delta n}$ and $n$ is large. This would make $G$ accept, a contradiction.
+\end{proof}
+
+\pg{05 \quad A CONTROL FAMILY}{How much can the two proof formats differ?}
+\begin{prop}[Parallel case splits]\label{splits}
+Take $q$ specified variables of a CNF $F$. For each length-$q$ bit string suppose its blocking clause has an explicit local derivation from $F$ of length at most $s$. There is a ranked representation with at most $2^{q+1}-1$ minimal records and local cost polynomial in $q+s+|F|$.
+\end{prop}
+\begin{proof}
+For every prefix $p$ use the clause $D_p$ falsified precisely when the assigned variables start with $p$. Its rank is $q-|p|$. Recognizing prefixes and checking ranks requires polynomial circuitry. Leaves have the given derivations. Resolve $D_{p0}$ with $D_{p1}$ on the next variable to obtain $D_p$. The root is empty. Admission of the two children is deterministic, so no proof selector is needed.
+\end{proof}
+
+If $q+1\le b$, even an adaptive choice of the next distinct variable by a small circuit on the prefix works. Replay that circuit at most $q$ times to test a claimed path clause, using the prefix as a witness. The siblings still resolve. This is one way in which parallel case analysis \cite{hb} and adaptive indexing enter the theorem.
+
+\hd{An exponential difference on explicit formulas}
+For this comparison, apply just the proof representation to an arbitrary input CNF, without $U$ or $C$. Use odd-charge Tseitin contradictions on connected cubic expanders with $v$ vertices and $q=3v/2$ edge variables. Each vertex gives the clauses enforcing its prescribed parity. The sum of all parities counts each edge twice, contradicting the odd total charge.
+
+Set the external scale to $n=4d(q+1)$, so $b=q+1$. Every total assignment violates an input clause. Weaken that clause to the full blocking clause. Proposition~\ref{splits} gives polynomial local cost. Ordinary resolution requires $2^{\Omega(v)}=2^{\Omega(n)}$ lines by Ben-Sasson and Wigderson \cite[Corollary 4.5]{bw}.
+
+Allowing tautological axioms and weakening preserves this lower bound. Ignore tautological conclusions and maintain an ordinary derived subclause for every other line. Weakening reuses a subclause. For resolution, reuse a parent subclause missing its pivot literal or resolve the two retained subclauses. A tautological parent of a non-tautological resolvent must be tautological on the pivot, in which case the other parent subsumes the resolvent. The last retained subclause is empty.
+
+\textbf{Scope.} This separates proof formats on general formulas. It does not identify any such formula with $F(x_n,w,C)$ or establish strictness of the two hypotheses on $G$. In particular, adding the actual compiler's auxiliary gate variables can alter resolution complexity.
+
+\pg{06 \quad A SEPARATE CIRCUIT TEST}{When can four inputs expose an error?}
+This page is independent of Theorem~\ref{main}. Let $Q(x)=\bigoplus_{i=1}^h x_{2i-1}x_{2i}$ on $2h$ bits. Count binary AND gates in a circuit $C$ over XOR, AND and constants \cite{bpp}. Affine operations and fan-out are free in this count. Below $h$ ANDs, fix one affine operand per gate in topological order. The resulting affine space has codimension less than $h$. The polar form $Q(u+v)+Q(u)+Q(v)$ has rank $2h$ and loses at most twice the codimension. Two surviving directions with pairing one give a square where the four candidate answers XOR to zero and the targets XOR to one.
+
+\begin{prop}[Small excess]\label{gate}
+For $m=h+k$ displayed ANDs with $k\ge0$, either $C=Q$ or the uniform disagreement fraction is at least $2^{-2k-4}$. For fixed $k$ there is a deterministic polynomial-time equivalence test returning a counterexample on inequality.
+\end{prop}
+\begin{proof}
+Collect the $2m$ actual operand values in $y$, with $g_i(y)=y_{2i-1}y_{2i}$. Flattening the XOR gates gives
+\[
+ y=Ax+c+Bg(y),\qquad C(x)=a^\top x+e^\top g(y)+c_0
+\]
+over $\mathbb F_2$. Each operand uses only earlier products. If $Au=0$ for $u\ne0$, the operand lists at $x$ and $x+u$ coincide by induction. The candidate derivative is constant, whereas the target derivative is a nonconstant affine function. They differ on half the inputs, forcing at least a quarter of inputs wrong. Solve one linear equation and test the two endpoints.
+
+Otherwise choose a left inverse $J$ of $A$ and $2k$ independent rows $H$ spanning the left nullspace. Put $z=y+c+Bg(y)$. Exactly the lists with $Hz=0$ occur, each at the unique $x=Jz$, by the triangular operand order. The Boolean polynomial
+\[
+ \big(a^\top Jz+e^\top g(y)+c_0+Q(Jz)\big)
+ \prod_{i=1}^{2k}(1+(Hz)_i)
+\]
+has degree at most $D=4k+4$ after multilinearization. Its weight is exactly the number of bad inputs. A nonzero multilinear polynomial on $l$ bits of degree at most $D$ has weight at least $2^{l-D}$. Indeed choose a maximum-degree monomial. For every setting of the other bits its coefficient stays one, so some assignment works. Taking $l=2m$ proves the fraction. Setting those other bits to zero gives a witness of weight at most $D$ in operand space. Enumerate all such lists and recover $x$ as above.
+\end{proof}
+This includes equality $m=h$. A witness of inequality need not give an odd square when the error function is affine. Independent uniform trials also find a disagreement, if present, with probability at least $1-\eta$ after $\lceil 2^{2k+4}\ln(1/\eta)\rceil$ trials for $0<\eta<1$.
+
+\pg{07 \quad LIMITS AND REFERENCES}{What a general contraction rule would imply}
+For every fixed rational $\epsilon>0$, deciding if a square as on page~7 exists is NP-complete even for $m\le h+\lfloor h^\epsilon\rfloor$ displayed ANDs. Use the explicit interface with all $2h$ inputs. Take a circuit $D(x)$ with $t$ ANDs and pad $x$ to $2h-2$ bits, choosing $h$ polynomially large so $t+1\le h^\epsilon$. With $R$ the corresponding sum of $h-1$ pair products, set
+\[
+ Q=pq+R(x),\qquad C_D=R(x)+p\big(q(1+D(x))\big).
+\]
+This uses $h+t+1$ ANDs. If $D$ is unsatisfiable, $C_D=Q$. Otherwise fix a satisfying $x$ and vary $p,q$. All candidate gates are affine on that square, and the target has odd parity. Four evaluations verify the square, including the stronger all-gates condition if desired. The reduction also gives coNP-completeness of equivalence in this range. A uniform polynomial procedure finding a square whenever it exists would decide Circuit-SAT. It cannot serve as an unproved free step toward a separation.
+
+\hd{The remaining mathematical question}
+Can the local invariant and ranked clauses on page~3 be realized with $2^{o(n)}$ local cost on infinitely many $x_n$? The computation rejects for a short semantic reason. That argument supplies neither small local windows nor small proofs of their closure. The clock rules out a uniformly fast producer even if short descriptions exist. Theorem~\ref{main} does not assume a general resolution upper bound from $\PP=\NP$ \cite{cr}. Unlike an implicit proof using a circuit for the complete proof text \cite{kr}, it uses independent local derivations and eventually pays to print the text.
+
+The search and soundness argument can be repeated in compatible oracle models if both the checker and simulation are adapted. No coverage theorem for the ordinary program or demonstrated escape from the barriers in \cite{aw} follows from these constructions.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{vv} L. Valiant and V. Vazirani. \href{https://ics.uci.edu/~vazirani/ValVaz.pdf}{NP is as easy as detecting unique solutions}. TCS 47, 1986.
+\bibitem{hb} M. Heule and A. Biere. \href{https://www.cs.utexas.edu/~marijn/publications/CPP.pdf}{Compositional propositional proofs}. LPAR, 2015.
+\bibitem{bw} E. Ben-Sasson and A. Wigderson. \href{https://people.inf.ethz.ch/emo/SatSem05/Papers/BensassonWidgerson01.pdf}{Short proofs are narrow}. JACM 48, 2001.
+\bibitem{bpp} J. Boyar, R. Peralta and D. Pochuev. \href{https://doi.org/10.1016/S0304-3975(99)00182-6}{On the multiplicative complexity of Boolean functions over the basis $(\land,\oplus,1)$}. TCS 235, 2000.
+\bibitem{cr} S. Cook and R. Reckhow. \href{https://www.cs.utoronto.ca/~sacook/homepage/cook_reckhow.pdf}{The relative efficiency of propositional proof systems}. JSL 44, 1979.
+\bibitem{kr} J. Kraj\'i\v{c}ek. \href{https://doi.org/10.2178/jsl/1082418532}{Implicit proofs}. JSL 69, 2004.
+\bibitem{aw} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/algstoc.pdf}{Algebrization}. STOC, 2008.
+\end{thebibliography}
+\endgroup
+\end{document}

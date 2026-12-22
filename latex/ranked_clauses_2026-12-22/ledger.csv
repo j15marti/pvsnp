@@ -1,0 +1,11 @@
+operation,scope,source,status,charge_or_limit
+01,Fixed rejecting source U3483,../conditional_proof_carrying_fixed_source.tex,scoped unconditional,Original checker and 2^n simulated steps preserved
+02,Window semantics,../conditional_local_window_invariants.tex,definition,Unary width and full circuit encoding
+03,Subsumption and assembly,Ranked.tex Lemma 1,unconditional,Quadratic scans in essential record count
+04,Linear isolation precedent U2762,../../research/three_spine_agents/B4_lsc_resource_transfer/2026-12-15_053018Z_adaptive_isolated_bit_local_capital_decode.md,method only,Different event set and scope
+05,Hash isolation and three-block admission,Ranked.tex Lemmas 2 and 3,unconditional,Count bound implies test with polynomial slack in reverse
+06,Local certificate size,Ranked.tex Theorem 4,conditional separation,Old H_PC implies H_rank and H_rank implies P unequal NP
+07,Expander control,Ranked.tex Proposition 5 and page 6,unconditional on arbitrary CNF,No identification with a diagonal violation formula
+08,Small excess in XOR-AND circuits,Ranked.tex Proposition 6,unconditional within model,Displayed two-input AND gates
+09,Hardness of four-point test,Ranked.tex page 8,unconditional reduction,Polynomial padding for fixed rational epsilon
+10,Finite checks,check.py and results.txt,experiment only,No asymptotic coverage or barrier result
