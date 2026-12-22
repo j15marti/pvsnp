@@ -1,0 +1,281 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Certifying acceptance without choosing a gate trace}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC62 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Conditional theorem \quad / \quad Hypothesis H62 is open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\raggedbottom
+\begin{document}
+\titleline{Certifying acceptance without choosing a gate trace}
+\boxtext{\textbf{Conditional result.} HC61's G implies H62, and H62 implies $\PP\ne\NP$. H62 is open. A small condition may leave many local justifications unresolved. One global implication connects it to the genuine shared answer circuit. We also prove a size versus induced-width bound on hard lengths.}
+
+\topic{Fixed source}
+Use U3495's unary machine \cite{hc,chen,zak} for $L\in\mathsf{NTIME}(2^n)$ outside $\mathsf{NTIME}(2^n/n)$. On $1^n$ its polynomial-time generated projection verifier \cite{bsv,chen} uses a uniform seed $z$ of $r=n+O(\log n)$ bits. Each bit of an $r$-bit query $q_i(z)$ is a constant or a signed seed bit. A polynomial-size 3-CNF on the answers has perfect completeness on YES lengths and soundness $s=n^{-10}$ on NO lengths. A canonical printer runs on $1^n$ in deterministic time $2^{O(n)}$, prints the lexicographically first perfect table or skips, skips NO lengths and prints infinitely often.
+
+\topic{The two costs}
+HC61 \cite{gate} supplied seed-dependent assertions for gates. Here the counted object is a small CNF $D$ on Boolean tests, called the guard. Its truth guarantees acceptance. The implication may have a separate, much larger proof. The guard can even be empty when that proof rules out rejection outright. We allow $D$ to have many local witnesses $u$ for one seed, with no circuit choosing a successful one.
+
+Fix an integer $a\ge1$. Charge $W$ explicit records for the shared circuit, its verification formula, and a refutation, plus $\sum_i b_i^a$ for optional semantic inferences with encoded bit lengths $b_i$. The separate small guard budget appears on page 2. We require
+\[
+                  W_a=W+\sum_i b_i^a\le 2^n/n^{12}. \tag{1}
+\]
+The polynomial divisor accommodates sorting and machine overhead. No SAT assumption is used for purely syntactic proofs.
+
+\boxtext{\textbf{Hypothesis H62.} For each integer $a\ge1$ and every canonical printer, some fixed small budget admits winning data satisfying (1) on infinitely many printing lengths. Winning means the implication on page 2 is certified and the moment test on page 3 passes.}
+The witnesses need not agree with the printed table. As before, this condition can hold vacuously if there is no printer. Strict separation from G is unknown.
+\newpage
+\titleline{1 \quad A small guard and a large circuit}
+The shared answer circuit $C$ is any acyclic fan-in-two Boolean DAG with arbitrary truth tables. Its inputs are address bits and signs $\mathbf1[h_j\ge0]$ of real linear combinations of Boolean address features. Coefficients are common across all addresses. Each proof address has just one answer.
+
+\topic{The guard}
+The variables of $D$ are seed bits $z$, local trial bits $u$, the address signs at individual slots and signs of linear combinations of seed features on $(z,u)$. The latter signs occur only in the guard. Neither $u$ nor a seed-local sign can enter $C$. Give a raw bit the real score twice its value minus one. Complemented literals negate the underlying score. In particular a false literal always has nonpositive signed score, including a tie.
+
+Form $J_C$ by instantiating $C$ once per slot on the prescribed signed projections, using the same address-sign variables as in $D$. Include the usual truth-table clauses for every gate and a clause asking for rejection: at least one failure flag must hold and each flag implies falsity of all literals of its verifier clause. The required certificate refutes
+\[
+                              D\land J_C . \tag{2}
+\]
+Here sign variables are propositional inputs. The proof must work even on assignments that do not arise from their numerical definitions. We use just the direction $D(z,u)\Rightarrow$ acceptance by $C$ at $z$, for every trial and every choice of real coefficients.
+
+\topic{Small budget}
+As in HC58, fix depth $d\ge1$, modulus $m\ge2$, and an integer $A>4$ with $4/A$ below a Williams counting exponent at depth $d+20$ and modulus $m$. Put $b=\lceil\sqrt{\lceil\log_2(n+2)\rceil}\rceil$. Use either row
+\[
+\begin{array}{c|c|c|c}
+ &K&\text{address depth}&\text{seed depth}\\ \hline
+ \mathrm I &2^{2\cdot 2^{4b}}&d_0&d_0+1\\
+ \mathrm {II}&2^{2\lceil n^{3/A}\rceil}&d+18&d+19 .
+\end{array}
+\]
+In I fix $d_0$ and a modulus per printer. In II use $m$. Each primitive feature is a Boolean $\ACC$ circuit of the chosen modulus and size at most $K^2$ counting gates, ports and wires. Include constants. Each nonnegative function is a sum of $\lambda(\sum_j u_j f_j)^2$ with rational $u_j$ and rational $\lambda\ge0$. Each $f_j$ is a product of at most four primitive seed features. Charge the grouping AND separately and merge it into the final counting AND.
+Seed features may read $u$. Seed scores use linear combinations of grouped features. The trial length $q$ is at most $(\log_2 K)^2$ in I or $\lfloor n^{4/A}\rfloor$ in II. Charge $(nK)^e$ bits for fixed integer $e\ge1$ as a cap on $D$, lists, coefficients other than real unknowns, and functions on page 3. Use explicit ports, binary indices, signs and length-prefixed rationals. Only the large circuit and its certification use the separate record cap.
+\newpage
+\titleline{2 \quad Counting a seed once}
+For each clause $j$ of $D$, let $t_{ji}$ denote its signed literal scores. With nonnegative functions $B,U_j,W_{ji}$ of $(z,u)$ in the page 2 format, put
+\[
+ Y(z,u)=\sum_j(1-B+U_j-\sum_iW_{ji}t_{ji})^2,\qquad
+ T(z,u)=\frac{B+Y(z,u)/(2c)}{1-c/2}
+\]
+for a charged rational $0<c\le1$. A failed guard has $\sqrt{Y}\ge1-B$, since all signed scores in a failed clause are nonpositive. Hence $T\ge1$ by $\sqrt Y\le Y/(2c)+c/2$. Always $T\ge0$.
+
+Choose a signed sum $A(z,u)=\sum_i\alpha_i f_i(z,u)$ of grouped features with rational coefficients. Put $A^+=\sum_i|\alpha_i| f_i$, an absolute majorant. Write
+\[
+ m_z=\sum_u A(z,u),\quad \mu=\E_z m_z,\quad
+ \sigma^2=\E_z m_z^2-\mu^2,\quad
+ R=\E_z\sum_u A^+(z,u)T(z,u).
+\]
+The trial sums are unnormalized. The test requires
+\[
+          \boxed{\quad \mu>0,\qquad
+           \min R < (1-s)\mu-\sqrt{s(1-s)}\,\sigma . \quad} \tag{3}
+\]
+Minimize over the common real coefficients only. Use $n\ge2$. Finitely many initial lengths play no role.
+\begin{lem}
+If (2) is refuted, data passing (3) imply that some ordinary proof passes with probability greater than $s$.
+\end{lem}
+\begin{proof}
+Fix minimizing coefficients and let $I_z$ indicate acceptance by their actual proof. When $I_z=0$ every trial fails. Thus $m_z-\sum_u A^+T\le I_zm_z$ even with signed weights. Write $p=\E I_z$. Covariance gives
+\[
+        \mu-\min R\le p\mu+\sqrt{p(1-p)}\,\sigma .
+\]
+For $p\le s\le1/2$ this contradicts (3). The proof uses no independence between trials or repeated addresses.
+\end{proof}
+\newpage
+\titleline{3 \quad Removing a local selector}
+Suppose a supplied Boolean circuit $V(z,v)$ on $b$ local bits certifies a successful trial of the guard whenever it outputs one. Assume its trial scores are $\pm1$, with inexpensive first-true-literal indicators for each row. Require the circuits below to fit the feature depth and size budgets. Put $w_z=\sum_v V(z,v)$.
+
+\begin{thm}
+Fix $H\ge1$ with $Hb$ within the trial cap. From moments through order $2H$ one can compute
+\[
+ \kappa_H=\max_{P}\frac{(\E P(w))^2}{\E[(P(w))^2]},\qquad
+ P(0)=0,\quad\deg P\le H .
+\]
+Omit zero denominators and set an empty maximum to zero. If $\kappa_H>s$, the data can pass (3). Moreover $\kappa_H\le\Pr[w>0]$ with equality if $w$ has at most $H$ distinct positive values.
+\end{thm}
+\begin{proof}
+Project the constant one orthogonally onto the span of $w,\ldots,w^H$ under the uniform seed measure. The squared norm is the displayed maximum. The Gram entries are $\E w^{i+j}$ and the right side is $\E w^i$. A rational solution exists by the common-kernel argument of U3535 \cite{shared}. The upper bound follows by support and Cauchy--Schwarz. For distinct positive values $d$, the polynomial $1-\prod_d(1-w/d)$ interpolates the support indicator. Neither a multiplicity promise nor the list of values is needed for soundness.
+
+Write an optimizing polynomial as $\sum_{i=1}^H\alpha_i w^i$ with positive mean when $\kappa_H>0$. Use $H$ trial blocks, with the guard reading the first. For term $i$ use the indicator that the first $i$ blocks validate and all remaining blocks are zero. Its sum is $w_z^i$. Set $B=U=0$ and use squared first-true selectors for $W$ on guarded rows. Wherever $A^+>0$ the first block validates, so $R=0$. Test (3) reduces exactly to $\mu^2>s\E[m_z^2]$.
+\end{proof}
+Each moment counts independent trial blocks on one shared seed, as in U3118 \cite{port}. The product of validity bits must be a permitted feature, for example by reserving one layer for AND. The polynomially many repeated copies and rational coefficients must fit the small cap, increasing fixed $e$ if necessary.
+\newpage
+\titleline{4 \quad Checking the implication}
+\topic{Explicit refutations}
+Use resolution, weakening, tautologies and axioms of (2). Also permit implications on at most eight Boolean variables with at most sixteen premises by direct truth-table check. Optional semantic steps infer a clause from any listed earlier clauses if the conjunction of the premises and its negation is unsatisfiable. Each such CNF is separately encoded and charged in (1). The last line must be empty. All rules are sound by induction. Compare proof assembly in U3539 \cite{splits} and explicit checking in \cite{cad}.
+
+A record contains constantly many fields of $4n$ bits each, with tags. Charge a record per gate, port, clause header, literal, inference, reference and copied premise header or literal. Include the expanded formula (2), all indices and witnesses to local steps. Use ordered duplicate-free literal lists within each clause, allowing complementary literals. Require a full copy of every referenced clause at the use site. Semantic query lengths $b_i$ include delimiters and the copied literals in the actual input to the SAT machine. Reject out-of-range indices and malformed certificates.
+
+\begin{lem}
+Checking the syntactic part takes $O(W n^4+\mathrm{poly}(n,K))$ time on a fixed multitape machine for fixed small parameters. If a deterministic SAT decider costs $O(b^a)$ on $b$ bits, the optional steps add $O(\sum_i b_i^a)$ time up to the same record overhead.
+\end{lem}
+\begin{proof}
+Scan canonical indices and topological order. Regenerate slot copies by rescanning the circuit once per slot, emitting the same gate clauses and projected input references. Charge these copies to $W$ even for unused ports. Join projection and input tables by sorting requests by source and then by destination. For all premise references sort records by defining clause and literal position, with headers carrying lengths. Compare every copy to the unique definition, checking indices are earlier and local positions complete. Return records to proof order. Merge ordered clauses for resolution and weakening. Local constant-width implications use a constant number of scans. Semantic premises are copied to a separate tape and the SAT decider is run there.
+
+Each of a constant number of merge sorts uses $O(\log(W+2))=O(n)$ passes over $O(n)$-bit records. Counters, arithmetic and tape clearing fit the displayed slack. Clause fan-out consumes copied records even when the formula is shared. No random-access lookup is assumed.
+\end{proof}
+\newpage
+\titleline{5 \quad From HC61 to the new condition}
+\begin{thm}
+HC61's G implies H62, using only syntactic steps.
+\end{thm}
+\begin{proof}
+Use the same answer DAG and take its augmented clauses as $D$ \cite{gate}. For each slot, gate and value derive that its claim implies that actual value in $J_C$. At leaves this is tautological. For one gate the four claim clauses, four truth-table clauses and at most four child implications entail the parent implication. They use at most eight variables for either requested value: two actual child values, four child claims, parent output and one parent claim. This is a permitted local inference even with coinciding ports. The guard clause and the resulting implications exclude the corresponding failure flag. Resolve these units with the disjunction of flags. All references and copies are polynomial in the HC61 data and $n$ even if the shrinking flag clause is recopied at every step. Thus (1) holds eventually for every $a$.
+
+Use $q=0$ and $A=1$. Then $\mu=1$ and $\sigma=0$. With $\delta=1-s-\E B>0$, choose $c=\delta/(1-s)$. This rational has polynomial bit length since exact averaging expands into polynomially many terms with a common denominator. The condition on $R$ becomes
+\[
+                   (1-s)\min \E Y < \delta^2 ,
+\]
+exactly HC61's criterion. A larger fixed $e$ pays the finite encoding cost.
+\end{proof}
+
+\topic{What is removed}
+One can choose $D$ to contain only seed predicates and refute rejection conditional on them, dispensing with all gate claims on the counted side. In the extreme case of a perfect ordinary address circuit, use the empty conjunction for $D$. With $B=0$, $A=1$, $c=1$ and no rows, $R=0$. The entire cost of proving perfection lies in (2). Subexponential-size perfect answer circuits on infinitely many printing lengths per printer therefore suffice for H62. Indeed, for each fixed $a$ one semantic step with all clauses as premises asks exactly whether (2) is unsatisfiable. Its $b_i^a$ cost is subexponential. This uses the exponent accounting of U2396 \cite{floor} and does not establish the existence of these circuits.
+\newpage
+\titleline{6 \quad Counting and hard lengths}
+For a fixed $j\ge2$ include both budgets with $e\le j$ and with depth $d_0$ and modulus in I at most $j$. Fix $a$. If semantic checks are allowed, assume a correct deterministic SAT decider running in $O(b^a)$ on $b$ bits. Syntactic checks need no such assumption.
+
+\begin{thm}
+Infinitely many YES lengths admit no winning data in the indicated class. In particular the syntactic version is unconditional.
+\end{thm}
+\begin{proof}
+Guess the small data and large records and check them by Lemma 3. Compute $\mu$ by counting on $(z,u)$ and $\E m_z^2$ by counting on $(z,u,u')$ with independent trial blocks. Weight the sums by $2^{-r}$ only. The minimization in $R$ is a nonnegative weighted least-squares problem plus a constant. Each signed literal score is affine in the common unknowns. A fixed row coefficient uses at most twelve primitive factors, including the two groups of a weight. After squaring and multiplying by $A^+$ there are at most 28. Expand into rational combinations of Boolean product counts \cite{sum}. Flatten grouping ANDs into the final AND. With projected leaves and the cap on the other features the depth in II is at most $d+20$. The large answer circuit never enters a counting call.
+
+The Gram matrix has the same kernel as its weighted design matrix, so the normal equations always have a solution. Clearing a constant power of the product of listed denominators and including $2^r$ and the scalar factors of $c$ gives polynomial bit costs in $n,K$ by bounds on minors. Compare (3) by checking positivity of $(1-s)\mu-\min R$ and squaring. No numerical tolerance is needed.
+
+For $l=r+2q$ bits, pad unused variables and correct the counts. Williams's Theorem 1.2 \cite{count} takes $2^{l-l^\alpha}$ time up to size $2^{l^\alpha}$. In I, $\log K$ and $q$ are $n^{o(1)}$. In II, $q\le n^{4/A}$ and $\alpha>4/A$. Hence $l-n=o(n^\alpha)$, each counting circuit fits, and the logarithm of all polynomial multiplicative overhead in $n,K$ is $o(n^\alpha)$. Use separate exponents for the finite classes as in U3536 \cite{tape,acc}. The large-record cost is additive, $O(2^n/n^8)$ up to the smaller terms. By Lemma 1 no NO length passes. Finitely many exceptional YES lengths could be hardwired, contradicting the hierarchy.
+\end{proof}
+\newpage
+\titleline{7 \quad Separation and a width bound}
+\begin{thm}
+H62 implies $\PP\ne\NP$.
+\end{thm}
+\begin{proof}
+Assume equality and fix a SAT exponent $a$ as on page 7. For $2\le j\le n$ require $(nK)^j\le2^n$ in both budgets. Each fixed $j$ eventually qualifies. Existence of winning data is now in NP with padding to $2^n$. Guess bounded records, use the assumed SAT decider, enumerate seed and trial pairs, and solve the rational system. This is polynomial in the padded length even for variable $j$. Perfect-proof prefix extension is also in padded NP by explicit enumeration.
+
+On YES lengths compute the largest qualifying index with no winning data, otherwise zero, using zero also when none works. Recompute earlier indices. At positive strict records print the lexicographically first perfect table by greedy prefix extension. Including all earlier lengths and all $2^r$ queries this costs $2^{O(n)}$ under the collapse. Theorem 5 gives unbounded records. Apply H62 with the same $a$ and this printer. Its fixed small budget is eventually included at every record, a contradiction.
+\end{proof}
+
+\begin{thm}
+On infinitely many YES lengths, every perfect ordinary address DAG $C$ has
+\[
+             \log_2(S+1)+h\ \ge\ n-O(\log n).
+\]
+Here $S$ counts gates and ports and $h$ is the minimum induced width of the primal graph of its specified rejection CNF $J_C$, with raw address inputs and no guard.
+\end{thm}
+\begin{proof}
+Take Theorem 5's syntactic hard lengths for a fixed budget covering the empty guard. Let $M$ count variables, clauses and literal occurrences in $J_C$, so $M\le(S+1)\mathrm{poly}(n)$. The elimination argument of U3543 \cite{sep} gives a refutation with $O(M(h+1)2^h)$ records, as detailed on page 9. If $S\ge2^n$ or $h\ge n$ the result already holds. Otherwise, whenever the record bound plus input costs fits (1), indices fit too and the empty-guard construction contradicts hardness. Thus $(S+1)2^h\mathrm{poly}(n)>2^n/n^{12}$. Take logarithms.
+\end{proof}
+\newpage
+\titleline{8 \quad Paying for all separator rows}
+Join each pair of variables sharing a clause. In an elimination order fill a clique on the remaining neighbors $S_v$ of each eliminated variable $v$. The induced width is $\max_v |S_v|$. Make the earliest remaining neighbor the parent when possible, and assign each original clause to its earliest variable. An empty original clause ends the proof immediately.
+
+Each child's separator is contained in its parent's bag $\{v\}\cup S_v$ by clique fill. A variable shared between two subtrees persists to their common bag. Thus compatible extensions from the children can be combined. For a separator assignment $\rho$ with no satisfying extension in the subtree, derive the blocking clause consisting of the literals opposite to $\rho$. Indeed, for each value of $v$, a home clause or an already derived child clause is false on that bag assignment. Weaken it to the full blocking clause for the bag. Resolve the two results on $v$. At an infeasible component root this gives the empty clause.
+
+There are at most $2^h$ rows per variable, with constantly many inferences per row and $O(h+1)$ records per inference including copied premises. An unused feasible row needs no proof. This recovers the needed existence bound without assuming that the best order or the rows are quickly discoverable. It charges shared references explicitly, following U3539 \cite{splits}. Counting paths can overcharge a shared proof \cite{paths}.
+
+\topic{Controls}
+If $w_z$ has two possible positive values $1$ and $2^b$, the polynomial
+\[
+                  P(w)=1-(1-w)(1-w/2^b)
+\]
+gives exact support using two blocks. More generally, if each nonempty valid set is an affine subspace of $b$ bits, $H=b+1$ suffices without supplying its rank. In II take $b=\lfloor n^{2/A}/2\rfloor$ for sufficiently large $n$ so $b(b+1)$ fits. These are sufficient conditions. When Boolean validation fits with a spare OR layer, directly enumerating all $2^b$ trials can also fit the counting exponent. The moment method offers a compact representation in this regime. It makes no unconditional speedup claim over enumeration.
+
+\topic{Layout dependence}
+A large width in this particular graph does not imply that computing the proof requires many gates. For example, extra redundant constraints can increase the primal width without changing an answer. The theorem bounds the joint cost for every specified DAG on the selected lengths.
+\newpage
+\titleline{9 \quad A joint bound under unrestricted overlap}
+Take $k$ independent verifier seeds. Let $d$ be the number of distinct proof addresses across all their slots. Let $a_*$ count assignments to these $d$ bits making every test pass, respecting every repeated address. Put $\Delta=d-\log_2 a_*$, infinite for zero assignments.
+
+\begin{thm}
+On infinitely many YES lengths, simultaneously for $1\le k\le K_{\rm I}$,
+\[
+ \E[2^{-\Delta}]\le\frac{s^k}{1-2^{-n}},
+ \qquad
+ \Pr[\Delta\le10k\log_2n-t]\le\frac{2^{-t}}{1-2^{-n}}\quad(t\ge0).
+\]
+Here $K_{\rm I}$ is the first budget on page 2. The bound counts all compatible assignments, with each distinct address charged once.
+\end{thm}
+\begin{proof}
+Use Theorem 5's syntactic hard lengths with a sufficiently large fixed index. On these lengths no constant-depth parity circuit of the sizes below beats $s$ as an answer function. Otherwise the one-leaf construction of U3542 \cite[Theorem 6]{gate} uses the accepting seed indicator for $1-B$, first true literals for the weights and zero residual. Theorem 4 transfers it.
+
+Let $T=k$ times the slot count, assumed positive. Draw $b=n+\lceil\log_2 T\rceil$ independent random binary linear maps into $\lceil\log_2(2T)\rceil$ bits. Give each map a separate independent fair-bit lookup table. Answer by the parity of all lookups. Each fixed circuit has constant depth and size $O(\mathrm{poly}(n) k)$ including wires: linear maps use parity, equality tests use AND, table lookup uses OR. This and the polynomial verifier overhead fit $K_{\rm I}^2$ eventually.
+
+For fixed seeds, any address collides with another in one map with probability at most $(T-1)/(2T)$. Except with probability at most $T2^{-b}\le2^{-n}$ every address has some private table entry. Conditional on such maps the answers are independent fair bits since each has a private random summand \cite{hash}. Thus the joint success probability averaged over maps, tables and seeds is at least $(1-2^{-n})\E[2^{-\Delta}]$. For each fixed circuit it is at most $s^k$ by independence of the seeds. Markov gives the tail.
+\end{proof}
+\newpage
+\titleline{10 \quad Reverse test and limits}
+\topic{A sufficient reverse condition}
+If for some admissible $k$ the joint expectation exceeds $s^k/(1-2^{-n})$, one fixed table circuit must beat soundness. This supplies the original HC61 one-leaf data. The expectation is a mathematical condition, not a free subroutine for estimating the number of compatible assignments. No independence of their labels is required.
+
+On YES lengths $a_*\ge1$. Thus even the union of addresses obeys $d\ge\Delta$. The estimate also accounts for all alternatives when $a_*$ is large. It is a statement about simultaneous tests, not about the size of an unrestricted implementation. In a control with disjoint groups of $u$ addresses and one fixed required word per group, the answer rule can be constant zero while the joint deficit is $ku$ whenever all groups in the sample are distinct. High deficit alone cannot force a large answer circuit.
+
+\topic{What the printer must still supply}
+The new proof allows three independent savings. Local witnesses can be counted with multiplicity correction. The implication may erase all internal claims. Large portions of the refutation can be checked syntactically even if general SAT takes a high polynomial exponent. None of these supplies a short guard and refutation from a uniform $2^{O(n)}$ printer. Hardwiring the $2^r$ answers or writing its whole computation can exceed (1). The hard-length theorem cannot itself provide the missing extraction step. Strict weakness of H62 relative to G remains unresolved.
+
+\topic{Oracle audit}
+As in U3495 and U3493 \cite{hc,lift,aw}, keep the verifier fixed and allow wired oracle gates in the small features. Tag an EXPSPACE-complete Boolean oracle $O$ with indexed first perfect proof bits, zero on NO lengths. Table enumeration uses exponential space. The one-leaf proof and first-true weights give HC61's G in this lift, hence H62 by Theorem 4 with syntactic checks only. Yet $\PP^O=\NP^O=\NP^{\widetilde O}=\mathsf{EXPSPACE}$ because the multilinear extension over finite fields is evaluable by summing the Boolean cube in exponential space. Both specified lifts of the implication fail. The exact ordinary counting step lacks that oracle guarantee. The argument does not establish the two barrier claims for an unconditional separation.
+\newpage
+\titleline{11 \quad Adaptive restrictions of rejection}
+\begin{prop}
+Suppose SAT runs in deterministic time $O(b^a)$ on $b$ bits. On infinitely many YES lengths the following tradeoffs hold simultaneously for all perfect ordinary address circuits. Let $S$ denote gate and port size. On a binary decision tree of depth at most $n$, split on variables of $J_C$, without repetition on a path. For each leaf $\rho$ choose any subcollection of $m_\rho$ records of original clauses that becomes inconsistent under $\rho$. Include both headers and literals. Then
+\[
+ (S+1)\mathrm{poly}(n)+\sum_\rho \big(n(m_\rho+n+1)\big)^a
+                      \ \ge\ 2^n/\mathrm{poly}(n).
+\]
+In particular, for depth $q$ and $m_\rho\le m$,
+\[
+ \max\{\log_2(S+1),\ q+a\log_2(m+1)\}\ \ge\ n-O_a(\log n).
+\]
+\end{prop}
+\begin{proof}
+Apply Theorem 5 with semantic steps and the empty guard. Derive each blocking clause directly from the indicated original clauses by one semantic step. The SAT check includes that path's unit assignments. Its bit length is $O(n(m_\rho+n+1))$. Resolve the two child clauses at each internal node to obtain the parent block. The tree has fewer than twice as many nodes as leaves. It costs $O(n)$ additional records per leaf on average, including the copied blocking clauses. The whole input is charged once, and each actual premise use is copied. These costs fit (1) if the first bound fails with a sufficiently large fixed polynomial divisor. The logarithmic assertion follows using at most $2^q$ leaves.
+\end{proof}
+
+\topic{Testing the reverse direction}
+At depth zero, taking all clauses recovers $\log_2(S+1)\ge n/a-O_a(\log n)$ on these lengths. If all leaves have only polynomial local cost then the depth must approach $n$ unless the circuit is already nearly exponential. The SAT assumption matters here. Theorem 7 instead uses explicit syntactic derivations without this assumption.
+
+A hypothetical collapse provides a fixed SAT exponent but does not itself give inexpensive subcollections on the branches. Nor does a small number of branch variables show that the restricted verifier has small proofs. The quantity in (1) charges both.
+\newpage
+\titleline{12 \quad One clause already costs enough}
+The additive proof idea of U3547 \cite{support} sharpens Theorem 7. The following application uses the projection verifier's own clauses. It needs neither a joint elimination order nor a SAT decider.
+
+\begin{thm}
+On infinitely many YES lengths, for every perfect ordinary address circuit of size $S$, some single verifier clause $i$ has
+\[
+                  \log_2(S+1)+h_i\ge n-O(\log n).
+\]
+To define $h_i$, keep just the gate clauses for the at most three queried slots in $i$, with their signed projections from the same seed, and require each literal of $i$ to be false by a unit clause. Take the minimum primal induced width of this local CNF. Individual copies of a repeated slot can share the same variables.
+\end{thm}
+\begin{proof}
+Every local CNF is unsatisfiable by perfection. Write $M_i$ for its size in variables, clauses and occurrences. By page 9, refute each separately with $O(M_i(h_i+1)2^{h_i})$ records. To derive the negation of failure flag $f_i$ in $J_C$, append $\neg f_i$ to each line. Gate axioms may be weakened, and the local unit requirements become precisely flag implications. No pivot is $f_i$, so resolution still works. The copied proofs have constant-factor overhead. Resolve all flag exclusions with the disjunction demanding a failure.
+
+The input and all these derivations use at most
+\[
+ O\left((S+1)\mathrm{poly}(n)+\sum_i M_i(h_i+1)2^{h_i}\right)
+\]
+records, including the polynomial cost of resolving the flag disjunction. Apply Theorem 5 with the empty guard. As in Theorem 7, when every $h_i<n$ the factors outside the exponent are bounded by $(S+1)\mathrm{poly}(n)$. The sum must exceed the affordable budget, proving the claim.
+\end{proof}
+
+\topic{Consequence for extraction}
+The high width cannot always be attributed to joining the tests for many clauses. The costly clause can depend on the circuit. Its width is a property of this encoding, and a short alternative proof could still exist. An affordable address DAG and an affordable sum of proofs for all its clauses on suitable printing lengths would suffice.
+\newpage
+\titleline{Sources and verification}
+For projected counting background see \cite{proj}. The companion checks cover finite moments, local implication, failure bounds, separator rows and overlap. They cannot decide H62. The ledger separates proof dependencies and costs from the open premise.
+\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{HC62}
+\end{document}

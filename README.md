@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC62 · Certifying acceptance without choosing a gate trace · December 22, 2026
+
+[Fourteen-page paper](latex/HC62/HC62.pdf) · [LaTeX](latex/HC62/HC62.tex) · [Checks and ledger](latex/HC62/) · [Previous HC61](latex/HC61/HC61.pdf)
+
+**Conditional only. P versus NP remains open.** HC61 used local gate claims. HC62 separates a small counted condition from a larger proof that it implies acceptance. That proof can remove the gate claims entirely. A moment test can count seeds with many valid local witnesses without computing a selector. The total record and semantic-check budget is 2^n / n^12. HC61’s G implies H62, and H62 implies P ≠ NP. The missing step is obtaining affordable certificates from a uniform printer. Strict separation of the hypotheses is unknown.
+
+**Unconditional results.** Theorems 7 and 10 give a size versus induced-width tradeoff even for the rejection formula of one verifier clause, with separate elimination orders as in U3547. Theorem 8 counts all jointly compatible assignments across overlapping seeds. The adaptive SAT bound in Proposition 9 requires the stated SAT running time.
+
 ## Discarding information irrelevant to acceptance · December 22, 2026
 
 [17-page paper](latex/acceptance_support_2026-12-22/Support.pdf) · [LaTeX](latex/acceptance_support_2026-12-22/Support.tex) · [Reproducible checks](latex/acceptance_support_2026-12-22/check.py) · [Results](latex/acceptance_support_2026-12-22/results.txt) · [Source ledger](latex/acceptance_support_2026-12-22/ledger.csv) · [Earlier address criterion](latex/unresolved_addresses_2026-12-22/Addresses.pdf)

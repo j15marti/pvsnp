@@ -1,0 +1,16 @@
+ID,Operation,Status,Cost or limitation,Source
+01,Unary verifier,Published input,Signed projections and r=n+O(log n),U3495 and Chen Lemmas 5.1-5.2
+02,Guard sufficiency,Unconditional,Common address circuit independent of local trials,Lemma 1
+03,Multiplicity correction,Unconditional,Paired trial blocks and signed sums,U3118 and Theorem 2
+04,Explicit refutation checking,Unconditional,Repeated premises and record sorting,U3539 and Lemma 3
+05,Semantic inferences,Conditional,Every use charged at encoded bit length to power a,U2396 and Lemma 3
+06,Previous hypothesis transfer,Proved implication,G implies H62 without semantic steps,U3541 and Theorem 4
+07,Hard lengths,Unconditional for syntactic mode,28 primitive factors and up to 2q additional bits,Theorem 5
+08,Record printer,Assumes P=NP,All padded tests and prefix search,Theorem 6
+09,Size and induced width,Unconditional on hard YES lengths,Specified primal graph and actual record volume,U3543 and Theorem 7
+10,Joint assignment deficit,Unconditional on hard YES lengths,Every k up to K in I with one bit per distinct address,U3542 and Theorem 8
+11,Oracle countermodel,Scoped,Ordinary verifier with wired oracle features,U3493 and page 11
+12,Adaptive restrictions,Assumes stated SAT exponent,Every semantic query and copied literal,Proposition 9
+13,Uniform printer to affordable certificates,Open,No extraction theorem,Hypothesis H62
+14,Finite checks,Passed,1024 gate implications and 5425 weighted cases and 1296 moment checks and 1536 eliminations and 192 overlap cases and 21840 flag checks,check.py
+15,Single-clause width,Unconditional on hard YES lengths,Separate local elimination proofs and copied flag literals,U3547 and Theorem 10
