@@ -1,5 +1,17 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Local tables for projection verifiers · December 22, 2026
+
+[Manuscript PDF](latex/local_tables_2026-12-22/Local.pdf) · [LaTeX](latex/local_tables_2026-12-22/Local.tex) · [Example](latex/local_tables_2026-12-22/example.json) · [Expanded instance, assignment and failure circuit](latex/local_tables_2026-12-22/expanded.json.gz) · [Checker](latex/local_tables_2026-12-22/check.py) · [Results](latex/local_tables_2026-12-22/results.txt) · [Ledger](latex/local_tables_2026-12-22/ledger.csv)
+
+**Conditional separation only. P versus NP remains open.** Theorem 13 keeps the [previous verifier](latex/indexed_exact_one_2026-12-22/Indexed.tex) and adds overlapping subcubes with different free coordinates. One universal sample serves all restrictions, with every match charged even when omitted. Under NP = coNP the verification budget can reach a sufficiently large constant times log n free bits, compared with the previous ordinary circuit scale of sqrt(r) log n on suitable common layouts. Proposition 14 pools adversarial labels across slots. The required coverage remains open. Strict logical weakening and both barrier escapes are unproved.
+
+**What a collapse would imply** (pp. 28–31). Under NP = coNP, infinitely many YES lengths defeat even the indicated local SAT-gate predictors. Under P = NP a single canonical printer selects such lengths. One dense set per hard slot resists every hereditary sound test with the stated one-address circuit budget. Theorems 16 and 17 are conditional converses, not independent separations.
+
+**Unconditional results U3620–U3627.** The positive exact-one reduction uses at most three occurrences across the full expansion. Theorem 11 optimizes over all answer circuits on control families with separate calls. Proposition 12 explains the bypass through cross-call sharing. Theorem 19 forces linear treewidth for some actual projected answer of each perfect table on infinitely many YES lengths. It gives no general gate-count bound.
+
+Run `python3 latex/local_tables_2026-12-22/check.py` from the repository root. The example checks all 16 primary tables on a two-bit seed space. It is a finite control.
+
 ## Indexed verification for exact-one constraints · December 22, 2026
 
 [Manuscript PDF](latex/indexed_exact_one_2026-12-22/Indexed.pdf) · [LaTeX](latex/indexed_exact_one_2026-12-22/Indexed.tex) · [Paired instance and circuit](latex/indexed_exact_one_2026-12-22/example.json) · [Checker](latex/indexed_exact_one_2026-12-22/check.py) · [Results](latex/indexed_exact_one_2026-12-22/results.txt) · [Source and cost ledger](latex/indexed_exact_one_2026-12-22/ledger.csv)

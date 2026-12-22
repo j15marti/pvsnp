@@ -1,0 +1,6 @@
+Generated all 16 extensions, checked every seed and failure gate output.
+Unique original solution 0101. Expansion: {'variables': 37224, 'triples': 30724, 'max_degree': 3, 'nodes': 236940, 'link_plans': 106}
+Occurrence histogram: [(1, 530), (2, 18440), (3, 18254)]
+Pointwise score sandwich: 246272 cases, including overlaps and omissions.
+Unique Boolean AND, parity permits all 8 input-output triples.
+Rectangle bias: 2700 nonempty rectangles with ordered balanced cuts.
