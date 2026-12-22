@@ -1,0 +1,124 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,geometry,hyperref,fancyhdr,booktabs}
+\geometry{left=.9in,right=.9in,top=.93in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=30pt}
+\definecolor{navy}{HTML}{17334B}
+\definecolor{accent}{HTML}{096B67}
+\definecolor{ice}{HTML}{EFF7F5}
+\definecolor{muted}{HTML}{475F72}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={Adaptive restrictions and shared predecessors}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{muted}P versus NP\quad /\quad Research note}
+\fancyfoot[L]{\small\sffamily\color{muted}21 December 2026\qquad Adaptive restrictions and shared predecessors}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\raggedbottom\emergencystretch=2em\linespread{1.06}
+\newcommand{\topic}[2]{{\sffamily\bfseries\color{accent}#1\par}\vspace{1pt}{\color{navy}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{navy}#1}\par\nobreak}
+\newcommand{\boxit}[1]{\par\vspace{4pt}\begingroup\setlength\fboxsep{11pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}\endgroup\par\vspace{2pt}}
+\newcommand{\SAT}{\mathsf{SAT}}\newcommand{\UNSAT}{\mathsf{UNSAT}}
+
+\newcommand{\pp}{\mathsf{P}}\newcommand{\np}{\mathsf{NP}}\newcommand{\co}{\mathsf{coNP}}\newcommand{\ph}{\mathsf{PH}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\pl}{\operatorname{polylog}}
+\newcommand{\ok}{\hfill$\square$}
+\newcommand{\plink}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\F}{\FF_2}
+\newcommand{\TV}{\operatorname{TV}}
+\begin{document}
+\topic{01\quad /\quad RESULT}{Compress the failed checks together}
+\textbf{Status.} A sufficient structural condition for both representation bounds, and a counterexample to inferring the condition from shallow individual tests. No separation follows yet.
+
+Use the matched circuit and acyclic block verifier from \emph{Proof\_Spine.pdf} and \emph{Tag\_Projection.pdf}. Let $B=N^{\max(2,\log^* N)}$, $b=\lceil\log_2 B\rceil$. Assume a correct deterministic multitape 3-SAT solver with time $O(m^p)$ for fixed $p\ge1$. Fix the actual certificate cap $B^\tau$, $\tau<1/p$.
+
+\hd{Representation being tested}
+For an edge and real interface row $x$ (including its address), let $w(x)$ be $W$ shared Boolean predecessor values. Charge $A$ bits for their joint circuit, topology, all advice, and block accessors. Allow arbitrary sharing. A tag $t$ has $q=\poly(b)$ bits. A challenge exists when some $t$ passes every local check. A check index has $\poly(b)$ bits, so there may be exponentially many checks. Each check is a fixed uniform $\poly(b)$ computation on the short input $x$, its index and adaptive bit queries to $w,t$. No other long data are free.
+
+On each failing path record the distinct answers as two consistent partial assignments $u$ to $w$ and $v$ to $t$. Assume at most $r$ and $k$ distinct positions respectively. A controlling input that settles a check ends its path. Repeated queries count once in the record, with all simulation work paid. Write
+\[
+ U=\sum_{j\le r}2^j {W\choose j},\qquad
+ D=\sum_{j\le k}{q\choose j},\qquad
+ V=\sum_{j\le k}2^j{q\choose j}.
+\]
+Here $r,k$ are polynomially bounded in $b$. A direct test of the single challenge relation still needs the earlier local descent implications and the challenged report. This theorem does not manufacture them.
+\newpage
+\topic{02\quad /\quad PROOF}{One basis preserves all surviving witnesses}
+Call $(u,v)$ possible when some check index replays a failing path with exactly those answers. Replay rejects inconsistent or incomplete records. Possibility is in NP on a $\poly(b)$-bit input. Under the solver hypothesis a fixed $\poly(b)$ circuit decides it, even though the list of indices can be long. The test receives guessed answers, never the entire $W$-bit vector.
+
+For a fixed $v$, OR over all possible partners $u$ that agree with the actual $w(x)$. Call $v$ active if this succeeds. Adaptivity is sound in both directions. An actual failure supplies its own transcript. Conversely agreement with a recorded path forces each next query and eventually the same failure. A tag passes exactly when all active functions below vanish.
+\[
+ f_v(t)=\prod_{i\in\mathrm{dom}(v)}(1+t_i+v_i)
+              \quad\text{over }\FF .
+\]
+The empty product is one. Each function has multilinear degree at most $k$, so its coefficient vector has $D$ coordinates. Scan the active functions in a fixed order. Whenever the next vector increases the rank, save the \emph{original} signed pattern alongside the elimination data.
+
+\boxit{The saved list has at most $D$ entries. A tag passes every check if and only if it matches none of the saved patterns. This preserves the full set of witnesses.}
+
+Indeed every discarded function is a linear combination of saved functions, so vanishes at every common zero. The reverse follows by inclusion. There is no parity cancellation between two failed checks in this argument. The test demands simultaneous zeros.
+
+\hd{The explicit residual}
+For each saved pattern output a clause saying at least one specified bit differs. Pad unused slots with tautologies and encode an empty active pattern as false. The residual has $O((D+1)\poly(b))$ bits even when an elimination matrix has $D^2$ entries. An arbitrary additional tag condition of $\poly(b)$ circuit size may be conjoined unchanged.
+\newpage
+\topic{03\quad /\quad ACCOUNTING}{A joint bound with no free search}
+In the polynomial-in-$B$ regime, hardwire enumerations of all possible $u,v$ with fixed indices. No random-access lookup is needed. For each $u$, connect directly to its named shared wires. Each record has $\poly(b)$ bits. Reusing agreement bits and combining all pair tests costs $O(UV\poly(b))$. This counts the circuit for possibility at every pair. The predecessor vector is produced once. Generate the coefficients of each $f_v$ directly from its record.
+
+Maintain a triangular basis with one slot per pivot. Reducing a row at all $D$ pivots, conditionally inserting at the first empty pivot and storing its original pattern costs $O(D^2\poly(b))$ Boolean gates per row. Unroll all $V$ steps, including multiplexers, copied state, flags and ports. Thus
+\[
+ s\le (A+UV+VD^2)\poly(b),\qquad h\le (D+1)\poly(b).
+\]
+The tag projection compiler adds $(h+1)^p\poly(b)$ gates using oblivious simulation [1]. It scans polynomially many incoming tests in $b$. The original verifier checks the policy directly. Rule B fills the real scope or passes to a failed predecessor. The lexicographic pair of timestamp and unfilled positions decreases. No honest tag or basis is assumed by the checker.
+
+\hd{Joint range}
+With $A,U,V,D$ bounded by $B^{a+o(1)},B^{u+o(1)},B^{v+o(1)},B^{d+o(1)}$ respectively, it suffices that
+\[
+ \boxed{\max\{a,u+v,v+2d,pd\}<\tau<1/p.}
+\]
+The outer cost is $B^{p\tau+o(1)}+\poly(N)=o(B)$. At $r=1$, $W=B^{w+o(1)}$, $q=b^2$, $k=\lfloor cb/\log_2 b\rfloor$ for fixed $c>0$, binomial estimates give $u=w$ and $v=d=c$. For $p=2,\tau=.45,a=.34,w=.32,c=.10$ the four costs have exponents $.34,.42,.30,.20$. The residual exponent is $.10$.
+\newpage
+\topic{04\quad /\quad ITERATION}{When to skip elimination}
+For the numerical example on page 3, $v=d$. Simply emitting all active clauses already meets the same residual exponent and avoids elimination. In general take the better of two compiler bounds, suppressing $\poly(b)$ factors:
+\[
+ A+UV+\min\{V^p,\ VD^2+D^p\}.
+\]
+This distinction matters when $V$ exceeds $D$ by a power of $B$. For example $q=\lfloor .20 b\rfloor,k=q$ gives $v=.20\log_2 3$ and $d=.20$. Here enumeration of all tags is also available. These are upper bounds on particular compilers.
+
+\hd{A stronger option for explicitly indexed checks}
+Suppose there are $M$ explicit checks with $\poly(b)$-size circuits once their real predecessor ports have been wired. Count all port selection logic in $A$. If each fixed-row check probes at most $k$ tag bits per path, its failure indicator has degree at most $k$ by the disjoint decision-tree path expansion. Evaluate each indicator on the $D$ inputs of weight at most $k$. These values determine the function by triangular inversion in subset order. Use the evaluation vectors directly for elimination. This costs $(A+MD^2)\poly(b)$ and keeps at most $D$ original check indices.
+
+For this last residual size claim, require a common $\poly(b)$ evaluator from an index, $x$, tag and a $\poly(b)$-bit local record. Include that record for each retained check, charging all record production and routing. Thus $h\le(D+1)\poly(b)$. Arbitrary uncharged adaptive access to $w$ inside the residual would invalidate this bound.
+
+For $p=4,\tau=.24,M=B^{.13+o(1)},a=.15,d=.04$ the policy exponent is at most $\max(.15,.21,.16)=.21$. Sending all checks to the inner solver gives exponent $.52$ by that estimate. This example compares upper bounds only.
+\newpage
+\topic{05\quad /\quad LIMIT}{Small local tests can still have full rank}
+Let $W=2^q$, with one shared bit $w_i$ per tag. Check $i$ fails if $w_i=1$ and $t=i$. Read $w_i$ first and stop on zero. Then test equality in any adaptive order, stopping at the first mismatch. Every failing path reads one shared bit. With all predecessors enabled, the failure functions are the $W$ point indicators. Evaluating them on all tags gives the identity matrix. Removing any check admits its unique tag. Thus even a minimum subset of original checks needs all $W$ rows.
+
+Yet a tag survives exactly when $\bigvee_i\neg w_i$ is true. A linear scan gives a constant residual by emitting the answer. Even preserving all witnesses is possible with a direct multiplexer of size $O(W)$, though that size may exceed the residual cap. At $1/p^2<w<\tau<1/p$ and $W=B^{w+o(1)}$, the subset method exceeds the residual target while the existence test fits. This example assumes $p>1$ and a cap admitting the interval.
+
+\hd{A separate warning about the first bound}
+Even for one desired real output, an unrestricted circuit with $L$ essential independent inputs requires at least $L-1$ binary gates by counting edges in its output cone. But the actual shared predecessor vector is generated from short inputs. Its coordinates cannot be assumed independent. A lower bound based on independent coordinates does not transfer to the matched computation.
+
+\hd{What remains}
+The matched diagonal excludes any valid network meeting either sufficient bound under the solver assumption. To get a contradiction one still has to derive such a network for the actual rejecting computation. Small local probes alone do not bound the joint generator $A$. Rank alone does not capture compact existential projection. The proofs use Boolean replay and linear algebra and give no established nonrelativizing or nonalgebrizing step.
+
+{\small [1] N. Pippenger and M. Fischer, \plink{https://research.ibm.com/publications/relations-among-complexity-measures}{Relations Among Complexity Measures}, 1979. Earlier notes in the source archive give the matched verifier and projection compiler.}
+\newpage
+\topic{06\quad /\quad BACKWARD PASS}{Derive the shared generator from local gate proofs}
+Consider a separate sufficient hypothesis on the Boolean circuit producing the shared predecessor vector. Expose $L$ named checkpoints including every requested output in fixed topological order. Provide the circuit for local gate records, checkpoint names, primary input values and order tests in time $\poly(b)$ per lookup from short data. Charge any remaining network cost as $A_0$. No long advice may enter these short lookups.
+
+For checkpoint $i$ give a fixed list of $\poly(b)$ earlier checkpoints allowed as leaves. Suppose for every legal row its value has a proof DAG with $\poly(b)$ nodes ending in actual constants, primary inputs or those leaves. For AND, a zero needs just one zero parent while a one needs both parents. Reverse the roles for OR. NOT uses its only parent. Shared proof nodes are addressed once. Require actual decreasing gate indices and local consistency throughout.
+
+\hd{Construction}
+Given the listed leaf values, existence of a proof for one is an NP predicate on $\poly(b)$ bits. Under the solver hypothesis it has a $\poly(b)$ circuit. Soundness by induction excludes a proof for the wrong bit. Completeness for a true checkpoint supplies a proof for one. Thus the decision bit equals its value. Wire one such circuit for each checkpoint in order. Hardwire the permitted lists, paying for all indices, repeated ports and constants. Consequently
+\[
+                  A\le A_0+L\poly(b).
+\]
+With $A_0,L\le B^{a+o(1)}$ this derives the first input to the simultaneous inequalities on page 3. One may select which listed parents to use adaptively inside a proof. Allowing every prior checkpoint as a dynamically addressed leaf would require separately charged routing.
+
+\hd{Why the hypothesis is substantive}
+A chain of $T$ genuine NOT gates with its first input fixed illustrates the limitation of this local rule. If a proof can traverse at most $m$ gates between checkpoints, the output requires at least $\lceil T/m\rceil$ noninput checkpoints along the chain. Its value nevertheless follows from parity of $T$ in a short description. Thus this method can miss a direct algebraic shortcut even on a simple deterministic computation. No bound on $L$ follows from local fan-in alone.
+\end{document}

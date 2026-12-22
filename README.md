@@ -1,5 +1,14 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Rank-bounded counterexample refinement · December 22, 2026
+
+[Paper (PDF)](latex/rank_refinement_2026-12-22/Refinement.pdf) · [LaTeX](latex/rank_refinement_2026-12-22/Refinement.tex) · [Finite checks](latex/rank_refinement_2026-12-22/check.py) · [Results](latex/rank_refinement_2026-12-22/results.txt) · [Cost ledger](latex/rank_refinement_2026-12-22/Ledger.csv) · [Previous Active Basis](latex/rank_refinement_2026-12-22/prior/Active_Basis.tex) · [Previous Tag Projection](latex/rank_refinement_2026-12-22/prior/Tag_Projection.tex)
+
+**Conditional separation. P versus NP remains open.** Instead of scanning all predecessor/tag transcripts, refine only at a surviving candidate's failed check. A triangular binary evaluation minor bounds the number of refinements by the actual rank R, even with adaptive controlling inputs. Keep cheap nonlinear restrictions rather than requiring cubes. With shared preprocessing A, indexed evaluation h, and solver exponent p, both residual size and policy size are charged; the latter is at most [A + (R+1)^(p+1) + (R+1)(h+1)^p] poly(log B). The original B clock is unchanged. The earlier affordable projection criterion implies the revised criterion by retention as an alternative. The new region and the exponential control-family gap are significant improvements, but strict weakening on the actual matched runs and coverage of those runs are unproved.
+
+**Unconditional results U3582–U3583.** Every appended failure increases rank. Complementary parity gives two exact residual refinements versus 2^q single-check cube refinements, while point indicators force 2^q exact-check refinements. The paper also rules out universal polynomial-in-descriptor rejecting-policy coverage under P=NP using the deterministic time hierarchy. The oracle comparison only tests the ordinary gate-count step, and neither barrier bypass is established.
+
+
 ## CAS-17 · Paired SAT/UNSAT diagonal with ranked macro-support · December 22, 2026
 
 [LaTeX paper](latex/cas17_paired_diagonal_2026-12-22/CAS17_Paired_Diagonal.tex) · [Finite checks (Python)](latex/cas17_paired_diagonal_2026-12-22/check.py)

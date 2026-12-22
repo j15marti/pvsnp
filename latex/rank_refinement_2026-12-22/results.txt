@@ -1,0 +1,6 @@
+Exhaustive families on 2 tags: 65,536
+All base domains, families of up to four functions: 40,272
+Random larger restricted-domain families: 2,000
+Greedy minimal-cube tests: 2,048
+Parity, point-indicator, and affine rank controls: q=1..9 passed
+All finite checks passed. The structural premise remains unproved.

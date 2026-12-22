@@ -1,0 +1,98 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,geometry,hyperref,fancyhdr,booktabs}
+\geometry{left=.9in,right=.9in,top=.93in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=30pt}
+\definecolor{navy}{HTML}{17334B}
+\definecolor{accent}{HTML}{096B67}
+\definecolor{ice}{HTML}{EFF7F5}
+\definecolor{muted}{HTML}{475F72}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={Eliminating companion tags}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{muted}P versus NP\quad /\quad Research note}
+\fancyfoot[L]{\small\sffamily\color{muted}16 December 2026\qquad Eliminating companion tags}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\raggedbottom\emergencystretch=2em\linespread{1.06}
+\newcommand{\topic}[2]{{\sffamily\bfseries\color{accent}#1\par}\vspace{1pt}{\color{navy}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{navy}#1}\par\nobreak}
+\newcommand{\boxit}[1]{\par\vspace{4pt}\begingroup\setlength\fboxsep{11pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}\endgroup\par\vspace{2pt}}
+\newcommand{\SAT}{\mathsf{SAT}}\newcommand{\UNSAT}{\mathsf{UNSAT}}
+
+\newcommand{\pp}{\mathsf{P}}\newcommand{\np}{\mathsf{NP}}\newcommand{\co}{\mathsf{coNP}}\newcommand{\ph}{\mathsf{PH}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\pl}{\operatorname{polylog}}
+\newcommand{\ok}{\hfill$\square$}
+\newcommand{\plink}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\F}{\FF_2}
+\newcommand{\TV}{\operatorname{TV}}
+\begin{document}
+\topic{01\quad /\quad THEOREM}{Eliminate the companion before selecting a move}
+\textbf{Result.} Within the acyclic block model, existentially projecting away the companion always gives a valid family of real boundary predicates. The size of the circuit evaluating the projection is the quantitative issue. For sufficiently short local descriptions, the hypothetical SAT solver resolves it, even with nonlinear gates.
+
+\hd{Definitions}
+Fix a closed Boolean circuit $C$ with output $o$. Each block has a scope of at most $b$ real gates. $G_i(x)$ checks selected genuine gate equations with parents present. An incoming edge $d:j\to i$ carries a nonempty shared list of gates with row $x_d$, and timestamps strictly increase from $j$ to $i$. The final report carries $o$ alone.
+
+Let $F_e(x_e,t)$ mean that tag $t$ challenges an outgoing row. Require a challenge for report value 1. For every block, outgoing edge, real row and tag require
+\[
+ G_i(x)\land F_e(x_e,t)
+ \ \Longrightarrow\ \bigvee_{d\ {\rm incoming}}\exists u\,F_d(x_d,u).
+\]
+An empty disjunction is false. This is a semantic condition. No algorithm finding $d$ or $u$ is assumed.
+
+\boxit{Define $R_e(z)=\neg\exists t\,F_e(z,t)$. Then
+\[
+ G_i(x)\land\bigwedge_{d\ {\rm incoming}} R_d(x_d)
+ \ \Longrightarrow\ R_e(x_e).
+\]
+Indeed a witness to failure on the right would force failure on the left.}
+
+Thus the actual rows satisfy every $R_e$ by induction. The report excludes 1. Its predicate may be weakened to $[o=0]$. Conversely, any such family yields challenges $F_e=\neg R_e$ ignoring a dummy tag. This establishes equivalence at the level of truth conditions. It does not assert equal circuit sizes.
+
+\hd{Why this changes the construction}
+No joint solution for auxiliary wires is needed at run time. Once a challenged real row is filled and its equations pass, scan the incoming predicates for the first failure. Even mutually incompatible incoming witnesses cause no difficulty. Only one failed predicate is used.
+\newpage
+\topic{02\quad /\quad COST}{Charge the part that still depends on the tag}
+Suppose a shared Boolean circuit of serialized size $s$ takes $(e,z)$ and emits an explicit circuit $H_{e,z}$ of at most $h$ bits such that
+\[
+             \exists t\, F_e(z,t)\quad\Longleftrightarrow\quad
+             H_{e,z}\text{ is satisfiable}.
+\]
+This includes any preprocessing, the network accessor, constants, advice and output ports in $s$. All addresses, rows and ranks have $\poly(b)$ bits, incoming lists have $\poly(b)$ entries and $s,h\le B^{O(1)}$. Use fixed padding and a conventional explicit gate encoding.
+
+\hd{A sufficient syntactic test}
+In a shared evaluation circuit for $F$, flag every gate reachable from a tag input. Evaluate the unflagged portion on $(e,z)$. Substitute its bits as constants wherever it feeds flagged gates. If there are $k$ flagged bounded-fan-in gates, the remaining circuit has description length $O((k+1)\poly(b))$, after retaining only used inputs. The wiring is fixed. Each crossing wire costs a port, and all copies and indices are charged. This test may overestimate the smallest possible $h$.
+
+\hd{The two costs add before verification}
+Convert $H$ to 3-CNF by local gate constraints and assert its output. For fixed padded length this takes $h\poly(b)$ circuit size using explicit indexed literals. The hypothetical multitape solver takes $(h+1)^p\poly(b)$ steps. Use the standard oblivious simulation of multitape machines with logarithmic overhead and unroll the fixed schedule into a Boolean circuit. This size assertion is nonuniform, as allowed for a guessed policy. A quadratic space-time tableau would give a weaker exponent.
+
+The policy marks partial rows with failed $R_e$. Rule B fills missing real bits, closes a failed equation by inspection, or passes to the first failed incoming restriction. Rank is the pair of timestamp and number of missing real bits. All marked states are checked. The combined serialized size is at most
+\[
+                  \big(s+(h+1)^p\big)\poly(b).
+\]
+The matched verifier checks the compiled moves. It need not trust a solver transcript, the projection identity or the claimed network semantics.
+\newpage
+\topic{03\quad /\quad CONSEQUENCES}{Where the second solver exponent enters}
+Use the matched verifier of \emph{Proof\_Spine.pdf}, page 4, with $B=N^{\max(2,\log^*N)}$, $b=\lceil\log_2 B\rceil$ and cap $B^\tau$, $\tau<1/p$. Write $s\le B^\alpha$, $h\le B^\beta$ for fixed nonnegative exponents. The sufficient inequalities are
+\[
+               \max\{\alpha,p\beta\}<\tau<1/p .
+\]
+The outer check costs $B^{p\tau+o(1)}+\poly(N)=o(B)$. With a freely chosen fixed cap exponent between the bounds this permits $\alpha<1/p$ and $\beta<1/p^2$. For an already fixed matched instance use its actual $\tau$.
+
+\hd{A numerical audit}
+For $p=2$, $\tau=0.45$, $\alpha=0.40$, $\beta=0.20$, projection gives exponent $0.40$ and the outer cap gives $0.90$. If the entire size-$B^{0.40}$ circuit is sent to the inner solver, the resulting upper bound for the policy has exponent $0.80$. It exceeds the cap. This calculation is not a lower bound on every projection algorithm.
+
+\hd{A second option}
+If tags have length $q$, direct enumeration instead costs at most $(s+2^q(h+1))\poly(b)$ when $H$ is the actual residual test on those tags, with shared preprocessing. This alternative requires no solver for projection. In particular a large residual may still fit when the tag is short.
+
+\hd{What the reduction leaves open}
+In the affordable range, tags can be removed. A proof asserting that all required tagged networks exist there already entails small ordinary boundary predicates under the solver hypothesis. Conversely those predicates give a constant residual by emitting a constant circuit. This equivalence concerns existence with strict exponent slack, not a search algorithm.
+
+The matched diagonal therefore rules out such networks under its hypotheses. Deriving a network independently from $\pp=\np$ remains open. The projection uses ordinary Boolean logic and simulation. It establishes neither a nonrelativizing nor a nonalgebrizing separation.
+
+{\small Simulation reference: F. C. Hennie and R. E. Stearns, \emph{Two-Tape Simulation of Multitape Turing Machines} (1966). For the direct oblivious simulation see N. Pippenger and M. J. Fischer, \emph{Relations Among Complexity Measures} (1979).}
+\end{document}

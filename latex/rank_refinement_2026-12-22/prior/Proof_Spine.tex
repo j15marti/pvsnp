@@ -1,0 +1,145 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,geometry,hyperref,fancyhdr,booktabs}
+\geometry{left=.9in,right=.9in,top=.93in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=30pt}
+\definecolor{navy}{HTML}{17334B}
+\definecolor{accent}{HTML}{096B67}
+\definecolor{ice}{HTML}{EFF7F5}
+\definecolor{muted}{HTML}{475F72}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={A common verifier for the SAT proof program}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{muted}P versus NP\quad /\quad Research note}
+\fancyfoot[L]{\small\sffamily\color{muted}16 December 2026\qquad A common verifier}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\raggedbottom\emergencystretch=2em\linespread{1.06}
+\newcommand{\topic}[2]{{\sffamily\bfseries\color{accent}#1\par}\vspace{1pt}{\color{navy}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{navy}#1}\par\nobreak}
+\newcommand{\boxit}[1]{\par\vspace{4pt}\begingroup\setlength\fboxsep{11pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}\endgroup\par\vspace{2pt}}
+\newcommand{\SAT}{\mathsf{SAT}}\newcommand{\UNSAT}{\mathsf{UNSAT}}
+
+\newcommand{\pp}{\mathsf{P}}\newcommand{\np}{\mathsf{NP}}\newcommand{\co}{\mathsf{coNP}}\newcommand{\ph}{\mathsf{PH}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\pl}{\operatorname{polylog}}
+\newcommand{\ok}{\hfill$\square$}
+\newcommand{\plink}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\F}{\FF_2}
+\newcommand{\TV}{\operatorname{TV}}
+\begin{document}
+\topic{01\quad /\quad SYNTHESIS}{One verifier for the SAT proof program}
+\textbf{Status.} This note proposes a conditional lower bound for a specified system of implicit proofs. It does not prove $\pp\ne\np$. The main change is to put alternative types of evidence in a single verifier before constructing its self-input. This keeps the hard formula fixed when the proof switches methods.
+
+\hd{The question with the fewest dependencies}
+Suppose a fixed, correct deterministic 3-SAT algorithm $S$ runs in $O(m^p)$ bit operations on the multitape model, for an integer $p\ge1$. Use
+\[
+    B=N^{\max(2,\log^*N)},\quad b=\lceil\log B\rceil,
+    \qquad 0<\sigma<\tau<1/p .
+\]
+Take $\tau$ rational. The logarithms are binary. Page 4 defines one explicit 3-CNF $F_N$ and a closed Boolean computation $C_N$ of $S(F_N)$, with output 1 for SAT.
+
+\boxit{\textbf{Proposed lower bound.} For every sufficiently large $N$, $F_N$ is unsatisfiable. Every proof of output zero in the system on pages 2 and 3 has serialized size greater than $\lfloor B^\tau\rfloor$. This covers a circuit giving the genuine gate values and a circuit giving only local moves that rule out acceptance. The moves can have different auxiliary states on different branches.}
+
+A proof of the opposite upper bound at infinitely many of these same lengths for one such $S$, derived under $\pp=\np$, would give a contradiction. Neither the existence of a polynomial-time solver nor collapse of the polynomial hierarchy has been shown to give that bound.
+
+\hd{What is essential}
+The core is four pages long. It needs ordinary Boolean source rules, a well-founded order and the charged error check. It does not depend on a rank estimate, an average-case decoder, or any SAT time-space lower bound. Pages 5 and 6 attach the earlier prediction and rank results as alternative ways to reach the same verifier. Pages 7 and 8 explain the remaining gap and distinguish the other constructions.
+\newpage
+\topic{02\quad /\quad PROOF LANGUAGE}{Refute an accepting output locally}
+Let $C$ be an acyclic Boolean circuit with gates numbered $1,\ldots,g$ in topological order. Every gate has at most two parents. The input is fixed by constant gates. Gate names have $O(b)$ bits. A pattern $r$ assigns bits to between one and $b$ distinct gates. The claim made by a pattern is that the actual computation cannot agree with all its bits. The root pattern is $\{o=1\}$ for the output gate $o$.
+
+A state consists of a canonical sorted pattern, an auxiliary binary string $z$ and a nonnegative binary rank $j$. A single finite certificate supplies lengths, a root state, a Boolean circuit deciding whether a state is marked, and a Boolean circuit giving the following moves. The root must be marked. For \emph{every} marked state, including unreachable states, check the following rules.
+
+\hd{Rule A. Expand a claimed gate}
+Choose a gate $v$ in $r$. Delete its value and enumerate each assignment to its actual parents that yields the deleted value, consistently with the retained pattern. For each such assignment form the union with the retained pattern. Supply a marked child with a nonempty subpattern of that union. A branch with no consistent assignment is closed. A constant gate gives one empty parent assignment if its claimed value is correct, and none otherwise. An empty resulting union has no legal child.
+
+\hd{Rule B. Inspect a further gate}
+Choose any actual gate $v$, possibly outside the pattern. Enumerate each consistent extension to $v$ and its parents that obeys its truth table. For each extension supply a marked child whose pattern is a nonempty subpattern of it. There are at most eight extensions. A child can discard information. In both rules the child pattern must fit the width bound even when the temporary extension is larger.
+
+\hd{Progress and encoding}
+Rule A keeps $j$ unchanged. Rule B strictly decreases $j$. Child tags are unrestricted within their declared length. The pivot is chosen before branching. The response circuit can give a different child for each branch. All inputs, wires, outputs, constants, ranks, root data and tags in the circuit interfaces are paid for in the description. Reject malformed encodings. These conventions allow long state spaces but never a free, externally supplied transition rule.
+\newpage
+\topic{03\quad /\quad SOUNDNESS}{Why different branches may use different tags}
+Define a mathematical measure
+\[
+             \mu(r)=\sum_{v\in\operatorname{dom}(r)}2^{v-1}.
+\]
+Order states by $(j,\mu(r))$ lexicographically. Rule A removes gate $v$ and adds only gates strictly below it. Even all lower powers of two together cannot replace $2^{v-1}$. Rule B decreases the first coordinate. Hence every permitted edge descends, regardless of its auxiliary tag. The verifier never writes the large number $\mu$. It checks gate identities and parent order.
+
+If any marked pattern agrees with the true computation, choose such a state of least measure. The actual parent values give a legal branch of the chosen move. Its marked child also agrees with the computation and has smaller measure, a contradiction. Consequently a marked root certifies $o=0$. This argument uses only local consistency along the one branch selected by the genuine values.
+
+\hd{Completeness and the cost of ambiguity}
+If $o=0$, mark every singleton whose value is wrong and use Rule A. Any parent assignment giving a wrong gate value disagrees with a true parent somewhere. Return one such false singleton. False constants close directly. This provides an unrestricted certificate. If a circuit of size $s$ gives the true gate values by address, the singleton policy can be encoded in $(s+1)\poly(b)$ bits when $s\le B^{O(1)}$. Only a constant number of copies of the lookup circuit are required, plus the gate accessor.
+
+For a relational example, suppose two aligned copies of a computation feed an XOR output. Refute output one by marking the two unequal assignments to the corresponding copy outputs. Expand one copy gate and then the other. If the two results differ, at least one corresponding parent pair differs. Keep that pair alone. Matching constants terminate the path. Width four suffices, without evaluating the common intermediate result. This gives a small policy for a regular duplicated layout. It supplies no automatic policy for a general SAT solver.
+
+\hd{An unsafe cycle}
+Take a constant-one output and an unrelated constant-zero gate. An unranked Rule B could inspect the unrelated gate and return the root unchanged forever. All local extension tests would pass for the false claim $o\ne1$. Thus a three-system cycle also needs a common descent argument or an independently justified base case.
+\newpage
+\topic{04\quad /\quad THE DIAGONAL}{Charge every branch through one error formula}
+For a fixed program field $e$ let $x_e=1^{|e|}0e1^{N-2|e|-1}$. Define $F_e$ to describe acceptance of this program on $x_e$ for some witness of at most $B$ bits within $B$ native steps. A regular rectangular tableau of a fixed bounded interpreter, followed by local Boolean templates for 3-CNF, suffices. Clock native steps and allow polynomial overhead in the external tableau. The program is input data. Use fixed-width addresses, an absorbing final state and harmless padding. For fixed $e$, $B\le |F_e|\le B^{O(1)}$, and the bits are accessible by arithmetic on $O(b)$-bit indices in $\poly(b)$ time. No accessor executes the program being described.
+
+Unroll $S(F_e)$ to its polynomial time bound with absorbing halts, obtaining $C_e$. Its ordinary bounded-fan-in gate records have a $\poly(b)$-size accessor by the same layout, using the genuine bits of $F_e$. Choose a program $V$ that reads the program field, constructs these accessors and guesses a certificate of at most $s=\lfloor B^\tau\rfloor$ bits. Check its syntax and require a marked root. Construct a Boolean test for a bad marked state by guessing its bits, applying the move circuit, enumerating at most eight branches, and checking child marks, containment, tag lengths and progress. The guess ranges over all states, without expanding their graph. A malformed marked state is an error.
+
+A constant number of circuit copies, binary comparisons, and $\poly(b)$-cost pattern operations suffice. Use ordered gates, fixed field widths and explicit port declarations. Tseitin conversion produces a 3-CNF of length $(s+1)\poly(b)$ within the same time bound, using sequential copying and indexed wire names. $V$ accepts if the error formula is unsatisfiable according to $S$. The total charge is
+\[
+              (s+1)^p\poly(b)+\poly(N)=o(B).
+\]
+Use the actual text $e=V$ and put $F_N=F_V$. If any witness succeeds, soundness gives $S(F_N)=0$, hence $F_N$ is unsatisfiable. The witness itself makes $F_N$ satisfiable. Thus no witness succeeds, $F_N$ is unsatisfiable and no certificate fits. This lower bound follows under the solver hypothesis. It does not contradict that hypothesis by itself.\ok
+\newpage
+\topic{05\quad /\quad NEW CONNECTION}{Predict a proof move instead of a gate value}
+The weak prediction argument can target a different object. Let $W$ be the truth table of \emph{one fixed valid policy} on $C_N$ with at most $b^2$ input bits per state and a polynomial in $b$ output bits. This describes a mathematical function, with no initial size bound on its circuit. Include its marks, pivot, rule, and all child responses. Fix arbitrary unused responses once. Flatten the table with an output-bit index. Store the root and formatting separately in $\poly(b)$ advice bits. This option deliberately uses shorter tags than page 2. The singleton policy fits these dimensions for large $b$.
+
+Use the four-row code of page 3 of \emph{Gate\_Support.pdf}. For simplicity take blocks of two payload bits, the map $A$ given by multiplication by a nontrivial element of $\FF_4$, and eight coded bits per block. Its singleton and pair shift sums are injective on the block, and every triple reduces to a singleton. The address length $D$ is at most $2b^2$ for large $b$. Use $q=2^{\lceil 12\log b\rceil}$ here to cover these longer addresses. Let $P$ be the multilinear extension of the coded policy and $\lambda$ any fixed nonzero binary linear functional on $\FF_q$. On uniform $Z$ take four answers $\lambda(P(Z+h))$ for the four shifts in one two-dimensional row subgroup.
+
+\boxit{\textbf{Sufficient upper bound.} Suppose a size-$B^\sigma$ test on $Z$ and a four-bit candidate tuple distinguishes the true tuple from a uniformly random even tuple independent of $Z$ by an acceptance gap at least $b^{-4}$. Then a policy fitting page 4 exists. In particular it suffices to soundly exclude one even tuple on an $8/b^4$ fraction of questions.}
+
+To see this, express the fourth bit as the XOR of the other three in both experiments. Expand the test in the eight binary characters of the first three bits. The constant coefficient cancels pointwise. One nonempty character has absolute correlation at least $1/(7b^4)$ with its test coefficient. The coefficient is the average test output times the character of a fake three-bit answer. Fix one fake answer by averaging, reversing the sign if needed. The result is a ternary predictor with signs $+1,-1,0$ for guesses zero, one and abstention. The parity it predicts is one fixed bit of the extension of an injectively transformed policy table.
+\newpage
+
+\topic{06\quad /\quad RECONSTRUCTION}{Where the size savings are spent}
+Call the transformed table $U$. In any one coordinate write its extension as $A(z)+tH(z)$. For predictor sign $f$ use the weights
+\[
+ w_z(v)=\left|\E_t f(z,t)(-1)^{\lambda(tv)}\right| .
+\]
+By binary character orthogonality their squared sum is at most one. Taking the absolute value eliminates the unknown intercept sign, giving $\E_z w_z(H(z))\ge1/(7b^4)$. All weights can be calculated by enumerating the field. The following parameter check extends the decoding proof in \emph{Shift\_Parity.pdf}, pages 6--8.
+
+For a requested Boolean point $x$, sample $C(t)=x+ut+vt^2$ with independent uniform vectors. Distinct nonzero arguments give pairwise independent points. Set $M=16b^4$. Except with probability at most $4M^2/(q-1)$, the mean true weight on the nonzero arguments is at least $3/(2M)$. Give each pair $(t,a)$ multiplicity $\lfloor M w_{C(t)}(a)\rfloor$. The true score is then at least $(q-1)/2$ and the sum of squared multiplicities is at most $(q-1)M^2$.
+
+With degree bound $d=2D$ and weighted degree $T=q/16$ for weights $(1,d)$, the monomial count exceeds $T^2/(4d)>(q-1)M^2$ eventually. Homogeneous interpolation gives a nonzero polynomial vanishing with these multiplicities. Substitution of $H(C(t))$ yields the zero polynomial by root counting. There are at most $T/d$ degree-$d$-or-less polynomial roots. The coefficient recursion in the accompanying decoding note enumerates them in $\poly(b)$ time.
+
+Resolve the list using an independent nonzero argument $t_*$ and its true value. The collision probability is at most $T/(q-1)$. Hardwire a random anchor $y$, its value $H(y)$, $v$ and $t_*$, setting $u=(y-x-vt_*^2)/t_*$. This preserves the joint law for each requested $x$. A majority of $O(D+\log b)$ trials and a union bound give fixed advice correct on every edge. Add edge differences along a Boolean path from a hardwired origin. Invert the constant-size block transform to recover $W$. Copy its bit circuit for each output port. Total serialized cost is $(B^\sigma+1)\poly(b)< B^\tau$.
+
+The verifier checks the resulting policy directly. It need not trust anchors, guess a success rate or verify a probabilistic statement. Changing the target policy separately for each $Z$ would invalidate this reconstruction.
+\newpage
+\topic{07\quad /\quad AUDIT}{Which earlier results can be combined?}
+\hd{Directly connected to the common input}
+\textbf{History lookup and relations.} The true history gives the singleton construction on page 3. A local argument may instead preserve ambiguity and supply tagged responses. In both cases the gate definitions come from the same source. A circuit merely promising that a child tag exists cannot use the one-call accounting on page 4. The response must supply the tag.
+
+\textbf{Ternary answers and four correlated questions.} Here the third symbol means abstain. The effective score is probability correct minus probability wrong. Three known labels determine the fourth. The reference distribution therefore respects the imposed parity. Testing the parity itself has zero gap.
+
+\textbf{Gate support and rank.} For raw gate histories, the earlier proposed half-gate bound counts defining equations used to exclude an even tuple. It does not count the bits of an implicit strategy. A constant-zero computation illustrates why. For a fixed affine description with $h$ unknown directions, a chosen parity cancels them with probability $2^{-h}\pm O(D/q)$ when no nonzero combination has a constant shifted table. The calculation also applies to the coded policy in the singleton case with the direct code. An available description with $h\le4\log b-4$ would clear the density target if cancellation and the surviving bit can be recognized cheaply. The support theorem itself is not transferred to a policy table.
+
+\hd{Separate constructions and resource tests}
+\textbf{Recursive history access, ternary exclusions and two tests.} These constructions can select a failed descendant or a pair of formulas. Their near-linear short-program bounds cannot simply be ascribed to $F_N$. The free-bit theorem in \emph{Shared\_Relations.pdf} uses another family and its own authentication cap. The result about choices in \emph{Prediction\_Advice.pdf} has a particular order of query and mask. Giving the selector the mask early changes the problem.
+
+\textbf{Time, space and cumulative memory.} A polynomial-time solver has no automatic subpolynomial workspace guarantee. Gate support supplies no mandatory pebbling schedule. An online stream has different revelation rules from ordinary SAT. Neither rank nor a large set of cited premises gives a general circuit-size lower bound. See the resource audit in \emph{Gate\_Support.pdf}, pages 12--14, for exact models and literature.
+\newpage
+\topic{08\quad /\quad CLOSURE TEST}{The precise remaining lemma}
+\boxit{\textbf{Open implication.} From $\pp=\np$, derive for one correct $S$ and fixed $\tau<1/p$ a certificate of the kind on page 2 of at most $\lfloor B^\tau\rfloor$ serialized bits on infinitely many of the very inputs defined for that $S,\tau$ on page 4. One sufficient route is a distinguishing test for a fixed valid policy as on page 5.}
+
+\hd{Why the obvious attempts stop}
+A polynomial-time SAT algorithm can simply compute the entire run and generate singleton marks. That bound is polynomial in the expanded input length. Even listing the input may cost $B$ bits. The required bound is a fractional power of $B$. A polynomial hierarchy search can find a short certificate \emph{if one exists}. On this construction page 4 proves its nonexistence under the solver hypothesis. Using the collapse to infer existence from search would be circular.
+
+Using an implicit generator for the policy creates a second issue. A witness for a mark can depend on its branch. The tag mechanism removes an obligation to reconstruct one global path. It still requires a small circuit that responds to every permitted branch. Reusing the root proof as a child without descent fails on the constant-one example. A global argument that acceptance of $V$ is impossible is correct externally, but is not automatically one of $V$'s admitted moves.
+
+\hd{Oracle scope}
+The special feature is the ordinary Boolean test for a false local move. An unrestricted oracle answer may depend on a long query. Its truth is not supplied by the bounded truth table at that step. A PSPACE-complete oracle $A$ with a tagged ordinary SAT branch permits a one-query solver on ordinary inputs. The comparison $\pp^A=\np^{\widetilde A}=\mathsf{PSPACE}$ and the cheap history in that setting are discussed in \emph{Gate\_Support.pdf}, page 13, following Aaronson and Wigderson. The rank and decoding calculations alone do not escape those barriers. This is a model-specific check, not a completed nonrelativizing and nonalgebrizing separation.
+
+\hd{Verification status}
+The archive includes the seven earlier notes and their source packages, with their references. The new finite checks enumerate small circuits and legal tagged moves, test the descent rule and exhibit a cycle without it. They cannot establish the asymptotic theorem or the open implication. This synthesis is proposed for independent review.
+\end{document}

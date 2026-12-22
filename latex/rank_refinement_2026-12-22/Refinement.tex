@@ -1,0 +1,182 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,geometry,hyperref,fancyhdr,booktabs}
+\geometry{left=.9in,right=.9in,top=.93in,bottom=.94in,headheight=16pt,headsep=17pt,footskip=30pt}
+\definecolor{navy}{HTML}{17334B}
+\definecolor{accent}{HTML}{096B67}
+\definecolor{ice}{HTML}{EFF7F5}
+\definecolor{muted}{HTML}{475F72}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={Rank-bounded refinement}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{muted}P versus NP\quad /\quad Research note}
+\fancyfoot[L]{\small\sffamily\color{muted}22 December 2026\qquad Rank-bounded refinement}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\raggedbottom\emergencystretch=2em\linespread{1.06}
+\newcommand{\topic}[2]{{\sffamily\bfseries\color{accent}#1\par}\vspace{1pt}{\color{navy}\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{navy}#1}\par\nobreak}
+\newcommand{\boxit}[1]{\par\vspace{4pt}\begingroup\setlength\fboxsep{11pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}\endgroup\par\vspace{2pt}}
+\newcommand{\SAT}{\mathsf{SAT}}\newcommand{\UNSAT}{\mathsf{UNSAT}}
+
+\newcommand{\pp}{\mathsf{P}}\newcommand{\np}{\mathsf{NP}}\newcommand{\co}{\mathsf{coNP}}\newcommand{\ph}{\mathsf{PH}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\pl}{\operatorname{polylog}}
+\newcommand{\ok}{\hfill$\square$}
+\newcommand{\plink}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\F}{\FF_2}
+\newcommand{\TV}{\operatorname{TV}}
+\begin{document}
+\topic{01\quad / \quad CONDITIONAL SEPARATION}{Rank-bounded counterexample refinement}
+{\large Exact relational projection without enumerating the checks}
+
+\boxit{\textbf{Status.} An improved conditional separation for the matched ordinary SAT-verifier diagonal. Structural coverage of that particular rejecting computation is open. Neither unrestricted separation nor either barrier bypass is proved.}
+
+\hd{What changes}
+The previous Active Basis construction enumerated possible shared-predecessor and tag transcripts, or scanned all indexed checks. Here we obtain only a failed check at the current surviving tag. Keep either its small nonlinear restriction or a forcing partial assignment to the tag. Binary rank bounds the number of refinements. No expanded coefficient basis or enumeration of possible transcripts is needed.
+
+For fixed real interface row $x$, let $Q_x(t)$ be a base condition on a $q$-bit tag and $H(x,i,t)$ indicate that indexed check $i$ fails. Invalid indices have failure bit zero. A tag exists exactly when
+\[
+             \exists t\; Q_x(t)\land\forall i\;\neg H(x,i,t).
+\]
+Inputs and index lengths are $\poly(b)$, where $b=\lceil\log_2 B\rceil$ and $B=N^{\max(2,\log^*N)}$. All logarithms are binary.
+
+\hd{Two representation bounds obtained together}
+Assume a correct deterministic 3-SAT algorithm of multitape time $O(m^p)$ for fixed integer $p\ge1$. Let a shared preprocessing circuit of size $A$ emit a fixed-layout indexed-check evaluator of length $h$ for row $x$, with its data supplied as constant bits. Alternatively take $A=0$ and include all access in $h$. After finding a failed check at a candidate tag, suppose we can emit an indicator of a subset of its failures, of length $\poly(b)$, containing that tag. Let $R$ bound the span dimension of such indicators on the base domain, uniformly over real rows. Include the base test in $\poly(b)$ and charge extraction as on page 3.
+
+The exact projection circuit, including residual production and solving, has size at most
+\[
+ \boxed{\displaystyle
+   K\le[A+(R+1)^{p+1}+(R+1)(h+1)^p]\poly(b).}
+\]
+The residual itself needs at most $(R+1)\poly(b)$ bits. In the matched clocked proof it suffices that
+\[
+       \max\{a,(p+1)d,\ d+p\alpha\}<\tau<1/p,
+\]
+where $A\le B^{a+o(1)}, R\le B^{d+o(1)}, h\le B^{\alpha+o(1)}$. These ranks concern local failures, not the history. A short nonlinear restriction may use every tag bit.
+
+\newpage
+\topic{02\quad / \quad THEOREM 1}{Generate only independent restrictions}
+Fix $x$. Put $\Omega_x=\{t:Q_x(t)=1\}$. A refinement is a Boolean indicator $g$ with $g(t_*)=1$ for the failed candidate $t_*$, and $g(t)\le H(x,i_*,t)$ for every $t\in\Omega_x$, for its selected index $i_*$. Global inclusion is also allowed. Extraction is a fixed deterministic charged computation or a fixed circuit family. Let $R$ bound the dimension over $\FF_2$ of the span on $\Omega_x$ of all its possible outputs. It suffices to bound the span of outputs reachable in the particular deterministic loop.
+
+\hd{The loop}
+Start with an empty list. Solve
+\[
+             Q_x(t)\land\bigwedge_{g\ \mathrm{retained}}\neg g(t).
+\]
+If unsatisfiable, return no tag. Otherwise recover a satisfying $t_*$ by prefix queries to the SAT solver, fixing at most $q$ bits. With $x,t_*$ fixed, solve $\exists i\,H(x,i,t_*)$. If unsatisfiable, return $t_*$. Otherwise recover a failed index by prefix search. Extract and append $g$. Repeat.
+
+\hd{Proof}
+All genuine surviving tags satisfy every retained constraint by inclusion. Thus an unsatisfiable residual implies no tag exists; the other stopping rule tests every index. At an append operation every earlier $g_j$ vanishes at $t_*$, but the new $g$ is one there. Consequently $g$ is not in their binary span restricted to $\Omega_x$. This includes repeated checks and adaptively chosen functions. At most $R$ appends and one additional final round are possible. For $R=0$ even the first candidate, if any, cannot fail. No expanded coefficient coordinates need be stored. $\square$
+
+\hd{An unconditional triangular minor}
+For any sequence of actual candidates and failures, the evaluation matrix with rows the appended indicators and columns the candidates has ones on the diagonal and zeros above it. It contains a nonsingular triangular minor of order equal to the number of appends. This holds even for hostile choices of surviving tag and failed index. It bounds this refinement process, not the computation time of arbitrary SAT algorithms.
+
+The final residual need not preserve all failing tags if the loop stops with a genuine survivor. It preserves every genuine survivor and returns the correct existential answer. This is precisely what the relational projection needs.
+
+\newpage
+\topic{03\quad / \quad THEOREM 2}{Three charged ways to extract a failure}
+Assume shared preprocessing of size $A$ on $x$ gives all data bits for a fixed-layout ordinary $h$-bit evaluator of $H$. Charge wires, ports, predecessor access and constants to $A$ or $h$, with all data crossing into the evaluator included in $h$. $Q_x$ and real-row syntax have length $\poly(b)$. Use a common round cap over all legal rows of all edges. There is no free random access to a long vector. All sizes below are at most $B^{O(1)}$.
+
+\hd{A. Replay controlling inputs}
+Suppose each check is a $\poly(b)$-step adaptive procedure querying tag bits and a charged indexed circuit for shared predecessor values depending only on $x$ and the queried address. On a failed execution record distinct tag answers. The cube matching those answers forces the same path, since predecessor answers stay fixed at fixed $x$. Repeated reads do not increase literal count. Replay uses $\poly(b)$ copies of the indexed circuit with routing paid. If every failing path reads at most $k$ distinct tag bits, its indicator is a product of at most $k$ literals, so
+\[
+                 R\le D_k(q):=\sum_{j=0}^{\min(k,q)}{q\choose j}.
+\]
+This follows from the squarefree monomial basis. No scan of possible paths is needed.
+
+\hd{B. Semantic removal of tag literals}
+Start from the full candidate assignment. For each coordinate in fixed order, tentatively delete its literal and ask if some completion in the resulting cube makes the selected check pass. Keep the deletion only if the answer is no. The cube still contains $t_*$ and is contained in the failure set. A rejected deletion had a passing completion which remains a completion after subsequent deletions, even with that literal removed. Thus the final cube is inclusion-minimal. One may include $Q_x$ in the passing test to get inclusion relative to $\Omega_x$. This makes at most $q$ calls of length $(h+1)\poly(b)$. Maximal final degree, not the number of syntactically inspected bits, now bounds $R$. Minimum cube size is not guaranteed.
+
+\hd{C. Compress the nonlinear restriction itself}
+Use an XOR/NOT/AND circuit for $H$. After fixing $x,i_*$, tag-independent gates are scalar coefficients. Assume at most $m=\poly(b)$ syntactically tag-dependent binary AND gates. In their topological order replace each product output by a new formal coordinate. Other signals are affine in the tag and earlier product coordinates. Propagate coefficients by affine gate rules, resetting each product output to its new coordinate. Emit the two affine forms at every product and the final affine output. This triangular circuit has $\poly(q+m+1)\poly(b)$ bits. Coefficient computation uses $(h+1)\poly(b)$ gates: the fixed untagged subcircuit computes constants and fixed wiring propagates coefficient vectors. No dynamic random-access evaluation of a long netlist is assumed.
+
+\newpage
+\topic{04\quad / \quad ACCOUNTING}{The joint exponent and its improvement}
+The exact failure function in C has multilinear degree at most $m+1$. Extract the first AND as a formal input $z$. By induction the remaining $m-1$ AND circuit is of degree at most $m$. Write its output $A+zD$ with $\deg D\le m-1$. Substituting a product of two affines raises degree to at most $m+1$. Boolean reduction $t_j^2=t_j$ cannot raise it. The base case is affine. Thus $R\le D_{m+1}(q)$ and smaller actual rank is allowed. Unlike A, a check may read all $q$ bits.
+
+\hd{Serialized sizes}
+For a general extractor with output circuit at most $c$ bits, base-test length $c_0$, and extraction circuit cost $E$, projection size is bounded by
+\[
+ [A+(R+1)((c_0+(R+1)(c+1))^p+(h+1)^p+E+1)]\poly(b).
+\]
+Compute shared preprocessing once and fan out its data bits, charging every copied port in the later blocks. Use fixed padded slots for at most $R$ restrictions. Form residual Tseitin formulas by copying each slot's description with renumbered wires, asserting its zero output. Pad inactive slots harmlessly. Fixed-width encoding uses at most $(c_0+(R+1)(c+1))\poly(b)$ bits. Recover the $\poly(b)$ tag bits by prefix search. Use an analogous fixed-layout copy of the evaluator for counterexample search and its prefix queries. Constants and fixed input bits are emitted as unit conditions, not as a free programmable circuit. The $S$ calls are unrolled by multitape oblivious simulation [1], costing time times polylogarithmic factors in bounded-fan-in gates. Serialization adds at most another $\poly(b)$ factor. All data, comparisons, copying, counters, disabled rounds and return flags are charged by chaining $R+1$ circuit blocks rather than simulating a universal RAM. Extractor B is itself a bounded sequence of such blocks. A, B, C have $c,c_0=\poly(b)$ and $E\le(h+1)^p\poly(b)$.
+
+\hd{Comparison}
+The earlier explicit active-basis bound was $(A+UV+VD^2+D^p)\poly(b)$, with $D$ the monomial dimension and $U,V$ the numbers of possible signed predecessor and tag patterns. Even the no-basis variant pays to enumerate active patterns. We replace those terms by indexed counterexample search and at most $R$ genuinely new restrictions. At $p=4,\tau=.24$, $a=.22$, $\alpha=.04$, $d=.025$, the new maximum is $\max(.22,.125,.185)=.22$. The outer clock exponent is at most $4(.24)=.96$. The previous $UV$ term need not fit at all for long paths; a direct generic double-SAT projection can cost $h^{p^2}$ with exponent $.64$. These are competing upper bounds, not lower bounds on other algorithms.
+
+\newpage
+\topic{05\quad / \quad THE MATCHED SOURCE}{Keep the verifier and clock fixed}
+Fix a correct $S$ and rational $0<\tau<1/p$. For program field $e$ and $N\ge2|e|+1$ let $x_e=1^{|e|}0e1^{N-2|e|-1}$. Form a regular Cook--Levin 3-CNF $F_e$ for accepting $e(x_e)$ on some witness of at most $B$ bits in $B$ native program steps. Use a regular bounded-interpreter tableau with polynomial overhead outside the native clock. Constants, padding and absorbing halts use short address arithmetic. The formula length is in $[B,B^{O(1)}]$ and indexed bits are accessible from the short field in $\poly(b)$ work. A rectangular ordinary local simulation of $S(F_e)$ to its time bound (with fixed polynomial overhead for a single-tape simulation if needed) gives a closed Boolean circuit $C_e$ of size $B^{O(1)}$ with a $\poly(b)$-size gate accessor: indices, parents, truth tables and genuine input constants. This does not evaluate the solver.
+
+\hd{The ordinary proof language}
+A marked state contains a nonempty pattern $r$ on at most $b$ genuine gates, auxiliary bits and binary rank $j\ge0$. Supply a root pattern claiming output one. Two legal moves are chosen before branching.
+Rule A removes a claimed gate $v$, enumerates each parent assignment giving its claimed value consistent with the remainder, and requires a marked child subpattern of their union. Rule B inspects a genuine gate and its parents, enumerates each consistent extension obeying its truth table, and requires a marked child subpattern. Require nonempty children of permitted width on every legal branch. A preserves $j$, B strictly decreases it. Both use only ordinary gate truth tables. The format, marks, moves, rank and auxiliary bits are paid. A false constant claim can close with no legal branch.
+
+Order states by the pair $(j,\sum_{v\in\mathrm{dom}(r)}2^{v-1})$ lexicographically using topological gate numbers. Rule A strictly decreases the second entry; B decreases the first. If any marked state agreed with the real computation, take one of least measure. The true values give a compatible branch and a smaller agreeing marked child, impossible. A marked root proves rejection. The checker never calculates the large second entry. This is the earlier Proof Spine language.
+
+\newpage
+\topic{06\quad / \quad ACQUISITION}{Relational projection into ordinary moves}
+Use the Tag Projection conditions. Each block has at most $b$ real gates in its scope, including parents of each selected local equation $G_i$ tested. Edges share nonempty rows of real gates. Write $J_e(z,t)$ for the challenge predicate at edge $e$: the base condition and all indexed checks pass. Require an existential challenge for report value one and for every block, outgoing edge $e$, real assignment $x$ and tag $t$,
+\[
+ G_i(x)\land J_e(x_e,t)\ \Rightarrow\
+            \bigvee_{a\ \mathrm{incoming}}\exists u\,J_a(x_a,u).
+\]
+An empty disjunction is false. The edge accessor, scopes, local equations, incoming lists and increasing timestamps have $\poly(b)$-size circuits. Incoming lists have length $\poly(b)$. These are structural premises, not consequences of rank.
+
+Compute $L_e(z)=[\exists t\,J_e(z,t)]$ by Theorems 1 and 2. For a marked pattern in a block retain the full challenged outgoing row and filled scope entries. Mark only framed states with $L_e=1$ on that row and the prescribed rank. Inspect a missing scope gate by Rule B, keeping the enlarged scope pattern and discarding other gates. When full, a failed local equation is closed by Rule A at its gate with its parents already present: no consistent expansion exists. Otherwise the implication forces a failed incoming restriction; choose the first by scanning the charged list. Use Rule B on an already-present gate and pass to that incoming row as the outgoing row of the earlier block. Every compatible branch contains that same row. Rank is $(b+2)$ times timestamp plus $b+1$ minus number of filled entries. Both filling and passing decrease it. The root is the one-bit failed report with its designated supplying block. Tags are not passed. Marks, moves and rank fields together cost $K\poly(b)$. Soundness is the ordinary proof language, not trust in the tagged description.
+
+\hd{The proof gate}
+Let $V$ read its input's program field, guess at most $s=\lfloor B^\tau\rfloor$ bits encoding one ordinary policy, and test syntax and marked root. Form the 3-CNF for a bad marked state using the regular gate accessor of $C_e$, supplied circuits and every compatible branch (at most eight). Malformed marked states are errors. Test unsatisfiability with $S$, accepting only on successful verification. Circuit and formula length are $(s+1)\poly(b)$ including encoding and wiring. Native time is $(s+1)^p\poly(b)+\poly(N)=o(B)$, since $\log^*N$ grows and $p\tau<1$. The witness fits $B$.
+
+\newpage
+\topic{07\quad / \quad THEOREM 3}{An improved conditional separation}
+Use $e=V$ as the program field, with $S,\tau$ fixed before lengths grow. The corresponding $F_V$ describes this very verifier. A successful within-clock witness makes $F_V$ satisfiable. Its sound policy also gives output zero for $S(F_V)$, so correctness makes $F_V$ unsatisfiable. Thus no witness succeeds, $F_V$ is unsatisfiable, and no valid policy fits the cap. Failure to find a tag in the projection loop is not a timeout: its stopping tests are exact.
+
+\boxit{\textbf{Hypothesis $H_{\rm refine}$ (open).} For every correct polynomial-time ordinary multitape 3-SAT solver $S$ with fixed exponent $p$, there is a rational $0<\tau<1/p$ and an unbounded sequence of lengths on its corresponding matched source where the network of page 6 exists and the evaluator and extractor meet the bounds of pages 1--4 with fixed strict slack. Alternatively on those lengths the old projection generator of size $s_0$ may emit a length-$h_0$ residual satisfiable exactly when a challenge tag exists, with $(s_0+(h_0+1)^p)\poly(b)<B^\tau$ with strict exponent slack.}
+
+If $\pp=\np$, select a correct such solver. On the unbounded sequence Theorems 1 and 2 give a policy circuit of size $<B^\tau$ by strict slack. It is an admitted witness on that same source, contradicting the exclusion under the solver assumption. Consequently
+\[
+                  H_{\rm refine}\quad\Longrightarrow\quad\pp\ne\np.
+\]
+An efficient procedure for obtaining the network from the rejecting run is not assumed. Size-only availability is missing. The prior sufficient condition is retained as a disjunct, so implies the revised one. The new branch has a different exponent region and allowable restrictions. Strict logical weakening on the canonical run is unknown.
+
+\hd{Backward budget}
+For small residuals the required bounds are
+\[
+     a<\tau,\qquad d<\frac{\tau}{p+1},\qquad
+     \alpha<\frac{\tau-d}{p}.
+\]
+With $q=b^2$ and $m+1=\lfloor cb/\log b\rfloor$ for a fixed $c>0$, squarefree monomial counting gives $D_{m+1}(q)=B^{c+o(1)}$ by the binomial estimate. With $m$ constant, $R=\poly(b)$ and $d=0$ suffice. The hard part then is $a<\tau$, $\alpha<\tau/p$ and the sound relational network. Low degree alone supplies neither. Under the solver hypothesis, any such sound network on sufficiently large matched lengths must violate the cap through at least one of $A$, $(R+1)^{p+1}$ and $(R+1)(h+1)^p$: their sum is $\ge B^\tau/\poly(b)$, with fixed compiler constants. This is a conditional forbidden region for this representation.
+
+\newpage
+\topic{08\quad / \quad HOSTILE CONTROLS}{What rank buys, and where it cannot help}
+\hd{Exponential separation of two refinement formats}
+Take $q$ unrestricted tag bits and two checks with failure indicators $f(t)=\bigoplus_j t_j$ and $1+f(t)$. No tag passes both. Exact residuals have zero AND gates and span dimension two for $q\ge1$. Two failures suffice regardless of candidate choice. In contrast every cube contained in a single check's failure set is a singleton: flipping any free bit changes parity. Individual-check globally sound cube refinement must add $2^q$ cubes before its residual becomes unsatisfiable. Replay and greedy deletion both have this limitation. This compares formats, not general algorithms; combining different checks into a new condition could escape it.
+
+With checks $f_i(t)=[t=i]$, the evaluation matrix is the identity and even exact-check refinement requires $2^q$ appends. The indexed evaluator is only $\poly(q)$ size. Small access cost alone does not imply low rank. Conversely all checks $f_i(t)=i\cdot t$ give exponentially many distinct residual functions with rank $q$.
+
+\hd{Why universal short coverage cannot work}
+Suppose $\pp=\np$ and every succinctly described ordinary unsatisfiable 3-CNF has an implicit policy certifying the rejection by one fixed polynomial SAT solver, of size polynomial in descriptor length. Succinct means a circuit giving indexed formula bits with a declared binary length. This universal premise is impossible.
+
+Choose a deterministic exponential-time language outside P by the time hierarchy theorem. For input $u$, the regular Cook--Levin formula for its accepting computation with a fixed exponential horizon has a polynomial-in-$|u|$ bit-access circuit. A clause is obtained from time, cell and template indices and input bits by polynomial work. Satisfiability is equivalent to acceptance. For rejecting $u$ the assumed polynomial-size policy exists. Guess the policy and universally check all marked states using the indexed gate accessor. This is a $\Sigma_2^P$ predicate in $|u|$; soundness excludes policies on accepting $u$. Under P=NP it lies in P, deciding the complement of the chosen language, a contradiction. This does not need an unrestricted circuit-size lower bound. It rules out universal polynomial-in-descriptor coverage under collapse, even for actual SAT solvers. It does not rule out an independent proof restricted to designated self-inputs at fractional-power scales.
+
+\newpage
+\topic{09\quad / \quad BARRIER AUDIT}{The next lemma must concern ordinary computation}
+Rank about a fixed table is not automatically a nonrelativizing argument. Refinement needs only exact existential queries, subfunctions and binary independence, so the abstract algorithm has oracle analogues when these queries and circuit access are allowed in the same oracle model. The proof gate uses ordinary gates and short ordinary Tseitin formulas; it cannot simply authenticate a general oracle gate. This interface difference is not an established barrier bypass.
+
+Let an oracle contain a tagged PSPACE-complete language and a branch for equality of $i,t$ of equal lengths. This oracle $A$ is PSPACE-complete and $\pp^A=\np^A=\mathsf{PSPACE}$. Multilinear extensions over fixed finite fields are evaluable in PSPACE by enumerating Boolean inputs with polynomial-space arithmetic, so $\np^{\widetilde A}=\pp^A$ too (Boolean queries recover $A$). On Boolean points equality gives the identity failure matrix of dimension $2^q$ from one oracle call, with $\Theta(q)$ bits charged. Over characteristic two its extension on the two fields of bits is $\prod_j(1+i_j+t_j)$. For fixed Boolean $i$ its tag degree is $q$. Counting this query as one ordinary AND or one tag-bit probe is invalid. This refutes a gate-count-only extension of the degree estimate, not the rank lemma itself. It does not establish a nonalgebrizing separation. See [5].
+
+\hd{Sources and comparison}
+{\small
+[1] N. Pippenger and M. Fischer, \plink{https://research.ibm.com/publications/relations-among-complexity-measures}{Relations Among Complexity Measures}, JACM, 1979. Oblivious simulation accounts for circuit conversion.\par
+[2] A. Solar-Lezama, \plink{https://people.csail.mit.edu/asolar/papers/Solar-Lezama09.pdf}{The Sketching Approach to Program Synthesis}, 2009. Counterexample-guided synthesis is established; here we use its rank cap and separate costs.\par
+[3] B. Jansen and A. Pieterse, \plink{https://arxiv.org/abs/1606.03233}{Optimal Sparsification for Some Binary CSPs Using Low-degree Polynomials}, 2016. Polynomial roots and constraint compression motivate the span measure.\par
+[4] \plink{https://github.com/j15marti/pvsnp/blob/main/latex/one_and_2026-12-21/One_AND.tex}{One AND} (21 Dec), earlier local \plink{https://github.com/j15marti/pvsnp/blob/main/latex/rank_refinement_2026-12-22/prior/Proof_Spine.tex}{Proof Spine}, \plink{https://github.com/j15marti/pvsnp/blob/main/latex/rank_refinement_2026-12-22/prior/Tag_Projection.tex}{Tag Projection} and \plink{https://github.com/j15marti/pvsnp/blob/main/latex/rank_refinement_2026-12-22/prior/Active_Basis.tex}{Active Basis} manuscripts. The distinct fixed-proof-source U3483 and U3557 in \plink{https://github.com/j15marti/pvsnp/blob/main/latex/change_rank_2026-12-22/Changes.tex}{Changes} were reviewed; their exponential clock and flat resolution checker are not silently imported. The \plink{https://github.com/j15marti/pnp/blob/main/comments/grok-4.7/2026-11-28/code/2026-11-28_1603_ag2t_cegar.py}{pnp lazy AG solver} already uses failed-block refinement. Its exact subset-sum test and empirical cap are not assumed here.\par
+[5] S. Aaronson and A. Wigderson, \plink{https://eccc.weizmann.ac.il/report/2008/005/}{Algebrization}, 2008/09.\par
+[6] \plink{https://github.com/cvc5/cvc5/discussions/10806}{cvc5 refinement discussion} and \plink{https://github.com/malb/m4ri}{M4RI} were reviewed for synthesis and binary elimination. Neither proves missing coverage. The supplied finite checks exercise only the combinatorial arguments.\par}
+\end{document}

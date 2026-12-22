@@ -1,0 +1,21 @@
+ID,operation,charged_resource,bound_or_source,status
+RR01,base tag synthesis,serialized residual and prefix queries,"(c0+(R+1)(c+1))^p poly(b) per round",conditional on correct S
+RR02,indexed counterexample,all evaluator wires and constant ports,"(h+1)^p poly(b) per round",conditional on correct S
+RR03,shared preprocessing,"full ordinary circuit; all output ports","A poly(b) once per projection",structural premise
+RR04,independent refinement,number of appends,R,proved combinatorial
+RR05,cube replay,"indexed predecessor circuits and adaptive tag queries","h poly(b) extraction; D_k(q) rank",proved with stated access and probe bounds
+RR06,semantic cube deletion,all SAT queries,"q calls of length (h+1)poly(b)",proved conditional on solver
+RR07,nonlinear residual extraction,all coefficients and tagged AND slots,"h poly(b) extraction; D_(m+1)(q) rank",proved with syntactic bound
+RR08,serialized policy construction,"all rounds; routing; gate indices; incoming list; clocks","[A+(R+1)^(p+1)+(R+1)(h+1)^p]poly(b)",proved conditional on correct S and coverage
+RR09,outer gate,all guessed bits and universal bad-state SAT,"(s+1)^p poly(b)+poly(N)=o(B)",proved with matched native clock
+RR10,coverage,actual matched self-input,H_refine,open
+RR11,parity control,individual globally sound cubes versus exact checks,"2^q appends vs 2",proved restricted format
+RR12,succinct universal coverage,polynomial descriptor certificates,"under P=NP impossible by EXP time hierarchy",proved conditional limit
+RR13,oracle test,Boolean and multilinear access with charged arity,"one query can have degree q and rank 2^q",scoped counterexample
+RR14,original matched proof,prior/Proof_Spine.tex,local source archived,reviewed
+RR15,original projection,prior/Tag_Projection.tex,local source archived,reviewed
+RR16,original basis,prior/Active_Basis.tex,local source archived,reviewed
+RR17,previous One AND,latex/one_and_2026-12-21/One_AND.tex,90feb6d90c7fca2c989c1bf4cf25d5ca1a30900b,reviewed
+RR18,separate proof source,latex/change_rank_2026-12-22/Changes.tex,"U3483 and U3557; different checker",reviewed not transferred
+RR19,prior pnp CEGAR,comments/grok-4.7/2026-11-28/code/2026-11-28_1603_ag2t_cegar.py,c47e48edc9e333da82b48dd22a2255a74ca0ad0a,reviewed
+RR20,finite checks,check.py and results.txt,107808 families plus 2048 cube tests and parity controls,passed
