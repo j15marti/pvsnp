@@ -1,0 +1,8 @@
+Collector search trees: 91 leaves: 53248
+Tape-order vertices: 82 strict ordered pairs: 1245
+Trimmed macro proofs: 13388 pin substitutions: 5334
+Reconstructed tape cell values: 530700
+Exact rounding distribution / correctness-set pairs: 10944
+All finite controls passed. No asymptotic separation is tested.
+Unique zero gadget, AND cases: 256 copy cycles: 5
+Exact dependency subsequence counts: 250
