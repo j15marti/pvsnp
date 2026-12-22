@@ -1,0 +1,421 @@
+% Standalone. Compile with Tectonic or twice with XeLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.97in,headheight=16pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{183449}
+\definecolor{teal}{HTML}{00665D}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Acceptance in overlapping Boolean verifiers}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Acceptance in overlapping Boolean verifiers}
+\fancyhead[R]{\small\sffamily\color{teal}CIRCUIT COMPLEXITY}
+\fancyfoot[L]{\small\sffamily 22 December 2026}
+\fancyfoot[R]{\small\sffamily Proof complexity \quad / \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\pc}{H_{\rm PC}}\newcommand{\rc}{H_{\rm rank}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\pg}[2]{\newpage{\small\sffamily\bfseries\color{teal}#1\par}\smallskip
+{\LARGE\sffamily\bfseries\color{ink}#2\par}\medskip}
+\begin{document}
+
+\newcommand{\Ess}{\operatorname{Ess}}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\unk}{\mathord{?}}
+\newcommand{\coNP}{\mathsf{coNP}}
+{\small\sffamily\bfseries\color{teal}CIRCUIT COMPLEXITY \quad / \quad 22 DECEMBER 2026\par}
+\medskip
+{\raggedright\fontsize{25}{29}\selectfont\sffamily\bfseries\color{ink}
+Acceptance in overlapping\\Boolean verifiers\par}
+\medskip
+{\large\itshape Shared computations, disjoint products and correlated exclusions\par}
+\bigskip
+
+\textbf{Status.} We prove restricted lower bounds and a sampling theorem. The question $\PP$ versus $\NP$ remains open. The distinction between the number of seed bits and the length of the explicit problem is essential.
+
+\hd{The problem}
+One check reads literal occurrences in clause order. Another reads them in variable order. Each needs only a constant number of states. Finding a common word is NP-complete. The same interface can be built from disjoint positive OR triples and a network of positive exact-one triples. Sharing an assignment makes the two checks interact even when each check admits easy completion under arbitrary pins.
+
+\hd{The main bound}
+On infinitely many YES lengths of a fixed hierarchy verifier, every perfect proof has some projected answer that needs exponential size even for approximation by Boolean-valued decomposable integer circuits. Sums can cancel. Products can use different partitions at different gates. Theorem~\ref{repeat} also permits overlapping products with linear total formal multiplicity. The proof separates a constant number of overlapping computations into two groups and sums over the shared inputs.
+
+An isolation step makes the answer equal to a decision bit of the explicit problem. An ordinary circuit can implement the bit in other ways. We quantify the cost of resolving shared variables in a specified semantic decomposition of \emph{any} implementation. A separate two-scan example shows why that cost can be large even for a linear-size circuit.
+
+\hd{Joint inference}
+We project away auxiliary answers before testing target labels. A second-moment argument handles even a final address determined by the others. A threshold theorem gives a cover of the possible refutable tuples. Application to the common hard set assumes $\NP=\coNP$.
+
+\pg{01 \quad A COMMON WORD}{Two simple checks and an NP-complete question}
+A scan reads each coordinate once, in a listed permutation. Transitions can depend on the position. The input lists two scans of width at most four on the same word and optional pins. Ask if some word respects the pins and both scans accept. Pins are pairs of indices and bits, or an array with one presence bit and one value bit per position. Use the array for restrictions below.
+
+\begin{thm}\label{split}
+This language is NP-complete. There is also an NP-complete explicit formulation with a matching of positive OR triples on the left and positive exact-one triples on the right. Three occurrences in total per variable suffice. Either side of the constructed instances admits polynomial-time completion with arbitrary pins.
+\end{thm}
+\begin{proof}
+Give each literal occurrence of a 3-CNF a different Boolean port for its truth value. Pad a short clause by fresh occurrences of a repeated literal. One scan checks each triple for at least one true port, remembering whether a one has been seen and rejecting permanently on failure. The second groups ports by variable. Undo each literal sign and compare to the first value in that group. One can use a fresh-group state, two value states and a rejecting state. Both accept precisely the occurrence words of satisfying assignments. A single pinned scan is checked by reachable states. Guessing the word proves membership.
+
+For the triple formulation use $E(a,b,c)=[a+b+c=1]$. The right side links consecutive ports in each variable group by equality or disequality according to signs. Disequality is $E(x,y,0)$ and equality uses $E(x,h,0),E(y,h,0')$ with fresh $h$. For every zero supply a private gadget
+\[
+              E(f,a,b),\quad E(f,a,c),\quad E(f,b,c).
+\]
+It forces $a=b=c=0$ and $f=1$. Use $a$ once outside. Every port has one OR and at most two links. All helpers have at most three uses and all triples have distinct variables. Right-side completion reduces to propagation on signed paths after substituting the forced values. Pins on helpers are included. The left triples are disjoint. Use the signed paths as the input syntax with these prescribed expansions, or allow all mixed triples for NP-hardness.
+\end{proof}
+
+If there are only $h$ common unknown bits and each side admits efficient completion under pins, exhaustive interface search costs $2^h$ times polynomial work. A single unknown bit alone cannot cause NP-hardness here unless $\PP=\NP$.
+
+
+\pg{02 \quad THE FORWARD ARGUMENT}{What will be summed}
+Fix the unary machine in Chen's Section 5.1, as in U3495 \cite{chen,hc}. The nondeterministic time hierarchy gives
+\[
+ L\in\mathsf{NTIME}(2^n)\setminus\mathsf{NTIME}(2^n/n).
+\]
+Use the projection PCP of Ben-Sasson and Viola in Chen's Lemma 5.2 \cite{bsv,chen}. On $1^n$ it yields in polynomial time $r=n+O(\log n)$ random bits (pad to $r\ge n$), $N=\poly(n)$ literal occurrences and a conjunction of clauses of width at most three. Each occurrence reads $P(q_i(z))$ for $z\in\bits^r$, where $P$ is one Boolean table and each address bit is constant or a signed seed coordinate. On YES lengths some table passes at every seed. On NO lengths each table passes on at most $s=n^{-10}$ of the seeds. Take $N\ge1$ and handle any empty clause directly.
+
+The argument also works for the positive exact-one translation U3620 \cite{local}, with $r+O(\log n)$ address bits, its own $N$, and NO bound $1.1s$. We use the global occurrence bound there only for the accuracy estimate. Define
+\[
+ I_i=\operatorname{im}q_i,\qquad w_i=1/|I_i|,\qquad
+ \Delta=\max_a|\{i:a\in I_i\}|.
+\]
+Thus $\Delta\le N$, and $\Delta\le3$ for U3620. Occurrences count separately.
+
+\hd{Circuit convention}
+A decomposable integer circuit is an acyclic graph with nonempty formal scopes. Leaves are integer tables on one Boolean slot, including constant tables. A sum takes a binary integer linear combination of two children of the same scope. A product takes two children of disjoint scopes and has their union as scope. The output has all the slots in its scope. Charge all numbers in binary, scopes, wires and gates. A constant function of zero slots may be stored directly. There is no common partition, depth bound or fan-out bound.
+
+A deterministic decomposable negation normal form (d-DNNF) uses literals, disjoint-variable AND and OR with mutually exclusive cases. Replace AND by product and OR by sum. Pad missing slots by products with all-one tables and fold any empty-scope constants first. This costs polynomial overhead. We do not assume determinism when reading a guessed integer circuit.
+
+\pg{03 \quad DECOMPOSITION}{Cut a directed acyclic graph into small factors}
+We adapt the sum-product method \cite{williams} and the variable counting of U3616 \cite{indexed}. The change is to cut shared arithmetic computations without expanding them into trees.
+
+\begin{lem}\label{cut}
+For fixed $\eta>0$, a decomposable integer circuit of encoded length $W$ on $r$ slots can be written in polynomial time in $W+r$ as a sum of polynomially many products. Each product partitions the slots into $O_\eta(1)$ factors, each on at most $\max(1,\eta r)$ slots. The factors have polynomial-size decomposable representations. Polynomial exponents may depend on $\eta$.
+\end{lem}
+\begin{proof}
+Consider one output on $a\ge2$ slots. Start its context coefficient at one. Process in reverse topological order, adding incoming contributions at a shared gate. Stop sending on each path at the first scope of size at most $2a/3$. At a sum send the context times the edge coefficient to each child. At a product send it to the larger child only, multiplied by the other child, breaking ties by a fixed order.
+
+At a reached gate $g$ the context is on the complement of its scope within the original $a$ slots. Every multiplied sibling is disjoint from the previous context. Incoming contexts have equal scopes. The sum over stopped gates of their values times their contexts is the initial output by distributivity. A stopped scope exceeds $a/3$, since only a product can decrease scope. Its complement is also between $a/3$ and $2a/3$. The intermediate empty contexts are scalars. Their sums have polynomial bit length because each path multiplies at most $W$ edge weights and there are at most $2^{O(W)}$ paths. Fold scalars into linear coefficients.
+
+Recursively split each remaining large factor. A constant depth depending only on $\eta$ suffices. A split uses polynomial work and only constantly many splits occur in each term, so distributing the choices costs polynomial time.
+\end{proof}
+
+An integer evaluation also has polynomial bit length. In an expanded parse tree choose one child at sums and both at products. There are at most $r$ leaves by disjointness, and each path has length at most $W$. There are at most $2^{O(rW)}$ choices of parses and polynomially many bits per term. This is why arbitrary products between empty scopes are excluded.
+
+\pg{04 \quad EXACT SUMS}{Two groups suffice}
+\begin{lem}\label{sum}
+Take at most three such circuits, each on at most $r$ slots, with signed or constant substitutions from $m\le r$ parameters. Sum their product over the $m$-cube. The time on a fixed multitape machine is
+\[
+                 2^{(1-\delta)r}\poly(W+r)
+\]
+for an absolute $\delta>0$, where $W$ bounds each encoded length.
+\end{lem}
+\begin{proof}
+Enumerate if $m<r/2$. Otherwise cut each circuit by Lemma~\ref{cut}. Consider one term after distribution. Its factors collectively have at most $3r\le6m$ slots before substitution, counting repetitions. Each touches at most $2\eta m$ distinct parameters for sufficiently large $m$. Handle smaller sizes directly.
+
+Independently assign factors to red or blue with equal probability. If parameter $j$ occurs in $d_j$ factors, it is absent from red with probability $2^{-d_j}$. Thus the expected number absent is at least $m/64$ by convexity and $\sum_j d_j\le6m$. The same holds for blue. If a factor touches $a_i$ parameters, changing its color changes either count by at most $a_i$. Revealing colors successively gives variance at most
+\[
+                    \sum_i a_i^2\le12\eta m^2
+\]
+by orthogonality of the conditional expectation increments. Choose $\eta$ so small that $24\eta\cdot128^2<1$. Chebyshev's inequality and a union bound give a coloring missing at least $m/128$ parameters in each color. Try every coloring of this constant number of factors.
+
+For each color enumerate just the assignments to its touched variables. Evaluate the product, sort by the variables shared with the other color and add within keys. Merge by key, multiply the two partial sums and total the products. Multiply by two per unused variable. Every record has polynomial bit length, and sequential merge sorts add only polynomial overhead. The largest list has length at most $2^{127m/128}$. The bound follows after summing over terms.
+\end{proof}
+
+The exponent improvement applies for sufficiently small exponential descriptions. It does not give polynomial time for arbitrary products of two incomparable circuits. Related hardness of products is discussed in \cite{atlas}.
+
+
+\pg{05 \quad CONSISTENCY}{Freeze ignored coordinates before coupling slots}
+A slot has active seed coordinates, namely those used by its projection. Their assignment maps bijectively to $I_i$. The unused coordinates form fibers of equal size. Guess a Boolean function on each active set, written as $f_i(a)$ at $a\in I_i$ using the unique active assignment.
+
+Let $D$ be the expected number of failing clauses or triples on a uniform seed when slot $i$ uses $f_i(q_i(z))$. Put
+\[
+ J=\sum_{i<j}\min(w_i,w_j)
+        \sum_{a\in I_i\cap I_j}(f_i(a)-f_j(a))^2.
+\]
+\begin{lem}\label{round}
+A single table passes on at least $1-D-J$ of the seeds. Conversely, if Boolean circuits $h_i(z)$ have uniform errors $e_i$ against the slots of a perfect table, restricting their ignored coordinates separately gives choices with
+\[
+                          D+J\le\Delta\sum_i e_i.
+\]
+\end{lem}
+\begin{proof}
+At each address use a vote from a slot of maximum weight, with fixed tie order. Every disagreeing slot loses its own weight. The pair with that representative pays exactly this weight in $J$. The probability of any failed test or lost vote is at most $D+J$.
+
+For the other direction, average over the ignored coordinates of slot $i$ and fix a setting with error at most $e_i$ over its active coordinates. This can be done separately because the target is constant on each fiber. Retain the original formal slots with constant substitutions if desired. Every failed test has a wrong occurrence and each occurrence belongs to one test, so $D\le\sum_i e_i$. A disagreement in $J$ has at least one wrong endpoint. Charge that endpoint at most its own weight for each of at most $\Delta-1$ partners. Summing proves the claim.
+\end{proof}
+
+Only a full-cube existence argument is used here. Separate restrictions could destroy agreement across a specified collection of partially filled cells. U3616 uses additional comparisons for that problem. This argument can use the upper bound $N$ or the structural bound three without computing $\Delta$.
+
+\pg{06 \quad THE LOWER BOUND}{A hard answer for every perfect table}
+\begin{thm}\label{hard}
+For some $\alpha>0$ and infinitely many common YES lengths, in each verifier of Section 2, every perfect $P$ has a slot $i$ for which every Boolean-valued decomposable integer circuit of length at most $2^{\alpha n}$ has uniform seed error greater than
+\[
+                   \theta=\frac{1}{4N\Delta}
+                \quad\text{against}\quad P(q_i(z)).
+\]
+The slot can depend on $P$. The same holds for the complementary bit after decreasing $\alpha$.
+\end{thm}
+\begin{proof}
+Guess one verifier and circuits with fixed ignored coordinates as in Lemma~\ref{round}. Validate the graph syntax and scopes. Substitute the guessed constants for all ignored bits before every check, including Booleanity. Check Booleanity of each guess $h$ by summing $h(h-1)$ on the seed cube. Every summand is a nonnegative integer, so zero certifies Booleanity. A clause failure indicator is the product of up to three complemented or uncomplemented bits. For an exact-one triple enumerate the five failing words and sum their indicators. Expand complements by linearity. Lemma~\ref{sum} computes $D$ after division by $2^r$.
+
+To compute $J$, solve the signed equalities identifying output bits for each slot pair. An inconsistent system contributes zero. Each free component meets a common output coordinate since only active bits were retained. Assigning its sign gives exactly one parameter, and the parameters bijectively enumerate the common image. Their number is at most $r$. The active inputs of both guesses are signed projections of these parameters. Lemma~\ref{sum} applies to the three terms of the square. All weights are dyadic with polynomial bit cost.
+
+Accept when $D+J\le1/4$. On large NO lengths this contradicts Lemma~\ref{round} and soundness. With $W=2^{\alpha n}$ and $\alpha$ sufficiently small, the time $2^{(1-\delta)r}\poly(W+n)$ fits $O(2^n/n)$, including syntax checks and the choice of verifier. Take a fixed rational exponent and round the budget down. Hardwire small lengths. The checker must miss infinitely many YES lengths, or finitely many exceptions would decide $L$ within the forbidden time. On any such missed length simultaneous approximations of error at most $\theta$ would give an accepting guess. Complementing a Boolean output costs a linear combination with the all-one function.
+\end{proof}
+
+
+\pg{06B \quad AMBIGUITY}{More than one proof of the same answer}
+\begin{prop}\label{many}
+Fix an integer $b\ge2$. Theorem~\ref{hard} holds with an exponent $\alpha_b>0$ if each circuit can take values in its own list of at most $b$ distinct integers, with an arbitrary Boolean decoding on that list. Charge the list and decoder. In particular the theorem applies to decomposable negation normal forms with literal leaves and at most $b-1$ accepting parses per input. No separate cap is imposed inside the graph.
+\end{prop}
+\begin{proof}
+The two-group lemma works for any fixed number $a$ of factors. When $m\ge r/2$, the total number of formal slots is at most $2am$. Replace $1/64$ by $2^{-2a}$, and bound the variance by $4a\eta m^2$. Choose $\eta$ sufficiently small depending only on $a$. This gives a positive constant saving depending only on $a$.
+
+For guessed list $V$ and integer output $h$, verify that
+\[
+               \sum_z\prod_{v\in V}(h(z)-v)^2=0 .
+\]
+Then apply the Boolean decoder by the interpolation polynomial
+\[
+            \sum_{v\in V:\ \mathrm{decode}(v)=1}
+                    \prod_{w\in V\setminus\{v\}}\frac{h-w}{v-w}.
+\]
+Each generalized test expands into a constant number of sums of at most $\max(2b,3(b-1))$ circuit factors. Clear nonzero denominators or use exact rational arithmetic. Their bit lengths are polynomial in the charged descriptions. Crucially, a product of repeated copies is handled by the summation algorithm, without claiming disjointness between the copies. Choose $\alpha_b$ after this constant is fixed.
+
+For an AND/OR graph with literal leaves and disjoint inputs at AND, count accepting parses by addition at OR and multiplication at AND. A parse chooses one branch at OR, both at AND and requires true leaves. Smoothing with one-valued tables preserves counts. A root count in $\{0,\ldots,b-1\}$ decodes by positivity. Polynomial encoding overhead is absorbed in the exponent.
+\end{proof}
+
+The hard lengths can depend on $b$. Unbounded parse counts invalidate this fixed-degree calculation.
+
+
+\pg{06C \quad OVERLAP}{Products may share variables}
+One can relax disjointness itself. Give each gate a vector of nonnegative integer multiplicities on the $r$ original slots. A leaf on slot $i$ has vector $e_i$, even if its table is constant. At a sum take the coordinatewise maximum of the two vectors. At a product add them, counting both inputs even for a shared gate used twice. Edge scalars at sums are still explicit. Write $R$ for the sum of the entries at the root.
+
+\begin{thm}\label{repeat}
+For every fixed $K\ge1$ and fixed list bound $b\ge2$, Theorem~\ref{hard} and Proposition~\ref{many} hold with a possibly smaller positive exponent on an infinite sequence of YES lengths for circuits with $R\le Kr$. There is no disjointness requirement at a product in this model.
+\end{thm}
+\begin{proof}
+Prune unreachable gates. At each sum pad the smaller multiplicities of each incoming edge by multiplying by one-valued leaves on precisely the deficient slots with the indicated repetitions. This gives equal vectors at sums with $O(R)$ work per edge. No gate has larger total multiplicity than the root. The padding is on edges, so different uses of a shared subgraph do not require duplicating that subgraph.
+
+Repeat Lemma~\ref{cut} with vector totals in place of scope sizes. At a reached gate with vector $v$, the context vector is the subproblem root vector minus $v$. Incoming vectors agree, even if a sibling uses the same raw variable. Each parse has at most $R$ leaves. A factor of total weight $a$ touches at most $a$ parameters after substitution. Cut down to $\eta r$ weight, requiring only constant depth depending on $K,\eta$. For a product of $a_0$ original circuits, the number of parameter incidences is at most $a_0Kr$. Lemma~\ref{sum} and Proposition~\ref{many} now work with $2a_0K$ in place of $2a_0$. All remaining checks are unchanged. It suffices to prove the claim for integer $K$. Verify multiplicities with counters capped at $Kr+1$.
+\end{proof}
+
+This pays for multiplicity before cancellation. For example two factors can both use every input once, at cost $2r$. Repeated squaring can instead double the charge at each step even on a Boolean bit. The theorem minimizes over eligible implementations, so redundant squaring by one implementation proves nothing about the function.
+
+\pg{07 \quad ACCEPTANCE}{Make the queried bit the final decision}
+For an explicit expanded verifier with $M$ table bits, consider the decision question
+\[
+   \exists P\quad [P\text{ passes every seed}]\ \land\
+      [\textstyle\sum_a w'_aP(a)\le \tau]\ \land\ [P(q_i(z))=1].
+\]
+Here $w'$ is a list of positive integer weights, unrelated to the voting weights. The query parameters and all data are explicit. This question compiles into both problems of Theorem~\ref{split} with pins.
+
+\begin{thm}\label{decision}
+At the respective hard lengths of Theorems~\ref{hard} and~\ref{repeat}, there are restrictions of the explicit decision problems, leaving just $r$ independent pin bits $z$, on which the same exponential approximation lower bound holds. The instance length is $2^{n}\poly(n)$.
+\end{thm}
+\begin{proof}
+Use $M=2^r$ for the original verifier. Pick weights independently in $[2M]$. With probability at least $1/2$ the minimum over perfect tables is unique by the isolation lemma \cite{isolate}. Indeed, with all but one weight fixed, the minima for tables including and excluding that coordinate tie at at most one value, ignoring an empty side. Multiple global minima imply such a tie for some coordinate. Union bound over all $M$ coordinates.
+
+Fix a successful list and let $\tau$ be the minimum. The same table $P_*$ is now the only candidate for every query. Choose its hard slot from Theorem~\ref{hard}. The decision function equals $P_*(q_i(z))$. We do not claim an efficient minimum finder.
+
+Build a Boolean verifier with a variable per table position, all explicit tests, binary addition and comparison, and an address multiplexer. Its size is $M\poly(n)$ as $\tau\le2M^2$. Use gate equivalences and a required output to obtain 3-CNF. For each seed bit designate one positive occurrence, adding a tautology if necessary. Pin only that port, once. The variable-order scan or signed links propagate it to every other use. This leaves one physical input bit per seed bit, with all other input fields fixed. For positive exact-one queries first encode each test by constant-size clauses and use $M=2^{r+O(\log n)}$ table bits.
+\end{proof}
+
+The weights require $O(M\log M)$ bits. The lower bound is exponential in $n$ and only a fixed power of the expanded length. It concerns an augmented decision question. Plain feasibility for a fixed YES instance is constant.
+
+
+\pg{08 \quad SEMANTIC SIMPLIFICATION}{A cost that can shrink after each restriction}
+Take \emph{any} ordinary circuit on $r$ input bits, $S$ gates including inputs, arbitrary reuse and binary Boolean gates. Use the following decomposition. At state $(g,\rho)$ consider the actual function $f$ of gate $g$ with the partial assignment $\rho$ substituted. Its essential set $U$ consists of unpinned coordinates whose change alone can change the function. The state may be simplified semantically, even at unlimited discovery cost. Fix one rule per state.
+
+\hd{Allowed rules}
+Return a constant or signed literal when exact. Alternatively, request an essential coordinate and recurse at $g$ with its value fixed. A previously unpinned coordinate outside $U$ may be fixed to a default, counting one pin. One can also use any earlier gate or pair of earlier gates at the same restriction and any Boolean combining function, provided the identity with $f$ holds everywhere, their essential sets are disjoint and both lie in $U$. Unused operands can be dropped. Ranks decrease at unchanged pin count, so this is well founded.
+
+In particular one can resolve shared essential bits of the two actual children, one at a time, recomputing dependencies each time. Once their supports are disjoint, substitute constants and drop ignored operands. Each remaining child input that is essential to that child is essential to the parent, since the other child can independently attain a value making the first decisive. This policy always finishes. Other policies may jump over the original computation entirely via the allowed identities.
+
+\hd{Discarding irrelevant distinctions}
+Impose a budget $h$ of pins per path. A branch requiring a further pin after $h$ returns unknown, denoted $\unk$. At a combining gate use the common output if all completions of its unknown operands agree, and $\unk$ otherwise. Thus one zero at AND can be enough, even when the other subtree is exhausted. A returned bit is always correct. The policy can choose different rules under different partial assignments but has no access to uncharged input bits.
+
+A policy can use all pins if necessary. We measure the mass of inputs on which the budget fails to certify a bit. This definition is independent of the number of times a gate is called. The model charges the identities of pinned coordinates as well as their values in the compilation below.
+
+\pg{09 \quad SHARING}{Compile all reusable states once}
+\begin{thm}\label{semantic}
+For a decision function of Theorem~\ref{decision} from the Boolean case of Theorem~\ref{hard}, there is a constant $\beta>0$ such that for every exact ordinary implementation with $S\le2^{\beta n}$, every policy at $h=\lfloor\beta n\rfloor$ returns unknown on more than $\theta$ of the seeds of each indicated length, eventually. More precisely, each of the two decision values occurs with unknown status on more than $\theta$ of all seeds. The conclusion holds also for the hard answer before the decision reduction.
+\end{thm}
+\begin{proof}
+Store the three indicators of the two certified signs and the unknown status at each state. Use the essential coordinates of the exact residual as their common formal scope. A constant on an empty scope is folded. At a coordinate split on an essential bit, pad each branch with missing slots of the parent other than the split bit. Multiply each by the corresponding pin indicator and add. Restriction never creates essential coordinates. At a split outside the essential set use only the default branch, or the requested bit would introduce a spurious dependence.
+
+At a combining gate, multiply the child status indicators for each status pair and sum the mutually exclusive cases giving the requested status. Pad missing coordinates with ones. The products are disjoint by the rule. Pad the root with all omitted seed coordinates as well. Memoization gives decomposable integer circuits of length at most
+\[
+       \poly\left(r+S\sum_{j=0}^{h}\binom{r}{j}2^j\right).
+\]
+These are existence bounds, even if essential sets or identities are expensive to discover. For $h\le r/2$ the logarithm of the sum is at most $r H_2(h/r)+h+O(\log r)$, with $H_2$ the binary entropy. Choose $\beta$ small enough to fit Theorem~\ref{hard}, using $r/n\to1$.
+
+The indicator for certified one errs precisely on the true ones left unknown. The indicator for certified zero has the corresponding property for the complementary answer. Apply the two lower bounds.
+\end{proof}
+
+The estimate concerns an implementation \emph{after} fixing the decision data. A polynomial-time algorithm in the much longer explicit encoding need not yield a circuit as small as $2^{\beta n}$ on this restriction. We do not impose the decomposition on an unrestricted solver.
+
+\pg{10 \quad A CONTROL}{Two four-state scans and one unknown bit}
+Here is a case where even a near-maximal width cost is affordable. For a path $A$ on $m$ vertices put $f_A(x)=\bigoplus_{uv\in A}x_ux_v$. Pin $x$ publicly and leave one bit $y$ free. One scan requires $y=f_A(x)$, the other $y=1\oplus f_B(x)$. Each reads its path order and then $y$, storing a parity and the last bit. Each alone extends every $x$. Joint acceptance is the quadratic parity for the symmetric difference graph $G=A\triangle B$.
+
+\begin{prop}\label{paths}
+For suitable paths both polarities of this acceptance function require $2^{\Omega(m)}$ gates in decomposable negation normal form, even allowing ambiguous OR. Every ordinary decision circuit has linear or larger treewidth in the wire graph, even for fixed positive prediction advantage under uniform inputs. Exact ordinary circuits of size $O(m)$ suffice.
+\end{prop}
+\begin{proof}
+Fix $A$ and choose a random ordering for $B$. With $\gamma=1/16$, at most $2\cdot2^{mH_2(\gamma)}$ subsets have at most $\gamma m$ path crossings, by specifying the starting bit and transition positions. For each balanced subset (size between $m/3$ and $2m/3$), its positions on $B$ are uniform at that size. Since $2H_2(\gamma)<H_2(1/3)$, a union bound shows with high probability no balanced set has so few crossings in both paths. The expected number of shared edges is less than two. Choose paths sharing at most $\gamma m/4$ edges. Every balanced cut retains at least $\gamma m/2$ crossings.
+
+Maximum degree is four, so greedily selecting a crossing edge and deleting edges incident to neighbors of either endpoint gives a crossing induced matching of linear size. The crossing matrix over $\mathbb F_2$ has rank $b=\Omega(m)$, by its identity submatrix. Across this cut the sign matrix $H$ of the output has entries $(-1)^{u^\top Mv}$ up to row and column signs. Distinct characters are orthogonal, and each row type has equal multiplicity before the signs. Hence $\|H\|_{\rm op}=2^{(m-b)/2}$.
+
+
+Every monochromatic rectangle thus has at most $2^{m-b}$ entries by testing the two indicator vectors against $H$. Each color has density $1/2\pm 2^{-b/2-1}$ or closer to half by using the all-ones vectors.
+
+\newpage
+{\small\sffamily\bfseries\color{teal}10 \quad A CONTROL \quad / \quad CONTINUED\par}
+\medskip
+{\LARGE\sffamily\bfseries\color{ink}The cut can change with the accepting proof\par}
+\medskip
+Smooth a decomposable circuit by padding every OR input and the output with missing tautologies. This takes polynomial overhead. Use binary gates. Start from a true root and follow a true child at OR and the larger child at AND until the first balanced scope. Such a scope exists by smoothness and disjointness. Fix a stopped gate. Its own satisfying inputs form one side of a rectangle. The other side is the union, over paths leading to this stop, of the conditions that all off-path AND siblings are true. All these conditions use only outside variables. Each rectangle implies acceptance and the rectangles cover all accepted inputs, one per possible stop. Apply the preceding bound for each rectangle's own partition. Either polarity needs exponentially many gates. This argument adapts U1980 \cite{mask} and \cite{bova}.
+
+For an ordinary circuit make a vertex per wire value, including one vertex per actual input bit, and a clique on each gate and its operands. In a tree decomposition of width $w$ attach a leaf test for each raw bit at a bag containing it. Binarize the tree by copying bags. Some edge separates between a third and two thirds of the tests on each side, by descending to a heavy child. Impose the gate equations and output one in bags containing their scopes. For a fixed assignment on the separator, completions on opposite sides are independent. Since a fixed input has at most one extension, the zero-one output matrix is a sum of at most $2^{w+1}$ rank-one matrices, counting completions on each side. This is the separator argument of U3627 \cite{local}.
+
+The predicted sign matrix $D$ thus has real rank $R\le1+2^{w+1}$. If its advantage is $\xi>0$, then
+\[
+ 2\xi\,2^m\le \langle H,D\rangle
+       \le \|H\|_{\rm op}\sqrt R\,\|D\|_F
+       =2^{m-b/2}\sqrt R.
+\]
+Consequently $R\ge4\xi^2 2^b$. Finally evaluate both paths directly and XOR the results, using only linearly many gates.
+\end{proof}
+
+
+The status construction of Theorem~\ref{semantic} uses disjoint products and exclusive sums of indicators. It is itself a d-DNNF. The same rectangle bound shows that, for sufficiently small constant $\beta$, with $S\le 2^{\beta m}$ and $h\le\beta m$ even the \emph{certified} mass of either sign is exponentially small. This holds for all implementations, including the linear one.
+
+\pg{11 \quad JOINT EXCLUSION}{What to test when several computations overlap}
+Let $P$ be a target table on $U$. For a tuple of $d$ distinct target addresses and their proposed bits, generate a local constraint system. Include both scan orders or several gates, identify common ports, add signed links, and require the stated outputs. Reject if there is no extension to its auxiliary bits. More generally, a test may use any sound rejection predicate. Soundness here means that genuine target bits are never rejected. One way to enforce it is to require that the actual proof supplies a simultaneous extension for every tuple. Testing unrelated satisfiable fragments gives no such guarantee.
+
+\hd{A concrete joint procedure}
+Represent each transition by clauses for its truth table, use a single variable at each shared port, and translate the resulting clauses as in Theorem~\ref{split}. For lengths bounded by the physical description budget this gives one SAT query, with all auxiliary variables existentially quantified. For example, a left OR on three ports and a right constraint requiring their sum to be one accept the separate assignments $110$ and $100$ respectively. The joint projection on the first two ports rejects $11$. A genuinely two-sided deduction is obtained by requiring $a\lor b\lor c$ on the left and $c=t$ on the right. Neither side alone excludes $a=b=t=0$, but the conjunction excludes it. Repeating this with a newly introduced, freely chosen copy of each target bit can exclude many \emph{pairs} and no target bit at all.
+
+\hd{The test on a pool}
+On a labeled list of arbitrary length reject conflicting repeats or the presence of any ordered $d$-subtuple of distinct addresses rejected by the joint test. The resulting acceptance predicate is invariant under permutations and preserved by deletion. Every genuine list passes. A bad ordered tuple means that some labeling is rejected. A pool containing its addresses in any order admits at least one rejected labeling.
+
+For fixed PH tests the pool predicate stays at fixed PH depth by quantifying the indices and any auxiliary witnesses. Include every adaptive transcript and its consistency checks within the stated bound. Under $\NP=\coNP$ each fixed PH level lies in NP and compiles to polynomial-size SAT-gate circuits on the \emph{physical} input. Under $\PP=\NP$ ordinary circuits suffice. The cost includes the pool, advice, identities and the local instance or its valid succinct check. An exponentially long omitted formula cannot be read in this way.
+
+\pg{12 \quad CORRELATION}{Allow the last address to be forced}
+Let $S_0\subseteq U$ have $k$ elements. Let $\rho$ be any distribution on ordered $d$-tuples from $S_0$. Require distinctness for a tuple counted as bad. Write
+\[
+ A_j=k^j\max_{\substack{I\subseteq[d],\,|I|=j\\ x\in S_0^j}}\rho_I(x),
+ \qquad A=\max_{1\le j\le d}A_j^{1/j},
+ \qquad m=\lceil4d^2A\rceil .
+\]
+The law need not be efficient and can depend on the hard set. The joint test is fixed before sampling. All tuple-dependent choices of local constraints must be part of that test.
+
+\begin{thm}\label{pool}
+If bad tuples have probability $p$ under $\rho$, then $m$ independent uniform draws from $S_0$ contain a bad ordered subtuple with probability at least $3p/4$.
+\end{thm}
+\begin{proof}
+Set $g(x)=k^d\rho(x)\mathbf1_{\rm bad}(x)$. For the pool $X$ average $g(X_\alpha)$ over all ordered injections $\alpha:[d]\to[m]$, obtaining $Z$. Then $\mathbb EZ=p$. For any two fixed injections with disjoint images, the expected product is $p^2$. For two fixed injections sharing $j\ge1$ positions, condition on the first tuple. The mean of the second factor is at most $A_j$, by summing out all its fresh coordinates. Thus their expected product is at most $p A_j$.
+
+The probability of at least $j$ shared positions is at most $\binom{d}{j}(d/m)^j$ by a union bound, using sampling without replacement within each injection. Hence
+\[
+ \mathbb EZ^2\le p^2+p\sum_{j=1}^d (d^2A/m)^j
+                 \le p^2+p/3.
+\]
+For $p>0$, Cauchy--Schwarz gives $\Pr[Z>0]\ge p/(p+1/3)\ge3p/4$. The zero case is immediate.
+\end{proof}
+
+This uses all marginal probabilities. A maximum conditional probability taken after seeing the first $d-1$ draws could charge the entire population for a single deterministic final coordinate.
+
+
+\pg{13 \quad TWO DIRECTIONS}{From correlated exclusions to prediction}
+Suppose there are $M$ targets of address length $b$, and the same test works on every $k$-subset in the following sense. Each subset has some law with $A\le A_0$ and bad probability at least $1/u$. Fix $m=\lceil4d^2A_0\rceil$.
+
+\begin{prop}\label{predict}
+If $k\ge2um^2$, there is a predictor with fewer than $k$ errors, using $O((b+1)m^2u^2)$ pairs of calls to the pool test on lists of length $2m$ and polynomial additional wiring. Descriptions of contexts and calls are charged.
+\end{prop}
+\begin{proof}
+By Theorem~\ref{pool}, removing pool collisions loses at most $m^2/(2k)$, so a uniform distinct pool has exclusion probability at least $1/(2u)$. Apply the adversarial prediction argument of U3610 and U3623 \cite{hc65,local}. For clarity, take any distribution with atoms at most $1/k$. Round its probabilities times $k$ to a $k$-subset by randomly moving two fractional entries to an endpoint of their fixed-sum segment, preserving their means. Products on distinct indices never increase in expectation by concavity. Counting bad ordered pools shows independent draws give exclusion probability at least $(k)_m/(2uk^m)\ge1/(4u)$.
+
+On $2m$ independent draws, the family of accepted labelings shatters at least as many position sets as it has labelings. This follows by induction using the union and intersection of the two last-bit sections. A fair subset has at least $m$ positions with probability at least half. Failure on its first $m$ precludes shattering by heredity. Thus fair labels are rejected with probability at least $1/(8u)$.
+
+Replace fair labels by true labels one at a time. Freeze all other arguments at a step gaining at least $1/(16mu)$ in expectation. Predict the only accepted bit if unique and break ties fairly. The advantage equals the gain. Fix the tie and apply finite minimax over the same context predictors against all the distributions. Fewer than $k$ targets can have advantage below $1/(16mu)$ in the resulting mixture. A majority of the stated number of independent draws works simultaneously on all others for some fixing, by a tail bound and union bound.
+\end{proof}
+
+\pg{14 \quad RESISTANCE}{The price of a forced final address}
+Use the precise premise from the proof of Theorem 17 in \cite{local}. On a set $S_0$ of $k\ge Q^6$ addresses every predictor of encoded length at most $Q$ with charged SAT gates has advantage at most $2/Q$ for the uniform law. Here $Q=2^{\lfloor\ell/(100t)\rfloor}$ for fixed sufficiently large $t$. The cited existence statement is under $\NP=\coNP$, on the specified hard occurrences and cells, with $\ell\ge C\log_2 n$ free seed bits. The finite implications below just use the premise.
+
+\begin{prop}\label{resist}
+For $m$ from Theorem~\ref{pool}, suppose every one-address section of the labeled pool test on $2m$ entries, with all other addresses and all labels fixed, has encoded length at most $\sqrt Q$ with SAT gates. Then
+\[
+                      p\le \frac{32m}{3Q}
+\]
+for sufficiently large $Q$.
+\end{prop}
+\begin{proof}
+The two-call predictor fits $Q$ for large $Q$, so each replacement in the previous proof gains at most $2/Q$. Fair rejection is at most $4m/Q$ since genuine labels pass. The same shattering estimate bounds exclusion on $m$ independent draws by $8m/Q$. Apply Theorem~\ref{pool}.
+\end{proof}
+
+For example, let $S_0$ lie in a projected affine image of size $M'\le2^\ell$ with $k=\lceil M'/(4N)\rceil$. Take $d$ even and condition independent uniform draws on XOR zero. Two half sums are independent and identically distributed on a coset of size at most $M'$. Their collision probability is at least $1/M'$. After fixing any $j<d$ entries the conditioning event has probability at most $1/k$, since the last free entry is forced. Therefore
+\[
+      A_j\le M'/k\ (j<d),\qquad A_d\le M',\qquad
+      A\le\max\{4N,2^{\ell/d}\}.
+\]
+For fixed even $d\ge400t$ and $Q\ge(n+r+N+2)^{10}$ we get $p=O_d(Q^{-3/4})$ \emph{provided the section cost fits}. Repetitions have conditional probability at most $\binom d2 M'/k^2$ for $d\ge4$. Conditioning further on distinctness changes the bound by at most a factor two eventually.
+
+\pg{15 \quad CONCENTRATION}{Where any successful joint test must concentrate}
+The section condition is substantive. For a fixed PH procedure with compilation exponent $c$, one can instead choose a larger fixed even $d$ and a larger lower cutoff $C$ on $\ell/\log_2 n$. For example choose these so that $n+r+N$, the advice length and $2^{\ell/d}$ are each at most $Q^{1/(10c)}$, assuming the advice obeys that bound. Then the pool length above is $O_d(Q^{1/(10c)})$. Even charging the address bits of every entry, a degree-$c$ compiler fits $\sqrt Q$ eventually. This reasoning requires a fixed compiler across the choices of $d$. A procedure with a separately growing exponent needs its own accounting.
+
+\begin{prop}\label{cover}
+On the same hard set take $d\le l\le\sqrt Q$ and assume the same section bound at pool length $2l$. There is a family $\mathcal C$ of nonempty address sets, each of size at most $d$, such that every bad distinct tuple contains a member and
+\[
+             \sum_{C\in\mathcal C}
+             \left(\frac{c_0 l}{k\log_2(2d)}\right)^{|C|}\le1/2
+\]
+for a universal $c_0>0$ and large $Q$.
+\end{prop}
+\begin{proof}
+Take the increasing property of containing the addresses of a bad tuple. The empty family is immediate. Its probability in a uniform $l$-set is at most $16l/Q$ by the previous hybrid and conditioning on distinct draws. In a Bernoulli subset of rate $l/(4k)$ the probability is at most $1/4+16l/Q<1/2$, by Markov and monotonicity. The critical probability is therefore at least $l/(4k)$. Park and Pham's expectation-threshold theorem \cite{park} bounds it above by a universal constant times $\log_2(2d)$ times the largest rate admitting a cover of weight at most $1/2$. This gives the claim, discarding sets contained in no minimal edge.
+\end{proof}
+
+This is an existence statement. It supplies neither a short listing of the cover nor an efficient orientation of its assignments. A deterministic matching of equal copies can always exclude unequal labels and still permit every assignment to the original bits. A joint exclusion has to survive projection onto the targets.
+
+
+\pg{16 \quad SCOPE}{Why the bounds stop short of separation}
+\hd{One language suffices}
+It would suffice to rule out every deterministic polynomial-time algorithm for the explicit two-scan problem. Equivalently one may rule out polynomial-size circuit families printable in polynomial time on a unary length input. A lower bound for nonuniform circuits is a stronger goal. A single circuit implementation may always be replaced by another, and a fixed closed instance has a constant answer.
+
+\hd{Which speedup was obtained}
+Theorem~\ref{hard} uses a specific decomposition of sums of products. It improves the full-cube scope of U3616 and U3627 to Boolean-valued integer circuits with unrestricted reuse at sums and arbitrary disjoint partitions at products. It does not recover every local-cell parameter from those results. Repeatedly using the same bits at overlapping products can exhaust the linear multiplicity budget of Theorem~\ref{repeat}. A circuit may do substantial overlapping arithmetic in very few gates.
+
+Even under $\PP=\NP$, solving the expanded problem by polynomial time in its own length allows $2^{O(n)}$ time with an uncontrolled exponent. Neither small local representations nor cheap resolution of shared coordinates follows. A new argument would have to exploit structure of the algorithm or establish a direct lower bound without requiring such a resolution. Another route would give a faster sound test for the projected computations allowed by that algorithm.
+
+\hd{Oracle check}
+The proofs use explicit local operations. An arbitrary oracle query can depend on all remaining inputs at once. No small decomposition of that dependency follows. Conversely, the sampling argument is combinatorial and applies whenever its prediction premise holds. Neither observation certifies a nonrelativizing or nonalgebrizing separation in the sense of \cite{aw,barrier}.
+
+\hd{Checks}
+Run \texttt{python3 check.py} in this directory. It enumerates a small split example, validates the private constants, checks the voting inequalities, compares two-group summation with full enumeration, and exercises an isolated decision instance and correlated sampling. The checks illustrate finite identities. The asymptotic statements use the proofs above.
+
+\pg{SOURCES}{References and scope of reuse}
+\begingroup\small
+\renewcommand{\refname}{}
+\vspace{-1.3em}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{chen} L. Chen. \href{https://chen-lijie.github.io/documents/Che19-journal-version.pdf}{Non-deterministic quasi-polynomial time is average-case hard for ACC circuits}. Section 5.1, in particular Lemma 5.2 and its unary hierarchy application.
+\bibitem{bsv} E. Ben-Sasson and E. Viola. \href{https://eccc.weizmann.ac.il/report/2014/017/}{Short PCPs with projection queries}. ICALP 2014.
+\bibitem{williams} R. Williams. \href{https://arxiv.org/abs/1802.09121}{Limits on representing Boolean functions by linear combinations of simple functions}. Sum-product method.
+\bibitem{atlas} A. Vergari et al. \href{https://proceedings.neurips.cc/paper_files/paper/2021/hash/6e01383fd96a17ae51cc3e15447e7533-Abstract.html}{A compositional atlas of tractable circuit operations for probabilistic inference}. NeurIPS 2021, Theorem 3.1.
+\bibitem{isolate} K. Mulmuley, U. Vazirani and V. Vazirani. Matching is as easy as matrix inversion. Combinatorica 7 (1987). See also A. Ta-Shma, \href{https://pages.cs.wisc.edu/~cs787-1/TaShma.pdf}{A simple proof of the Isolation Lemma}.
+\bibitem{bova} S. Bova, F. Capelli, S. Mengel and F. Slivovsky. \href{https://arxiv.org/abs/1411.1995}{A strongly exponential separation of DNNFs from CNF formulas}. Balanced rectangles.
+\bibitem{park} J. Park and H. T. Pham. \href{https://arxiv.org/abs/2203.17207}{A proof of the Kahn--Kalai conjecture}. Expectation threshold and covers.
+\bibitem{aw} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization}. Definition 2.3.
+\bibitem{barrier} L. Chen, Y. Hu and H. Ren. \href{https://doi.org/10.4230/LIPIcs.ITCS.2026.37}{New algebrization barriers to circuit lower bounds via communication complexity of Missing-String}. ITCS 2026.
+\bibitem{hc} \href{https://github.com/j15marti/pvsnp/blob/73cdb0e6e5d41642f73f3adc3e345375dd9c332e/latex/HC51_overlap_votes/HC51.tex}{HC51}, U3495. Fixed unary verifier.
+\bibitem{indexed} \href{https://github.com/j15marti/pvsnp/blob/73cdb0e6e5d41642f73f3adc3e345375dd9c332e/latex/indexed_exact_one_2026-12-22/Indexed.tex}{Indexed verification for exact-one constraints}, U3616. Tree contraction and Theorem 8.
+\bibitem{local} \href{https://github.com/j15marti/pvsnp/blob/73cdb0e6e5d41642f73f3adc3e345375dd9c332e/latex/local_tables_2026-12-22/Local.tex}{Local tables for projection verifiers}. U3620, U3623, U3626 and U3627. Theorems 1, 16, 17 and 19, Lemmas 9 and 18 and Proposition 12.
+\bibitem{hc65} \href{https://github.com/j15marti/pvsnp/blob/73cdb0e6e5d41642f73f3adc3e345375dd9c332e/latex/HC65/HC65.tex}{HC65}, U3610. Proofs of the shattering and prediction lemmas.
+\bibitem{mask} \href{https://github.com/j15marti/pvsnp/blob/954c8da7051a619b9958acbb13042a96172062e1/research/three_spine_agents/B3_lsc_compact_mask/2026-12-13_032523Z_decomposable_xor_mask_fingerprints.md}{CAS-6}, U1980. Section 3 on quadratic parity.
+\end{thebibliography}
+\endgroup
+\end{document}

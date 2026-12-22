@@ -1,0 +1,7 @@
+padded context and decoder identities: PASS, 5840 checks
+signed paths and zero gadget: PASS, 4096 signed port assignments
+vote inequalities: PASS, 2304 comparisons
+isolated decision vectors: PASS, 165 unique minima out of 216
+two-group sums: PASS, 15000 signed products
+correlated pools: PASS, 4096 bad relations, pool length 23
+four-state scans: PASS, 46080 path pairs and public inputs

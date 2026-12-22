@@ -1,5 +1,17 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Acceptance in overlapping Boolean verifiers · December 22, 2026
+
+[Manuscript PDF](latex/joint_acceptance_2026-12-22/Joint.pdf) · [LaTeX](latex/joint_acceptance_2026-12-22/Joint.tex) · [Finite checks](latex/joint_acceptance_2026-12-22/check.py) · [Results](latex/joint_acceptance_2026-12-22/results.txt) · [Proof ledger](latex/joint_acceptance_2026-12-22/ledger.csv) · [Previous local tables](latex/local_tables_2026-12-22/Local.tex)
+
+**Unconditional restricted results, U3638 through U3644. P versus NP remains open.** Two scans with at most four states each can express an NP-complete common-assignment problem. The equivalent OR and positive exact-one construction separates two checks that are easy even with pins.
+
+**What changed since Local.** Theorems 5 and 7 extend the full-seed analysis from tree representations to shared integer circuits. For each fixed K, products can overlap if the sum of the formal input multiplicities stays at most K times the seed length. Even a fixed finite set of integer outputs with a supplied Boolean decoding is allowed. On infinitely many YES lengths every perfect table has some projected answer that resists approximation by circuits of sufficiently small exponential size in the specified model. Theorem 8 uses isolation to make this bit a final decision with the full explicit encoding charged. Theorem 9 quantifies the pins needed by a semantic decomposition of an ordinary circuit. Proposition 10 gives a linear-size circuit where a large decomposition cost is unavoidable.
+
+**Joint exclusions.** Theorem 11 treats correlated groups, including a forced final address. Propositions 13 and 14 give probability and cover bounds under a common hard-set premise. The application to the general SAT-gate tests of Local Theorem 17 still assumes NP = coNP.
+
+**Limit.** An ordinary circuit can reuse values beyond the linear multiplicity budget. The decision reduction also has exponential length in the hierarchy parameter. Neither bound rules out polynomial time in that expanded length.
+
 ## HC67 · An internal clock for SAT and a linear hash for proof reconstruction · December 22, 2026
 
 [Manuscript PDF](latex/HC67/HC67.pdf) · [LaTeX](latex/HC67/HC67.tex) · [Bibliography](latex/HC67/HC67.bib) · [Finite checks](latex/HC67/check.py) · [Results](latex/HC67/results.txt) · [Ledger](latex/HC67/ledger.csv) · [Records](latex/HC67/records.json) · [Checksums](latex/HC67/manifest.json) · [HC66](latex/HC66/HC66.tex)
