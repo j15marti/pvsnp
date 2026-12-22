@@ -1,0 +1,9 @@
+component,source,physical resources,status
+Witness closure,U3585 and Theorem 1,v+1 actual witness-circuit copies plus verification and selection,unconditional
+Defect miter,Theorem 1,two C copies and literal indexed 3-CNF plus actual witness evaluation,unconditional
+Frontier tariff,Theorem 2,explicit witness records tagged by F; no gate additivity asserted,unconditional
+Compressed bank,Theorem 4,B E S circuits and actual reverse-port checks; all a address bits charged,unconditional admission not acquisition
+Fixed portfolio,Theorem 5,less than 2m programs each K=m^h interpreted steps; explicit compilation and padding,unconditional construction
+Fixed miter infinitely often,Theorem 5,one concrete D_m at each length,unproved sufficient premise
+Adversarial replay,Theorem 6,actual unary printer simulation and F comparison plus witness checking,unconditional scoped generation exclusion
+Oracle comparison,Section 5,explicit oracle query and field coordinates; no free ordinary gate compilation,scoped countermodel

@@ -1,0 +1,6 @@
+One-sided states: 11136
+Bank augmentation cases: 411011
+Exact minima: 11136
+defective miter: 31 gates; 83 clauses; 7 accepted primary assignments
+repaired miter: 35 gates; 94 clauses; 0 accepted primary assignments
+All finite checks passed; no test establishes infinite defects.

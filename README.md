@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Witness frontiers and one fixed adversarial SAT miter · December 22, 2026
+
+[Conditional paper (PDF)](latex/witness_frontier_2026-12-22/Frontier.pdf) · [LaTeX](latex/witness_frontier_2026-12-22/Frontier.tex) · [Defective circuit](latex/witness_frontier_2026-12-22/defective.json) · [SAT miter](latex/witness_frontier_2026-12-22/defective.cnf) · [Repaired circuit](latex/witness_frontier_2026-12-22/repaired.json) · [UNSAT miter](latex/witness_frontier_2026-12-22/repaired.cnf) · [Checks](latex/witness_frontier_2026-12-22/check.py) · [Results](latex/witness_frontier_2026-12-22/results.txt) · [Cost ledger](latex/witness_frontier_2026-12-22/ledger.csv) · [Previous U3584–U3585](latex/exact_descent_2026-12-22/Descent.tex)
+
+**Conditional separation only.** Theorem 5 replaces universal printer/descent coverage in the concrete U3585 prefix-SAT specialization of U3584 with infinitely many satisfiable instances of one fixed, explicitly compiled 3-CNF sequence. The specialized old premise implies the new premise; on the fixed printer defect existence and certified descent agree given its charged headroom. Strict logical weakening is unknown, and this comparison does not generalize to arbitrary PH tests. The growing clock makes this sufficient premise potentially stronger than P ≠ NP itself.
+
+**What improves.** U3599–U3601 establish one-sided verified witness closure, an exact prefix-frontier minimum for explicit batch repairs, fully charged forward and reverse circuits for compressed repairs, and exclusion of every fixed polynomial-time unary printer of verified counterexamples at sufficiently large scales. Theorem 2 prices explicit records, not gates; Proposition 3 has an exponential frontier with a small shared indexed bank. The finite-cap direction matters: if every incorrect circuit admits strict repair within the cap, a correct circuit fits the cap. Arbitrary same-cap repair is not a circuit lower bound.
+
+**Checks and limits.** 11,136 one-sided states and 411,011 bank augmentations checked, including exact minima; explicit 3-CNF miters for a three-variable clause distinguish the defective circuit (SAT) and its repaired circuit (UNSAT). These are finite checks only. No proof of infinitely many defects, nonrelativization, or nonalgebrization is obtained.
+
 ## HC64 · From local SAT tests to proof circuits · December 22, 2026
 
 [21-page paper](latex/HC64/HC64.pdf) · [LaTeX](latex/HC64/HC64.tex) · [Circuit and trace](latex/HC64/circuit.json) · [3-CNF](latex/HC64/parity.cnf) · [Joint 3-CNF](latex/HC64/joint.cnf) · [UNSAT pin](latex/HC64/wrong_pin.cnf) · [Checks](latex/HC64/check.py) · [Results](latex/HC64/results.txt) · [Ledger](latex/HC64/ledger.csv) · [Previous HC63](latex/HC63/HC63.pdf)

@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Witness frontiers and one fixed adversarial SAT miter}
+\author{P versus NP research notes}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Conditional separation only.} We advance the concrete prefix-SAT specialization of U3584--U3585, not its general PH-test hypothesis. A verified witness closure removes one direction of local faults. An exact antichain theorem prices explicit batch repairs, and a pair of ordinary circuits authenticates compressed witness banks without expanding them. A fixed, clocked ordinary generator replaces universal printer coverage by the satisfiability of one explicit miter at infinitely many scales. This last assertion is open. No separation or barrier escape is claimed.
+
+\section{Witness-closed prefix circuits}
+Use the canonical padded formula/prefix inputs of U3585 [1], including a unary activity mask for prefix length and zero values on unassigned coordinates. Let $F$ be a valid 3-CNF of length at most $m$, with $v\le m$ renumbered variables. A valid prefix $p$ has length at most $v$. Write $V(F,p,a)$ for the ordinary polynomial-time test that $a\in\{0,1\}^v$ satisfies $F$ and extends $p$. Any padding and syntax checks are included. A witness circuit $W(F,p)$ proposes a full assignment or failure, with a validity flag; never use its label without checking $V$.
+
+Define $C(F,p)$ as follows. For every ancestor $q\preceq p$ (including $p$), evaluate $W(F,q)$ and accept if any proposed witness is valid and extends $p$. At complete prefixes also check $F(p)$ directly. Save an actual accepted witness on every success. This costs at most $v+1$ copies of $W$ plus polynomially many ordinary gates in the padded input width $L$ for comparisons, verification, padding and selection. Invalid inputs are not used in the miter.
+
+\begin{theorem}[One-sided local defects]
+For this closure, $C(F,p)=1$ implies an authentic satisfying extension. At every internal node $p$, $C(F,p)=1$ implies $C(F,pb)=1$ for at least one $b\in\{0,1\}$. Leaves agree with the exact assignment verifier. Hence the only defects are edges
+\[\Delta_C(F,p,b)=[C(F,p)=0]\wedge[C(F,pb)=1],\quad |p|<v.\]
+There are no defects exactly when $C$ correctly decides prefix-SAT on all valid inputs. From a defect we can extract an explicit satisfying assignment extending $p$ by replaying the child's witness circuit.
+\end{theorem}
+\begin{proof}
+A witness found at an ancestor of $p$ is also considered at the child whose next bit agrees with it; the direct complete-leaf check is exact. If no negative edge exists then the parent value equals its two-child OR, and induction from the leaves gives correctness. Conversely a correct evaluator satisfies that recurrence. A child with value one supplies the stated genuine witness, while the parent was rejected. Thus every defect is a verified positive counterexample, not an unchecked claim of UNSAT.
+\end{proof}
+This uses the self-reduction underlying U3585, but keeps the witness output and removes all positive-to-two-negative faults by construction. A Boolean miter for $\Delta_C$ uses two copies of $C$, one choice bit $b$ and polynomial syntax logic. Its ordinary Tseitin 3-CNF is satisfiable exactly when an edge is defective.
+
+\section{The exact price of explicit simultaneous repairs}
+For a fixed $F$, let $P_F=\{p:\exists b\ \Delta_C(F,p,b)\}$. Let $M_F$ consist of its maximal elements in prefix order (no strictly longer member extending them). Each is extendible by Theorem 1. For a finite bank $B_F$ of genuine satisfying full assignments, augment $C$ by accepting every prefix of every witness in the bank. Such augmentation is understood as an OR of complete paths, not an independent change of an arbitrary label.
+
+\begin{theorem}[Frontier tariff]
+Augmentation never creates a new defect edge and never changes a true negative to a false positive. It clears exactly the old defect edges whose parent is extended by at least one bank witness. The minimum cardinality of an explicit witness bank clearing all old defects of $F$ is exactly $|M_F|$.
+\end{theorem}
+\begin{proof}
+Each bank path contains all its ancestors and has a valid complete leaf. Therefore a newly accepting child has an accepting parent and a newly accepting internal parent has an accepting child. Old accepting vertices remain accepted. A former defective edge ceases to be defective precisely if its parent now accepts. The distinct maximal parents in $M_F$ are pairwise incomparable, so no full assignment extends two of them. At least one bank witness is needed for each. Conversely take one actual satisfying extension for each maximal parent. Every member of $P_F$ lies below or equals a maximal parent in the prefix partial order (is its prefix); hence every old defective parent is covered. The theorem does not assert an efficient procedure for finding the frontier or those witnesses.
+\end{proof}
+The identity injection on remaining defects is an exact descent certificate in the sense of U3584 whenever one old edge disappears. It also certifies strict descent using U3585's original \emph{node} defect count: a repaired defective parent ceases to be defective, and none is created. For explicit records across different formulas, the total record minimum is $\sum_F|M_F|$ when each record is tagged by its formula. Shared circuits may represent these records at far smaller cost; the cardinality is not a gate count.
+
+\begin{proposition}[Exponential control]
+On the tautological formula on $v$ variables, consider the evaluator accepting complete prefixes only. Its frontier has $2^{v-1}$ parents and any explicit complete repair bank needs $2^{v-1}$ witnesses. Nevertheless the exact prefix evaluator is constant one on valid inputs; the bank itself can be generated from $v-1$ address bits by appending zero. The exponential tariff is therefore not an unrestricted circuit lower bound.
+\end{proposition}
+\begin{proof}
+The defective parents are precisely all length-$(v-1)$ prefixes. One assignment per parent is necessary and sufficient. Every prefix of a tautology has a satisfying extension. A compact indexed bank with addresses $z$ and outputs $z0$ computes a list of the required size, with its prefix membership circuit accepting all internal prefixes and exactly the leaves ending in zero. Such membership and a compatible index are both inexpensive; the original evaluator already accepts the other complete leaves.
+\end{proof}
+\section{Compressed repairs with a forward and reverse circuit}
+Let one explicit ordinary circuit $B(F,j)$ output a candidate witness from an $a$-bit address $j$. Let $E(F,p)$ be its proposed membership bit and $S(F,p)$ its proposed address selector. Require, on valid $F,p$, the two identities
+\begin{align*}
+ E(F,p)=1&\ \Longrightarrow\ V(F,p,B(F,S(F,p))),\\
+ V(F,p,B(F,j))&\ \Longrightarrow\ E(F,p)=1\quad\text{for all }j.
+\end{align*}
+A failure of either condition is one ordinary Boolean miter, whose variables are $(F,p,j)$. The first implication pays for the selector and a composition of the bank; the second pays for direct evaluation of the same bank on a free address. UNSAT validates both conditions. No enumeration over the $2^a$ addresses is required to construct the formula. In particular an indexed bank alone, without reverse membership access, is insufficient.
+
+\begin{theorem}[Shared repair admission]
+If both identities hold, $C'=C\lor E$ (with a witness selected from $C$ or $B\circ S$) is again witness-closed in the semantic sense of Theorem 1. It creates no new defects. If $\Delta_C(F,p,b)\wedge E(F,p)$ is true for some valid edge it strictly decreases the defect set. Complete repair is equivalent to UNSAT of the ordinary miter $\Delta_C\wedge\neg E(F,p)$.
+\end{theorem}
+\begin{proof}
+The first identity gives membership soundness and the second completeness: $E$ denotes exactly the union of paths of valid bank assignments. The proof of Theorem 2 applies, regardless of the number of represented paths. All old defects are eliminated precisely when all their parents are included. The new circuit is correct if and only if none remain, by Theorem 1's induction, which uses only semantic closure, not a specific implementation. The per-miter gate costs are a constant number of copies of the specified circuits and polynomial syntax and verifier logic in $L+a$. With full indexed encodings the physical CNF length adds at most logarithmic overhead per gate, wire or port. The repaired decision circuit has at most $|C|+|E|+O(1)$ gates; if actual witnesses are required, add $B,S$ and a polynomial-size output selector. This is an upper bound, not an additivity or minimum-cost claim.
+\end{proof}
+The reverse check is a fully charged ordinary SAT miter, not an oracle operation performed for free. Verification being coNP does not guarantee it runs in P. This model allows arbitrary sharing inside each circuit and any joint sharing actually implemented; it makes no assumption of independent gates across repairs. U3284 [2] gives an important control: a hard separate repair factor may have much smaller incremental cost when internal gates are reused. It is not permissible to convert Theorem 2's cardinality into additive gate loss.
+
+\section{One fixed adversarial challenge, with headroom}
+Keep the expanded scales $s=m^{\log_2^*m}$, $N=2^{2\lceil\log_2(s+2)\rceil}$ from U3584. Set $h(m)=\max(1,\lfloor\sqrt{\log_2^*m}\rfloor)$ and $K=m^{h(m)}$. These are integer-computable from unary $m$; use a fixed deterministic interpreter. On input $(1^m,F,p)$ let $W_m$ enumerate all binary program codes of length at most $\lfloor\log_2 m\rfloor$ (fewer than $2m$), each for at most $K$ actual interpreter steps from fresh state. Accept only a proposed witness passing $V$. Return the first such witness or failure. This is a fixed-clock, uniform, always terminating algorithm. Form its witness closure $C_m$ from Section 1. The standard explicit bounded-time computation-to-circuit simulation has fixed polynomial overhead, including the program list, copying, witness checking and wiring. It uniformly constructs the two circuits in $m^{O(h(m)+1)}$ ordinary time and encoded length; because $h=o(\log^*m)$ this is $s^{o(1)}$, leaving headroom in $N$. Print the padded candidate in $N^{O(1)}$ time. Construct the ordinary 3-CNF $D_m$ of its defect miter, with all gates and variable indices explicit, in $m^{O(h(m)+1)}$ time. Witness wires of the child can be retained in the miter. This is one literal sequence, not a freely chosen diagonal circuit family.
+
+\begin{theorem}[Fixed-source conditional separation]
+If $D_m$ is satisfiable for infinitely many $m$, then $\mathsf P\ne\mathsf{NP}$. The universal exact-descent premise of U3584, specialized to the local prefix-SAT defect predicate of U3585 at the same scales and cap, implies this sufficient premise. On the fixed sequence the existence of a certified descent and a genuine local defect are equivalent at all sufficiently large scales, with an identity injection of polynomial size.
+\end{theorem}
+\begin{proof}
+If $\mathsf P=\mathsf{NP}$, ordinary self-reduction yields a single fixed polynomial-time witness finder for the padded prefix problem. Its code lies in the enumerated list eventually and its interpreted runtime is at most $m^d$ for some fixed $d$ including overhead. Eventually $h(m)>d$. Thus $W_m$ and $C_m$ are exact for every legal input of that scale, and $D_m$ is UNSAT. Conversely any outgoing sound descent for the particular printed candidate requires a nonempty defect set. The specialized universal premise applies to that one ordinary printer. If a defect exists, add a path of a genuine child witness using Theorem 2 (or invoke U3585's ancestor repair). The added encoded size is polynomial in $m$ and fits $N$; the identity injection, with a sufficiently large fixed cap for all its ports, omits the repaired defect. This proves the equivalence for these printed candidates, not for arbitrary saturated encodings.
+\end{proof}
+This removes the universal-generator and injection-acquisition hypotheses for the \emph{concrete} SAT-defect approach, not for arbitrary tests of U3584. Strict logical weakening is unknown. The clock grows faster than every fixed power of $m$. Therefore infinite defects of this particular sequence are a sufficient, not a known necessary, condition for $\mathsf P\ne\mathsf{NP}$; a superpolynomial SAT algorithm could conceivably fit the schedule. Replacing $K$ by $m^k$ separately for each fixed $k$ gives the usual equivalence with unbounded worst-case polynomial exponents (compare the earlier LSA-1 / DREAMPORT25 [3,4]); it is not a proof of any of those failures.
+\section{Adversarial replay and the cap reversal}
+\begin{theorem}[Self-capture of cheap adversaries]
+For every fixed deterministic polynomial-time unary printer $R$, only finitely many $m$ can have $R(1^m)$ output a valid triple $(F,p,a)$ with $C_m(F,p)=0$ and $V(F,p,a)=1$. In particular no such printer eventually or infinitely often supplies a genuine negative-to-positive defect together with a satisfying extension of its parent. The theorem is unconditional, including if the miter is satisfiable infinitely often.
+\end{theorem}
+\begin{proof}
+Build a fixed program that on padded input $(1^m,F',q)$ runs $R(1^m)$, compares the actual formula bytes and verifies that the assignment it outputs extends $q$ and satisfies $F'$. It returns that assignment on success. The program has fixed code length and a fixed polynomial interpreted clock, so the portfolio runs it successfully at all sufficiently large scales for which the alleged triple is valid. Its success at $(F,p)$ contradicts $C_m(F,p)=0$. All replay, comparison, checking and unary parameter costs are included. More generally any supplied adversary whose wrapped replay code fits the actual list and clock is captured; a code that grows with $m$ or requires the whole expanded miter as input is not automatically covered.
+\end{proof}
+This lower bound concerns production of a certified counterexample from the inner unary scale, not the cost of finding a SAT witness from the explicit miter. Merely printing a defective edge without its satisfying assignment does not meet the theorem; replay of the child can take the inflated clock. Bogdanov, Talwar and Wan [5] give dreambreakers for polynomial-time SAT searches under separation. The inner clock here is superpolynomial, so their hypothesis does not establish infinitely many defects of $C_m$. The replay exclusion strengthens the fixed-clock observation of DREAMPORT25 at these slowly growing scales but does not prove existence of defects.
+
+\paragraph{Why arbitrary same-cap repair is not the right target.} Fix a finite nonempty circuit cap. If every incorrect circuit at that cap has a strict defect-set repair at the same cap, some correct circuit must already fit: simply minimize the integer defect count in the cap. The same argument works with any sound strict-descending certificate. Thus compulsory repair for all incorrect circuits is a circuit upper-bound principle, not a lower-bound principle. When no correct circuit fits, every defect-count minimizer is an incorrect sink. Theorem 4 avoids cap saturation for one particular printer but leaves its infinitely-often defect premise open. Adding dummy padding to a circuit cannot generate free gates or improve this logical situation.
+
+\paragraph{External implementations and barriers.} Berkeley ABC [6] supports SAT sweeping and equivalence miters; EPFL mockturtle [7] implements window-based resubstitution with paid divisors and insertions. Neither provides compulsory success on arbitrary minimum circuits. The gate-elimination limits of Golovnev, Hirsch, Knop and Kulikov [8] also caution against extrapolating bounded pin-removal losses into arbitrary superlinear lower bounds. Our local repair and antichain argument is independent of internal topology and so by itself cannot escape relativization. An ordinary Boolean compiler does distinguish explicit gates from arbitrary oracle gates: only $2^{\operatorname{poly}(n)}$ ordinary polynomial-length CNFs can project functions on $n$ visible inputs, while there are $2^{2^n}$ such functions. Access to an oracle's polynomial extension does not increase the number of output descriptions. This is not a full barrier bypass. In a natural oracle lift permitting oracle gates and witness verification, take $A=\mathrm{TQBF}$ and its lengthwise multilinear extension over $\mathbb F_3$ with explicitly represented coordinates. Their evaluation is in PSPACE; hence the corresponding polynomial-space-complete oracle collapses P and NP, and $\mathsf{NP}^{\widetilde A}\subseteq\mathsf P^A$. For each fixed relative NP witness problem, the relative portfolio with compatible queries succeeds eventually at all legal inputs of that scale by the same argument. The lifted infinite-defect premise fails. Neither the ordinary nonrelativizing nor the nonalgebrizing forcing step is established [9].
+
+\section*{References}
+[1] \href{https://github.com/j15marti/pvsnp/blob/main/latex/exact_descent_2026-12-22/Descent.tex}{U3584--U3585, Certified strict descent}, Theorems 1--2.\par
+[2] \href{https://github.com/j15marti/pvsnp/blob/084cdf2c41512cdbed0cf54b1719f23dff0f8ab8/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-17_083323Z_adaptive_gate_prefix_stable_rank_and_factor_reuse.md}{U3284, Prefix-stable rank and factor reuse}, Section 4.\par
+[3] \href{https://github.com/j15marti/pvsnp/blob/main/research/sequential_handoffs/2026-12-06_CVE_LSA_levin_search_audit_lacunary_series.md}{CVE-LSA, fixed witness-search audit}, LSA-1.\par
+[4] \href{https://github.com/j15marti/pnp/blob/main/research/agents/lspv-3/2026-10-16_2143_DREAMPORT25_SHORT.md}{DREAMPORT25}, replay-clock lemma.\par
+[5] A. Bogdanov, K. Talwar, A. Wan, \href{https://www.microsoft.com/en-us/research/wp-content/uploads/2010/01/quasicrypto-ics.pdf}{Hard instances for satisfiability and quasi-one-way functions}, ICS 2010.\par
+[6] \href{https://github.com/berkeley-abc/abc}{Berkeley ABC}, CEC and synthesis.\par
+[7] \href{https://mockturtle.readthedocs.io/en/latest/algorithms/resubstitution.html}{mockturtle, Resubstitution documentation}.\par
+[8] A. Golovnev et al., \href{https://doi.org/10.1016/j.jcss.2018.04.005}{On the limits of gate elimination}, JCSS 96 (2018).\par
+[9] S. Aaronson, A. Wigderson, \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}, STOC 2008.\par
+\end{document}
