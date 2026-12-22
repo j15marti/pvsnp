@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\poly}{\mathrm{poly}}
+\title{A decision query for mixed gate dimension\\and an efficient control on the same inputs}
+\author{Research note following U3641 and U3665--U3666}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\noindent We transfer the mixed gate count to a SAT decision circuit
+by asking for a failed test inside the formula. No witness lookup,
+optimization threshold, isolation advice or solver trace is required.
+The bound is linear in the generating input, and the distribution has
+an efficient predictor with very small error. There is no separation
+of P and NP.
+
+\section{The verifier property used}
+At length $m$, each $r=m+O(\log m)$ bit seed gives a width-three
+test $V_z$ on at most $t=\poly(m)$ occurrences of Boolean table
+entries at $r$-bit addresses, $t\ge1$. Use the following two properties.
+A perfect table exists. Every polynomial-support table fails on at
+least $1/(2t)$ of uniform seeds, meaning that for each fixed polynomial
+bound the assertion holds eventually along the lengths used.
+
+The application is on the unconditional YES intervals of U3658,
+HC69 Sections 10a--10b \cite{hc69}, as in U3665 Section 2
+\cite{acq}. There the expected number of failed clauses is at least
+$1/2$ for the specified integer circuits of root multiplicity at most
+$r$. A sparse table is the sum of its disjoint point indicators, each
+a product of $r$ one-coordinate factors. The sum takes coordinatewise
+maximum multiplicity, its description is polynomial, and at most $t$
+clauses can fail. We use that earlier scoped theorem, not a conjecture
+about unrestricted circuits. The argument below is also a standalone
+implication from the two verifier properties.
+
+Put $b=2tm$, $w=br$, $n=w^2$, $k=2w$, $\eta=1/m$.
+A group $z$ consists of $b$ seeds and $W_z$ is the conjunction of
+their tests. Each sparse table passes a uniform group with probability
+at most $\delta=\exp(-m)$ by independence. Use an explicit
+$(k,\eta)$ extractor $E:\bits^n\times\bits^d\to\bits^w$ with
+$d=O(\log n)$ \cite[Theorem 1.3]{guv}. The output fraction is
+one half, $k$ dominates $d$, and $\eta>\exp(-\sqrt n)$.
+Write $M=2^d$ and form
+\[
+        F_x=\bigwedge_{u\in\bits^d}W_{E(x,u)}.
+\]
+These are new grouped parameters. Each sample has at most $Mbt$
+occurrences, a polynomial in $m$.
+\newpage
+\section{Put the counterexample inside the decision question}
+For $X=(x_1,\dots,x_R)$, $R$ polynomial in $m$, let
+\[
+ D(X,i,z)=1\{\exists T:\ F_{x_i}(T)\land\neg W_z(T)\}.
+\]
+All reads at the same address use the same value, including the
+additional group. The search for $T$ ranges equivalently over the
+polynomially many addresses used. Unlike weighted isolation in
+U3641 \cite{joint}, this query never specifies which model to use.
+
+\begin{proposition}\label{gap}
+For every $X,i$ the answer is zero at every sampled group
+$z=E(x_i,u)$ and one on at least $1-\delta$ of uniform groups.
+\end{proposition}
+\begin{proof}
+The first statement follows by conjunction. For the second, restrict
+a perfect table to the sample and put zero elsewhere. This sparse
+table satisfies $F_{x_i}$ and fails a uniform group with probability
+at least $1-\delta$. Each failure witnesses feasibility. No algorithm
+needs to find this table. No sparsity condition is imposed on the SAT
+solver or on the existential witness.
+\end{proof}
+
+\paragraph{Physical compilation.}
+For fixed $m,R$ build a single Boolean verifier with public inputs
+$X,i,z$. Select $x_i$ inside the verifier, compute the groups, guess
+one bit per occurrence, compare every pair of addresses, enforce
+equal bits on matches, and check the displayed conjunction. With
+$L=(M+1)bt$, pair checking costs $O(L^2r)$ gates, selection costs
+$O(Rn)$ using a decoder and multiplexers, and generation takes
+$(M+1)\poly(m)$ gates by ordinary unrolling. The other tests take
+$O(L)$ gates. All constants are paid. Use equivalences for fan-in-two
+gates, assert acceptance, and add one unit clause per public input
+whose sign fixes that bit. Split every repeated variable into copies
+joined in a directed implication cycle, including occurrences in
+the pin clauses. The cycle forces equality. Each copy occurs at most
+three times and width is at most three. The transformation is linear
+in occurrence count. With $H$ total pre-split gates plus inputs the
+fixed-slot encoding costs $O(H\log(H+2))$ bits. Each sign has its
+own bit and identifiers have fixed widths. No input-dependent sorting
+or deletion is used.
+
+Every bit of the resulting SAT instance is constant, a copied public
+bit or its complement. In particular, selecting $x_i$ is internal to
+the formula. The external map performs no mixed computation.
+The target SAT variant is NP-complete by the same copying reduction
+from general 3-SAT. We do not assert completeness of the pinned slice.
+\newpage
+\section{Unrestricted decision gates}
+Put $y=(i,z)$. Restrict an ordinary fan-in-two decision circuit to
+the compiled inputs. Take the dimension $g$ of all its internal gate
+functions over $\mathbb F_2$ modulo the full space of functions
+$u(X)\oplus v(y)$, on valid inputs. This grants both kinds of pure
+preprocessing for free. As in U3666, scan the gates and retain a
+basis in topological order. Each retained operand is an XOR of
+earlier retained outputs and a pure sum. Sending the two $u(X)$
+bits per retained gate and one at the final output determines the
+entire response row. Thus there are at most $2^{2g+1}$ rows.
+An affine gate cannot contribute a new dimension. Only gates of the
+decision circuit are counted.
+
+\begin{theorem}\label{exact}
+Every correct decision circuit satisfies $2g+1>R(n-k)$.
+\end{theorem}
+\begin{proof}
+For each fixed row $f(i,z)$ and coordinate $i$, fewer than $2^k$
+strings $x$ can have
+\[
+ \Delta_i(f,x)=\Pr_z[f(i,z)=1]-
+             \Pr_u[f(i,E(x,u))=1]>\eta.
+\]
+Otherwise the uniform source on $2^k$ such strings violates extraction
+using the fixed test $f(i,\cdot)$. By Proposition~\ref{gap} each
+correct row has this gap for every corresponding coordinate.
+It can therefore serve fewer than $2^{Rk}$ tuples. Compare to
+$2^{Rn}$ tuples using the row count.
+\end{proof}
+
+\begin{theorem}\label{robust}
+Draw $X,i$ uniformly and independently. With equal probabilities use
+a uniform $z$ or $E(x_i,U)$ for uniform $U$. Let $e$ be prediction
+error against the true SAT answer. For $0<\alpha<1$ satisfying
+\[
+   c=\frac{1-\delta-2e-\eta}{1-\eta}>\alpha,
+\]
+the decision circuit satisfies
+\[
+ 2g+1\ \ge\ \lceil\alpha R\rceil(n-k)-R+
+                    \log_2\frac{c-\alpha}{1-\alpha}.
+\]
+\end{theorem}
+\begin{proof}
+Average gap is at least $1-\delta-2e$ by the two conditional errors.
+Thus the expected fraction of coordinates with gap above $\eta$
+is at least $c$. At least $(c-\alpha)/(1-\alpha)$ of tuples have
+fraction at least $\alpha$. For a fixed response row choose the
+$\lceil\alpha R\rceil$ good coordinates in at most $2^R$ ways.
+On each, fewer than $2^k$ strings are possible. Leave all other
+coordinates free. Multiply by the row count and compare.
+\end{proof}
+Fixing best random coins gives the same distributional size consequence
+for randomized circuits of bounded size.
+\newpage
+\section{Reverse construction and the remaining gap}
+Read the pin signs and predict SAT precisely when $z$ is absent
+from the sample list. Enumerating the $M$ extractor seeds, generating
+the groups and comparing to $z$ takes polynomial time. This control
+is exact on the sampled half. On the uniform half a listed group
+always gives a correct NO. The only possible error is an unlisted
+group $z$ with $F_{x_i}\models W_z$. Its uniform probability is
+at most $\delta$ by Proposition~\ref{gap}. Overall error is at most
+$\delta/2$. Hence even an efficient predictor requires large mixed
+dimension on this distribution. Conditioning on unlisted groups alone
+does not remove the imbalance.
+
+\paragraph{What would distinguish the solver?}
+The residual problem is deciding whether an unlisted group is implied
+by the whole sample. Its rarity does not prove that it occurs or is
+hard. For example, in a generic table test outside HC69 that asks
+only for $T(z)=1$, each unlisted individual address is freely
+falsifiable. At group level the implication check reduces to testing
+whether every address occurs anywhere in the sample. This test family
+has a perfect all-ones table and sparse tables fail almost everywhere,
+so it meets the two starting properties. It gives an exact polynomial
+control even with the same grouped construction. Any further argument
+must exploit additional structure of the actual verifier.
+
+\paragraph{Exact upper bound with pure preprocessing.}
+For each $x_i$ tabulate, on the at most $P=Mbt$ sample addresses,
+whether each consistent partial assignment on at most three keys
+extends to a model of $F_{x_i}$. There are $O((P+1)^3)$ entries.
+A new clause is falsifiable precisely when its falsifying pins are
+consistent and the pins on sample addresses extend. Fresh addresses
+can be set freely for this single clause. Disjoin over the new clauses
+since only one must fail. Each entry costs one SAT test by substitution,
+or exhaustive search. This is not free in an algorithm. But our
+quotient makes every data-only entry free. Comparing each new key
+against all sample addresses costs $O(Pr)$ gates per key. Convert
+matches to a one-hot index with a fresh sentinel, check complementary
+repeats within a clause and scan all triples including empty slots,
+selecting the stored polarity pattern by the signs. With padding and
+selection across all $R$ rows, the mixed dimension is at most
+$O(Rbt((P+1)^3+Pr))$. Thus the quotient alone cannot yield a
+superpolynomial lower bound here. It hides the cost of computing the
+extension entries. 
+
+\paragraph{Resources and access.}
+The lower bound is linear in the generating data $Rn$. The physical
+formula need not be near that size. Its direct reading and polynomial
+work remain compatible with the result. The quotient counts a gate
+once with unrestricted sharing and tolerates equivalent implementations.
+A gate for an arbitrary oracle taking all pins can return the decision
+in one operation, also at Boolean points of its multilinear extension.
+This invalidates the binary operand proof for that enlarged gate model.
+It does not prove a nonrelativizing or nonalgebrizing separation.
+
+\newpage
+\section{Why charging the preprocessing matters}
+For arbitrary width-three base formulas even a single extension
+entry can encode SAT. Start from a 3-CNF $B$ with three literals
+per clause and add a fresh switch $s$. For each original clause
+$(a\lor b\lor c)$ use a fresh $h$ and the pair
+\[
+    (\neg s\lor a\lor h)\ \land\ (\neg h\lor b\lor c).
+\]
+The resulting base has the known model $s=0$, all $h=0$, with
+arbitrary old bits. With $s=1$ eliminating $h$ recovers exactly
+the old clause. Taking the additional test to be the single literal
+$\neg s$, a counterexample exists exactly when $B$ is satisfiable.
+Thus even with a supplied satisfying base assignment the general
+extension question is NP-complete. Splitting copies as in Section 2
+preserves it, with the unit query on a dedicated copy. The reduction
+does not establish hardness inside the extractor-generated family.
+It identifies where free preprocessing can hide the original problem.
+
+\paragraph{Checks and context.}
+The accompanying script checks the extension table against direct
+search, switch projection and the row-count argument in small
+examples. These are finite controls. The question about a failed
+test is inspired by independent counterexample checking in Boolean
+functional synthesis \cite{syn}. It does not require finding Skolem
+functions. The earlier exact-cycle comparison U0670 \cite{hml} is
+another reason to test a proposed measure against easy computations:
+both exact-cycle verification and cycle existence have the same
+lowest nonzero multilinear component.
+
+\begin{thebibliography}{9}
+\bibitem{guv} V. Guruswami, C. Umans and S. Vadhan,
+\href{https://users.cms.caltech.edu/~umans/papers/GUV06.pdf}{Extractors and condensers from univariate polynomials}, Theorem 1.3.
+\bibitem{hc69} \href{https://github.com/j15marti/pvsnp/blob/main/latex/HC69/HC69.tex}{HC69}, Sections 10a--10b, U3658.
+\bibitem{joint} \href{https://github.com/j15marti/pvsnp/blob/main/latex/joint_acceptance_2026-12-22/Joint.tex}{Joint acceptance}, Theorem 8, U3641.
+\bibitem{acq} \href{https://github.com/j15marti/pvsnp/blob/main/latex/acquisition/Acquisition.tex}{First acquisition}, U3665--U3666.
+\bibitem{syn} \href{https://github.com/meelgroup/manthan/blob/master/checkSkolem.py}{Manthan, independent Skolem checker}, conceptual precedent for counterexample testing.
+\bibitem{hml} \href{https://github.com/j15marti/pvsnp/blob/main/research/sequential_handoffs/2026-12-06_CVE_HML_hamiltonian_multilinear_lower_bound.md}{Hamiltonian homogeneous components}, U0670.
+\end{thebibliography}
+\end{document}

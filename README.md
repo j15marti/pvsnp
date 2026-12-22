@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## A decision query for mixed gate dimension · December 22, 2026
+
+[PDF](latex/decision/Decision.pdf) · [LaTeX](latex/decision/Decision.tex) · [Resource ledger](latex/decision/ledger.csv) · [Finite checks](latex/decision/check.py) · [Results](latex/decision/results.txt)
+
+**U3667–U3668 are scoped results. P versus NP remains open.** A SAT query asks whether the sampled clauses admit a model violating a new verifier test. Only input signs vary, so the mixed gate lower bound now applies inside the decision circuit. A polynomial-time membership test has exponentially small error on the specified mixture. Exact answers have polynomial mixed dimension if data-only preprocessing is free. The next step must account for the cost of computing the extension table or exploit additional verifier structure.
+
 ## First acquisition on extractor-generated SAT challenges · December 22, 2026
 
 [PDF](latex/acquisition/Acquisition.pdf) · [LaTeX](latex/acquisition/Acquisition.tex) · [Resource ledger](latex/acquisition/ledger.csv) · [Finite checks](latex/acquisition/check.py) · [Results](latex/acquisition/results.txt)

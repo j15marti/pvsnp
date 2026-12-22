@@ -1,0 +1,11 @@
+item,charge,scope
+group width,b=2tm and w=br,independent seeds
+extractor,k=2w and n=w^2 and M=2^d polynomial,GUV Thm 1.3
+generation,(M+1)*poly(m) gates,inside fixed verification formula
+model consistency,O(L^2*r) gates where L=(M+1)bt,all occurrences
+selection,O(Rn) gates,inside formula
+serialization,O(H log(H+2)) bits,public inputs change sign bits only
+mixed dimension,2g+1 exceeds R(n-k),inside decision circuit
+membership control,polynomial time,error at most exp(-m)/2
+extension entries,O(R(P+1)^3) SAT decisions where P=Mbt,free only in quotient
+mixed scan,O(Rbt((P+1)^3+Pr)) gates,exact after preprocessing
