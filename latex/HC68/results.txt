@@ -1,0 +1,25 @@
+schedule68.py
+Finite schedule check, J through 5: {'compatible': 468960, 'false_accessible_p': 438042, 'first_hit_error': 437598, 'later_affordable': 12142, 'sound': 30918, 'tested': 1132008}
+overlap68.py
+Provenance: 4 distinct colliding keys retrieved, absent key rejected.
+d=1: 4 distinct rows, 16 active subsets of size 0..4, full-family rank 2 in both orders.
+d=2: 12 distinct rows, 4096 active subsets of size 0..12, full-family rank 4 in both orders.
+d=3: 52 distinct rows, 23479 active subsets of size 0..3, full-family rank 8 in both orders.
+d=4: 292 distinct rows, 293 active subsets of size 0..1, full-family rank 15 in both orders.
+d=3: all 8 candidates excluded by 4 rows, every single deletion feasible.
+d=6: all 64 candidates excluded by 11 rows, every single deletion feasible.
+d=9: all 512 candidates excluded by 30 rows, every single deletion feasible.
+d=12: all 4096 candidates excluded by 67 rows, every single deletion feasible.
+Overlap checks PASS. Finite cases only.
+dictionary68.py
+Exact dictionaries on all nonempty supports through size 8 in 4 bits: 39202
+Sparse repairs: 200 sampled domains, selected repairs passed at least 90 of 100 lists.
+Projection versus direct extension, assignment cases: 23128
+PASS. Finite controls only.
+refute68.py
+Unique SAT witnesses: 126
+b=0: 128 trials, 4/64 inputs solved, 144 covered faces, 585 empty-success faces, 1944 verified translations.
+b=1: 256 trials, 4/64 inputs solved, 144 covered faces, 585 empty-success faces, 1944 verified translations.
+b=2: 512 trials, 6/64 inputs solved, 216 covered faces, 513 empty-success faces, 2556 verified translations.
+Full-cut and unrestricted XOR controls both solve 64 inputs.
+PASS. Finite controls only. No unrestricted lower bound is inferred.

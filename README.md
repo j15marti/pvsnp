@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC68 · Synchronized SAT checks and overlapping Boolean updates · December 22, 2026
+
+[Manuscript PDF](latex/HC68/HC68.pdf) · [LaTeX](latex/HC68/HC68.tex) · [Bibliography](latex/HC68/HC68.bib) · [Finite checks](latex/HC68/check.py) · [Results](latex/HC68/results.txt) · [Resource ledger](latex/HC68/ledger.csv) · [Checksums](latex/HC68/manifest.json) · [HC67](latex/HC67/HC67.tex)
+
+**P versus NP remains open.** Theorem 6 proves a dichotomy for one scheduled machine. Either a verified child exposes an actual missed satisfiable parent, or an entire interval $[v,2v]$ consists of YES lengths where the same search refutes every proposal within a common budget. The second alternative also forces strong local bounds near $v$. Theorem 12 makes unbounded progress of the modified clock equivalent to separation. Whether the clock advances without bound is open.
+
+**What changes from HC67.** The three searches now use one schedule. On a block with no error, Theorems 7 and 8 give a single list of original seeds defeating all small ordinary address circuits and lower bounds on distinct answers and corrections even with arbitrary reuse. Proposition 13 reduces one sufficient derivative hypothesis to powers of two. This requires new information about the actual verifier. No unconditional lower bound against unrestricted SAT algorithms follows.
+
+**Overlapping updates.** Theorem 2 reduces $2^d$ choices with affine outputs to at most $1+d+\binom d2+\binom d3$ original clause failures after fixing the read values. The order is tight. Proposition 4 projects an entire block of variables and identifies the indexing cost left by iteration. Proposition 10 incorporates the [joint-verification result](latex/joint_acceptance_2026-12-22/Joint.tex) for correlated requests. Theorem 11 forces errors in a restricted witness bank. The shared XOR control solves all of its instances.
+
 ## Acceptance in overlapping Boolean verifiers · December 22, 2026
 
 [Manuscript PDF](latex/joint_acceptance_2026-12-22/Joint.pdf) · [LaTeX](latex/joint_acceptance_2026-12-22/Joint.tex) · [Finite checks](latex/joint_acceptance_2026-12-22/check.py) · [Results](latex/joint_acceptance_2026-12-22/results.txt) · [Proof ledger](latex/joint_acceptance_2026-12-22/ledger.csv) · [Previous local tables](latex/local_tables_2026-12-22/Local.tex)

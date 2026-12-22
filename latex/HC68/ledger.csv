@@ -1,0 +1,23 @@
+id,section,operation,status,resources,limit_or_open_premise,source
+01,1,Parent against two children,Exact equivalence,All programs and verified outputs and interpreter steps,Exhaustive absence through N is universal,U3633
+02,2,Calendar and replay,Bounded deterministic computation,Earlier block end and all parents and witnesses and clocks,Same-index spacing at least four global advances,U3613 U3633
+03,3,Reduce active rows,Unconditional in model,All old reads and degree-three coefficients and original basis,Affine dependence on the choice bits only,Theorem 2 and Jansen Pieterse
+04,4,Index retained traces,Unconditional in model,Full tags and replies and matrix and comparisons and rebuild,Enumerating all active rows can be exponential,Section 4
+05,4,Certify competing maps,Unconditional implication,Tuple entries and common candidate or list of old premises,Need a correct compact chain,Proposition 3
+06,5,Project d addresses,Exact for one block,Addresses and tuple and SAT on residual fresh parts,Polynomial evaluation at fixed k requires query correctness,Proposition 4
+07,6,Check A and B,Scoped implication,All masks and table arrays and wire indices and premise lists,Violation-free proposals,U3628 through U3631
+08,6,Check C,Scoped implication,Random access to actual states tapes and choices and all local checks,Finding a short accepting transcript is open,Section 6
+09,7,Quantifier compilation,Exact on clean block,Fixed number of nested physical SAT calls with all Tseitin gates,Every query in range,Lemma 5
+10,8,Schedule and target check,Unconditional construction,Clocks and replay and fixed target cutoffs,No hidden padding by current capacity,Sections 7 and 8
+11,9,Synchronize windows,Unconditional dichotomy,Persistence and terminal shortcut at same index,Intervals asserted on clean blocks only,Theorem 6
+12,10,Generate common challenge,Conditional on clean block,All seeds and circuit encodings and two SAT levels,Input includes v and k and generation is charged in S,Theorem 7
+13,10a,Exact lookup and sparse flips,Conditional on common challenge,All matrices and arrays and verification ports,Selection by averaging gives existence,Theorem 8
+14,11,Integrate XOR predictors,Unconditional implication,Representatives and anchors and quotient and predictors,Good shifts must exist in the required density,U3636
+15,12,Ordinary local check,Conditional on clean block,All copied cell descriptions and masks and bounded SAT,No claim of unconditional hardness for ordinary circuits,Theorem 9
+16,12a,Restricted local check,Unconditional soundness,Counting and sorting and memory and dispatch and padding,Only the stated modular and threshold circuit class,U3637 LSS Theorem 20
+17,12b,Correlated requests,Conditional on clean block,All sections of the two-pool test,Requires small sections and marginal concentration,Proposition 10 U3643 U3644
+18,13,Restricted witness bank,Unconditional in model,Cut enumeration and witness verification and shifts,Ordinary XOR solves control in linear gates,Theorem 11
+19,14,Fixed exponent challenge,Equivalence,Repeated calibration by all formulas,Unbounded progress remains open,Theorem 12
+20,14,Oracle and extension controls,Scoped counterexample,Polynomial space interpolation and explicit query coding,Calibration only,Aaronson Wigderson
+21,14a,Power-of-two targeting,Conditional implication,Occurrence sampling and representative directions and masks,Density at actual YES lengths remains open,Proposition 13 U3631 U3636
+22,15,Reproduce tests,Finite only,Four test modules under check.py,No asymptotic verification,results.txt
