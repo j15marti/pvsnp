@@ -1,0 +1,349 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{164757}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\EX}{\mathsf{EXP}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\good}{\operatorname{good}}
+\newcommand{\cost}{\operatorname{cost}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\begin{document}
+{\color{ink}\small\bfseries P VERSUS NP RESEARCH NOTES \hfill 22 DECEMBER 2026}
+\begin{center}
+{\Large\bfseries CAS-18. Adaptive Horn proofs and sparse tests\\[3pt] of a single computation bit}
+\end{center}
+\textbf{Status.} Conditional separation only. We prove a bound for eliminating adaptive branches, give a matching explicit-data example for flat supports, and derive a necessary consequence of $\PP=\NP$ for one fixed computation. The hypothesis that would contradict that consequence is open.
+
+\textbf{Main change from CAS-17.} Keep the same program, time scale, pair and old certificate options. Add a route that only requires a small advantage on selected bits of early head records. The predictor may change with the sample. It can use separate, arbitrarily chosen trees at each successful time, with no common query generator. Under equality, for some $a>0$ and all large $n$, put $B=\lfloor2^{an}\rfloor$. A single bit position works for \emph{every} stride $1\le J\le B$. For that stride one residue modulo $J$ works for all budgets $n+2\le s\le B$ and all integers $4\le q\le s$. There are $B$ disjoint samples of $32(s+2)q^2$ distinct times before halting in that residue, each defeating every $s$-bit predictor at advantage $1/q$. The bit can depend on $n$, and the samples may depend on all the parameters.
+
+\section{The two scales and the fixed source}
+Use CAS-17 \cite{pair}, including its finite training step. To make the convention precise, fix its standard single-tape realization with one head, a finite state encoded at that head, a latched output at the origin, an initially blank exterior and a frozen halting state retaining the head. The tape interval contains $[-T,T]$ with input-length padding and the origin symbol carries the latch. Each step is a local rule on three neighbors. A regular single-tape implementation writes at the head, moves by at most one and returns to the origin to latch the result. Choose the implementation before choosing the clock constant. All references to the old fixed pair use this same realization.
+
+Write $T=2^n$. The positive Horn core $R$ on input $(p,1^n)$ asserts the actual initial cell symbols as facts. At each subsequent step every possible predecessor triple $u,v,w$ supplies rules
+\[
+          u\land v\to z,\qquad z\land w\to x,
+\]
+where $x$ is the indicated successor symbol and $z$ is private to the triple and site. Fixed exterior cells are handled by known boundary data beyond the reachable region. The final output symbol implies the corresponding atom $t_b$. Ranks increase by time and intermediate layer. IDs, ranks and clause addresses have $O(n)$ bits for the fixed program. Validity and all incoming rules per head are locally available in polynomial time. Let $E$ impose pairwise at-most-one clauses for cell symbols and for output labels and the two implications from each $z$ to its first two premises. Set
+\[
+           H_b=R\land\neg t_b,\qquad F_b=R\land E\land\neg t_{1-b}.
+\]
+Time induction forces the actual cell at every site, each enabled intermediate, and exactly the actual output label $b_*$. The extra clauses prohibit each remaining atom in any model of $F_{b_*}$. Hence $\cl(R)$ gives the unique model of $F_{b_*}$, and $H_{b_*}\subseteq F_{1-b_*}$ refutes its companion.
+
+\textbf{Scope.} CircuitSAT is the NP-complete decision problem used in training. Both expanded formulas are Horn CNFs of width at most three. Even the reverse implications and exclusions are Horn. Explicit Horn satisfiability is in linear time \cite{dg}. These instances lie inside 3SAT. There is no claim that their promise problem is NP-hard. The lower bounds below measure descriptions as a function of $n$, whereas the expanded pair has exponential length.
+
+\paragraph{The predecessor bound.}
+Let $K_n$ be the minimum CAS-17 encoded cost over labels and its four modes for the fixed program $p_*$. These are an indexed assignment for $F_b$, adaptive ranked support for $H_b$, adaptive indexed resolution for $F_{1-b}$, and an ordinary formal PA proof of the bounded output statement. Use the exact admission rules of \cite{pair}, including unary budgets and the standard-model soundness of PA for the arithmetic option. The fixed admission predicate is in $\Sigma_6^P$. It contains no new prediction test from this paper.
+
+For clarity we recall why there are constants $c,h$ with $h>2c$ such that the run freezes by
+\[
+ (n+h+2^{\lfloor n/h\rfloor})^c\le 2^{\beta n}<R_0:=2^{\lceil n/2\rceil}
+ \quad (c/h<\beta<1/2)
+\]
+for all sufficiently large $n$, and why
+\begin{equation}\label{old}
+   \PP=\NP\quad\Longrightarrow\quad
+   \exists\delta>0\ \forall n\text{ sufficiently large},\quad
+   b_*=0,\quad K_n>2^{\delta n}.
+\end{equation}
+The first bound holds regardless of equality. A bounded dovetail of $n$ steps testing clocked CircuitSAT candidates against brute force selects the least index without a verified error. Use a fair, fixed error enumerator. If a correct candidate exists, every incorrect earlier index is eventually eliminated. The program tries both labels and budgets $2^j$ for $0\le j\le\lfloor n/h\rfloor$ using the selected candidate to eliminate the fixed quantifier blocks from inside out. It returns $1-b$ on any completed acceptance of $b$ and zero otherwise. Cap the entire work per trial at $2^{\lfloor n/h\rfloor}$ simulated steps including descriptions and query construction. The interpreter has a fixed polynomial overhead, so choose $h$ after fixing its exponent $c$. The code is supplied as $p$ to its own data layout. The external tableau is never initialized by the program.
+
+Under equality all completed trials are eventually exact. An acceptance would force the actual bit to equal the label it reverses. Thus every completed trial rejects. For some fixed $D$, the correct uncapped test runs in $O((n+2^j)^D)$ steps including fixed compilation overhead. Take $j=\lfloor\eta n\rfloor$ with $0<\eta<1/(2hD)$. Both trials finish. This gives \eqref{old} with a smaller positive $\delta$. This use of the polynomial hierarchy has a fixed number of blocks. It assigns no common polynomial exponent to arbitrarily nested searches.
+
+\section{Removing arbitrary adaptive queries}
+Consider a ranked, acyclic positive Horn core with $\ell$-bit IDs, polynomial-size ID and rank tests, facts, and bounded local access to incoming rules. Let $P$ be extra positive pins. All circuits below use ordinary binary encodings charging gates, ports, constants and wiring. A \emph{flat support} of $x$ is a set containing $x$ in which every member is a fact, a pin or the head of a rule whose premises are in the set.
+
+In a \emph{macro support} (U3580 \cite{pair}) an outer mask marks $O$ containing $x$. For each $w\in O$ a separate mask marks $S_w$ containing $w$ and only ranks at most $\rho(w)$. A member of $S_w$ must have a flat justification inside $S_w$ or be an outer mark of rank strictly less than $\rho(w)$. Induction on outer and then local ranks gives $O,S_w\subseteq\cl(R+P)$. No common map $w\mapsto S_w$ is required. With a size bound $s$, each individual mask has at most $s$ description bits.
+
+A tree queries atom membership, using the two answers as positive and negative pins. Each leaf must support the goal $x$ or some negative answer along its path, using $P$ and the positive answers. The tree may be arbitrary. Repeated queries can be bypassed by following the already specified answer. We use paths with distinct queried atoms. Fix a strict partial order $\prec$ with a polynomial-size comparison circuit, containing every premise-to-head arc and implying strict rank increase. The depth bound is $d$. Any path subsequence $v_{i_1},\ldots,v_{i_j}$ with $v_{i_{a+1}}\prec v_{i_a}$ has length $j\le k$. One possible order compares numerical ranks. Incomparable atoms do not form a descent. Define
+\[
+             L(d,k)=\sum_{r=0}^k\binom dr,\qquad \binom dr=0\ \ (r>d).
+\]
+\begin{theorem}[Branch elimination]\label{elim}
+A tree with these parameters and leaf cost $s$ yields an unsplit support in the same format using at most $L(d,k)$ clipped outer masks of cost $s$ and, in the macro case, one clipped local mask of cost $s$ per outer atom. The serialized cost is at most a fixed polynomial in $\ell+s+d+L(d,k)$ when the accessors have fixed polynomial cost in $\ell$. No description of the query choices is charged or needed for this existence theorem.
+\end{theorem}
+\begin{proof}
+Put $D_w=\{w\}\cup\{u:u\prec w\}$. Every premise of a member of $D_w$ is in $D_w$. Clip an outer proof of $w$ to $D_w$ and every retained local proof of $v$ to $D_v$. Genuine rules and needed earlier marks survive. In detail, clip the retained local set to $D_v$ before removing unrelated outer marks. Every earlier outer exception still used belongs to $D_v\subseteq D_w$. A component is an original size-$s$ mask intersected with one principal set $D_z$, with the comparator and $z$ charged at serialization. Count outer components before final circuit serialization.
+
+Suppose a proof uses pin $u$ and a second proof derives $u$ without that pin from allowed assumptions. Union the two outer sets. In the macro case give priority to the second proof's local masks on its outer set. In a remaining local mask for $v$, a use of $u$ now points to an earlier outer mark since $u\in D_v$ and $v\ne u$. In the flat case the second proof supplies the missing justification directly. Thus the component counts add, and no local mask grows. If a proof clipped to $D_w$ uses a pin $u$, it is in $D_w$. A substituted proof already contained in $D_u$ is contained in $D_w$ by transitivity. No component needs a second clip.
+
+Follow one path existentially. At query $v_i$, let $e_i$ be the longest strictly descending subsequence length ending there, computed from the prefix. Answer yes precisely if $v_i$ has such a proof from $P$ and the earlier positive answers, with outer set contained in $D_{v_i}$, every local set for $w$ contained in $D_w$, and at most
+\[
+                 B(i,e_i)=\sum_{r=0}^{k-e_i}\binom{d-i}{r}
+\]
+outer components and the specified individual local bound. Save that proof when answering yes. Local masks may use the one clip to $D_w$. The empty sum is zero. There is no efficiency assertion about finding this path.
+
+Suppose the leaf proves a negative $v_i$. Clip to $D_{v_i}$. A later positive answer $v_j$ still needed satisfies $v_j\prec v_i$, so $e_j\ge e_i+1$. Substitute the saved proofs of needed later pins in reverse index order. They introduce only earlier indices whose atoms are predecessors of $v_j$ when newly needed, hence every substituted index greater than $i$ meets this same inequality. A single substitution handles all uses of that pin. The resulting proof from pins available before $i$ has at most
+\[
+          1+\sum_{j=i+1}^{d} B(j,e_i+1)=B(i,e_i)
+\]
+components by the hockey-stick identity. This contradicts the negative answer. Thus the leaf can supply the original goal. Clip its leaf proof to $D_x$ and remove all its needed positive answers in reverse order, obtaining at most
+\[
+                 1+\sum_{i=1}^{d}B(i,1)=L(d,k)
+\]
+components. Empty paths are immediate. OR the clipped outer components, paying for all constants and wires. The local masks stay independent. This proves the asserted size bound.
+\end{proof}
+For the tape, assign a cell and its incoming intermediate atoms the same time and site $(r,j)$. Assign the output point $(T,0)$. Compare $u\prec v$ exactly when $\rho(u)<\rho(v)$ and $|j_u-j_v|\le r_v-r_u$. The triangle inequality gives transitivity and every local rule respects the order. A path of $d$ queries at times $d,d-1,\ldots,1$ and sites $2,4,\ldots,2d$ within the tape is an antichain. The bound drops from $2^d$ for the numerical order to $d+1$ for this order. This compares bounds and makes no claim of a lower bound for this path.
+
+For nondecreasing ranks the count is at most $d+1$. For arbitrary order the bound can be $2^d$. For example $L(20,2)=211$ while $L(20,20)=1{,}048{,}576$. These counts concern components before serialization. A sufficient condition for subexponential serialization in the CAS scale is $\log(s+d+n)=o(n)$ and $k\log(d+1)=o(n)$.
+
+\begin{proposition}[Flat-support control]\label{sharp}
+For $M=L(d,k)$ there are explicit-data instances with $M$ independent bits, depth at most $d$, descending length at most $k$ and flat leaves of cost polynomial in $\log(M+2)$. Some such instance requires at least $M$ description bits for any unsplit flat support.
+\end{proposition}
+\begin{proof}
+Use U3581 \cite{pair}. For each $i=1,\ldots,M$ only $x_i^{a_i}$ is a fact among two rails $x_i^0,x_i^1$. Both imply $y_i$. With fact $c_0$ and $c_{i-1}\land y_i\to c_i$, the goal is $c_M$. Use increasing collector ranks and the numerical order. Every flat support forces each true rail and excludes the other by soundness. On fixed IDs the $2^M$ words therefore need different masks. There are only $2^M-1$ binary strings of length less than $M$.
+
+Keep an interval starting at a known positive collector and ending at the goal or a negative collector. For remaining parameters $(d,k)$ with $dk>0$, query the collector at offset $L(d-1,k-1)$ from the left endpoint. A negative answer keeps the left interval with budgets $(d-1,k-1)$, a positive one the right with $(d-1,k)$. Pascal's identity gives the lengths. At $dk=0$ the unit gap is proved with four IDs including the true rail. Each nonfinal query of any decreasing subsequence must have gone left, and its final query still needs positive left budget. Thus its length is at most $k$. This is the classical threshold-search recurrence \cite{egg}, applied here to a support proof.
+\end{proof}
+The match is up to framing costs for flat supports. The data may require $M$ bits. A macro proof can hide the rail choices in separate local masks, so the example gives no corresponding macro lower bound.
+
+
+\section{From a backward proof to a forward history}
+A head record $h(t)$ is the binary position, state and scanned symbol of the unique head at time $t$, in a fixed encoding of width $w=O(n)$. This section concerns the deterministic source of Section 1. Its full history includes cells never visited by the head.
+
+\begin{lemma}[Two ways to recover the indexed model]\label{history}
+For all large $n$ the following transformations have polynomial description overhead in $n$ and the supplied description length.
+\begin{enumerate}
+\item[] (i) An unpinned flat support for the actual output gives an indexed assignment circuit for the uniquely satisfiable member, unconditionally.
+\item[] (ii) Under $\PP=\NP$, either an unpinned macro support for that output or a circuit giving $h(t)$ on $0\le t\le R_0$ also gives such an assignment circuit.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i), every supported atom is in the true closure. At a true successor cell there is only one enabled triple since the actual predecessor symbols are unique. Its intermediate needs both of its defining inputs. Thus the support for the output includes the actual cell at every site $(r,j)$ with $|j|\le T-r$ by backward induction. All cells possibly nonblank through $R_0$ lie within radius $R_0+O(n)$, contained in that cone for large $n$. All later rows are frozen. Test membership at time $\min(r,R_0)$ in this central region and use the known exterior elsewhere. This answers all cell queries. Intermediate atoms are conjunctions of their first two inputs and the output is read at the origin. These tests reconstruct the unique model.
+
+For the macro case, union the outer set with all valid local sets for its marked vertices within the supplied cost bound. This is a flat support. An earlier outer exception has its own local proof in which that vertex needs a genuine justification. Membership in the union is in $\Sigma_2^P$ given the outer description and unary bound. Guess the outer vertex and a local circuit containing the queried atom and check the local conditions universally. The collapse gives a polynomial-size flat circuit, so (i) applies.
+
+For head records, at time $r=\min(t,R_0)$ and cell $j$, ask whether a head visit to $j$ occurred in an interval of times strictly before $r$. This is an NP query given the record circuit, with an $O(n)$-bit time witness. Under equality, binary search with polynomially many such queries yields the last visit, if any. Its recorded state and symbol determine the write. Otherwise the initial symbol persists. At $r$ itself use the current head record to place the state. The frozen transition writes back the scanned symbol. This recovers all cell, intermediate and output bits. The argument uses the previous-visit idea of U3530 \cite{visit} on this specific machine. Unrolling polynomially many polynomial-time operations gives the claimed overhead.
+\end{proof}
+
+Combining Theorem~\ref{elim}, Lemma~\ref{history} and \eqref{old}, under equality every unrestricted-choice macro tree proving $t_0$ from the unpinned core must satisfy
+\[
+                        n+s+d+L(d,k)\ \ge\ 2^{\Omega(n)}
+\]
+eventually. CAS-17 charged the circuit generating every branch query. Here only the leaf masks and path parameters enter. The same conclusion follows for flat proofs. This statement concerns descriptions on a compact scale.
+
+\section{A finite test for a common bit}
+First separate the combinatorics of prediction from the machine. The argument combines the small-strategy method of Lipton and Young \cite{ly} with rounding that preserves the number of distinct points \cite{ho}. We include it because drawing a multiset could test a single time repeatedly.
+
+\begin{lemma}[Distinct points and disjoint tests]\label{round}
+Let $f:X\to\bits$ on a finite domain, and let $\mathcal G$ be a nonempty family of at most $2^{s+1}$ Boolean predictors. Put $q\ge4$ integral and $m=32(s+2)q^2$. Call an $m$-element set hard if every predictor is correct on strictly less than a $1/2+1/q$ fraction. If there are fewer than $b$ pairwise disjoint hard sets, $b$ a positive integer, then a majority of $O(q^2\log(2+|X|))$ predictors agrees with $f$ except on fewer than $bm$ points. The majority may use repetitions.
+\end{lemma}
+\begin{proof}
+Delete a maximal disjoint family of hard sets, costing at most $(b-1)m$ points. If the remainder $Y$ has size less than $m$, charge it all as exceptions. Otherwise every $m$-set in $Y$ admits a successful predictor.
+
+For a probability vector $p$ on $Y$ with $p_i\le1/m$, round $x_i=mp_i$ to a random $m$-set. Take two fractional entries and move in opposite directions until one reaches zero or one, choosing between endpoints so the mean of each entry is unchanged. The sum stays integral, so the procedure ends at an integral vector. For the set $C$ of correct points of any fixed predictor and $0\le\lambda\le1$ the product
+\[
+                     \prod_{i\in C}(1+(e^\lambda-1)x_i)
+\]
+is concave along each swap, including the affine and constant cases. Its expectation cannot increase. For the final count $Z$ of correct selected points and $\mu=m p(C)$ this gives
+$\mathbb E e^{\lambda Z}\le \exp((e^\lambda-1)\mu)$.
+If $p(C)\le1/2+1/(2q)$, use $e^\lambda-1-\lambda\le\lambda^2$ and $\lambda=1/(4q)$ to get
+\[
+ \Pr[Z\ge m(1/2+1/q)]
+ \le \exp\left(-\frac{\lambda m}{2q}+m\lambda^2\right)
+ =\exp(-m/(16q^2)).
+\]
+If all predictors had such low mean, the union bound would be at most $2^{s+1}e^{-2(s+2)}<1$, contradicting the property of $Y$.
+
+By finite minimax, mixing predictors gives expected correctness at least $1/2+1/(2q)$ against every capped distribution. Indeed the extreme points of that distribution polytope are uniform on $m$-sets by the same swap argument. Fewer than $m$ individual points can have success below that threshold. On the others a majority of $N$ independent draws fails at a given point with probability at most $e^{-N/(2q^2)}$ by Hoeffding's inequality. Choose odd $N>2q^2\log(2+|Y|)$. A union bound gives one simultaneous choice. Including the deleted sets leaves fewer than $bm$ exceptions.
+\end{proof}
+
+\paragraph{What counts as a prediction.}
+Fix $n$, a bit position $i$ of $h(t)$, and an integer $s\ge n+2$. A prediction description $G$ has at most $s$ bits including mode and wiring. Use either of the following formats, allowing a constant default in the raw format.
+\begin{enumerate}
+\item[] (a) An ordinary circuit on $t$ predicts $h(t)_i$ directly. It scores at $t$ if the bit is correct.
+\item[] (b) A circuit on $(t,u)$ designates positive pins $P_t$ by ID $u$ from cell atoms at times strictly before $t$. Ignore all other IDs. It scores at $t$ if \emph{all} these pins are true and the actual head atom at $t$ has a macro tree proof using the tape order above from $R+P_t$ with individual masks at most $s$, $d\le s$, and $L(d,k)\le s$.
+\end{enumerate}
+The latter tree may be chosen independently at each scored time. It can depend on the entire actual history. There is no circuit for finding the trees or identifying the scored times. The same $G$ must be used on the whole sample. Mode (b) intentionally allows an arbitrary number of predicted pins, charging their joint membership description. A true pin is a member of $\cl(R)$.
+
+\begin{lemma}[One deterministic predictor per description]\label{predict}
+Under $\PP=\NP$ every $G$ induces an ordinary Boolean circuit of encoded cost polynomial in $n+s$ that is correct wherever $G$ scores. The exponent is independent of $G,n,s$ and $i$.
+\end{lemma}
+\begin{proof}
+Keep a raw prediction. Otherwise fix a polynomial bound $p(n+s)$ from Theorem~\ref{elim} for unsplit proofs in the indicated range. At time $t$, search for a possible head atom at $t$ admitting an unsplit macro proof of that size from $R+P_t$. This is a fixed polynomial-hierarchy test with blocks
+\[
+    \exists(\text{head},O)\quad \forall v\quad \exists S_v\quad \forall u .
+\]
+All matrix tests, including pin membership via $G$, have polynomial cost in $n+s$ with the bound written in unary. Prefix queries select a deterministic first head if one exists. Return its $i$th bit, or zero on failure. Under equality these operations unroll into an ordinary polynomial-size circuit. There is no test for truth of the pins. At a scored time existence follows by branch elimination, and truth of the pins gives $\cl(R+P_t)=\cl(R)$. Soundness and the unique head force the right answer. At other times the output may be arbitrary.
+\end{proof}
+
+\section{A necessary consequence of equality}
+For $4\le q\le s$, put $m=32(s+2)q^2$ as above. Let $\tau$ be the first halting time, using $R_0+1$ if the head has not halted through $R_0$. Divide the active times $\{0,\ldots,\tau-1\}$ into the $J$ classes $X_r$ given by time modulo a positive integer $J$. A sample for $(i,r)$ is an $m$-element subset of $X_r$. Call it \emph{hard for the scores} if every description $G$ scores on strictly less than $(1/2+1/q)m$ of its times. For integers $B\ge n+2$ define $\mathcal D(n,B)$ by the following quantifiers, all over integers.
+\[
+\begin{gathered}
+  \exists i\in\{1,\ldots,w\}\quad
+  \forall J\in[1,B]\quad \exists r\in[0,J-1]\quad
+  \forall s\in[n+2,B]\quad\forall q\in[4,s]\\
+  \text{there are } B\text{ pairwise disjoint samples hard for the scores for }(i,r).
+\end{gathered}
+\]
+For each choice of parameters all $Bm$ times are different and any two are at least $J$ steps apart. In particular one can take $J=B$. Mode (a) alone already makes this a lower bound for ordinary predictions of one fixed bit. The hard samples need not be efficiently findable.
+
+\begin{theorem}[Simultaneous sparse tests]\label{main}
+If $\PP=\NP$, there exists $a>0$ such that for every sufficiently large $n$,
+\[
+ b_*=0,\qquad K_n>2^{an},\qquad
+ \mathcal D(n,\lfloor 2^{an}\rfloor).
+\]
+\end{theorem}
+\begin{proof}
+Suppose $\mathcal D(n,B)$ fails. For each $i$ choose a stride $J_i\le B$ such that for every $r<J_i$ some $s=s_{i,r}$ and $q=q_{i,r}$ in range fail to give $B$ disjoint hard samples. These choices are finite advice. Fix any such $i,r$ and apply Lemma~\ref{round} to $f(t)=h(t)_i$ on $X_r$ using the deterministic predictors of Lemma~\ref{predict}. There are fewer than $2^{s+1}$ descriptions of length at most $s$, with default predictions for invalid strings. A hard set for these predictors is hard for the scores because scoring implies correctness. Hence there are fewer than $B$ disjoint hard sets for the predictors in each class.
+
+For each $(i,r)$ take the resulting majority of $O(q^2(n+1))$ circuits. Store fewer than $Bm$ exceptional times and their true bit values in a table using $O(Bm(n+1))$ data bits per class and position. Compare the input time against that table and override the majority on matches. Small classes may be stored wholesale. Compute each residue by ordinary binary arithmetic and multiplex. Hardwire $\tau$ and the frozen record in $O(n)$ additional data bits to cover the rest of $[0,R_0]$. There are $O(nB)$ pairs, $q\le s\le B$, and $m=O(B^3)$. Include the chosen strides, budgets and accuracies. Counting every gate, copy, table and address, there is one circuit for the complete head record of cost polynomial in $n+B$. This construction only asserts existence of the tables and majorities.
+
+By Lemma~\ref{history} the forward CAS-17 mode now gives $K_n\le C(n+B)^D$ for constants $C,D$ independent of $n,B$ and all local choices. Setting $B=\lfloor 2^{an}\rfloor$ and taking $0<a<\min(\delta/(2D),\delta,1/12)$ contradicts \eqref{old} uniformly for large $n$. The last numerical restriction leaves room in the full horizon. The argument itself forces sufficiently many active times, even though no lower bound on $\tau$ was assumed.
+\end{proof}
+
+\paragraph{What the conversion costs without collapse.}
+The proof above also gives a scoped unconditional simulation when $\mathcal D(n,B)$ fails. Allow Boolean oracle gates for one fixed $\Sigma_4^P$-complete language, charging all query wires. These implement the prefix tests of Lemma~\ref{predict}. The finite majorities and exceptions then give the exact head circuit in that oracle model with cost polynomial in $n+B$. Last-visit queries over that circuit are in $\NP^{\Sigma_4^P}$, so a fixed $\Sigma_5^P$-complete oracle suffices for the indexed model. If every predictor in the premise is raw, the head circuit is ordinary and only the last-visit step uses an NP oracle. This explains why the argument alone gives no unconditional ordinary assignment circuit. The \emph{existence} of the predictor coverage remains a separate question.
+
+\paragraph{A sufficient hypothesis $H_{18}$, open.}
+If $p_*$ eventually outputs zero, then for every rational $\epsilon>0$ there are arbitrarily large $n$ with
+\begin{equation}\label{hyp}
+     K_n\le 2^{\epsilon n}
+     \quad\text{or}\quad
+      \neg\mathcal D(n,\lfloor 2^{\epsilon n}\rfloor),
+\end{equation}
+where $n$ is large enough that $B=\lfloor 2^{\epsilon n}\rfloor\ge n+2$. In the second option, \emph{each} bit position has its own stride. Each residue then has its own $s,q$ such that one can discard fewer than $Bm$ times and every remaining $m$-set admits a successful $G$. This follows by deleting a maximal disjoint family. The formulation in \eqref{hyp} uses the packing condition itself.
+\begin{corollary}\label{cor}
+$H_{\rm pair}\Longrightarrow H_{18}\Longrightarrow\PP\ne\NP$.
+\end{corollary}
+\begin{proof}
+Eventual zero gives stabilization, so the old hypothesis supplies the first option of \eqref{hyp}. Under equality Theorem~\ref{main} forces eventual zero. The property $\mathcal D(n,B)$ passes to every smaller admissible $B$ by restricting the parameter ranges and retaining fewer samples. Thus the theorem rules out both options at any rational $0<\epsilon<a$.
+\end{proof}
+The first implication is by retention. We do not prove strict logical weakening on this program. The new content is the second sufficient route even if one drops the first option entirely, the absence of a query generator in that route, and the simultaneous quantitative conclusion. Even setting $q=4$ throughout gives a sufficient condition with $m=512(s+2)$ and a three-quarters success threshold. No claim of priority is made for amplification by minimax.
+
+
+\section{Tests of the missing step}
+\paragraph{Uniform accuracy fails to test the claim.}
+The true frozen head record, hardwired once, is correct at a uniformly random time in $[0,R_0]$ with probability at least
+\[
+               1-\frac{2^{\beta n}}{R_0+1}=1-2^{-\Omega(n)} .
+\]
+This holds even without equality. The hard samples are confined to active times. Likewise, if the hint could depend on the one time being scored, it could give the three actual predecessor symbols as pins. Two genuine rule applications would then prove the head atom. Initial atoms are facts. That procedure does not give a \emph{single} small description that scores on many specified times.
+
+\paragraph{A precise check on the clock.}
+Change the program only for the following comparison. Following the idea of U3579 \cite{meet}, replace $\lfloor n/h\rfloor$ in both the trial clock exponent and the upper bound on $j$ by $\lfloor n/(h\, i(n))\rfloor$, where $i(n)$ is the positive index selected by training. Use this modified program's own code in its data. Write $\mathcal D'$ for its active-time property.
+\begin{proposition}[Clock comparison on a separate program]\label{clock}
+For the modified program,
+\[
+ \PP=\NP\quad\Longleftrightarrow\quad
+ \exists a>0\ \forall n\text{ sufficiently large},\quad
+     \mathcal D'(n,\lfloor 2^{an}\rfloor).
+\]
+\end{proposition}
+\begin{proof}
+Under equality $i(n)$ stabilizes to a constant, so the proof of \eqref{old} with a smaller positive exponent holds on this program. The proof of Theorem~\ref{main} applies unchanged. Under inequality every polynomially clocked candidate fails a finite test. Thus $i(n)\to\infty$, the interpreter runs for $2^{o(n)}$ steps including training and timeouts, and the entire active domain eventually has fewer than $\lfloor 2^{an}\rfloor$ times for every $a>0$. It cannot host the required disjoint sets.
+\end{proof}
+This equivalence is a diagnostic. Its second direction uses a shrinking clock that is absent from the original pair. It supplies no compression theorem there. Likewise moving the exact meeting row in U3576 \cite{meet} does not itself give small descriptions, and the unrestricted Horn coverage questions of SCA-HSC-1 \cite{sca} have different source quantifiers. A verified checker for explicit refutations \cite{lrat} helps with local soundness. It provides no bound on the descriptions of the objects it checks. The hard-core set formalization \cite{lean} is a comparison for the finite prediction argument. We have no formal verification of this paper.
+
+\paragraph{Oracle and algebraic scope.}
+Consider a specific lift. Leave the program, its actual trajectory and all clauses ordinary, but allow charged Boolean oracle gates in descriptions, including raw predictions. Alternatively allow the effective multilinear extension, paying every query wire. For a polynomial-time many-one complete language $A$ for $\EX$,
+\[
+                  \PP^A=\NP^A=\NP^{\widetilde A}=\EX .
+\]
+Indeed polynomial-length queries to $A$ can be answered in exponential time. Evaluate the extension by summing over Boolean points with effective finite-field operations on the encoded query. Enumerating polynomially many nondeterministic bits still takes exponential time. Boolean inputs recover $A$.
+
+Every actual head bit on input $(1^n,t,i)$ is computable in exponential time by explicit simulation. A reduction to $A$ therefore gives polynomial-size raw oracle predictions correct everywhere. For every $\epsilon>0$ and all large $n$, take $s=\lfloor2^{\epsilon n}\rfloor$ and $q=4$. These descriptions defeat the required hard sets even without using the old alternative in \eqref{hyp}. The same holds at Boolean points of the extension. Thus the sufficient implication fails in both specified lifts, including the separation direction $\NP^{\widetilde A}\nsubseteq\PP^A$ of \cite{aw}. The distinction depends on keeping the ordinary source fixed. We have no proof that the missing hypothesis escapes relativization or algebrization. An oracle-dependent source is a different test.
+
+\paragraph{What would close the original argument.}
+One sufficient route is to cover each active head bit by residue classes for which each sample outside a small exceptional set admits its own small description scoring on the required fraction. More precisely, fewer than $B$ exceptional times per chosen class suffice since every hard sample must meet one and the samples are disjoint. Allowing $Bm$ discarded points in the other direction comes from a maximal packing and is not the same threshold. Another route is an independent short CAS-17 certificate at the stated lengths. Eventual knowledge of the final bit gives neither of these. No use is made of ETH or SETH.
+
+\paragraph{Reproduction.}
+The accompanying \texttt{check.py} exercises finite threshold trees, component budgets, tape cones, head reconstruction and fractional rounding with exact rational arithmetic for the rounding check. See \texttt{results.txt} for counts and \texttt{ledger.csv} for scope. These are finite controls. They neither implement the full self-referential controller nor decide the open asymptotic hypothesis.
+\section{Bounded-occurrence positive exact-one SAT}\label{npc}
+Write $E(a,b,c)$ for the positive constraint $a+b+c=1$ over Boolean variables, with three distinct variables per constraint. The following constant-size gadgets give a parsimonious local encoding of Boolean gates. Schaefer's dichotomy gives the classical NP-completeness context \cite{schaefer}. The reason to use this encoding here is the stronger preservation of indexed models.
+
+An independent zero port $0$ is implemented using $E(f,a,b)$, $E(f,a,c)$, $E(f,b,c)$ and $E(f,0,e)$ on fresh variables. The first three force $a=b=c=0$ and $f=1$, and the fourth forces $0=e=0$. Give every occurrence of a zero port a fresh copy of this gadget. With this convention, $E(x,\bar x,0)$ forces a unique complementary wire. One can force a desired output true by requiring its complement to equal a zero port, or by using $E(x,0,0')$ with two separate zero ports.
+
+For an AND gate $z=x\land y$, introduce four private selector variables $u_{00},u_{01},u_{10},u_{11}$ and a complementary pair $p,\bar p$. Impose
+\[
+\begin{array}{ll}
+ E(u_{00},u_{01},p),& E(u_{10},u_{11},\bar p),\\
+ E(u_{10},u_{11},\bar x),& E(u_{01},u_{11},\bar y),\\
+ E(u_{11},\bar z,0).&
+\end{array}
+\]
+The first row gives exactly one selector. The second fixes its unique address to the input pair, and the third forces the output. NOT similarly uses $E(x,z,0)$ on distinct ports. Distinguish all ports by copying before applying the gadgets. From Boolean assignments satisfying the gate equations the auxiliary model is unique and locally computable. OR and constant-size clause evaluation follow from AND and NOT.
+
+To limit occurrences, replace a wire with $d$ ports by $d$ copies arranged on a directed cycle. For each consecutive pair $x_i,x_{i+1}$ use a fresh $h_i$ in $E(x_i,h_i,0)$ and $E(x_{i+1},h_i,0')$ to impose equality. Omit the cycle for $d=1$. Each port appears once where used and twice on the cycle, and all $h_i$ are forced. Apply this step to the gate wiring and selector auxiliaries before supplying private zero-port gadgets. The true variable $f$ of a private constant gadget occurs four times and every variable occurs at most four times overall. All constraints remain positive and use three distinct variables. This proves NP-completeness of the bounded-occurrence language by a parsimonious reduction from CircuitSAT. Its membership in NP uses ordinary explicit assignments.
+
+On the CAS-17 pair, clause tests have constant fan-in, and every original tableau atom has bounded incidence with polynomial-time indexed enumeration of its occurrences. For cell symbols this follows from three neighboring sites and a fixed finite alphabet. It also holds for the private intermediates, the initial facts and output units. Thus one can label each port and copy by the original clause or atom address and a constant-size role, and find next and previous occurrences in polynomial time in $n$. Clauses of the new model are locally accessible by the same scheme. No global search for equal variables or wire occurrences is used.
+
+\begin{proposition}[Exact-one transfer]\label{xfer}
+There is a fixed locally indexed positive exact-one pair of maximum occurrence four, whose SAT member has one model and whose companion is UNSAT. It has the same polarity as CAS-17 at every scale. Indexed ordinary model descriptions for the SAT members of the two pairs convert in both directions with fixed polynomial overhead in $n$ and description length.
+\end{proposition}
+\begin{proof}
+Encode each original clause as a constant-size Boolean test with its output forced true. Apply the gadgets and equality cycles. Projection of one designated copy recovers each old atom. For the converse, on input a new address, use its role to look up a constant number of old assignment bits and evaluate the local Boolean gate, selector, copy or private constant assignment. This supplies every new bit. The projection and unique extension prove all polarity and counting assertions.
+\end{proof}
+Under $\PP=\NP$, \eqref{old} now gives an exponential lower bound in the compact scale on indexed assignment circuits for this exact-one pair too. The conditional separation may use this new forward mode in place of the old one, or in addition to it. A backward certificate still works on the original Horn core and refutes the exact-one companion by model projection. We assert no transfer for arbitrary short exact-one refutations in the reverse direction. Although the ambient exact-one language is NP-complete, the promise that an input was produced by this particular reduction carries over the Horn decision structure. Complexity of the ambient language supplies no hardness for that promise.
+
+The canonical address is the full tuple of version, scale, source address and role, serialized with explicit lengths. It is the only identity used by the proof. A content digest can be attached as provenance without changing the bound, provided equality of records still compares their full canonical encodings. No property of a cryptographic hash is needed.
+
+\section{A dynamic bound for the adversary}
+The binomial bound uses only a depth and a largest decreasing chain. One may instead price the actual shape of the tree. Each internal node $v$ queries atom $a_v$. Define the integers $g(v)$ from the leaves upward by
+\[
+ g(v)=1+\max_{\pi}\ \sum_{\substack{u\in\pi,\ u\text{ strictly below }v\\a_u\prec a_v}} g(u),
+ \qquad
+ G=1+\max_{\pi}\ \sum_{u\in\pi}g(u).
+\]
+Here the first maximum uses paths from $v$ to a leaf and the second uses whole paths. Leaves contribute no queries. As before, bypass repeated query IDs consistently.
+\begin{proposition}[Tree-dependent budget]\label{tree}
+The conclusions of Theorem~\ref{elim} hold with $G$ in place of $L(d,k)$. On a nonadaptive query order, $G$ is exactly one plus the number of nonempty descending dependency subsequences.
+\end{proposition}
+\begin{proof}
+At node $v$ answer yes precisely when there is a clipped proof within $g(v)$ pieces from the positive answers so far. If the leaf proves a negative query $v$, clip to its dependency set. Only later queries with $a_u\prec a_v$ can enter its substitution cost, even after further substitutions, by transitivity. Their stored costs sum to at most $g(v)-1$ along the realized path. This contradicts the negative answer. If the leaf proves the target, substituting all needed pins costs at most $G$ pieces. The clipping and local mask accounting are those of Theorem~\ref{elim}. For a fixed query order the recursion counts singleton subsequences and all extensions starting with a smaller later atom; summing over possible starts gives the formula.
+\end{proof}
+For example, take a nonadaptive order made of independent blocks of length $k$, with a full descending chain inside each block and no comparisons between blocks. For $d$ divisible by $k$, $G=1+(d/k)(2^k-1)$. At $d=100,k=5$ this is $621$ pieces versus $79{,}375{,}496$ from $L(100,5)$. The tree or its size need not fit the clock. The condition concerns existence and the cost of the resulting ordinary circuit.
+
+\section{Sample-dependent abstention}\label{abstain}
+Allow a prediction description to carry a Boolean enable circuit on time. Disabled times score zero. Enabled times score $+1$ if the old condition (a) or (b) is satisfied, and $-1$ otherwise. Allow explicit short encodings that omit the enable field and enable every time, retaining all original descriptions at their original cost. In the macro mode also allow $d\le s$ and $\min\{G,L(d,k)\}\le s$ using Proposition~\ref{tree}. For a sample of $m$ times replace the threshold by signed score at least $2m/q$. Call the resulting property $\mathcal D^+(n,B)$. Hard sets then face more descriptions and stronger tree options, so $\mathcal D^+$ implies $\mathcal D$.
+
+\begin{theorem}[Sparse tests with abstention]\label{abthm}
+Theorem~\ref{main} holds with $\mathcal D^+$ in place of $\mathcal D$. Replacing $\mathcal D$ by $\mathcal D^+$ in \eqref{hyp}, and allowing the positive exact-one forward certificate, gives a sufficient hypothesis for $\PP\ne\NP$ implied by $H_{18}$.
+\end{theorem}
+\begin{proof}
+The decoder of Lemma~\ref{predict}, with Proposition~\ref{tree} available, gives an ordinary predictor under equality. Output an abstention if the enable bit is zero. At every enabled time the signed correctness of that decoder is at least the score of its description. For each such predictor partition the times into correct, incorrect and abstained. For capped $p$, use the same swaps as Lemma~\ref{round} to choose $m$ distinct points. The positive and negative counts $Z_+,Z_-$ separately have the moment bounds of independent Bernoulli sums at both positive and negative arguments, since each factor in a given product has slope of the same sign. For the centered signed sum, apply Cauchy--Schwarz to centered exponentials for the positive and negative counts at arguments $2\lambda$ and $-2\lambda$ respectively. For either sign, with probabilities $x_i$ on its class and $|\theta|\le1$, the centered log moment is bounded by $\sum_i x_i\theta^2$, using $\log(1+x(e^\theta-1))\le x(e^\theta-1)$ and $e^\theta-1-\theta\le\theta^2$. Hence the upper bound needed is $\exp(2m\lambda^2)$ for $|\lambda|\le1/2$, since $\sum_i x_i=m$. Use $\lambda=1/(4q)$. If the mean is at most $m/q$, achieving $2m/q$ has probability at most $\exp(-m/(8q^2))$. The union over $2^{s+1}$ descriptions is strictly less than one at the unchanged sample size.
+
+After deleting a maximal disjoint packing, minimax therefore produces a mixture of ternary predictors with mean signed correctness at least $1/q$ except on fewer than $m$ times. The sign of a sum of $O(q^2\log(2+|X|))$ predictions can be correct at every remaining time by Hoeffding and the union bound, with a fixed default for ties. The exceptions are stored and the residue classes are combined exactly as in Theorem~\ref{main}. All overheads remain polynomial in $n+B$. The exact-one forward mode converts to the old one by Proposition~\ref{xfer}, absorbing a fixed polynomial overhead by choosing a smaller exponent. The old hypothesis implies the new one since $\mathcal D^+\Rightarrow\mathcal D$ and the original cost option is retained.
+\end{proof}
+A description can now succeed by being correct on a $2/q$ fraction and abstaining elsewhere. The improvement is in allowable descriptions and quantitative accounting. We do not prove a strict logical weakening on this one program. The oracle comparisons of Section 6 still hold for the same fixed-source lifts because exact raw predictions are allowed.
+\clearpage
+\small
+\begin{thebibliography}{12}
+\bibitem{schaefer} T. J. Schaefer. The complexity of satisfiability problems. STOC 1978.
+\bibitem{pair} Project CAS-17, U3580--U3581.
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/cas17_paired_diagonal_2026-12-22/CAS17_Paired_Diagonal.tex}{A paired SAT--UNSAT diagonal with ranked macro-support and proof portfolios}, Sections 2--6.
+\bibitem{dg} W. F. Dowling and J. H. Gallier.
+\href{https://doi.org/10.1016/0743-1066(84)90014-1}{Linear-time algorithms for testing the satisfiability of propositional Horn formulae}. J. Logic Programming 1 (1984), 267--284.
+\bibitem{egg} W. Gasarch and S. Fletcher.
+\href{https://www.cs.umd.edu/~gasarch/BLOGPAPERS/egg.pdf}{The egg game}.
+\bibitem{visit} Project U3530.
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/incoming_values_2026-12-21/Incoming.tex}{Incoming values and event alternatives}, intervening-visit clauses.
+\bibitem{ly} R. Lipton and N. E. Young.
+\href{https://arxiv.org/abs/cs/0205035}{Simple strategies for large zero-sum games with applications to complexity theory}. STOC 1994.
+\bibitem{ho} N. J. A. Harvey and N. Olver.
+\href{https://arxiv.org/abs/1307.2274}{Pipage rounding, pessimistic estimators and matrix concentration}. SODA 2014.
+\bibitem{meet} Project U3576 and U3579.
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/horn_meeting_2026-12-22/Local_Horn.tex}{Forward and backward certificates for one Horn computation}.
+\bibitem{sca} Project SCA-HSC-1.
+\href{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-03_1444Z_SCA_HORN_SUPPORT_CLOSURE.md}{Two-sided succinct Horn certificate coverage}.
+\bibitem{lrat} P. Lammich and contributors.
+\href{https://github.com/lammich/lrat_isa}{Verified LRAT checker}.
+\bibitem{lean} CSLib Frontier contributors.
+\href{https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/Computability/Circuit/Boolean/HardCore/Set.lean}{Hard-core sets in Lean}.
+\bibitem{aw} S. Aaronson and A. Wigderson.
+\href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}, Definition 2.3 and Section 5. ACM TOCT 1 (2009).
+\end{thebibliography}
+\end{document}
