@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Indexed Horn certificates under an adaptive clock · December 22, 2026
+
+[U3677 proof](research/horn_certificate_rate.md). A fixed unique-model Horn formula and its one-unit UNSAT companion have a zero lower certificate rate for either side exactly when both rates tend to zero, equivalently when P differs from NP. The converse uses a shrinking simulation budget and explicit 3-SAT training. **This is an equivalence, with no separation or barrier escape.**
+
 ## Charging extension tables at a shared boundary · December 22, 2026
 
 [Paper](latex/extension/Extension.pdf) · [LaTeX](latex/extension/Extension.tex) · [Compiler and usage](latex/extension/README.md) · [Resource ledger](latex/extension/ledger.csv) · [Checks](latex/extension/check.py) · [Results](latex/extension/results.txt)
