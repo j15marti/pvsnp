@@ -1,0 +1,12 @@
+ID,Operation,Status,Cost or limitation,Source
+01,Projection verifier,Published,3-CNF with signed projection queries,Ben-Sasson and Viola
+02,From V to M,Proved implication,One acceptance feature with copied wires,HC56 Theorem 3 and HC57 Theorem 2
+03,Common threshold rounding,Unconditional,One shared address function and at most 3 literals,HC57 Lemma 1
+04,Sparse representation,Unconditional,Two lists polynomial in n and K with uniform approximation,HC57 Lemma 3
+05,Exact quadratic optimization,Unconditional,Kernel handled by exact rational elimination,HC57 Section 2
+06,Product expansion,Unconditional,At most 8 Boolean features per count,Williams sum-product approach
+07,Hard lengths,Unconditional,Separate counting exponents for I and II,HC57 Theorem 4
+08,Record selection,Assumes P=NP,All padded tests and greedy search,HC57 Theorem 5
+09,Useful low penalty representations,Open hypothesis M,No transfer from arbitrary uniform printing,HC57 page 1
+10,Oracle countermodel,Scoped,Fixed verifier with indexed proof access,U3495
+11,Finite checks,Passed,23632 rounding checks and 7203 singular solves,check.py

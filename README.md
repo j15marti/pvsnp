@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC57 · Eight-factor tests for shared proof circuits · December 22, 2026
+
+[Six-page paper](latex/HC57/HC57.pdf) · [LaTeX](latex/HC57/HC57.tex) · [Checks and ledger](latex/HC57/)
+
+**Conditional only. P versus NP remains open.** HC56 required fitting sampled canonical labels. HC57 removes that demand. It permits signed real combinations of bounded total coefficient mass and a score only 2/K above soundness. One threshold rounds all shared occurrences consistently. Products of at most eight Boolean features and an exact linear solve suffice to test sparse candidates. HC56’s V implies M, and M implies P ≠ NP. M is unproved and strict logical weakness is unknown.
+
 ## HC56 · Linear certificates for finite sample prediction · December 21, 2026
 
 [Six-page paper](latex/HC56/HC56.pdf) · [LaTeX](latex/HC56/HC56.tex) · [Checks and ledger](latex/HC56/)

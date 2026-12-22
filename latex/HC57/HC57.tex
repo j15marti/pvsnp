@@ -1,0 +1,146 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Eight-factor tests for shared proof circuits}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC57 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Conditional theorem \quad / \quad Hypothesis M is open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\raggedbottom
+\begin{document}
+\titleline{Eight-factor tests for shared proof circuits}
+\boxtext{\textbf{Conditional theorem.} HC56's V implies M, and M implies $\PP\ne\NP$. M is open. It makes no prediction demand on the canonical labels. A single real-valued score on the verifier's own tests replaces the sampling and fitting premise. The printer still selects the lengths.}
+
+\topic{The fixed verifier}
+Keep the unary machine of HC56 \cite{lists,hc,chen,zak} for a language $L$ in $\mathsf{NTIME}(2^n)$ outside $\mathsf{NTIME}(2^n/n)$. On $1^n$ its projection verifier \cite{bsv} is generated in polynomial time. It uses $r=n+O(\log n)$ random bits $z$, makes polynomially many queries $q_i(z)$ of length $r$ and applies a fixed-for-length 3-CNF with $c=\mathrm{poly}(n)$ clauses to their answers. Each address bit is a constant or a signed copy of a seed bit. On YES lengths some proof passes every test. On NO lengths every Boolean proof passes at most a fraction $s=n^{-10}$. A canonical printer on $1^n$ runs in deterministic $2^{O(n)}$ time, prints the lexicographically first perfect table or skips, skips NO lengths and prints infinitely often.
+
+\topic{One shared answer function}
+Let $F$ be any real function of an address. For a positive literal on slot $i$ put $d_\ell(z)=1-F(q_i(z))$, and for a negative literal put $d_\ell(z)=F(q_i(z))$. Define the penalty and weight
+\[
+ V_F(z)=\sum_{\text{clauses }C}\prod_{\ell\in C}d_\ell(z)^2,
+ \qquad W_F(z)=1+64K V_F(z).
+\]
+Here $K$ is the budget on page 2. For any real function $G$ on seeds use the score
+\[
+               J(F,G)=\E_z[2G(z)-W_F(z)G(z)^2].
+\]
+Expectation always uses uniform verifier seeds. Each address has one real value across all tests and all occurrences. No independence of queries is assumed.
+\boxtext{\textbf{Hypothesis M.} For every canonical printer, some fixed budget choice on page 2 admits eligible $F,G$ on infinitely many printing lengths with
+\[
+                         J(F,G)\ge s+2/K .
+\]
+There is no requirement that the rounded answers agree with the printed table.}
+M can hold vacuously if no canonical printer exists. The score criterion has not been proved for arbitrary printers.
+\newpage
+\titleline{1 \quad What the score certifies}
+\begin{lem}\label{sound}
+Let $p_F$ denote the fraction of tests passed by the Boolean proof $\mathbf1[F\ge1/2]$. Then
+\[
+ J(F,G)=\E[1/W_F]-\E[W_F(G-1/W_F)^2]\le p_F+1/(1+K).
+\]
+\end{lem}
+\begin{proof}
+Complete the square at each seed. A failing test has a clause with all literals false after rounding. Each of its at most three factors has $|d_\ell|\ge1/2$. Thus $V_F\ge1/64$ on failure, even with repeated literals. On every test $W_F\ge1$. Averaging proves the bound.
+\end{proof}
+On a Boolean $F$, setting $G$ to the acceptance indicator gives exactly $J=p_F$. In particular a good score can concentrate on a small group of successful tests. Negative scores elsewhere are fully charged. The rounded proof is used only for soundness. No threshold layer is inserted into the circuits counted below.
+
+\topic{Eligible representations}
+Use the parameters of HC56. Fix $d\ge1,m\ge2$ and an integer $A>4$ with $4/A$ below a Williams counting exponent at depth $d+20$ and modulus $m$. Write $b=\lceil\sqrt{\lceil\log_2(n+2)\rceil}\rceil$. The budget is $K=P_0^2$ where $P_0$ is the earlier final proof size.
+\[
+\begin{array}{c|c|c}
+ & P_0 &\text{depth and modulus of Boolean features}\\ \hline
+ \mathrm I&2^{2^{4b}}&\text{fixed per printer}\\
+ \mathrm {II}&2^{\lceil n^{3/A}\rceil}& d+18,\ m
+\end{array}
+\]
+Each feature is an ordinary $\ACC$ circuit of size at most $K$, counting gates, ports and wires, using the same modulus within a choice. For M both functions are arbitrary finite signed linear combinations of their respective features with sum of absolute coefficients at most $K$ per function. Their lengths and real precision are unrestricted. Page 3 pays to remove both freedoms.
+
+\begin{thm}
+HC56's V implies M.
+\end{thm}
+\begin{proof}
+The population step and amplifier in HC56, Theorem 3 \cite{lists}, supply on the successful lengths a Boolean $F$ of size $P_0$ passing at least $1/16$ of tests. In II its depth is at most $d+14$. Compute $G$ by composing copies with the projections and 3-CNF. Signed input copies add at most one layer, followed after $F$ by at most three more. Size is $P_0\,\mathrm{poly}(n)\le K$ eventually. Both functions use one unit coefficient. Hence $J\ge1/16>s+2/K$ eventually.
+\end{proof}
+\newpage
+\titleline{2 \quad Paying for precision and enumeration}
+\begin{lem}\label{sparse}
+Each successful pair in M yields a pair of lists of length polynomial in $n,K$, with coefficients of polynomial bit length and score greater than $s+3/(2K)$.
+\end{lem}
+\begin{proof}
+Put $D_0=2+2K+512Kc(K+1)^7$ and $\xi=1/(4KD_0)$. If both functions change uniformly by at most $\xi$ and remain bounded by $K$ in absolute value, the score changes by at most $D_0\xi$. Indeed the linear term costs $2\xi$, the square costs $2K\xi$ and each penalized product contains at most eight factors of magnitude at most $K+1$. Telescope once per factor, including both copies of $G$.
+
+For each function sample a signed Boolean feature with probability equal to its coefficient magnitude divided by $K$, assigning unused mass to zero. Multiply each sample by $K$. The mean of $N=\lceil 8K^2(r+2)/\xi^2\rceil$ independent draws is bounded by $K$ and has pointwise deviation probability at most $2\exp(-N\xi^2/(2K^2))$ by Hoeffding. A union bound over both domains of $2^r$ points gives simultaneous success. Fix the lists. Their coefficients are $0,\pm K/N$ and the loss is at most $1/(4K)$. The search below guesses the lists directly, without sampling from any unencoded distribution.
+\end{proof}
+\topic{Optimizing the seed weights without guessing them}
+For a fixed sparse rational $F$ and a guessed list of $l\le N$ seed features $a=(a_1,\ldots,a_l)^T$, define
+\[
+       b_0=\E a,\quad H_F=\E[W_F aa^T].
+\]
+For $G=x^Ta$ the score is $2b_0^Tx-x^TH_Fx$. The positive semidefinite matrix $H_F$ has kernel exactly the linear dependencies of the features since $W_F\ge1$. Thus $b_0$ is orthogonal to the kernel, and $H_Fx=b_0$ has a solution. Completing the quadratic gives the exact maximum $b_0^Tx$ for any solution, even when features repeat. The maximization drops the coefficient bound on $G$. Lemma~\ref{sound} remains valid for this larger search.
+
+\topic{Cost of the matrix}
+Expand each entry into sums of products \cite{sum}. Two seed features and at most six projected address features occur in any term. Expand $1-F$ using constants and signed coefficients. Each product is counted by one conjunction of at most eight Boolean features. In II, projections and the conjunction bring the depth to at most $d+20$. The number of counts is $O((l+1)^2(c+1)(N+1)^6)$ up to absolute factors. A common denominator $2^rN^6$ suffices. Entries have polynomial bit length and exact rational elimination takes polynomial time in $n,K$ by the determinant bound on minors.
+\newpage
+\titleline{3 \quad A moment bound on hard lengths}
+For fixed $j\ge2$ search the union of I with depth and modulus at most $j$, and II as specified. A candidate is a list of $N$ signed or zero address features with scale $K/N$ and at most $N$ seed features, using its own budget. Call a YES length hard if every candidate has optimized score at most $s+3/(2K)$.
+\begin{thm}\label{hard}
+For every fixed $j$ infinitely many YES lengths are hard. On each, simultaneously for all candidates and all real $x$,
+\[
+              (b_0^Tx)^2\le (s+3/(2K))\,x^TH_Fx.
+\]
+\end{thm}
+\begin{proof}
+If only finitely many such YES lengths existed, guess one candidate and accept when its optimized score exceeds the threshold. On NO lengths Lemma~\ref{sound} bounds every score by $s+1/(1+K)$, including after unconstrained weight optimization. Hardwire the finite exceptions.
+
+In I, $\log_2 K=n^{o(1)}$ and only finitely many depth and modulus choices occur. In II, the logarithm of a counting circuit's size is at most $2\lceil n^{3/A}\rceil+O(\log n)$. Williams's Theorem 1.2 \cite{count} takes time $2^{r-r^\alpha}$ on circuits up to size $2^{r^\alpha}$ for a suitable fixed $\alpha>0$, chosen above $4/A$ for II. Use the exponents separately. The polynomial in $n,K$ for all descriptions, arithmetic and calls has logarithm $o(r^\alpha)$ in the respective class. Thus the time including nondeterministic simulation \cite{acc} fits $2^n/n$, contradicting the hierarchy. On hard lengths optimize the score along the line of multiples of $x$ to get the displayed inequality. Kernel directions have both sides zero.
+\end{proof}
+\begin{thm}
+M implies $\PP\ne\NP$.
+\end{thm}
+\begin{proof}
+Assume $\PP=\NP$. Compute the largest $2\le j\le n$ witnessing hardness, or zero. With padding to $2^n$, perfect-proof prefix existence and existence of an above-threshold candidate are NP tests. Guess the finite descriptions, enumerate all seeds and solve the rational system. Even when $j$ varies this is polynomial in the padded length. All budget roundings are computable by integer arithmetic. Recompute scores through $n$ and print the first perfect table by prefix search only at positive strict records. Earlier lengths, padding, and $2^r$ prefix queries cost $2^{O(n)}$ together. Records grow unboundedly by Theorem~\ref{hard}. M and Lemma~\ref{sparse} give above-threshold candidates on infinitely many records for fixed parameters. They are eventually included in the hard-length search, a contradiction.
+\end{proof}
+\newpage
+\titleline{4 \quad Reverse calculation and limits}
+\topic{A sufficient condition on one group of seeds}
+Let $T$ be any nonempty event on verifier seeds with indicator a permitted feature, and $p=\Pr(T)$. For $G=\lambda\mathbf1_T$, optimizing the real scale gives
+\[
+ \lambda_*=\frac1{1+64K\E[V_F\mid T]},\qquad
+ J(F,G)=\frac{p}{1+64K\E[V_F\mid T]} .
+\]
+The optimal coefficient lies in $[0,1]$. On the hard lengths for a fixed budget, Lemma~\ref{sparse} therefore forces every mass-bounded $F$ and every such $T$ to satisfy
+\[
+ \E[V_F\mid T] >
+ \frac{p/(s+2/K)-1}{64K}.
+\]
+The inequality is informative for $p>s+2/K$. For Boolean $F$ the penalty counts violated clauses, so the sharper direct rounding bound on acceptance is also available when its circuit is countable.
+
+\topic{A control for the change of target}
+Consider the single-clause test reading address $z$ and requiring a one. Let $T$ consist of seeds with a fixed zero prefix of length $\lceil5\log_2 n\rceil$. Choose $F=(1-1/K)\mathbf1_T$ and the scale above. Then $p$ lies between $n^{-5}/2$ and $n^{-5}$ and the score is $p/(1+64/K)$. This beats $s+2/K$ eventually although rounding this particular $F$ passes a vanishing fraction of tests. It illustrates the score's tolerance. This toy verifier also has a perfect constant proof. It does not establish a strict separation of the two printer hypotheses.
+
+\topic{Oracle audit}
+Fix the ordinary verifier and allow features to use explicitly wired Boolean oracle gates. As in U3495, tag an EXPSPACE-complete language $O$ with the indexed first perfect proof service, zero on NO lengths. Enumeration of proof tables uses exponential space. One query feature for $F$ and constant $G=1$ give score one on every printing length. The multilinear extension over each finite field is computable in exponential space by summing the weighted Boolean cube entries. Consequently $\PP^O=\NP^O=\NP^{\widetilde O}=\mathsf{EXPSPACE}$. Both universal lifts of the implication fail for this convention \cite{aw}. The fast counting step has no such oracle guarantee.
+
+\topic{The unresolved step}
+The canonical printer can regenerate the table. The obvious expansion into address indicators may use coefficient mass $2^r$, far above $K$. No theorem here supplies sufficiently inexpensive features or sufficiently small penalty on any useful seed event. Strict weakness of M relative to V remains open.
+\newpage
+\titleline{Verification and sources}
+The paper uses the fixed source of U3495 and the implication from the HC56 fitting premise to constant verification success. The counting method follows the sum-product approach of Williams. The finite checks evaluate the rounding envelope and the optimized quadratic, including repeated features. They cannot decide M.
+\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{HC57}
+\end{document}
