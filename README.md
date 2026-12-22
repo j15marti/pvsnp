@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Changing 3-CNFs and their assignment circuits · December 22, 2026
+
+[Conditional proof (PDF)](latex/sat_moves_2026-12-22/Moves.pdf) · [LaTeX](latex/sat_moves_2026-12-22/Moves.tex) · [Example circuit](latex/sat_moves_2026-12-22/example.json) · [SAT](latex/sat_moves_2026-12-22/example_0.cnf) · [UNSAT](latex/sat_moves_2026-12-22/example_1.cnf) · [Checks](latex/sat_moves_2026-12-22/check.py) · [Results](latex/sat_moves_2026-12-22/results.txt) · [Cost ledger](latex/sat_moves_2026-12-22/ledger.csv)
+
+**Conditional separation only.** Theorem 6 gives **H_meet ⇒ H_move ⇒ P ≠ NP** on the same fixed program and prescribed word as [U3573–U3579](latex/horn_meeting_2026-12-22/Local_Horn.tex). H_move is open. If the program eventually returns zero, the new hypothesis asks for short descriptions at infinitely many lengths for either the true gate assignment or a changing sequence of width-three formulas refuting the opposite pin. Equation (6) charges growing quantifier depth. The expanded pinned instances themselves are easy by forward evaluation.
+
+**What improves.** We borrow the pairing idea from [CAS-17](latex/cas17_paired_diagonal_2026-12-22/CAS17_Paired_Diagonal.tex) while keeping the earlier Horn program. Theorem 2 converts the old certificates to a width-three sequence. At each step one common assignment map per branch must justify every new clause using at most eight old clauses per target plus the branch controls. Maps may be chosen independently for different branches and steps. The shared formula sequence is charged. Theorem 4 also accepts sparse, noisy predictions of masked measurements of either table under (4)–(5). Recovery uses polynomial nonuniform advice with no polynomial factor in inverse coverage. This extends the error-free chart argument and improves the sufficient field dependence of U2615 for a polynomial-size conclusion.
+
+**Where the comparison stops.** Theorem 3 converts exact chains with up to four quantifier blocks back to the old cost without P = NP. The same holds for noisy chains with up to three blocks by Theorem 4. Strict weakening of the full hypothesis is unknown. No claim of an unconditional separation or a general escape from relativization or algebrization is made. The finite tests cover 1,024 paired challenges, assignment changes, narrow inference rules and small-field checks. They do not test H_move.
+
 ## Verifying a candidate SAT assignment from both directions · December 22, 2026
 
 [21-page manuscript](latex/paired_verification_2026-12-22/Paired.pdf) · [LaTeX](latex/paired_verification_2026-12-22/Paired.tex) · [Example formula and circuits](latex/paired_verification_2026-12-22/pair.json) · [Checks](latex/paired_verification_2026-12-22/check.py) · [Results](latex/paired_verification_2026-12-22/results.txt) · [Source ledger](latex/paired_verification_2026-12-22/ledger.csv)

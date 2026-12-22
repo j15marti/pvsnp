@@ -1,0 +1,9 @@
+1024 co-generated circuit and 3-CNF pairs checked by unit propagation
+OR trees: 128 resolution steps, 81 weakenings, 15 narrow sources, 7 tautologies, empty-tree denial
+Repairs: 6 source models, branch counts [2, 4], 12 local target checks over two moves
+Negative controls: missing pivot guard and incoherent clause maps rejected
+GF(4) punctured chart, 256 affine words, 32640 pairs, 24192 attaining tau=16/63
+4097 ternary predictors, 2936 positive-denominator thresholds (1280 multilists, 256 tight), 16504 nonpositive thresholds excluded
+Affine blind mask 64/252 at tau, nonzero degree-two monomial masked on 108/252
+324 scalar mean and variance tests over all 64 chart matrices
+All checks passed. No asymptotic premise was tested.

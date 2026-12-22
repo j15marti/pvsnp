@@ -1,0 +1,17 @@
+ID,Operation,Input or provenance,Cost charged,Status,Location
+1,Fixed program and cylinder,U3573 through U3579 and U1118,"n bits plus fixed simulator, horizon 2^(cn)",inherited conditional lower bound,Moves.tex section 1
+2,Unroll gates and clauses together,CAS-17 pairing on the earlier Horn program,"Expanded circuit and all functional clauses, O(n) address bits",unconditional construction,Moves.tex section 1
+3,Transport models across one formula change,New assignment rule following redundancy methods,"Shared sequence with framing, maximum control and map lengths, eight source clauses plus controls per target",unconditional soundness,Moves.tex Lemma 1
+4,Choose independent proof descriptions,U3574 and local admission,"Polynomial bit prefix queries, fixed hierarchy level, cap supplied in unary",unconditional transfer,Moves.tex Theorem 2
+5,Sweep implications and reduce width,U0405 and U3574,"Signed OR trees and complete ranks, polynomial description overhead, potentially exponential expansion",unconditional transfer,Moves.tex Theorem 2
+6,Choose controls then one map for all clauses,Quantified prefix search,"At most h+6 blocks for h at most four, explicit strings and wires",unconditional transfer,Moves.tex Theorem 3
+7,Copy the suffix at a repeated cut,U3576,"Full extension bank and branch multiplexers, polynomial description cost, ten blocks",unconditional transfer,Moves.tex Theorem 3
+8,Generate a paired measurement,Gate table and field data,"One expanded unrolling plus O(2^m poly(m ell)) for one challenge",unconditional construction,Moves.tex section 4
+9,Estimate coverage and score,U3406 U3418 U3431,"Three field directions, two authentic symbols per trial, polynomial nonuniform advice",unconditional given inequalities (4) and (5),Moves.tex Theorem 4
+10,Distinguish agreement by affine maps,U2615 and local list decoding,"Count distinct pairs, pay for tuples and hash matrices and parameter bits, polynomial in inverse slack and inverse bias",unconditional given inequalities (4) and (5),Moves.tex Theorem 4
+11,Bound all tables for one predictor,Sign word inner products,"Shared predictor and field, positive denominator required",unconditional bound and blind prediction control,Moves.tex Proposition 5
+12,Supply short data for the actual fixed sequence,H_move,"All shared data and maximum individual descriptions, common subsequence for every K in (6)",open,Moves.tex section 5
+13,Eliminate growing alternation,E37 through E41,"Size at most (S+2) raised to K_0^(h+O(1))",conditional on P=NP,Moves.tex Theorem 6
+14,Derive separation,Fixed program lower bound and operations 2 through 13,Polynomial overhead after elimination,conditional on H_move,Moves.tex Theorem 6
+15,Test Boolean and algebraic lifts,U3573 through U3579 and Aaronson and Wigderson,"Ordinary source held fixed, decoder gains oracle access with query widths charged",only the specified lifts fail,Moves.tex section 6
+16,Test small circuits and rules,check.py move_check.py mask_check.py,"Explicit finite cases and a small field, no execution of the diagonal program",finite checks only,results.txt

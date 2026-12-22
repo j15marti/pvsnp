@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.89in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{164757}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\oo}{\{0,1\}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\EX}{\mathsf{EXP}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\score}{\operatorname{score}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{plain}
+\begin{document}
+{\color{ink}\small\bfseries P VERSUS NP RESEARCH NOTES \hfill 22 DECEMBER 2026}
+\begin{center}
+{\Large\bfseries Changing 3-CNFs and their assignment circuits\\[3pt]on one fixed Horn computation}
+\end{center}
+\textbf{Status.} We prove a conditional separation. Its sufficient hypothesis remains open. We give no unconditional separation or claim of literature priority.
+
+The forward and backward certificates of U3573--U3579 \cite{meet} left a question about one prescribed word at each length. We keep that word and its program unchanged. We replace the request for proof descriptions by a disjunction. A sequence of width-three formulas may change together with circuits rewriting their assignments. Alternatively, a circuit may predict a small fraction of binary measurements of the actual gate values or of a valid sequence of formulas, with some errors. The hypothesis gives no decoder for the unobserved bits. We prove the recovery and the two required transfers.
+
+\textbf{Why the distinction matters.} A forward computation can be easy to describe gate by gate while a proof of its output remains expensive. Similarly, small descriptions of each separate formula would leave open how to arrange all formulas in order. We charge the shared description of the sequence. Only the circuits performing individual moves may be chosen independently.
+
+\section{The unchanged diagonal and the paired instances}
+Fix the ordinary simulator, encodings, constants and wrapper $p_0$ of \cite[Sections 1, 3 and 4]{meet}. All results are parametric in those fixed choices. We recall the precise part used here. On $x$ of length $n$ a universal bounded computation has a tableau of horizon $T=2^{cn}$, a constant alphabet, one-hot records, and a three-neighbor rule. Its answer is $u(x)$. Write $x_n=p_0 0^{n-|p_0|}$. The old local formula for a claim $b$ consists of initial units, the two Horn steps per triple with a private conjunction helper, exactly-one records, output rules and denial of the atom reporting $b$. It is inconsistent exactly when $u(x)=b$.
+
+The old cost $\B_n(x,b)$ uses time blocks, allowing repeated interior cuts. At each cut a common decoder names the gates of an acyclic circuit on the row there. Each block independently refutes its own clauses, the two adjacent gate definitions, the entering output and the negated exiting output. Outer outputs are one and zero. In ranked proofs a line is an axiom or a semantic consequence of at most $s$ earlier clauses at unary cap $s$. Membership and activity are indexed. Explicit fully charged quantified decoder queries have at most ten blocks. The measure charges shared data and the maximum local description, including all address widths. Verification lies in a fixed level of $\PH$ by Theorem 4 of \cite{meet}.
+
+Theorem 5 of \cite{meet} gives the implication
+\[
+ \PP=\NP\ \Longrightarrow\
+ \exists\delta>0\ \forall n\gg1\quad
+ \bigl(u(x_n)=0\ \land\ \B_n(x_n,0)>2^{\delta n}\bigr).    \tag{1}
+\]
+For clarity, the wrapper searches for the first polynomially clocked machine still passing growing finite tests for the old capped admission language on prefix cylinders. Under collapse this search stabilizes at the first correct machine. It answers the admission query on its own cylinder at an exponential unary cap small enough for the clock. All suffixes have the same output. An affirmative answer would certify a zero on that very cylinder while all outputs are one. Hence the correct answer is zero and excludes every certificate at the cap. We never ask the wrapper to decide any of the new hypotheses.
+
+\paragraph{Construct the circuit and formula together.}
+Build a two-input Boolean circuit $W_x$ for the ordinary deterministic unrolling. Use a constant-size Boolean template for each cell update and fixed input gates. Use an output bit $o$ reporting one precisely for answer one. As each gate $y=f(a,b)$ is made, emit the four truth-table clauses, one per input pair, excluding its incorrect output. Use the analogous shorter definitions for constants and unary gates. Write
+\[
+        D_{x,c}=\operatorname{Def}(W_x)\land[o=c].
+\]
+The definitions have width at most three. The formula $D_{x,u(x)}$ has a unique assignment by gate order. Its companion is unsatisfiable. For claim $b$ start the refutation from $D_{x,1-b}$. Its wire and clause addresses have $O(n)$ bits and locally computable metadata. This uses the matched-polarity idea of CAS-17 \cite{cas17} on the earlier program, with functional gates in place of its Horn core. See also U1118 \cite{pnp}.
+
+The ambient decision problem, satisfiability of such gate descriptions with free inputs and an output pin, is NP-complete. A free-input Boolean circuit and its accepting pin give the ordinary CircuitSAT reduction, and an assignment is verified in polynomial time. The selected instances have fixed input gates. They are decidable by a forward scan of the expanded circuit. No hardness of that restricted explicit language is needed. The question concerns descriptions at scale $n$, while the explicit size is exponential in $n$.
+
+\section{A moving sequence of width-three formulas}
+A table gives formulas $D_0,\ldots,D_L$ of width at most three. It starts at $D_{x,1-b}$ and ends with an empty clause. It can include unused wire names, blank slots and repeated formulas. All time, wire and clause indices have charged widths bounded by $s$. The first and last requirements include the actual syntactic contents. The table is a Boolean string indexed by $m$ bits using fixed fields for the time, clause slot and bit of a record, with zero padding. The framing, $m$, and $\log_2(L+2)$ are charged. Bounds can be increased polynomially to accommodate framing.
+
+At each step $i$ there must exist a list of at most $s$ control bits. Each is a Boolean function of at most two current wires. For every answer string $\alpha$ to this list there must exist one circuit descriptor $S_{i,\alpha}$. On a target wire address it gives a truth table of arity at most two and the source wire addresses on which that target wire depends. It describes a parallel map on assignments. The map is common to all target clauses in that branch. The list, each descriptor and all ports fit the charged bound, increasing it for framing if needed. The trivial control list is legal.
+
+For each target clause $C$ some at most eight clauses $A$ of $D_i$ must satisfy
+\[
+       \bigwedge A \ \land\ [\text{controls}=\alpha]
+       \quad\Longrightarrow\quad C(S_{i,\alpha}).            \tag{2}
+\]
+This is ordinary implication on all source assignments. The eight may vary by target clause. Inconsistent branches are harmless. The controls are fully charged even when most are irrelevant to a particular clause. At most $24+2s+6$ wire values enter the test. A repair can be checked clause by clause by truth tables on these variables. We call the resulting sequence a chain.
+
+\begin{lemma}[Forward soundness]\label{sound}
+A chain certifies $u(x)=b$. If every step is supplied, its circuits transport any initial model to a model at each successive time.
+\end{lemma}
+\begin{proof}
+Evaluate the controls on the given model, then apply the common map for that branch. Equation (2) gives every target clause simultaneously. A final empty clause admits no model.
+\end{proof}
+
+For example, start with the two clauses asserting that $x,y,z$ are not all equal. Require also $x=y$ at the next step. If $x\oplus y=0$ keep the assignment. Otherwise use $(x,\neg y,\neg x)$. This satisfies the new formula although some old models fail its new clauses. A separate map for each clause would allow both $v$ and $\neg v$ to be justified by incompatible choices. We exclude that unsound reading. This use of assignment repair is related to redundancy proofs \cite{bt,hek}. Neither a simulation of arbitrary solver runs nor a lower bound on ordinary SAT solvers follows.
+
+
+\section{Two transfers on the same input}
+We count an indexed object by the physical size of a decoder for its bits. An allowance of $h$ blocks means adaptive gates querying explicitly wired quantified Boolean circuits with at most $h$ alternating blocks starting existentially. Query strings, variables, gates and wires are charged. Invalid queries return zero. Ordinary Boolean circuits use $h=0$. The expanded object is never itself an oracle query. An indexed proof with extensions has an acyclic bank of fresh gates defined by their truth tables, with inputs from the original variables or earlier gates. We use the incidence convention of U0405 \cite{wir}.
+
+\begin{theorem}[Width three suffices]\label{out}
+If $\B_n(x,b)\le s$ then a chain exists with a shared decoder for the formula table of size $\poly(n+s)$, with some absolute constant block allowance $h_0$. The control lists may be empty. Even the wire maps have a common such decoder.
+\end{theorem}
+\begin{proof}
+\textbf{From blocks to one proof.}
+Represent each original record by the corresponding circuit wire. Add the Horn helper conjunctions and the two output indicators as extension gates. From the initial constants obtain the initial one-hot clauses. Given the preceding one-hot clauses, the fixed update template implies the new one-hot clauses and the Horn transition consequences. Each check uses only a constant neighborhood, independently of the total width of the row. Fixed boundary values are treated as constants. The output pin gives the denial. This builds the previous source axioms from the new source and definitions.
+
+Install all boundary gates as disjoint extensions on the corresponding row wires. For any block, find an admissible local proof by lexicographic prefix search with the bound $s$. This is a fixed-$\PH$ bit computation because local verification with the ten-block allowance is in fixed $\PH$ and the guessed description has polynomial length. The searches for different blocks need no recursion into earlier blocks. Adjoin the guard $\neg o_{j-1}\vee o_j$ to each line of block $j$, where $o_i$ are the boundary outputs. Guarded boundary units are tautologies. All other guarded axioms are weakenings of available clauses. Guarding preserves implication. The guarded conclusions chain from the first boundary constant one to the last constant zero. This produces an indexed ranked refutation with extensions. Actual wire maps here can be chosen injectively by using separate copy gates for different source record names.
+
+\textbf{Eliminate the semantic rule.}
+Use the indexed sweep of U3574 \cite[Theorem 3 and proof of Theorem 4]{meet}. For precision, test an implication by looking for one jointly consistent literal per premise avoiding the conclusion, which must contain no complementary pair to be falsified. Choose justifications by fixed-$\PH$ prefix search. For $P_1,\ldots,P_k\models C$ branch over literal choices $\ell_j\in P_j$. At a prefix of length $i$ derive $C\vee\bigvee_{j\le i}\neg\ell_j$. Full prefixes are tautologies. At each shorter prefix weaken $P_{i+1}$ by that guard and sweep its literals using the children by resolution, weakening back to the desired residual after each pivot. An empty premise needs just weakening. The address uses the original line, a prefix of at most polynomially many literal names, and a threshold. Membership is computed without reading the expanded clause. Axioms, copies, weakenings, tautologies with a selected complementary pair, and exact set resolutions remain. Split each bounded-arity extension gate into a constant number of binary gates. The original definition clauses follow by constant-size truth tables before the sweep. This construction uses a fixed number of layers of searches on explicit descriptions, so one constant $h_0$ suffices regardless of $n,s$.
+
+\textbf{Keep all stored clauses narrow.}
+For every resulting proof line $C$, use an OR tree $c$ over the same complete binary tree of signed literal addresses. The leaf is a copy of the literal if present and constant zero otherwise. Put all tree definitions in the extension bank after the original binary extensions. For these new OR gates $c=a\vee b$ install the equivalent three defining clauses $\neg a\vee c$, $\neg b\vee c$, $a\vee b\vee\neg c$ directly. Each holds on gate creation. For resolution of $P,Q$ on $v,\neg v$ with resolvent $C$, establish at every node $u$, from the leaves upwards,
+\[
+      \neg p_u\vee c_u\vee v,\qquad
+      \neg q_u\vee c_u\vee\neg v.                              \tag{3}
+\]
+At a leaf the two definitions give each implication, since only the pivot occurrence can disappear. At an internal node, the two corresponding child implications, the upper clause of the parent-premise OR and the two lower clauses of the conclusion OR suffice. Each individual step uses at most five clauses. The two premise-root units and (3) imply the conclusion-root unit. Weakening or copying uses the same calculation without the pivot guard.
+
+For each input or definition axiom propagate its at most three literals separately to the root by the tree clauses, then use the axiom to infer the root unit. For a tautology propagate just a complementary pair. Finally the empty line tree has only zero leaves, giving the opposite root unit and then the empty clause. All inferences have width at most three and at most eight supporting clauses. Tree addresses, leaf tests and parent indices require only local arithmetic and the original decoder. There is no transitive search through tree gates.
+
+\textbf{Read the construction as a chain.}
+Start with unused extra variables set arbitrarily. At each extension step compute one new wire by the indicated binary function, copy the others and append its defining clauses. Previously used variables are preserved. Each new definition clause is true under substitution. Once definitions are installed, append the narrow consequences in order by identity maps. Use a rectangular slot layout with blanks so that the formula at time $i$ contains precisely the initial clauses and additions through $i$. Its decoder compares insertion ranks to $i$. The time address combines the old line and local tree or sweep indices. It does not count earlier active slots. Padding by identity steps is legal. This proves the charged bound.
+\end{proof}
+
+\begin{theorem}[Return at a repeated cut]\label{back}
+Suppose the table of a chain has a decoder and each step and branch has control and map descriptions with all bounds at most $s$ and at most four quantified blocks per query. They need not be supplied uniformly. Unconditionally,
+\[
+                        \B_n(x,b)\le \poly(n+s).
+\]
+The same conclusion holds from a decoder with at most ten blocks for all true wire values of $W_x$ when $b=u(x)$.
+\end{theorem}
+\begin{proof}
+For the chain, find a control list at an addressed time by asking whether a prefix extends to a list $J$ satisfying
+\[
+     \exists J\ \forall\alpha\ \exists S\ \forall C\ \exists A\
+     \forall v\quad V(J,\alpha,S,C,A,v).
+\]
+Here $S$ is a map descriptor, $C$ a target clause address, $A$ up to eight source addresses and $v$ an assignment to the mentioned wires. The predicate checks (2) and legality, ignoring blank targets. Include a tagged wire address among the universal challenges $C$ to check the map on every wire. Reject malformed lists or maps. Use fixed-length padding throughout. With $h\le4$ the inner check is in $\PP^{\Sigma_h^{\PP}}$ (ordinary $\PP$ for $h=0$). The final universal quantifier makes the suffix a $\Pi_{h+1}^{\PP}$ test. Thus the whole prefix question lies in $\Sigma_{h+6}^{\PP}$, within the ten-block allowance. Each fixed-level test reduces to an explicitly wired quantified circuit of polynomial length. Choose the list bit by bit, then choose the map with the list and branch fixed by the shorter prefix test. The resulting adaptive queries fit the old decoder. No call needs the map from an earlier time.
+
+Make an extension circuit on the wires of $W_x$. Initialize unused variables to zero. For each step compute the controls on the current assignment and all branch outputs by their selected binary functions. For each target wire install a binary multiplexer tree on the control bits. These trees give a common next assignment. They are indexed by step, wire, branch or tree node. All expanded gates are acyclic and individually addressed in $\poly(n+s)$ bits of description. Under a complete branch guard, a selected target wire equals its leaf by the path of at most $s$ multiplexers. Thus each target clause guarded by the negations of the branch answers follows from the chosen eight source clauses and $O(s+1)$ definition clauses for the controls, its at most three leaf gates and the three paths. No other circuit values are needed in this local implication. Remove the guards by resolving sibling branches in reverse depth order. The same indexed layout covers every target clause, even on impossible branches. The empty clause at the end yields an indexed ranked proof from $D_{x,1-b}$ with arbitrary acyclic extensions. We never assume that evaluating the entire map sequence is easy.
+
+Now use the repeated cut of U3576 \cite[Theorem 7]{meet} at $a=T/2$. The first boundary circuit tests equality of the cut row $R$ with the prefix wires of $W_x$ itself. Include in that circuit also the \emph{entire} fixed-input computation $W_x$ and the extension gates just constructed on its wires. They depend on constants and earlier gates only, which is permitted for a circuit on $R$. If desired, connect each extra gate to the output by conjoining tautologies $g\vee\neg g$ in a balanced tree. The second boundary circuit runs the suffix on $R$ and tests report $b$. The outer blocks have polynomial indexed equality proofs by the cell templates, including a tree of tautologies if used.
+
+In the middle block the asserted equality forces each bit of $R$ equal to its prefix wire. Propagate equality through the two copies of the suffix gate by gate. Each step is a constant-premise implication using definitions and equality clauses for the inputs. The negated second boundary output now gives the pin $[o=1-b]$ on $W_x$. All extension clauses are present in the first boundary definitions. Apply the ranked proof above. If instead a decoder of the true wire values is supplied, derive one signed unit per gate in order from its definition and predecessor units. It contradicts the pin. This last construction requires no collapse for an ordinary decoder. In both cases the old proof format and original program are unchanged.
+\end{proof}
+
+
+\section{Sparse, noisy measurements instead of a full table}
+The next result applies to either the gate assignment of $W_x$ or a chain's formula table. It combines the affine charts and authentic anchors of U3406, U3418 and U3431 \cite{kernel,flat,chart} with the counting by hash hits of U2615 \cite{hash}. The error-free chart bound does not by itself allow wrong answers. Earlier noisy decoding used a larger sufficient field as coverage decreased. We analyze a single list on a three-dimensional chart, allowing errors near the threshold described below. This is an existence proof of a nonuniform decoder. Compare classical local list decoding \cite{stv}.
+
+Let $f\colon\oo^m\to\oo$, $m\ge1$, denote the table with padding. Use $q=2^\ell$, a polynomial basis of $\F_q$, and charge the irreducible modulus. Write $P$ for the multilinear extension of $f$ to $\F_q^m$. The challenged bit at a uniform independent point and binary mask is
+\[
+              h(z,u)=\langle u,\operatorname{bin} P(z)\rangle\bmod 2,
+              \quad (z,u)\in\F_q^m\times\oo^\ell .
+\]
+A predictor $g$ has values $+1,-1,0$ for answers zero, one, abstain respectively. Define coverage $\beta=\E |g|>0$ and require
+\[
+          \E[g(z,u)(-1)^{h(z,u)}]\ \ge\ \beta\eta,\qquad
+          0<\eta\le1.                                          \tag{4}
+\]
+Conditional accuracy is at least $(1+\eta)/2$. No uniformity of the abstention set is assumed.
+
+\paragraph{An actual paired SAT question.}
+For the assignment table, build the measurement circuit after $W_x$ by computing the mask parity of
+\[
+ P(z)=\sum_{a\in\oo^m} f(a)\prod_{j=1}^m
+             \begin{cases}z_j&a_j=1,\\1-z_j&a_j=0.\end{cases}
+\]
+For fixed challenge inputs the mask of each coefficient is a known bit. XOR the corresponding gate values using binary gates. Emit their functional clauses in parallel and pin the measurement output either way. The selector task is to tell which pin is satisfiable. Exactly one has a model, and it is unique. The size for one challenge is $|W_x|+O(2^m\poly(m,\ell))$ including coefficient computation. For the assignment table $m=O(n)$. There is no materialization of all $q^{m+1}$ challenges. For a chain the table is an existential mathematical object. We do not assume a uniform constructor of its contents or a singly exponential bound for that larger table.
+
+\begin{theorem}[Noisy three-dimensional decoding]\label{noisy}
+Let $0<e\le1/2$, $\gamma=e/32$, and put
+\[
+ \tau=\frac{m q^2}{q^3-1},\qquad R=\frac{q^3-1}{q-1}.
+\]
+Suppose $q>m$, (4) holds, and
+\[
+ \tau\le(1-e)\beta\eta^2,\qquad
+ \frac{2}{\gamma^2\beta\eta^2 R}
+ +\frac{2\tau^2}{e\beta\eta^2(1-1/R)}\le\frac14.                \tag{5}
+\]
+For an ordinary predictor of description size $s$, each relation $f(x)=b$ has a nonuniform existential Boolean circuit of size $\poly(s,m,\ell,1/e,1/\eta)$, including parameter encodings. For a predictor using $h$ quantified blocks, the decoder uses at most $h+O(1)$ blocks in the explicit query model, with polynomial size. There is no factor polynomial in $1/\beta$. The bit length of $\beta$ is charged.
+\end{theorem}
+\begin{proof}
+\textbf{A random chart.} For a fixed target $x$ choose a uniform $m$ by 3 field matrix $A$. Evaluate $z=x+At$ for uniform $t\ne0$ in $\F_q^3$. Use all masks in the definition of the local averages. For two noncollinear parameters the images are independent uniform points. A fraction $1/R$ of ordered pairs are collinear, including identical points. Both mask-averaged coverage and mask-averaged signed score have second moments at most $\beta$ by Jensen's inequality. Thus their chart means have variance at most $\beta/R$, by Cauchy--Schwarz on the dependent pairs. Except with probability at most the first term of (5), the chart coverage $\beta_A$ and true score $s_A$ satisfy
+\[
+             |\beta_A-\beta|\le\gamma\beta\eta,\qquad
+             s_A\ge(1-\gamma)\beta\eta.
+\]
+
+\textbf{List size.} For a chart polynomial $Q$ of total degree at most $m$, its sign word is $H_Q(t,u)=(-1)^{\langle u,\operatorname{bin}Q(t)\rangle}$. Inner products are uniform averages over the punctured chart and all masks. Distinct polynomials have inner product at most $\tau$: mask averaging gives exactly the equality fraction, and a nonzero difference has at most $mq^2$ roots in the full cube by the polynomial zero bound. Define agreement as the fraction of \emph{all} pairs on which a prediction is made and correct. On a good chart the true $Q(t)=P(x+At)$ has agreement at least
+\[
+             a_+=\tfrac{\beta}{2}(1+(1-2\gamma)\eta).
+\]
+Every polynomial with agreement at least
+$a_-=\tfrac{\beta}{2}(1+(1-4\gamma)\eta)$
+has score at least $s_*=(1-5\gamma)\beta\eta$, since the score equals twice agreement minus coverage. For a list of $L$ such words,
+\[
+  L^2s_*^2\ \le\ \big\langle g,\sum_Q H_Q\big\rangle^2
+       \ \le\ \beta_A\big(L+L(L-1)\tau\big).
+\]
+Here $g$ is evaluated on the chart. Since
+$s_*^2/\beta_A\ge(1-11\gamma)\beta\eta^2$,
+(5) implies $L\le 2/(e\beta\eta^2)$. This is an analytic list. No enumeration of it is charged or used.
+
+\textbf{Common anchor advice.} Conditional on $A$, draw independent uniform nonzero $t_1,t_2$ conditioned on linear independence. A wrong list member matches the true polynomial at both positions with probability at most $\tau^2/(1-1/R)$. A union bound gives the second term of (5). To share advice across targets, draw a uniform ordered basis $t_1,t_2,t_3$ and three independent uniform $y_i\in\F_q^m$. Store these and the two genuine symbols $P(y_1),P(y_2)$. At target $x$ solve $At_i=y_i-x$. For each fixed $x$ this gives uniform $A$ independent of the parameter basis. Thus the preceding calculation applies, even though all targets use the same advice. By independent repetition $O(m+1)$ times and a majority bound followed by a union bound, one fixed bank is good on a strict majority of trials for every Boolean target. The bank is nonuniform, with all symbols paid for.
+
+\textbf{Testing agreement without precise counting.} Here is a self-contained version of the hash step. On one chart let $N=q(q^3-1)$. The agreement set is a subset of binary pairs $(t,u)$, rejecting $t=0$. Put $k=\lceil64/(\gamma\eta)\rceil$. Use $k$-tuples of pairs and affine binary hashes on the entire tuple to
+\[
+                    r=\lfloor k\log_2 (N a_+)\rfloor-3
+\]
+bits. The parameters in (5) ensure $Na_+\ge 2$. The threshold can be stored as advice, or computed using rational powers. For a uniform affine map with independent shift the number of hits on zero has expectation $\mu=|\mathrm{agreement}|^k/2^r$ and variance at most $\mu$. A hit occurs with probability at least $\mu/(1+\mu)$ by the second moment and at most $\mu$ by the union bound. At or above $a_+$ the mean is at least eight. Below $a_-$ it is at most $16(a_-/a_+)^k<1/16$, using $1-a_-/a_+\ge\gamma\eta$.
+
+Fix a polynomial bank of hashes whose majority distinguishes these cases simultaneously for every $x,A,Q$. Indeed the logarithm of the number of choices is $O(m+3m\ell+\ell\binom{m+3}{3})$. Independent repetition and a union bound suffice. All matrices have polynomial dimensions in the stated parameters. Guess coefficients of $Q$, check the two anchors, and witness hits by supplying tuples for a strict majority of the hashes. On good trials the true polynomial passes and no wrong one passes. To certify $f(x)=b$ guess these witnesses with $Q(0)=b$ on a strict majority of the anchor trials. Every good trial accepts only the right value. All tests for ordinary $g$ are deterministic polynomial computations on the guessed data. With quantified predictor gates they use an existential wrapper over a polynomial number of explicit oracle calls, increasing the level by a constant. Agreement counts distinct pairs, never the multiplicity of witnesses. This proves the decoder claim.
+\end{proof}
+
+For fixed slack and $q$ sufficiently large, (5) permits coverage of order $m/(q\eta^2)$. This improves the sufficient field dependence in U2615 for this nonuniform polynomial-size conclusion. We do not claim its nearly linear serialized size bound. No truth table or coefficients of $P$ are stored beyond the stated advice.
+
+\begin{proposition}[How much information is needed]\label{list}
+For one fixed predictor and field, at most
+\[
+            \frac{1-m/q}{\beta\eta^2-m/q}
+\]
+different Boolean tables meet (4) if the denominator is positive. In particular if it works for every table in an affine set of dimension $k_0$, then $2^{k_0}$ is at most this quantity.
+\end{proposition}
+\begin{proof}
+Distinct Boolean tables have distinct multilinear extensions. Their full sign words have pairwise inner product at most $m/q$. Apply the preceding sum-of-words inequality with coverage $\beta$ and score $\beta\eta$ on the full domain.
+\end{proof}
+
+The scale is significant. For $f(a)=a_1\cdots a_j\,g_0(a_{j+1},\ldots,a_m)$ with $j<m$, the extension vanishes whenever one of the first $j$ field coordinates vanishes. Predict zero only there. Coverage is $1-(1-1/q)^j$, with zero errors and no information about $g_0$. This control rules out a proof based solely on easy measurements of that size. Proposition~\ref{list} bounds ambiguity for a single shared predictor. A predictor chosen separately for each genuine table is still possible.
+
+
+\section{One sufficient hypothesis and the comparison}
+For $x_n$ take a size parameter $S\ge n+2$ and a block allowance $h$. Permit either alternative for the zero claim.
+
+\begin{enumerate}
+\item[] \textbf{Assignment.} Use the true padded gate-value table of $W_{x_n}$. Require that its output is zero.
+\item[] \textbf{Refutation.} Use the padded formula table of a valid chain starting at $D_{x_n,1}$. Each step admits a control list and each branch admits a coherent map descriptor as in Section 2. They may depend on the step and branch separately.
+\end{enumerate}
+For the chosen table require an exact indexed decoder or a predictor as in Theorem~\ref{noisy} satisfying (4)--(5). All descriptors have block allowance $h$. Charge bit lengths including framing, field data and rational parameter encodings, $m,\ell,\lceil 1/e\rceil,\lceil 1/\eta\rceil$ where applicable and the maximum cost of the local choices. These bounds must fit $S$, with sums for shared data. The exact route uses no field parameters. This is a mathematical existence condition. No test of correlation with an unknown table is assumed to be in $\PH$.
+
+\paragraph{Hypothesis $H_{\mathrm{move}}$ (open).}
+If $p_0$ eventually outputs zero, there is an unbounded subsequence with one of these alternatives at each length and
+\[
+           \frac{K^{h}\log_2(S+2)}{n}\ \longrightarrow\ 0
+                    \qquad\text{for every fixed }K>1 .          \tag{6}
+\]
+The same sequence of parameters works for all $K$. In particular constant $h$ and $\log S=o(n)$ suffice. Another example is $h=o(\log n)$ with $\log S\le n^{1-\epsilon}$ for a fixed $\epsilon>0$.
+
+\begin{theorem}[Conditional separation]\label{main}
+On exactly the simulator and fixed program of \cite{meet},
+\[
+       H_{\mathrm{meet}}\ \Longrightarrow\
+       H_{\mathrm{move}}\ \Longrightarrow\ \PP\ne\NP .
+\]
+Strict weakness of the new sufficient hypothesis is unknown.
+\end{theorem}
+\begin{proof}
+If the program is not eventually zero both hypotheses hold vacuously. Otherwise the old lower-limit condition gives a subsequence with $\B_n(x_n,0)=2^{o(n)}$. Theorem~\ref{out} yields the exact chain alternative with constant block allowance and polynomial overhead. This proves the first implication without collapse.
+
+For the second implication assume $\PP=\NP$. By (1) the antecedent holds. Choose the subsequence in (6). In the noisy case Theorem~\ref{noisy} yields the exact table decoder with polynomial overhead and at most a constant increase in quantified levels. The advice can be fixed at each length. We invoke collapse only on the explicit decoder and bounded searches, never on the global truth of the noisy premise.
+
+To account for growing $h$, unroll a fixed polynomial SAT algorithm one quantifier block at a time as in E37--E41 \cite{adapt}. For a circuit with outer parameters still free, a Boolean circuit can write its cofactored description with those parameters set at evaluation time and run the SAT algorithm on the remaining innermost block. Complement for a universal block. One step replaces length $r$ by at most $(r+2)^d$ for a fixed $d>1$ including wiring and universal simulation. For quantified circuits supplied as query strings use a universal evaluator with padded variables for each block. Replacing all gates of a decoder uses acyclic composition, with outputs shared, so their total size is at most
+\[
+                        (S+2)^{K_0^{h+O(1)}}
+\]
+for a fixed $K_0>1$. Thus (6) gives ordinary description size $2^{o(n)}$, without assuming a uniform polynomial exponent for unbounded alternation.
+
+For the assignment alternative use the true gate units in Theorem~\ref{back}. For a chain even the independent maps now have ordinary descriptions within the new bound. Apply Theorem~\ref{back} with that bound and the exact formula decoder. Its polynomial overhead still gives $\B_n(x_n,0)=2^{o(n)}$ on the subsequence, contrary to (1).
+\end{proof}
+
+\textbf{Where the hypotheses can differ.} For fixed $h$ the existential wrapper in Theorem~\ref{noisy} is in $\mathrm{NP}^{\Sigma_h^{\PP}}=\Sigma_{h+1}^{\PP}$, with the ordinary case interpreted as $\NP$. Thus any subsequence satisfying (6) with exact chains at $h\le4$ or noisy chains at $h\le3$ already gives the old zero lower limit by Theorem~\ref{back}, without collapse. For assignments the corresponding cutoffs are ten and nine. Mixed subsequences obeying the applicable cutoffs also suffice. A strict difference would have to escape these ranges. Theorem~\ref{out} asserts an absolute constant, with no claim that it is four.
+
+\textbf{What changed.} All stored formulas can stay in width three. Consecutive formulas may replace every old variable, and the table may be supplied only through sparse noisy measurements. The transfer from the previous hypothesis uses the exact option. We have not shown that evaluating a short table decoder automatically gives an efficient parity predictor on its multilinear extension. Independent maps have charged maximum cost, with no claim that their concatenation has that length.
+
+\section{Barrier tests, checks and the remaining problem}
+Fix the ordinary source and enrich just the decoders by a Boolean oracle $A$ complete for $\EX$ under ordinary polynomial-time reductions, or by its multilinear extension $\widetilde A$ with the usual effective finite-field encoding. Charge full query widths. The true wire-bit language on $x$ and its addressed gate is in $\EX$ by explicit evaluation. Hardwiring $x_n$ and reducing that language to $A$ gives a polynomial-size exact assignment decoder, also available by querying $\widetilde A$ on Boolean points. If the antecedent holds this supplies the correct zero table. Hence both lifted hypotheses hold, yet
+\[
+                        \PP^A=\NP^A=\NP^{\widetilde A}=\EX.
+\]
+Indeed exponentially many polynomial-time branches and evaluation of an extension by summation over Boolean points fit deterministic exponential time on polynomial-length queries. This refutes these two lifts of the conditional implication. The ordinary computation does not itself have arbitrary unit-cost oracle gates. The argument establishes no general nonrelativizing or nonalgebrizing proof of the missing premise in the sense of \cite{aw}. Use of finite fields in a decoder is not evidence that either barrier has been overcome.
+
+\paragraph{Verification.}
+Run \texttt{python3 check.py} with Python 3.10 or later. The option \texttt{--export} writes two DIMACS files differing in one output unit and their circuit record. Tests use 1,024 measurement pairs, 128 oriented resolution cases, assignment rewrites, incompatible-map controls, and small-field list and variance calculations. They do not execute the diagonal source, demonstrate (6), or formally verify the theorems.
+
+\paragraph{Open step.}
+The chain using explicit gate evaluation always exists at the true sign. Equally, exact measurements can be tabulated. Neither operation bounds the shared indexing circuitry at the required scale. One needs a way to choose a compressible sequence of formulas or to obtain source-dependent predictions above the threshold in (5) for one of the tables. A constant output bit, an exponential proof with unspecified addresses, or a predictor restricted to the zero coordinates of the example after Proposition~\ref{list} does not provide this.
+
+\small
+\bibliographystyle{unsrt}
+\bibliography{moves}
+\end{document}
