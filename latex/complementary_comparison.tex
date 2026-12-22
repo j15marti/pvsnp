@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{One comparison with a fixed reference suffices\\for a conditional separation}
+\author{P versus NP research program}
+\date{December 22, 2026}
+\begin{document}\maketitle
+\noindent\textbf{Status.} The compression premise is open. The diagonal relativizes. This extends the one-record proof \cite{old} to arbitrary explicit whole-table tests, including tests with a single exceptional table. It isolates the need for short proofs about a particular implementation of a complementary pair.
+
+\section{Two circuits and an adversarial change}
+Put $N=2^n$. Fix a reference program $H$ and unary clock exponent $a$, evaluated on each $n$-bit input for $2^{an}$ steps. Let $h$ be its actual $N$-bit table. The other program $e$ has unary clock exponent $c$ and table $d$. Use the universal Boolean tableaux and syntactic specialization of \cite{old}. Wire the two outputs at each address as
+\[
+ L_i=h_i,\qquad R_i=1\oplus h_i\oplus d_i.
+\]
+All gates of $e$ and $H$ are retained. The program $e$ may compute $H$ internally, but the reference program is fixed before choosing $e,c$. The left circuit has no input from the right. The promise of eventual complementarity is exactly eventual $d=0^N$.
+
+A comparison is an explicit ordinary Boolean circuit $Q(L,R)$ with one output. Its complete encoding and evidence cost at most $B=2^{2n}$ bits. All ports, gate references and indices count. Require both
+\[
+ Q(h,R)=1,\qquad \exists u\in\{0,1\}^N:\ Q(h,u)=0 .
+\]
+Only the first statement needs an indexed proof. Test the second during search using the actual reference table. Thus even an exceptional alternative of density $2^{-N}$ suffices. The larger budget pays for arbitrary explicit input-port lists and whole-table witnesses. The clock below is chosen after accounting for this increase.
+
+\paragraph{Evidence.}
+Use one indexed resolution refutation of the genuine two-circuit gate equations together with $Q(L,R)=0$. The source has one fixed-input tableau per address, the final XOR gates and the explicit test gates. Its clause decoder computes the copy, time, cell, local gate and predecessor indices by ordinary arithmetic of polynomial cost in $N+|H|+|e|+a+c+|Q|$. A proof circuit supplies rule and parent or source metadata and literal membership. Universal checks enforce exact source clauses, backward parents, pivot occurrence, exact resolvents and the empty last line, as in U0405 \cite{wir}. All binary line and variable widths are charged. Thus supplied evidence is coNP checkable at this explicit scale. Induction on the lines gives soundness.
+
+Also allow the original evidence of \cite{old} for a partial record on $d$, with the test defined syntactically to reject precisely when $1\oplus L\oplus R$ agrees with that record. Its test can be compiled in $O(N(n+1))$ bits including ports, since addresses are distinct. Accept this mode directly using the original verifier. This avoids assuming a proof translation. A record of old total charge $2^n$ fits the new cap eventually, and is always realizable with $L=h$ fixed.
+
+\section{Diagonal theorem}
+\begin{theorem}
+Assume $\mathsf P=\mathsf{NP}$. For each fixed reference and clock there is a fixed program $e$ and clock $c$ for which the two circuits are complementary at every address eventually, yet no qualifying comparison has evidence within budget at any sufficiently large length.
+\end{theorem}
+\begin{proof}
+On explicit input $(H,1^a,e,1^c,1^n,h,1^B)$ and a prefix, ask for a padded completion encoding a test and evidence within budget and a separate $N$-bit table $u$ with $Q(h,u)=0$. The supplied $h$ is a parameter used only in this last evaluation. The proof source uses authentic reference gates. This fixed PH language has one polynomial-time decider under equality. Greedy prefix recovery takes $O(B+N)$ paid decisions with a fixed polynomial bound independent of the program and clock parameters. It yields a single deterministic answer shared by all addresses. All padding and circuit evaluations are charged.
+
+Use a template $t$ with the reference, its clock and the decider fixed. With literal $(j,c)$ it constructs $e'=s(j,(j,c))$, where $s$ specializes a program to a literal by a fixed wrapper. Thus $e_c=s(t,(t,c))$ computes its own exact code. On input $x$ it computes the entire reference table in address order and runs the preceding search for $e_c,c$. It returns zero on failure. On success it returns
+\[
+ d_x=1\oplus h_x\oplus u_x .
+\]
+The search uses only $n$ from $x$. Everyone chooses the same $u$. Evaluating the reference costs $N$ simulations of $2^{an}$ steps with fixed polynomial overhead. Including the interpreter, specialization, writing $B$, search and indexing, a bound is
+$K(2^{(a+1)n}+2^{2n}+n+c+1)^q$
+with $K,q$ independent of $c$. Choose $c>q\max(a+1,2)+1$ and fix $e_c$. Every computation then finishes within its clock eventually. The verifier accesses local gate syntax and never recursively runs this search.
+
+Success makes $R=u$ on every address. The test then rejects the actual pair, contradicting proof soundness. Consequently search fails, $d=0^N$, and completeness of prefix recovery excludes every qualifying comparison.
+\end{proof}
+
+\begin{theorem}
+Suppose there exists one fixed reference and clock such that every eventually complementary pair of the specified form admits one qualifying certified comparison within budget infinitely often. Then $\mathsf P\ne\mathsf{NP}$.
+\end{theorem}
+\begin{proof}
+Use that reference in Theorem 1. The old one-record premise implies the new premise for every reference by the included record mode. Strict logical weakening is unknown.
+\end{proof}
+
+\section{Testing the shortcut}
+For $Q$ testing $R=\neg L$, a single flipped bit gives the required alternative. For $Q$ testing even parity of $1\oplus L\oplus R$, the same alternative works. A parity test alone implies no forbidden assignment on a proper subset of the error coordinates, since any such assignment extends to even parity. It does imply a forbidden full word. This distinction concerns the information in the test. No lower bound on translation between proof systems follows.
+
+A more permissive test rejects just one prescribed nonzero error word. Its description fits, but certifying its rejection on the actual computation still requires evidence. In contrast, hardwiring $R=\neg L$ omits the $d$ gates entirely. A local proof about that replacement cannot establish its equivalence to the authenticated source. If the replacement is made directly in the diagonal, the program loses the ability to realize $u$. Likewise a test depending only on $L$ cannot pass both requirements.
+
+The paired-history and repair approaches in \cite{related} motivate holding the reference fixed. Here no distributional prediction advantage or minimum repair cost is assumed. The full reference computation is paid for by the diagonal.
+
+\paragraph{Barrier audit.}
+For $A=\mathrm{TQBF}$ and its multilinear extension over $\mathbb F_3$, interpolation by enumeration takes polynomial space. Hence $\mathsf{PH}^{A,\widetilde A}=\mathsf P^A=\mathsf{PSPACE}$. The same diagonal handles a fixed clocked $A$-reference and any uniformly sound lifted PH verifier with ordinary explicit tests, charging all oracle tape costs. This refutes the corresponding universal semantic lift as in U3493 \cite{audit}. No ordinary nonrelativizing or nonalgebrizing compression theorem follows. Equivalence tools \cite{tools} motivate the miter. Their existence gives no short indexed proof guarantee.
+
+\begin{thebibliography}{9}
+\bibitem{old} \href{https://github.com/j15marti/pvsnp/blob/main/latex/one_forbidden_record.tex}{One forbidden partial assignment}, Theorems 1 and 2.
+\bibitem{wir} U0405, \href{https://github.com/j15marti/pvsnp/blob/a96ac60ac83259cb1903fb8373760c5cf00742ee/research/time_indexing_agents/03_algebraic_certificates/2026-12-10_2130Z_width_free_relational_resolution.md}{Width-free relational resolution}.
+\bibitem{audit} U3493, \href{https://github.com/j15marti/pvsnp/blob/main/latex/conditional_context_coverage_2026-12-21.tex}{Conditional-context range certificates}.
+\bibitem{related} \href{https://github.com/j15marti/pvsnp/blob/main/latex/paired_history.tex}{Paired histories}, \href{https://github.com/j15marti/pvsnp/blob/main/latex/amcr5_2026-12-21/AMCR5.tex}{AMCR-5}, and \href{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-04_2300Z_RANGE_CHECKPOINT_AVOIDANCE.md}{RCA-1/2}.
+\bibitem{tools} \href{https://github.com/YosysHQ/eqy}{EQY} and \href{https://github.com/berkeley-abc/abc}{Berkeley ABC}.
+\end{thebibliography}
+\end{document}
