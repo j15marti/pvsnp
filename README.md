@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC60 · Common signed tests for adaptive repairs · December 22, 2026
+
+[Eight-page paper](latex/HC60/HC60.pdf) · [LaTeX](latex/HC60/HC60.tex) · [Checks and ledger](latex/HC60/)
+
+**Conditional only. P versus NP remains open.** HC59 used 128D² random words with description-dependent decoding. HC60 gives every replacement the same global signed tests. For fixed accuracy t the count is 16t⁴D with an erasure fraction 1/t². Each test needs global counts. Theorem 3 characterizes J by any fixed fractional improvement over the population error threshold. HC59’s T implies J, and J implies P ≠ NP. J is unproved. A fixed-description example separates the tests. Strict separation of the printer hypotheses is unknown.
+
 ## CL45–CL49 · Subtracting the coordinate score · December 22, 2026
 
 [Paper](latex/CL45_centered_tests/CL45.pdf) · [LaTeX](latex/CL45_centered_tests/CL45.tex) · [Checks and provenance](latex/CL45_centered_tests/)

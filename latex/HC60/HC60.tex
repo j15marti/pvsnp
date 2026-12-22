@@ -1,0 +1,164 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Common signed tests for adaptive repairs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC60 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Conditional theorem \quad / \quad Hypothesis J is open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\raggedbottom
+\begin{document}
+\titleline{Common signed tests for adaptive repairs}
+\boxtext{\textbf{Conditional result.} HC59's T implies J, and J implies $\PP\ne\NP$. J is open. For fixed accuracy, one linear number of signed tests works simultaneously against every eligible replacement. A constant fraction of tests can be erased. Each test is a global sum, with exact counting costs on page 5.}
+\topic{The fixed source}
+Use U3495's unary machine \cite{hc,chen,zak} for $L\in\mathsf{NTIME}(2^n)$ outside $\mathsf{NTIME}(2^n/n)$. On $1^n$ its polynomial-time generated projection verifier \cite{bsv,chen} uses a uniform seed $z$ of $r=n+O(\log n)$ bits. Each bit of an $r$-bit query $q_i(z)$ is a constant or a signed seed bit. A polynomial-size 3-CNF on the answers has perfect completeness on YES lengths and soundness $s=n^{-10}$ on NO lengths. A canonical printer runs on $1^n$ in deterministic time $2^{O(n)}$, prints the lexicographically first perfect table or skips, skips NO lengths and prints infinitely often.
+
+\topic{Shared answers and the new target}
+Retain the finite data of U3535 \cite{shared}. A list $a$ of $k$ Boolean address features gives $h=x^Ta$ for arbitrary real $x$. Nonnegative seed functions $B,U_C,W_{Ci}$ are described on page 2. For occurrence $i$ in clause $C$, let $\sigma_{Ci}$ be its sign. Set
+\[
+ \delta=1-\E B-s,\qquad
+ e_C(z,x)=1-B(z)+U_C(z)-\sum_{i\in C}W_{Ci}(z)\sigma_{Ci}h(q_i(z)).
+\]
+Count repeated occurrences separately. Define $Y_z(x)=\sum_C e_C(z,x)^2$ and $Q(x)=\E_zY_z(x)$. HC58 asks for $\delta>0$ and $Q=0$.
+\topic{What changes}
+HC59 \cite{tape} drew $128D^2$ random words and decoded them differently for different descriptions. We give all candidates exactly the same signed linear measurements of their residuals. Each combines all seed-and-clause positions. This removes the need for leverage scores in the test and charges a more expensive observation than reading one row.
+
+\boxtext{\textbf{Hypothesis J.} For every canonical printer there is a fixed budget choice and a fixed integer $t\ge32$ such that on infinitely many printing lengths the signed test on page 2 succeeds with probability at least $2^{-D}$.}
+Here $D$ is one plus the description cap. The printer only selects lengths. J may hold vacuously if there is no printer. Strict logical separation from T is unknown.
+\newpage
+\titleline{1 \quad Description and challenge}
+\topic{Charged descriptions}
+As in HC58, fix depth $d\ge1$, modulus $m\ge2$, and an integer $A>4$ with $4/A$ below a Williams counting exponent at depth $d+20$ and modulus $m$. Put $b=\lceil\sqrt{\lceil\log_2(n+2)\rceil}\rceil$. Use either row
+\[
+\begin{array}{c|c|c|c}
+ &K&\text{address depth}&\text{seed depth}\\ \hline
+ \mathrm I &2^{2\cdot 2^{4b}}&d_0&d_0+1\\
+ \mathrm {II}&2^{2\lceil n^{3/A}\rceil}&d+18&d+19 .
+\end{array}
+\]
+In I fix $d_0$ and a modulus per printer. In II use $m$. Each primitive feature is a Boolean $\ACC$ circuit of the chosen modulus and size at most $K^2$ counting gates, ports and wires. Include constants. Each nonnegative function is a sum of terms $\lambda(\sum_j u_j f_j)^2$ with rational $u_j$ and rational $\lambda\ge0$. Each $f_j$ is a product of at most four primitive seed features. Charge the grouping AND separately and merge it into the final counting AND.
+
+Use HC58's explicit binary lists, length prefixes, routing, occurrences, signed numerators and positive denominators. For fixed integer $e\ge1$ put $D=1+(nK)^e$. The data must fit in $D-1$ bits, including the list of address features, so $k+1\le D$. Only $x$ is omitted. There are fewer than $2^D$ descriptions per fixed choice.
+
+\topic{The same measurements for every candidate}
+Fix the budget and $t$. Let $N=2^r$ and let $c$ be the number of clauses. Flatten the residuals into the real vector $v=(e_C(z,x)/\sqrt N)_{z,C}$, so $\|v\|^2=Q(x)$. Draw
+\[
+                         M=16t^4D
+\]
+independent masks $\xi_j$ as on page 3, with coordinates in $\{-1,0,1\}$ of variance $\nu$. Reveal all masks. Choose any eligible description with $\delta>0$, real $x$, and a set $I$ of at most $M/t^2$ positions to discard. Success means
+\[
+ \boxed{\quad L_I(v)=\frac1{M\nu}\sum_{j\notin I}
+               \langle \xi_j,v\rangle^2 < (1-5/t)\delta^2 .\quad}
+\]
+The existential choices may depend on the whole challenge, including discarded tests. The denominator stays fixed. The probability is over masks alone. Unboundedly many intermediate replacements are allowed. The final choices must satisfy the displayed conditions.
+
+\topic{Scale}
+At $t=32$ the acceptance threshold is $27/32$ of $\delta^2$ and the deletion fraction is $1/1024$. The explicit constant is large, $M=16{,}777{,}216D$. This beats $128D^2$ in number of tests only for $D>131{,}072$. No wall-clock speedup follows.
+\newpage
+\titleline{2 \quad Short masks compatible with counting}
+Let $p$ be a fixed prime divisor of the chosen modulus. Encode each $(z,C)$ by a distinct Boolean string of length $l=r+\lceil\log_2(c+1)\rceil$. Take $a$ the smallest power of two at least $\max(2,l)$. Regard the padded string as coordinates in a fixed basis of $\mathbb F_{p^a}$. For each mask draw four independent uniform field elements and evaluate their cubic polynomial at these points, as in U2528 \cite{bucket}. Take one fixed coordinate of the output in $\mathbb F_p$. Map the first $\lfloor p/2\rfloor$ residues to $+1$, the next as many to $-1$, and any remaining residue to zero. Put $\nu=2\lfloor p/2\rfloor/p$.
+
+\begin{lem}
+The mask entries are four-wise independent, centered, and have variance $\nu\ge2/3$. For every real unit vector $w$, writing $Z=\langle\xi,w\rangle/\sqrt\nu$ gives
+\[
+                       \E Z^2=1,\qquad \E Z^4\le3 .
+\]
+\end{lem}
+\begin{proof}
+Vandermonde interpolation gives independent uniform values at any four or fewer distinct points. Each standardized fourth moment is $1/\nu\le3/2$. Expand to obtain $\E Z^4=3+(1/\nu-3)\sum_i w_i^4$.
+\end{proof}
+\topic{Construction cost}
+A mask needs $4a$ independent base-$p$ digits. With fair bits use rejection per digit, expected $O(a)$ bits for fixed $p$. The experiment uses exact uniform digits. The hierarchy algorithm never samples them.
+
+For a deterministic public basis build a tower of quadratic extensions. In characteristic two choose a basis element of absolute trace one by linearity and surjectivity of the trace, then adjoin a root of $X^2+X+b$ for this element $b$. For odd $p$ construct the first quadratic field and find a nonsquare by enumeration at constant cost. At each subsequent stage adjoin the square root of the current nonsquare $b$. The new root has norm $-b$, a nonsquare since the current field size is $1\bmod 4$. Thus it too is a nonsquare. Arithmetic and trace use polynomial time in $a$ for fixed $p$.
+
+In coordinates the chosen output is a degree-at-most-three polynomial in the input bits. Expand by field arithmetic in polynomial time. Compute its monomials by AND and each residue check by one MOD gate with repetitions and constants. For modulus $m'$ divisible by $p$, multiply the sum minus the target by $m'/p$ modulo $m'$. This avoids adding a parity gate to an odd modulus.
+\newpage
+\titleline{3 \quad Uniform lower bound after erasures}
+\begin{thm}
+For any fixed budget and $t$, except with probability less than $2^{-D}$, simultaneously for all its descriptions, real $x$ and permitted $I$,
+\[
+                       L_I(v)\ge(1-4/t)Q(x).
+\]
+\end{thm}
+\begin{proof}
+For each description the residuals lie in a subspace of dimension $b_*\le k+1\le D$ by adjoining the constant column. Skip zero-dimensional spaces. Project $\xi/\sqrt\nu$ onto one such space, calling the result $X$. It is isotropic there. Use a truncated square $\phi(u)=\min(u^2,t)$, following the uniform lower-bound approach of \cite{km}. It is $2\sqrt t$-Lipschitz. Since $(u^2-t)_+\le u^4/(4t)$, every unit vector $w$ in the space has
+\[
+                     \E\phi(\langle X,w\rangle)\ge1-3/(4t).
+\]
+Let $F$ be the supremum over the unit ball of population minus empirical mean of this truncated quantity. Symmetrize with an independent copy and independent uniform signs $\epsilon_j$, then contract to get
+\[
+ \E F\le 4\sqrt t\,\E\left\|M^{-1}\sum_j\epsilon_jX_j\right\|
+ \le4\sqrt{t b_*/M}\le1/t .
+\]
+For clarity, swapping each original and copy independently and splitting the supremum costs a factor two. For the contraction, conditional on the other signs, the average of the two suprema is half the supremum over pairs $w,w'$ of the two remaining scores plus $\phi(u_w)-\phi(u_{w'})$, where $u_w=\langle X_j,w\rangle$. Bound the difference by $2\sqrt t\,|u_w-u_{w'}|$ and exchange the pair to remove the absolute value. Iterate over signs. The last norm bound uses the second moment.
+
+Changing one mask changes $F$ by at most $t/M$. Bounded differences gives $\Pr[F>\E F+1/t]\le\exp(-2M/t^4)=\exp(-32D)$. Union bound over fewer than $2^D$ spaces. Erasing $M/t^2$ truncated terms costs at most $1/t$ in the average. On unit vectors the surviving untruncated average is at least $1-(3/4+2+1)/t$. Scale back by $\|v\|^2$. This scaling uses the untruncated loss on the left.
+\end{proof}
+\newpage
+\titleline{4 \quad Exact characterization and cost}
+\begin{thm}
+J is equivalent to the following condition. For every canonical printer, some fixed budget and some constant $\eta>0$ admit data on infinitely many printing lengths with
+\[
+                   \delta>0,\qquad \min_x Q(x)\le(1-\eta)\delta^2 .
+\]
+Moreover HC59's T implies J.
+\end{thm}
+\begin{proof}
+A winning probability of at least $2^{-D}$ guarantees a winning outcome satisfying Theorem 2. Thus $Q/\delta^2<(t-5)/(t-4)=1-1/(t-4)$. Conversely take $0<\eta\le1$ and choose fixed $t\ge\max(32,10/\eta)$. With fixed data and a minimizer, the expected loss without erasures is $\min Q$ by Lemma 1. Markov's inequality gives success probability at least $1-(1-\eta)/(1-5/t)\ge\eta/2$, enough eventually. U3536's manuscript \cite[Proposition 4]{tape} gives $\min Q<2\delta^2/3$ from T, so even $t=32$ suffices there.
+\end{proof}
+
+\topic{What the new test costs}
+For a supplied description compute $\delta$ as in HC59. For each mask and clause expand the affine residual in $x$. Each coefficient is a sum of signed terms with at most eight primitive seed factors and one projected address feature. Count each conjunction together with one mask residue check, combining counts with rational weights. The mask is a function of the seed with clause bits fixed. Flatten grouping ANDs. In II a projected feature has depth at most $d+19$, the mask residue test needs at most two layers plus input negations, and the final AND fits $d+20$. Size per count is $O(K^2\mathrm{poly}(n))$. In I all depths remain fixed.
+
+Store the resulting affine row per mask before squaring. The common factor $1/(N\nu)$ is rational. For a proposed deletion set the minimum follows by rational least squares, including singular systems. Clearing products of input denominators to constant powers and using determinant bounds on minors keeps bit lengths polynomial in $D,n,t$. All measurements together use polynomially many counts in those parameters. The challenge is global, even if just one mask is requested. No fast algorithm for finding a winning description or optimal deletion set is assumed.
+\newpage
+\titleline{5 \quad Separation and reverse control}
+\begin{thm}J implies $\PP\ne\NP$.\end{thm}
+\begin{proof}
+Use U3536 \cite[Theorem 5]{tape}. For fixed $j\ge2$ infinitely many YES lengths satisfy $\min Q\ge\delta^2$ for every positive-gap description with $e\le j$ in both budgets and depth parameter $d_0$ and modulus bounded by $j$ in I. Call these lengths hard for $j$.
+
+Recall the argument. On failure of a thresholded proof, one clause gives $e_C\ge1-B$. Thus acceptance is at least $1-\E B-\sqrt Q$. A violation excludes NO lengths. Guessing a description and computing the population minimum uses the HC59 Gram calculation, with at most eighteen primitive factors and exact counting \cite{count,acc}. For fixed parameters, all polynomial overhead in $D,n$ has logarithm $o(r^\alpha)$ for the relevant counting exponent $\alpha$ since $\log K=n^{o(1)}$ in I and $\alpha>4/A$ in II. If hard YES lengths were finite, hardwiring exceptions would put $L$ in $\mathsf{NTIME}(2^n/n)$.
+
+Assume $\PP=\NP$. Consider $2\le j\le n$ with $(nK)^j\le2^n$ in both budgets. Every fixed $j$ eventually qualifies. With padding to $2^n$, existence of a violation is in NP by explicit seed enumeration and rational minimization. Existence of a perfect proof extending a prefix is also in padded NP. Compute the largest qualifying hard index on YES lengths, zero otherwise or if none. Recompute earlier indices. Print the lexicographically first perfect table by greedy prefix search only at positive strict records. All calls including $2^r$ prefix decisions cost $2^{O(n)}$ under the collapse. Records are unbounded. The fixed budget in Theorem 3 is eventually included, a contradiction.
+\end{proof}
+\topic{A fixed-description separation}
+Use two identical positive unit clauses, one constant-one feature, $B=U=0$ and weights $1,10$. Then $\delta=1-s$ and
+\[
+                    \min_x(1-x)^2+(1-10x)^2=81/101 .
+\]
+HC59's probability condition fails for this description by its simultaneous lower bound. The new test at $t=32$ succeeds with probability bounded below by a positive constant eventually, by Markov since $81/101<27/32$. Another choice of weights could satisfy both tests. This is no separation of printer hypotheses.
+\newpage
+\titleline{6 \quad What is still missing}
+\topic{The reverse construction}
+For fixed data let $b$ be the vector of $1-B+U_C$ and $R$ the matrix of weighted signed features, so $NQ=\|b-Rx\|^2$. If $P_R$ is orthogonal projection onto its column space, Theorem 3 asks for
+\[
+ \|P_R b\|^2\ge \|b\|^2-N(1-\eta)\delta^2 .
+\]
+The gain required can be small. With one clause, $B=U=0$, it suffices to capture fraction $\eta+2s(1-\eta)-s^2(1-\eta)$ of the squared norm. With many clauses, $\|b\|^2/N$ can be large. A constant fraction of energy captured need not suffice. The printer can tabulate selectors at cost up to $2^r$ entries. We cannot force the displayed inequality with descriptions of the required size. A linear number of tests does not give an encoding of their answers within $D-1$ bits.
+
+\topic{Oracle scope}
+Following U3495 and the semantic-lift distinction of U3493 \cite{hc,lift,aw}, keep the verifier fixed. Tag an EXPSPACE-complete Boolean oracle $O$ with indexed first perfect proof bits, zero on NO lengths. Enumeration uses exponential space. Allow wired oracle gates. With $h=2\pi-1$ from the oracle proof, $B=U=0$, and $W$ the first-true-literal indicators, budget I gives zero residual on every YES length. J holds in this lift. Yet $\PP^O=\NP^O=\NP^{\widetilde O}=\mathsf{EXPSPACE}$ since evaluating the multilinear extension by cube summation uses exponential space. These particular lifts of the conditional implication fail. The sketch inequality itself works for arbitrary fixed real subspaces, including oracle-generated ones. No proof of J or general barrier-crossing separation is obtained.
+
+\topic{Checks}
+The finite program checks cubic masks in two characteristics, moment identities, an erasure bound on a small full mask family and the two-clause calculation. It does not verify the asymptotic theorem. The ledger distinguishes tests, scoped theorems and the open premise.
+\newpage
+\titleline{Sources}
+\small\raggedright
+\bibliographystyle{unsrt}
+\bibliography{HC60}
+\end{document}

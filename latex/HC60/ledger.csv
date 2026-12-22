@@ -1,0 +1,12 @@
+ID,Operation,Status,Charge or scope,Source
+01,Verifier and shared answers,Reused,Fixed unary machine and signed projections,U3495 and U3535
+02,Four-wise masks,Unconditional,4a base-p digits and fixed modulus per budget,U2528 adapted in HC60 Lemma 1
+03,Uniform lower bound,Unconditional,16t^4 D masks and 1/t^2 erasures for fixed budget,HC60 Theorem 2
+04,Population equivalence,Proved equivalence,Fixed positive fractional margin,HC60 Theorem 3
+05,Prior transfer,Proved implication,T implies J,U3536 Proposition 4 and HC60 Theorem 3
+06,Mask evaluation,Scoped,Global counts and at most nine primitive residual features plus mask,HC60 page 5
+07,Population hierarchy,Unconditional within budgets,Up to eighteen primitive factors,U3536 Theorem 5
+08,Record printer,Assumes P=NP,Padded tests and bounded description growth,HC60 Theorem 4
+09,Printer to population improvement,Open,No compression theorem,Hypothesis J
+10,Oracle countermodel,Scoped,Fixed verifier and tagged oracle,U3495 and U3493 distinction
+11,Finite checks,Passed,6817 cubics and 1248 vector tests plus one control,check.py
