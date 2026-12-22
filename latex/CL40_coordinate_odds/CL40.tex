@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\title{Coordinate tests are asymptotically optimal for rare crossings\\
+\large The equality case of CL39 at long horizons and a conditional transfer}
+\author{P versus NP research notes \quad CL40--CL44}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the optimal rare crossing probability to relative error
+smaller than every inverse polynomial for the long experiments in CL38.
+A single-coordinate test supplies the sharp odds. The sign of a
+rounding correction decides the formerly unresolved leading-order
+boundary in this regime. A relative improvement of $1/M$ over an
+explicit benchmark would suffice for a circuit separation. We have
+no proof that such an improvement exists. In particular this is not
+an unconditional separation.
+\end{abstract}
+
+\section{Paired test model}
+Keep the CL35 experiment \cite{prev}. All logs except $\ln$ are binary.
+For even $M$ take the least prime $p\ge\lceil\log M\rceil^3$,
+$k=\lfloor\sqrt p\rfloor$, and $c=\lfloor k/(T\lceil\log p\rceil)\rfloor$
+with the same sufficiently large fixed integer $T$. Let $Y$ be the
+incidence vector of the image of $1,\ldots,k$ under a uniform polynomial
+of degree below $c$ over $\mathbb F_p$. Let $f$ accept sets containing
+such an image of size greater than $k/2$. Take $X^+$ distributed as
+$Y$ conditioned on $|Y|>k/2$ and independently $X^-$ distributed as
+a uniform bit vector $N$ conditioned on $f(N)=0$.
+These inputs embed into HALF-CLIQUE on $M$ vertices as in \cite{scat}:
+a fixed compatibility graph checks a guessed allowed image and its
+containment via positive star bits. Universal vertices and isolates
+pad the clique threshold to $M/2$.
+
+Before seeing pair $i$, a policy observing all earlier pairs chooses
+one monotone fan-in-two AND/OR circuit of at most $B$ gates, with
+constants and arbitrary sharing. Its score increment is
+$Z_i=D_i(X_i^+)-D_i(X_i^-)$. Pairs are fresh and independent.
+A library of $2^b$ policies is fixed before sampling. A selector
+seeing the full list may choose any policy and any prefix of the
+$L$ rounds to reach cumulative score $t$. Let $P^*$ be the maximum
+success probability. History computation, library construction and
+selection are unlimited. Only the test size and advance index are
+bounded. Define
+\[
+ h=\lfloor p^{2/5}\rfloor,\qquad
+ q=1-(1-1/p)^k,\qquad r=q/(1-q).
+\]
+We use $e=(B+1)2^{-\Omega(h\log p)}$ as a generic error, decreasing
+the absolute exponent as needed. Polynomial factors in $p$ are absorbed.
+
+\section{Recovering the single-coordinate odds}
+For any coordinate $i$, $\Pr[X_i^+=1]=q+2^{-\Omega(h\log p)}$
+where the error may have either sign. Indeed inclusion-exclusion
+through orders $c-1,c$ agrees with independent draws by polynomial
+independence, leaving error at most $\binom{k}{c}p^{-c}$.
+The discarded image event has probability $2^{-\Omega(\sqrt p)}$:
+if at least $k/2$ positions repeat earlier values, the expected number
+of $s=\lfloor c/2\rfloor$-sets of repeat positions is at most
+$\binom{k}{s}(k/p)^s$ by guessing predecessors. Each fixed collection
+of equalities is a forest on at most $2s$ positions, hence has
+probability $p^{-s}$. Divide by $\binom{\lfloor k/2\rfloor}{s}$.
+Also $\Pr[f(N)=1]\le p^c2^{-k/2}=2^{-\Omega(\sqrt p)}$.
+
+\paragraph{Approximation estimates used below.}
+Write $a=\Pr[D(X^+)=1]$ and $v=\Pr[D(N)=1]$.
+The CL35 proof, using \cite[Lemmas 2.10--2.12 and 2.18]{ckr}, gives a
+trimmed monotone approximator $A$ with
+\[
+ \Pr[D(X^+)=1,A(X^+)=0]\le e,\qquad \Pr[A(N)=1]\le v+e.
+\]
+At cutoff $h$ each length-$d$ minterm family has at most
+$(6B_*h\log p)^d$ members for an absolute $B_*$. On $X^+$ the union
+of minterms of length at least $d\ge1$ therefore has probability
+at most $4p^{-d/12}$ eventually, by the geometric series with ratio
+$6B_*hk\log p/p\le p^{-1/12}$. These estimates also hold for $D$
+after fixing one input, evaluated on the original laws.
+
+\begin{lemma}[CL40]
+If $v\le2^{-11}$ then $a\le o(q)v+e$ uniformly. If $v<1-e$
+then $a=O(p^{-1/12})+e$.
+\end{lemma}
+\begin{proof}
+It suffices to take the approximation error smaller than $2^{-12}$,
+otherwise enlarge the final error to make the conclusions trivial.
+The second claim follows since $A$ cannot be constant one.
+For the first, unless $A$ is zero, its shortest minterm has length
+$d\ge10$, since $2^{-d}\le v+e$. Consequently
+$a\le4(2p^{-1/12})^d(v+e)+e$.
+\end{proof}
+
+\begin{theorem}[CL41]
+Every permitted test satisfies $\Pr[Z=1]\le r\Pr[Z=-1]+e$.
+\end{theorem}
+\begin{proof}
+Work with uniform $N$ on the negative side, absorbing conditioning
+at the end. It suffices to handle negligible approximation errors,
+say $e<p^{-10}$, since a polynomial enlargement otherwise suffices.
+Call $i$ heavy if $\Pr[D(N_{i\gets1})=1]\ge1-e$, using the error
+threshold of CL40. For each other coordinate,
+\[
+ \Pr[D(X^+)=1,\ X_i^+=1]=O(qp^{-1/12})+e.
+\]
+Indeed approximate $D_{i\gets1}$. Its approximator has no empty
+minterm and needs no coordinate $i$: one can run the construction
+on the other variables, or observe that closure never introduces
+dependence on a dummy variable. For a minterm of length $d$ use
+$2(k/p)^{d+1}$ for its joint occurrence with $i$, since $d+1\le c$.
+Sum the same geometric series.
+
+If $v\ge1-e$ or $v\le2^{-11}$ the result follows directly or by CL40.
+Otherwise take a maximal disjoint family of minterms of $A$ of length
+at most nine. If there are at least $C\log p$ of them for a sufficiently
+large constant $C$, then $1-v\le p^{-2}+e$ by independence, which
+suffices. Otherwise their union meets all short minterms and has
+$O(\log p)$ coordinates. Writing $j$ for the total number of heavy
+coordinates, the preceding joint estimate and the tail from length
+ten give
+\[
+ a\le jq+o(q),\qquad 1-v\le 2^{-j}+pe .
+\]
+The second bound follows by union bounding errors on heavy coordinates.
+If $j=0$ this suffices since $v>2^{-11}$. If $j\ge2$, CL40 gives
+$a=o(1)$ and $j/(2^j-1)\le2/3$, again sufficient.
+
+If $j=1$ with heavy coordinate $i$, put
+$z=\Pr[D(N_{i\gets0})=1]$. Then $v\ge(1+z-e)/2$.
+For $z>2^{-11}$ the strict constant slack in $(1-v)/v$ suffices.
+Otherwise CL40 applied to $D_{i\gets0}$ gives
+$a\le q+o(q)z+e$. At $a=q,v=1/2$ the expression
+$a(1-v)-r(1-a)v$ is zero. Increasing $v$ by $z/2$ decreases it by
+$qz$ there, while increasing $a$ costs at most its increment.
+This proves the result.
+\end{proof}
+
+\section{Sharp rare crossing probability}
+\begin{theorem}[CL42]
+Suppose $B,L$ are polynomial in $M$, $L\ge 5t$, $t\ge M^\epsilon$
+for fixed $\epsilon>0$, and $0\le b\le(1/2-\delta)t\log p$ for fixed
+$\delta>0$. For every fixed $D>0$,
+\[
+ \boxed{ P^*=2^b r^t(1+o(M^{-D})). }
+\]
+\end{theorem}
+\begin{proof}
+CL41 makes $r^{-\sum_{i\le j}Z_i}/(1+e/r)^j$ a nonnegative
+supermartingale for a fixed policy. Stopping at first crossing or $L$
+and taking a union bound gives $P^*\le2^br^t(1+e/r)^L$
+even without polynomial budgets \cite{ville}.
+
+For the lower bound sample each policy as a fresh independent uniform
+coordinate at each round, with steps frozen after crossing. Before
+freezing, the single-policy increments are iid with win and loss
+probabilities $u,w$ and $u/w=r+2^{-\Omega(h\log p)}$ in absolute
+error. Interchange $u,w$. Each path stopped at first crossing has
+original probability $(u/w)^t$ times its swapped probability.
+The swapped drift tends to $1/2$, so by Hoeffding the swapped walk
+crosses by $L$ with probability at least $1-\exp(-\Omega(L))$.
+
+Two sampled policies share the list. For $R=\sqrt p/10$ and one
+current pair, let $F$ be the conditional expectation of $R^Z$ over a
+random coordinate. Pointwise $F\le1+Rk/p\le1.1$, and
+$\E F=1+(R-1)u-(1-1/R)w\to0.55$.
+Hence $\E F^2\le1.1\E F<1$. Conditional on past history the two
+coordinates are independent given the current pair. Thus $R$ raised
+to the sum of the two frozen scores is a supermartingale, also when
+one or both have stopped. The chance both cross is at most $R^{-2t}$.
+Bonferroni subtracts at most $2^{2b}R^{-2t}$, a relative loss
+$2^{-\Omega_\delta(t\log p)}$. Averaging fixes a deterministic library.
+All relative errors are smaller than any inverse polynomial.
+\end{proof}
+
+\begin{theorem}[CL43, CL39 equality in the CL42 regime]
+Let $b=\lfloor\beta t\log p\rfloor$, $\beta\ge0$, $\gamma>0$ and
+$\beta+\gamma=1/2$. For all sufficiently large sizes in CL42,
+$P^*\ge p^{-\gamma t}$ holds exactly when $p<k(k+1)$.
+\end{theorem}
+\begin{proof}
+The difference $r^{-1}-\sqrt p$ is increasing on
+$[k^2,(k+1)^2)$ for large fixed $k$ by differentiation:
+$(r^{-1})'=k(1-1/p)^{k-1}/(p^2q^2)=(1+o(1))/k$
+uniformly. At $p=k^2+k+d$ for $d=\pm1$, expansion gives
+\[
+ r^{-1}-\sqrt p=(d/2-7/24)/k+O(k^{-2}).
+\]
+Indeed $r^{-1}=p/k-1/2-1/(2k)+k/(12p)+O(k^{-2})$ there.
+The middle integer is composite. Thus the sign is fixed on each
+side and $|\log(r\sqrt p)|=\Omega(1/p)$. Since $t/p\to\infty$,
+the rounding of $b$ cannot change the comparison in CL42.
+No assertion about the frequency of the two prime cases is needed.
+\end{proof}
+
+\section{Conditional improvement}
+Use CL38's $B=(M+S_M)^d$, where $S_M$ is unrestricted minimum
+HALF-CLIQUE size, $\ell=\lceil\log(B+p)\rceil$,
+$L=\lceil CM^2 B\ell\rceil$, $t=\lceil100 B\ell/\log p\rceil$ and
+$b=\lfloor(2/5)t\log p\rfloor$, with its same large $C$.
+\paragraph{Benchmark hypothesis H (open).}
+For some fixed positive integer $d$ and infinitely many even $M$,
+$P^*\ge(1+1/M)2^br^t$.
+\begin{theorem}[CL44]
+The earlier adaptive transfer A implies H. H implies
+$\mathrm{NP}\not\subseteq\mathrm P/\mathrm{poly}$ and $\mathrm P\ne\mathrm{NP}$.
+\end{theorem}
+\begin{proof}
+A requires probability at least $p^{-t/20}$. The new threshold is
+$p^{-(1/10+o(1))t}$, eventually smaller. Under a polynomial upper
+bound for $S_M$, CL42 applies and contradicts H.
+\end{proof}
+\paragraph{One-round diagnostic.}
+Let $g$ be the maximum over allowed single tests of
+$\Pr[Z=1]-r\Pr[Z=-1]$. The zero test gives $g\ge0$.
+The exact one-step exponential moment is at most
+$1+(1/r-1)g$. Repeating the stopped upper bound, H requires
+\[
+ g\ \ge\ \frac r{1-r}\big((1+1/M)^{1/L}-1\big)
+ \ \ge\ \frac{r}{2ML}.
+\]
+Thus adaptation alone cannot give H without a single test beating
+the coordinate odds by this additive amount. This is necessary only.
+CL41 now forces $\log S_M=\Omega(h\log p)$. This still entails a strong
+unrestricted lower bound. We have relaxed the demanded success
+probability without proving strict logical weakening. Replacing the
+factor by $1-1/M$ makes success available from coordinates alone
+under polynomial budgets.
+
+\paragraph{Barrier audit.}
+The ordinary gate approximation is essential. An opaque PSPACE-complete
+oracle with access to the free bits can decide $f$, including by
+Boolean queries to an algebraic extension. The comparison fails
+with such unrestricted oracle gates. This does not prove that a
+future proof of H avoids relativization or algebrization \cite{aw}.
+Neither the transfer nor either barrier bypass is established.
+\bibliographystyle{plain}
+\bibliography{CL40}
+\end{document}

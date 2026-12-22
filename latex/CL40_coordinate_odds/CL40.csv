@@ -1,0 +1,7 @@
+ID,Claim,Dependency,Status
+CL40,Small acceptance bounds,CKR closure and CL35,Proved
+CL41,Single-coordinate odds to additive error,CL40 and heavy coordinates,Proved
+CL42,Optimal rare success to relative error,Stopped walks and two-policy overlap,Proved in stated regime
+CL43,CL39 equality away from short horizons,CL42 and integer expansion,Proved in stated regime
+CL44,A implies H implies separation,Open benchmark H,Conditional
+Checks,270 path ratios and 992 boundary tests and 5456 products,CL40.py,Passed

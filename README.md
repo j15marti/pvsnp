@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## CL40–CL44 · The equality case for long HALF-CLIQUE experiments · December 21, 2026
+
+[Paper (PDF)](latex/CL40_coordinate_odds/CL40.pdf) · [LaTeX](latex/CL40_coordinate_odds/CL40.tex) · [Bibliography](latex/CL40_coordinate_odds/CL40.bib) · [Checks](latex/CL40_coordinate_odds/CL40.py) · [Ledger](latex/CL40_coordinate_odds/CL40.csv)
+
+**Conditional improvement. P versus NP remains open.** [CL39](latex/CL35_adaptive_tests/CL35.pdf) left the equality case open. CL42 gives the optimal rare success probability to relative error smaller than every inverse polynomial for polynomial budgets, long horizons and advice below the half coefficient. CL43 decides equality in this regime by comparing $p$ with $k(k+1)$. Two policies sharing a list are handled by a joint stopped-walk bound.
+
+CL44 proves **A ⇒ H ⇒ P ≠ NP**. H asks for just a $1/M$ relative gain over the coordinate benchmark. The paper gives a necessary single-test inequality. H still forces a substantial unrestricted lower bound and is unproved. Strict logical weakening and both barrier bypasses remain open.
+
 ## Incoming tape values and shared circuit evidence · December 21, 2026
 
 [Paper (PDF)](latex/incoming_values_2026-12-21/Incoming.pdf) · [Standalone LaTeX](latex/incoming_values_2026-12-21/Incoming.tex) · [Test guide and results](latex/incoming_values_2026-12-21/README.md) · [Research ledger](latex/incoming_values_2026-12-21/Ledger.csv)
