@@ -1,6 +1,6 @@
 # 04 | Tapes, streaming, time, space, state and movement
 
-[All classes](../README.md) · [Plain-text registry](../LowerBounds.txt) · 172 entries
+[All classes](../README.md) · [Plain-text registry](../LowerBounds.txt) · 173 entries
 
 | Proof | Source | Lower bound and restrictions |
 |:--|:--|:--|
@@ -176,3 +176,4 @@
 | [LB040170](LB040170.md) | Affine Checkpoints §1, 2, 5 | For a one-pass exact Gap-MCSP separator in any fixed raw-bit order, cumulative complete state widths satisfy ∑ b\_i ≥ k(N−k+1−B)/2, even with spliceable nondeterminism. |
 | [LB040171](LB040171.md) | Affine Checkpoints §1, 7 | For Gap-MCSP with a pausable one-way input and one unit-motion work tape, worst shortest YES time is Ωβ(N^(1+β)/log N), even for nondeterministic machines. |
 | [LB040172](LB040172.md) | U3419 | For deterministic random-access SAT time exponent t with mask-free reconstruction of every sufficiently large UNSAT run (shared b, total private r, preprocessing p, query q), both [b+max(p,q) ≥ 1 or r+q ≥ 1] and [b ≥ 1/t² or max(p,q) ≥ 1/t or r+q ≥ 1/t+1/t²] are necessary. |
+| [LB040173](LB040173.md) | U3661 | For every fixed ε&gt;0, almost all parity UNSAT inputs admit no input-adaptive LB040172 representation with both (B+1)max(P,Q) and (R+1)Q ≤ N^(1−ε), even for any fixed finite portfolio. |

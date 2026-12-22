@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Forbidden-region audit and dynamic SAT reconstruction · December 22, 2026
+
+[Audit PDF](latex/forbidden_region_audit_2026-12-22/Audit.pdf) · [LaTeX](latex/forbidden_region_audit_2026-12-22/Audit.tex) · [1,691-entry registry snapshot screen](latex/forbidden_region_audit_2026-12-22/registry_screen.csv) · [Newer U-index inventory](latex/forbidden_region_audit_2026-12-22/newer_index_screen.csv) · [Reproduction](latex/forbidden_region_audit_2026-12-22/ledger.py) · [LB040173](LowerBounds/04/LB040173.md)
+
+**Scoped unconditional U3661–U3662. P versus NP remains open.** The screening covers all 16 lower-bound classes and the 20-channel forbidden-region ledger, preserving the model and source scales. No compulsory crossing by an arbitrary polynomial-time SAT solver is established. Theorem 1 extends LB040172 to input-dependent resource budgets: for each fixed positive slack, almost every input in its parity UNSAT family defeats every charged mask-free reconstruction whose shared-description/preprocessing-query product and total-private/query product both lie below the threshold. Corollary 2 couples any fixed finite portfolio on common inputs. Theorem 3 extends HC68 to uniformly sound dynamic admission menus on a single common window of its new scheduled machine. HC69's concurrent rank and suffix-blocker results are included in the source-scale audit. Neither claim supplies the missing coverage or an unconditional separation.
+
 ## HC69 · Repair rank in shared Boolean circuits · December 22, 2026
 
 [Manuscript PDF](latex/HC69/HC69.pdf) · [LaTeX](latex/HC69/HC69.tex) · [Bibliography](latex/HC69/HC69.bib) · [Finite checks](latex/HC69/check.py) · [Results](latex/HC69/results.txt) · [Resource ledger](latex/HC69/ledger.csv) · [Checksums](latex/HC69/manifest.json) · [HC68](latex/HC68/HC68.tex) · [Shared selectors](latex/shared_selectors_2026-12-22/Selectors.tex)

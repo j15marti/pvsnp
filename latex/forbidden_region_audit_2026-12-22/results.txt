@@ -1,0 +1,4 @@
+1691 unique LB entries across 16 classes
+273 newer U-index records (272 distinct IDs); includes algorithms and equivalences
+U3392 appears twice in the source index; both records preserved for provenance.
+No inference of unrestricted lower-bound applicability from classification alone.

@@ -1,0 +1,417 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\poly}{\operatorname{poly}}
+\title{Common Forbidden Regions and Dynamically Sized SAT Reconstruction}
+\author{P versus NP research program}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This note screens the 1,691-entry lower-bound registry and the earlier
+twenty-channel forbidden-region ledger against one hypothetical polynomial-time SAT solver. No compulsory separation follows.
+A scoped refinement of LB040172 shows that even input-dependent choices
+of reconstruction budgets cannot cover more than a vanishing fraction
+of a particular parity-based UNSAT family below both charged product thresholds.
+We also give a uniform menu extension of the HC68 clock, making
+compatible sound admission tests fail on a common window rather than
+on potentially unrelated infinite sequences. Both conclusions are
+unconditional in their stated models. Neither establishes $\PP\ne\NP$.
+\end{abstract}
+
+\section{Separate the three scales}
+Let $N$ denote the actual explicit SAT encoding length, $m$ a succinct
+hierarchy parameter, and $S$ a unary evidence budget where applicable.
+Assume $\PP=\NP$ only when explicitly stated. Then a single correct
+uniform SAT decider has time $O(N^t)$ for some fixed finite $t$.
+It is not guaranteed to have $t<2$, sublinear workspace, a short
+ordinary address decoder, or a prescribed accepting proof representation.
+These are separate hypotheses.
+
+For the HC68 verifier, the full formula contains $2^{m+O(\log m)}$
+bits up to polynomial factors. Even $N$ time on that explicit encoding
+costs $2^{m+O(\log m)}$. Polynomial time in $N$ thus does not give
+a hierarchy speedup below $2^m$. For the signed evidence language,
+polynomial time in the unary budget permits $S^a$ for an unrestricted
+fixed exponent $a$. In U3524 the strict exclusion is
+$\alpha+j\beta<j+1$ with $0\le\beta<1$ and fixed allowed $j$.
+There is no supplied conversion from SAT collapse to these exponent
+and space requirements.
+
+\section{A dynamic, same-input reconstruction bound}
+Use precisely LB040172 (U3419) \cite{mask}. Fix an exact deterministic
+SAT decider of worst-case polynomial time on explicit formulas in its
+zero-initialized logarithmic-word bit-addressed RAM model (read-only
+random-access input, constant probes per step serialized, charged
+mutable metadata). Fix the clocked decoder or a uniform interpreter
+for its charged description. Every proposed representation consists of
+a common string $w$ and private strings $d_j$ for interior checkpoints.
+The decoder at time $j$ gives the correct control and the correct
+values of all words whose next access is a read before overwrite.
+Other answers are arbitrary. There is no mask, liveness bit or free
+writer index. Use the same conventions for preprocessing immutable
+caches and fresh query scratch as LB040172. The representation and its
+resource bounds may depend on the entire input. A layout or a decoder
+program chosen for that input must be included in the charged data,
+and its interpretation charged in the chosen fixed model.
+
+Write
+\[
+ B=|w|,\qquad R=\sum_j |d_j|,\qquad
+ P=\max(1,\text{preprocessing time}),\qquad
+ Q=\max(1,\text{per-query time}).
+\]
+The maxima are over the relevant checkpoints and legal queries for the
+given representation (the prescribed control and data interfaces
+included). If a clock bound is exceeded, reject the proposed
+representation in the corresponding bounded test. This truncation
+does not affect a valid representation within its declared cap.
+
+Use the exact parity family of LB040172. For $z\in\{0,1\}^h$
+encode $y_0=0,y_h=1$, and $y_i=y_{i-1}\oplus z_i$ by the two
+appropriate equality or disequality clauses. Write a common fixed
+literal-slot layout, with unary counts and fixed-width indices in the
+stated encoding. Its length $N=\Theta(h\log(h+2))$ does not depend
+on $z$. It is UNSAT exactly when $z$ has even parity.
+
+\begin{theorem}[Dynamic product floor]\label{dynamic}
+For every fixed $0<\epsilon<1$, among uniformly distributed even
+$z$ the probability that there exists a valid representation satisfying
+both
+\[
+ (B+1)\max(P,Q)\le N^{1-\epsilon},
+ \qquad (R+1)Q\le N^{1-\epsilon}
+ \tag{1}
+\]
+tends to zero as $h\to\infty$. This permits different budgets and
+different charged programs at every input. The decoder interface and
+SAT machine remain fixed. It does not assume efficient acquisition.
+\end{theorem}
+\begin{proof}
+We first recall the quantitative fixed-cap argument of LB040172,
+Sections I--II. If $b,r,p,q\ge0$ obey
+\[
+ B\le N^b,\quad R\le N^r,\quad P\le N^p,\quad Q\le N^q,
+ \quad
+ b+\max(p,q)<1,\quad r+q<1,
+\]
+then choose $\lambda>\max(0,p-q)$ sufficiently close to that lower
+endpoint so that, with
+\[
+ \beta=\max(b,r-\lambda,0),\qquad
+ v=\max(p,q+\lambda),
+ \quad \beta+v<1.
+\]
+Such a choice exists because $v=q+\lambda$ and
+$\beta+v=\max(b+q+\lambda,r+q,q+\lambda)$.
+Take checkpoints at one residue modulo $\lfloor N^\lambda\rfloor$
+having minimum total private data. They retain at most
+$N^{r-\lambda+o(1)}$ bits, with the initial blank configuration
+independently available and the last block ending at the halt.
+A sorted directory of the nonempty records and control metadata costs
+$N^{\beta+o(1)}$ bits. Their local block tests cost $N^{v+o(1)}$,
+including the cache, dictionary, predecessor queries and bit costs.
+The exact last-write test, including the virtual zero write, demands
+a subsequent intervening write for every earlier disagreeing write.
+It gives a sound predicate $\exists W\forall c\exists s\,D(z,W,c,s)$,
+where the guessed time horizon is bounded by the fixed solver clock.
+Each local test replays a constant number of blocks with consistent
+inputs and fresh scratch. Soundness follows by induction on the actual
+deterministic history: a wrong claimed read has a most recent
+disagreeing write with no intervening write. Honest representations
+satisfy the test by the mask-free contract.
+
+For clarity, the density consequence is stronger than failure of
+all-input coverage. Fix $W$. For each of polynomially many challenges
+$c$, the OR over $s$ of the accepting decision paths of $D$ is a
+DNF of width $K\le N^{v+o(1)}$ on the $h$ source bits.
+The conjunction of these DNFs is contained in even parity, by soundness.
+With $L_0$ denoting their number padded to at least two, the
+multi-switching lemma cited in LB040172 \cite{st} yields a common
+partial decision tree at random restriction rate $\rho=1/(96K)$
+and depth $\lfloor\rho h/4\rfloor$, except with probability
+at most $L_0 4^{-\lfloor\rho h/4\rfloor}$.
+Except with probability $\exp(-\Omega(\rho h))$ at least
+$\rho h/2$ variables survive the initial restriction. On each good
+leaf at least $\rho h/4$ survive the extra tree. Converting the
+remaining small decision trees to CNFs gives width at most
+$\lceil\log_2 L_0\rceil$. All satisfying assignments are isolated
+in that remaining cube because parity changes under any single-bit
+flip. In random variable order, each coordinate of an isolated
+assignment is forced with probability at least the reciprocal of the
+CNF width: there is a clause where that coordinate is the unique true
+literal, and it is forced when all other literals have been assigned
+first. Encoding unforced coordinates only gives a prefix-free code.
+Consequently conditional satisfying density is at most
+$2^{-\Omega(\rho h/\log(L_0+2))}$.
+Averaging gives a bound $2^{-N^{1-v-o(1)}}$ up to polynomial
+factors for a fixed $W$. Union over at most
+$2^{N^{\beta+o(1)}}$ certificates still tends to zero, since
+$\beta+v<1$. Conditioning on even parity costs only a factor two.
+This is the fixed-cap density estimate, with all constants allowed to
+depend on the fixed machine and caps.
+
+Now assume (1) for a particular input and representation.
+Take the base-$N$ logarithms of $B+1,R+1,P,Q$. Round each up to
+the next multiple of some fixed rational $0<\eta<\epsilon/4$.
+All rounded exponents belong to a fixed finite set in $[0,1+\eta]$.
+For the resulting quadruple,
+\[
+ b+\max(p,q)\le1-\epsilon+2\eta<1,
+ \qquad r+q\le1-\epsilon+2\eta<1.
+\]
+Apply the fixed-cap density estimate to each eligible quadruple and
+take a finite union. The argument counts all candidate shared data,
+including any dynamic program or directory, within each quadruple.
+It does not pick a different hard input after seeing the representation.
+The bound remains $o(1)$, as asserted.
+\end{proof}
+
+\begin{corollary}\label{joint}
+For any finite set of fixed polynomial-time SAT deciders and fixed
+charged decoder interfaces satisfying the preceding model, a fraction
+$1-o(1)$ of the same even parity inputs has no representation
+satisfying (1) for any member of the set.
+In particular simultaneous $N^{o(1)}$ costs in all four channels
+fail, and simultaneous costs at most $N^{1/2-\delta}$ fail for
+each fixed $\delta>0$ sufficiently below $1/2$.
+\end{corollary}
+\begin{proof}
+Take a finite union of the exceptional sets from Theorem~\ref{dynamic}.
+In the second assertion use $\epsilon<2\delta$ to absorb constants
+and the added one in $B+1,R+1$. The first follows by fixing any
+$0<\epsilon<1$ and taking sufficiently large lengths.
+\end{proof}
+
+LB040172 also gives the separate global-cap condition
+\[ b\ge 1/t^2\quad\text{or}\quad \max(p,q)\ge 1/t\quad\text{or}\quad r+q\ge 1/t+1/t^2 . \]
+Its proof uses a different hierarchy argument. We do not conclude that
+its hard inputs coincide with the parity density bound.
+
+The density estimate is an all-representations bound, so canonical
+indexing, collision repair, per-input growth and choosing different
+reconstruction parameters are all allowed when charged. An
+unrestricted SAT solver is not required to reconstruct a history in
+this format. The parity family itself has a direct small parity
+algorithm; the hard task here is reconstruction, not deciding parity.
+No claim is made that the parity inputs coincide with HC68 hard
+lengths or its common challenge formulas. Combining these two
+bounds on one actual input would require a further transfer.
+
+\section{A common-window extension of the adaptive clock}
+The previous argument couples all budget choices on the same explicit
+input. A different kind of coupling is possible on the hierarchy
+source of HC68 \cite{hc}, Theorems 6 and 12 (U3646). Keep the
+unary delayed-diagonal language, verifier, schedule and terminal
+anchor of HC68 unchanged. We construct a new finite machine and
+use its own padded scheduled index, rather than identify its hard
+intervals with those of the previously scheduled machine.
+
+Let $D(i,m,k,y)$ be a single fixed uniform admission algorithm
+with arbitrary finite index $i$ and proposal $y$. Its operations,
+calls to the bounded verified SAT portfolio $W_k$, clocks and
+interpretation are paid. Assume the following scope condition:
+for every $i,m,k,y$, acceptance implies that $m$ is a YES length
+whenever the $W_k$ calls made in this computation are exact.
+For an admission algorithm independent of the portfolio, require
+ordinary unconditional soundness. This condition must be proved
+for every index of the menu. An arbitrary purported sound checker
+is not an admissible menu.
+
+\begin{theorem}[Synchronized dynamic menu]\label{sync}
+For any such fixed uniformly sound menu, there is a scheduled
+HC68-style machine that on every sufficiently late assigned block
+either has a verified missed SAT parent as in HC68 or has a clean
+interval $[v,2v]$ of YES lengths with the existing long-branch
+bounds and short-branch exclusions. On the same short window,
+every indexed proposal in the menu whose full check fits
+\[
+ A(m)=\left\lfloor 2^{m-\lceil\log_2(m+2)\rceil^5}\right\rfloor
+\]
+native steps (including guessing and framing $i,y$ and all
+portfolio calls) fails to admit. The short window contains
+$[v,v+\Omega(\log^3 v)]$. Under $\PP=\NP$ all sufficiently
+late assigned blocks satisfy the second alternative, with a fixed
+eventual portfolio exponent.
+\end{theorem}
+
+\begin{proof}
+Use the original HC68 finite-machine construction and add a
+nondeterministic short branch. Select a target in the same short
+window (the current layer and next $\lceil\log_2(v+2)\rceil^2$
+layers, clipped to the block). Guess length-framed $i,y$ and
+execute the fixed menu with the intrinsic target cap $A(m)$.
+Reject on overflow. The cutoff is independent of $v$ once
+$m,i,y,k$ are fixed. Select the native interpreter before
+defining this budget. Clocking and administrative overhead may
+be bounded by a polynomial in $m$ times $A(m)$; the large
+logarithmic reserve absorbs it since $m-v=O(\log^3 v)$.
+The resulting total per-branch time is below
+$2^n/\sqrt n$ throughout the current layer for large $v$.
+Every explicitly formed SAT call fits $2^M$ where $M$ is the
+block end. Replay of earlier blocks uses the same spacing and
+parent-defect test as HC68, now at the new machine's padded
+index. Neither the verifier nor its terminal anchor is changed.
+
+On a clean block all portfolio calls are exact. Any new hit
+aimed at its current layer therefore implies YES there, as
+required in HC68. Any hit aimed ahead persists to the next
+layer because the forward horizon is nondecreasing, the
+intrinsic cap does not shrink, and $k$ is fixed in the block.
+The old branches retain their soundness and persistence.
+The HC68 suffix induction now applies to their union:
+$ a_1=0$, final layer YES, terminal hit, and a first hit
+$j\ge2$. The layer starting at $v$ just before it is YES
+but has no hit. The terminal anchor is not reachable from its
+long window; hence $2v<M$. All admissible successes in both
+windows are excluded there, including every new menu index
+and proposal, regardless of its description or parameter
+choice within the cap. The calibrated clock increments only
+for verified missed parents, so the original stabilization
+argument under $\PP=\NP$ applies.
+\end{proof}
+
+One may combine any finite list of already-proved sound
+admissions by selecting an index, or use an unbounded
+uniformly sound schema. This does not put arbitrary lower bounds
+on the same input. A lower bound is not an admission checker.
+It only becomes useful in this construction when an independently
+sound admission implication for the actual fixed hierarchy source
+is supplied, with all time and description costs accounted for.
+
+\section{Screening the archive}
+The accompanying ledger attaches a primary model-transfer question
+to each of the 1,691 registered LB entries at commit
+\texttt{bfca3722506712fe6e92a3da0f263989c1b1210c}.
+It is a class-level screening of every registry statement, not
+an independent rederivation of every proof.
+The supplemental ledger preserves U3389--U3660 (272 distinct IDs, 273
+records because the source has two U3392 entries) as of commit
+\texttt{07e923e86b9a68f1bb8507bc77fd927d4be0d546}. These include
+algorithms and equivalences, not solely lower bounds. The most relevant
+signed-evidence, clock and shared-selector results were screened in more depth.
+
+\small
+\begin{longtable}{p{.10\linewidth}p{.12\linewidth}p{.68\linewidth}}
+\toprule Class&Count&Reason a direct transfer is not established\\\midrule\endhead
+00&17&Hard total functions may lack NP membership; other bounds are linear, relative or nonuniform.\\
+01--03&151&Promises, optimality, fixed gate bases, degree, depth and structural hypotheses need preservation.\\
+04--05&193&Space, cumulative memory, reconstruction, tape access and branching restrictions are not supplied by polynomial time.\\
+06--07&366&Queries, communication and advice floors require compulsory interfaces; final decisions can discard intermediate answers.\\
+08--09&371&Rank, tensor and polynomial degree can be high for small ordinary Boolean circuits.\\
+10--11&346&Proof formats, certificate completeness, compact clocks and diagonal scale must be matched.\\
+12--13&159&Maze, game, cover and counting lower bounds refer to fixed observation or decomposition tasks.\\
+14--15&88&Reductions, output lengths and other resource hypotheses must be charged on the actual source.\\
+\midrule Total&1691&No automatic crossing established.\\\bottomrule
+\end{longtable}
+\normalsize
+
+The full twenty-channel ledger of the chain-rule and forbidden-region
+manuscripts \cite{chain,unified} can be evaluated as follows.
+\small
+\begin{longtable}{p{.27\linewidth}p{.36\linewidth}p{.29\linewidth}}
+\toprule Channel&Scoped exclusion or criterion&Missing implication from collapse\\\midrule\endhead
+1--3. Lipton--Viglas, FLMV, Williams&Time--space restrictions; time exponent below $2\cos(\pi/7)$ at subpolynomial space; general product exponent $\varphi$ in the matching model \cite{williams}&A small time--space pair for the same solver.\\
+4. Information transfer&Insufficient charged crossing transcript&Mandatory cut and recovery.\\
+5--6. Cumulative memory, materialization&Sequential CM $\Omega(N^2/\log^2 N)$ or footprint of retained bits&Superpolynomial amplification or mandatory simultaneous storage.\\
+7. Kannan compiler&$u_d+tB_d<d$ contradicts matched fixed-degree hardness&Uniform exponent ratio $(d-u_d)/B_d\to\infty$ for same source.\\
+8--10. FWLD, B-FWLD, Levin conservation&Construction/replay shorter than its authenticated exclusion budget&Affordable exact generation and coverage within the original clock.\\
+11--12. Levin immunity, oracle-Levin&Sound infinite hard-string subset or large matched oracle speed gap&Such subset or gap.\\
+13. Overlapping kernels&Fast reconstruction of the same missing block&Compulsory cheap recovery despite cancellation.\\
+14. Sparse semantic coverage&Low-cost sound admissions on enough actual inputs&Coverage, not merely checking a supplied certificate.\\
+15. Plateau&Unbounded retained contraction&Nonsummable computational gain, not numerical identity.\\
+16. Rank coverage&Small authenticated quotient deficit&Bound for arbitrary equivalent ordinary implementations.\\
+17. Big Theta CLOCK&Authenticated synthesis cheaper than hardness&Actual short synthesis.\\
+18. Chain rule&Contradict retained conditional information under matched clocks&Independent hard data with all shared costs charged.\\
+19--20. Solver, auditor contracts&Violation of independent completeness or deadline&No error follows from a correct negative bounded admission or too-small timeout.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Which bound is closest to a separation?}
+The dynamic reconstruction bound is interesting because its first
+product threshold contains no solver exponent. It excludes the
+same subcritical allocation for every finite $t$ without selecting
+a larger hierarchy depth. But collapse guarantees no such allocation.
+Replaying an arbitrary time-$N^t$ machine from the beginning is
+polynomial and may cost $N^t$ per query.
+
+The strongest source-specific bound is the HC68 common challenge
+(U3646--U3648). Under collapse its clock stops at $k_*$.
+It then enforces the absence of A--E proposals up to
+$K_v=2^{\lfloor v/(C(k_*+1)^6)\rfloor}$ across its long window.
+The common explicit challenge of Theorems 7--8 defeats every
+small address circuit of size $S=2^{\lfloor(\log_2 K_v)/16\rfloor}$,
+and any short correction dictionary has to pay for the many
+distinct disagreements. Its explicit formula may have length
+$\poly(m)\lceil(S+5)/\log_2 m\rceil$. Polynomial time on this
+formula need not produce an $S$-bit address circuit. The existential
+contradiction would need compulsory coverage for this actual
+challenge, not an unrelated low-rank or parity instance.
+
+U3652--U3654 exclude balanced integer-product representations
+and sufficiently accurate low-rank Boolean approximations even after
+the indicated simultaneous replacements. In U3642 and LB080039
+linear ordinary circuits still have large balanced-cut rank, so
+rank hardness alone cannot be converted into a superpolynomial
+ordinary gate bound.
+
+HC69 (U3655--U3660) \cite{hc69}, added concurrently, sharpens this
+comparison. On its enlarged clean-interval common challenge,
+if $h$ is the minimum gate-column rank modulo affine inputs on
+the retained selected addresses, and $E$ is the omitted set,
+\[
+       (r+h+2)^2+|E|\log_2(t_{\mathrm{occ}}+2)\ge cS .
+\]
+Here $r$ is address width and $t_{\mathrm{occ}}$ counts literal
+occurrences, not the SAT time exponent. The rank equals partial
+multiplicative complexity after minimizing over all equivalent
+ordinary circuits. This handles cancellation and fan-out, but
+does not upper-bound the minimized rank of a polynomial-time
+solver's result in the succinct parameter. HC69 also provides
+a common affine-repair challenge and a sufficient indexed
+suffix-blocker format, without proving coverage. Its separate
+oracle tests and its exponential-scale unique-witness
+countercontrol give additional reasons against a generic
+collapse-to-small-rank inference. None yields mandatory
+entry on the actual source.
+
+A numerical profile such as time exponent $10$, space exponent
+$3$ and cumulative-memory exponent $13$ evades the old numerical
+time--space and cumulative-memory floors wherever their respective
+models match. It is only an allocation, not an exhibited SAT
+decider. The conditional HC68 and Levin statements, and the
+restricted structural bounds, require additional input-specific
+premises. Williams's square-root-space simulation \cite{sqrt}
+does not simultaneously guarantee a polynomial-time simulation with
+the reduced space. The one-writable-tape two-fifths-power result
+has unrestricted simulation time \cite{one}.
+Neither supplies the missing pair of bounds.
+
+The next viable transfer would establish, for every eventual fixed
+clock, at least one affordable sound admission on infinitely many
+of its actual clean blocks, or would show that collapse forces
+the dynamic reconstruction inequality (1) on enough parity inputs
+in the same model. Both remain open. The diagonal and clock arguments
+alone can function in collapse-oracle worlds; ordinary local Boolean
+verification or a hash directory is not proof of a nonrelativizing
+or nonalgebrizing separation \cite{aw}.
+
+\begin{thebibliography}{9}
+\bibitem{mask} LB040172, U3419. \href{https://github.com/j15marti/pvsnp/blob/bfca3722506712fe6e92a3da0f263989c1b1210c/LowerBounds/04/LB040172.md}{Mask-free SAT reconstruction}, 17 December 2026.
+\bibitem{hc} HC68. \href{https://github.com/j15marti/pvsnp/blob/bfca3722506712fe6e92a3da0f263989c1b1210c/latex/HC68/HC68.tex}{Synchronized SAT checks and overlapping Boolean updates}, 22 December 2026.
+\bibitem{hc69} HC69. \href{https://github.com/j15marti/pvsnp/blob/07e923e86b9a68f1bb8507bc77fd927d4be0d546/latex/HC69/HC69.tex}{Repair rank in shared Boolean circuits}, 22 December 2026.
+\bibitem{chain} \href{https://github.com/j15marti/pvsnp/blob/bfca3722506712fe6e92a3da0f263989c1b1210c/latex/chain_rule_lipschitz_squeeze.tex}{Chain-rule Lipschitz squeeze}, full forbidden-region ledger.
+\bibitem{unified} \href{https://github.com/j15marti/pvsnp/blob/bfca3722506712fe6e92a3da0f263989c1b1210c/documents/unified_forbidden_regions_2026-12-09/manuscript.tex}{Unified Forbidden-Region Squeezes}.
+\bibitem{st} R. A. Servedio and L.-Y. Tan. \href{https://www.cs.columbia.edu/~rocco/Public/ST17itcs.pdf}{What circuit classes can be learned with non-trivial savings?}, Theorem 2, as cited in LB040172.
+\bibitem{williams} R. Williams. \href{https://people.csail.mit.edu/rrw/automated-lbs.pdf}{Alternation-Trading Proofs, Linear Programming, and Lower Bounds}, ACM TALG 2013, Theorem 4.11.
+\bibitem{sqrt} R. R. Williams. \href{https://arxiv.org/abs/2502.17779}{Simulating Time With Square-Root Space}, STOC 2025.
+\bibitem{one} OpenAI. \href{https://github.com/openai/math/blob/main/lean/docs/137.md}{One-tape time simulation in two-fifths-power space}, formalization scope, 2026.
+\bibitem{aw} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A New Barrier in Complexity Theory}, ACM TOCT 2009.
+\end{thebibliography}
+\end{document}

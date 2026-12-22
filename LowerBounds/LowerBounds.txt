@@ -1,7 +1,7 @@
 LOWER BOUNDS
 P versus NP research archive | 17 December 2026
 
-1,691 entries across 16 restriction classes.
+1,692 entries across 16 restriction classes.
 Each ID is LB followed by a two-digit restriction class and a four-digit serial number.
 For example, LB040001 is the first entry in class 04. Its proof is in 04/LB040001.md.
 Each entry contains a bound, its scope and the source identifier. Open the proof for the complete hypotheses.
@@ -14,7 +14,7 @@ RESTRICTION KEY
 01  Boolean circuits under promises or minimum-size conditions (33)
 02  XOR/AND circuits, nonlinear gates and gate substitutions (53)
 03  Restricted gate bases, structure, depth and formulas (65)
-04  Tapes, streaming, time, space, state and movement (172)
+04  Tapes, streaming, time, space, state and movement (173)
 05  Branching programs, decision trees and automata (21)
 06  Probes, query access, observation and anti-checkers (207)
 07  Communication, storage, advice, coding and interfaces (159)
@@ -384,6 +384,7 @@ LB040169  |  U3269  |  Exact deterministic or nondeterministic Gap-MCSP on one o
 LB040170  |  Affine Checkpoints §1, 2, 5  |  For a one-pass exact Gap-MCSP separator in any fixed raw-bit order, cumulative complete state widths satisfy ∑ b_i ≥ k(N−k+1−B)/2, even with spliceable nondeterminism.
 LB040171  |  Affine Checkpoints §1, 7  |  For Gap-MCSP with a pausable one-way input and one unit-motion work tape, worst shortest YES time is Ωβ(N^(1+β)/log N), even for nondeterministic machines.
 LB040172  |  U3419  |  For deterministic random-access SAT time exponent t with mask-free reconstruction of every sufficiently large UNSAT run (shared b, total private r, preprocessing p, query q), both [b+max(p,q) ≥ 1 or r+q ≥ 1] and [b ≥ 1/t² or max(p,q) ≥ 1/t or r+q ≥ 1/t+1/t²] are necessary.
+LB040173  |  U3661  |  In LB040172's charged RAM reconstruction model, for every fixed ε>0 almost all parity UNSAT inputs admit no input-adaptive representation with both (B+1)max(P,Q) and (R+1)Q ≤ N^(1−ε), simultaneously for any fixed finite portfolio.
 
 [05] BRANCHING PROGRAMS, DECISION TREES AND AUTOMATA
 
