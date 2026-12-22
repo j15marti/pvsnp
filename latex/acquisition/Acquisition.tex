@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\poly}{\mathrm{poly}}
+\title{First acquisition on extractor-generated SAT challenges}
+\author{Research note following U3663 and U3664}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\noindent The goal is to charge cyclic reuse when inputs may be read
+directly. We give a near-full charge in the length of a generating
+input. Direct reading matches its leading term. This does not give
+a superpolynomial lower bound or a separation of P and NP.
+
+\section{An explicit family with small successful fibers}
+Use binary logarithms. At length $m$ write $r=m+O(\log m)$ for
+the seed and address width and $t\ge1$ for a polynomial bound on
+literal occurrences in the HC69 verifier. Each seed $z$ gives a 3-CNF
+on bits of one table $f:\bits^r\to\bits$. For YES lengths there is
+a perfect table. Write $G_f$ for the set of seeds passed by $f$.
+
+Take $n=m^2$, $k=2r$ and $\eta=1/(8t)$. By Guruswami, Umans and
+Vadhan \cite[Theorem 1.3]{guv} there is an explicit extractor
+\[
+ E:\bits^n\times\bits^d\longrightarrow\bits^r,\qquad
+ d=O(\log n+\log(1/\eta)).
+\]
+Indeed take output fraction one half and $\gamma=1/2$. The entropy
+condition $k\ge 2cd$ and error condition $\eta>\exp(-\sqrt n)$
+hold eventually. One may round the error down to a power of two.
+For every $x$, form $F_x$ by conjoining the verifier clauses on
+$E(x,u)$ for every $u\in\bits^d$, identifying identical addresses.
+Preserve repeated positions when counting successes. All $F_x$ are
+satisfiable at a YES length. The input $x$ is an index, not a claim
+that deciding these guaranteed YES instances is NP-hard.
+
+\begin{theorem}\label{fiber}
+If $|G_f|/2^r\le p$, fewer than $2^k$ indices $x$ satisfy
+\[
+ \Pr_u[E(x,u)\in G_f]>p+\eta.
+\]
+This holds simultaneously for every such $f$, with no bound on their
+number or on how they were selected.
+\end{theorem}
+\begin{proof}
+Otherwise choose $X$ uniform on $2^k$ successful indices. With an
+independent uniform $U$, membership in $G_f$ distinguishes $E(X,U)$
+from uniform with advantage above $\eta$, contradicting extraction.
+\end{proof}
+This is the standard extractor sampling argument. The application
+below uses it on the entire set of indices compatible with a single
+physical computation record. Unlike U3663 \cite{msg}, no challenge
+tuple needs to be found by search.
+\newpage
+\section{Two different ways the premise holds}
+\paragraph{Unconditional intervals with a sparse output convention.}
+Use U3613, U3639--U3640 and U3658, specifically the conclusion
+$D\ge1/2$ in HC69 Sections 10a--10b \cite{hc65,joint,hc69}.
+There are infinitely many YES intervals where this holds for the
+specified small exponential integer circuits of total formal
+multiplicity at most $r$, with $D$ the expected number of failed
+clauses. A table of polynomial support is in this class. Sum, over
+its support, the product of the $r$ one-coordinate point indicators.
+At sums take coordinatewise maxima of multiplicities. The zero
+table may use a zero coefficient. Thus $D\le t(1-|G_f|/2^r)$ gives
+$p=1-1/(2t)$. In particular $p+\eta<1$.
+
+Return any satisfying assignment on queried addresses, with zero
+on all other addresses. Its support is at most $t2^d$. Therefore
+every such returned table can solve fewer than $2^{2r}$ indices,
+regardless of the solver's internal operations. This is about the
+complete returned function. Zero extension and the address lookup
+are part of that output convention. A nonzero default on a large
+set is outside this sparse argument.
+
+\paragraph{Clean intervals with arbitrary polynomial address circuits.}
+Separately use U3646--U3647 and U3655--U3656 \cite{hc68,hc69}.
+At a sufficiently late clean YES interval with fixed portfolio exponent
+and $m\in[v,2v]$, every ordinary fixed polynomial-length address
+circuit has success below $2m^{-10}$. Otherwise
+$O((r+1)m^{20})$ independent translations and Hoeffding's bound,
+followed by a union bound over $2^r$ starts, give success above
+$m^{-10}$ at every start. The entire mask list and copies of the
+circuit fit the exponential Mode A cap, a contradiction.
+Here $p=2m^{-10}$, so even one fifth success suffices eventually.
+The same proof permits any fixed $2^{o(m)}$ length bound.
+This case permits arbitrary answers outside the queried set.
+Existence of infinitely many such clean intervals is not assumed
+as an unconditional result. The two interval arguments need not
+refer to the same lengths.
+
+\paragraph{Scale.}
+The proofs also allow $n=2^{\lfloor m/\lceil\log(m+2)\rceil\rfloor}$.
+Then $d=o(m)$, the same entropy requirement holds, and
+$\poly(n,m)=2^{o(m)}$ fits both applications. The number of
+explicit test positions may be a large polynomial in $n$.
+\newpage
+\section{Charge arbitrary cyclic feedback by replay}
+Take $R$ indices of $n$ bits each. A fixed deterministic replay rule
+receives one self-delimiting transcript. It must produce, in sequence,
+an eligible address function for each index. Immediately after committing
+to the function for one index it may see that index in full, for free.
+It can choose the next unreleased index from its current state.
+It has no other access to unreleased data except through the transcript.
+The transcript can be chosen by an omniscient encoder. Charge any
+external selection of decoder, order, wiring, stop time or correction
+that is not reproducible by the rule. A committed function must be
+determined on all addresses before the release.
+
+\begin{theorem}\label{replay}
+For each fixed transcript, fewer than $2^{Rk}$ tuples have all
+committed functions successful as in Theorem~\ref{fiber}. For uniform
+independent indices the probability of any successful prefix-free
+transcript of length at most $R(n-k)-s$ is at most $2^{-s}$ for $s\ge0$.
+In particular a scheme covering all tuples requires worst-case length
+at least $R(n-k)$.
+\end{theorem}
+\begin{proof}
+At each node the fixed transcript and already released values determine
+the next index and function. There are fewer than $2^k$ successful
+values for that index. Multiply the branching bounds over the $R$
+levels. Prefix freeness bounds the number of short records by
+$2^{R(n-k)-s}$. Divide by $2^{Rn}$.
+\end{proof}
+
+\paragraph{Implementation.}
+A decoder may ask arbitrary adaptive parity questions on the whole
+tuple, including future indices. Charge the rank of their rows on
+unreleased coordinates at first acquisition. Subtract known terms,
+including earlier releases, and supply a bit only for a row independent
+of the retained equations. Re-reduce after each release. Gaussian
+elimination reconstructs all other replies. For a reproducible
+query and termination rule the novel bits can be parsed online.
+For variable stopping depending on released values use an explicit
+length header of $O(\log(Rn+2))$ bits for the packed replies, since
+each innovation reduces the remaining affine dimension by one.
+Common and private advice is framed separately. Other Boolean replies
+may always be recorded literally. Repeated reads of an input bit need
+only one record. This counts information, not the work of elimination.
+For $q$ explicit rows of width $Rn$, even recomputing the basis after
+every operation takes polynomial time in $q+Rn$ by ordinary elimination.
+
+This also covers simultaneous outputs by recording all acquisitions
+before any release. For XOR of all inputs, giving a receiver the
+others without charge would violate the replay premise. Reading them
+instead pays for the relevant coordinates. Recording all $Rn$ input
+bits always suffices for replay of a correct fixed deterministic
+algorithm. Thus the leading term here is attainable whenever such an
+algorithm is available.
+\newpage
+\section{An internal gate bound and its reverse test}
+Consider a binary Boolean circuit $C(X,i,a)$, where $X$ is the entire
+tuple, $i$ the requested row and $a$ the address. For each $X,i$ it
+must give a successful eligible function. This includes a circuit
+which evaluates a full solver followed by the sparse dictionary.
+Define $h$ as its number of nonlinear binary gates, allowing free
+affine operations. Ignore unused selector codes or give them fixed
+semantics when testing agreement.
+
+\begin{corollary}
+The rank over $\mathbb F_2$ of the input forms on $X$ in an affine
+normalization of the nonlinear operands and final output exceeds
+$R(n-k)$. Consequently $2h+1>R(n-k)$. The same bound holds after
+arbitrary equivalent resynthesis on all valid inputs.
+\end{corollary}
+\begin{proof}
+Each binary operation is affine plus at most one product of its
+arguments. Express the two operands of each product and the final
+output as affine forms of the primary inputs and previous products
+as in U3655. Collect their $X$ coefficients in a matrix of rank $b$.
+All $2^{Rn-b}$ inputs of any one coset of its kernel give identical
+functions for every $i,a$, by induction over gates. Theorem~\ref{fiber}
+bounds this number strictly below $2^{Rk}$. There are at most $2h+1$
+rows. No wire is counted again for additional fan-out.
+\end{proof}
+
+\paragraph{Stronger form with free preprocessing.}
+Write $z=(i,a)$. In the vector space of functions on all valid
+$(X,z)$ over $\mathbb F_2$, quotient by the entire subspace
+$\{u(X)\oplus v(z)\}$. Let $g$ be the dimension spanned by the
+gate functions in this quotient. Then
+\[
+                 2g+1>R(n-k).
+\]
+Indeed retain gates in topological order only on a dimension increase.
+Every operand of a retained gate is a sum of earlier retained
+signals and $u(X)\oplus v(z)$. The same is true of the output using
+all retained signals. Sending the two $u$ bits for each retained gate
+and one for the output determines the entire row as a function of
+$z$. The $2^{2g+1}$ possible messages must cover $2^{Rn}$ tuples,
+each message covering fewer than $2^{Rk}$. This proof grants arbitrary
+preprocessing separately on both sides, even if the decomposition is
+expensive to find. Affine gates cannot increase the dimension.
+Equivalently, subtract the row and column at fixed base points and
+add back the corner over $\mathbb F_2$ to realize the quotient.
+This is a bound on the composed lookup operation, including the
+interface interpreting the assignment.
+
+\paragraph{Reverse tests.}
+The factor two in this counting argument is real in general. With
+$2h$ address bits the function
+$\bigoplus_{j=1}^h(x_{2j-1}\oplus a_{2j-1})(x_{2j}\oplus a_{2j})$
+has $2^{2h}$ different address functions by their linear coefficients.
+The mixed monomials at distinct products are independent modulo
+pure functions. This example is not a solver. An arbitrary oracle gate can instead
+return the entire requested bit from $(X,i,a)$ with no such operand
+normalization. Boolean queries to its multilinear extension retain
+this shortcut. This tests the scope of the gate argument only.
+It does not show that a separation evades either barrier.
+
+\newpage
+\section{The explicit problem and the physical bill}
+Use SAT with clauses of size at most three and at most three
+occurrences per variable. Replace each occurrence of an original
+variable by a distinct copy. For $j>1$ copies impose the directed
+cycle $\neg y_i\lor y_{i+1}$ with indices modulo $j$. A mixed
+cycle has a forbidden one-to-zero transition. Conversely equal copies
+satisfy every implication. Each original assignment therefore has
+one consistent lift and a satisfying assignment projects back.
+Each copy occurs once in an original clause and twice on the cycle.
+This proves NP-completeness by reduction from ordinary 3-SAT and
+membership in NP. The binary clauses matter \cite{tovey}.
+
+For $L=t2^d$, generate the extractor list, compute all labeled
+addresses and sort the at most $L$ records lexicographically.
+Keep occurrence numbers for the inverse map. Sorting and indexing
+cost polynomial time and $O(L(r+\log(L+2)))$ bits of record storage
+by merge sorting, in addition to generator workspace. There are
+at most $L$ copies and $L$ added clauses. Serialized copy indices
+cost $O(L\log(L+2))$ bits. Prefix search needs at most $L+1$ decisions.
+Simplify fixed variables by substitution to retain the occurrence
+restriction, detecting the empty clause directly. A dictionary scan
+costs $O(Lr)$ gates per requested address. For $R$ copies of the
+experiment pay for all $R$ constructions and decision calls, or
+account for actual shared work. Any polynomial-time solver yields
+a polynomial-size circuit for the composed operation by ordinary
+time unrolling for polynomial $R$. Conversely no short decoder
+for unqueried addresses is required of a decision algorithm.
+
+The proved floor is linear in the generating input. The explicit
+instance can be much longer. Even a hypothetical solver reading every
+index once and then using polynomial work is compatible with the
+inequality. The missing step would have to force cheaper acquisition
+or a different forbidden resource profile. The result does not turn
+a guaranteed YES family into a decision lower bound.
+
+\paragraph{Compact provenance under the collapse assumption.}
+Given an explicit polynomial-size eligible $f$ and a successful $x$,
+the same $x$ can be recovered from $f$ and $O(k+\log n)$ auxiliary
+bits in polynomial time assuming P equals NP. Break $x$ into blocks
+of $b=k+\lceil\log(n+1)\rceil+1$ bits, padding at the end, and regard
+them as coefficients of a polynomial over $\mathbb F_{2^b}$. For each
+other successful index the difference has fewer than $n$ roots.
+Fewer than $2^k n$ points are excluded. Store one good point, the
+value and an irreducible modulus. Test success by enumerating the
+polynomially many seeds. Another matching index is an NP question,
+so under the assumption one can find a good point by prefix search
+and recover the unique index the same way. A modulus can be found
+using polynomial-time irreducibility testing and the same search.
+The full description of $f$ is charged. This is exact isolation
+inside a small fiber, not compression of the whole record.
+\small
+\begin{thebibliography}{9}
+\bibitem{guv} V. Guruswami, C. Umans and S. Vadhan,
+\href{https://users.cms.caltech.edu/~umans/papers/GUV06.pdf}{Extractors and condensers from univariate polynomials}, Theorem 1.3.
+\bibitem{tovey} C. Tovey, \href{https://doi.org/10.1016/0166-218X(84)90081-7}{A simplified NP-complete satisfiability problem}, 1984.
+\bibitem{hc65} \href{https://github.com/j15marti/pvsnp/blob/main/latex/HC65/HC65.tex}{HC65}, Sections 13--14a.
+\bibitem{joint} \href{https://github.com/j15marti/pvsnp/blob/main/latex/joint_acceptance_2026-12-22/Joint.tex}{Joint acceptance}, Section 6C.
+\bibitem{hc68} \href{https://github.com/j15marti/pvsnp/blob/main/latex/HC68/HC68.tex}{HC68}, Sections 10--10a.
+\bibitem{hc69} \href{https://github.com/j15marti/pvsnp/blob/main/latex/HC69/HC69.tex}{HC69}, Sections 3, 10a--10b, 11--12.
+\bibitem{msg} \href{https://github.com/j15marti/pvsnp/blob/main/latex/shared_messages_2026-12-22/Messages.tex}{Shared messages}, Theorem 1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,11 @@
+operation,charge,scope
+extractor,2^d evaluations of poly(n) time each,GUV theorem 1.3
+verifier,t*2^d occurrences,HC69 original seeds with repetitions
+indexing,O(L*(r+log(L+2))) record bits,L=t*2^d plus generator workspace
+bounded occurrence,at most L fresh variables and L implication clauses,exact projection
+witness search,at most L+1 decision calls per instance,substitute fixed variables
+lookup,O(L*r) gates per request,zero outside the sample
+replay,at most R*n raw bits suffice,external choices framed separately
+affine innovations,one bit per new independent reply,elimination work separately polynomial
+mixed gate dimension,2g+1 greater than R(n-2r),arbitrary pure preprocessing granted
+isolation,O(2r+log n) extra bits,table description paid and efficient recovery assumes P=NP

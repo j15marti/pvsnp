@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## First acquisition on extractor-generated SAT challenges · December 22, 2026
+
+[PDF](latex/acquisition/Acquisition.pdf) · [LaTeX](latex/acquisition/Acquisition.tex) · [Resource ledger](latex/acquisition/ledger.csv) · [Finite checks](latex/acquisition/check.py) · [Results](latex/acquisition/results.txt)
+
+**U3665 and U3666 are scoped unconditional results. P versus NP remains open.** Extractor-generated lists replace random list selection. Charging first acquisition permits cyclic reuse and free release of earlier inputs after the corresponding answers are fixed. Even with arbitrary separate preprocessing, the composed lookup needs more than (R(n−2r)−1)/2 independent mixed gate functions. On U3658 intervals this applies to any satisfying assignment with zero outside the sample. Arbitrary polynomial address extensions use the separate HC68 clean interval premise. Reading the whole generating input fits the bound.
+
 ## Shared messages and five batches of Boolean repairs · December 22, 2026
 
 [Note PDF](latex/shared_messages_2026-12-22/Messages.pdf) · [LaTeX](latex/shared_messages_2026-12-22/Messages.tex) · [Finite checks](latex/shared_messages_2026-12-22/check.py) · [Results](latex/shared_messages_2026-12-22/results.txt)

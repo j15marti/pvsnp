@@ -1,0 +1,5 @@
+Fixed tests and maximum fiber 16 2
+Largest joint successful fiber for a fixed transcript 2
+Occurrence splitting cases 1728
+Distinct rows with h products verified for h=1 through 4
+Mixed quotient ranks verified for h=1 through 3
