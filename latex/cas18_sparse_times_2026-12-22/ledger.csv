@@ -1,0 +1,15 @@
+Step,Inputs,Charged resource,Result,Scope,Provenance
+1,Fixed self-input controller and unary budgets,Full training simulation interpreter and trial materialization,Exponential lower bound on K_n,Conditional on P=NP,CAS-17 Sections 2-5
+2,Explicit paired Horn formulas,All cell and intermediate atoms,Unique true model and companion refutation,Unconditional on stated source,CAS-17 Section 2 and CAS-18 Section 1
+3,General acyclic positive Horn core,Leaf circuits depth and maximum decreasing dependency chain,At most L(d k) clipped components,Unconditional existential bound on support representations,U3580 and CAS-18 Theorem 1
+4,Explicit independent rails,Input word length M and all circuit description bits,M-bit worst-case unsplit flat support,Explicit-data flat model only,U3581 and CAS-18 Proposition 2
+5,Backward flat proof,Indexed support test and local cone arithmetic,Full unique indexed model,Unconditional for early frozen tableau,CAS-18 Lemma 3
+6,Macro proof or exact head circuit,Union of valid locals or last-write tests,Full ordinary indexed model,Conditional on P=NP,U3530 and CAS-18 Lemma 3
+7,Finite predictors,All descriptions and at most b*m exceptions,Majority after disjoint test packing,Unconditional finite combinatorics,Lipton-Young and Harvey-Olver and CAS-18 Lemma 4
+8,Partial pins on active times,One hint circuit per sample plus independent bounded masks and tree parameters,One deterministic predictor per description,Conditional on P=NP for ordinary circuit,CAS-18 Lemma 5
+9,One residue partition per bit,Tables multiplexing predictor copies signatures and freeze time,One bit works for every stride and budget,Conditional on P=NP,CAS-18 Theorem 6
+10,Failure of sparse hardness,Charged Sigma4 and Sigma5 oracle wires,Exact head and indexed model respectively,Unconditional simulation with stated oracles,CAS-18 Section 5
+11,Eventual zero on original program,K_n or absence of required disjoint samples infinitely often,P unequal to NP,Open sufficient premise H18,CAS-18 Corollary 7
+12,Modified clock using learner index,Full bounded runtime on modified source,Equivalence with sparse hardness,Unconditional equivalence on different program,U3579 and CAS-18 Proposition 8
+13,Fixed ordinary source with EXP query gates,Query lengths encodings and extension field arithmetic,Specified lifted implications fail,No general bypass,CAS-18 Section 6 and Aaronson-Wigderson Definition 2.3
+14,Finite components counted in results.txt,Exact fractional arithmetic and deterministic seeded examples,Local checks only,No asymptotic evidence,check.py
