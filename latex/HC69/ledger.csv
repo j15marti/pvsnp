@@ -19,3 +19,5 @@ id,operation,status,charge,scope_or_remaining_question,reference
 18,Separate rank countercontrol,Unconditional counting family,All normalized coefficient bits and complete table enumeration,No NP realization proved,Proposition 16
 19,Division by zero,Diagnostic,Charge denominator and trap handling,No verified SAT error follows from trap,Section 13
 20,Reproducibility,Finite only,Four executable modules and captured output,No asymptotic claim from trials,Section 14
+21,Repeated hard witnesses,Conditional countercontrol,Normalized circuits and unary padding and full witness scan,Generic fast witness verification cannot force low rank under equality,Proposition 17
+22,All-NO trigger,Unconditional schedule control,Shifted target rule and long cap and new assigned index,No infinite occurrence on original progression proved,Proposition 18

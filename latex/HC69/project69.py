@@ -121,3 +121,32 @@ def selector_counts():
 
 if __name__=='__main__':
     selector_counts()
+
+
+def schedules():
+    total = no_yes = shifted = clean = 0
+    for n in range(2, 15):
+        for hits in product((0, 1), repeat=n):
+            total += 1
+            yes = hits[1:] + (1-hits[0],)
+            assert (not any(yes)) == (hits[0] == 1 and not any(hits[1:]))
+            no_yes += int(not any(yes))
+            if hits[0]:
+                last = max(i for i, flag in enumerate(hits) if flag)
+                assert not yes[last]
+            if hits[0] and not hits[1]:
+                continue
+            shifted += 1
+            assert any(yes)
+            if hits[-1] != yes[-1] or any(h and not y for h, y in zip(hits, yes)):
+                continue
+            clean += 1
+            assert not hits[0] and hits[-1]
+            start = hits.index(1) - 1
+            assert yes == tuple(int(i>=start) for i in range(n))
+    print("Schedule masks:", total, "all-NO:", no_yes, "shift-compatible:", shifted,
+          "clean suffix checks:", clean)
+
+
+if __name__ == "__main__":
+    schedules()

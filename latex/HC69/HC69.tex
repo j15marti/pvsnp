@@ -402,9 +402,41 @@ Theorem~\ref{progress} increases a rank on a finite list. It can stop with many 
 
 The local parent-child equivalence also applies to explicitly wired oracle circuits by pinning inputs. For the oracle in Section 12 a fixed polynomial witness finder exists by prefix search. Thus a mechanism based solely on this local equivalence cannot guarantee unbounded progress in both access models.
 \newpage
+\titleline{13a \quad A witness that resists the rank target}
+The assumption $\PP=\NP$ would make prefix search inexpensive at the physical length. It would also make a very hard truth table easy to specify by a uniform program. This distinction matters for the use of easy witnesses \cite{ikw}.
+
+\begin{prop}\label{witness}
+Assume $\PP=\NP$. There is an ordinary deterministic verifier on unary inputs $1^m$, taking $O(2^m)$ time with a $2^m$-bit witness, which has exactly one accepting witness at each length. On all sufficiently large lengths the witness, viewed as a function of its $m$ address bits, still has minimum rank $2^{\Omega(m)}$ after arbitrary deletion of at most one quarter of its positions.
+\end{prop}
+\begin{proof}
+On $a$ address bits set $D=2^a$. Use the counting argument of Proposition~\ref{counter}. For a sufficiently small fixed positive rational $c$ there exists a table at distance greater than $D/4$ from all circuits with at most $\lfloor c\sqrt D\rfloor$ ANDs. In physical length $D$, deciding whether a given prefix extends to such a table is in $\Sigma_2^\PP$. Guess the table, universally quantify the normalized affine coefficient string, and compare on all $D$ inputs. Give $D$ in unary. Every test has fixed polynomial cost. Under the assumption this decision is in $\PP$, so bitwise prefix search computes the first such table in time $O(D^b)$ for some fixed integer $b\ge1$, with defaults at small lengths.
+
+Set $a=\lfloor m/(2b+2)\rfloor$. Require the witness to consist of consecutive copies of that table. Its construction and comparison fit $O(2^m)$ time by sequential scanning and rewinding the short table, with amortized counters. The hard table generation takes $o(2^m)$ time. Only one witness is accepted. After deletions at least one copy retains at least three quarters of its bits. A low-rank circuit on the retained positions would, by Theorem~\ref{gate}, give a circuit with equally few ANDs. Pinning the high address bits to that copy contradicts the distance bound.
+\end{proof}
+
+This verifier recognizes all unary lengths. It need not have the special internal structure of the hierarchy verifier. The argument rules out a general inference from fast verification and the collapse alone to subexponential witness rank.
+\newpage
+\titleline{13b \quad Is a block with no YES layer necessary?}
+Write $a_i$ for the hit bits of the scheduled computation and $L_i$ for membership at the $J$ layers. Recall $L_i=a_{i+1}$ before the last layer and $L_J=1-a_1$. Thus
+\[
+    (\forall i\ L_i=0)\quad\Longleftrightarrow\quad
+                     (a_1,\ldots,a_J)=(1,0,\ldots,0).
+\]
+A weaker sufficient trigger for a search error in the original HC68 schedule is just $a_1=1$. Take the last hit. It cannot target a future layer by persistence. If it is nonfinal its successor is missed, so the target is NO. If it is final its target is NO by $a_1=1$. Thus some bounded test was wrong. The same reasoning applies to any nonfinal descent $a_i=1,a_{i+1}=0$. These triggers have not been forced on infinitely many original blocks.
+
+\begin{prop}\label{shift}
+A change to the scheduled code makes an all-NO block impossible while retaining the long-window conclusion needed in Theorem~\ref{cond}.
+\end{prop}
+\begin{proof}
+Keep the same fixed source. Schedule a new padded machine index using HC68's calibration and only its long-window proposals. At a layer starting at $u$ extend the horizon to $3u$, clipped to the block. At the first layer only, forbid targeting the first layer itself. Keep cap $K_u$. This constant horizon change preserves the time estimate of HC68 Section 7, since $m\le3u$ and the test depends on the target, proposal and clock. A first hit at layer one now persists to layer two even without a clean block. Thus every sufficiently late assigned block has a YES layer.
+
+On a clean block all hits propagate and the terminal shortcut still applies. Let $u$ start the layer immediately preceding the first hit. All layers from there are YES, and its zero hit excludes every permitted proposal through $3u$. The terminal layer must start later. If $u$ starts layer one take $v$ to be the next start, otherwise take $v=u$. Then $2v\le3u$ eventually and no proposal on $[v,2v]$ fits $K_u$. Under a stopped clock $K_u\ge2^{\Omega(v)}$, enough for Section 11.
+\end{proof}
+The modified progression need not be the original one. The all-NO trigger therefore depends on more than the existence of common challenges or the clock equivalence.
+\newpage
 \titleline{14 \quad Reproduction and limitations}
 \topic{Finite checks}
-Run \texttt{python3 check.py} from the paper directory with Python 3.10 or later and assertions enabled. The selector tests exhaust all four-port truth rows and signed three-literal examples including repeated keys. The quota and forest programs exercise changing trial tables. The gate tests compare partial-function minima under gate generation and independent-column generation. The small-bias tests enumerate a tiny family and check affine coverage. The projection checks compare completed clauses and suffix blockers on satisfiable instances, test the equality chain, and verify an interpolation identity on small two-tag examples.
+Run \texttt{python3 check.py} from the paper directory with Python 3.10 or later and assertions enabled. The selector tests exhaust all four-port truth rows and signed three-literal examples including repeated keys. The quota and forest programs exercise changing trial tables. The gate tests compare partial-function minima under gate generation and independent-column generation. The small-bias tests enumerate a tiny family and check affine coverage. The projection checks compare completed clauses and suffix blockers on satisfiable instances, test the equality chain, and verify an interpolation identity on small two-tag examples. A schedule check enumerates the all-NO trigger and its shifted control.
 
 The files \texttt{results.txt}, \texttt{ledger.csv} and \texttt{manifest.json} separate outputs, resource hypotheses and copy checks. None of the tests simulates the asymptotic hierarchy schedule. No claim of formal verification or of priority is made.
 

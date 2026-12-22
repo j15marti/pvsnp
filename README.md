@@ -10,6 +10,8 @@
 
 **Projection and scope.** Theorem 9 indexes all stages without recursively multiplying predecessor indices, provided minimal nonextendible patterns have small width and sound shared tags. Theorem 12 proves a separate unconditional interval bound for bounded formal multiplicity. Theorem 15 refutes both oracle lifts of the stated fixed-source conditional implication. It does not prove the ordinary premise.
 
+**Two checks on proposed next steps.** Proposition 17 shows that even under P = NP a verifier running in time $O(2^m)$ can have a unique witness of exponential rank after any quarter of the addresses are removed. Section 13b shows that one first-layer hit would suffice for an error on the original schedule. A modified schedule preserves the long-window argument and always has a YES layer. Neither control forces a miss on the original progression.
+
 ## What a shared selector must certify · December 22, 2026
 
 [Manuscript PDF](latex/shared_selectors_2026-12-22/Selectors.pdf) · [LaTeX](latex/shared_selectors_2026-12-22/Selectors.tex) · [Finite checks](latex/shared_selectors_2026-12-22/check.py) · [Results](latex/shared_selectors_2026-12-22/results.txt) · [Ledger](latex/shared_selectors_2026-12-22/ledger.csv) · [Prior work on overlapping verifiers](latex/joint_acceptance_2026-12-22/Joint.tex)

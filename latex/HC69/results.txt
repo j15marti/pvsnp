@@ -16,3 +16,4 @@ Selector rows, exact extension split and IP, columns 2 matrix pairs 16
 Selector rows, exact extension split and IP, columns 3 matrix pairs 64
 Selector rows, exact extension split and IP, columns 4 matrix pairs 256
 Selector rows, exact extension split and IP, columns 5 matrix pairs 1024
+Schedule masks: 32764 all-NO: 13 shift-compatible: 24573 clean suffix checks: 91
