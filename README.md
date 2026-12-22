@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Gate splits in ranked resolution · December 22, 2026
+
+[12-page paper](latex/gate_splits_2026-12-22/Splits.pdf) · [LaTeX](latex/gate_splits_2026-12-22/Splits.tex) · [Checks and provenance](latex/gate_splits_2026-12-22/) · [Earlier ranked version](latex/ranked_clauses_2026-12-22/Ranked.pdf)
+
+**Conditional separation only.** The original program, checker and clock are unchanged. U3533 allowed $2^{\lfloor n/(4d)\rfloor}$ essential clauses. Sorting requests for earlier lines removes quadratic scans. With $2^{o(n)}$ local descriptions the new theorem allows up to $2^{(1-\epsilon)n/d}$ weighted cases for each fixed $0<\epsilon<1$. Different clauses can split on different wires. The old premise implies the new one. Existence of the ordinary certificates and strict logical weakness on the fixed inputs are open.
+
+**Oracle tests.** For the specified fixed-source lift, one Boolean oracle collapses both target separations. Even without case splits, a supplied true invariant with constant gate-incidence pathwidth requires at least $(T+1)L$ query and answer bits to certify under soundness for finite oracle changes, including multilinear queries. This distinguishes an ordinary proof step from its two oracle versions. It does not bound all invariants or establish either barrier bypass for a completed P versus NP proof.
+
 ## TR92–TR95 · Local conservation without endpoint recovery · December 22, 2026
 
 [Seven-page paper](latex/TR92_local_flow/TR92.pdf) · [LaTeX](latex/TR92_local_flow/TR92.tex) · [Checks](latex/TR92_local_flow/check.py) · [Results](latex/TR92_local_flow/results.txt) · [Ledger](latex/TR92_local_flow/ledger.csv)

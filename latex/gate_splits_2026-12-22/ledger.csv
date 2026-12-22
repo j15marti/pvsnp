@@ -1,0 +1,21 @@
+operation,scope,source,status,resource_or_limit
+01,U3483,../conditional_proof_carrying_fixed_source.tex,source,Original search and explicit checker
+02,U3533,../ranked_clauses_2026-12-22/Ranked.tex,baseline,Same input and stage clock
+03,U2762,../../research/three_spine_agents/B4_lsc_resource_transfer/2026-12-15_053018Z_adaptive_isolated_bit_local_capital_decode.md,method,Isolation only
+04,U3495,../HC51_overlap_votes/HC51.tex,fixed-source convention,Proposition 6 does not apply without a new construction
+05,U3522,../signed_support_2026-12-21/Support.tex,precedent,Oracle gate arity
+06,U3526,../shared_evidence_2026-12-21/Anchors.tex,precedent,Separate oracle and ordinary transfer
+07,U3078,../../research/three_spine_agents/C4_cas_diagonal_magnification/2026-12-16_054707Z_self_referential_single_oracle_length_isolation.md,precedent,Transcript replay for compatible extensions
+08,Arity audit,https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-04_2118Z_ALT_CHARGED_ARITY_ORACLE.md,comparison,All argument wires explicit
+09,Oracle audit,https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-03_084823Z_REDTEAM_SPARSE_ALGEBRAIC_ORACLE.md,comparison,Fix the access convention
+10,Weighted tickets and prefixes,Splits.tex Lemmas 1 and 2,unconditional test and conditional search,Count slack of twice the number of maps
+11,Assembly,Splits.tex Lemma 3,unconditional,Two sorts to route prior references
+12,Clock,Splits.tex Theorem 4,conditional,Existence of the ordinary packages remains open
+13,Induced width,Splits.tex Proposition 5,sufficient criterion,No bound on the actual residual widths
+14,Fixed gate-site lift,Splits.tex Theorem 6,scoped oracle result,Actual oracle branch count can exceed the site price
+15,Transcript fibers,Splits.tex Theorem 7,scoped oracle result,Soundness for every finite variant of the supplied invariant
+16,Incidence pathwidth,Splits.tex Proposition 8,scoped result,Gate relations retain their identity and the layout is specified
+17,Proof validation,https://github.com/marijnheule/drat-trim,implementation comparison,DRAT rules not used
+18,Proof logging,https://github.com/arminbiere/cadical,implementation comparison,No bound inferred from practical solver behavior
+19,Circuit layout,https://github.com/berkeley-abc/abc/blob/master/src/base/abci/abcBalance.c,implementation comparison,Balancing alone gives no cost bound
+20,Finite tests,check.py and results.txt,experiment only,Prefix code example is finite

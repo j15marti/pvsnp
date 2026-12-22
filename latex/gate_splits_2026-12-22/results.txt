@@ -1,0 +1,6 @@
+Clause and cut pairs: 37448
+Routed reference slots: 2268
+Toy request lists: 14
+Shares meeting all toy thresholds: 254
+Multilinear decompositions: 40960
+Finite checks only. No conclusion on the asymptotic premise.

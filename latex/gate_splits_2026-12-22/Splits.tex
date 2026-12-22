@@ -1,0 +1,274 @@
+% Standalone. Compile with Tectonic or twice with XeLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.97in,headheight=16pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{183449}
+\definecolor{teal}{HTML}{00665D}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Gate splits in ranked resolution}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Gate splits in ranked resolution}
+\fancyhead[R]{\small\sffamily\color{teal}FIXED SOURCE}
+\fancyfoot[L]{\small\sffamily 22 December 2026}
+\fancyfoot[R]{\small\sffamily Proof complexity \quad / \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\pc}{H_{\rm PC}}\newcommand{\rc}{H_{\rm rank}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\pg}[2]{\newpage{\small\sffamily\bfseries\color{teal}#1\par}\smallskip
+{\LARGE\sffamily\bfseries\color{ink}#2\par}\medskip}
+\begin{document}
+\newcommand{\hs}{H_{\rm split}}
+\newcommand{\xo}{\mathcal O}
+\newcommand{\xt}{\widetilde{\mathcal O}}
+\newcommand{\es}{\mathsf{EXPSPACE}}
+\newcommand{\cost}{\operatorname{cost}}
+{\small\sffamily\bfseries\color{teal}PROOF COMPLEXITY \quad / \quad RESEARCH NOTE\par}
+\medskip
+{\raggedright\fontsize{24}{28}\selectfont\sffamily\bfseries\color{ink}Gate splits in ranked resolution\par}
+\medskip
+{\large\itshape A larger expansion budget and two oracle tests for a fixed run\par}
+\medskip
+
+\textbf{Status.} Conditional separation. The open step concerns ordinary circuits describing one particular rejecting computation. The oracle results below are unconditional statements about explicitly defined variants.
+
+\hd{The question}
+A program accepts only after reading an explicit proof that its own bounded execution rejects. Soundness forces rejection. If the program could obtain a valid proof before timeout, this would give a contradiction. We ask how much of that proof can be left for a hypothetical polynomial-time SAT algorithm to construct.
+
+A small admission circuit specifies a family of ranked clauses. Subsumption removes redundant clauses. Each remaining clause may call for its own set of case splits, with separate proofs for different answers. Let $W$ count the cases with the charges on page~3, let $s$ bound each local description and let $d$ be the fixed stage exponent on page~2. We prove
+\[
+ \boxed{\quad \pc\ \Longrightarrow\ \rc\ \Longrightarrow\ \hs\ \Longrightarrow\ \PP\ne\NP.\quad}
+\]
+The premise $\hs$ asks for a sequence of lengths on which
+\[
+  \frac{n-d\log W}{\log(n+s+2)}\longrightarrow +\infty .
+\]
+For example, $s=2^{o(n)}$ and $W\le 2^{(1-\epsilon)n/d}$ suffice for any fixed $0<\epsilon<1$. The prior ranked budget was $2^{\lfloor n/(4d)\rfloor}$ records. Even without splits, sorting the requests for earlier proof lines lets the exponent approach $n/d$. This is a quantitative relaxation. Strict logical weakness on the fixed inputs is unknown.
+
+\hd{What the oracle tests show}
+One Boolean oracle makes the specified gate-count premise true and collapses both target separations. For a supplied invariant in that example, even a verifier with access to both Boolean and multilinear queries needs exponential communication on every accepting path if it is sound under finite changes of the oracle. Even at constant incidence pathwidth, the ordinary conversion to a short proof fails in this oracle example. The lower bound concerns that invariant. An alternative invariant remains possible. Counting every actual branch instead removes the cheap split in this example.
+
+\pg{01 \quad SOURCE AND CHECKER}{What the search program must print}
+All logs are binary. We use the fixed proof-carrying source of U3483 and the ranked convention of U3533. The construction below spells out the assumptions on the implementation. Fix the implementation and its constants throughout.
+
+\hd{Computation}
+The ordinary universal machine $U$ reads a self-delimiting prefix program on an $n$-bit string $x$ and simulates it on the entire string for $2^n$ simulated steps. Invalid codes and timeouts give zero. A fixed single-tape implementation writes the answer at the origin and idles to $T=2^{cn}$ actual steps, for a sufficiently large fixed integer $c$. Positions are cyclic modulo $L=8T$. The genuine computation has no wraparound interference. Records come from a finite alphabet with a total radius-one update rule. The final origin record indicates acceptance or rejection.
+
+\hd{Invariant}
+Let $1\le w\le L$ be unary. A circuit $C(t,p,z)$ permits words $z$ of $w$ records starting at position $p$. All authentic initial windows must be permitted. For $t<T$, if the three successive $w$-windows of a word of length $w+2$ are permitted at $p-1,p,p+1$, the updated middle window must be permitted at $(t+1,p)$. At $(T,0)$ every permitted word must start with a rejecting record. Induction on actual time puts every authentic window in the permitted set and hence proves rejection.
+
+The fixed polynomial-time compiler builds a Boolean circuit testing for a violation using free selector, address and word bits. Invalid challenges return zero. Let $F(x,w,C)$ consist of its Tseitin clauses and a unit clause asserting a violation. Use elementary Boolean gate definitions of fan-in at most two. The checker $R(x,y)$ reconstructs $F$ and accepts $y=(1^w,C,\pi)$ exactly when $\pi$ explicitly refutes it by resolution with weakening and optional tautological axioms. All indices, literal lists and framing count. Soundness gives $R(x,y)=1\Rightarrow U(x)=0$.
+
+\hd{Search}
+At stage $k\ge1$, $G$ tries every program of length at most $k$ on $(x,1^{2^j})$ for $0\le j\le k$, each from scratch for $2^k$ steps. Only a halted candidate whose explicit output passes $R$ causes acceptance. The cost through stage $k$ is $O((n+2^k+1)^d)$ for a fixed integer $d\ge1$. This includes fewer than $2^{k+1}(k+1)$ trials at stage $k$, input preparation, universal simulation, bitwise output and checking. Fix such a $d$ before stating the budgets.
+
+Put $x_n=e_G0^{n-|e_G|}$. Acceptance before timeout would give $R(x_n,y)=1$ and therefore rejection. Thus $U(x_n)=0$ for every valid length. The proof must reach this same checker before timeout to contradict correctness.
+
+\pg{02 \quad LOCAL PROOFS}{Paying for different cuts separately}
+A clause is a set of literals over variables of $F=F(x_n,w,C)$. Use an admission circuit $A(a,z)$ on a record $a=(r,D,I)$ and a witness $z$. The fields are a nonnegative binary rank, a clause, and a canonical list of sites. Each site is an individual variable or a primitive gate of the violation circuit. The latter exposes the variables on its immediate input wires. Constants contribute no variables. Form $X(a)$ by taking the union, with duplicates removed. For $u$ individual sites and $g$ gate sites set
+\[
+ q(a)=u+2g,\qquad |X(a)|\le q(a).
+\]
+The inequality uses the ordinary basis. The syntactic charge can overcount shared pins. In the ordinary model each gate site can instead be replaced by its distinct individual pins at no increase in case count for a fixed cut.
+
+\hd{Admission}
+A valid key is admitted if some witness makes $A$ accept. Use fixed field widths and unique checked encodings, including padding. Between distinct rank-clause pairs use dominance by weakly lower rank and subclause, requiring at least one strict comparison. For identical pairs prefer the shorter site list, breaking ties lexicographically. Write $a'\preceq a$ for dominance or equality. This is a finite partial order. Its minimal admitted records $K_*$ have at most one representative per clause. Require an admitted empty clause.
+
+\hd{Local obligation}
+For every $a\in K_*$ and every assignment $\alpha$ to $X(a)$ require an explicit derivation of
+\[
+ D(a)\vee B_\alpha,\qquad
+ B_\alpha=\bigvee_{v\in X(a)}\begin{cases}v&\alpha(v)=0,\\ \neg v&\alpha(v)=1.\end{cases}
+\]
+Here and below disjunction takes set union. Use $F$ and any admitted premises of strictly smaller rank. Each extra premise carries its full key and witness. These premises may be redundant. No circuit selecting the proofs is required.
+
+The description of $(1^w,C,A)$ including all ports and widths costs at most $s$ bits. Each key, witness and local derivation including its extra references separately fits $s$ bits. Use
+\[
+ W=\sum_{a\in K_*}2^{q(a)}.
+\]
+Hypothesis $\hs$ is existence of such data along an unbounded sequence with the limit on page~1. Equivalently, the slack $n-d\log W$ eventually dominates every fixed multiple of $\log(n+s+2)$ along that sequence. No computable sequence or rate is assumed.
+
+\pg{03 \quad CERTIFICATE DISCOVERY}{Finding only what the checker will need}
+\begin{lem}[Weighted isolation]\label{isolate}
+At unary cap $s$ and $0\le b\le n$, there is a $\Sigma_3^{\PP}$ test, also with any fixed prefix of its outer guess, with the following guarantees. If admissible data exist with $W\le2^b$, it accepts. Every accepting outer package supplies admissible data with $W\le(b+1)2^{b+1}$.
+\end{lem}
+\begin{proof}
+A ticket consists of a minimal record $a$ and an arbitrary $q(a)$-bit string. Use a common polynomial-length encoding with unique padding. There are exactly $W$ tickets, independent of admission-witness multiplicity. Guess $b+1$ binary linear maps to $b+1$ bits. Require every ticket to be alone among tickets in its bucket for some map.
+
+For $W\le2^b$, one random map fails a fixed ticket with probability at most $(W-1)2^{-b-1}<1/2$, by a union bound on differences. Independent maps therefore suffice with positive probability by a second union bound over tickets. Conversely, assigning each ticket its first isolating map and bucket is injective. This is the isolation argument of U2762 and U3533 applied to padded pairs. It does not test exact cardinality.
+
+The outer guess specifies the maps, the package, and an empty key and witness. Check syntax and reconstruct $F$. One universal challenge gives a record, a witness and an assignment to its exposed variables. On a valid admission and assignment, the existential reply must give a witnessed strict dominator or a valid local derivation.
+
+A second challenge gives an admitted ticket candidate and a different candidate colliding with it for each map, with admission witnesses for all records. Candidates need not yet be minimal. If well formed and all collisions hold, demand a witnessed dominator of at least one underlying record. This excludes exactly the failures of isolation among minimal tickets. Invalid challenges pass. A tag joins both challenges. All strings and deterministic checks have size and time polynomial in $n+s$. Prefix constraints on the guess preserve this bound and the three blocks.
+\end{proof}
+
+\begin{lem}[Short queries]\label{queries}
+Assume $\PP=\NP$ and that some test with $b\le n$ succeeds. One fixed producer can find the outer package, list its minimal keys, obtain all required proofs and choose a minimal predecessor for each extra reference using $W'\poly(n+s)$ time for returned weight $W'$.
+\end{lem}
+\begin{proof}
+Try $b=0,\dots,n$ until the first success and recover the guess by prefix extension. Every fixed level of the polynomial hierarchy collapses to $\PP$ by induction. A key prefix extends to a minimal key iff an admitted completion with a witness exists and no witnessed dominator exists. This is a $\Sigma_2^{\PP}$ test. Traverse only extendible prefixes, with at most $1+2s|K_*|$ tests. Add the constraint $a_*\preceq a$ to find one minimal predecessor of a cited key $a$ by the same search. Finite descent guarantees one. Get the local proofs by NP prefix queries for each actual assignment. All calls use just the short data.
+\end{proof}
+
+\pg{04 \quad EXPLICIT OUTPUT}{Routing references without quadratic work}
+\begin{lem}[Assembly]\label{route}
+Given the data and predecessor choices of Lemma~\ref{queries} in grouped form, the ordinary refutation can be printed on deterministic multitapes in $W'\poly(n+s)$ time for $\log W'=O(n+s)$. This step needs no collapse.
+\end{lem}
+\begin{proof}
+Sort the proofs with their predecessor data by rank, key, assignment and local line. Stream each block one leaf at a time. For each key $a$ consider the binary assignment tree on the distinct exposed variables. Leaves derive $D(a)\vee B_\alpha$. At an internal node with prefix $\rho$ and next variable $v$, the target is $D(a)\vee B_\rho$. If neither sign of $v$ occurs in $D(a)$, resolve the children on $v$. Otherwise retain a child whose added literal is already present in $D(a)$. This also covers tautological $D(a)$. The root derives $D(a)$. An empty cut has one leaf.
+
+For an extra reference to $a'$, its chosen minimal representative $a_*\preceq a'$ has strictly lower rank than the current block. Request its earlier physical line using the full key $a_*$. Insert a weakening to $D(a')$ when needed. Renumber all internal lines. If a block would merely point to another block, give its nonempty final clause $D$ a physical line by resolving $D$ with $\ell\vee\neg\ell$ on any $\ell\in D$. No alias chain is needed. An empty premise already ends the refutation. Stop at the first derived empty clause.
+
+For clarity about implementation, lay out blocks before filling in the external line numbers. Generate each assignment tree in postorder with a stack of polynomial depth and polynomial bits per frame. A local proof fits a polynomial workspace and can be rescanned there. Keep a directory of keys and final line numbers. Emit requests consisting of an earlier key and a destination slot. Sort requests by key, merge with the directory, sort the filled slots by destination and merge with the output stream. The physical order never changes. References are to earlier lines by rank or by the local construction.
+
+The tree at $a$ has fewer than $2^{q(a)+1}$ nodes. There are $W'\poly(n+s)$ records in all streams. Each record, including line and slot indices, has polynomial length. Alternating runs on a constant number of tapes implement merge sorting in a logarithmic number of passes. Even allowing polynomial work per record per pass gives the claimed bound. The final serialization uses the original checker's framing. It contains no symbolic references or new rules.
+\end{proof}
+
+\hd{Where the saving comes from}
+A scan of the full directory at each reference could cost quadratically many steps. A short query identifies the right key and two batch sorts locate its line. The proof system and the time allowed to $G$ are unchanged. Parallel case construction buys no free processor time in this calculation.
+
+\pg{05 \quad CONDITIONAL TRANSFER}{The exact clock inequality}
+\begin{thm}\label{transfer}
+For the program, checker and encoding on page~2,
+$\pc\Rightarrow\rc\Rightarrow\hs\Rightarrow\PP\ne\NP$.
+More quantitatively, under $\PP=\NP$ there is a fixed $K$ such that at every sufficiently large length, every valid ordinary package satisfies
+\[
+ d\log W+K\log(n+s+2)\ \ge\ n .
+\]
+\end{thm}
+\begin{proof}
+Here $\pc$ asks for an entire accepted certificate of length $2^{o(n)}$ on an unbounded subsequence. Use the rank-zero empty key with that refutation. The condition $\rc$ of U3533 asks for $2^{o(n)}$ local cost and at most $2^{\lfloor n/(4d)\rfloor}$ minimal pairs with no splits. Give every record the empty site list. Encoding changes cost at most a polynomial locally and the slack is at least $3n/4$. This proves both comparisons.
+
+Assume $\PP=\NP$ and consider any package with $d\log W<n$. Round $s$ up to a power of two $S<2s$ for $s\ge1$. Field lengths are part of the guess, so this preserves the package. The first successful $b$ is at most $\lceil\log W\rceil\le n$. The returned weight obeys $W'\le4(n+1)W$. By Lemmas~\ref{isolate}--\ref{route}, a single fixed producer on $(x_n,1^S)$ prints a valid candidate within
+\[
+ t_0=W(n+s+2)^a
+\]
+steps for some fixed $a$, enlarged to cover constants and $S$. The producer need not know $W$, the original package or the successful lengths. It uses deterministic machines for a fixed finite list of polynomial-hierarchy predicates.
+
+Choose the first stage accommodating this producer's code, $j=\log S$ and $t_0$. Then $2^k=O(t_0)$ for large $n$. All search and verification through that stage cost at most $W^d(n+s+2)^K$ for fixed $K$. If its logarithm were below $n$, $G$ would accept before timeout. This contradicts page~2. The case $d\log W\ge n$ is immediate. The displayed lower bound excludes $\hs$ under the collapse.
+\end{proof}
+
+\hd{How far the exponent moved}
+With no cuts, taking $W=2^{\lfloor 3n/(4d)\rfloor}$ and $s=2^{o(n)}$ meets the new numerical test and exceeds the old count cap exponentially. This comparison concerns allowable parameters, not minimum costs on $x_n$. The earlier scan-based exponent also had unused slack. Sorting removes the quadratic term, while retaining the unknown polynomial cost of the collapsed searches.
+
+\pg{06 \quad TRYING TO CLOSE THE PREMISE}{A sufficient condition in terms of a graph}
+The next criterion removes the need to guess an admission circuit or proof selector. It still requires a small true invariant and a fact about the specific formula compiled from it.
+
+\begin{prop}\label{graph}
+Suppose on an unbounded sequence there is a true invariant with $w+|C|=2^{o(n)}$. Suppose there are $q\le(1-\epsilon)n/d$ variables of $F$, for some fixed $0<\epsilon<1$, such that under every assignment to them either unit propagation gives a contradiction or the residual primal graph has an elimination order of induced width $h=o(n)$, uniformly over the assignments. Then $\hs$ holds.
+\end{prop}
+\begin{proof}
+The primal graph joins variables occurring in one clause. Elimination fills a clique on the remaining neighbors of a deleted vertex. Induced width is the maximum remaining neighbor count when a vertex is deleted.
+
+For a branch $\alpha$, restrict $F$ and propagate units. Unsatisfiability follows from truth of the invariant. Unless there is already a conflict, eliminate in the assumed order, resolving all opposite occurrences of the current variable and retaining distinct non-tautological resolvents. Dropping the clauses with that variable preserves satisfiability in the presence of the resolvents. Indeed, incompatible demands on its value would falsify a retained resolvent. Thus elimination ends with the empty clause.
+
+The surviving clauses are cliques in the filled graph by induction. At a step with $h$ later neighbors there are at most $2\cdot3^h$ distinct non-tautological clauses involving its pivot. Recording all needed resolvents, including premises and indices, costs at most $\poly(|F|+n)3^{O(h)}$ bits overall. Unit propagation uses a polynomial number of ordinary resolution steps.
+
+Lift this restricted proof by adding $B_\alpha$ to each line. Each surviving restricted axiom with the added literals is a weakening of its original clause. Propagated units can be derived in order under the same guard, and all subsequent pivots are unassigned by $\alpha$. This gives a derivation of $B_\alpha$ in $2^{o(n)}$ bits. Admit just the rank-zero empty clause with the $q$ individual sites. Then $W=2^q$ and the slack is at least $\epsilon n$.
+\end{proof}
+
+\hd{The failed construction}
+For $w=1$ the authentic table gives a correct invariant by equality to the actual record. Storing all entries literally takes $\Theta((T+1)L)$ bits. Even assuming a small implementation, splitting every time and position bit alone gives at least $2^{2cn}$ cases, whereas $d\ge1$. Assigning all challenge bits would make propagation easy, but exceeds the budget. A smaller cut must leave most address choices unresolved. We have no uniform bound on the residual widths in that regime. A bad order, or failure of this sufficient criterion, would not disprove $\hs$.
+
+\pg{07 \quad FIXED-SOURCE ORACLE TEST}{When a single gate exposes an address}
+We adapt the fixed-family test of U3495 and the arity distinction of U3522 and U3526. The source $U,G,x_n$ and its history remain ordinary. Only the auxiliary invariant and its local proof problem gain access. We specify the lift because a statement about a proof format has no unique oracle version.
+
+\hd{Conventions}
+Allow Boolean $\xo$ gates in $C$, or queries at Boolean points of its canonical multilinear extension $\xt$. Use a direct violation circuit, computing the tests before selection. In the middle copy $C(t,p,z)$ for the step test, the raw $t,p$ wires are arguments. For circuits without oracle gates use the original compiler. For an oracle gate allow only row axioms. At a specified query string $b$ its clause says that if its inputs equal $b$, its output is $\xo(b)$. Check each cited row by a query. Charge all ports, indices, query bits and row descriptions. This is a succinct rule for individual rows, not a supplied truth table.
+
+Keep the syntactic $q=u+2g$ of page~3 and require proofs for \emph{every} actual assignment to exposed variables. Call this lifted premise $\hs^{\rm gate}$. It still bounds gate sites, but a gate with $m$ distinct input variables can now require $2^m$ cases. The ordinary inequality $|X|\le q$ can fail. This is precisely the step being tested.
+
+\begin{thm}\label{oracle}
+For one recursive Boolean oracle $\xo$, the fixed-source premise $\hs^{\rm gate}$ holds at all large lengths under either interface, while
+\[
+ \PP^\xo=\NP^\xo=\NP^{\xt}=\PP^{\xo,\xt}=\es .
+\]
+Here the extension uses explicitly represented finite fields and coordinates. Thus both the Boolean separation and the algebraic separation $\NP^{\xt}\not\subseteq\PP^\xo$ fail for this lift.
+\end{thm}
+\begin{proof}
+Reserve disjoint, uniquely framed tags for an $\es$-complete language and the following data. Use $1^n$ in every data address. There are $N=(T+1)L$ valid pairs $(t,p)$. Store the authentic record bits directly except for one chosen bit vector $V_n$. Store that bit using two arrays $Z_n$ and $Z_n\oplus V_n$, where $Z_n$ is specified on page~10. Query both arrays and XOR their answers. Off-domain data are zero. The history is ordinary and can be simulated in exponential space in $n$. The choice of $Z_n$ also uses exponential space.
+
+The width-one invariant tests equality with the recovered record in polynomial circuit size. Take one rank-zero empty record. Select the first array gate in the middle copy and the constantly many remaining selector and word bits as individual sites. This exposes all free inputs. The charge $q$ is constant.
+\pg{08 \quad TWO INTERFACES}{Why the collapse survives the extension}
+For every assignment to the exposed variables, evaluate the violation circuit in topological order. Each ordinary gate or oracle row forces its correct output once its inputs are fixed. Under the full assignment, unit propagation conflicts with the asserted violation. Lifting the propagation under the blocking clause as on page~7 costs only polynomially many bits per assignment. If a free input is unused, it can simply be added as an individual site when it belongs to the constant-size selector or word. The raw address is already exposed. Thus $s=\poly(n)$ and $W=O(1)$ in this gate convention. No algorithm has been given the entire set of proofs at that cost.
+
+For a query on $m$ coordinates over a finite field use
+\[
+ \xt_m(y)=\sum_{b\in\bits^m}\xo(b)
+ \prod_{i:b_i=1}y_i\prod_{i:b_i=0}(1-y_i).
+\]
+Take explicit field encodings with effective validation and arithmetic in space polynomial in their bit length, for example prime fields with binary residues. Charge the field, coordinates and full returned element. The extension agrees on Boolean inputs and is linear in the truth table \cite{aw}. For polynomial-length queries, sum over the Boolean cube by a counter and reuse space. The complete tag and data tags are computable in $\es$. Enumerating all branches of a polynomial-time oracle machine still takes exponential space. Boolean access to the complete tag, also available at Boolean extension points, gives the opposite inclusions.
+\end{proof}
+
+\hd{The relevant comparison}
+Theorem~\ref{oracle} concerns the specified lift of a conditional implication. It uses the separation direction in Aaronson and Wigderson \cite[Definition 2.3]{aw}. It does not establish a nonalgebrizing proof of the ordinary hypothesis. The frozen search program cannot call the oracle and the lifted row checker is not its original checker.
+
+If one charges $2^{|X|}$ per key, the example spends at least $N$ on the single key. With that charge the counting, prefix searches and routing arguments work relative to a common oracle, provided the analogue has a sound polynomial oracle checker, the required source rejection, the same stage bound, and matching access for the producer and search. This statement about the transfer does not posit a radius-one simulation of a unit-cost oracle query.
+
+\hd{A separate question}
+Can a different joint verification procedure certify this particular invariant without materializing its cases? We next prove a negative answer in an explicit query model even if the verifier can request non-Boolean points. This test charges actual bits and is independent of the gate-site convention.
+
+\pg{09 \quad TRANSCRIPT LOWER BOUND}{How much can one verification leave undetermined?}
+\begin{thm}\label{hard}
+Write $N=(T+1)L$. One can choose the arrays in Theorem~\ref{oracle} so that every accepting path certifying the supplied invariant's three conditions costs at least $N$ query and answer bits at every valid length. Require soundness on $\xo$ and all finite variants with their canonical extensions. The verifier may use arbitrary proof bits, adaptive queries, and both interfaces together.
+\end{thm}
+\begin{proof}
+Fix a standard prefix-free encoding of request lists, for example a self-delimited count followed by self-delimited requests with explicit tags and parameters. Add the full fixed-length responses specified by the requests. Use polynomial-space parsing and canonical full-width responses, including a fixed error code for malformed requests. For list $Q$ let $j(Q)$ be its cost, including responses. Define $f_Q(Z)$ to be just the contributions of the $N$ first-share locations to the answers when their contents are $Z\in\bits^N$. For a Boolean query this is a projection or zero. For an extension query take the partial sum on page~9. The contributions do not depend on any other tag.
+
+There is a single $Z_n$ such that simultaneously for every $Q$ of cost $j<N$,
+\[
+ \big| f_Q^{-1}(f_Q(Z_n))\big|\ \ge\ 2^{N-j}.
+\]
+Indeed, encode a pair $(Q,v)$ of list and contribution vector by its request-list code and the fixed-width vector. These codes are prefix-free. For all pairs of length $j<N$ with a fiber smaller than $2^{N-j}$, the union of their fibers has size strictly less than $2^N$. For a nonempty collection this follows by summing the strict bounds and using $\sum_{(Q,v)}2^{-j(Q)}\le1$, since prefix cylinders are disjoint. The empty collection is immediate.
+
+Choose the first suitable $Z_n$ in lexicographic order. Enumerate $Z,Q,Z'$ with counters for the fibers. For each partial sum enumerate the $N$ data locations alone. Polynomial space in $N+n$ suffices, hence exponential space in $n$. This computation never queries the completed oracle. It establishes the effectiveness asserted on page~8.
+
+Fix a purported accepting path of cost $j<N$, including all proof bits and its list $Q$. Some $Z'\ne Z_n$ gives the same contributions. Replace only the first share at this $n$, holding the second fixed. Every answer stays the same by linearity, even if a query mixes tags. Induction over the adaptive path reproduces acceptance. Yet the recovered bit flips at some authentic position. Now the invariant excludes an authentic window, contradicting initialization or inductive closure. Only finitely many Boolean locations changed, violating the stipulated soundness.
+\end{proof}
+
+The final rejecting bit itself never changed. The task here is to certify this particular invariant, without advice that changes under a finite modification.
+
+\pg{10 \quad A SECOND TEST}{Narrow wiring without any gate discount}
+We now dispense with gate-site prices. Use the \emph{incidence graph} with one vertex per wire variable and one per primitive gate relation, joined to its input and output variables. Include unit assertions as unary relations. A path decomposition is a sequence of bags covering vertices and edges, with consecutive occurrences for each vertex. Its width is the largest bag size minus one.
+
+\begin{prop}\label{path}
+For a true ordinary invariant with $w+|C|=2^{o(n)}$, incidence pathwidth $o(n)$ of its violation circuit suffices for a $2^{o(n)}$ ordinary refutation. For the direct layout specified below the analogous statement with oracle row axioms fails on the supplied true invariant of Theorem~\ref{hard}, even at constant incidence pathwidth. This failure uses no cuts.
+\end{prop}
+\begin{proof}
+In the ordinary case, replace each gate vertex in each bag by its entire scope of at most three variables. The bags increase in size by a factor of at most three. Occurrences of any one variable remain connected because each added interval intersects its original interval. Every primal edge is covered. Eliminate variables by increasing last occurrence. At removal all later neighbors occur in that last bag, and filling their clique preserves edge coverage. Thus the induced width is $o(n)$. Apply the elimination proof on page~7 with zero cuts, omitting optional propagation.
+
+For the oracle example fix a direct width-one layout. Take the initial tape with $x$ in consecutive cells, head at the origin and blank elsewhere. For general $x$ use an interval test and equality tests for its one positions. This uniform compiler has polynomial cost. On $x_n$ the prefix is fixed and all padding is zero, so there are only constantly many such tests. Use ripple circuits for the increments, decrements and comparisons on $t,p$ including range checks. The local update, word validation, equality of a recovered record, and selection among the three tests use constant-size logic. There are constantly many copies of the width-one invariant, each with constantly many oracle gates. Their input wires and all constant tags are explicit.
+
+Sweep address bits from low to high, retaining the relation vertices of all oracle gates, their outputs, word and selector bits, and the constant-size final logic. Each column needs only its input bits, a constant number of ripple states at its two ends, the column's transformed bits and local gates. Comparisons can propagate a borrow or equality flag in this order. Process fixed tag pins separately, one at a time. Every wire is present through its last use, with only a constant number simultaneously present. This gives constant width.
+
+An explicit row refutation yields a verifier sound on every variant by checking its cited rows. A subexponential refutation would cost $2^{o(n)}$ query bits including framing, contradicting Theorem~\ref{hard}. The same argument applies with extension access.
+\end{proof}
+\hd{An implication with no oracle gate prices}
+Let $H_{\rm path}$ ask for such true invariants of subexponential size and incidence pathwidth $o(n)$ on an unbounded sequence. Ordinarily $H_{\rm path}\Rightarrow\pc\Rightarrow\PP\ne\NP$. Under the direct oracle layout $H_{\rm path}$ holds, yet both target separations fail by Theorem~\ref{oracle}. This tests the structural implication independently of $\hs^{\rm gate}$.
+
+\pg{11 \quad SCOPE AND REFERENCES}{What the two tests separate}
+\hd{Keeping the comparison honest}
+The layout in Proposition~\ref{path} specifies a direct implementation of the compiler on width-one instances. For the fixed-source test the oracle extension uses that layout and agrees with the original compiler on oracle-free inputs. One can also fix the direct layout for both from the outset, before defining $G$. No width assertion is made about an arbitrary pre-existing compiler. The clock theorem on page~6 does not depend on that layout.
+
+The graph test identifies a failing inference even without the accounting convention on page~8. A small bag containing an ordinary gate can be replaced by one containing all its variables at bounded cost. A single oracle relation can keep an entire address implicit in such a bag. The transcript bound shows that, for the displayed invariant, changing the verification strategy cannot restore short exact certification under the stated soundness requirement. For the ordinary computation the narrow graph is itself an unproved requirement.
+
+\hd{Relation to prior work}
+The program and checker are U3483. U3533 supplies the minimal ranked keys, and U2762 motivates their isolation. The fixed-family test follows U3495. U3522 and U3526 motivate separating oracle arity from the number of marked gates. U3078 motivates replay under changes preserving multilinear responses. The accompanying ledger identifies their original sources. No prior oracle lower bound is transferred to ordinary computation.
+
+Case recombination is related to compositional propositional proofs \cite{hb}. The ordinary checker always receives a flat resolution proof, unlike settings with a separate rule for implicit proofs \cite{kr}. The communication argument uses linearity as in \cite[Theorem 4.11]{aw}. The two oracle conventions matter for interpreting algorithmic transfers \cite{vw}. No claim of priority or independent formal verification is made.
+
+\hd{Open requirement}
+Find a true ordinary invariant and ranked proofs satisfying the slack inequality on page~1. Proposition~\ref{graph} gives one sufficient target. Neither the oracle tables nor the existence of a short program simulating $U$ bounds the size of an ordinary circuit for a requested record.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{hb} M. Heule and A. Biere. \href{https://cca.informatik.uni-freiburg.de/papers/HeuleBiere-LPAR15.pdf}{Compositional propositional proofs}. LPAR, 2015.
+\bibitem{kr} J. Kraj\'i\v{c}ek. \href{https://doi.org/10.2178/jsl/1082418532}{Implicit proofs}. Journal of Symbolic Logic 69, 2004.
+\bibitem{aw} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A new barrier in complexity theory}. ACM Transactions on Computation Theory 1, 2009.
+\bibitem{vw} N. Vyas and R. Williams. \href{https://people.csail.mit.edu/rrw/itcs23-oracles.pdf}{On oracles and algorithmic methods for proving lower bounds}. ITCS, 2023.
+\end{thebibliography}
+\endgroup
+\end{document}
