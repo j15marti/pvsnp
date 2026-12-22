@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{From one-bit compression to a fixed statistical test}
+\author{P versus NP research notes}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Conditional result.} We remove reconstruction, payload limits and decoding syntax from the premise of the Grid note [1]. We also identify the precise dense search problem that remains. Neither universal prediction nor an unconditional separation is proved.
+
+\section{Model}
+As in [1], let $m\ge2$, $s=m^{\log_2^*m}$ and $N=2^{2\lceil\log_2(s+2)\rceil}$. Generators are single ordinary deterministic machines printing $N$ bits from $1^m$ in $s^{O(1)}$ time. The exponent may depend on the machine. Since $s$ and $N$ are polynomially related we can supply $1^N$ and charge its construction. All tests receive both unary parameters. A fixed test is an ordinary uniform PH predicate $T(m,x,r)$ on a full $N$-bit table and a uniform polynomial-length tape. Its level and polynomial clock are fixed before any generator. Write
+\[
+ p(x)=\Pr_r[T(m,x,r)],\qquad a=2^{-N}\sum_x p(x).
+\]
+The tape may precede existential choices inside the predicate, as motivated by HC59 [2]. Include any choices of program, advice and repairs inside the test. The baseline uses precisely the same freedoms. No external advice about the generator is supplied.
+
+\paragraph{Open premise.} There are one such test and one fixed positive integer $c$ such that every generator $G$ satisfies
+\[
+ p(G(1^m))>(1+N^{-c})a
+\]
+at infinitely many lengths. Only a positive excess is allowed. A two-sided absolute difference would be trivial for a test reading the first bit.
+
+\section{Relative estimates even for rare events}
+For any fixed PH predicate on $t$ bits and $\eta=N^{-c}/32$, a deterministic fixed-PH oracle algorithm estimates the number $M$ of satisfying inputs within factors $1\pm\eta$, preserving zero. We include details to make the scale of precision explicit.
+Test emptiness directly. For a positive rational threshold $L\ge1$, choose $k$ minimal with $2^k\ge 8L/\eta$. Map the $t$ bits to $k$ bits by a uniform binary affine map. Distinct inputs have independent uniform images. Test whether any satisfying input maps to zero. This costs a fixed PH predicate on the map description. Put $z=L/2^k$, so $\eta/16<z\le\eta/8$. For $M\le L$, the hit probability is at most $z$. For $M\ge(1+\eta)L$, the second moment bound on the hit count gives probability at least
+\[
+ \frac{M/2^k}{1+M/2^k}\ge \frac{(1+\eta)z}{1+(1+\eta)z}\ge (1+\eta/2)z.
+\]
+Indeed the hit count has mean $M/2^k$ and variance at most its mean. Polynomially many independent trials separate the two promises by Hoeffding's inequality. To obtain a deterministic PH answer use the relativized Lautemann shift argument [3]. Amplify to error below $1/(4R)$ for $R$ total random bits, possible since error decreases exponentially with repetitions and $R$ grows linearly. For large $R$, $R$ translates of a yes acceptance set cover the cube for some shifts by a union bound over points. For a no set even their total size is too small. Existential shifts and a universal point give a fixed PH test. Gap answers may be arbitrary.
+
+Use thresholds $L_j=(1+\eta)^j$ up to the first at least $2^t$ (general rationals work in the same comparison). Return the first threshold classified low. It exceeds $M/(1+\eta)$ and is at most $(1+\eta)M$ by the preceding high answer or the initial value one. There are polynomially many thresholds and their exact binary numerator and denominator lengths are polynomial. This is a version of approximate counting [4]. It estimates $p(x)$ and $a$ by including the table itself among the random bits for the latter. All fixed polynomial-time calls to fixed PH levels can be placed in a fixed higher level.
+
+\section{An equivalent dense search problem}
+\begin{theorem}
+The open premise is equivalent to the existence of a uniform fixed PH relation $S(m,x)$ of density at least $N^{-k}$ for a fixed $k$ at all sufficiently large scales, for which no ordinary generator selects a member eventually. Either statement implies $\mathsf P\ne\mathsf{NP}$.
+\end{theorem}
+\begin{proof}
+Put $e=N^{-c}$. Include $x$ in $S$ when $\widehat p(x)\le(1+e/2)\widehat a$. For $a=0$ all tables qualify. Otherwise the relative estimates imply
+\[
+ \{p\le(1+e/4)a\}\subseteq S\subseteq\{p\le(1+e)a\},
+\]
+by multiplying the bounds $1\pm e/32$. Markov gives density at least $e/(4+e)$, hence at least $N^{-(c+1)}$ eventually. Each generator misses $S$ infinitely often. Conversely use the deterministic test of nonmembership in $S$. At a miss its value is one and its mean is at most $1-N^{-k}$, giving strict excess with exponent $k+1$. Under equality, the fixed PH predicate asking whether a prefix has an extension in $S$ is in P. Greedy prefix extension produces one eventual selector, a contradiction. Empty small scales may use zero output.
+\end{proof}
+
+\section{Comparison with Grid}
+Take $T$ to test existence of a shorter payload for the fixed Grid decoder. This is in $\Sigma_2^{\mathsf P}$ by guessing the payload and running its SAT-oracle interpreter. A fixed leading-zero program header of length $h$ can ignore trailing data and print the zero table, which is already printed by the empty payload. At length $N-1$ alone this wastes $2^{N-1-h}$ descriptions for all large $N$. Thus $a\le1-2^{-1-h}$. Grid coverage gives test value one infinitely often per generator, implying the new premise with $c=1$. This proves a one-way relaxation. Strict inequivalence is unknown. The equivalent dense relation need have neither a decoder nor any recovery procedure. For example, the tiny baseline of a rare event is allowed because the proof uses multiplicative precision. The fixed exponent is essential to this proof. Generator-dependent exponents would leave no common polynomial approximation clock.
+
+\paragraph{Why the common tape alone falls short.}
+For a fixed table the event of finding a successful description after seeing the tape can be expressed by existential quantification. An absolute lower bound on that probability supplies no estimate relative to $a$. A test accepting every table on the same rare set of tapes has positive probability and exactly zero excess. HC59 uses additional structure for its own result. Its probability threshold alone does not prove the premise here. Explicit proof traversal in [5] likewise supplies no such comparison.
+
+\paragraph{Oracle audit.}
+With $A=\mathrm{TQBF}$ and the lengthwise multilinear extension over $\mathbb F_3$, explicitly addressed extension queries are in polynomial space by enumeration. Thus $\mathsf{NP}^{\widetilde A}\subseteq\mathsf P^A$ and even PH tests using both oracles are in PSPACE. An $A$-generator can select a minimum-probability table by polynomial-space enumeration of tables and tapes and polynomially many bit queries to $A$. This defeats the lifted premise at every scale. The ordinary advantage theorem and both barrier escapes remain open.
+
+\section*{References}
+[1] \href{https://github.com/j15marti/pvsnp/blob/main/latex/grid/Grid.tex}{Grid, U3505}.\par
+[2] \href{https://github.com/j15marti/pvsnp/blob/main/latex/HC59/HC59.tex}{HC59, Adaptive repairs on a common random tape}.\par
+[3] C. Lautemann, BPP and the polynomial hierarchy, IPL 17 (1983).\par
+[4] L. Stockmeyer, The complexity of approximate counting, STOC (1983).\par
+[5] \href{https://github.com/j15marti/pnp/blob/main/research/main/2026-10-22_2348_MAIN_MINIMAL_CORE_SOURCE_COVERAGE75.md}{Source coverage 75}.
+\end{document}

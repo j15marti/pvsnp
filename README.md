@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## From one-bit compression to a fixed statistical test
+
+[Conditional proof](latex/bias/Bias.pdf) · [LaTeX](latex/bias/Bias.tex)
+
+**P versus NP remains open.** Compared with Grid (U3505), the new sufficient premise drops reconstruction, short payloads and decoder syntax. One fixed PH test must accept every eligible generator's output infinitely often at a rate exceeding its own uniform mean by a common inverse-polynomial relative margin. This is equivalent to a dense PH search problem with no eventual polynomial-time selector. Grid coverage implies this premise. Strict weakness is unknown. HC59's absolute success probability alone is insufficient. Both oracle barriers remain open.
+
 ## HC59 · Adaptive repairs on a common random tape · December 22, 2026
 
 [Seven-page paper](latex/HC59/HC59.pdf) · [LaTeX](latex/HC59/HC59.tex) · [Checks and ledger](latex/HC59/)
