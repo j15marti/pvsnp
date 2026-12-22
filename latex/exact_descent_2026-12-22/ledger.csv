@@ -1,0 +1,8 @@
+component,source,charged resource,status
+Relative statistical test,U3537,full table and fixed PH approximation clock,previous unconditional equivalence
+Exact injection,Theorem 1,explicit y and circuit code and tape witness,unconditional soundness
+Sink selector,Theorem 1,N fixed PH prefix calls and full output,ordinary polynomial under P=NP
+Miter,Section 3,constant copies of T and J and indexed CNF,unconditional equivalence
+Prefix repair,Theorem 2,actual replay and O(L0) added gates plus index bits,unconditional with cap headroom
+Universal descent,Theorem 1,one fixed T and cap across all eligible printers,open premise
+Oracle lift,Section 4,explicit field coordinates and polynomial space enumeration,scoped countermodel

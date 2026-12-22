@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Certified strict descent without a statistical gap}
+\author{P versus NP research notes}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Conditional separation only.} We replace U3537's global statistical advantage with a sound local comparison. Even one excess accepting tape suffices if a short comparison circuit is supplied. No lower bound on terminal-table density is needed. A joint SAT/circuit construction admits explicit local repair; a size-preserving repair of saturated circuits remains open.
+\section{Charged model}
+Let $m\ge2$, $s=m^{\log_2^*m}$ and $N=2^{2\lceil\log_2(s+2)\rceil}$. Eligible printers are individual ordinary deterministic machines writing $N$ bits from $1^m$ in $s^{O(1)}$ time, with arbitrary fixed exponents. Supply both unary parameters and charge their construction. Fix a uniform PH predicate $T(m,x,r)$ for $N$-bit $x$ and $R(m)$-bit $r$, with $R$ polynomially bounded and computable in polynomial time in $N$. Put $A_x=\{r:T(m,x,r)=1\}$, $h(x)=|A_x|$, and $p(x)=2^{-R}h(x)$. No exact count algorithm is assumed. Fix a cap $N^b$ on the total encoding length of an ordinary bounded-fanin circuit $J:\{0,1\}^R\to\{0,1\}^R$. An edge from $x$ to $y$ supplies $y,J,u$ such that
+\begin{align*}
+ u&\in A_x,\\
+ \forall r\in A_y:\quad J(r)&\in A_x\setminus\{u\},\\
+ \forall r,r'\in A_y:\quad J(r)=J(r')&\implies r=r'.
+\end{align*}
+These conditions imply $h(y)<h(x)$ even for empty $A_y$. Verification is fixed PH: circuit ports and witnesses have polynomial encoding length, and only a fixed number of quantifier blocks are added. Not every strict inequality is assumed to admit a short injection.
+\begin{theorem}
+If there exist fixed $T,b$ such that every eligible printer has an outgoing certified edge at infinitely many scales, then $\mathsf P\ne\mathsf{NP}$. This premise is equivalent to existence of a fixed PH relation nonempty at every sufficiently large scale with no eligible eventual selector.
+\end{theorem}
+\begin{proof}
+Every edge strictly decreases the nonnegative integer $h$. The finite graph has a sink, for instance a global minimum of $h$. The predicate $S(m,x)$ that $x$ has no outgoing certified edge is fixed PH. Under $\mathsf P=\mathsf{NP}$ the fixed PH prefix-extension predicate for $S$ is in P. Greedy prefix extension prints a sink in $N$ calls of polynomial physical length and $N^{O(1)}=s^{O(1)}$ ordinary time including output. This contradicts the premise for that printer. No long descent path or exact count is required.
+Conversely, given a nonempty PH relation $S$ without an eventual selector, take $R=1$ and $T(m,x,r)=[x\notin S_m]$. For $x\notin S_m$ and $y\in S_m$, $A_x=\{0,1\}$, $A_y=\varnothing$; identity $J$ and $u=0$ certify an edge. Every generator misses $S$ infinitely often. Finitely many exceptional scales are irrelevant. Neither existence statement is proved here.
+\end{proof}
+\section{Comparison with U3537}
+The earlier premise [1] uses one fixed $T$ and $c\ge1$ with $p(x)>(1+e)a$ infinitely often per printer, where $e=N^{-c}$ and $a=2^{-N}\sum_x p(x)$. Its equivalence to dense PH search implies Theorem 1's premise, possibly changing the test. To retain the same test, allow a second edge mode: $\widehat p(x)>(1+e/4)\widehat p(y)$, using U3537's fixed-PH deterministic relative estimates within $1\pm e/32$, preserving zero. This is sound since $(1+e/4)(1-e/32)/(1+e/32)>1$. For an original high-score output some $y$ has $p(y)\le a$. The estimate ratio exceeds $(1+e)(1-e/32)/(1+e/32)>1+e/4$ if $p(y)>0$; the zero case also passes. Both modes decrease $h$. Old coverage implies hybrid coverage at the same test. Strict logical weakness of the universal hypotheses is unknown.
+\begin{proposition}
+There is an exponential admission gap and the sink may have exponentially small density.
+\end{proposition}
+\begin{proof}
+Set $R=N$ and accept every tape except when $x=0^N$ and $r=0^N$. Then $a=1-2^{-2N}$. For every fixed $c$, no table exceeds $(1+N^{-c})a$ eventually. Yet each nonzero table has an exact edge to zero certified by the identity and $u=0^N$. Zero is the unique sink of density $2^{-N}$. This is a format separation only: a zero printer defeats the universal premise.
+\end{proof}
+\section{Joint SAT and circuit construction}
+For an ordinary polynomial-time test, freeze $x,y,J,u$ and build a Boolean miter on $r,r'$ with output the disjunction
+\begin{align*}
+ &\neg T(x,u),\\
+ &T(y,r)\wedge(\neg T(x,J(r))\vee[J(r)=u]),\\
+ &T(y,r)\wedge T(y,r')\wedge[r\ne r']\wedge[J(r)=J(r')].
+\end{align*}
+Here $m$ is implicit. A constant number of copies of the test and map suffice, with $O(R)$ comparison gates. Gate clauses and an asserted output produce ordinary 3-CNF of $O(L\log(L+2))$ bits in a binary indexed encoding for $L$ wires and gates including ports. UNSAT is equivalent to valid certification; SAT returns a two-tape counterexample. For a PH test the conditions remain in fixed PH but need not produce one ordinary polynomial-size 3-CNF without collapse.
+
+Encode 3-CNF $F$ of length at most $m$ and a canonical prefix $\alpha$ of a total assignment, with $v\le m$ variables. A candidate Boolean circuit $C(F,\alpha)$ predicts extendibility. Let
+\[
+ D_C(F,\alpha)=\begin{cases}
+ C(F,\alpha)\oplus F(\alpha),&\alpha\text{ complete},\\
+ C(F,\alpha)\oplus(C(F,\alpha0)\vee C(F,\alpha1)),&\text{otherwise}.
+ \end{cases}
+\]
+Reject invalid encodings in the defect test. Induction from the leaves shows $D_C$ is identically zero exactly when $C$ is correct on all valid pairs. Its Tseitin CNF uses three copies of $C$ and polynomial syntax logic. No UNSAT labels are given for free. For the descent experiment let $x$ encode one size-capped padded $C$ in $N$ bits, and let $A_x$ be its valid local defects, with all tapes accepted for malformed encodings. The potential $|A_x|$ is unchanged by every refactoring preserving the observable Boolean function on valid pairs, including reversible internal mixing and computational sharing. This is a semantic invariant, not a cost lower bound.
+
+\begin{theorem}[One-defect repair]
+If $C$ has a local defect at $(F_*,\alpha_*)$, a circuit $C'$ differing only on the ancestor chain of this prefix has $A_{C'}\subsetneq A_C$. With padded formula fields and unary activity masks for prefixes of total input width $L_0$, it uses at most $O(L_0)$ additional gates and an ordinary identity injection certifies the descent (if the new circuit fits the cap).
+\end{theorem}
+\begin{proof}
+Correct the value at the defective node using its child OR or leaf truth, then work upwards along its unique ancestor chain, correcting each ancestor using the updated child and its unchanged sibling. All affected local constraints are now correct. No other local constraint reads a changed node, since each changed node's parent is also on the chain. The original defect disappears and none is created. Compute those at most $v+1$ constants by explicit replay in $O(v\operatorname{poly}(|C|+L_0))$ time. One formula-equality mask and the conjunction of matching assigned bits with prefix length at most $|\alpha_*|$ select the chain in $O(L_0)$ gates. Decode the assigned length by adjacent unary activity bits and OR the positions with corrected constant one; this costs $O(v)$ gates. A multiplexer shares all of $C$ unchanged outside that chain. Encoding the added gates costs $O(L_0\log(|C|+L_0+2))$ bits with a fixed index width at the cap. The identity maps the smaller defect set into the old one, omitting the supplied defective tape. Consequently a sink is a correct circuit or is so close to the physical cap that this repair need not fit.
+\end{proof}
+
+If $\mathsf P=\mathsf{NP}$, an ordinary uniform polynomial-time SAT solver yields correct prefix circuits of size $m^{O(1)}$ by fixed-clock simulation; they fit $N=m^{2\log_2^*m+o(1)}$ eventually. Then any nonempty defect set has an edge to a correct circuit. Without collapse, however, an optimum of the size-capped family can be incorrect. For an explicit full table the repair fits in place, but if its input width is $\log_2 N$, brute force for each entry costs $N^{O(1)}$. Succinct circuits avoid that triviality precisely where cap saturation matters. Moreover, on a fixed tautological formula a circuit returning one except at a single full assignment has only one defect (its parent has another accepting child), so uniform local-defect density need not be large. There is no compulsory short repair from every printer.
+\section{Limits and barrier audit}
+U2849 [2] gives compact arithmetic-grid injections at inverse-polynomial slack with fixed approximate counting oracles. Its tiny-gap boundary shows that a universal polynomial cap on exact injections for arbitrary explicit predicates even at exponentially small strict slack would imply $\mathsf{FP}=\#\mathsf P$ under $\mathsf P=\mathsf{NP}$. We assume only selective improvement along printers. The range-deficit work [3] shows exact lighter-child comparison can be PP-complete without a lower bound on range avoidance; our edge argument avoids computing that comparison. Pich and Santhanam [4] use related witnessing formulas with additional proof-complexity hypotheses, not proved here. Berkeley ABC [5] provides practical miter tooling, not a lower bound.
+
+An ordinary CNF of a fixed polynomial length cap has only $2^{\operatorname{poly}(n)}$ possible descriptions versus $2^{2^n}$ Boolean functions on $n$ visible inputs. No such compiler can represent all arbitrary Boolean oracle gates even with access to their low-degree extensions. This distinguishes a component from literal oracle substitution, not a completed barrier escape. Relative verification and the sink argument remain available with oracle formulas. Take $A=\mathrm{TQBF}$ and its lengthwise multilinear extension over $\mathbb F_3$ with explicit field coordinates. Extension evaluation by enumeration uses polynomial space, hence $\mathsf{NP}^{\widetilde A}\subseteq\mathsf P^A$. A fixed lifted PH test and exhaustive minimization of $h$ use polynomial space. Polynomially many bit queries to $A$ print a global minimum in expanded polynomial time, defeating the natural lifted premise. Neither barrier has been overcome.
+\section*{References}
+\noindent [1] \href{https://github.com/j15marti/pvsnp/blob/main/latex/bias/Bias.tex}{U3537, From one-bit compression to a fixed statistical test}, Theorem 1.\par
+\noindent [2] \href{https://github.com/j15marti/pvsnp/blob/047bcbcd6b25a336ef9e30a5b3573e0a0f51a77f/research/three_spine_agents/B2_lsc_direct_lower_bound/2026-12-15_122603Z_adaptive_arithmetic_grid_pairing.md}{U2849, Arithmetic-grid cancellation and gap-injection acquisition}, Section 4.\par
+\noindent [3] \href{https://github.com/j15marti/pnp/blob/main/research/agents/nonrelativizing/2026-12-05_RANGE_DEFICIT_DESCENT.md}{Range-deficit descent, exact counting firewall, and short hash queries}, RDD-1--4.\par
+\noindent [4] J. Pich and R. Santhanam, \href{https://eccc.weizmann.ac.il/report/2023/199/}{Towards P $\ne$ NP from Extended Frege Lower Bounds}, ECCC TR23-199 (2023).\par
+\noindent [5] \href{https://github.com/berkeley-abc/abc}{Berkeley ABC}, equivalence checking.\par
+\noindent [6] S. Aaronson and A. Wigderson, \href{https://eccc.weizmann.ac.il/report/2008/005/}{Algebrization: A New Barrier in Complexity Theory} (2008).\par
+\end{document}

@@ -1,0 +1,3 @@
+Injection miter cases: 262144
+Prefix correctness cases: 2048 ; strict repairs: 7168
+All checks passed; finite audit only.

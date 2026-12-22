@@ -1,5 +1,14 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Certified strict descent and joint SAT circuit repair · December 22, 2026
+
+[Conditional proof](latex/exact_descent_2026-12-22/Descent.pdf) · [LaTeX](latex/exact_descent_2026-12-22/Descent.tex) · [Checks](latex/exact_descent_2026-12-22/check.py) · [Results](latex/exact_descent_2026-12-22/results.txt) · [Ledger](latex/exact_descent_2026-12-22/ledger.csv)
+
+**Conditional separation only. P versus NP remains open.** This improves [U3537](latex/bias/Bias.tex) by replacing its common relative statistical excess and dense terminal relation with exact strict descent certified by a short injection omitting one tape. The original premise implies the new premise; a hybrid mode even retains the original test. The sink may have density 2^(-N), and the local comparison can detect an exponentially small difference. Strict logical weakening of the universal printer premises is unknown.
+
+**Unconditional results.** Theorem 1 equates universal certified descent to nonempty PH search without an eventual selector. Theorem 2 repairs a defective prefix-SAT circuit along its ancestor chain with O(input width) added gates while strictly shrinking the semantic defect set; an ordinary 3-CNF miter authenticates an injection for a polynomial-time test. The invariant survives semantic-preserving refactoring. The repair need not fit a saturated encoding cap, and universal printer descent and both barrier escapes are open. Finite checks: 262,144 injection miters, 2,048 prefix truth cases and 7,168 strict repairs.
+
+
 ## Rank-bounded counterexample refinement · December 22, 2026
 
 [Paper (PDF)](latex/rank_refinement_2026-12-22/Refinement.pdf) · [LaTeX](latex/rank_refinement_2026-12-22/Refinement.tex) · [Finite checks](latex/rank_refinement_2026-12-22/check.py) · [Results](latex/rank_refinement_2026-12-22/results.txt) · [Cost ledger](latex/rank_refinement_2026-12-22/Ledger.csv) · [Previous Active Basis](latex/rank_refinement_2026-12-22/prior/Active_Basis.tex) · [Previous Tag Projection](latex/rank_refinement_2026-12-22/prior/Tag_Projection.tex)
