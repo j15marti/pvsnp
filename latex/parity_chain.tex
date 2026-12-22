@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{153753}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\textcolor{ink}{COMPUTATIONAL COMPLEXITY}}\rhead{\textcolor{accent}{Finite theorem}}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\hdr}[1]{\section*{\color{ink}#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Parity changes in shared SAT verification}\\[5pt]
+{\large An exact rank bound for growing witness lists}\\[6pt]
+22 December 2026
+\end{center}
+\textbf{Scope.} This is a finite characterization and an oracle algorithm.
+It proves no separation of complexity classes. No priority claim is made.
+
+\hdr{1. Building the instance and verifier together}
+Fix $q\ge1$ and a Boolean circuit $V$ with $m$ input bits and $q$ outputs.
+For witness $w$ let $C_w$ be the indices of its true outputs.
+The $j$th Circuit-SAT instance asks if some $w$ covers $j$. Separate
+verifiers can be combined by padding their witness inputs. We seek
+\[
+ b=\left|\bigcup_w C_w\right|\bmod 2 .
+\]
+This counts satisfiable instances modulo two, not witnesses. Let $r$
+be the binary rank of the matrix with columns $\mathbf1_{C_w}$.
+The algorithm never constructs the full matrix.
+
+Starting with $U_0=\varnothing$, append columns in any order and take
+running unions $U_i$. Count a flip whenever $|U_i|$ and $|U_{i-1}|$
+differ in parity. Write $a$ for the maximum flip count.
+\begin{theorem}
+$b=a\bmod 2$, and a list attaining $a$ needs at most $r$ columns.
+For each $k\ge1$, if $a\ge k$, then $k$ flips are attainable with
+at most $\min(r,\lfloor k\log_2(q+1)\rfloor)$ columns.
+\end{theorem}
+\begin{proof}
+Drop steps adding no new index. Each remaining column has a one in
+a row zero in every earlier selected column, proving independence.
+A maximum list must end with parity $b$, since appending all remaining
+columns otherwise adds a flip.
+
+Truncate a cleaned list at its $k$th flip and retain those $k$
+prefix endpoints as markers. Choose a smallest sublist preserving
+the specified alternating parities at all markers, with deletions
+leaving the markers in place. Let its length be $s$. Introduce one
+Boolean retention bit $x_i$ per surviving column.
+
+At a marker $t$, the indicator of the desired parity $e_t$ over
+$\F$ is
+\[
+ 1+e_t+(q\bmod 2)+
+ \sum_{j=1}^q\prod_{i\text{ before or at }t:\ j\in C_{w_i}}(1+x_i).
+\]
+Indeed the product detects an uncovered row. Multiply the $k$
+indicators. By minimality the product accepts precisely the all-ones
+retention vector. In variables $y_i=1+x_i$ its unique multilinear
+representation is $\prod_{i=1}^s(1+y_i)$ with $2^s$ monomials.
+Each marker contributed at most $q+1$ monomials before multiplication.
+Reduction by $y_i^2=y_i$ cannot increase the count. Thus
+$2^s\le(q+1)^k$. Alternating markers guarantee at least $k$ flips.
+\end{proof}
+\newpage
+\hdr{2. Dynamic circuit size and provenance}
+For threshold $k$ take
+$L_k=\min(q,\lfloor\log_2((q+1)^k)\rfloor)$.
+A certified rank upper bound can also cap $L_k$. Guess $L_k$
+witness slots and enable bits. For every enabled slot evaluate $V$,
+update the $q$ coverage bits by OR, compute parity by a binary XOR
+tree and increment a binary counter on a change. Accept at count at
+least $k$. Disabled slots preserve coverage. This is Circuit-SAT,
+already NP-hard at $q=k=1$ by taking $V$ to be any input circuit.
+
+For $g$ bounded-fan-in gates in $V$, a straightforward construction
+uses $O(L_k(g+m+q+\log(q+1)))$ nodes including inputs. Call this
+bound $W_k$. Explicit gate numbers, wires and a Tseitin SAT encoding
+cost $O(W_k\log(2+W_k))$ bits in a fixed topological serialization.
+Use the tuple (slot, source gate, role) as a provenance key, with
+row indices for coverage updates. A hash may locate a bucket but
+compare the complete keys and definitions before merging. A collision
+never establishes equality. This construction needs no hash assumption
+and no minimum-circuit oracle.
+
+Binary search on $[0,q]$ uses at most $\lceil\log_2(q+1)\rceil$
+decision calls. Alternatively double $k$ from one until failure or
+the known ceiling, then bisect. This uses $O(\log(a+2))$ calls and
+tests only $k\le 2(a+1)$. If SAT takes time $O(N^p)$ for $p\ge1$,
+charge the sum over tested thresholds of
+$O((W_k\log(2+W_k))^p)$ plus input parsing and construction costs.
+A small actual rank alone does not authorize an unverified rank cap.
+
+\hdr{3. Adversarial checks and limitations}
+Singleton columns on disjoint rows give $a=r=q$. Disjoint two-row
+columns instead give $a=0$ at arbitrarily large rank. For $q=2^d-1$
+take rows all nonempty subsets of $[d]$, column $i$ covering sets
+containing $i$. Selecting $u$ distinct columns covers
+$2^d-2^{d-u}$ rows. Only the last column flips parity, so the
+one-flip bound $d$ is sharp. With $k$ disjoint copies, each flip
+requires completing a copy, hence $kd$ columns are necessary for $k$
+flips on $k(2^d-1)$ rows.
+
+The circuit tests existence of a list. A positive list alone does
+not certify maximality. The upper threshold needs a negative answer.
+Also a bound polynomial in the explicit verifier does not compress a
+large implicit computation. In particular this does not give the cheap
+predictor required in \href{https://github.com/j15marti/pvsnp/blob/main/latex/full_address.tex}{U3511}.
+The counting argument permits oracle-defined columns and does not
+overcome relativization or algebrization.
+\end{document}

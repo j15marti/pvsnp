@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Parity changes in shared SAT verification · December 22, 2026
+
+[Two-page proof](latex/parity_chain.pdf) · [LaTeX](latex/parity_chain.tex) · [Exhaustive checks](latex/parity_check.py)
+
+**Unconditional finite result U3606. P versus NP remains open.** Instead of requiring all witness intersections to cancel, count the maximum number of parity changes as witnesses cover more instances. Its parity gives the exact collective answer. For k changes on q instances, at most min(rank, floor(k log₂(q+1))) witnesses suffice. This gives a dynamically sized SAT threshold circuit. The upper bound on the maximum still requires a negative answer, and the explicit verifier cost remains.
+
 ## Adversarial check banks and dynamic affine parity · December 22, 2026
 
 [Conditional paper (PDF)](latex/adversarial_bank_2026-12-22/Bank.pdf) · [LaTeX](latex/adversarial_bank_2026-12-22/Bank.tex) · [Finite checks](latex/adversarial_bank_2026-12-22/check.py) · [Results](latex/adversarial_bank_2026-12-22/results.txt) · [Resource ledger](latex/adversarial_bank_2026-12-22/Ledger.csv) · [Previous U3582–U3583](latex/rank_refinement_2026-12-22/Refinement.tex)
