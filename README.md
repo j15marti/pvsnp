@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC59 · Adaptive repairs on a common random tape · December 22, 2026
+
+[Seven-page paper](latex/HC59/HC59.pdf) · [LaTeX](latex/HC59/HC59.tex) · [Checks and ledger](latex/HC59/)
+
+**Conditional only. P versus NP remains open.** HC58 required exact equations on every seed. HC59 allows positive residual, deletion of sampled positions and full replacement of the description after seeing the random bits. The same tape tests all replacements within a fixed budget, with description-dependent leverage decoding. A probability of 2^(-D) suffices, where D is one plus the description cap. HC58’s S implies T, and T implies P ≠ NP. T is unproved. Strict separation of the hypotheses is unknown.
+
 ## HC58 · Eliminating shared proof coefficients · December 22, 2026
 
 [Seven-page paper](latex/HC58/HC58.pdf) · [LaTeX](latex/HC58/HC58.tex) · [Checks and ledger](latex/HC58/)

@@ -1,0 +1,13 @@
+ID,Operation,Status,Charge or limitation,Source
+01,Projection verifier,Published input,Fixed unary machine and signed projections,U3495 and Chen Lemmas 5.1-5.2
+02,Residual soundness,Unconditional,Root mean square loss,HC59 Lemma 1
+03,Exact to sampled transfer,Proved implication,S implies T,U3535 and HC59 Proposition 2
+04,Leverage decoding,Unconditional,One r+1 bit word per seed with description-specific decoding,HC59 page 3
+05,Common tape,Unconditional,128D^2 words for one fixed budget,HC59 Theorem 3 and Tropp
+06,Population transfer,Unconditional,Normalized loss below 2/3 necessary and 1/8 sufficient,HC59 page 4
+07,Exact counting,Restricted to stated budgets,Up to eighteen primitive factors per count,Williams Theorem 1.2 and HC59 page 5
+08,Hard YES lengths,Unconditional within budgets,Each fixed search index,HC59 Theorem 5
+09,Record printer,Assumes P=NP,Padded tests with explicit cap,HC59 Theorem 6
+10,Printer to sampled data,Open,No transfer from table generation,Hypothesis T
+11,Oracle test,Scoped,Fixed ordinary verifier with tagged oracle,U3495 and HC59 page 7
+12,Exact finite checks,Passed,6561 matrices and 21 control checks,check.py
