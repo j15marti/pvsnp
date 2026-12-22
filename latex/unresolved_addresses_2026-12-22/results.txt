@@ -1,0 +1,17 @@
+Three-variable 2-CNF subsets: 4096 UNSAT: 1699
+Formula and elimination-order pairs: 24576
+Low-to-high pairs
+Step addresses: 524288 XOR classes: 16
+Nonempty XOR and ripple cells: 1408
+At least 15 of 19 bits individually variable: 0
+High pairs
+Step addresses: 524288 XOR classes: 16
+Nonempty XOR and ripple cells: 1768
+At least 15 of 19 bits individually variable: 262144
+Four-bit checkpoint. Each of 16 classes retains all 19 bits.
+Addresses in the large case: 376320
+Total addresses: 524288
+Tree basis changes: 720
+Residual-state combinations: 1048576
+Toy code length: 64 dimension: 2 minimum distance: 32
+Finite examples only. No verification of the asymptotic hypotheses.

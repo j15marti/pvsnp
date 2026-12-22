@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Verifying local windows with unresolved address bits · December 22, 2026
+
+[12-page paper](latex/unresolved_addresses_2026-12-22/Addresses.pdf) · [LaTeX](latex/unresolved_addresses_2026-12-22/Addresses.tex) · [Checks and ledger](latex/unresolved_addresses_2026-12-22/) · [Previous gate-split proof](latex/gate_splits_2026-12-22/Splits.pdf)
+
+**Conditional separation only.** The earlier graph criterion required sublinear residual width. With subexponential descriptions, Theorem 2 allows $q+h\le(1-\epsilon)n/d$ for $q$ split variables and induced width $h$. The more general condition sums the cost $2^h$ over branches. The previous ranked premise implies this one. Strict logical weakness on the fixed source is unknown.
+
+**Leaving the address unresolved.** Theorems 4 and 5 use XORs among high coordinates and five carry or comparison checkpoints in a direct compiler. In every XOR class one arithmetic case keeps both values of every free address bit and covers at least $1-5/(n+2)^3$ of legal step addresses. The bits can be correlated. The remaining patterns are also verified. The small invariant and residual-function bound remain open. Theorem 7 shows why correct simulator outputs alone cannot force that bound.
+
 ## HC61 · Shared gates and partial proof traces · December 22, 2026
 
 [Ten-page paper](latex/HC61/HC61.pdf) · [LaTeX](latex/HC61/HC61.tex) · [Checks and ledger](latex/HC61/) · [Previous HC60](latex/HC60/HC60.pdf)

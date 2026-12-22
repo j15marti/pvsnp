@@ -1,0 +1,21 @@
+operation,object,source,status,charge_or_limit
+01,U3483 fixed source,../conditional_proof_carrying_fixed_source.tex,scoped proof,Entire explicit refutation and stage time
+02,Local window rule,../conditional_local_window_invariants.tex,definition,Unary width and overlapping words
+03,U3533 ranked records,../ranked_clauses_2026-12-22/Ranked.tex,precedent,Dominance and witnesses
+04,U3539 assembly and U3540 oracle test,../gate_splits_2026-12-22/Splits.tex,baseline,The scoped oracle test is not a separation
+05,U0583,../../research/indexed_history_agents/09_dependency_fast_forward/2026-12-10_2234Z_FACTORED_SELECTOR_PROJECTION.md,precedent,Projected blocking clauses
+06,U1809,../../research/three_spine_agents/A5_diagonal_proof_audit/2026-12-12_151820Z_witness_separator_negative_moment.md,precedent,Separator table fees in another model
+07,Width audit,https://github.com/j15marti/pnp/blob/8e0341bb327c2704d496d52261c5bb6005323ee4/experiments/review/treewidth_2k2x_synthesis_audit.py,comparison,Treewidth gives an upper bound on one method
+08,CaDiCaL,https://github.com/arminbiere/cadical/blob/master/src/elim.cpp,implementation comparison,No runtime claim from heuristics
+09,CUDD,https://github.com/ivmai/cudd/blob/master/cudd/cuddTable.c,implementation comparison,Canonical states do not give small counts
+10,Factor width,https://arxiv.org/abs/1701.04626,background,Residuals on variable trees
+11,Tree decision diagrams,https://doi.org/10.4230/LIPIcs.SAT.2026.10,background,One shared binary tree
+12,Resolution and cost,Addresses.tex Lemma 1,unconditional,Explicit 2^h times polynomial construction
+13,Ranked branch budgets,Addresses.tex Theorem 2,conditional,Minimum branch charges and fixed PH search
+14,Forest fibers,Addresses.tex page 6,unconditional,Address arithmetic only
+15,Recovering transitions,Addresses.tex Lemma 3,conditional for short uniform generation,No enumeration over all controls
+16,Direct verification,Addresses.tex Theorems 4 and 5,conditional separation,Subexponential semantic residual bound open
+17,Large arithmetic class,Addresses.tex Theorem 5,unconditional given row generator,No raw address coordinate pinned in the large case
+18,Quadratic example,Addresses.tex Proposition 6,unconditional control,General Boolean functions only
+19,Timeout control,Addresses.tex Theorem 7,unconditional control,Different simulator and consequent self input
+20,Finite checks,check.py and results.txt,experiment,Arithmetic and small truth tables only

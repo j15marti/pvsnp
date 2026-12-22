@@ -1,0 +1,265 @@
+% Standalone. Compile with Tectonic or twice with XeLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.97in,headheight=16pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{183449}
+\definecolor{teal}{HTML}{00665D}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Verifying windows with unresolved addresses}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Verifying windows with unresolved addresses}
+\fancyhead[R]{\small\sffamily\color{teal}RESIDUAL WIDTH}
+\fancyfoot[L]{\small\sffamily 22 December 2026}
+\fancyfoot[R]{\small\sffamily Proof complexity \quad / \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\pc}{H_{\rm PC}}\newcommand{\rc}{H_{\rm rank}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\pg}[2]{\newpage{\small\sffamily\bfseries\color{teal}#1\par}\smallskip
+{\LARGE\sffamily\bfseries\color{ink}#2\par}\medskip}
+\begin{document}
+\newcommand{\hs}{H_{\rm split}}
+\newcommand{\hw}{H_{\rm width}}
+\newcommand{\hf}{H_{\rm forest}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\sz}{\operatorname{size}}
+{\small\sffamily\bfseries\color{teal}PROOF COMPLEXITY \quad / \quad RESEARCH NOTE\par}
+\medskip
+{\raggedright\fontsize{24}{28}\selectfont\sffamily\bfseries\color{ink}Verifying local windows with\\unresolved address bits\par}
+\medskip
+{\large\itshape Carry patterns, XOR constraints and the cost of separator proofs\par}
+\medskip
+
+\textbf{Status.} We prove conditional implications to $\PP\ne\NP$. The ordinary coverage premises are open. The quantitative bounds below apply to specified proof and circuit representations.
+
+\hd{Two ways to save proof work}
+The first result concerns any fixed implementation of the checker on page~2. The earlier graph criterion required small residual width on every branch. We give an explicit proof constructor whose cost on a branch of induced width $h$ is $2^h$ times a polynomial in the short input. This allows a linear width budget. With $q$ split variables it suffices, for subexponential descriptions, that
+\[
+ \boxed{q+h\le(1-\epsilon)n/d}
+\]
+for any fixed $0<\epsilon<1$. Branches may also have different widths. The full ranked condition $\hw$ charges a sum of their costs and includes the earlier $\hs$.
+
+The second result uses a direct implementation of local verification. One can branch on $q$ XORs along a forest of address coordinates. Before arithmetic conditions each branch retains $2^{m-q}$ legal step addresses, and every one of the $m$ free raw bits takes both values. Resolving a polynomial number of carry patterns then suffices to align the shifted addresses. An exceptional pattern can force many bits. Page~9 gives a stronger arrangement. One case per class keeps both values of every individual bit and covers all but at most $5/(n+2)^3$ of that class.
+
+\hd{What would suffice}
+Suppose a small true invariant has at most $K=2^{o(n)}$ distinct residual functions at the cuts of one common variable tree after each XOR assignment. Under $\PP=\NP$ we can compile it to an ordinary equivalent invariant with residual verification width
+\[
+ O\big(\log(K+1)+\log(n+w+2)\big)
+\]
+for window length $w$. This uses no list of $2^q$ transition tables. A control implementation on pages~10--11 shows why a bound on the residual functions cannot follow from universal simulation and rejection alone.
+
+\pg{01 \quad FIXED COMPUTATION}{Which certificate is being shortened?}
+We use the source of U3483 and the proof format of U3533 and U3539. Fix the ordinary implementation, including its compiler, before defining the diagonal input. Logarithms are binary.
+
+\hd{The run}
+On an $n$-bit input $x$, the universal machine $U$ simulates its self-delimiting prefix program on the whole input for $2^n$ simulated steps. Invalid codes and timeouts give zero. A fixed single-tape implementation writes the answer at the origin and idles to $T=2^{cn}$ actual steps with sufficiently large integer $c$. Positions are cyclic modulo $L=8T$. Records over a fixed finite alphabet store the symbol and possible head state. The radius-one rule $f$ is total on all triples. The authentic computation has no wraparound interference.
+
+\hd{The invariant}
+A bounded-fan-in circuit $C(t,p,z)$ permits a word $z$ of $w$ records starting at position $p$. The unary width satisfies $1\le w\le L$. Every authentic initial word must be permitted. For $t<T$, take any word $z_0,\ldots,z_{w+1}$. If its three length-$w$ subwords are permitted at $p-1,p,p+1$, the updated word
+\[
+ (f(z_j,z_{j+1},z_{j+2}))_{0\le j<w}
+\]
+must be permitted at $(t+1,p)$. Every permitted word at $(T,0)$ must start with a rejecting record. These three conditions define a true invariant. Induction includes every authentic word, proving rejection. In fact the same induction applies starting at any row all of whose windows are permitted.
+
+Compile a circuit testing a violation, using free selector, address and word bits. Invalid challenges return zero. Let $F(x,w,C)$ be its elementary Tseitin clauses with output asserted. The fixed polynomial-time checker $R$ reconstructs $F$ and accepts $(1^w,C,\pi)$ only for a valid explicit resolution refutation, allowing weakening and tautological axioms. Charge all syntax, proof lines, indices and bitwise output.
+
+\hd{The clock}
+At stage $k\ge1$, $G$ runs every program of length at most $k$ on $(x,1^{2^j})$ for every $0\le j\le k$, each from scratch for $2^k$ steps. It halts with one only for a halted output passing $R$. There is no other halt. Input preparation, checking, simulation and all trials through stage $k$ take $O((n+2^k+1)^d)$ simulated steps for fixed $d\ge1$. This follows from polynomial overhead and fewer than $2^{k+1}(k+1)$ trials at stage $k$.
+
+Set $x_n=e_G0^{n-|e_G|}$. Acceptance would certify rejection of that very run, so $U(x_n)=0$ at every valid length. What is missing is a sufficiently inexpensive way of obtaining a proof before timeout.
+
+\pg{02 \quad EXPLICIT RESOLUTION}{One blocking clause per infeasible row}
+\begin{lem}\label{elim}
+Given an unsatisfiable CNF $J$ and a primal elimination order of induced width $h$, an explicit resolution refutation with weakening can be printed in $2^h\poly(|J|+1)$ deterministic multitape time, including the line indices.
+\end{lem}
+\begin{proof}
+Join variables appearing in a common clause. At elimination, fill a clique on the remaining neighbors of the pivot $v$. Denote these neighbors by $S_v$, with $|S_v|\le h$. Use the earliest member of $S_v$ as its parent if there is one. Add an empty dummy root above all components. Assign each input clause to its earliest variable, treating an empty clause as immediate termination.
+
+The bag at $v$ is $\{v\}\cup S_v$. For a child $u$ of $v$, the clique fill ensures $S_u\subseteq\{v\}\cup S_v$. Each later neighbor persists up the parent chain until it is reached. Thus the bags containing a variable are connected, and a subtree communicates with the rest only through its separator $S_v$.
+
+For a partial assignment $\rho$, let $B_\rho$ be the disjunction of the literals falsified by it, one per assigned variable. Compute bottom up the assignments $\rho$ on $S_v$ that cannot extend to satisfy all clauses assigned in the subtree. For each such assignment derive $B_\rho$.
+
+Indeed, try the two values $b$ of $v$. A choice fails exactly when a home clause is falsified by $\rho b$ or a child has already blocked $(\rho b)|_{S_u}$. In the absence of both failures, extensions in the children agree on their intersections and can be combined. On failure, weaken the offending clause to $B_{\rho b}$. If both choices fail, resolve on $v$ to give $B_\rho$. An unsatisfiable component produces the empty clause. No enumeration of pairs of arbitrary resolvents occurs.
+
+For each edge make one request per parent row and pivot value, keyed by its restriction to the child separator. Sort by restriction, merge with the child table containing prior line indices, and sort the answers back by parent row. Store failures and print the lines in bottom-up order. All lists have at most $2^{h+1}\poly(|J|+1)$ records of polynomial length. Their logarithmic number of merge passes costs a polynomial factor. Sequential rescans once per tree edge or per level also cost only a polynomial factor.
+\end{proof}
+
+\hd{Lifting a branch}
+For a fixed assignment $\rho$, a refutation of $J|_\rho$ lifts by adding $B_\rho$ to each line. A surviving restricted axiom with this guard is a weakening of its original. All remaining pivots are unassigned. If unit propagation preceded elimination, first record those unit inferences by resolution, using them to derive the simplified clauses. The total work stays within the bound up to polynomial factors.
+
+\pg{03 \quad GENERALIZED RANKED CONDITION}{Charging the work of each branch}
+Use $F=F(x_n,w,C)$. As in U3539, a short ordinary circuit admits a well-formed key $a=(r,D,I)$ if it accepts the key with some witness. Here $r$ is a binary rank, $D$ a clause and $I$ a canonical list of exposed sites. A site gives one variable or the immediate input variables of one elementary gate. Let $X_a$ be their distinct union. Use unique padded encodings.
+
+A weakly earlier subclause dominates a key if at least one comparison is strict. For identical rank and clause, prefer shorter site lists, then lexicographic order. Let $K_*$ be the minimal admitted keys. Require an admitted empty clause. Extra premises used at $a$ must have strictly smaller rank and include full admission witnesses. They need not be minimal.
+
+\hd{A branch can provide either of two objects}
+For each $a\in K_*$ and assignment $\alpha$ on $X_a$, set $D'=D\vee B_\alpha$. An explicit derivation of $D'$ from $F$ and allowed premises has charge exponent zero. A tautological target also has exponent zero.
+
+Alternatively, for a non-tautological $D'$, let $\rho$ falsify exactly the displayed literals of $D'$ on its variables. Give a list of allowed premises and select any subset of these and the formula clauses. Restrict the selection by $\rho$ and optionally propagate units with a checked trace. Require an unsatisfiable residual and supply an elimination order of width $h$, with $h=0$ for an immediate conflict. This option has charge exponent $h$. Unsatisfiability is a semantic requirement on a short formula, verified by a universal assignment test. Lemma~\ref{elim} and lifting derive $D'$.
+
+Bound the total description of $1^w,C$, admission circuit and interface by $s$. Bound each key, witness and branch object, with all extra references, separately by $s$. Allow polynomial implicit indexing into the reconstructed formula. Let $h(a,\alpha)$ be the minimum available exponent, infinity on failure. Define
+\[
+ V=\sum_{a\in K_*}\ \sum_{\alpha\in\bits^{X_a}}2^{h(a,\alpha)}.
+\]
+Here $\bits^{X_a}$ denotes all bit assignments on $X_a$. Hypothesis $\hw$ asks for an unbounded sequence of lengths with finite $V$ and
+\[
+ \frac{n-d\log V}{\log(n+s+2)}\ \longrightarrow\ +\infty.
+\]
+The older $\hs$ required explicit local proofs and charged $2^{u+2g}$ for $u$ individual sites and $g$ gate sites per key. Since $|X_a|\le u+2g$, it implies $\hw$. No strictness claim on the particular source is needed.
+
+\pg{04 \quad SEARCH AND ASSEMBLY}{Transferring the larger proof budget}
+\begin{thm}\label{clock}
+For the fixed source, $\hs\Rightarrow\hw\Rightarrow\PP\ne\NP$. In particular, for true invariants of size $w+|C|=2^{o(n)}$ along a subsequence, it suffices to have $q$ exposed variables with residual unsatisfiable subformulas of induced width at most $h$ on every assignment, after optional unit propagation, where $q+h\le(1-\epsilon)n/d$.
+\end{thm}
+\begin{proof}
+Assume $\PP=\NP$. For fixed short outer data, admission, minimality, and the predicate $h(a,\alpha)\le j$ have fixed polynomial-hierarchy tests in $n+s$ at unary cap $s$. For the last test guess the branch object and universally exclude satisfying assignments if required. These tests, their fixed-depth Boolean combinations, and prefix-existence queries have polynomial-time algorithms under the assumption. Require all minimal branches to have exponent at most $n$. This loses no package in the slack regime.
+
+Use tickets $(a,\alpha,u)$ on minimal keys, where $u$ ranges over all strings of length exactly $h(a,\alpha)$, with canonical fixed-length padding for the whole ticket. There are $V$ tickets. Membership is decidable on short data under the collapse. For $b=0,\ldots,n$, try $b+1$ binary linear maps to $b+1$ bits, requiring each ticket to be isolated among the tickets under some map. If $V\le2^b$, a random map fails a fixed ticket with probability below $1/2$ by a union bound on nonzero differences. Independent maps work simultaneously with positive probability. Conversely an isolating family gives $V\le (b+1)2^{b+1}$ by injection into map-bucket pairs.
+
+The map test has short quantified data since a failure exhibits one ticket with a distinct collider for each map. Guess the package, an empty key and witness, and maps. Recover the first successful budget's data by prefix search. This uses a fixed number of quantifier levels, without claiming the previous three-block bound. The returned $V'$ is at most $4(n+1)V$.
+
+Enumerate minimal keys by extendible prefixes. For each branch find a minimum-cost object by the short tests. Expand in increasing rank. For each cited key find by prefix search a minimal key weakly dominating it, then use weakening. Route requests to physical lines by sorting by key and back by destination as in U3539. Combine sibling branches by resolution. If the pivot already occurs in $D$, retain the child whose additional literal is already present. The combined construction uses $V'\poly(n+s)$ total work by Lemma~\ref{elim}, with logarithmic line indices.
+
+Round $s$ up to a power of two. Keeping the guessed interface, the old branch objects still fit, so minima cannot increase. Run this fixed producer. The first stage covering its code, unary cap and runtime costs at most $V^d(n+s+2)^{O(1)}$, below $2^n$ by the slack. This contradicts rejection. For the final assertion use one rank-zero empty key and $V\le2^{q+h}$.
+\end{proof}
+
+\pg{05 \quad ADDRESS GEOMETRY}{Condition on relations between bits}
+From here on specify a direct compiler. The middle step copy uses raw $(t,p)$, its two neighbors use $p-1,p+1$, and the successor uses $t+1$. Form all copies before selecting the test. Ordinary XORs use constant-size elementary gates. Use low-to-high ripple arithmetic, keeping the auxiliary carry wires. This is a specialization of the fixed-source framework. No replacement of a previously fixed arbitrary compiler is inferred.
+
+\hd{Controls}
+For legal steps, the top time bit is zero and there are $m=cn+(cn+3)$ independent address bits. Within the remaining time coordinates and within the position coordinates choose forests, with $q$ edges in total. No edge crosses between time and position. For each edge $ij$ the control bit is $e_{ij}=x_i\oplus x_j$, where $x$ here denotes the address. Read one root bit in each component, including isolated vertices. Together with the controls these reconstruct the address by following the unique paths. In particular every control assignment leaves $2^{m-q}$ possibilities, and no one of the $m$ bits is fixed. Use disjoint pairs when a component-size bound of two is desired.
+
+\hd{Carries}
+An increment has $c_0=1$, $c_{i+1}=c_i\land x_i$, and output bit $x_i\oplus c_i$. Decrement uses $\neg x_i$ in the recurrence. Each chain has just a first drop, possibly after its last wire. A binary case tree on its auxiliary wires finds the drop in logarithmic depth. Earlier ones and later zeros follow by unit propagation. A constant number of chains therefore has only $P=n^{O(1)}$ joint patterns. Include the two high-bit tests for initialization on page~8, which are also prefix AND chains. Cases can be resolved back up the tree with no new proof rule.
+
+Once a pattern is fixed, every shifted bit is a literal or constant. In a shifted copy the control on edge $ij$ is $e_{ij}\oplus c_i\oplus c_j$. For constant arguments the corresponding controls are known directly. These facts have constant-length resolution derivations under the case assumptions by checking the two raw variables and their fixed-size gate gadgets. In particular we do not assume unit propagation alone equates two separately implemented XORs.
+
+\hd{How many bits remain free?}
+In a fixed control class, under uniform legal step addresses, the fraction in pattern cells of size below $2^{m-q-r}/P$ is at most $2^{-r}$ by summing their sizes. If components have at most $b$ bits, every other cell fixes at most $b(\log P+r)$ individual bits. Indeed, fixing any bit fixes one independent component root. Thus a matching leaves all but $O(\log n)$ bits individually variable outside an arbitrarily small inverse-polynomial fraction of addresses. This counts arithmetic restrictions alone, before the unsatisfiable test. Exceptional long carries can force many bits.
+
+\pg{06 \quad A SEMANTIC CONDITION}{How to represent the remaining choices}
+Fix a true ordinary invariant $C$ and the forest. For fixed $e$, the function $C_e$ takes one root per component, the top time bit and the word bits. Reconstruct the address as on page~6. Treat the circuit as total on all input bit strings, including invalid codes. Use one common full binary tree whose leaves are the free address inputs and individual record positions. A record is a constant-size group of bits. At each subtree the word positions in it form an interval or are empty. The address leaves may occur anywhere.
+
+For each node, assigning its leaves leaves a Boolean function of the outside variables. Count distinct such residual functions, including constants. Let $K$ be the maximum count over nodes and control assignments. This is the subfunction measure underlying factor width and tree decision diagrams \cite{bs,tdd}, applied after the address restrictions. A sequential ordering is included by using a comb.
+
+\begin{lem}\label{rows}
+For a fixed $e$, the function $C_e$ has a deterministic bottom-up computation on that tree with at most $K$ states per node. If $\PP=\NP$, all its transition and output table entries, for variable $e$, are generated by a single ordinary circuit of size $\poly(n+w+|C|+K)$.
+\end{lem}
+\begin{proof}
+Label a partial assignment by its residual function. Equivalent assignments in the left child may be substituted with the right child and the outside variables fixed arbitrarily. Do the same for the right child. Thus the two child labels determine the parent label.
+
+Construct a list of representatives at each leaf by testing all its constant many input letters. At a parent form all pairs of representatives, at most $K^2$. In deterministic order retain the first representative of each distinct residual and record the transition. Two representatives differ exactly when an assignment outside the subtree makes two copies of $C_e$ disagree. This is a SAT test on two restricted copies, with address recovery included. Under the collapse the whole construction takes polynomial time in the displayed parameters. Assign default rows to invalid labels, aborting with defaults on overflow. At the root read the constant Boolean result of each representative.
+
+Unroll this bounded deterministic calculation with $C$, the tree, the forest and unary $K$ fixed. This gives a circuit $D$ on $e$ and a row index. The table has polynomially many rows in $n+w+K$. No enumeration of the $2^q$ values of $e$ is used.
+\end{proof}
+
+\hd{Why a separate row circuit matters}
+Make the replacement invariant $C'$ compute the controls at its input. For each table row instantiate a separate copy of $D$ with its row index hardwired. Only controls enter these copies. Lookup on the live child labels is a separate operation. Thus fixing the controls evaluates every generator gate by propagation, regardless of the generator's own width. If such a row generator is supplied, this step is unconditional.
+
+\pg{07 \quad RESIDUAL VERIFICATION}{Synchronizing all copies on the same tree}
+\begin{thm}\label{forest}
+In the direct layout below let $\hf$ require, on an unbounded sequence, true ordinary invariants with $w+|C|+K=2^{o(n)}$ and $q\le(1-\epsilon)n/d$ forest edges, for fixed $\epsilon>0$. Then $\hf\Rightarrow\PP\ne\NP$. No primary address bit is an outer split site.
+\end{thm}
+\begin{proof}
+Assume $\PP=\NP$. Use Lemma~\ref{rows} to implement $C'$ of subexponential size with exactly the same truth values. Retain all control outputs as explicit wires in the middle copy, even for unused rows. Use those $q$ outputs as individual sites. Within each assignment apply the polynomial case tree on page~6. Derive the translated controls, propagate the row generators, and keep the remaining clauses. We bound the primal treewidth of this simplified verification formula.
+
+Put $a=\lceil\log(K+1)\rceil$ and $\ell=\lceil\log(n+w+2)\rceil$. At each tree node keep the input and output labels of all copies together in one bag of $O(a+1)$ bits. Attach a path retaining these labels and scanning the table rows, comparing the two child indices to the current row and accumulating selected output bits by OR. A constant number of labels and accumulators suffice. This implements every lookup with $O(a+1)$ variables per bag. Adjacent nodes share the label transmitted on their edge.
+
+At a root-bit leaf, each shifted input is a literal of the same underlying raw bit after the carry cases. Attach a tree of constant-size bags for its forest component, one per edge with both endpoints, the local copies and their gate gadgets. The root is the only point of contact with the lookup tree outside the common variables described below. Each bit occurs on a connected set of bags. Keep the top time bit, selector and final test logic, first raw record and root outputs in every bag.
+
+For initialization take the low $\ell$ position bits and two flags that all higher bits are zero or all are one. Keep the low bits and flags in every bag. Eventually $\ell<cn+3$ and adding $j<w<2^\ell$ changes the high part by at most one. If neither flag holds, the entire initial word is blank. Otherwise each record $p+j$ is decoded independently by an $O(\ell)$-bit addition and tests against the input interval, origin and fixed one positions of $x_n$. This handles wraparound. Attach the local arithmetic at the corresponding word leaf. The flags use the two chains of page~6.
+
+Each word leaf $j$ uses just $z_j,z_{j+1},z_{j+2}$ for the three old inputs and the radius-one update. Route each raw record along the minimal subtree joining its uses. Only constantly many records cross any tree edge by the interval property. Route a running validity conjunction in word order the same way. Thus total bag size is $O(a+\ell)$. The final test uses the first record and constant addresses.
+
+Unsatisfiability follows from the invariant. Lemma~\ref{elim} gives a $2^{o(n)}$ proof per case, including the preliminary inferences lifted under the case guard. Resolve the case tree to obtain one local proof per control assignment. The rank-zero empty key now meets $\hs$, contradicting Theorem~\ref{clock}.
+\end{proof}
+
+\pg{08 \quad LEAVING EVEN THE LOW BITS FREE}{A large case with no fixed address coordinate}
+\begin{thm}\label{typical}
+In Theorem~\ref{forest} take $r=\lceil 3\log(n+2)\rceil$. Without strengthening its premise one can expose at most $q$ high-bit XORs so that in \emph{each} class a single arithmetic case contains at least $1-5\cdot2^{-r}$ of its legal step addresses. Every one of the $m$ coordinates takes both values in this case. Its verification width is $O(\log(K+1)+\ell+r)$ after generator propagation. The exceptional cases also satisfy this width bound. This assertion concerns the address restrictions, before imposing violation or other semantic constraints.
+\end{thm}
+\begin{proof}
+Reserve the bottom $r$ time bits and bottom $\ell+r$ position bits. There are $b=\ell+2r=o(n)$ reserved coordinates. Within each original component reconnect the unreserved vertices by a tree, if nonempty, and attach each reserved vertex to one chosen unreserved vertex. In a wholly reserved component keep a tree. Retain the original root used by the variable tree. This is a change of coordinates within each component. The original edge values are XORs along paths of new edges. At most $b$ new edges touch reserved vertices. Expose only the other $q_H\le q$ controls, computed in the raw middle copy.
+
+For each variable-tree table row hardwire every possibility for the remaining edge values in separate copies of the generator, converting to the original basis \emph{inside} each copy. This multiplies size by at most $2^b\poly(n)$, still subexponential. Select the correct entry by scanning the possibilities. Retain the reserved bits, at most $b$ attachment vertices, translated versions, and the low-edge selectors throughout the decomposition. This adds $O(b)$ variables per bag. The other forest edges attach as before, with at most one original root feeding a tree leaf per component. No table lookup requires storing all its candidate entries in a bag.
+
+Take the case that the three shift chains have dropped after their bottom $r$ bits and both initialization chains have dropped after their first $r$ tested bits, starting at bit $\ell$. These five checkpoint values force every subsequent carry or flag to zero. Keep the first $r$ stages of each chain in all bags. All translated high controls are now fixed, so the generator copies propagate. If any checkpoint fails, refine by the full pattern tree of page~6. Each high control is again determined. Guard and recombine proofs as on page~8.
+
+Given the high controls, reserved bits are independent fair bits under the uniform legal step distribution. Failure requires one of five specified constant strings of length $r$, giving the claimed fraction. Every single address bit was fair given the high controls. Removing less than half of the class cannot remove either value of any bit. The argument is unconditional given the generator. Lemma~\ref{rows} supplies it under the collapse.
+\end{proof}
+
+\pg{09 \quad TWO CONTROLS}{Why the choice of features matters}
+\begin{prop}\label{contrast}
+There are polynomial-size Boolean functions on $2q$ bits that become constant on fixing $q$ disjoint pair XORs. After fixing any $q$ raw bits to any values, their residual count is $2^{\Omega(q)}$ for every binary variable tree.
+\end{prop}
+\begin{proof}
+Write $e_i=x_i\oplus y_i$ and use a quadratic
+$\bigoplus_{i<j} A_{ij}e_i e_j$ over the binary field. Choose a symmetric zero-diagonal matrix whose submatrices on disjoint row and column sets of size $s=\lfloor q/8\rfloor$ all have rank at least $\lfloor s/4\rfloor$. Such a matrix exists for large $q$. For a random independent upper triangle each specified submatrix is uniform. Rank at most $r=\lfloor s/4\rfloor$ permits a factorization into $s$ by $r$ and $r$ by $s$ matrices, at most $2^{2sr}$ choices against $2^{s^2}$ possibilities. The union bound over at most $3^q$ disjoint pairs works.
+
+At least $q/2$ pairs still have a free bit. Restrict further to one free bit in each such pair. They are independent coordinates up to complements. In any binary tree, weight just these leaves. Descend into a child with more than two thirds of the total weight as long as possible. A child of the stopping node has between one third and two thirds. The cross matrix on this cut therefore has rank at least $\lfloor s/4\rfloor$. Assignments on the subtree realize at least that many independent changes of linear coefficients on the outside, giving at least $2^{\lfloor s/4\rfloor}$ distinct residuals. Further restriction cannot increase their count at a fixed cut. This is a comparison on general Boolean functions, not a lower bound for our source.
+\end{proof}
+
+\hd{A limit of implementation-independent arguments}
+We next exhibit a compliant simulator for which $\hf$ is false. Use $k=2n$ and $M=32k$. There is a binary linear code of length $M$, dimension $k$ and minimum distance greater than $M/4$ with a generator computable deterministically in $2^{O(n)}$ time.
+
+Use words $(u,Au)$ where $A$ is a $31k$ by $k$ Toeplitz matrix. For a uniform choice of the $32k-1$ diagonal bits and fixed $u\ne0$, $Au$ is uniform. In row order the first nonzero coordinate of $u$ supplies a fresh diagonal variable in each equation. Hence
+\[
+ \Pr[|Au|\le8k]\le 2^{8k}\mathbb E[2^{-|Au|}]
+ =2^{8k}(3/4)^{31k}<2^{-4k}.
+\]
+The union bound suffices. Enumerate diagonal strings and all messages to find the first good matrix. Here $|Au|$ is Hamming weight.
+
+\pg{10 \quad LIMIT OF THE CONSTRUCTION}{A simulator forcing large residual counts}
+\begin{thm}\label{limit}
+There is an implementation satisfying the timing and source specifications on page~2 for which every true invariant with $w\le2^{M-1}$, every control forest and every variable tree obey
+\[
+ q+\log w+O(\log(K+1))\ \ge\ 2n .
+\]
+Consequently $\hf$ fails for this implementation. This does not address $\hw$ or establish the inequality for another implementation.
+\end{thm}
+\begin{proof}
+After a simulated timeout and before returning zero, prepare a remote blank region. At positions
+\[
+ p(x)=2^{2M}+\operatorname{int}(x)2^M+2^{M-1},\qquad x\in\bits^M,
+\]
+write a marker exactly for codewords of page~10. Keep the work tracks and head outside this region at the checkpoint, with blank gaps and $2^{M-1}$ blank cells beyond each end. Then independently recheck each slot against the code. A mismatch forces acceptance, otherwise return the normal timeout value. Implement the sweeps using counters and scratch outside the region at the checkpoint. The prescribed behavior on honest runs is unchanged. Budget the same final horizon even after any one marker deletion. The extra work including single-tape shuttling is $2^{O(n)}$, polynomial in the timeout. Fix $c$ large enough from the outset. The self-input for this implementation reaches timeout by page~2.
+
+At checkpoint time $t_*$ replace the slot at $p(x)$ by blank. For a noncodeword this does nothing. For a codeword it forces a future accepting row. Every altered window lies wholly within the blank neighborhood because of the spacing and width bound. The induction from page~2 gives the exact identity
+\[
+ x\text{ is a codeword}\ \Longleftrightarrow\
+ \exists\,0\le r<w:\ C(t_*,p(x)-r,\mathrm{blank}^w)=0 .
+\]
+For fixed $r$ the subtraction affects only the low $M$ bits. The $M$ middle bits are the independent coordinates of $x$.
+
+Fix $r,e$. Encode the condition on the right together with the forest equations. Use the actual transition tables of Lemma~\ref{rows} for this fixed $e$. No efficient construction is needed. As on page~8, the primal graph has bags of size $b=O(\log(K+1))$ with the forest hung from the root-bit leaves. Retain the raw $x$ vertices. The only remaining task is to count projected solutions.
+
+A bag balancing marked $x$ vertices exists by assigning each to one containing bag and taking a weighted tree centroid. Remove it and balance again in each component with more than $M/4$ marked vertices. At most three need this, so at most $4b$ variables are removed. Every remaining component has at most $M/4$ marked vertices. For fixed removed values two different projected words would allow switching one differing component between witnesses. This preserves all clauses but changes between one and $M/4$ bits, impossible by distance. Thus $2^k\le w\,2^q2^{4b}$, as claimed.
+\end{proof}
+
+\pg{11 \quad INTERPRETATION}{The remaining mathematical task}
+\hd{What is unconditional}
+The separator proof constructor, arithmetic case analysis, forest counting, and the finite-dimensional contrast hold as stated without a complexity collapse. Given a transition generator, the wiring and verification bound on page~8 are constructive. The cost of finding that generator from a small circuit and a semantic residual bound is charged only inside the contradiction argument.
+
+The simulator on page~11 is a negative control. In particular, correct outputs of a universal machine do not determine its local certification costs. Introducing the check changes its physical run and can change $G$ and the input prefix. The example gives no lower bound on all certificates accepted by the original checker. A formula asserting a violation is unsatisfiable for a true invariant. Counting solutions of its output-zero subcircuit is a different operation.
+
+\hd{Where to look next}
+For one specific, unmodified implementation, one needs a small circuit permitting the authentic windows and excluding acceptance, together with a bound on its residual functions or a direct bound on the charged branches of page~4. Arithmetic structure removes an avoidable source of large width. It does not force that small circuit to exist. Even if a permissive invariant exists, its exact history can be much harder to represent.
+
+The earlier U3540 oracle test keeps the ordinary computation fixed and allows oracle relations inside the invariant. Its constant-incidence-width example does not supply ordinary bounded-width gate tables. Here an elementary gate has constant scope and hardwiring every input of a row generator allows its explicit evaluation. Neither a general nonrelativizing nor a nonalgebrizing separation follows. This note makes no claim of independent formal certification or novelty priority.
+
+\hd{Provenance}
+U3483 fixes the checker. U3533 and U3539 give the ranked records, isolation and line routing. U0583 and U1809 provide prior uses of projected blocking clauses and separator feasibility in other settings. The attached ledger locates the originals. The tree representation is related to factor width \cite{bs,tdd} and ordered decision diagrams \cite{weg}. The case assembly uses ordinary resolution, in the spirit of compositional proof methods \cite{hb}.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{bs} S. Bova and S. Szeider. \href{https://arxiv.org/abs/1701.04626}{Circuit treewidth, sentential decision, and query compilation}. 2017.
+\bibitem{tdd} F. Capelli, Y. Choi, S. Mengel, M. Mu\~noz and G. Van den Broeck. \href{https://doi.org/10.4230/LIPIcs.SAT.2026.10}{A canonical generalization of OBDD}. SAT, 2026.
+\bibitem{weg} I. Wegener. \href{https://doi.org/10.1137/1.9780898719789}{Branching programs and binary decision diagrams}. SIAM, 2000.
+\bibitem{hb} M. Heule and A. Biere. \href{https://cca.informatik.uni-freiburg.de/papers/HeuleBiere-LPAR15.pdf}{Compositional propositional proofs}. LPAR, 2015.
+\end{thebibliography}
+\endgroup
+\end{document}
