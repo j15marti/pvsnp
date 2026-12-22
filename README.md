@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## TR92–TR95 · Local conservation without endpoint recovery · December 22, 2026
+
+[Seven-page paper](latex/TR92_local_flow/TR92.pdf) · [LaTeX](latex/TR92_local_flow/TR92.tex) · [Checks](latex/TR92_local_flow/check.py) · [Results](latex/TR92_local_flow/results.txt) · [Ledger](latex/TR92_local_flow/ledger.csv)
+
+**Conditional only. P versus NP remains open.** We prove [TR88’s C](latex/TR88_cancellation/TR88.tex) ⇒ F ⇒ P ≠ NP. Direct pairing is replaced by local incoming and outgoing weights. A short circuit can now certify cancellation along paths of exponential length without computing their endpoints. The proof adapts [HC58](latex/HC58/HC58.tex) to remove arbitrary real coefficients even with exponentially many residuals.
+
+**Why this changes the comparison.** Relative to one Boolean oracle, a single local flow succeeds on a fixed family of pairs where every polynomial-size direct pairing fails eventually. This separates local certificate formats in the oracle model only. The example has an easy minimum printer. F still requires one ordinary fixed rule forcing defeats of every polynomial-time printer infinitely often. Page 7 explains why testing only final 3DM witness validity gives no gain. No unconditional separation or barrier bypass is claimed.
+
 ## Complementary circuits with one fixed reference
 
 [Three-page conditional proof](latex/complementary_comparison.tex) · [Previous one-record proof](latex/one_forbidden_record.tex)

@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\E}{\mathrm E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\color{teal}\bfseries TR92--TR95 \quad / \quad CONDITIONAL SEPARATION \hfill 22 December 2026}
+\begin{center}
+{\LARGE\bfseries Local conservation without endpoint recovery}
+\end{center}
+\textbf{Status.} We prove a conditional separation, a finite precision lemma and a separation of two certificate formats relative to a fixed oracle. The new premise is open. We do not prove an ordinary circuit lower bound or overcome the oracle barriers.
+
+\section*{1. The comparison}
+As in TR88 \cite{prev}, fix a polynomial $q$ and a deterministic polynomial-time predicate with SAT access defining nonempty sets $F_x$ of $q(n)$-bit records for each $n$-bit string $x$. For $x,y$ attach signed demands to vertices of a binary cube of polynomial address length $p(n)\ge q(n)+2$. With zero padding use distinct tags for $x$ records and $y$ records. Put $d(v)=+1$ on tagged members of $F_x$, $-1$ on tagged members of $F_y$, and zero elsewhere.
+
+A description of at most $(n+2)^b$ bits specifies a list of ordinary Boolean circuits. For each index $j$ the circuits give a successor, a predecessor (either can be null), and a signed binary integer weight at each vertex. Count all gates, ports, wires and output widths in the description. Keep $u\to v$ only when both endpoints are enabled (auxiliary vertices or actual tagged members) and the two proposals agree. The weight is read at $u$. Each list entry supplies a column
+\[
+ B_j(v)=\text{incoming weight at }v-\text{outgoing weight at }v.
+\]
+All columns sum to zero, even for inconsistent proposed links. This rule uses local excess accounting as in flow algorithms \cite{nx}. It allows cycles, merging across columns and exponentially long paths. Related motivations include defect transport \cite{plan} and balance in circular proofs \cite{flow}.
+
+For arbitrary real $a_j$ set $r=d-Ba$, $P=\sum_v\max(r(v),0)$ and $M=\sum_v\max(-r(v),0)$. We call $x$ defeated when some $y$, description and coefficients satisfy
+\[
+ P>0,\qquad P\ge(1+1/n)M. \tag{1}
+\]
+\textbf{Hypothesis F.} Some fixed predicate and fixed $q,p,b$ defeat every ordinary polynomial-time printer $G(1^n)\in\{0,1\}^n$ infinitely often. The comparison data may depend on the output. The rule and budget must precede the printer.
+\begin{theorem}
+TR88's hypothesis C implies F, and F implies $\mathrm P\ne\mathrm{NP}$.
+\end{theorem}
+\newpage
+\section*{2. Removing real coefficients (TR92)}
+Write $\Delta=|F_x|-|F_y|$. Since $\sum r=\Delta$, condition (1) is exactly
+\[
+ \Delta>0,\qquad \|d-Ba\|_1\le(2n+1)\Delta. \tag{2}
+\]
+Indeed $P-M=\Delta$ and $P+M=\|r\|_1$. The right side is for analysis only. The verifier never computes $\Delta$.
+
+\begin{lemma}
+If (2) holds with real coefficients, it holds with rational coefficients with a common positive denominator and polynomially many bits in total, regardless of the number of vertices.
+\end{lemma}
+\textbf{Proof.} Keep $k$ independent columns spanning the image, dropping all others. Rank zero is immediate. Restrict coefficient space to the closed cell obtained by fixing the weak signs of the residuals at a feasible real point. At a zero choose either weak sign. On this cell the norm is affine. Its nonempty sublevel set at the given value is compact since the restricted matrix is injective. Thus the minimum face is nonempty and compact. An extreme point of that face is an extreme point of the cell, as any proper convex decomposition inside the cell would also minimize the affine objective.
+
+At such a point $k$ independent rows satisfy $B_i a=d_i$. Otherwise a nonzero direction preserving all tight equalities would allow small perturbations in both directions because there are finitely many rows. If entries have magnitude at most $2^w$, Cramer's rule bounds all numerators and the common denominator by $k!2^{kw}$ in absolute value. Use the positive sign convention and restore the dropped columns with zero coefficients. This proves the lemma. $\square$
+
+The argument adapts the finite coefficient approach of HC58 \cite{hc} to an exponentially indexed absolute-error objective. Only $O((k+1)k(w+\log(k+1)))$ bits are needed for the coefficients. After clearing denominators, the integer residual $R=Dd-Bz$ uses $O((k+1)(w+\log(k+2)))$ bits per address. Here $D>0$ and $z=Da$. All bounds are polynomial in the fixed description cap and address length.
+
+\textbf{Embedding C.} Use one column with unit edges from paired $y$ records to their paired $x$ records and coefficient one. Compose the old flags and maps into the circuits. If those flags are defined only on fiber members, restrict the argument to the old certified pairs as explained on the next page.
+\newpage
+\section*{3. From signed residuals to safe prefixes (TR93)}
+\textbf{Membership convention.} To implement the embedding without assuming any off-domain behavior of the old pairing, we allow a fixed mask on vertices. A proposed edge is retained only when both endpoints are enabled. All auxiliary vertices are enabled. On the two record layers only actual members are enabled. The mask is computed by the same fixed predicate as the demand, with SAT access. It is mandatory throughout, including in Section 1. The successor and predecessor proposals and weights remain ordinary circuits. Thus false flags outside the fibers cannot create edges. For the certified pairs both directions agree. The residual consists exactly of the unmatched positive and negative records, proving C implies F.
+
+\textbf{Verification.} Encode two sets of equal-width strings $(v,i)$ using $1\le i\le\max(\pm R(v),0)$ respectively. Leading zeros are fixed by the chosen width. The two counts are $DP$ and $DM$. Each membership test uses polynomially many local circuit evaluations and fixed predicate calls. No path is followed.
+
+For clarity we recall the comparison argument of TR88 \cite{prev,jer}. For sets of width $s$, take $t=64(n+s+2)^3$, $m=st$, $L=2(m+2)$. If the negative set is empty, require a positive member. Otherwise take the $t$-fold powers $S$ of the negative set and $U$ of the positive set. Require a negative member. Guess $L$ affine maps to $h$ bits such that every member of $S$ is isolated by at least one map, and $L$ maps to $H=h+\lceil\log_2(2L^2)\rceil$ bits whose images of $U$ jointly cover the target cube. Take $0\le h\le m$. Then $|S|\le L2^h$ and $L|U|\ge2^H$, proving strict decrease.
+
+Under (1), $|U|/|S|\ge2^{t/n}>32L^2$. With $h=\lceil\log_2(2|S|)\rceil$ one has $|U|\ge2^{H+1}$. Independent random binary affine maps miss isolation of any one member with probability at most $2^{-L}$ by the collision bound. A given target has expected preimage count at least two under one map, with variance at most the mean by pairwise independence, so all maps miss it with probability at most $2^{-L}$. A union bound over at most $2^m+2^H$ events proves existence.
+\newpage
+\section*{4. Complexity, controls and the remaining requirement}
+After the existential guesses, nonisolation has a witness consisting of a member and $L$ collision partners. Coverage asks universally for a target and existentially for one map and tuple. With the SAT matrix, certified defeat lies in $\Sigma_4^P$. It can accept additional comparisons near the margin but always implies $\Delta>0$. The existence of a prefix extension without certified defeat lies in $\Sigma_5^P$. A minimum-cardinality fiber always survives. Under $\mathrm P=\mathrm{NP}$ greedy prefix extension therefore gives an ordinary polynomial-time printer surviving at every length, contradicting F.
+
+Hash data cost $O(L(m+1)^2)$ bits, collision data $O(Lm)$ bits and at most $O((L+1)t)$ record tests per matrix evaluation. Each record test uses polynomial bit arithmetic and local reads across the described columns. No real constants, path endpoints, or free global sums are supplied. For collapsed prefix time $O(n^a)$ the printer uses $O(n^{a+1}+n^2)$ time and $O(n^a+n)$ peak workspace. As in TR88, the unary bit graph of the greedy printer, at length $n(n-1)/2+i$ for bit $i$, would belong to $\mathrm P^{\Sigma_5^P}$ outside P under F.
+
+\textbf{What local conservation cannot force.} For $F_x$ of equal cardinality across all $x$, all flows fail (1), regardless of their complexity. Even a strict gap need not defeat an efficient minimum printer. In particular, for a polynomial-time generated sequence of satisfiable three-dimensional matching instances with an efficiently generated perfect matching, assigning one record to valid matchings and two to other outputs makes F impossible on that sequence. Large intermediate graphs and three orientations alone give no guarantee.
+
+\textbf{Oracle scope.} With a PSPACE-complete oracle for both parties, polynomial-space enumeration implements the prefix test. Even multilinear extension queries by the verifier over a fixed finite field can be evaluated by summing interpolation terms in polynomial space. This control follows TR88 and is consistent with the algebrization barrier \cite{aw}. The next result concerns a different oracle and compares two local proof formats only. It supplies no nonrelativizing or nonalgebrizing separation.
+\newpage
+\section*{5. Local flows can beat every direct pairing relative to one oracle (TR94)}
+\begin{theorem}
+There is a Boolean oracle and a fixed family of pairs of fibers such that a polynomial-size local flow satisfies (1) at every sufficiently large length, but no polynomial-size family of direct TR88 pairings satisfies its margin on these pairs, even infinitely often.
+\end{theorem}
+Both formats may query the same Boolean oracle directly. Neither gets a satisfiability oracle for circuits containing that oracle. The result compares a specified pair, not the global hypotheses.
+
+\textbf{Construction.} At length $n$ put $K=2^n$, $L_0=K$, and $U_0=2^{6n}$. Use $K$ named starts, each followed by $L_0$ hidden vertices on disjoint paths. Assign the $KL_0$ hidden labels uniformly without replacement from $[U_0]$. The oracle returns the predecessor, successor and kind of any label, with a null response for unused labels. Encode answers bitwise in a disjoint length block for each $n$. We may give an entire answer for one probe in the lower bound.
+
+Take $F_y$ to be the first $K-1$ named starts and $F_x$ to be the $K$ terminal labels, with $q=6n$ bits in each layer using zero-based indices. These sets are recognized by the oracle and ordinary arithmetic. For example choose the terminal set for $x=0^n$ and the start set for all other outputs. Use auxiliary tags for the last start and all internal vertices. Given a label, a constant number of whole oracle reads converts its role and neighbors to tagged addresses. Check the role against the tag, ignoring unused addresses. Unit flow along every path leaves only $+1$ at the last start. The local description has polynomial size.
+
+A direct pairing leaving $b'$ negative records leaves $b'+1$ positive records. TR88's margin forces $b'\le n$. Thus on the known starts its forward map must produce at least $K-1-n$ distinct terminal labels. We prove this is impossible for small circuits on a suitable oracle.
+\newpage
+\section*{6. The oracle bound and the ordinary gap (TR95)}
+Fix a proposed circuit of description length at most $s_0=\lfloor 2^{n/4}\rfloor$ and condition on all other oracle blocks. Evaluate its start-to-terminal map on the $K-1$ known starts. Include a final probe of every proposed output. There are at most $Q=K(s_0+1)$ whole probes to the block. Unqueried outputs are thereby charged as guesses.
+
+Use deferred decisions. A fresh probe names a hidden-universe label never exposed by an earlier query or response. It hits an occupied position with conditional probability at most
+\[
+ \frac{KL_0}{U_0-3Q}\le 2K^{-4}
+\]
+for large $n$, by permutation symmetry of unexposed labels. A query and its two neighbors expose at most three labels. A path with no fresh hit can be discovered only from its named start. Reaching its terminal then costs at least $L_0$ probes, including the start probe. Hence at most $Q/L_0$ such paths can yield terminals. To output $K-1-n$ distinct terminals requires at least $K/2$ fresh hits for large $n$.
+
+Taking a union bound over hit positions, the success probability is at most
+\[
+ \binom{Q}{K/2}(2K^{-4})^{K/2}
+ \le (2QK^{-4})^{K/2}=2^{-\Omega(nK)}.
+\]
+There are fewer than $2^{s_0+1}$ descriptions. This bound remains summable after the union bound and after removing the conditioning. Choose independent length blocks. With probability one only finitely many lengths have a successful small circuit, by the first Borel--Cantelli lemma. Every fixed polynomial eventually fits the cap. This proves the theorem. $\square$
+
+\textbf{Why this does not close F.} The displayed oracle example has an easy printer for the smaller fiber. The local certificate can be stronger while the global premise fails. For an ordinary construction one still needs a fixed rule forcing a positive imbalance against every polynomial-time printer infinitely often. Once such an imbalance exists, the new quantitative target is approximation of the signed demand by compact local differences to $\ell_1$ error at most $(2n+1)\Delta$. This separates the sign question from the representation question.
+
+\newpage
+\section*{7. A test for the three-dimensional matching proposal}
+For a uniformly polynomial-time generated sequence of balanced degree-at-most-three instances $I_n$, suppose candidates are $n$-bit strings encoding all possible matchings with padding. Use a fixed decoder, reject malformed strings, and require every perfect matching to have at least one encoding. Give an output the singleton fiber $\{0\}$ if it encodes a perfect matching and the two-record fiber $\{0,1\}$ otherwise.
+
+\textbf{Exact characterization for this rule.} A candidate is defeated precisely when $I_n$ has a perfect matching and the candidate fails to encode one. Necessity follows from strict decrease. For sufficiency match the common records by one edge of weight one. Thus even the original direct pairing suffices. Hypothesis F for this rule is equivalent to failure of every polynomial-time printer to produce perfect matchings on infinitely many satisfiable lengths, in the sense that each printer fails on infinitely many such lengths. A printer failing only finitely often could hardwire the exceptions.
+
+\textbf{Consequence.} Adding all three orientation checks to the final validity test leaves no room for a gain from local flow. All three checks are already performed by the polynomial-time matching verifier. A substantive application must change the record sets themselves, for example to sets of partial completions. In that case conservation alone does not give the sign of $\Delta$. The same two-record construction for bipartite perfect matching fails the premise because a polynomial-time algorithm finds a witness whenever one exists.
+
+\textbf{Checks.} Run \texttt{python3 check.py} for small exact arithmetic and path controls. These checks do not test asymptotic hardness.
+\small\bibliographystyle{unsrt}\bibliography{references}
+\end{document}

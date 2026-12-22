@@ -1,0 +1,5 @@
+masked link checks 32768
+margin checks 73205
+one-column exact minimizers versus grid 648
+hidden path labelings 720
+balanced 2x2x2 hypergraph and candidate pairs (including degree four) 65536

@@ -1,0 +1,7 @@
+ID,Source,Test,Charge,Status
+TR92,HC58 and TR88,Real coefficients to rational coefficients,O(k^2(w+log(k+2))) bits,proved
+TR93,TR88 and TR92,Prefix language,Sigma5 and n adaptive calls,proved conditional separation
+TR94,Local balance,Path witness,Constant whole reads per neighbor and polynomial bit cost,oracle model
+TR95,Deferred decisions,Direct pairing lower bound,K(s+1) whole probes across starts,oracle model
+Control,3DM,Two-record rule,Polynomial witness verifier,exact characterization
+F,Single fixed rule,Infinitely many defeats for every printer,Polynomial description cap,open
