@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{164757}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PS}{\mathsf{PSPACE}}
+\newcommand{\EX}{\mathsf{EXP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\sat}{\mathsf{SAT}}
+\newcommand{\loc}{\mathcal L}
+\newcommand{\bridge}{\mathcal B}
+\newcommand{\cost}{\mathcal D}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{plain}
+\begin{document}
+{\color{ink}\small\bfseries P VERSUS NP RESEARCH NOTES \hfill 22 DECEMBER 2026}
+\begin{center}
+{\Large\bfseries Forward and backward certificates for\\[3pt] one Horn computation}
+\end{center}
+\textbf{Status.} The conditional implication is proved below. Its sufficient hypothesis remains open. No separation of P and NP or literature priority is claimed.
+
+\textbf{What changes.} The Horn puncture argument \cite{old} required coverage for every qualifying program in one of three formats. We reduce this to one prescribed input per length. Theorem~\ref{sim} compiles all three routes into local proofs between successive conditions on tape rows. The conditions share a description, while the proofs can be chosen independently. Theorem~\ref{meet} shows why moving the exact meeting point cannot alone settle compression. We also distinguish choosing an inexpensive proof from finding ancestors in a supplied proof.
+
+\section{Source and certificate}
+Use the ordinary Boolean layout of U3481 and U3482 \cite{old}. A prefix-coded machine on an $n$-bit word $x$ runs the encoded program on $x$ for at most $2^n$ simulated steps, defaulting to zero on timeout or invalid code. Write $u(x)$ for its output. Fix a standard tape simulation with polynomial overhead, a latched answer at the origin, and a quiescent blank background. Its actual horizon is $T=2^{cn}$ for a fixed sufficiently large integer $c$. Use an interval containing the entire light cone and input, with fixed outside cells. For the early-halt statements we specify the usual implementation that freezes after $\poly(n+h)$ actual steps on a halt after $h$ simulated steps, using a binary clock and no initialization of an exponential tape. Ordinary finite program data can be embedded with polynomial overhead. These conventions are fixed before any choice of solver.
+
+Let $P_x$ consist of initial facts, local Horn transitions and output rules for this one computation. There is one atom per candidate record at each cell and time. Three neighboring records determine a new record, using a fresh intermediate and two binary-premise Horn rules for each tuple. The final origin record implies one of $z_{x,0},z_{x,1}$. The least model has exactly the actual record at each cell and exactly $z_{x,u(x)}$ among these two atoms. This follows by time induction. Slots and literals have $O(n)$ bits and are locally decoded in polynomial time. Compare the regular dual-rail construction in U1118 \cite{u1118}.
+
+For claimed answer $b$, use the local clauses
+\[
+ \loc(x,b)=P_x\ \cup\ \{\neg z_{x,b}\}\ \cup\ \{\text{exactly one record per cell and time}\}.
+\]
+The last part uses one disjunction and all pairwise exclusions per cell. These are additional axioms, included before any splitting. For a wrong sign the least model satisfies them. For the right sign the facts already imply $z_{x,b}$. Thus $\loc(x,b)$ is unsatisfiable exactly for $u(x)=b$. The added axioms need not follow from the Horn rules on arbitrary models.
+
+\paragraph{Ranked clauses.}
+At unary bound $s\ge 2$ a description gives $a\le s$ index bits, activity and signed-literal membership circuits for clause slots, and a premise bound $k\le s$. The total binary description, including ports, integers, wiring and constants, is at most $s$ bits. A gate may query the truth of an \emph{explicit}, fully wired quantified Boolean circuit with at most four quantifier blocks starting existentially. Each query bit and gate wire is charged. Malformed queries return zero. There is no oracle for succinctly encoded exponentially long queries. The decoder is evaluable in $\PP^{\Sigma_4^\PP}$. Ordinary gates suffice for many examples. Clause width can reach the size of the local literal universe.
+
+The last slot is active and empty. Every active clause is an axiom of $\loc(x,b)$ or is logically implied by at most $k$ strictly earlier active clauses. A tautology can use zero premises. The parent choices may differ arbitrarily by slot. Write $\cost_n(x,b)$ for the least such $s$, with infinity for no certificate. Set $\cost_n(x)=\cost_n(x,u(x))$. An explicit unit derivation gives finiteness for the true sign.
+
+\begin{lemma}[Local verification]\label{check}
+The predicate $\cost_n(x,b)\le s$ with $s$ in unary is in a fixed level of $\PH$. Acceptance implies $u(x)=b$.
+\end{lemma}
+\begin{proof}
+A counterexample to $C_1,\ldots,C_j\models C$ selects one literal in each premise. The choices must be jointly consistent, none can occur in $C$, and $C$ must contain no complementary pair. These conditions suffice by setting all literals of $C$ false and all chosen literals true, then extending arbitrarily. They are necessary by taking any falsifying valuation. An empty premise admits no selection. The empty premise list is handled by the same test. The no-pair condition is one universal literal check, even for a very wide $C$.
+
+Guess the description. Universally select a slot. For an active slot guess an axiom number and verify equality on every literal, or guess a list of up to $k$ smaller active addresses and forbid the counterexample above. Check final emptiness on all literals. There are a constant number of polynomial quantifier blocks over a fixed-level oracle computation, hence a fixed level of $\PH$. Invalid encodings are rejected. Induction on slot order gives soundness. This uses no cost bound for finding the list and no enumeration of an entire clause.
+\end{proof}
+
+\section{The three earlier formats all give local certificates}
+Recall the original $F_n$. It has disjoint copies of $P_y$ for all $n$-bit $y$, two markers $e_{y,b}: z_{y,b}\to d_y$, a conjunction tree on all $d_y$ with root $t_*$, and $\neg t_*$. The puncture $F_n[x,b]$ deletes $e_{x,1-b}$. In the original problem $K_n(x,b)$ is the cheapest of the following three descriptions in bits.
+
+\begin{description}
+\item[\rm A.] An explicit split list and, for each assignment to it, a possibly different indexed exact-resolution refutation of the puncture with those units. Cost is the maximum of list and case-proof lengths.
+\item[\rm B.] An indexed exact-resolution refutation of $F_n$ together with an indexed path of parent edges from an occurrence of $e_{x,b}$ to the final contradiction.
+\item[\rm C.] An indexed exact-resolution derivation of $z_{x,b}$ from the global positive rules.
+\end{description}
+For background, see Kraj\'i\v cek on implicit proofs \cite{implicit}. Here we check the decoder semantically, without a separate formal proof of its correctness. The marker arrangement also relates to the core construction U2995 \cite{u2995}. Every indexed proof supplies slot metadata and literal membership, with address widths charged. Exact resolution uses set clauses and deletes only the designated pivot literal in each parent. The original ancestry lemma depends on this rule.
+
+\begin{theorem}[Localization]\label{localize}
+There is a fixed polynomial $p$ such that for every finite old cost,
+\[
+                  \cost_n(x,b)\le p(n+K_n(x,b)+2).
+\]
+The construction needs no collapse assumption.
+\end{theorem}
+\begin{proof}
+First recall a restriction operation. Drop clauses with a true fixed literal, and delete false fixed literals in all other clauses. Recognizing a dropped slot uses one explicit SAT test on a candidate literal address for an ordinary proof decoder. At a surviving resolvent, if the pivot is free both parents survive and imply the restricted result. If fixed, the parent containing its false literal survives and its restriction implies the result by inclusion. This works also for copies and weakenings. The slot order is unchanged.
+
+\textbf{A.} Fix $d_x$ and its ancestors through $t_*$ false and every other external variable true. The addressed $P_x$ is free. Every external clause disappears except the retained marker, which becomes $\neg z_{x,b}$. Set the external split variables accordingly. For each assignment $v$ on the remaining list, a restricted case refutation exists. There is no need to choose the case proofs uniformly.
+
+Use a block addressed by $(v,W,i)$ for \emph{every} padded description $W$ of the original allowed length, with line index $i$. Activate a block only when $W$ really refutes the appropriate original case. This is a coNP check by universal metadata and literal testing of the ordinary proof, with no prior projection. It fits the allowed gates. Drop satisfied lines inside active blocks by the restriction operation above. Append the clause $B_v$ of literals opposite to $v$ to each surviving clause. A guarded split unit is tautological. Every other guarded axiom follows from a local axiom in a preceding bank. Guarding preserves the implication from at most two earlier parents. Each valid block ends in $B_v$. Derive one copy of $B_v$ per $v$ by citing any such block, and resolve pairs of opposite extensions in decreasing prefix length to obtain the empty clause. The last tree follows the blocking-clause idea of U0849 \cite{u0849}. For an empty split, the sole $B_v$ is already empty. The binary fields for $W$, $v$, the old index and the tree fit polynomially many bits. No circuit for the map $v\mapsto W$ is supplied.
+
+\textbf{B.} Here we use the given path. Every line of the exact Horn refutation is Horn. Reproduce just its positive-headed derivations from positive rules by using addresses $(i,h)$ active when line $i$ contains positive $h$. For a resolvent with head $h$ and pivot $r$, the two parent copies are $(L,r)$ and $(R,h)$, where $L$ contains positive $r$. A purely negative parent cannot yield a positive-headed resolvent in this setting. The activation test for a copy is one membership bit.
+
+Read the supplied path backwards from the empty clause. At each path line $C$ maintain a bank containing the unit $w$ for each $\neg w\in C$. The first bank is empty. Suppose $C$ was obtained from a positive parent $A\to r$ and a parent containing $\neg r$. All negative variables of the left body $A$ occur negatively in $C$. Resolve the copied positive parent with the available units for $A$ to derive $r$. The next path line is one of the parents. Every negative variable there belongs to the old bank or equals $r$, so the next bank is obtained by copies. When the path reaches the marker it supplies $z_{x,b}$.
+
+For clarity, the sweep through a wide body uses one slot per possible variable label in order, copying if absent. At threshold $j$ the carried clause is the head and just the negative body literals with labels above $j$. Its membership bit uses the original membership circuit and one comparison. A bank slot uses the path index and a variable label. The sweep, bank and reversed path therefore have polynomial address widths and ordinary polynomial-size decoders even when their expanded lengths are exponential in those widths. Use separate rank fields for the copied positive derivations, sweeps and banks. Append the local negative unit and contradiction, then set every external variable true in this positive-rule derivation with its local denial. The restriction operation leaves only local source axioms. All auxiliary copies and resolutions are legal semantic consequences with at most two premises.
+
+\textbf{C.} Append the local denial and the contradiction to the positive derivation and apply the last restriction directly. In all cases the added exactly-one axioms may be left unused.
+\end{proof}
+
+\subsection{What an independently justified clause buys}
+Consider ordinary indexed resolution for $\loc(x,b)$ with tautology axioms, copies and weakening, where the circuit supplies all parents, pivots, activity and membership. Require exact set resolution on each resolution line. Denote the least description length by $R_n(x,b)$. The following explains the strength of the semantic rule.
+
+\begin{theorem}[Compiling local implication]\label{comp}
+Unconditionally $\cost_n(x,b)\le\poly(n+R_n(x,b)+2)$. Under $\PP=\NP$ the reverse inequality $R_n(x,b)\le\poly(n+\cost_n(x,b)+2)$ holds as well, for finite costs.
+\end{theorem}
+\begin{proof}
+The first direction uses at most two premises per line. For the second, under the collapse, replace the fixed-level decoder gates by ordinary polynomial-size circuits. For every line find a valid justification by bitwise prefix search on its proof of local implication. More precisely the search asks whether there exists a completion of the axiom number or list of earlier indices satisfying the test of Lemma~\ref{check}. This is a fixed $\PH$ language on the description, slot and prefix. Unroll its collapsed deterministic search into a circuit of size $\poly(n+s)$ taking the slot as input, returning a dummy value on inactive slots. This pays for uniform access to the selected list.
+
+To compile $C_1,\ldots,C_j\models C$ without enumerating any wide clause in the generator, branch on one literal from each premise in order. At a prefix $v=(\ell_1,\ldots,\ell_i)$ of actual choices derive
+\[
+                         D_v=C\ \vee\ \bigvee_{h\le i}\neg\ell_h .
+\]
+At a full prefix $D_v$ is tautological by the implication. Use a complementary pair and weaken to it, finding the pair by SAT search on the membership bits if needed. At an internal node start from $C_{i+1}$ weakened to $D_v\vee C_{i+1}$. Sweep over signed literal labels, removing each present $\ell$ of $C_{i+1}$ using its child $D_v\vee\neg\ell$ by resolution. The exact resolvent is contained in the next desired clause. Weaken to that clause when necessary, including when the pivot also occurs in $D_v$. Empty premise clauses and missing labels require only weakening or copying. At the end the line is $D_v$.
+
+Use blocks in decreasing prefix length within the block for an original slot. Reserve blank slots for invalid prefixes. A sweep line is indexed by the prefix and threshold, with membership given by $D_v$ or an unswept literal of the premise. An exact intermediate resolvent needs two membership tests and comparisons. The address width is $O(a+kn+k+n)$ up to encoding factors. The generator computes parent addresses by arithmetic on fields. No recursive expansion of proof generators is needed, since original clause membership is given directly. The output circuit has size polynomial in $n+s$. The comparison is to resolution with the stated extra rules and exactly-one axioms. It does not compile back to the old exact Horn-only portfolio.
+\end{proof}
+
+\section{Meeting between forward and backward proofs}
+A boundary condition can be easy to describe and hard to evaluate. We require proofs connecting consecutive conditions. We use classical path interpolation \cite{pathint,cslib}. Our cost comparison concerns implicit proofs. U2357 \cite{pins} deals with a different midpoint question. Its lower bound is not used here.
+
+\paragraph{Time blocks.}
+For $n\ge1$ choose $2\le m\le 2T+1$ and
+\[
+          0=t_0\le t_1\le\cdots\le t_m=T,\qquad
+          0<t_1,\qquad t_{m-1}<T .
+\]
+A circuit returns $t_j$ from $j$. Block $F_j$, $1\le j\le m$, contains the transitions ending in $(t_{j-1},t_j]$, their helper rules and boundary data, and exactly-one clauses on all rows of $[t_{j-1},t_j]$. Put initial facts in $F_1$ and output rules and denial in $F_m$. Fixed outside values are local constants or have time-stamped copies. The union is the local formula. Every variable occurs in a contiguous interval of blocks. Zero-length interior blocks allow an implication on the same row.
+
+For each internal boundary $i$ let $G_i$ be a circuit on record atoms of row $t_i$ alone, with output $o_i$. Set $o_0=1$ and $o_m=0$. A common decoder on a boundary and gate address gives each gate by a bounded truth table of arity at most three and earlier addresses or row literals. Gate names include the boundary. Let $J_i$ be the clauses of all gate definitions, in both directions. Each input has a unique extension to these gates. Endpoint outputs are constants.
+
+For \emph{each} $j$ require a ranked clause refutation as in Section 1 of
+\[
+          F_j\land J_{j-1}\land J_j\land o_{j-1}\land\neg o_j .
+\tag{1}
+\]
+Only adjacent definitions are available. The proofs may have unrelated decoders. Charge the shared data, all widths and framing, plus the \emph{maximum} local description cost. This is an existence measure. It supplies no free access to the collection of proofs. For this format permit up to ten quantifier blocks in the explicit decoder queries, with the same full wiring charges. This fixed allowance accommodates the compilation below. Write $\bridge_n(x,b)$ for the minimum and $\bridge_n(x)$ for its true-sign value.
+
+\begin{theorem}[Simultaneous transfer]\label{sim}
+The predicate $\bridge_n(x,b)\le s$ for unary $s$ is in a fixed level of $\PH$ and implies $u(x)=b$. For a fixed polynomial $p$ and finite right side,
+\[
+               \bridge_n(x,b)\le p(n+\cost_n(x,b)+2).
+\]
+For any supplied ordinary schedule the conversion even gives a common proof decoder, with extra polynomial dependence on the schedule description. This includes individual time steps.
+\end{theorem}
+\begin{proof}
+Guess shared data. Check order, endpoints and gate legality universally by address. Quantify universally over a block and existentially over a description for (1), then apply Lemma~\ref{check} with the new constant allowance. All strings quantified have polynomial length. On a global model evaluate each boundary circuit. From $o_0=1$ the block refutations force each successive output true, contradicting $o_m=0$. The verifier never evaluates an entire boundary circuit.
+
+Use the sweep of Theorem~\ref{comp} without collapse by allowing hierarchy queries. Original membership is in $\PP^{\Sigma_4^\PP}$. A counterexample to a proposed implication uses an existential choice of literals and a universal no-complementary-pair test on the target over this base. It belongs to $\Sigma_6^\PP$. A fixed justification is checked in $\Pi_6^\PP$, including the simpler axiom tests. Prefix search thus uses $\Sigma_7^\PP$ queries. Selecting a complementary pair in a tautological leaf is simpler, with the chosen list as explicit data. Adaptive queries are wired in succession, each a fixed language reduced to an explicit quantified circuit by unrolling its polynomial predicate. Ten blocks suffice. The result is indexed resolution with copies, weakening and tautology axioms, with full metadata and membership.
+
+For each active line $C_h$ put a gate $g_{i,h}$ at each internal boundary $i$. Let $g_{0,h}=1$ and $g_{m,h}=0$. Write $C_h|_j$ for the disjunction of its literals whose variables occur in block $j$. Derive there
+\[
+                      C_h|_j\ \vee\ \neg g_{j-1,h}\ \vee\ g_{j,h}.
+\tag{2}
+\]
+An axiom owned by block $a$ has gate $[i<a]$. Break ties by first occurrence. A tautology is owned by a block containing one chosen complementary pair. Thus (2) follows from the axiom or tautology in its own block, and from constant definitions elsewhere. A copy or weakening copies the parent's gate. Inactive slots can have dummy gates.
+
+Let a resolution line have parents with pivot literals $v,\neg v$, in that order. At boundary $i$ call their gate values $p,q$. If $v$ occurs in precisely blocks $[l,r]$, set
+\[
+ g_{i,h}=
+ \begin{cases}
+ p\land q & i<l,\\
+ (\neg v\land p)\lor(v\land q) & l\le i<r,\\
+ p\lor q & i\ge r .
+ \end{cases}
+\]
+In the middle case $v$ is a row atom on the boundary. Endpoint constants agree with the rules. Suppose the projected resolvent is false. Outside $[l,r]$ both projected parent clauses are false and the same monotone operation applies at entry and exit. The two parent implications give (2). In a block containing $v$, choose the parent whose pivot literal is false. Its projection is false. An entering true gate forces that parent's entering bit by AND or selection. The parent implication gives its exit bit, so the outgoing selection or OR is true. This includes $l=r$. The two earlier lines and constantly many gate clauses justify the step.
+
+Take $o_i$ to be the gate of the final empty line. Then (2) and the two output units refute (1). Store block axioms and definitions in earlier banks. Membership in (2) uses the original membership and block inclusion or matches one of two extra literals. Interval endpoints and ownership follow by arithmetic and binary search on the schedule, including repeated times. Gate fanins use resolution metadata directly, with no recursive evaluation. All addresses and circuits have the stated polynomial cost. Two equal-length blocks already suffice for the minimum bound.
+\end{proof}
+
+Explicitly supplied block proofs can be joined by guarding each refutation with $\neg o_{j-1}\vee o_j$ and chaining the resulting implications, keeping the extension variables. This gives neither a small selector for the proofs nor elimination of the extensions.
+
+\section{One program suffices}
+Use the single decidable language
+\[
+ E(p,1^n,1^s)=
+ \big[\exists x\in p\bits^{n-|p|}\quad \bridge_n(x,0)\le s\big]
+\]
+with malformed inputs rejected. Here $p$ may be any valid program prefix. By Theorem~\ref{sim}, $E$ is in $\PH$. Its definition needs no execution of the represented program.
+
+\paragraph{A fixed choice of program.}
+List all binary deterministic programs with polynomial clocks $(m+2)^{k_i}$, $k_i\ge1$, on inputs of length $m$. Use an effective length-ordered enumeration with a unary exponent field and a fixed timeout output. At scale $n$, for each of the first $n$ candidates simulate $n$ steps of its disagreement search against exact exhaustive decision of $E$ on all finite strings in order. The disagreement search uses a fixed universal interpreter. It reports a failure only upon a verified wrong answer. Bounded simulation for all these searches takes $\poly(n)$ time. Use the least unreported index $i(n)$, or $n+1$ if all have been reported. For any fixed wrong machine a finite disagreement is eventually reported. Thus if $E\in\PP$, $i(n)$ eventually stabilizes at the first correct candidate. If $E\notin\PP$, $i(n)\to\infty$. This finite testing method is adapted from E37--E45 \cite{adaptive}.
+
+Define a suffix-oblivious program $p_0$: read its own prefix $p$ from its input, measure $n$, erase the suffix and compute $i=i(n)$. Try the selected clocked candidate on $(p,1^n,1^s)$ where
+\[
+                  j=\left\lfloor\frac{n}{B(k_i+1)}\right\rfloor,
+              \qquad s=2^j .
+\]
+Return the candidate's bit on completion, otherwise zero. The entire trial, including writing $1^s$, is stopped after $2^{\lfloor n/A\rfloor}$ elementary steps of a fixed interpreter. Calibration and the outer cutoff are implemented separately. There is no branch testing whether a selected index has changed.
+
+Choose the integer constants in this order. Implement the construction parametrically. Fix $d\ge2$ so the outer overhead for a trial limit $L$ is bounded by $(n+A+B+L+2)^d$ for large $n$. For a fixed selected index the interpreted trial itself uses at most $O_i((n+s+2)^{d(k_i+1)})$ steps, increasing $d$ once for universal simulation. The constant may depend on the fixed program literals. Take $A>4d$, then $B>4Ad$. Hardwire them. These choices depend only on the implementations and give total time below $2^{2n/3}$ for all large $n$. This specifies one program independently of any correct candidate or SAT exponent. The conclusions hold for each fixed standard choice of these encodings. No fixed point in code length is used.
+
+\begin{theorem}[Fixed program]\label{fixed}
+If $\PP=\NP$, then for some $\delta>0$ and all sufficiently large $n$,
+\[
+  \forall x\in p_0\bits^{n-|p_0|}\qquad
+       u(x)=0\quad\text{and}\quad\bridge_n(x,0)>2^{\delta n}.
+\]
+\end{theorem}
+\begin{proof}
+The collapse makes $E$ polynomial-time decidable. The index stabilizes at some $i_*$. Its trial has log running time at most $dn/B+O_{i_*}(1)$ for all large $n$ since $s$ then exceeds $n$. It finishes within the cutoff. The common output on the cylinder equals $E(p_0,1^n,1^s)$. If this output were one, a certified member of this same cylinder would have output zero by Theorem~\ref{sim}. All outputs are identical, a contradiction. Thus the exact trial rejects, excluding every zero certificate at this cap. Take $\delta=1/(2B(k_{i_*}+1))$.
+\end{proof}
+
+\subsection{Eliminating the choice of suffix}
+Fix the ordinary simulator of Section 1 with writable input. For the wrapper implement length measurement by a scan which overwrites the suffix independently of its contents. It takes equally many steps on all suffixes of the same length. The interpreter discards symbol scratch space and retains no input backup. At a common polynomial time the entire configurations agree, including the clock. This is a choice within the original model. Arbitrary other programs may still read suffixes. The next lemma requires actual agreement of configurations, which could fail for a simulator retaining an immutable input copy.
+
+\begin{lemma}[Transfer at a common row]\label{join}
+Suppose two length-$n$ inputs $x,y$ have identical full rows at time $r<T$. Then
+\[
+             \cost_n(y,b)\ \le\ \poly(n+r+\cost_n(x,b)+2)
+\]
+for finite right side. In particular the least $\cost$ over the $p_0$ cylinder and the $\cost$ value on $x_n=p_0 0^{n-|p_0|}$ are polynomially related with $n$ as an additional parameter.
+\end{lemma}
+\begin{proof}
+Identify local variable addresses by dropping the input tag. Restrict all record atoms of cells whose actual records differ between the runs to their $x$-values. For every transition with such a cell among its inputs or as its target, also fix all its first-stage helper atoms to their $x$ least-model values. No difference persists at or beyond $r$. By finite propagation speed, the differing cells through row $r$ lie within distance $r$ of the input. Thus the entire restriction has size $\poly(n+r)$, including its addresses. It can be hardwired.
+
+Drop satisfied clauses of the $x$ proof and delete false fixed literals elsewhere. A semantic implication survives because a dropped premise is true on every extension of the restriction. Detecting a dropped line takes only a disjunction over the hardwired list of signed literal addresses. This adds no oracle level to the decoder. The final empty line survives.
+
+An untouched axiom is also a $y$ axiom. All touched axioms, including those of changed initial cells, are true in the actual $x$ history. If one survives it therefore contains an unfixed true literal. In a touched transition all helpers were fixed, so this literal is an unchanged record literal through row $r$, with the same truth value in the $y$ history. Prepend a bank of units deriving the relevant true records on $y$ by forward chaining and the negations of false records by pairwise exclusions. The required neighborhoods and their backward cones lie within distance $2r+O(1)$ of the input. This bank can even be explicit with cost $\poly(n+r)$. Each surviving touched axiom follows from one bank unit. Shifting the remaining slot addresses proves the bound. Interchange $x,y$ for the other direction.
+\end{proof}
+
+\paragraph{Sufficient hypothesis $H_{\rm meet}$ (open).}
+If $p_0$ eventually returns zero, then
+\[
+  \liminf_{n\to\infty}\ \frac{1}{n}
+  \log_2\!\left(2+\bridge_n(x_n,0)\right)=0 .
+\]
+Theorem~\ref{fixed} proves $H_{\rm meet}\Rightarrow\PP\ne\NP$. The previous H of \cite{old} implies $H_{\rm meet}$ directly. If the antecedent holds, the wrapper satisfies the previous clock promise. Apply old H on this single cylinder, Theorem~\ref{localize} and Lemma~\ref{join} to move the selected suffix to the prescribed one. Now apply Theorem~\ref{sim}. Only the intermediate $\cost$ needs the common-row transfer. Polynomial overhead preserves the zero lower limit. If the antecedent fails, the new implication holds vacuously. This is a logical weakening. Whether the converse holds is unknown. We have no independent proof that the antecedent holds or that the indicated descriptions exist.
+
+\section{What happens at an exact meeting point}
+\label{meetsec}
+Fix $0<a<T$. Unroll the deterministic local update as a Boolean circuit. Each cell has a fixed constant-size gate template, with one wire per record at its output. Complete the template arbitrarily on invalid encodings. Initialize using constant gates. Use a final gate network returning one exactly for report $b$. Number gates by global time, cell and local index. Freeze the same template, including boundary handling, for all cuts. The circuit may have exponential size, but its wiring decoder has size $\poly(n)$.
+
+Use three blocks with $t_1=t_2=a$. On the first boundary take the prefix circuit through row $a$ and output the AND of per-bit equality tests with the free row $R$. Each test is a single XNOR. On the second boundary continue the circuit using $R$ as row $a$ and output its final report test. Let $M_a(x,b)$ be the least ranked proof description cost for the middle block (1) with these particular definitions, using the ten-block allowance. The middle formula contains exactly-one clauses on $R$, the two sets of definitions, the positive equality output and the negative report test. Numerical gate names are disjoint from row names.
+
+\begin{theorem}[Cost of moving the meeting point]\label{meet}
+The two outside blocks have proof descriptions of size $\poly(n)$ for either sign. For all $0<a,d<T$, with fixed polynomials independent of the chosen times,
+\[
+ \bridge_n(x,b)\le\poly(n+M_a(x,b)+2),\qquad
+ M_d(x,b)\le\poly(n+M_a(x,b)+2)
+\]
+for finite right sides. Deciding validity of the middle implication is $\EX$-complete under polynomial-time many-one reductions, even for a fixed universal prefix using the suffix as data, $b=1$ and $a=T/2$.
+\end{theorem}
+\begin{proof}
+In the first block prove bitwise equality of actual row atoms and corresponding circuit wires, by induction from the pinned initial row. Each step needs only the three neighboring equalities per record, their one-hot clauses, the constant-size table rules and gate definitions, and one-hot clauses on the new cell. These imply both directions of every new equality because exactly one triple holds and its output record is forced. A constant number of earlier clauses therefore suffices. Derive the XNORs and their AND tree and refute the negated output. In the last block start at the common input $R$ and propagate the same equalities. The positive report test contradicts the Horn output rules and denial. Every line is indexed by ordinary arithmetic on cell, time, gate and clause type. Neither proof calculates the intermediate records.
+
+For a change of cut, work first in the \emph{target} middle formula at $d$. Derive all equality-test bits and all internal AND bits as units by descending from the asserted root. Derive both clauses equating each free bit to its prefix wire. Thus all the original unrolling definitions on global wire names are available, including the first transition after $d$: replace its free row inputs by equal prefix wires. Each replacement uses only a constant number of clauses. From the initial constants and the full gate definitions derive one-hot clauses on the wires at every time by a constant-size local implication per clause. These banks have polynomial-size index circuits, even for exponentially late $d$.
+
+Now translate the supplied proof at $a$. Send every unrolling wire to the same global wire at $d$, every free row bit to the corresponding unrolling wire at time $a$, and the comparison tree to the identically shaped target comparison tree. This is a literal substitution respecting negation. Source update clauses become full unrolling definitions. Source row axioms become the one-hot clauses just derived. Each source equality test compares a wire with itself after substitution, so its translated clauses follow from the corresponding positive test unit or are tautologies. AND clauses, the asserted comparison root and the denied final test are available. Every implication survives substitution, including identification of variables. Each image literal has at most two possible preimages, computable by address arithmetic. Its membership uses at most two source queries. No search over a wide clause and no new hierarchy level are required. Prepend the banks and shift the old slots. Interchanging the cuts proves the two-way comparison. This proof handles arbitrary $a,d$ with $O(n)$-bit addresses.
+
+Finally, exactly one row satisfies the forward comparison. Its backward test is true precisely when $u(x)=b$. Running the simulation gives membership in $\EX$. For any deterministic exponential-time language, use a single fixed prefix which interprets a self-delimiting machine description and input on its suffix, ignoring padding. Hardwire the decider in the reduction and pad to a polynomial length $n$ making $2^n$ dominate its runtime and fixed interpreter overhead. This gives hardness with the stated cut and sign.
+\end{proof}
+
+The hardness statement concerns a varying suffix and semantic validity. It says nothing about proof sizes on one prescribed word. Moving the exact cut cannot change a positive exponential rate to a zero rate. The general format can instead use predicates that accept many intermediate states. No reverse bound from $\bridge$ to $M_a$ is asserted.
+
+\section{A sufficient condition using overlapping sets of cells}
+We adapt local projections from U0582 \cite{u0582}, the local-window approach \cite{windows} and the backward pruning in U3547 and U3548 \cite{support}. The latter uses a different checker and program. Only its method of retaining enough constraints to exclude a terminal error is used. Compare clausal inductive verification in \cite{ic3}.
+
+\begin{proposition}[Two families of forbidden tuples]\label{scope}
+Fix a meeting time $a$ and $w\ge3$. Supply predicates on at most $w$ distinct cells each, one family for times $0$ through $a$ and another for $T$ down to $a$. Their index widths, scopes, activity and tuple tests have a shared ordinary circuit description of length at most $w$ after increasing $w$ as needed. A forbidden tuple is an assignment of records to the predicate's cells on which it fails. Suppose the following conditions hold.
+\begin{enumerate}
+\item[] The initial row satisfies the first family's initial predicates. Every one-hot terminal row consistent with denial of $b$ satisfies the second family's terminal predicates.
+\item[] For each forbidden tuple at the next stage of either traversal one may select at most $w^2+4w+4$ cells across the two adjacent rows including its scope. Every assignment of records on these cells matching that tuple either violates an update entirely visible in the selection or violates some already available predicate of the preceding stage with scope inside the selection.
+\item[] At $a$ one may select at most $w^2+4w+4$ cells so every record assignment there violates some contained predicate of either family.
+\end{enumerate}
+Then $\cost_n(x,b)$ and $\bridge_n(x,b)$ are at most $\poly(n+w)$. There is no bound on the total number of predicates used across the assignments beyond the address widths. Neither selections nor violated predicates need a shared selector.
+\end{proposition}
+\begin{proof}
+Store the local axioms first. The blocking clause of a forbidden tuple is the disjunction of the negations of its record atoms. Initial blocking clauses follow from pinned records and exclusions. At the terminal end, a forbidden tuple must force the origin to report $b$, since any tuple permitting another report extends to a one-hot row with that report. If no record permits another report, totality and the output rules already give contradiction. Otherwise the corresponding output rule and the denial justify the block.
+
+For each later forbidden tuple put in a block for every candidate selection. Activate a block precisely when the selection is legal and valid. This is a universal test on records followed by an existential choice of a violated update or predicate index, with polynomial-time inner test. It fits the four-block allowance. Within the selection branch on one record per cell. At a leaf derive the desired blocking clause guarded by negations of all selected records. A mismatch with the specified tuple follows from a pairwise exclusion. A wrong update follows from the two local rules and a target exclusion, including boundary facts when needed. A violated predicate has a blocking clause already proved. Any one justification suffices.
+
+Remove each cell's guard by using its totality clause and constantly many child clauses. Put descendants first, and at the end of all selections for a tuple copy its block from any valid selection. Process times in the two stated orders. At the meeting apply the same construction to the empty tuple with both families available, deriving the empty clause. Selection, partial assignment and predicate indices have polynomial length in $n+w$, and a direct circuit supplies membership. Apply Theorem~\ref{sim}.
+\end{proof}
+
+The fixed-list version follows by selecting the union of at most $w$ predecessor scopes and the target neighborhoods. More generally a supplied cover of $w$ binary cells by all $2^w$ singleton patterns needs every pattern in that particular cover. The proposition can use it with a simple shared pattern decoder. This is a distinction between supplied witnesses, with no lower bound on optimal proofs.
+
+A width-one control is a two-track rule preserving a zero bit independently of arbitrarily evolving data. The forward family can fix just the bit, the backward family can require the opposite bit, and they meet on one cell. For a general simulation, exact record predicates in the forward direction would need a small decoder for the history. No such decoder for $p_0$ is assumed.
+
+\section{Why trimming a supplied proof can be hard}
+An explicit proof trimmer such as LRAT-trim \cite{lrat} can traverse recorded dependencies. An indexed proof may have exponentially many slots in its address width. Succinct reachability is a source of difficulty \cite{reach}. Here is a direct hardness result for the actual shape of a Horn computation. It distinguishes the cost of a chosen proof from the minimum over all proofs.
+
+\begin{theorem}[Prescribed proof ancestry]\label{path}
+For a fixed easy prefix returning zero, consider the original single component $P_x$ with both markers, $d_x$, and local denial $\neg d_x$. On promised valid indexed exact-resolution refutations of this local test, deciding whether a designated line occurrence is an ancestor of the empty line is $\PS$-complete. The hard instances can have a single occurrence of the correct marker and a unique path from it to the empty line.
+
+Polynomial-size indexed paths for that marker in every polynomial-description family of such proofs with a marker path exist if and only if $\PS\subseteq\PP/\mathrm{poly}$. The scale here is $n=|x|$. An indexed path gives the successive proof addresses, with length and address widths included in the charge.
+\end{theorem}
+\begin{proof}
+For the easy prefix, a circuit of size $\poly(n)$ supplies the actual records by a polynomial initial simulation and subsequent freezing. Let $q_t$ denote the true origin atom in row $t$. First prepare a regular forward unit proof of every needed neighbor record, using no marker. The two binary rules for the origin's true transition, resolved with one another and with the two true side units, give
+\[
+                         q_{t-1}\longrightarrow q_t .
+\]
+The actual symbol names and all axiom slots are computable locally. At the top use the output rule and the correct marker once to derive $L_0=(q_T\to d_x)$.
+
+For $1\le j\le T$ and each $m$-bit label $v$ place a separate line
+\[
+ L(j,v)=(q_{T-j}\to d_x).
+\]
+It resolves the corresponding one-step implication with $L(j-1,f(j,v))$, using $L_0$ when $j=1$. The function $f$ is any supplied polynomial-size transition circuit with $m=\poly(n)$. End by using $L(T,v_0)$ with $q_0$ and then the denial. All slots are locally valid for every $f$. The unique backwards path to the marker follows exactly one label per layer. No side derivation references the marker.
+
+For a deterministic polynomial-space decider on an input $y$, pad $n$ polynomially in $|y|$ so that $T-1$ transition steps suffice. Encode configurations as labels. Have the decider erase its work and enter distinct fixed absorbing accept and reject labels. Let $v_0$ be its start label and $f$ its successor. The occurrence $L(1,v_{\rm acc})$ is an ancestor exactly on acceptance. This gives a polynomial reduction even though all proof instances are valid. Membership follows by following earlier-parent edges in nondeterministic polynomial space and applying Savitch's theorem.
+
+For the nonuniform claim run the same polynomial-space decider successively on all $r$-bit inputs in lexical order, with $n$ a sufficiently large polynomial in $r$. Use a fixed power-of-two duration per input exceeding the runtime and allowing reset. The step number $T-j$ determines the input and position in its block. The circuit $f$ uses ordinary index arithmetic to reset the label to the appropriate start configuration, apply successors and latch the answer. The total schedule fits in $T-1$ steps. A fixed bit of the label at a directly computed position in each block gives that input's answer. A path circuit therefore yields polynomial-size circuits for the language, by reversing the index if necessary. Choose strictly increasing padded lengths and fill other lengths with trivial transitions. Conversely a polynomial-space algorithm computes the bits of a canonical path in a succinct DAG by repeatedly choosing the first parent from which the marker can be reached. Its counter and current line have polynomial width, and it can recompute the length and each requested step in polynomial space. Under the stated inclusion hardwire the supplied proof description into circuits for this algorithm, padding to a common polynomial length.
+\end{proof}
+
+The same local formula has an easy alternative proof obtained by dropping the labels. This theorem concerns a supplied proof and a local denial. It gives no lower bound on the cheapest path in the global Mode B formula. In particular it supplies no reason to assume $H_{\rm meet}$ false.
+
+\section{A separate calibration of the converse}
+We give a second program to show how a converse can arise purely from the choice of a clock. The main program $p_0$ retains its original fixed budget. Compare the change-of-candidate example $G$ in E37--E45 \cite{adaptive}.
+
+\begin{lemma}[Early halts]\label{early}
+If $x$ halts with bit $b$ in $h\le 2^n$ simulated steps, then $K_n(x,b)$, $\cost_n(x,b)$ and $\bridge_n(x,b)$ are at most $\poly(n+h+2)$, with the early-freeze implementation specified in Section 1.
+\end{lemma}
+\begin{proof}
+Generate the finite spacetime patch until freezing, in a radius covering the input and every visited cell. Hardwire its polynomially many records in $n+h+2$. For later times select the final frozen record. Elsewhere use the quiescent background and the boundary convention. One fixed block per cell and time derives the true record by unit resolution from the three predecessor units and the two authentic rules. A circuit looks up only a constant number of patch records per block query, with predecessor arithmetic on $O(n)$-bit addresses. Use blanks to pad the proof, and derive the designated output unit last. This is old Mode C. Append the denial for the local proof and use Theorem~\ref{sim} for the block bound. The construction is uniform in the patch and never prints the expanded proof.
+\end{proof}
+
+The language $E$ is NP-hard. For a Boolean formula $\phi$, embed $\phi$ as data in a program prefix which reads an assignment from the suffix and returns zero exactly if it satisfies $\phi$. Choose a polynomial length $n$ long enough to hold the assignment and run the verifier within the clock. Lemma~\ref{early} gives a fixed polynomial unary cap for every satisfying assignment. Soundness excludes all false admissions on an unsatisfiable input. This uses arbitrary prefixes in $E$, although the diagonal program is suffix-oblivious. Hence $E\in\PP$ exactly when $\PP=\NP$.
+
+\begin{theorem}[Clock calibration]\label{cal}
+In a second fixed program $p_1$ change only the exponents of the trial cutoff and its queried cap to
+\[
+       \left\lfloor n/(Ai(n))\right\rfloor,\qquad
+       \left\lfloor n/(Bi(n)(k_{i(n)}+1))\right\rfloor
+\]
+respectively, still using powers of two and its own prefix. For all sufficiently large $n$ the following alternatives hold uniformly over its suffixes.
+\begin{align*}
+\PP=\NP &\ \Longrightarrow\ u(x)=0,\quad
+      \min\{\bridge_n(x),\cost_n(x),K_n(x,u(x))\}\ge 2^{\Omega(n)},\\
+\PP\ne\NP &\ \Longrightarrow\
+      \max\{\bridge_n(x),\cost_n(x),K_n(x,u(x))\}\le 2^{o(n)} .
+\end{align*}
+\end{theorem}
+\begin{proof}
+In the first case $i(n)=i_*$ eventually, so the two exponents are both scaled by the same fixed factor. The time comparison and contradiction of Theorem~\ref{fixed} apply, and Theorems~\ref{sim} and~\ref{localize} transfer the lower bound to the old costs. In the second case NP-hardness forces $i(n)\to\infty$. Even a timed-out trial costs at most $(n+A+B+2^{n/(Ai(n))}+2)^d=2^{o(n)}$ including the outer overhead. On timeout the wrapper itself halts with zero. Apply Lemma~\ref{early} to its actual sign, which may vary with $n$.
+\end{proof}
+
+Consequently a zero lower limit of the logarithmic cost divided by $n$ on just $p_1 0^{n-|p_1|}$ is equivalent to separation. Here the true sign is used. The converse is a feature of the deliberately decreasing time allowance. It supplies no independent proof of compression for $p_0$.
+
+\section{Oracle scope and the unresolved step}
+With the ordinary family fixed, allow indexed certificates to use gates for a polynomial-time many-one complete language $A$ for $\EX$, or its multilinear extension $\widetilde A$, with all query wiring charged. The canonical local unit proof is constructible in time polynomial in the expanded tableau length. Its bit problem, with the external input and $O(n)$-bit record addresses, is in $\EX$. For the block format use the same unit proof on the true computation and the gate construction of Theorem~\ref{sim} at a single cut. Its indexed resolution metadata are already explicit after expansion, so no search for justifications is needed. Block-proof and gate-definition bits remain in $\EX$. A polynomial reduction to $A$ gives polynomial-size indexed circuits for those bits, also available with extension queries on Boolean points. Thus the lifted $H_{\rm meet}$ holds. Yet
+\[
+                      \PP^A=\NP^A=\NP^{\widetilde A}=\EX.
+\]
+Indeed a deterministic exponential-time machine can enumerate all polynomial nondeterministic branches and evaluate the extension by summing over Boolean points in exponential time in a polynomial of the query length, using the standard effective finite-field representation. Boolean points recover $A$. These are counterexamples to these specific lifts of the sufficient implication, in the separation direction of Aaronson and Wigderson \cite{aw}. The source programs remain ordinary. A finite local tableau does not automatically simulate unit-cost oracle calls on exponentially long strings. The argument establishes no general barrier bypass for the unproved hypothesis.
+
+\textbf{Remaining problem.} Can the program $p_0$, if eventually rejecting, admit the small boundary and proof descriptions of $H_{\rm meet}$? Proposition~\ref{scope} gives a sufficient route through overlapping predicates. Even the correct truth value of a computation does not give a description of its intermediate constraints. The tests shipped with this note examine finite inference rules, changes of cut and the supplied-proof construction. Neither the tests nor the calibration settle the missing implication.
+
+\small
+\bibliographystyle{unsrt}
+\bibliography{local_refs}
+\end{document}

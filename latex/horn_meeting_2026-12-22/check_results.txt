@@ -1,0 +1,7 @@
+2 variables, 0 to 2 premises, 4368 implications tested, 2691 valid instances compiled
+3 variables, 384 Horn resolution steps, 600 activated model/step pairs with satisfied positive parent
+256 rules, 4416 coalescing ordered pairs (2368 nonidentity), 22080 surviving affected clauses supported by target record units
+16 directed cut maps, 16384 exact meeting claims over all 256 rules
+4 blocks, 5120 interpolation cases (4200 with both parent implications true), 40576 axiom cases, 24 endpoint pairs
+256 four-state successor maps, 4 starts, 7 layers, 1024 unique marker paths, 28672 labeled ancestry tests
+All finite checks passed. No asymptotic claim was tested.

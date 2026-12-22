@@ -1,0 +1,15 @@
+reference,status,input,charged_resource,result,scope_or_missing_step,provenance
+Lemma 1,unconditional,local ranked clauses,"widths, wiring, ports, four-block explicit queries, premise count",fixed PH verification,no polynomial expanded proof enumerator assumed,local definition
+Theorem 2,unconditional,old puncture modes A B C,old K and n,polynomial description overhead,B needs a supplied path,U3481 U3482 U0849 U2995
+Theorem 3,mixed,local ranked clauses and indexed resolution,decoder and parent search,forward unconditional and reverse under P=NP,extra rules and one-hot axioms retained,Lemma 1
+Theorem 4,unconditional,time blocks and boundary circuits,"shared data plus maximum local proof, ten-block explicit queries",D to B with polynomial overhead,no claim of efficient boundary evaluation,Theorem 3 and path interpolation
+Theorem 5,conditional,fixed p0,unary cap plus all trial time,exponential B on every extending word if P=NP,does not establish premise,E37 to E45 and Theorem 4
+Lemma 6,unconditional,actual runs agreeing by r,n plus r plus D,polynomial D transfer,requires equal physical rows including clocks,finite propagation
+H_meet,open,p0 followed by zeros,liminf of log2 of 2 plus B divided by n,separation if assumed,missing small certificates conditional on eventual zero,Theorems 2 4 5 and Lemma 6
+Theorem 7,unconditional,fixed exact unrolling,cut proof M plus n,all interior positions polynomially related,EXP completeness concerns varying input not p0,same circuit templates at all cuts
+Proposition 8,unconditional,two families of local constraints,common decoder and selected scope widths,polynomial D and B,existence on prescribed input open,U0582 U3547 U3548 and Theorem 4
+Theorem 9,unconditional,valid supplied proof,proof and path address widths,PSPACE complete ancestry,not a bound on the cheapest proof,succinct reachability
+Lemma 10,unconditional,early frozen runs,actual halt time plus n,polynomial K D B in that sum,depends on early freezing,U1118 and Theorems 2 4
+Theorem 11,unconditional equivalence,separate throttled p1,actual running time and true-sign cost,zero lower rate iff separation,gives no direction of the dichotomy on p0,Theorem 5 and Lemma 10
+Section 9,scoped unconditional,ordinary source with oracle decoders,query ports and widths,Boolean and extension lifts fail,no general barrier bypass,Aaronson and Wigderson
+check.py,finite,small models,explicit enumeration,see check_results.txt,does not simulate p0 or resolve H_meet,companion scripts

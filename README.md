@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Forward and backward certificates for one Horn computation · December 22, 2026
+
+[13-page proof](latex/horn_meeting_2026-12-22/Local_Horn.pdf) · [LaTeX](latex/horn_meeting_2026-12-22/Local_Horn.tex) · [Bibliography](latex/horn_meeting_2026-12-22/local_refs.bib) · [Tests](latex/horn_meeting_2026-12-22/check.py) · [Results](latex/horn_meeting_2026-12-22/check_results.txt) · [Ledger](latex/horn_meeting_2026-12-22/ledger.csv)
+
+**Conditional separation. P versus NP remains open.** The new hypothesis H_meet concerns just one word per length, a fixed program followed by zeros. If it eventually always returns zero, the hypothesis asks for subexponential descriptions along an unbounded subsequence. Theorem 5 proves that P = NP would instead force eventual zero with exponentially large descriptions at every sufficiently large length.
+
+**What improved over [U3481 and U3482](latex/punctured_horn_2026-12-21/Punctured_Horn.tex).** The former hypothesis H ranged over every qualifying program and allowed three global proof formats. We use the finite testing idea of [E37–E45](latex/adaptive_horn_2026-12-21/Adaptive_Horn.tex) to fix the program before choosing a solver. Theorems 2 and 4 and Lemma 6 convert all three routes to proofs between tape-row conditions on the prescribed word. H implies H_meet for the stated simulator. Strict weakness is unknown. The new measure charges the shared boundary description and the largest local proof. Different blocks can have independent proofs. It permits explicitly wired bounded-quantifier queries, and gives no fast evaluation algorithm for a boundary circuit.
+
+**Where the two directions meet.** For the exact computation, both outer blocks have short proofs. Theorem 7 shows moving the middle check to any other interior time changes its description cost by at most polynomial overhead. Proposition 8 gives another route using overlapping constraints and assignment-dependent choices. Finding short descriptions on the fixed program remains open. Section 9 rules out two specified oracle extensions with the ordinary source held fixed. A general barrier bypass is unproved.
+
 ## HC63 · Local proof claims on seed subcubes · December 22, 2026
 
 [22-page paper](latex/HC63/HC63.pdf) · [LaTeX](latex/HC63/HC63.tex) · [Checks](latex/HC63/check.py) · [Results](latex/HC63/results.txt) · [Ledger](latex/HC63/ledger.csv) · [HC62](latex/HC62/HC62.pdf) · [Whole-cube demands](latex/local_demands_2026-12-22/Demands.pdf) · [Earlier rank proof](latex/change_rank_2026-12-22/Changes.pdf)
