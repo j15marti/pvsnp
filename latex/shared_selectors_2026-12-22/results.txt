@@ -1,0 +1,4 @@
+PASS 32 local replacements and 256 whole-gate cofactors
+PASS 4096 weighted shared-selector systems
+PASS 4000 integer requests, averaged conflicts and majority bounds
+PASS 640 two-cut sums against direct independent fiber enumeration

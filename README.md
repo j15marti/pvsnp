@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## What a shared selector must certify · December 22, 2026
+
+[Manuscript PDF](latex/shared_selectors_2026-12-22/Selectors.pdf) · [LaTeX](latex/shared_selectors_2026-12-22/Selectors.tex) · [Finite checks](latex/shared_selectors_2026-12-22/check.py) · [Results](latex/shared_selectors_2026-12-22/results.txt) · [Ledger](latex/shared_selectors_2026-12-22/ledger.csv) · [Prior work on overlapping verifiers](latex/joint_acceptance_2026-12-22/Joint.tex)
+
+**Scoped unconditional results U3650 through U3654. P versus NP remains open.** The two clauses (A ∨ B ∨ C) ∧ (¬B ∨ C ∨ D) need B only where C is false and A differs from D, holding the other three values fixed. Sharing B across tests can create conflicting requests at a common address.
+
+**What changed.** Theorem 5 lets each ordinary clause cite any one true literal and discard the other answers. On infinitely many YES lengths of the projection verifier every consistent choice has a clause with two selection indicators that are hard to approximate by signed integer products summed across independently chosen balanced cuts. For positive exact-one these indicators are actual answer bits. Lemma 4 pays for full factor tables and computes the consistency tests without checking equivalence to a supplied solver.
+
+**What survives simplification.** Theorem 8 charges only agreement where the selector changes the decision. Proposition 9 permits several gates to be replaced together, with a different balanced partition for each setting. These are rank and representation bounds in the seed parameter. Ordinary circuits can have high rank and the isolated explicit decision instance has exponential length in that parameter.
+
 ## HC68 · Synchronized SAT checks and overlapping Boolean updates · December 22, 2026
 
 [Manuscript PDF](latex/HC68/HC68.pdf) · [LaTeX](latex/HC68/HC68.tex) · [Bibliography](latex/HC68/HC68.bib) · [Finite checks](latex/HC68/check.py) · [Results](latex/HC68/results.txt) · [Resource ledger](latex/HC68/ledger.csv) · [Checksums](latex/HC68/manifest.json) · [HC67](latex/HC67/HC67.tex)

@@ -1,0 +1,312 @@
+% Standalone. Compile with Tectonic or twice with XeLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.97in,headheight=16pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{183449}
+\definecolor{teal}{HTML}{00665D}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={What a shared selector must certify}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}What a shared selector must certify}
+\fancyhead[R]{\small\sffamily\color{teal}CIRCUIT COMPLEXITY}
+\fancyfoot[L]{\small\sffamily 22 December 2026}
+\fancyfoot[R]{\small\sffamily Proof complexity \quad / \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\pc}{H_{\rm PC}}\newcommand{\rc}{H_{\rm rank}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\pg}[2]{\newpage{\small\sffamily\bfseries\color{teal}#1\par}\smallskip
+{\LARGE\sffamily\bfseries\color{ink}#2\par}\medskip}
+\begin{document}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\cost}{\mathcal R}
+{\small\sffamily\bfseries\color{teal}BOOLEAN CIRCUITS \quad / \quad RESEARCH NOTE\par}
+\medskip
+{\raggedright\fontsize{24}{28}\selectfont\sffamily\bfseries\color{ink}
+What a shared selector must certify\par}
+\medskip
+{\large\itshape From two overlapping clauses to lower bounds for choosing true literals\par}
+\bigskip
+
+\textbf{Status.} The bounds below are unconditional in the stated models. They do not decide $\PP$ versus $\NP$. There is no claim of priority for the Boolean identities, selector formulation or rectangle method.
+
+\hd{Starting question}
+For arbitrary circuit outputs $A,B,C,D$ on the same inputs, consider
+\[
+             F=(A\lor B\lor C)\land(\neg B\lor C\lor D).
+\]
+If $C$ is true, neither branch matters. Otherwise $B$ selects $A$ or $D$. A private existential choice reduces the display to a 3-clause. Reusing a choice in many places instead requires agreement of the demands at each shared address.
+
+\hd{What is proved}
+We apply this observation to the projection verifier of U3495 \cite{hc}. At every seed, one may choose \emph{any} true literal of each clause and forget the other answers. On infinitely many common YES lengths, every such choice consistent with a perfect proof has a clause with two hard selection indicators. Each indicator separately resists approximation by a small exponential number of signed integer products on balanced partitions. Different terms can choose unrelated partitions. Each side can compute an arbitrary table with unlimited reuse internally.
+
+For the positive exact-one verifier U3620 \cite{local}, the same statement concerns the actual answers, since exactly one position is true. A corollary gives exponential real matrix rank across every balanced partition even after small Boolean error, with no common layout requirement. Real matrix rank here is taken \emph{after} choosing a Boolean approximation.
+
+\hd{How the cost is paid}
+The checker guesses the simplified tables and tests their own consequences. Proposition~\ref{joint} allows simultaneous gate replacements. It never has to decide that they are equivalent to some larger supplied circuit. No assumption supplies such tables for general efficient computations.
+
+\pg{01 \quad BOOLEAN IDENTITIES}{When a circuit can be forgotten}
+Let $U=A\lor C$ and $V=D\lor C$. As an integer identity on Boolean inputs,
+\[
+ F=(1-B)U+BV=U+(V-U)B.
+\]
+The region where the selector can change the answer is
+\[
+               G=[U\ne V]=\neg C\land(A\oplus D).
+\]
+For any input law and any replacement $H$ of the two indicated occurrences,
+\[
+ \Pr[F(B)\ne F(H)]=\Pr[G=1,\ B\ne H].
+\]
+The better fixed choice costs at most $\Pr[G=1]/2$. An exact replacement needs agreement only on $G$. A substantial region is insufficient for hardness if the required value is easy there.
+
+\hd{Shared gates}
+The displayed formula holds when $A,C,D$ remain fixed, even if they reuse much of the computation of $B$. If changing a gate affects other outputs too, cut \emph{all} its outgoing wires and form the two final outputs $F_0,F_1$ with the same bit forced on every use. Replace $U,V$ by $F_0,F_1$. This is the standard Boolean difference used for observability in logic synthesis \cite{odc}. Recompute it after each change. For example at $(x,y)=(0,0)$ in $xy$ each bit separately can be flipped for free. Flipping both changes the result.
+
+\hd{Local equivalence versus global verification}
+Testing whether an internal output is irrelevant on all inputs is coNP-complete for unrestricted circuits. A distinguishing input certifies relevance by comparing the forced cofactors. Conversely set $A=C=0$ and $D=H(x)$ for an arbitrary circuit $H$. The selector is irrelevant exactly when $H$ is unsatisfiable. This explains the danger of silently granting a semantic simplifier. Testing the resulting proof directly will avoid this test.
+
+On explicit fixed inputs the original circuit can simply be evaluated in topological order. The satisfiability question quantifies over inputs. The verification question in this note instead asks whether a proposed choice can be used consistently over all seeds.
+
+\pg{02 \quad SHARED CHOICES}{One private bit and a whole table of bits}
+In a list of tests indexed by $j$, let $B_j=P(a_j)$ for a common unknown table $P$, with the remaining quantities fixed independently of $P$. The tests impose the requests
+\[
+ \neg A_j\land\neg C_j\ \Longrightarrow\ P(a_j)=1,\qquad
+ \neg C_j\land\neg D_j\ \Longrightarrow\ P(a_j)=0 .
+\]
+\begin{prop}\label{requests}
+A common table exists exactly when no address receives requests of opposite signs. For nonnegative weighted tests the minimum rejected weight is the weight of tests making both requests, plus the sum over addresses of the smaller of the two one-sided request weights there.
+\end{prop}
+\begin{proof}
+A double request always fails. Discard it after charging its weight. A test with no request always passes. At a given address choose the heavier of its two remaining demands. Choices at distinct addresses are independent. In particular, two individually feasible tests with the same address and $(A,C,D)$ equal to $(0,0,1)$ and $(1,0,0)$ cannot both pass.
+\end{proof}
+
+With a fresh $B$ per test, existential elimination gives $A\lor C\lor D$. For signed literals $A,C,D$ drawn from shared variables this proves NP-completeness of satisfiability for conjunctions of the displayed blocks, already with private selectors. If all four entries are unrestricted positive variables, setting all of them to one satisfies every block. The distinction matters.
+
+\hd{A witness for each clause}
+In a general 3-CNF choose one literal per clause and request its satisfying value at its variable. Pairwise consistency suffices, since all unspecified variables are free. This is a standard selector formulation, related to the differently quantified U2117 \cite{clause}. To implement a choice in our motivating block, first decide whether to cite $C$. If so leave $B$ unspecified. Otherwise choose $A$ by $B=0$ or $D$ by $B=1$. In the next sections the shared objects are the original address bits. The selector is free to choose a different supporting literal on each occurrence of a clause.
+
+
+\pg{03 \quad THE MODEL}{Pay for arbitrary functions on the two sides}
+Use the unary machine of U3495 and Chen's Section 5.1 \cite{hc,chen} with
+\[
+       L\in\mathsf{NTIME}(2^n)\setminus\mathsf{NTIME}(2^n/n).
+\]
+The projection verifier of Ben-Sasson and Viola as applied in Chen's Lemma 5.2 \cite{bsv,chen} uses $r=n+O(\log n)$ seed bits (pad to $r\ge n$). On $1^n$ generate in polynomial time a fixed list of clauses of width at most three. Every occurrence $i$ asks for table bit $P(q_i(z))$ at a signed projection of the seed $z$ and has a satisfying value $v_i$. Each output coordinate of $q_i$ is a constant, seed bit or its negation. On YES lengths a perfect table passes at every seed. On NO lengths every table passes all clauses simultaneously on at most $n^{-10}$ of the seeds. Treat an empty clause by direct rejection and a formula with no clauses by direct acceptance.
+
+Alternatively use the exact-one version U3620 \cite{local}, retaining the seed count and signed projections, with NO bound $1.1n^{-10}$ and address width $r+O(\log n)$. Let $N$ count occurrences, separately even within one clause. Both verifiers have $N=\poly(n)$. A selection for a perfect table consists of bits $T_i(z)$, exactly one per clause equal to one, identifying a true literal. In the positive exact-one case these are the table answers themselves.
+
+\hd{Representation}
+Fix $0<\gamma<1/2$. The class $\cost_\gamma(W)$ consists of integer functions
+\[
+             h(z)=\sum_{j=1}^{p} U_j(z_{S_j})V_j(z_{\overline S_j}),
+       \qquad p\le W,\quad
+       \min\{|S_j|,r-|S_j|\}\ge\gamma r.
+\]
+Each table entry is a signed integer of at most $W$ bits. Store the partitions and \emph{both full tables} per term. Thus the physical cost can be as large as $O(W^2 2^{(1-\gamma)r}+Wr)$ bits. Terms may cancel and use different cuts. This is a signed analogue of studying rectangles with different partitions \cite{bova,raz}. A bound on $W$ differs from a bound on total description length.
+
+\pg{04 \quad ONLY NECESSARY ANSWERS}{Test the choice directly}
+For each nonempty clause guess $h_i\in\cost_\gamma(W)$ at all but one occurrence. At the remaining occurrence use $1-\sum h_i$ over its partners. Thus the clause sum is exactly one and each resulting expression still has at most $2W+1$ terms. A constant is represented on any balanced cut for large $r$. We allow negative integers and check their effect.
+
+Create $M$ requests. For each ordinary literal take an activation $f_i=h_i$, its address and its satisfying bit. Only the selected literal is meant to issue a request. For the positive exact-one system, issue the two possible requests $h_i$ for one and $1-h_i$ for zero at each original position. Now $M=N$ or $M=2N$, respectively. Index requests by $j$ with addresses $q_j$, signs $v_j$, images $I_j$ and $w_j=1/|I_j|$. Put
+\[
+ \bar f_j(a)=\E[f_j(z)\mid q_j(z)=a],
+ \qquad b_j(z)=\mathbf1[f_j(z)\ge1].
+\]
+Measure
+\[
+ \begin{split}
+ D&=\sum_j\E_z f_j(z)(f_j(z)-1),\\
+ J(f)&=\sum_{\substack{i<j\\v_i\ne v_j}}\min(w_i,w_j)
+                \sum_{a\in I_i\cap I_j}\bar f_i(a)\bar f_j(a).
+ \end{split}
+\]
+All seeds are uniform. Unlike comparing two requests at one seed, the product of the averages checks independent visits to the same address, including visits through very different fibers.
+
+\begin{lem}\label{stability}
+For any Boolean request vector $b$ and real vector $f$ with $E=\sum_j\E(f_j-b_j)^2$,
+\[
+             |J(f)-J(b)|\le H(E):=M^{3/2}\sqrt E+ME/2.
+\]
+For the threshold vector above, $E\le D$.
+\end{lem}
+\begin{proof}
+Write $e_i=\E(f_i-b_i)^2$. Projection fibers are uniform within each image. Under the measure of one pair, the squared norm of the averaged error for $i$ is at most $e_i$ by Jensen and the weight minimum. The measure has mass at most one. Expand the product difference and apply Cauchy--Schwarz to bound it by $\sqrt{e_i}+\sqrt{e_j}+\sqrt{e_ie_j}$. Sum over pairs. For integer $u$, $(u-\mathbf1[u\ge1])^2\le u(u-1)$.
+\end{proof}
+
+\pg{05 \quad ROUNDING}{Why cancellations cannot counterfeit success}
+\begin{lem}\label{round}
+For the guessed integer functions, some single table fails on at most
+\[
+          D+\sqrt{M J(b)}
+\]
+of the seed mass. In particular, for large $n$ a sound acceptance test is
+\[
+          D\le 1/(1024M^5),\qquad J(f)\le1/(32M).                 \tag{1}
+\]
+\end{lem}
+\begin{proof}
+At address $a$ let $p_a,m_a$ be the total weights $w_i\bar b_i(a)$ for the two signs. Choose the heavier sign. Write $W_a=\sum_{i:a\in I_i}w_i$. The total lost request mass is at most
+\[
+ \sum_a\min(p_a,m_a)
+ \le\sqrt{\left(\sum_a W_a\right)
+              \left(\sum_{a:W_a>0}p_am_a/W_a\right)}
+ \le\sqrt{M J(b)}.
+\]
+Indeed $w_iw_j/W_a\le\min(w_i,w_j)$ and $\sum_a W_a=M$. This is the majority calculation of U3615 \cite{indexed} applied to requests.
+
+Off seeds with a non-Boolean entry, every clause selects exactly one position. If no requested value is lost then every ordinary clause passes. For exact-one, every requested zero passes as well. A non-Boolean integer contributes at least two to the corresponding integrand of $D$, so exceptional seed mass is at most $D$. The union bound proves the claim. In fact the original OR case always has a positive entry in each clause and needs no exception term.
+
+By Lemma~\ref{stability}, (1) implies $J(b)\le 1/(32M)+H(1/(1024M^5))<1/(8M)$. The failed fraction is then below $1/2$, impossible at sufficiently large NO lengths.
+\end{proof}
+
+\hd{Accuracy that suffices}
+Let $\epsilon=1/(200M^3)$. Suppose all but one selection indicator per clause have guessed approximations of normalized $L_2$ error at most $\epsilon$. The omitted error is the negative sum of at most two others. Consequently the total squared error $E$ against the true request vector is at most $3M\epsilon^2$, including both signs in the exact-one case. True requests have $J=0$. Also $u(u-1)\le 2(u-t)^2$ for integer $u$ and $t\in\bits$. Thus $D\le2E$ and $J(f)\le H(E)$, which imply (1).
+
+
+\pg{06 \quad THE SPEEDUP}{Two unrelated cuts in one quadratic check}
+\begin{lem}\label{speed}
+For fixed rational $\gamma$ the tests (1) can be performed on a multitape machine in time
+\[
+                     2^{(1-\gamma/8)r}\poly(n+W).
+\]
+\end{lem}
+\begin{proof}
+Expand the two quadratic expressions termwise. A local product in $D$ uses identical seed coordinates on the two sides. Treat it as a pair with identity projections. Linear terms use a constant partner. For $J$, average unused seed bits inside each table separately, grouping its entries by the active coordinates on its own side. This is exact because the two sides of that term are disjoint and the unused coordinates are conditionally independent fair bits. Each averaged entry is a dyadic number.
+
+Now impose equality of the two projected addresses on the two active tuples. Equations identify coordinates up to signs or pin them. If consistent, each free component meets an output coordinate on each side, because only active bits remain. Hence assignments to $m\le r$ free parameters are in bijection with the common image. Each remaining factor reads constants or signed parameters. We must sum the product of four functions on this parameter space.
+
+For $m\le(1-\gamma/8)r$ enumerate the parameters, batching all lookups. Otherwise put $k=r-m<\gamma r/8$. In each original seed choose a representative coordinate for each parameter. At most $k$ positions in each seed are left over, counting even the averaged positions. Remove from consideration any parameter occurring more than once in either seed. At most $2k$ parameters are removed. Each of the four factor sides retains at least $\gamma r-3k$ representatives of good parameters.
+
+Each good parameter has one of two locations in the first term and one of two in the second. In the resulting two-by-two array of counts every row and column has sum at least $a=\gamma r-3k$. One diagonal has both cells of size at least $a/2$. Otherwise two entries smaller than $a/2$ from opposite diagonals would share a row or column. Denote the parameter sets of the two large cells by $X,Y$.
+
+No factor reads both $X$ and $Y$. Freeze every remaining parameter, including all repeated ones. The product separates into one function of $X$ and one of $Y$. Multiply the two sums at each frozen assignment, then sum over frozen assignments. Each list has length at most $2^{m-\min(|X|,|Y|)}$, within the stated bound since $a/2>\gamma r/8$.
+\end{proof}
+
+\pg{07 \quad ACCOUNTING}{The tables are fully charged}
+\hd{Implementation of Lemma~\ref{speed}}
+To implement either case, emit requests for an entire list at once. A record includes a factor identifier, the requested index, the frozen assignment, the side and its enumeration index. Sort by factor and index, merge with the factor tables, then sort back to compute the products. Sort partial sums by the frozen assignment and combine. In particular, there is no separate table scan per frozen assignment.
+
+Computing the fiber averages takes at most $2^{(1-\gamma)r}\poly(n+W)$ time per term by similar sorted grouping. Pairwise arithmetic has polynomial bit length since the original entries have at most $W$ bits, the dyadic denominators have $O(r)$ bits, and there are only exponentially many inputs with polynomially many terms in $W+n$ per input. Sequential merge sorts add polynomial overhead. This completes the implementation on fixed tapes.
+
+\begin{thm}\label{main}
+For every fixed $0<\gamma<1/2$ there are $\alpha>0$ and infinitely many common YES lengths for the two verifiers of Section 3 with the following property. For every perfect table and every consistent selection there is a clause with at least two positions $i$ such that
+\[
+       \min_{h\in\cost_\gamma(\lfloor2^{\alpha n}\rfloor)}
+           \left(\E_z(h(z)-T_i(z))^2\right)^{1/2}
+             > \frac{1}{200 M^3}.                                  \tag{2}
+\]
+The two positions are occurrences. They need not be different Boolean functions.
+\end{thm}
+\begin{proof}
+Take a positive rational balance at most the requested $\gamma$. One nondeterministic machine chooses either verifier, the omitted positions and all remaining lists. It checks the format, widths, budgets and (1). Use $W=\lfloor2^{\alpha n}\rfloor$ with sufficiently small rational $\alpha>0$. Since $r=n+O(\log n)$, the bound of Lemma~\ref{speed}, including guess time and all copies, fits $O(2^n/n)$. Hardwire the finitely many small lengths.
+
+No NO length passes by Lemma~\ref{round}. Infinitely many YES lengths must be missed, since otherwise hardwiring the finite exceptions would contradict the time hierarchy. At a missed length, if each clause had at most one difficult position, omit that position and guess all the approximations for the others. Section 5 would give acceptance.
+\end{proof}
+
+\pg{08 \quad RANK}{Arbitrary Boolean implementations on either side}
+For any partition of the seed bits, flatten a Boolean function into the matrix whose rows and columns are assignments on the two sides. Rank here is ordinary real rank. The following conversion keeps the hierarchy checker integral.
+
+\begin{lem}\label{integral}
+A zero-one matrix of real rank $d\ge1$ is a sum of $\poly(d+1)$ products of integer row and column functions, with entry bit lengths $\poly(d+1)$ independent of the dimensions.
+\end{lem}
+\begin{proof}
+Take $d$ independent rows and $d$ columns giving an invertible minor of absolute determinant $D$. Each row has a coefficient vector in this row basis with coordinates in $D^{-1}\mathbb Z$ and absolute value at most $d!$ by Cramer's rule. Reduce the vectors modulo $\mathbb Z^d$. The generated group has at most $D^d$ elements. Greedily adjoin original row residues outside the current subgroup. Each addition at least doubles the subgroup so at most $d\log_2 D$ additions occur, with none needed for $D=1$.
+
+Every residue is an integer combination of the chosen residues with multipliers between zero and $D-1$, since $D$ kills the group. Subtract that combination of the corresponding rows. Its residual coefficient vector in the original basis is integral and has coordinates bounded in absolute value by $(1+Dd\log_2 D)d!$. Thus every row is an integer combination of a fixed list of polynomially many rows with polynomial-bit multipliers. Each multiplier column times its corresponding row is the required product. The zero matrix is immediate.
+\end{proof}
+
+\begin{prop}\label{rank}
+At the two positions of (2), every Boolean function within uniform error $1/(40000M^6)$ of the corresponding indicator has rank $2^{\Omega_\gamma(n)}$ across \emph{every} balanced cut with at least $\gamma r$ coordinates on both sides.
+\end{prop}
+\begin{proof}
+For Boolean outputs the error probability is squared $L_2$ error. A smaller than sufficiently small exponential rank on even one such cut would give a representation within (2) by Lemma~\ref{integral}.
+\end{proof}
+
+This does not assert a lower bound on rank for an arbitrary real-valued approximation. Each Boolean approximation can use an entirely different implementation. A deterministic two-party protocol across one such cut needs $\Omega_\gamma(n)$ bits, since a $c$-bit protocol partitions the input matrix into at most $2^c$ monochromatic rectangles.
+
+
+\pg{09 \quad RETURN TO THE TWO CLAUSES}{A bound only where the selector matters}
+Use one of the two hard indicators of the positive exact-one verifier. Here it equals an actual projected answer. We can also make it the final decision bit as in U3641 \cite{joint}. For the full explicit table of length $L'$ assign independent weights in $\{1,\ldots,2L'\}$. With probability at least half a unique perfect table minimizes the total weight of its one bits. Indeed after all but one weight are fixed, the optimum costs with that coordinate fixed to each sign can tie at only one value of its weight. Two minima would tie on some differing coordinate. Take a union bound \cite{isolate}.
+
+Fix such weights and the minimum threshold. Ask if there is a perfect table within the threshold with the requested bit one. For the hard occurrence, varying the seed $z$ alone gives exactly the hard function $F$. This is an NP question in the expanded length with the formula and weights supplied. As in U3641 the query can be encoded using a multiplexer, binary additions, gate constraints and one independent pin per seed bit. The threshold is fixed existentially. The expanded length is $2^n\poly(n)$.
+
+\begin{thm}\label{guard}
+On this restriction let any implementation compute $F$ in the displayed two-clause form. For a balanced cut write $u,v$ for the ranks of $U=A\lor C$ and $V=D\lor C$. Put $\tau=1/(40000M^6)$. For any Boolean replacement $H$ of the indicated selector uses with
+$\Pr[G=1,\ H\ne B]\le\tau$,
+\[
+                  u+(u+v)\operatorname{rank}(H)
+                       \ \ge\ 2^{\Omega_\gamma(n)} .
+\]
+Hence if both cofactors have subexponential rank on this cut, then $\Pr[G=1]>2\tau$ eventually and \emph{every} such completion $H$ has exponential rank there. The assertion also holds for the global cofactors of any one gate, with $G=[F_0\ne F_1]$.
+\end{thm}
+\begin{proof}
+The replacement computes $U+(V-U)H$ with the stated overall error by Section 1. Apply Proposition~\ref{rank} and use subadditivity of rank and the product bound for entrywise multiplication, obtained by multiplying rank-one expansions. If $\Pr[G=1]\le2\tau$, a constant replacement would work.
+\end{proof}
+
+
+\pg{09B \quad JOINT REPLACEMENTS}{Overlapping gates can be repaired together}
+The one-gate test might miss a simplification that reassigns several gates at once. Here is a bound for an entire set of gates that permits each assignment to use its own partition.
+
+Cut all designated outputs and replace each by one fresh Boolean port shared by all its uses. The original internal values reproduce $F$, even if some cut gates lie downstream of others. For each full port setting $\sigma$, write $F_\sigma$ for the resulting cofactor on the raw seed. Allow a replacement rule to choose any port setting on any seed. Write $L_\sigma$ for the Boolean indicator that the rule chooses $\sigma$. Only the final bit has to be correct. In particular the choices need not reproduce the original gates or be internally consistent with their former definitions.
+
+\begin{prop}\label{joint}
+For the hard $F$ of Section 9, if the jointly repaired output has uniform error at most $\tau$, then
+\[
+ \sum_{\sigma:\,L_\sigma\ne0}
+          \min_{S\ {\rm balanced}}
+        \big(\operatorname{rank}_S L_\sigma\big)
+        \big(\operatorname{rank}_S F_\sigma\big)
+           \ \ge\ 2^{\Omega_\gamma(n)} .
+\]
+Zero denotes the identically zero function. The same cut is used within each pair. A different cut is allowed for every summand.
+\end{prop}
+\begin{proof}
+The output is $h=\sum_\sigma L_\sigma F_\sigma$, a Boolean function. A zero cofactor contributes nothing. Every remaining nonzero term contributes at least one to the left side $R$. Across its minimizing cut, the term has rank at most the corresponding product. By Lemma~\ref{integral} its integer product count and entry bit lengths are polynomial in that product plus one. Concatenate all such lists. There are at most $R$ nonzero terms, so total count and maximum entry bit length are polynomial in $1+R$. By (2) and Boolean error at most $\tau$ this forces the displayed bound.
+\end{proof}
+
+This quantifies over arbitrary choices of the replacement rule, including assignments chosen after seeing the whole input. An index can name one of very many settings cheaply. The bound charges the functions that decide which setting applies, along with the surviving cofactor. It gives no lower bound of that size on ordinary gates. The lists are existential and need not be constructed by enumerating all settings.
+
+\pg{10 \quad DYNAMIC CHOICES}{What remains after optimizing the representation}
+Theorem~\ref{guard} allows all irrelevant selector entries to be changed simultaneously, and all resulting implementations of $H$. Low rank of $A,C,D$ on one cut suffices for the cofactor condition there, since $u\le a+c+ac$ and $v\le d+c+dc$ for the corresponding ranks. There is no assertion that all decompositions have easy cofactors. One can always set $C=F$ and make the selector irrelevant.
+
+\hd{A different partition in each region}
+Suppose a Boolean prediction for one of the indicators in (2) has a disjoint partition into regions. In region $j$ the active output extends by zero outside the region as a product of two Boolean tables on its own balanced cut. Sum these products. Zero regions need no term. More generally allow signed integer sums within each region and pay for every term and entry bit length. An input-dependent choice of region is free only to the extent that the resulting zero-extended functions admit the charged representations. Theorem~\ref{main} rules out an accurate list within budget.
+
+For example, if both sides use a further common set of $p$ bits, expand by all $2^p$ assignments, put their indicators on one side and evaluate both tables at the fixed common values. This is legal if the resulting disjoint sides meet the balance requirement. When $p$ varies across terms, pay the sum of their individual expansion costs. This is an upper bound on a conversion, not a lower bound on the best representation.
+
+\hd{Why this does not prove separation}
+The hierarchy saving uses two balanced products at a time. Unrestricted circuit multiplication need not expose two large sets that never occur together in any factor. The small-rank condition is also not implied by small gate count. On a fixed cut, inner product modulo two has a linear-size circuit and its sign matrix has full rank by character orthogonality. The two-path control of U3642 \cite{joint} gives the corresponding caution across all balanced cuts.
+
+The present proof tests candidate literal choices directly. It removes the need for a separate semantic equivalence check, but provides no conversion from arbitrary efficient solvers to compact selection indicators. The rank scale is exponential only in the seed parameter. The proof establishes neither a nonrelativizing nor a nonalgebrizing separation.
+
+\pg{11 \quad SOURCES}{Scope, reproducibility and references}
+\textbf{Comparison.} U3640 \cite{joint} bounds answers in a model with limited total formal multiplicity. Here the unselected literals of an OR clause need no answers and the two sides of a cut may contain arbitrary tables. We require a balanced cut per product and integral values. We claim no inclusion between the full representation models. HC68, U3645 \cite{hc68}, compresses local failure rows after fixing shared replies. The present test charges the activation and compares requests across different seeds.
+
+Run \texttt{python3 check.py} in this directory. The finite checks verify the Boolean identity, opposite requests, the rounding inequalities, and the summation method on small examples. They do not establish the hierarchy result.
+
+\begingroup\small
+\renewcommand{\refname}{}
+\vspace{-1.2em}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{odc} A. Mishchenko et al. \href{https://people.eecs.berkeley.edu/~alanmi/publications/2011/trets11_mfs.pdf}{Scalable don't-care-based logic optimization and resynthesis}. Observability and resubstitution.
+\bibitem{bsv} E. Ben-Sasson and E. Viola. \href{https://eccc.weizmann.ac.il/report/2014/017/}{Short PCPs with projection queries}. ICALP 2014.
+\bibitem{chen} L. Chen. \href{https://chen-lijie.github.io/documents/Che19-journal-version.pdf}{Non-deterministic quasi-polynomial time is average-case hard for ACC circuits}. Section 5.1 and Lemma 5.2.
+\bibitem{bova} S. Bova, F. Capelli, S. Mengel and F. Slivovsky. \href{https://ijcai.org/proceedings/2016/147}{Knowledge compilation meets communication complexity}. IJCAI 2016.
+\bibitem{raz} R. Raz and A. Yehudayoff. \href{https://www.sciencedirect.com/science/article/pii/S0022000010000978}{Multilinear formulas, maximal-partition discrepancy and mixed-sources extractors}.
+\bibitem{isolate} K. Mulmuley, U. Vazirani and V. Vazirani. Matching is as easy as matrix inversion. Combinatorica 7 (1987). Isolation lemma.
+\bibitem{hc} \href{https://github.com/j15marti/pvsnp/blob/5401281e3f941d54718f1412323dfd7ce2a5df29/latex/HC51_overlap_votes/HC51.tex}{HC51}, U3495, unary hierarchy source.
+\bibitem{clause} \href{https://github.com/j15marti/pvsnp/blob/2ce60b305dbc35c09a899b8031c981142b851ae6/research/three_spine_agents/B5_circuit_proof_audit/2026-12-13_103536Z_clause_selector_strategy_audit.md}{Pair-consistent clause selectors}, U2117, Section 2.
+\bibitem{indexed} \href{https://github.com/j15marti/pvsnp/blob/5401281e3f941d54718f1412323dfd7ce2a5df29/latex/indexed_exact_one_2026-12-22/Indexed.tex}{Indexed verification for exact-one constraints}, U3615, weighted votes.
+\bibitem{local} \href{https://github.com/j15marti/pvsnp/blob/5401281e3f941d54718f1412323dfd7ce2a5df29/latex/local_tables_2026-12-22/Local.tex}{Local tables for projection verifiers}, U3620, Theorem 1.
+\bibitem{joint} \href{https://github.com/j15marti/pvsnp/blob/294336e65c7be216a3f3f11ae6a43b26f94b569e/latex/joint_acceptance_2026-12-22/Joint.tex}{Acceptance in overlapping Boolean verifiers}, U3640--U3642, Theorems 5--9 and Proposition 10.
+\bibitem{hc68} \href{https://github.com/j15marti/pvsnp/blob/5401281e3f941d54718f1412323dfd7ce2a5df29/latex/HC68/HC68.tex}{HC68}, U3645, Theorem 2.
+\end{thebibliography}
+\endgroup
+\end{document}
