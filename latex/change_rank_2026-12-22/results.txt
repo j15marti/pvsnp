@@ -1,0 +1,7 @@
+Prefix and inverse cut comparisons: 3570
+Different-tree equality tests, identical / different: 108 / 108
+Product-span tests, zero / nonzero: 76 / 44
+Full time-cut pulse ranks: 4
+Disjoint row support and projection-fiber controls: 1680
+Quadratic control, distinct rows / rank: 128 / 7
+All finite controls passed. No infinite premise or separation tested.

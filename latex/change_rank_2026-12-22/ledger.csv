@@ -1,0 +1,22 @@
+id,operation,original_source,role,scope_or_charge
+01,Proof gate,../conditional_proof_carrying_fixed_source.tex,U3483,Bitwise output and stage overhead
+02,Local windows,../conditional_local_window_invariants.tex,definition,Full unary word and cyclic addresses
+03,Indexed extensions,../../research/time_indexing_agents/03_algebraic_certificates/2026-12-10_2130Z_width_free_relational_resolution.md,U0405 comparison,Virtual extensions are not rules of this checker
+04,Span closure,../../research/three_spine_agents/B5_circuit_proof_audit/2026-12-17_103346Z_implicit_reflection_ranked_dual_observability.md,U3314 comparison,Sequential observation instead of formal independent leaves
+05,Isolation and sorted references,../gate_splits_2026-12-22/Splits.tex,U3539,All cases and lines physically printed
+06,Control and arithmetic,../unresolved_addresses_2026-12-22/Addresses.tex,U3544,Keep all carry patterns
+07,Quadratic and timeout comparisons,../unresolved_addresses_2026-12-22/Addresses.tex,U3545 and U3546,Specified predicate versus changed simulator
+08,Local proof assembly,../acceptance_support_2026-12-22/Support.tex,U3547,Original direct layout with explicit helper gates
+09,Loss paths and oracle test,../acceptance_support_2026-12-22/Support.tex,U3550 and U3553,Specific auxiliary lifts only
+10,Projection verifier,../HC51_overlap_votes/HC51.tex,U3495,Unary hierarchy language
+11,Clause-specific width,../HC62/HC62.tex,U3555,Semantic comparison with syntactic width
+12,Stage-local Hankel comparison,https://github.com/j15marti/pnp/blob/c80172469dbd35352be87bb2ba149fc6424a87bc/research/hcl201/guarded-dag/2026-11-24_1905_GD19.md,related work,No transfer of source or acquisition
+13,Extension simulation,https://github.com/j15marti/pnp/blob/c80172469dbd35352be87bb2ba149fc6424a87bc/research/main/2026-11-02_1648_MAIN_EXTENSION-SIMULATION-BARRIER-REFEREE299.md,related work,Different rule system
+14,ABC property directed reachability,https://github.com/berkeley-abc/abc/blob/974660cebca7d71f57cfdc45039bcd4f4e3be6c7/src/proof/pdr/pdrCore.c,engineering comparison,No empirical performance claim
+15,Spacer,https://github.com/Z3Prover/z3/blob/3d30d3a1ac0d59f46dfb429952bd77d05049e925/src/muz/spacer/spacer_context.cpp,engineering comparison,No universal invariant size bound
+16,CaDiCaL,https://github.com/arminbiere/cadical/blob/601d873c26b9061c6f35a5a39d59a18ed175010e/src/external.hpp,engineering comparison,Variable naming and extension boundary
+17,Rank and change compilation,Changes.tex pp. 3-8,unconditional conversion,Includes entire helper circuitry in the candidate
+18,Diagonal consequences,Changes.tex pp. 1-12,conditional,Either a small rank or a short local expansion is still needed
+19,Implementation limit,Changes.tex pp. 15-17,scoped unconditional,Counterexample uses a modified timeout implementation
+20,Comparison and hard clause,Changes.tex pp. 19-21,scoped unconditional,Per-clause lifted address ranks on the separate projection verifier
+21,Finite tests,check.py,python3 check.py,No formal proof of the proof compiler or asymptotics

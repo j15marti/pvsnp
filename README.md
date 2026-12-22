@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## The rank of permission changes in a rejecting computation · December 22, 2026
+
+[22-page paper](latex/change_rank_2026-12-22/Changes.pdf) · [LaTeX](latex/change_rank_2026-12-22/Changes.tex) · [Checks](latex/change_rank_2026-12-22/check.py) · [Results](latex/change_rank_2026-12-22/results.txt) · [Source ledger](latex/change_rank_2026-12-22/ledger.csv) · [Earlier local support proof](latex/acceptance_support_2026-12-22/Support.pdf)
+
+**Conditional separation. P versus NP remains open.** The earlier class criterion counted different residual functions. Theorem 8 allows a small binary span of those functions, even when the number of distinct rows is exponential. Theorem 1 gives a simpler sufficient condition on the rank of changes in the allowed windows. Under the direct compiler the gates needed for the algebraic proof can be included in an equivalent invariant, leaving the checker on ordinary resolution. The proof pays for every such gate. The subexponential rank bound for the unmodified evaluator is open.
+
+**Unconditional results.** Proposition 9 separates the two representations on a specified predicate. Theorem 12 shows that even many independent factors can fail on a modified simulator. Theorem 14 applies the approach to the [HC62 projection verifier](latex/HC62/HC62.pdf). On infinitely many YES lengths every perfect proof table has some clause requiring exponential binary rank in its aligned address trees. This concerns the function under a specific alignment, with no general circuit lower bound claimed.
+
 ## HC62 · Certifying acceptance without choosing a gate trace · December 22, 2026
 
 [Fourteen-page paper](latex/HC62/HC62.pdf) · [LaTeX](latex/HC62/HC62.tex) · [Checks and ledger](latex/HC62/) · [Previous HC61](latex/HC61/HC61.pdf)

@@ -1,0 +1,445 @@
+% Standalone. Compile with Tectonic or twice with XeLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.97in,headheight=16pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{183449}
+\definecolor{teal}{HTML}{00665D}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Rank of permission changes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Rank of permission changes}
+\fancyhead[R]{\small\sffamily\color{teal}LOCAL INVARIANTS}
+\fancyfoot[L]{\small\sffamily 22 December 2026}
+\fancyfoot[R]{\small\sffamily Local invariants \quad / \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\pc}{H_{\rm PC}}\newcommand{\rc}{H_{\rm rank}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\pg}[2]{\newpage{\small\sffamily\bfseries\color{teal}#1\par}\smallskip
+{\LARGE\sffamily\bfseries\color{ink}#2\par}\medskip}
+\begin{document}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\he}{H_{\rm ext}}\newcommand{\hp}{H_{\rm parts}}
+\newcommand{\hc}{H_{\Delta}}
+\newcommand{\vr}{\mathcal R}
+{\small\sffamily\bfseries\color{teal}CONDITIONAL SEPARATION \quad / \quad RESEARCH NOTE\par}
+\medskip
+{\raggedright\fontsize{24}{28}\selectfont\sffamily\bfseries\color{ink}The rank of permission changes\\in a rejecting computation\par}
+\medskip
+{\large\itshape From binary linear representations to explicit resolution\par}
+\medskip
+
+\textbf{Status.} The rank bound needed for the specified diagonal evaluator is open. We give a conditional proof of $\PP\ne\NP$, an explicit proof compiler and a limit on implementation-independent approaches.
+
+\hd{A sufficient condition with no circuit in its statement}
+Consider the fixed rejecting run on page~2. A permission bit $C(t,p,z)$ says that the word $z$ may occur at position $p$ at time $t$. Use all binary encodings, assigning arbitrary values off the legal domain. Set $\Delta C(0)=C(0)$ and
+\[
+ \Delta C(t,p,z)=C(t,p,z)\oplus C(t-1,p,z)\quad(t>0).
+\]
+These are the changes to the permission sets, including both additions and removals. Put the time bits, position bits and word records on a binary tree with consecutive word records below each node. At any cut, make the Boolean matrix of $\Delta C$ with assignments on the two sides indexing rows and columns. Write $\vr$ for the largest binary-field rank over these cuts.
+
+\begin{thm}\label{main}
+If on an unbounded sequence there are valid permissions of window length $w$ and such trees with
+\[
+ \boxed{\quad w+\vr(\Delta C)=2^{o(n)},\quad}
+\]
+then $\PP\ne\NP$. No circuit producing $C$ or its changes is assumed.
+\end{thm}
+
+The earlier criterion bounded the number of distinct rows. A space of dimension $r$ can contain $2^r$ different rows. Here verification takes polynomial work in the dimension for each arithmetic case. We also allow separate factors and restricted address classes on pages~9--11.
+
+The difference operation is reversible at polynomial cost in rank. Its purpose is to expose features of the machine that could give a rank bound. Counting changes alone does not provide the result.
+
+A separate application on pages~19--21 gives an unconditional rank lower bound on infinitely many YES lengths of a projection verifier. Its certificate must describe the same proof table across all queries, even though each clause may choose its own tree.
+
+\pg{01 \quad THE EVALUATOR}{The certificate that has to arrive in time}
+We use U3483 with the direct layout of U3544 and U3547. Fix the implementation before the self-input. Logs are binary. On a length-$n$ input $x$, an ordinary universal machine $U$ simulates its self-delimiting prefix program on the whole input for $2^n$ simulated steps. Invalid programs and timeouts yield zero. A single-tape implementation writes the answer at the origin and idles to $T=2^{cn}$ physical steps, for a sufficiently large fixed integer $c$. Use a cyclic tape of length $L=8T$ with no boundary interference. Each record in the fixed finite alphabet $\Gamma$ holds a symbol and an optional head state. The radius-one update $f$ is total. Write $X_t(p)$ for the authentic record.
+
+\hd{Legal permissions}
+For unary $1\le w\le L$, require all authentic initial words of length $w$ to be permitted. For each $t<T$, position $p$ and legal word $z_0,\ldots,z_{w+1}$ starting at $p-1$, let $a_-,a_0,a_+$ be the three consecutive $w$-windows, with time and address. Let $b$ be the window at $(t+1,p)$ formed by updating each consecutive triple. Require
+\[
+ C(a_-)\land C(a_0)\land C(a_+)\ \Longrightarrow\ C(b).
+\]
+At $(T,0)$ no permitted word may start with a nonrejecting record. Induction on $t$ then proves rejection.
+
+\hd{An ordinary proof gate}
+The checker $R$ receives $(1^w,C,\pi)$ with a bounded-fan-in circuit. It reconstructs the direct circuit testing for any violation, invalid challenges excluded. It checks $\pi$ as an explicit resolution refutation of the Tseitin clauses with violation asserted. Weakening and tautological axioms are allowed. No extension rule is available to $R$.
+
+At stage $k\ge1$, program $G$ runs each program of length at most $k$ from scratch on $(x,1^{2^j})$ for each $0\le j\le k$, for at most $2^k$ steps. Only a halted output passing $R$ causes $G$ to halt, returning one. All trials through stage $k$ cost $O((n+2^k+1)^d)$ simulated steps for fixed $d$, including initialization, output, checking and simulation.
+
+On $x_n=e_G0^{n-|e_G|}$, acceptance would certify rejection of that very run. Thus $U(x_n)=0$ at every valid length. Under $\PP=\NP$, if some accepted certificates have length $2^{o(n)}$ along a sequence, NP prefix search at the next larger unary power of two prints one in $2^{o(n)}$ steps. The stage covering this fixed producer finishes before $2^n$, a contradiction.
+
+\pg{02 \quad BINARY RANK}{How to store the span of the rows}
+Throughout, each input letter is one bit or one constant-size record code, including invalid encodings. A rooted full binary tree has these letters as leaves. For a node $v$ let $M_v$ have rows indexed by assignments below $v$ and columns by assignments elsewhere. Entries are the function values. Set $\vr(F)=\max(1,\max_v\rank_{\FF} M_v)$ on the chosen tree.
+
+\begin{lem}\label{tree}
+Rank at most $r$ at every cut gives a bottom-up computation with at most $r$ binary coordinates at each node, arbitrary leaf tables, bilinear maps at internal nodes and a linear output. Conversely such a computation has cut ranks at most $r$.
+\end{lem}
+\begin{proof}
+At each node choose independent actual rows spanning its row space. Output the coefficients of the current row in that basis. At a parent, pair two child basis assignments and express the resulting parent row in the parent basis. Extend this table bilinearly. To check it, first expand the left assignment with the right and all outside letters fixed. Then expand the right assignment separately in each term. The asserted parent expansion follows for every outside assignment. Zero-dimensional spaces can be padded with zeros.
+
+Conversely fixing all letters outside a subtree makes the output a linear form on its coordinates, by composing linear maps along the path to the root. This bounds the matrix rank. A dimension-$r$ computation uses $O(r^3)$ coefficient bits per internal node, with zero padding. Dense tables suffice.
+\end{proof}
+
+\hd{Three operations on one tree}
+For two computed functions, direct sum computes their XOR and tensor product computes their product. In the latter, each coordinate is the product of one coordinate of each input computation. Expanding the two bilinear maps gives the new bilinear map. Consequently the dimensions add or multiply respectively. A constant function needs only one coordinate. The indicator of simultaneous independent restrictions on letters also has dimension one.
+
+This is the finite-tree form of a familiar linear representation argument \cite{kmw}. The repository's U3314 uses spans for sequential observations. We will also need an explicit propositional proof that a particular product vanishes.
+
+\pg{03 \quad IMPLICIT CHANGES}{Prefix parity on an arbitrary tree}
+\begin{lem}\label{prefix}
+Let $a$ be the number of time bits. Time differences use the whole encoded range, including any padding after $T$. On the same tree, regardless of their locations,
+\[
+ \vr(C)\le (a+1)\vr(\Delta C),\qquad
+ \vr(\Delta C)\le (a+1)\vr(C).
+\]
+\end{lem}
+\begin{proof}
+The prefix operation sums $\Delta C(u,p,z)$ over $u\le t$ in $\FF$. Its matrix is a sum of $a+1$ products of one-bit matrices. One term is equality at every bit. For each possible first difference from the high end, require equality above, $(u_i,t_i)=(0,1)$ there, and allow all pairs below. These cases are disjoint. Other letters have identity matrices.
+
+Each product acts separately on the two sides of every cut, by multiplying the old matrix on the left and right. It cannot raise rank. Summing gives the first bound. For the inverse, add the identity to the strict predecessor relation $u=t-1$. Split by the least significant one of $t$. Above it the bits agree, there $(u_i,t_i)=(0,1)$, and below it all pairs are $(1,0)$. This also gives $a+1$ products, with no predecessor at zero.
+\end{proof}
+
+\hd{What the single head buys}
+For the authentic width-one predicate $C_X(t,p,z)=[z=X_t(p)]$, extend the idle run past $T$ through the time field. At each positive time at most two positions change, so at most four entries of $\Delta C_X(t,\cdot,\cdot)$ are one. In particular $\Delta C_X$ is the XOR of its initial slice and at most $4T$ point indicators. The initial slice has polynomial rank on every tree. Equality with each input position has rank one, and the default blank case is obtained by correcting those positions and the origin.
+
+Thus the unconditional bound from this argument is $\vr(\Delta C_X)\le4T+\poly(n)$. Sparsity within each time slice gives no comparable bound independent of $T$. For instance $[p=t]$ has one point per time and full rank across the time versus position cut. Pairing the corresponding bits together gives a small tree representation. The choice of tree is a real resource.
+
+\hd{Example}
+A permission that toggles every step can still have dimension one. Its entire time dependence may be a single bit. The preceding lemma allows us to reason about either description without listing any intervals.
+
+\pg{04 \quad AN EXPLICIT ZERO PROOF}{Certifying a vanishing tree computation}
+Use extended resolution (ER) provisionally. A fresh Boolean wire may be defined by a bounded-fan-in gate on earlier wires, with its exact clauses. XOR uses a fixed gadget. Inside such a proof write $u=v$ for two implications, and introduce all intermediate wires explicitly. The next two pages explain how this temporary proof language is removed.
+
+\begin{lem}\label{zero}
+From an identically zero binary tree computation of size $D$ with explicit coefficient tables one can construct, in $\poly(D)$ time and bits, an ER derivation that its output is zero. The proof also works after substituting possibly shared wires for the input letters.
+\end{lem}
+\begin{proof}
+At node $v$ write $y_v$ for the vector of circuit outputs. Compute a matrix $B_v$ of independent columns spanning all possible $y_v$. At a leaf take a basis of the constant list of possible vectors. At an internal node with bilinear map $F$ take a basis of the list
+\[
+   F(B_{\ell,i},B_{r,j})\qquad\text{over all child column pairs }(i,j).
+\]
+These columns span exactly the attainable span because the two assignments are independent on the formal tree, each basis column is attained, and $F$ is bilinear. Record each list entry's decomposition $B_v d_{ij}$ by ordinary binary elimination.
+
+Introduce coefficient wires $h_v$ and prove $y_v=B_v h_v$ coordinate by coordinate. Leaf coefficients use a lookup on the leaf letter, proved by a constant case split for each output. Put
+\[
+ h_v=\bigoplus_{i,j} d_{ij}\,h_{\ell,i}h_{r,j}.
+\]
+Substitute the two child identities in $F$, distribute, collect by $(i,j)$, use the recorded constant equalities and collect by parent column. This gives exactly $B_vh_v$. If a basis is empty use zero for its empty sums. At the root the output linear form annihilates every basis column, so its expansion is zero.
+
+Each distributive, associative, commutative or cancellation step is a constant gate identity. Under its defining clauses derive both directions by splitting on its constantly many inputs and resolving back. Carry equalities through gates by the same rule. A coordinate expansion has polynomially many terms since only two child sums are multiplied. Sorting terms by adjacent swaps and rebuilding their binary parentheses takes polynomially many such rewrites. Keep the child identities as lines, without expanding the subtrees. Thus the derivation is polynomial and uniform. Substituting shared inputs in this identity preserves all local gate equalities.
+\end{proof}
+
+\pg{05 \quad USING THE ZERO PROOF}{What the ordinary checker sees}
+\hd{Products and linear combinations}
+When the actual circuit computes several separate outputs and then their product, an ER derivation identifies it with the tensor computation on page~3. At each node expand a product of a fixed number of sums and regroup by tuples of child indices. Prove the resulting equality to the corresponding coordinate product by the local rewrites on page~5. This costs a polynomial for a fixed number of factors. For a sequence of binary products the same bound holds in the sum of the explicitly constructed intermediate dimensions and table sizes. Direct sums use concatenation. This explains how Lemma~\ref{zero} applies to the original wires.
+
+\begin{lem}\label{embed}
+For the direct layout an ER refutation of the violation test for $C$ yields an ordinary resolution certificate for an equivalent circuit $C^+$, at polynomial cost. The invariant is allowed to change syntax.
+\end{lem}
+\begin{proof}
+Compute all copies before selecting a violation type. The middle step copy has the raw $t,p,z_1,\ldots,z_w$ as input. Only two outer records and constantly many selector bits are missing. For each assignment $\eta$ to these missing bits, put inside $C^+$ a circuit on its own arguments simulating the original entire violation circuit for $C$ with those constants, followed by the ER definitions in order. Use the original $C$, never $C^+$, in the simulation. Conjoin the original output with the conjunction of $g\vee\neg g$ for helper outputs $g$. Use the direct compiler retaining every declared gate and all directions of its Tseitin clauses. These are polynomially many gates. No assignment to the new helpers changes the output when their gate clauses hold.
+
+Each tautology has a constant-size proof of truth. Gate congruence therefore derives the original violation output as a unit from the new one. Split on $\eta$. Gate by gate, derive equality of the middle helper's simulated wires with those original wires using the fixed bits. Its extension definitions are now actual formula axioms. Replay the ER proof on those variables. Give each missing bit a private pinned wire even for equal values, and transport its equality before replay so the variable map is injective. Discharge the fixed-bit assumptions and resolve the constant number of cases.
+\end{proof}
+
+This is a syntactic use of the circuit description. It does not simulate ER in resolution on a fixed CNF. If a compiler erases logically redundant gates the argument requires a separate justification. Earlier U0405 permits virtual extensions in another proof system. Here the checker reads only the original resolution rules. See also \cite{lv} for the use of ER in model checking.
+
+\pg{06 \quad LOCAL VERIFICATION}{Keeping the four windows on one tree}
+\begin{lem}\label{local}
+Given a dimension-$r$ representation of valid permissions on the tree of page~1, the direct tests have ER refutations constructible in $\poly(n+w+r)$ time. A test may be restricted by a conjunction of raw bit values. In that case only validity throughout that case is needed.
+\end{lem}
+\begin{proof}
+Separate the three violation types under their flags, retaining legal challenges. For the step test, split on the drop point of each increment or decrement chain for $p\pm1,t+1$. A carry or borrow starts at one and can drop only once. Successive wire splits stop at the first zero, so there are polynomially many cases. Earlier bits are fixed to the required values, and unit propagation gives the subsequent zeros. Keep the top time bit zero for legal steps. Within each case every changed address bit is a literal of the same bit. Input restrictions on the remaining bits are independent. Inconsistent cases give immediate local contradictions.
+
+Use the given tree. At each word leaf $j$ use an independent formal letter $(z_{j-1},z_j,z_{j+1})$ of constant size. Read the corresponding component for each of the three old copies and use $f$ of the triple for the new copy. Replace each address letter by the appropriate literal at that leaf. Form the product
+\[
+    C(a_-)C(a_0)C(a_+)\big(1+C(b)\big)\,W
+\]
+over $\FF$, where $W$ requires all raw restrictions, valid letters and agreement of overlaps. For each subtree with a nonempty word interval retain a table indexed by its first and last triples. A table entry is one exactly when the segment has those endpoints and is locally consistent. At a join order the two intervals by position, then sum products over compatible touching triples. With one empty interval, multiply the other table by its restriction bit. The actual endpoints are unique, so the XOR computes the intended predicate. Empty word segments carry just their independent restrictions. This gives constant dimension for $W$. The interval requirement on the tree is used here.
+
+The product vanishes on all independent formal assignments. Inconsistent ones have $W=0$, and consistent ones describe actual challenges. By page~5 the product is provably zero even when the letters are wired back to the physical overlapping triples. Under the violation assumptions it is also provably one. For the mask, propagate the segment identity by induction: each entry equals the indicator of its actual endpoints under the asserted local restrictions. At a join split on the constant number of endpoint records, use their shared overlap wires and resolve back. Validity of each raw record follows along the validity conjunction. The other four outputs have their asserted signs. This gives the step contradiction.
+
+\pg{07 \quad COMPLETING THE COMPILER}{Initialization, terminal checks and the clock}
+For initialization set $\ell=\lceil\log(n+w+2)\rceil$. In the subexponential regime this is eventually below the position length. Split on the low $\ell$ position bits, and the first failures in the high-bit all-zero and all-one conjunctions. If $\ell$ reaches the address length, enumerate the positions, still polynomially many in $n+w$. The direct decoder uses these flags and low bits. With both flags false, adding any offset less than $w$ cannot reach the input interval even with wraparound. Otherwise the low part and flags determine every initial record. The decoder outputs therefore propagate to constants. The remaining conditions on the address are unary restrictions. Use the product of the initial failure bit and their indicator as on page~7.
+
+The terminal test fixes the address. Its word validity, bad first record and bit restrictions are local letter predicates. Multiply their indicator by the permission bit. Unused free inputs restricted by a raw path can be filled arbitrarily consistently or handled by unary tests. Contradictory restrictions are discarded by a direct proof. In all three tests a restricted proof is discharged by adding the complements of its assumptions to every proof line. Assumption lines become tautologies. For a pivot in the guard weaken the parent containing that same sign to the guarded resolvent. Fresh extension definitions are unconditional, with distinct names in distinct cases. Resolve sibling cases and then the violation flags.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemmas~\ref{tree} and \ref{prefix}, a representation of $C$ of dimension at most $(cn+2)\vr(\Delta C)$ exists. Its description, the local proofs of Lemma~\ref{local}, and the ordinary certificate of Lemma~\ref{embed} all have length polynomial in $n+w+\vr(\Delta C)$. Use the search contradiction on page~2. No rank oracle or acquisition procedure for the unknown tree is required.
+\end{proof}
+
+\hd{A consequence for the specific evaluator}
+If $\PP=\NP$, some fixed $\delta>0$ forces $w+\vr(\Delta C)>2^{\delta n}$ eventually for \emph{every} valid permission and allowed tree. Indeed the producer and clock in the proof have fixed polynomial exponents. Equivalently the absence of any subsequence with logarithmic rate tending to zero implies a positive lower limit. This is a consequence of the collapse assumption, not a bound contradicting that assumption by itself.
+
+\pg{08 \quad DIFFERENT FACTORS}{A local extension of the earlier criterion}
+Theorem~\ref{main} is the simplest statement. We now compare with U3547 and the semantic condition of Theorem 3 of \emph{Discarding information irrelevant to acceptance}.
+
+\hd{Tasks and cases}
+Write $C=\bigwedge_{i=1}^m C_i$. For each $i$ require its initial permissions. For each step target $i$ use one of the disjunctions
+\[
+ \bigvee_{\sigma\in\{-,0,+\}}\neg C_i(a_\sigma)\ \vee\ C_i(b),
+ \qquad
+ \bigvee_{\sigma\in\{-,0,+\}}\neg C_j(a_\sigma).
+\]
+The first preserves $i$, the second blocks the step by $j$. For a bad terminal word use $\neg C_j$ for one $j$. The selected predicate is called the owner. Whenever the three old conjunctions hold, only preservation can work.
+
+In each task a first decision tree on raw challenge bits chooses a justification. A second tree may split on wires of the local owner test, which contains the direct challenge logic, owner copies, validity constraints, path units and the negation of the chosen disjunction. Require a short ER refutation at each leaf. Permit also the U3547 alternative of a short verified unit derivation followed by an unsatisfiable restricted core of gate-incidence treewidth at most $\lfloor\log(s+2)\rfloor$, with a supplied decomposition. Replacing ordinary gate vertices by their at most three incident variables gives logarithmic primal width. Bag elimination using all non-tautological resolvents then costs $\poly(s+n)$, as each bag has only $3^{O(\log(s+2))}$ possible clauses.
+
+\begin{thm}\label{extended}
+Let $\he$ require an ordinary index circuit printing the factors by index and the tree instructions by task and partial path. Bound its description, each factor, each path, each local witness, all interface lengths and $w$ individually by $s\ge n$, with checked canonical syntax. Let $N$ count leaves over all tasks, and require on a sequence
+\[
+ \frac{n-d\log N}{\log(n+s+2)}\longrightarrow+\infty .
+\]
+Then $\hp\Rightarrow\he\Rightarrow\PP\ne\NP$, where $\hp$ is the corresponding U3547 condition with ordinary local proofs.
+\end{thm}
+
+\pg{09 \quad CHARGING THE EXTENSIONS}{Keeping expansion linear in the leaf count}
+\begin{proof}
+The first implication uses no extensions. For the second, observe that a local ER definition depends only on that owner's copies, the common raw logic and earlier definitions in its own proof. Build one helper block per leaf as on page~6, simulating just this local circuitry and the definitions for each choice of missing bits. The assumptions are used as proof units, never as definitions. Put the original conjunction and the balanced helper tautologies in separate branches of the new output AND. The helpers do not read any aggregate value. This avoids recopying the entire invariant at every leaf.
+
+Under a step violation $V$ all three old conjunctions are true. Obtain the owner's old outputs along their AND paths. For target $i$ assume additionally that its new output $Y_i$ is false. Under the path assumptions the local refutation now applies, using the helper equalities as on page~6. Discharge assumptions and resolve siblings to derive $\neg V\vee Y_i$. Conjoining the targets and the helper tautologies contradicts $V$. Initialization and termination use the corresponding one-sided arguments. A path through a balanced tree costs $O(\log(m+N+2))$.
+
+Use U3547's block numbering convention. Given local indices, lengths and prefix offsets, global gate and axiom numbers are computable in polynomial local time. With witnesses supplied, stream all blocks, batch offset and proof references, sort by source, merge and sort back by destination. A logarithmic number of merge passes suffices. Gate copies, global line numbers and all guard literals cost $N\poly(n+s)$ bits and multitape time since $\log N=O(s+\log m)$. This precise time bound requires the direct layout.
+
+Under $\PP=\NP$, testing existence of an index at a unary cap with any fixed prefix uses a fixed level of the polynomial hierarchy. Universally check task paths, syntax and termination, existentially require each leaf proof, and universally test any proposed unsatisfiable core. To budget leaves, for $b=0,\dots,n$ also ask for $b+1$ binary linear maps to $b+1$ bits isolating each canonically padded task-path key under at least one map. If $N\le2^b$, a random map fails a specified key with probability below $1/2$ by a union bound. A second union bound gives the tuple. Conversely the isolating map and bucket pairs bound the count by $(b+1)2^{b+1}$. Failure has a key and one distinct collider per map.
+
+Try increasing $b$ and recover the index and then each local witness by prefix search. The first success costs at most $4(n+1)N$ leaves relative to a feasible plan. Round the cap up to a power of two, retaining interface widths. Through the stage covering this producer the cost is $N^d(n+s+2)^{O(1)}<2^n$, impossible.
+\end{proof}
+
+\pg{10 \quad SEMANTIC CONDITION}{Independent completions of address classes}
+For each factor take its own forest on address bits, separately within position and time, excluding the top time bit. Its $q_i$ edge XORs define a class $e$. Read one root per component, including isolated bits. Choose the most significant bit as root. The other bits are recovered up to fixed complements given $e$. Include the top time bit separately. Use one binary tree per factor on these free inputs and word records, retaining the word interval property. Within a class, time order is lexicographic on free time bits in decreasing significance, since the highest changed component bit is its root. Define class differences in this order with the first entry as the initial value.
+
+Supply first-stage trees as on page~9. For each legal challenge the chosen disjunction has one owner. If all its literals use one class of that owner, assign the whole disjunction there. Otherwise a supplied auxiliary circuit on the task, path and challenge chooses a participating class. Assign only the subdisjunction of its literals in that class. Require each class to satisfy every assigned obligation. It may also satisfy unassigned ones.
+
+\begin{thm}\label{classes}
+Let $\hc$ require on an unbounded sequence $2^{o(n)}$ total metadata bits for the factor list, forests, variable trees, complete first-stage trees (every node and leaf) and class-selection circuit. Require $w=2^{o(n)}$, $q_i\le(1-\epsilon)n/d$ for a fixed $0<\epsilon<1$, and some completion in each class whose class differences have maximum cut rank $r=2^{o(n)}$ or less, uniformly over all classes. Then $\hc\Rightarrow\PP\ne\NP$. The earlier table condition on page~9 implies $\hc$.
+\end{thm}
+\begin{proof}
+Any independent choices work because a true subdisjunction implies the full one. By Lemma~\ref{prefix}, applied to the free time coordinates, the completed value functions have dimension at most $(cn+2)r$. Conversely a deterministic bottom-up table with $K$ labels has at most $K$ distinct rows at each cut. Its value rank is at most $K$, so its difference rank is at most $(cn+2)K$. Changing component roots within a fixed class only relabels and possibly complements individual leaves. This proves the comparison.
+
+Assume $\PP=\NP$. For given $i,e$ find a canonical value tensor by prefix search. Guess the polynomial-length tensor at the stated dimension cap, then universally check assigned tasks and challenges. All data here are short relative to the unary parameters. Unroll the resulting deterministic polynomial-time calculation with the metadata fixed and only $e$ live. Instantiate the generator for all coefficient bits. A separate bilinear tree evaluates the live letters. Each resulting factor costs $2^{o(n)}$ bits without listing the $2^{q_i}$ tensors.
+
+\pg{11 \quad TRANSLATING THE CLASSES}{Many correlated address bits can stay free}
+For a step leaf of the first tree split on the owner's middle XOR wires and the carry patterns from page~7. An address bit in each shifted copy is a raw bit XOR a known flip. Each shifted edge XOR equals its old value plus the two flips in $\FF$. This has a constant-size resolution proof by splitting temporarily on the two endpoints. Thus the coefficient generators evaluate by propagation. Along each forest path derive the equality or complement of each raw bit to its root by elementary gate implications.
+
+Consequently the active copies use a common tree on the free letters, with possibly different constant coefficient tables. The arithmetic and guard restrictions reduce to individual bit restrictions on these letters. For initialization and termination the time field is fixed. Split on the needed position controls for initialization, using the middle copy or the corresponding initial inputs. The remaining position restrictions in the initial decoder are unary after the low-bit and high-flag cases. Constant arguments use fixed controls. Each consistent assignment to the resulting free inputs represents a real challenge by forest reconstruction.
+
+Invoke Lemma~\ref{local} for the negated disjunction. For blocking omit the new factor, leaving a product of three old permissions. Carry the derived literal equalities into the gate proofs by substitution. The local ER size per case is polynomial in the short parameters. The number of cases is bounded by
+\[
+   N\ \le\ 2^{o(n)}\max_i 2^{q_i}.
+\]
+All first-stage data and factor circuits can be stored explicitly in a subexponential index. The second-stage instructions compute the next control or arithmetic test from the path. Hence $\he$ holds under the collapse, contradicting Theorem~\ref{extended}.
+\end{proof}
+
+\hd{What was gained}
+A class with $2^{\Theta(n)}$ distinct rows may now cost only polynomial dimension. The global obligations still require a short description of how to assign mixed challenges, unless there is only one class. A supplied small true invariant with suitable class ranks and first-stage justifications gives a selector by finding any true literal. General existence of a selector for prescribed completions is not assumed.
+
+If no controls are used and the invariant is a single factor, take preservation everywhere. No auxiliary circuit is needed. More generally, the old high-coordinate XOR and carry arrangement of U3544 can be retained. The new algebraic computation does not branch on the values of free vector coordinates. Its degree of freedom is the number of independent rows, even when exponentially many individual assignments remain.
+
+\pg{12 \quad A REPRESENTATION GAP}{Exponentially many rows in a small span}
+\begin{prop}\label{quadratic}
+For all large $n$ there is a polynomial-size permission predicate in a binary center-copy process with polynomial change rank on every tree. For this same predicate every position forest with at most $n$ control edges and every free-input tree have a cut with $2^{\Omega(n)}$ distinct value rows in a class.
+\end{prop}
+\begin{proof}
+Use $b=8n$ position bits, all-zero initial records, the center-copy update and rejection signalled by zero. Permit zero everywhere, and permit one exactly where
+\[
+   Q(p)=\bigoplus_{i<j}a_{ij}p_i p_j=1.
+\]
+This is a valid permission because $Q(0)=0$. Its difference is supported at time zero. Each monomial with the required symbol and time indicators has rank one across every cut. The zero-permission term adds at most one. Thus the rank is $O(b^2)$.
+
+Choose the upper triangle uniformly. For a fixed forest and any fixed class, substitution has the form $p=Bu+v$ for a full-column-rank $B$ on $h\ge7n$ roots. The polar form of the restricted quadratic is a uniform alternating form on $h$ bits. Indeed $A\mapsto B^{\mathsf T}AB$ on alternating matrices is onto by extending the columns of $B$ to a basis. The translation changes only affine terms.
+
+For a partition of the roots into two sets of sizes $l,r\ge h/3$, the cross matrix is therefore a uniform $l$ by $r$ binary matrix. Rank at most $n/2$ permits a factorization through $\lfloor n/2\rfloor$ coordinates. Its probability is at most
+\[
+      2^{(l+r)\lfloor n/2\rfloor-lr}=2^{-\Omega(n^2)} .
+\]
+There are $2^{O(n\log n)}$ forests and partitions in total. Choose one quadratic with no such low-rank cut.
+
+Weight the position-root leaves by one and all other leaves by zero. Descend into a child of weight above $2h/3$ while possible. At the stopping node a child has weight between $h/3$ and $2h/3$. Fix the record to one and time to a legal value. Varying the inside assignment induces at least $2^{\lfloor n/2\rfloor}$ distinct vectors of linear coefficients on the outside. These give distinct residual functions.
+\end{proof}
+
+This strengthens the comparison of U3545 for one specified predicate. The center-copy process also has a trivial invariant. No lower bound on its optimal proof follows.
+
+\pg{13 \quad WHICH CLOCKS CAN WORK?}{A limit on reusing a time index}
+\begin{prop}\label{rows}
+Let $D_t$ be the set of all permitted position-word pairs at time $t$. If the authentic origin fails the rejection test at $\ell$ consecutive times $a,\ldots,a+\ell-1$, then there are $\ell+1$ increasing times $t_i$ with $D_{t_i}\not\subseteq D_{t_j}$ whenever $i<j$. This holds at every window length.
+\end{prop}
+\begin{proof}
+Start at $(u,s)=(a,a)$ with row $X_s$ permitted at time $u$. Take the latest $v\ge u$ with $D_u\subseteq D_v$. If $v=T$ the terminal test forces $X_s(0)$ to signal rejection. Otherwise one actual update makes $X_{s+1}$ permitted at $v+1$. Continue at $(v+1,s+1)$. At least $\ell$ updates are necessary. Each recorded $u$ is followed only by times past its last possible inclusion. This proves the assertion.
+\end{proof}
+
+Thus a global phase index used as the sole time input requires at least $\ell+1$ values, however dispersed its classes are. For a conjunction with $K_i$ full time rows in factor $i$ this gives $\prod_i K_i\ge\ell+1$. This complements the path bound U3550. The original evaluator specifies the final answer only. A long nonrejecting prefix must be justified for the implementation under study.
+
+\hd{Why interleaving helps}
+Take a ring of length $8T$ with a single pulse initially at $-T$. Copy the left neighbor at each step, and require one at the terminal origin. Every invariant has at least $T+1$ full time rows by the proposition. At width one it must satisfy
+\[
+   C(t,p,0)=[p\ne t-T\bmod 8T].
+\]
+Indeed all other zeros are authentic. Allowing zero at the pulse would permit an all-zero configuration advancing to terminal failure. In the matrix with all time bits versus all position bits, the $T+1$ rows are independent over $\FF$. A dependence has even support by looking at a column outside the pulse range, then each pulse column forces its own coefficient zero.
+
+Nevertheless the singleton permission has constant rank on a tree reading time and position in interleaved least-significant-bit order. A constant carry and equality state checks the fixed offset, with the record read last. Invalid times may use the same extension. This exhibits a gap for \emph{every} time-only indexing scheme for this process. It suggests examining joint space-time cuts on the ordinary source.
+
+\pg{14 \quad A LIMIT EVEN WITH MANY FACTORS}{A code with small projection fibers}
+We next strengthen the simulator comparison U3546. A code with large minimum distance alone need not have sufficiently many different projections on a small side of a tree cut. The following additional property fixes that gap.
+
+\begin{lem}\label{code}
+For all large $n$ there is a binary linear code $\mathcal D$ of length $b=64n$ and dimension $k=2n$ with distance above $b/4$. Projection onto any set of at least $b/8$ coordinates has fibers of size at most $2^{15}$. A generator can be found deterministically in $2^{O(n)}$ time.
+\end{lem}
+\begin{proof}
+Start with a uniform $b$ by $k$ binary generator $A$. For each fixed $u\ne0$, $Au$ is uniform, hence
+\[
+ \Pr[|Au|\le b/4]\le 2^{b/4}(3/4)^b.
+\]
+Sum over fewer than $2^{2n}$ messages. This contribution tends to zero and excludes rank deficiency as well.
+
+A large fiber implies a kernel containing sixteen independent messages on some $b/8$ specified coordinates. For each such tuple and coordinate set, all sixteen evaluations vanish on those rows with probability $2^{-16b/8}$. A union bound gives at most
+\[
+       2^{16k+b-16b/8}=2^{-32n}.
+\]
+The expected number of all listed bad events is below one.
+
+Set bits of $A$ in order, choosing a value that does not increase the conditional expectation. For a distance event each row dot product is fixed or a fair bit, independently across rows. A binomial tail gives its probability. For a projection event the remaining requirements are linear equations in the unassigned bits. Binary elimination gives zero for inconsistency and $2^{-\text{rank}}$ otherwise. All event families have size $2^{O(n)}$ and all probabilities use a common power-of-two denominator with $O(n^2)$ bits. Exact comparisons and the entire construction therefore take $2^{O(n)}$ time. At completion there are no bad events.
+\end{proof}
+
+The fixed constant sixteen is inessential. Derandomization matters here because the physical simulator must construct the code within its own clock. Exhaustive enumeration of all generator matrices would generally exceed that budget.
+
+\pg{15 \quad A DIFFERENT IMPLEMENTATION}{A lower bound for every conjunction}
+\begin{thm}\label{barrier}
+There is a compliant timeout implementation for which every valid conjunction $\bigwedge_{i=1}^m C_i$, at every $w\le2^{b-1}$, obeys
+\[
+ \boxed{\qquad w\sum_{i=1}^m 2^{q_i} R_i\ \ge\ 2^{2n-15}.\qquad}
+\]
+Here $R_i\ge1$ bounds value rank across the cuts of factor $i$ in all its classes. Forests and trees may differ. In particular $\hc$ fails on this implementation.
+\end{thm}
+\begin{proof}
+After timeout, before returning zero, arrange slots at
+\[
+ p(x)=2^{2b}+\operatorname{int}(x)2^b+2^{b-1},\qquad x\in\bits^b.
+\]
+Write a marker exactly on slots for $x\in\mathcal D$. At checkpoint $t_*$ the head and work data are outside the region and the gaps and end margins are blank. Recompute and recheck the slots, returning one on any discrepancy. Otherwise report the prescribed timeout zero. Single-tape sweeps, scratch cleanup, counters and the code construction cost $2^{O(n)}$, even allowing shuttling. Fix $c$ large enough for the whole implementation including one deletion and the return to the origin. This changes no honest answer. With this implementation fixed, form its own $G$ and $x_n$. The proof gate forces timeout as on page~2.
+
+At a codeword slot, deletion would cause an accepting future. If all altered windows were permitted, every window of the modified row would be permitted, and induction would force rejection. Thus some altered window is forbidden. At a noncodeword slot all such blank windows are authentic. The spacing gives
+\[
+ x\in\mathcal D\ \Longleftrightarrow\
+ \exists i,\ 0\le j<w:\ C_i(t_*,p(x)-j,\mathrm{blank}^w)=0.
+\]
+The subtraction leaves the $b$ middle position bits $x$ intact. Fix $i,j$ and a class of factor $i$. Its forbidden subset is contained in the code. If $q_i\ge2n$ the theorem is immediate. Otherwise the fixed address bits and forest equations leave at least $b-q_i$ free components among the $x$ bits, or the class is empty. A component meeting a fixed bit is pinned. Pinning $h$ middle bits takes at least $h$ edges. Give pinned components and other leaves zero weight. Each free component carries weight equal to the number of its $x$ coordinates, at most $q_i+1\le2n$.
+
+
+\pg{16 \quad COUNTING FORBIDDEN WINDOWS}{Projection detects rank after conditioning}
+On the factor tree take a lowest node of weight at least $b/8$. Neither child reaches that threshold and no single leaf reaches it. Its weight lies in $[b/8,b/4)$. Fix the remaining constant inputs. The inside free variables determine precisely this set of varying position coordinates. Their number is at least $b/8-q_i>2n$, since a component containing $h$ such coordinates uses at least $h-1$ edges. Distinct assignments to these roots give distinct coordinate projections.
+
+Consider the matrix $F$ of forbidden values at this cut. Every nonzero row contains at most $2^{15}$ ones by Lemma~\ref{code}. Two distinct rows cannot share a one in the same column, because the corresponding codewords would differ on fewer than $b/4$ bits. Thus its nonzero rows are independent. There is a zero row since the number of possible inside assignments exceeds the size of the code. So the permitted matrix $1+F$ contains an all-ones row. Its span contains every row of $F$ by subtraction of that row. Fixing letters cannot increase the original cut rank. It follows that
+\[
+      \#\{x\text{ forbidden for this }i,j,e\}\ \le\ 2^{15}R_i .
+\]
+Sum over offsets, factors and classes. The cover of all $2^{2n}$ codewords gives the inequality. Lemma~\ref{prefix} changes the bound only by a polynomial factor for difference ranks. Under $\hc$ the left side would be at most $2^{(1-\epsilon)n/d+o(n)}$, a contradiction.
+\end{proof}
+
+\hd{Why this does not settle the target}
+The extra recheck is essential. It makes a single erased marker affect acceptance and forces a forbidden window, regardless of how the conjunction distributes its work. Nothing about a program merely writing a complicated scratch pattern supplies that implication. In particular, a simulated program inside a trial of the original $G$ still has to supply an accepted proof to affect the outcome.
+
+The comparison establishes that rejection, single-head geometry and a short description of the algorithm cannot by themselves give the desired rank estimate for all allowed implementations. It neither refutes $\hc$ for a separate unmodified implementation nor bounds arbitrary proofs in $\he$.
+
+\pg{17 \quad THE REMAINING STEP}{What would close the argument?}
+\hd{The upper bound still needed}
+For the fixed, unmodified computation, bound the ranks of permission changes for some valid assignment of permitted words. At width one it suffices even to control the exact single-head change array on page~4. The more permissive goal allows extra records as long as every route to a bad output is blocked. Independent components can use incompatible trees under Theorem~\ref{classes}. No estimate obtained here proves the required subexponential bound for this source.
+
+A short procedure for simulating the next step does not necessarily give a small matrix rank for an arbitrarily addressed change. Moreover a full time-versus-space cut can be too expensive even when paired coordinates succeed. An implementation-specific bound for a joint ordering of time and position bits is the main target left by these results.
+
+\hd{Oracle scope}
+Theorem~\ref{extended} retains U3553's small-incidence option. Freeze the ordinary computation and allow a Boolean oracle gate as a single incidence vertex, counting its input ports in the encoding. Give one tag to an exponential-space complete language and another to the authentic history bits addressed by $(1^n,t,p,j)$. The latter are computable in exponential space. A width-one predicate comparing the word to these bits needs only polynomial size. All local tests are unsatisfiable. Keeping the constantly many relation vertices, their outputs and ripple state during a bit sweep gives logarithmic incidence width including initialization.
+
+The same queries work on Boolean points of the multilinear extension. Conversely an extension value in an explicitly represented finite field is computable in exponential space by summing over the Boolean cube. Exhaustive exploration of polynomial nondeterminism thus gives
+\[
+ \PP^O=\NP^O=\NP^{\widetilde O}=\mathsf{EXPSPACE}.
+\]
+The lifted structural premise holds while both separation conclusions fail. The bounded-scope replacement on page~9 fails for such a relation. This is a test of the specified auxiliary lifts of $\he$ only, following \cite{aw}. A history oracle gives no small binary rank for its table. Neither this test nor working over $\FF$ establishes a nonalgebrizing or nonrelativizing proof of the missing upper bound.
+
+\hd{Scope of validation}
+The companion code checks 3,570 prefix and inverse comparisons, 120 tensor product tests and 216 comparisons across different trees, plus small pulse, code and quadratic examples. All passed. These finite checks do not verify the diagonal premise, formalize the entire resolution compiler or imply a complexity-class separation.
+
+\pg{18 \quad A SECOND APPLICATION}{Equality across different trees}
+The projection verifier used in HC51 and HC62 poses a different question. Can one test many representations of a proof table, choosing a favorable order for each query while keeping exactly the same answers? A common variable order across tests would be unnecessarily restrictive.
+
+\begin{lem}\label{cross}
+Two explicit binary tree computations on the same named letters, possibly on completely different trees, can be tested for functional equality in deterministic time polynomial in their combined size.
+\end{lem}
+\begin{proof}
+Call them $A,B$. From $A$ compute the basis and decomposition data of page~5. Retain for each basis column of node $v$ one realizing assignment $x_{v,i}$ of its subtree letters. At a leaf, candidates are all letters. At an internal node, candidates are all concatenations of child representatives, ordered by variable name. If candidate $x$ has vector $\sum_i d_i y_v(x_{v,i})$, require
+\[
+ B(x,u)=\bigoplus_i d_i B(x_{v,i},u)
+ \qquad\text{for every assignment }u\text{ outside }v.
+\]
+All these restricted copies of $B$ have its own same tree. Replace fixed leaves by constant tables and use a direct sum followed by the zero test of Lemma~\ref{zero}. The number and size of tests are polynomial. At the root check additionally $B(x_{\rm root,i})=A(x_{\rm root,i})$ for each representative.
+
+Necessity follows from linearity of $A$ in the vector at $v$ with its surroundings fixed. For sufficiency prove by induction that the displayed relation holds for every $x$, using its actual coordinates in the chosen basis. At a parent first expand the left child inside $B$, keeping the right child fixed. Now expand the right child for each resulting term. All remaining pairs are tested candidates. Their coefficients combine bilinearly to the coordinates used in $A$. Empty bases yield zero sums. At the root the remaining representative checks finish the proof.
+\end{proof}
+
+The method is related to identity testing for branching programs in different variable orders \cite{gkst}. Here all positions are named, the field is binary and the functions are compared on finite input alphabets. We use this algorithm in a direct nondeterministic verification, without assuming its formalization in the checker of page~2.
+
+\pg{19 \quad PROJECTION QUERIES}{One hard clause for every perfect table}
+Use the fixed unary hierarchy language $L_*$ of U3495, with
+\[
+ L_*\in\mathsf{NTIME}(2^n)\setminus\mathsf{NTIME}(2^n/n).
+\]
+Use its projection verifier as in Chen \cite[Lemmas 5.1--5.2]{chen} and HC62. The polynomial-time description on $1^n$ specifies $r=n+O(\log n)$ seed bits, polynomially many address maps $q_j:\bits^r\to\bits^r$ whose coordinates are constants or signed seed bits, and a polynomial-size 3-CNF on the answers. A perfect table $P:\bits^r\to\bits$ satisfies every clause for every seed when the answers are $P(q_j(z))$. Such a table exists exactly on YES lengths by perfect completeness and soundness below one. No canonical choice of table is required.
+
+\hd{An alignment cost defined on the function}
+For a clause choose any binary tree on the seed bits. For each literal occurrence with query $q$, form an address tree by replacing each seed leaf by a tree on the address coordinates reading it, in either sign. Keep one dummy leaf for an unused seed. Put all constant coordinates in an extra subtree above the seed tree if any. In measuring rank the address coordinates are independent, including the ones that will later receive constants. Dummy bits are ignored by the function.
+
+For this occurrence charge the maximum cut rank of $P$ on that address tree. Take the maximum over occurrences in the clause, minimizing over the seed tree and all its replacements. Call this $R_i(P)$ for clause $i$. Thus each clause chooses its own seed tree, and even the grouping within a seed leaf may vary across occurrences. A constant false empty clause cannot occur on a YES length.
+
+\begin{thm}\label{hard}
+There is a constant $\delta>0$ such that on infinitely many YES lengths, every perfect proof table $P$ has some clause $i$ with
+\[
+                      R_i(P)>2^{\delta n}.
+\]
+\end{thm}
+\begin{proof}
+For a proposed bound $B$ guess the trees and explicit tensors of dimension at most $B$ independently for all occurrences. Check the tree shapes, signs, correspondence to the actual maps and dimension caps. Check that all the tensors compute one function of the full address by comparing each to the first via Lemma~\ref{cross}. To compare on a common domain, label a dummy by its unused seed index and pad missing dummies by extra ignored leaves. Require independence of every dummy by comparing its two restrictions. If there are no occurrences, check the constant verifier directly.
+
+\pg{20 \quad A HIERARCHY ARGUMENT}{Why semantic rank can be charged}
+Substitute each query. Evaluate each replacement subtree twice, at the two possible values of its one seed bit, using the prescribed signs. Evaluate constant subtrees once and absorb them into the root form. This produces a tree computation on the clause's common seed tree. By the equality checks all clauses use one actual proof table. The product of at most three literal-failure bits has dimension at most $(B+1)^3$. Test zero by bottom-up linear algebra. This is exact on every seed, including assignments that cause two addresses to coincide.
+
+Conversely a perfect table meeting the bound gives all the guessed tensors by Lemma~\ref{tree}. Thus existence of such a table is verifiable in nondeterministic time $(n+B+2)^c$ for a fixed integer $c$ including multitape costs. Choose a positive rational $\delta<1/(2c)$ and $B=2^{\lfloor\delta n\rfloor}$. This time is below $2^n/n$ eventually. No NO length passes. If only finitely many YES lengths lacked such a representation, hardwiring them would contradict the choice of $L_*$. Taking a smaller $\delta$ absorbs rounding.
+\end{proof}
+
+\hd{Relation to the other proof}
+U3555 lower-bounds the sum of the logarithm of circuit size and a syntactic width. Theorem~\ref{hard} is a bound on the answer function itself for the specified family of aligned cuts. It is independent of redundant gates. A circuit of small size can have large rank. Neither bound proves the other in full generality.
+
+\begin{prop}\label{printer}
+Fix a rational $\delta$ giving the hard lengths of the proof above with threshold $B$. Suppose every $2^{O(n)}$-time canonical printer has infinitely many printing lengths admitting some perfect table with all $R_i\le B$. Then $\PP\ne\NP$. A canonical printer on $1^n$ prints the lexicographically first perfect table or skips, skips NO lengths and prints infinitely often.
+\end{prop}
+\begin{proof}
+Under collapse, on inputs padded to $2^n$ decide both existence of a perfect table extending a given prefix and existence of a perfect table within the rank cap. The first is in padded NP by explicitly guessing a table and enumerating seeds. The second uses the proof above. Print only on YES lengths failing the second test, obtaining the lexicographically first perfect table by prefix search. The total cost is $2^{O(n)}$ and Theorem~\ref{hard} forces infinitely many prints. None of the printing lengths is eligible, contradicting the proposed property.
+\end{proof}
+The printing property is open and may be vacuous in the absence of printers. This argument does not require the two source machines to have the same hard lengths.
+\pg{21 \quad LINEAGE AND REFERENCES}{How the ingredients fit together}
+\hd{Earlier proof components}
+U3483 supplies the contradiction and fixes the choice of proof checker. U3539 supplies small-set isolation and ordered proof assembly. U3544 supplies the arithmetic layout and address correlations. U3545 and U3546 motivate the two comparison families. U3547, U3550 and U3553 supply the local tests, the earlier loss-path comparison and the auxiliary oracle test. The collection of cases need not be represented by one common variable tree.
+
+The earlier U0405 index handles virtual extended resolution under a separate checking convention. Lemma~\ref{embed} instead pays for every definition in the circuit that is physically supplied. The linear-span argument has precedents in U3314, the earlier guarded-DAG analysis and weighted automata \cite{kmw,seidl}. The formal calculations here use finite binary spaces and explicit acyclic trees. They do not require a general polynomial identity testing assumption. In particular, the proof in Lemma~\ref{zero} gives the gate identities needed in this restricted setting. See \cite{gp} for the broader issue of proving correctness of algebraic tests within propositional systems.
+
+U3495 and U3555 provide the hierarchy source and the single-clause comparison. The companion ledger gives the original source locations and comparison implementations. The proof makes no claim of priority or independent formal certification.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{kmw} S. Kiefer, I. Maru\v{s}i\'c and J. Worrell.
+\href{https://lmcs.episciences.org/3224}{Minimisation of multiplicity tree automata}. Logical Methods in Computer Science, 2017.
+\bibitem{seidl} H. Seidl. \href{https://doi.org/10.1137/0219027}{Deciding equivalence of finite tree automata}. SIAM Journal on Computing, 1990.
+\bibitem{lv} A. Luka and Y. Vizel. \href{https://arxiv.org/abs/2505.18998}{Property directed reachability with extended resolution}. 2025.
+\bibitem{aw} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A new barrier in complexity theory}. ACM Transactions on Computation Theory, 2009.
+\bibitem{gp} J. A. Grochow and T. Pitassi. \href{https://www.cs.toronto.edu/~toni/Papers/jacm-gp.pdf}{Circuit complexity, proof complexity, and polynomial identity testing: The ideal proof system}. Journal of the ACM, 2018.
+\bibitem{gkst} R. Gurjar, A. Korwar, N. Saxena and T. Thierauf. \href{https://arxiv.org/abs/1411.7341}{Deterministic identity testing for sum of read-once oblivious arithmetic branching programs}. 2014.
+\bibitem{chen} L. Chen. \href{https://chen-lijie.github.io/documents/Che19-journal-version.pdf}{Non-deterministic quasi-polynomial time is average-case hard for ACC circuits}. Journal version, Section 5.1.
+\end{thebibliography}
+\endgroup
+\end{document}
