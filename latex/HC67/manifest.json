@@ -1,0 +1,13 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "HC67.bib": "6d2a115cac09fd20e6b5f198763b586dac186011327cff6598b4b52d5b7f92e3",
+    "HC67.pdf": "ab5e3689b8be30746c259b35ab6651515732d6899351df0f535a8ea5b7e522a8",
+    "HC67.tex": "e11d391156187f3c5753afb0e8fc7c1d194eb5e06059abdb3156cfc4844734bc",
+    "check.py": "e892887263a1581d8a6b9348930defadf906afebc3a952987e2cb540aa519d5b",
+    "dynamiccheck.py": "26ceb4314baa0f4b301f6a61993ee44dfd547e17650d6dbdd2a24aa2dd561d15",
+    "hashcheck.py": "140044b7e7d9d75e7f050f04bcdead0b972d81023581258603fb4f68c640bb5d",
+    "ledger.csv": "69333a1860abb99e3d494618a55212c0b6e52dac19ead719e7d3e6139a55427c",
+    "records.json": "dd72646a33934386d3b191e61222b7ac7947e18a7501ba4fd3bca7f6ccdef582"
+  }
+}

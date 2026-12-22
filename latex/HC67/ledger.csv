@@ -1,0 +1,18 @@
+ID,Operation,Status,Charge or premise,Proof,Origin
+01,Bound on original trigger,Scoped implication,HC66 clock at N up to 2^O(B),Proposition 1,U3630
+02,Counterexample to relative converse,Unconditional oracle result,Explicit multilinear input and answer bits charged,Theorem 2,Aaronson and Wigderson
+03,Parent and child tests,Unconditional,Three executable searches and true leaves,Lemma 3,U3585 and U3599 to U3601
+04,Dynamic update and selection,Equivalence,Replay of completed blocks and finite clock at each stage,Theorem 4,U3613 and U3628 to U3630
+05,Constant exponent if stabilized,Conditional consequence of equality,No omitted program or interpreter costs,Proposition 5,Section 6
+06,Multiple candidates,Unconditional compiler,All maps and tuples paid in encoded operations,Theorem 6,U3577 and U3592
+07,Ranked node sharing and simulation,Unconditional compiler,Full tagged indices and common controls,Section 8a,Theorem 6
+08,Branch sampler,Conditional application,Simultaneously valid per branch and inverse success probability charged,Section 8a,Union bound
+09,Elimination and reconstruction,Unconditional compiler,All signed incidence and pair witnesses indexed,Proposition 7,U3592 and Davis Putnam
+10,Elimination without designated witnesses,Conditional,Fixed PH search under equality with common input encoding,Section 9a,U3593
+11,Sparse mark bitstream,Restricted unconditional,Identity preserving deterministic rewrites and fixed auxiliary initialization,Theorem 8,U1577 and trace accounting
+12,Linear quotient covering,Unconditional,All representatives anchors and routes charged,Lemma 9,U3631
+13,Cubic gate preservation,Unconditional,Explicit case enumeration and coefficient bits,Lemma 10,Lemma 9
+14,Hash based separation,Conditional,Needs sufficiently many inexpensive derivative predictors,Theorem 11,U3631
+15,Joint restricted hard sites,Unconditional restricted,Constant depth modular gates on cubic threshold gates with exact local counting,Theorem 12,U3596 U3611 U3613 and LSS Theorem 20
+16,Oracle transfer and negative controls,Scoped,Ordinary source fixed for this test,Section 16,U3495
+17,Examples,Finite only,Complete files and exact witness checks,Section 17,check.py

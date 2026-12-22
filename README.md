@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC67 · An internal clock for SAT and a linear hash for proof reconstruction · December 22, 2026
+
+[Manuscript PDF](latex/HC67/HC67.pdf) · [LaTeX](latex/HC67/HC67.tex) · [Bibliography](latex/HC67/HC67.bib) · [Finite checks](latex/HC67/check.py) · [Results](latex/HC67/results.txt) · [Ledger](latex/HC67/ledger.csv) · [Records](latex/HC67/records.json) · [Checksums](latex/HC67/manifest.json) · [HC66](latex/HC66/HC66.tex)
+
+**P versus NP remains open.** The old HC66 trigger would exclude even deterministic 3-SAT time $n^{o(\log\log n)}$. Whether ordinary P ≠ NP implies that old trigger remains open. Theorem 2 gives a counterexample to the converse in a specified oracle model with multilinear extensions.
+
+**What changed.** A new search increases its exponent only on a verified error, using a parent and child SAT test alongside the hierarchy proposals. Theorem 4 proves that unbounded increases are equivalent to P ≠ NP. It does not prove they occur. If the clock stops, the available proposal length is exponential in the block start with a constant exponent. Sections 8–13 give two sufficient conditions using compact variable elimination or many inexpensive XOR differences. Both are open for the actual verifier.
+
+**Unconditional restricted result.** Theorem 12 extends the HC65 dense-set argument to constant-depth modular circuits with cubic polynomial threshold gates at the inputs. On the same weighted sites it also limits the density of inexpensive XOR differences. These hard intervals belong to the restricted checker. They are not identified with the new clock's intervals. The bitstream depth bound in Theorem 8 applies to identity-preserving rewrites with a per-wire probe cap.
+
 ## HC66 · A forced YES block and one missed SAT instance · December 22, 2026
 
 [Manuscript PDF](latex/HC66/HC66.pdf) · [LaTeX](latex/HC66/HC66.tex) · [References](latex/HC66/HC66.bib) · [Finite checks](latex/HC66/check.py) · [Results](latex/HC66/results.txt) · [Ledger](latex/HC66/ledger.csv) · [Records](latex/HC66/records.json) · [Checksums](latex/HC66/manifest.json) · [HC65](latex/HC65/HC65.tex)

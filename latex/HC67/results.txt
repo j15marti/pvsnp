@@ -1,0 +1,10 @@
+SAT and reverse elimination: 3444 explicit CNFs, 16742 pairs.
+Small clocks 1..8, missed satisfiable parents: [1739, 1136, 682, 475, 207, 101, 25, 0]
+Three proposals and one local defect: {'outer error': 53, 'inner error': 81, 'correct miss': 1}
+Product disjunction and AND contraction: 4096 leaf matrices.
+Stream s=1: 3 models, 10 local cases, direct zero-path minimum 1 probes per bit.
+Stream s=2: 5 models, 88 local cases, direct zero-path minimum 2 probes per bit.
+Stream s=3: 9 models, 552 local cases, direct zero-path minimum 4 probes per bit.
+Hash reconstruction PASS. All 255 nonempty direction sets, 1995 eligible set/width/noise cases, all 256 tables symbolically.
+Nonzero kernel and multiple pivot blocks in 162 set/width cases.
+PASS. Finite controls only. Unbounded progress is open.
