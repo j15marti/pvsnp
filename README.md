@@ -1,4 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
+
+## Charging extension tables at a shared boundary · December 22, 2026
+
+[Paper](latex/extension/Extension.pdf) · [LaTeX](latex/extension/Extension.tex) · [Compiler and usage](latex/extension/README.md) · [Resource ledger](latex/extension/ledger.csv) · [Checks](latex/extension/check.py) · [Results](latex/extension/results.txt)
+
+**U3672–U3676 are scoped results. P versus NP remains open.** Every partial assignment can be tested efficiently on either side alone, yet one joint extension can encode SAT. The paper gives a sharp half-boundary threshold, a preprocessing versus query tradeoff, a dynamic reduction and a deliberately modified sampler. The compiler builds one satisfiable base and a selector per query. Its optional exact evaluator uses exponential space. Inspired by [Konard’s separator analysis](https://github.com/konard/p-vs-np/blob/ecedd2b45f1c524d85c00b2da27a9c140025550c/proofs/experiments/issue532/ideas/Idea26.md).
+
 ## One deterministic clock and a SAT error test · December 22, 2026
 
 [Research note PDF](latex/Counterexamples/Counterexamples.pdf) · [LaTeX](latex/Counterexamples/Counterexamples.tex) · [Bibliography](latex/Counterexamples/Counterexamples.bib) · [234-source inventory](latex/Counterexamples/inventory.csv) · [Resource ledger](latex/Counterexamples/ledger.csv) · [Checks](latex/Counterexamples/check.py) · [Results](latex/Counterexamples/results.txt)

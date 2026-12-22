@@ -1,0 +1,468 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\poly}{\mathrm{poly}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\sat}{\mathrm{SAT}}
+\newcommand{\ext}{\mathrm{Ext}}
+\title{Charging extension tables at a shared boundary}
+\author{Research note and executable compiler}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\noindent We separate the cost of making an extension table from the
+cost of using it. Each side of our construction has an efficient
+algorithm for every partial assignment, including private bits.
+Even when their local tables agree everywhere through half the
+boundary rounded down, combining the sides can implement an arbitrary
+SAT query. We give a sharp promise threshold, two storage versus
+query bounds, a dynamic transfer and an explicit test of what changes
+when one plants the hard cases in a sampler. None gives a separation
+of P and NP.
+\section{What is being computed?}
+For a formula $B$ on $d$ variables and a consistent partial assignment
+$Q$, put
+\[
+  \ext_B(Q)=1\quad\Longleftrightarrow\quad B\land Q
+  \text{ has a model}.
+\]
+A pin specifies one variable value. The table through three pins
+has $J=\sum_{j=0}^{\min(3,d)}2^j\binom dj$ entries, including the
+empty query. For a new conjunction $W$ of width-three clauses,
+$\sat(B\land\neg W)$ is the OR of the entries obtained by falsifying
+one nontautological clause at a time and dropping fresh variables.
+Indeed, a falsification extends on fresh variables independently
+for that clause. This is the U3668 interface \cite{dec}.
+
+Let $A,C$ have shared variables $x_1,\ldots,x_p$ and disjoint private
+variables. A side's boundary relation is the set of shared assignments
+which extend on that side. The conjunction is satisfiable exactly
+when these relations intersect. This standard observation and the
+separate-model pitfall appear in Konard's Idea 26 \cite{konard}.
+Call a side $k$-full when every consistent pinning of at most $k$
+shared variables extends there. Frequency below counts literal
+occurrences over both sides. We always count actual variables and
+the wires or identifiers needed to name them.
+
+\paragraph{Where the cost sits.}
+It is possible for a three-pin table on all variables to determine
+the whole solution set of a width-three formula. A bad assignment
+falsifies some clause, whose falsifying pins cannot extend. This
+does not make computing such a table easy. The next theorem concerns
+local tables on a separator. It does not claim that two width-three
+bases with equal full three-pin tables can have different model sets.
+
+\pg{A sharp threshold with three occurrences}
+\begin{theorem}\label{half}
+Suppose each shared variable occurs at most three times in total.
+If both sides are $\lceil p/2\rceil$-full, they have a common model.
+For every lower threshold up to $\lfloor(p-1)/2\rfloor$, deciding
+compatibility on the promised family is NP-hard as $p$ grows. This
+holds with width and total occurrence at most three, supplied separate
+models, a dual-Horn left side and a Horn right side. Every partial
+assignment on either side can be tested in polynomial time.
+\end{theorem}
+\begin{proof}
+Each shared variable occurs just once on at least one side.
+Put $k=\lceil p/2\rceil$. Some side, say $A$, has a set $U$
+of $p-k\le k$ such variables. Pin each in $C$ to satisfy its
+single literal in $A$ and extend to a $C$ model. Pin the remaining
+$k$ shared bits of that model in $A$ and extend there. Change $U$
+in the $A$ model to the prescribed favorable values. No clause of
+$A$ is spoiled. This glues the two models.
+
+For the converse put $d=\lfloor(p-1)/2\rfloor$, and give an arbitrary
+$d$-variable 3-CNF $B$ two shared bits per variable, one per polarity.
+The one or two leftover bits serve as padding. Let $V_B(x)$ require
+at least one bit per pair and at least one selected literal per clause.
+It is monotone. Take
+\[
+ A_B(x)=[|x|\ge d+1]\lor V_B(x),\qquad C(x)=[|x|\le d].
+\]
+Every $d$ pins extend on the left by setting the rest to one and on
+the right by setting the rest to zero. A joint model must use exactly
+one bit per pair, with all padding zero. Those bits give exactly a
+model of $B$, and conversely. The left all-ones and right all-zeros
+assignments have easy private extensions.
+
+The implementation on the next page realizes precisely these
+relations. Horn satisfiability with pins is polynomial by forward
+chaining. Complement every bit to handle dual-Horn.
+\end{proof}
+The promise concerns all local answers, not a requirement to write
+an exponential list. The upper implication is a guarantee of
+compatibility. Arbitrary promised sides need not come with an
+efficient witness finder. For $p=7$, all 379 patterns through three
+pins may pass separately while the conjunction is unsatisfiable.
+
+\pg{A single known model and many one-pin tests}
+Use monotone AND and OR gates for thresholds. The recurrence
+$H_{i,j}=H_{i-1,j}\lor(x_i\land H_{i-1,j-1})$ with the usual zero
+and one boundary cases uses $O(p^2)$ gates. On the left a gate $v$
+requested true sends obligations to its operands $a,b$. For AND use
+$(\neg v\lor a),(\neg v\lor b)$, for OR use $(\neg v\lor a\lor b)$.
+These are dual-Horn. On the right propagate truth forward with
+$(\neg a\lor\neg b\lor v)$ for AND or the two implications for OR,
+and forbid the heavy output. These are Horn. Induction proves the
+one-way clauses suffice, since exact gate evaluations give the reverse
+witnesses. Use private input proxies $y_i\to x_i$ on the left and
+$x_i\to z_i$ on the right. Monotonicity gives precisely the claimed
+boundary relations. Split repeated private variables into occurrence
+copies with a directed cycle of binary implications. All copies agree,
+each occurs at most three times, and both clause classes are preserved.
+Each shared bit occurs just twice.
+
+For each request $Q_j$ introduce a private, initially unforced left
+selector $s_j$ and a gate $v_j$ for $V_B$ conjoined with the required
+literal bits. Write $H$ for the left heavy gate. Add
+\[
+                 \neg s_j\lor H\lor v_j .
+\]
+Omit any permanent demand for the left output. With all selectors
+zero and shared bits zero a full model is explicitly available.
+The selector occurs once before adding its query. Pinning just $s_j=1$
+tests exactly $\ext_B(Q_j)$. Even after that pin both sides are
+$d$-full. For the whole table the compiler uses
+$O(d^2+|B|+J)$ occurrences and a logarithmic factor for names, with
+$|B|$ counting literal and clause slots. Sharing $V_B$ is essential
+for this bill. For a single request compile only its selector.
+
+\begin{proposition}
+Producing the one-pin vector on these known-model bases, or the
+whole table through three pins, is complete for
+$\mathrm{FP}^{\mathrm{NP}}_{\parallel}$ under polynomial-time metric
+reductions.
+\end{proposition}
+\begin{proof}
+All output slots are nonadaptive SAT decisions. Conversely encode a
+batch of independent SAT instances in disjoint dormant components,
+one empty request per component. A designated pin sees only its own
+component. Read these entries and perform the original deterministic
+postprocessing. This also works with a supplied base assignment.
+\end{proof}
+The full vector is a function problem. A single unrestricted solver
+need not construct that vector.
+
+\pg{What a summary must retain}
+Use $p=2a$ boundary bits. Index $L=\binom{2a}a$ positions by the
+middle layer. Let $S,T\subseteq [L]$. The two relations are
+\[
+ A_S=\{|x|>a\}\cup S,\qquad C_T=\{|x|<a\}\cup T
+\]
+with sets identified with their layer points. They are $(a-1)$-full
+and intersect precisely when $S\cap T\ne\varnothing$. Implement
+$A_S$ by the heavy alternative and an OR of conjunctions demanding
+all ones of an enabled point. Use complemented bits for the right
+construction. Enable each term with its own private input pinned
+by a unit sign. Use the same proxies and occurrence splitting.
+The skeleton takes $O(pL+p^2)$ occurrences with fixed identifiers.
+Only unit signs vary. The left side can be dormant as on page 3.
+This embeds disjointness, as in earlier, different cut models
+\cite{cut}. The bit length is at least $L$.
+
+\begin{theorem}\label{advice}
+Precompute $b$ bits arbitrarily from $S$. Given $T$ and those bits,
+permit $q$ adaptive single-bit affine probes of the raw $S$ over
+$\mathbb F_2$, with otherwise unlimited deterministic computation.
+Exact compatibility for all pairs requires
+\[
+          2^b\sum_{j=0}^{\min(q,L)}\binom Lj \ \ge\ 2^L .
+\]
+This also covers adaptive partial boundary extension queries to $A_S$.
+\end{theorem}
+\begin{proof}
+A partial pinning on $A_S$ is decided by completing with ones.
+Only a completion of weight $a$ needs one indexed bit. Fix a
+summary class and a request $T$. Each leaf of the resulting decision
+tree has an indicator equal to a product of at most $q$ affine
+reply conditions. Summing accepting leaves over $\mathbb F_2$ gives
+a degree-at-most-$q$ representation on the class, reducing powers
+by idempotence. Take the complement of compatibility. As $T$ varies
+the functions $\prod_{i\in T}(1+S_i)$ span all Boolean functions of
+$S$ since these are the squarefree monomials in complemented inputs.
+Restrictions span all functions on the class. Its cardinality is at
+most the displayed dimension. Sum over classes.
+\end{proof}
+In particular $q=0$ requires $L$ bits, $b=0$ requires $L$ probes,
+and $b=o(L)$ requires $q\ge (1/2-o(1))L$ by binary entropy. Arbitrary
+hashes, provenance, and input-dependent routing must fit in the
+summary or be derived during replay. Raw bit probes can read all
+$L$ bits and solve the problem. This is not exponential in the
+physical formula length.
+
+\pg{Charging the construction in nonlinear gates}
+Preprocessing starts from the $L$ bits of $S$ and uses $s$ binary
+ANDs, with affine operations free. All raw bits and gate values
+may be retained. For each $T$ allow a different decoder, fixed
+independently of $S$, with $q$ additional ANDs. Hardwiring $T$ grants
+all routing based only on the query. Data-dependent indexing must
+be implemented in the circuit. This is a specialization model,
+not a unit-cost RAM lookup model.
+
+\begin{theorem}\label{product}
+Write $h=q+1\le L$. For the same one-pin decision family,
+\[
+ s+q\ge L-1,\qquad 2^L\le\sum_{j=0}^{h}\binom{L+s}{j},
+ \qquad L+s\ge (h/e)2^{L/h}.
+\]
+With blocks of sizes $a_1,\dots,a_h$ differing by at most one and
+summing to $L$, there is an implementation with
+\[
+           s=\sum_{i=1}^h(2^{a_i}-1-a_i),\qquad q=h-1.
+\]
+Thus the combined input and preprocessing dimension $L+s$ is
+optimal up to an absolute constant factor. For $h\ge L/2$ the
+minimum $s$ is exactly $L-h$.
+\end{theorem}
+\begin{proof}
+A Boolean circuit with $q$ AND gates has algebraic degree at most
+$q+1$. To see this, expand the output as an affine combination of
+inputs and gate symbols. In reverse order replace each AND symbol
+by a product of two affine forms in earlier symbols and inputs.
+After every substitution reduce all squares, so the degree rises
+by at most one. For $T=[L]$ the disjointness function has degree $L$.
+For the second bound treat the $L+s$ retained signals as independent
+formal bits before restricting to their actual values. Decoder
+outputs belong to the span of their monomials through degree $h$.
+This span must include all $2^L$ independent functions on page 4.
+Apply the standard binomial sum bound $(e(L+s)/h)^h$.
+
+For each block precompute all nonempty subset products of its
+complemented bits. Singletons are free, and each larger product
+costs one AND by adjoining one factor. For the requested subset,
+take one product per block, using one for empty intersections.
+Multiply with $h-1$ gates. Sizes one and two give $s=L-h$.
+\end{proof}
+Thus any polynomial-size preprocessor still leaves
+$\Omega(L/\log L)$ specialized ANDs for some request. Blocks of
+order $\log L$ achieve this order with polynomial preprocessing.
+The table wires, memory and selection are not free in a uniform
+implementation. A single programmable circuit can instead scan the
+two masks with $O(L)$ gates.
+
+\clearpage
+\subsection*{Two controls on what is being charged}
+\paragraph{A short formula with expensive black-box access.}
+Set $p=2a+1$. Take $C=\{|x|\le a\}$ and $A_0=\{|x|>a\}$,
+or take $A_H=A_0\cup\{H\}$ for one unknown weight-$a$ point.
+Both variants have polynomial-size formulas by Section 3: include
+one extra left term requiring all the ones of $H$.
+Every partial boundary extension question to the left tests the
+completion with ones. On the transcript against $A_0$, a probe can
+therefore distinguish at most one possible $H$. A deterministic
+algorithm deciding compatibility by these oracles needs
+$\binom{2a+1}{a}$ probes in the worst case. If each answer of the
+algorithm has error at most $1/3$, couple the runs on $A_0$ and
+$A_H$ with the same coins. Their outputs have to differ with
+probability at least $1/3$. Hence the expected number of distinct
+middle points tested on the null run is at least
+$\binom{2a+1}{a}/3$. The statement assumes the side syntax is hidden
+and the supplied side models reveal no private encoding of $H$.
+The extra term can be read directly in an explicit formula. This is
+a concrete failure of transfer to unrestricted algorithms.
+
+\paragraph{The cost of insisting on every output.}
+Take $D$ independent data bits $v_i$, and a known-model 2-CNF
+with pairs $y_i,c_i$. Include the unit $\neg c_i$ and the clause
+$\neg y_i\lor c_i$ for $v_i=0$, changing the final sign to
+$\neg c_i$ for $v_i=1$. The all-zero model never changes.
+The positive triple entry for distinct $i,j,k$ is $v_i v_j v_k$.
+Thus an ordinary circuit emitting the entire table needs at least
+$\binom D3$ ANDs even with affine operations free and unrestricted
+fan-out. Indeed these cubic monomials are linearly independent
+modulo affine functions, and every AND adds at most one dimension
+to the span of earlier signals. A matching order upper bound follows
+since each entry is zero for a positive $c_i$ pin and otherwise
+is a product of at most three selected bits. The identifier fields
+are constant and the sign bits affine. This count charges genuine
+nonlinearity even with free output wires. Yet a single fixed query
+uses at most two ANDs. This is why multiplying the full table cost
+by the number of solver calls would be unjustified.
+
+\pg{Dynamic updates and the cost of implicit tables}
+A dense materialized table can change almost everywhere in one step.
+For example, a switch required by each of $d$ positive ports can be
+enabled or disabled with a unit sign. With the switch enabled the ports
+are free, and with it disabled none can be true. Splitting repeated
+variables leaves distinct port copies. All $\binom d3$ positive
+triples change. A lazy representation can use one flag, so this counts
+writes only for explicit separate entries.
+
+\begin{proposition}\label{dynamic}
+The dynamic one-pin problem admits a transfer from the multiphase
+inner-product problem even on the two easy sides of Section 3.
+For a fixed $N^2$ by $N$ binary matrix, each incoming vector bit
+requires two unit-sign assignments and each row request requires a
+single selector query. Formula size is polynomial in $N$.
+\end{proposition}
+\begin{proof}
+Let $B$ describe a Boolean circuit computing all inner products on
+a free vector $v$. Use one XOR tree per row with width-three gate
+equivalences (or fix an empty row to zero). Designate one request
+per row, pinning its output to one. In the monotone validity test
+of Section 3 conjoin the following requirements for each vector bit:
+\[
+       (r_i^+\lor a_i)\land(r_i^-\lor b_i).
+\]
+Here $r_i^+,r_i^-$ are the two rails for $v_i$. The helper variables
+$a_i,b_i$ are pinned to $1-X_i,X_i$ respectively by two private left
+units. On the compatible layer exactly one rail is true, forcing
+$v_i=X_i$. Each helper feeds one gate and one unit, with no need
+to change the wiring. The dormant base model can keep all left
+internal obligations false and changes only the two helpers.
+The two sides separately remain easy. By construction the designated
+extension bit equals the requested inner product.
+\end{proof}
+
+Consequently, applying Ko's stated Theorem 1.1 \cite{ko} in its
+deterministic cell-probe model, with $w=\Theta(\log N)$-bit cells,
+$N$ incoming vector bits after matrix preprocessing, and subpower
+update time $t_u$, the query cost obeys
+\[
+ t_q=\Omega\!\left((\log N/\log((t_u+1)w))^2\right).
+\]
+The simulation uses a constant number of operations per source
+operation, including stored offsets. In particular the maximum
+of update and query times is $\Omega((\log N/\log\log N)^2)$.
+This consequence relies on the cited paper. The reduction itself
+is elementary. If the original matrix is unavailable after
+preprocessing, the retained state must distinguish all $2^{N^3}$
+matrices by unit vectors and row queries. Count storage locations
+as well as values. Ordinary static SAT has no online obligation.
+
+\pg{Which extension work reaches the actual sampler?}
+\paragraph{The unchanged U3667 samples.}
+For any explicit sampled $F_x$ apply Section 3 with $B=F_x$ and
+all its partial assignments through width three. Each test
+$F_x\land\neg W_z$ reduces exactly to an OR of the resulting
+selectors by Section 1. The base is built without knowing $z$.
+This charges the construction to the joint side. It does not prove
+that the original verifier realizes arbitrary SAT instances, that
+the original solver uses the table, or that its computation is
+expensive. The ordinary selector compiler takes polynomial time in
+the explicit sample and table sizes.
+
+\paragraph{A stress test with a deliberately modified verifier.}
+One can make an exceptional unlisted question NP-complete while
+retaining the two verifier properties and extractor parameters
+needed in U3667 \cite{dec}. This next construction explains why
+such an embedding alone would be insufficient.
+
+Take an old $r$-bit seed $u$, a $c$-bit tag $a$ and one bit $j$.
+A new test has the following semantics. For $a\ne 0$ it enforces
+the old test on $u$. For $a=0$ it enforces, on a private lane keyed
+by $u$, the formula
+\[
+                 \neg s_u\lor B_u(y_u).
+\]
+Here $u$ is a padded encoding of an ordinary 3-CNF (default true).
+For $a=0,j=1$ it additionally requires $\neg s_u$. The test at
+$j=0$ omits only this final demand. Use a single verifier circuit
+for the guarded checks independent of $j$, with Tseitin records
+shared between both values of $j$. The last clause is a separate
+guarded implication. All switches zero give a perfect extension
+of an old perfect table. A polynomial-support table still fails a
+uniform new test with probability at least $(1-2^{-c})/(2t)$ by the
+old sparse bound on the ordinary lane.
+
+Here are implementation details for literal projection queries.
+Force two fixed table cells to zero and one by units. Reading a seed
+bit can be implemented by projecting it into the last address bit
+of this two-cell lane. Use disjoint lane prefixes for old queries,
+switches, assignment bits and gate records. Hardwire the gate or
+variable number using $O(\log m)$ bits and copy the payload $u$
+(and the tag for gate records) as needed. The check for $a=0$ is
+a shared gate independent of $j$. Append the clause consisting of
+the negated tag-zero gate, the negated read of $j$ and $\neg s_u$.
+Thus changing $j$ cannot create a violation by a new unconstrained
+auxiliary. Extra seed bits may be ignored to equalize seed and
+address widths at $r+O(\log m)$. All checks have polynomial size.
+This is a new verifier and schedule of samples, not a modification
+of the original hierarchy proof.
+
+\pg{An explicitly planted unlisted query}
+Put $b=4tm$, choose $c$ with $2^c\ge 32mb$, and let $w$ be the
+new group width for $b$ tests. Set $n=w^2$, $k=2w$, and use a
+$(k,1/(8m))$ extractor with $M$ seed choices \cite{guv}.
+Pad its seed with ignored bits if needed to obtain $M\ge 8m$.
+For an $n$-bit input $x$ let $u$ be its first $r$ bits.
+Replace one designated extractor output by a group repeating
+$(u,0,0)$, with padding fixed. On other outputs change each zero
+tag to a fixed nonzero tag. Finally for inputs
+$x=u0^{n-r}$ replace the entire list by copies of the designated
+group. This exception makes the reduction uniform on lengths
+without any guarantee about old satisfiability.
+
+\begin{theorem}
+The modified sampler has error at most $1/m$ eventually. The question
+whether its sampled constraints admit a counterexample to one unlisted
+group is NP-complete even on the planted slice with a supplied
+satisfying base assignment.
+\end{theorem}
+\begin{proof}
+For every source of min-entropy at least $k$, the original extractor
+output is within $1/(8m)$ of uniform. Deterministic remapping cannot
+increase distance between distributions. Remapping a uniform group
+changes it with probability at most $b2^{-c}$. The designated
+replacement costs at most $1/M$, and the exceptional inputs have
+mass at most $2^{r-k}$. Their sum is below $1/m$ eventually.
+On the relevant YES intervals the sparse-table failure probability
+is at least $1/(4t)$, giving the grouped bound $\exp(-m)$ as before.
+
+Query the group repeating $(u,0,1)$ with unchanged padding. This
+group is absent. Its only new demand is $\neg s_u$. On the
+exceptional slice the base is satisfiable at $s_u=0$ with arbitrary
+$y_u$ and the correctly evaluated gates. A counterexample exists
+exactly when $s_u=1$ is possible, equivalently when $B_u$ is
+satisfiable. The payload, repeated groups and base model are
+computable in polynomial time by padding $m$ to accommodate the
+input. A candidate assignment to all touched cells is polynomially
+checkable. The same equivalence holds on general inputs at the
+old YES lengths, since the ordinary lane can be satisfied separately.
+\end{proof}
+Thus distributional guarantees permit a planted hard subproblem.
+The construction neither establishes a lower bound on computing
+that subproblem nor shows that it is present without planting.
+
+\pg{Implementation, limits and references}
+\paragraph{Executable costs.}
+The companion Python program builds the guarded formula, its known
+model and the selector map. Its optional reference evaluator assigns
+one bit per original assignment in each mask. It stores two literal
+masks per variable and an AND tree padded to the next power of two
+over clauses. A changed clause requires its width in mask ORs and
+$O(\log(|B|+2))$ mask ANDs. A query takes at most three mask ANDs
+and a search for a set bit. Each mask has $2^d$ bits. Integer
+allocation, mask initialization, selecting a bit, storage and
+serialization are real costs. This evaluator is exponential. The
+compiler alone requires no such enumeration. Hashes identify file
+versions and are never used as a proof of semantic equivalence.
+The code implements Sections 1--3 and small controls for Sections
+4--5. The dynamic inner-product reduction and planted sampler
+are mathematical constructions, not implemented by this code.
+
+\paragraph{Scope.}
+The new decision input has short local certificates of separate
+compatibility, yet the common boundary can encode a general SAT
+instance. Exponential probe counts require hidden syntax or a
+specified interface. A raw-input solver can exploit the boundary
+description. Neither the two-party count nor the online transfer
+forces a superpolynomial cost on an ordinary SAT machine.
+An unrestricted oracle or its extension on Boolean points can
+answer the joint decision in one call. No nonrelativizing or
+nonalgebrizing separation follows.
+
+\begin{thebibliography}{9}
+\bibitem{konard} Konard, \href{https://github.com/konard/p-vs-np/blob/ecedd2b45f1c524d85c00b2da27a9c140025550c/proofs/experiments/issue532/ideas/Idea26.md}{Idea 26, Separator consistency},
+\href{https://github.com/konard/p-vs-np/blob/ecedd2b45f1c524d85c00b2da27a9c140025550c/proofs/experiments/issue532/ideas/Idea04.md}{Idea 4, Local consistency},
+and \href{https://github.com/konard/p-vs-np/blob/ecedd2b45f1c524d85c00b2da27a9c140025550c/proofs/experiments/issue567/lean/ResidualKey.lean}{Issue 567, Residual key}. The results here are independent arguments and have not been checked in Lean.
+\bibitem{cut} \href{https://github.com/j15marti/pvsnp/blob/main/research/three_spine_agents/C5_cas_lsc_integration/2026-12-13_025918Z_quantified_cut_communication.md}{U1973, Decision-only quantified cut communication}, earlier indexed cut model.
+\bibitem{dec} \href{https://github.com/j15marti/pvsnp/blob/main/latex/decision/Decision.tex}{U3667--U3668, A decision query for mixed gate dimension}, Sections 2--5, and \href{https://github.com/j15marti/pvsnp/blob/main/latex/acquisition/Acquisition.tex}{U3665--U3666}, Section 4.
+\bibitem{guv} V. Guruswami, C. Umans and S. Vadhan,
+\href{https://users.cms.caltech.edu/~umans/papers/GUV06.pdf}{Extractors and condensers from univariate polynomials}, Theorem 1.3.
+\bibitem{ko} Y. K. Ko, \href{https://arxiv.org/abs/2603.25914v2}{An $\Omega((\log n/\log\log n)^2)$ cell-probe lower bound for dynamic Boolean data structures}, Theorem 1.1, version 2.
+\end{thebibliography}
+\end{document}

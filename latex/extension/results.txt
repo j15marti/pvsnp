@@ -1,0 +1,7 @@
+Selector pin checks by DPLL vs enumeration and bitsets 387
+All-true separator patterns per side on incompatible example 51
+Edits and subsequent exact group checks 120 3000
+Middle-layer compatibility comparisons 4096
+Full ranks and block decompositions verified through L=8
+Hidden-boundary patterns 22140
+Independent positive triple columns 10

@@ -1,0 +1,15 @@
+id,operation,resource,model,source
+01,through-three table,J=sum binom(d i)*2^i for i=0..3,explicit output,Section 1
+02,threshold gates,O(d^2),private gates charged,Section 3
+03,selector bank,O(d^2+input slots+J) occurrences,logarithmic identifier cost additional,Section 3
+04,private copies,one implication per split occurrence,linear overhead,Section 3
+05,summary and probes,2^b times binomial sum through q at least 2^L,deterministic adaptive affine replies,Section 4
+06,preprocess and specialize,L+s >= (h/e)*2^(L/h),h=q+1 shared ANDs s and online ANDs q,Section 5
+07,positive triple control,at least binom(D 3) ANDs,full multioutput circuit only,Section 5 controls
+08,dynamic inner products,two unit signs per bit plus one selector query,multiphase cell probes per Ko,Section 6
+09,ordinary sampler,one lookup per nontautological new clause,explicit fixed F_x,Section 7
+10,modified sampler,error at most 1/m,deliberately planted inputs only for uniform hardness,Section 8
+11,reference initialization,O(d+clause count) masks of 2^d bits plus temporary space,not polynomial in d,Section 9
+12,replace one clause,width ORs plus ceil(log2 clauses) ANDs,each whole mask 2^d bits,Section 9
+13,one query,up to three whole-mask ANDs plus bit search,after exponential reference build,Section 9
+14,provenance,hash original and compiled file and write per-query ids,no logical equivalence via digest,Section 9
