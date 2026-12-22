@@ -1,5 +1,15 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Indexed verification for exact-one constraints · December 22, 2026
+
+[Manuscript PDF](latex/indexed_exact_one_2026-12-22/Indexed.pdf) · [LaTeX](latex/indexed_exact_one_2026-12-22/Indexed.tex) · [Paired instance and circuit](latex/indexed_exact_one_2026-12-22/example.json) · [Checker](latex/indexed_exact_one_2026-12-22/check.py) · [Results](latex/indexed_exact_one_2026-12-22/results.txt) · [Source and cost ledger](latex/indexed_exact_one_2026-12-22/ledger.csv)
+
+**Conditional separation only. P versus NP remains open.** Theorem 15 retains the [previous paired verifier](latex/paired_verification_2026-12-22/Paired.tex) and adds shared proofs and approximate local Boolean circuits with unrestricted depth. The fast check for the ordinary circuit option uses a collapse assumption. Proposition 16 combines the [HC65](latex/HC65/HC65.tex) adversarial prediction argument with direct comparisons on the starting cells alone, at a different scale and accuracy. No one has established the required coverage on the lengths selected by every canonical printer. Strict logical weakening for this fixed verifier and both barrier escapes remain unproved.
+
+**What changed unconditionally (U3614–U3619).** Sparse comparisons extend the U3590 disjoint-cell bound from a fixed fraction below one third to any fixed fraction below one half, allowing different numbers and positions of fixed bits. For suitable common layouts, the read-once bound reaches C sqrt(r log n) free bits. Theorem 12 gives a linear shared proof versus 2^Theta(sqrt(m)) flat records on one fixed circuit. This comparison concerns proof formats on that implementation. The positive exact-one reduction preserves per-seed soundness and unique perfect extension, with no bounded-occurrence claim.
+
+Run `python3 latex/indexed_exact_one_2026-12-22/check.py` from the repository root to verify the example and reproduce the finite tests.
+
 ## HC65 · Adversarial labels on dense sets of proof queries · December 22, 2026
 
 [Paper (PDF)](latex/HC65/HC65.pdf) · [LaTeX](latex/HC65/HC65.tex) · [References](latex/HC65/HC65.bib) · [Checker](latex/HC65/check.py) · [Results](latex/HC65/results.txt) · [Indexed example](latex/HC65/rows.json) · [Cost ledger](latex/HC65/ledger.csv) · [Checksums](latex/HC65/manifest.json) · [HC64](latex/HC64/HC64.tex)

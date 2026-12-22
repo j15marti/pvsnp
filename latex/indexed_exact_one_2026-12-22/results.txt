@@ -1,0 +1,15 @@
+Square: all 16 tables and 64 seed checks agree. Unique table 0110.
+Index: 213 variables, 209 triples, 1529 circuit nodes, 188 distinct outputs.
+Forced hash collisions and every one-bit mutation of the extension checked.
+Gadgets: 32 constant assignments and 128 AND rows verified.
+Loss: 117649 exact grid triples verified.
+Shifts D=1: 16 indicator pairs. Bias 0/64, max discrepancy 0/256.
+Shifts D=2: 256 indicator pairs. Bias 8/64, max discrepancy 32/1024.
+Shifts D=3: 65536 indicator pairs. Bias 16/64, max discrepancy 256/4096.
+Path m=3: 8 seeds, 4 states, 8 cumulative transitions.
+Path m=5: 32 seeds, 4 states, 24 cumulative transitions.
+Path m=7: 128 seeds, 4 states, 40 cumulative transitions.
+Path m=9: 512 seeds, 4 states, 56 cumulative transitions.
+Path m=11: 2048 seeds, 4 states, 72 cumulative transitions.
+Path m=13: 8192 seeds, 4 states, 88 cumulative transitions.
+Rank: 16380 binary path cuts through 13 inputs verified.

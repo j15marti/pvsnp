@@ -1,0 +1,551 @@
+% Standalone. Compile with Tectonic or twice with XeLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.97in,headheight=16pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{183449}
+\definecolor{teal}{HTML}{00665D}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Indexed verification for exact-one constraints}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Indexed verification for exact-one constraints}
+\fancyhead[R]{\small\sffamily\color{teal}SHARED PROOFS}
+\fancyfoot[L]{\small\sffamily 22 December 2026}
+\fancyfoot[R]{\small\sffamily Proof complexity \quad / \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\pc}{H_{\rm PC}}\newcommand{\rc}{H_{\rm rank}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\pg}[2]{\newpage{\small\sffamily\bfseries\color{teal}#1\par}\smallskip
+{\LARGE\sffamily\bfseries\color{ink}#2\par}\medskip}
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathsf{E}}
+\newcommand{\Hnew}{H_{\rm index}}
+\newcommand{\family}{\mathcal F}
+\newcommand{\Good}{\mathcal G}
+{\small\sffamily\bfseries\color{teal}WITNESS COMPLEXITY \quad / \quad RESEARCH MANUSCRIPT\par}
+\medskip
+{\raggedright\fontsize{24}{28}\selectfont\sffamily\bfseries\color{ink}Indexed verification for\\exact-one constraints\par}
+\medskip
+{\large\itshape Sparse comparisons, shared proofs and adaptive challenges\par}
+\bigskip
+
+\textbf{Status.} We give a conditional proof of $\PP\ne\NP$ and unconditional bounds for specific witness representations. The hypothesis concerning lengths selected by a uniform printer is open. The results do not resolve $\PP$ versus $\NP$.
+
+\hd{Which problem should be checked?}
+A positive exact-one triple requires three distinct Boolean variables to sum to one. We construct such triples together with the circuit that detects failure. This retains the projection verifier's seed gap and gives a unique extension of each perfect assignment. It lowers the degree of an error calculation, at the price of extra variables. We keep the original 3-CNF option.
+
+\hd{Forward}
+An explicit family of shifts compares scores on different seeds reaching the same proof address. It reduces the exponent paid for disagreements. For the original problem the previous disjoint-cell bound fixed fewer than one third of the scale bits. The new bound reaches any fixed fraction below one half, even with different pinned coordinates. For most common layouts one can go further. We distinguish accuracy on real scores from accuracy on integer scores.
+
+\hd{Backward}
+A directed acyclic graph stores sets of seeds and proofs of gate values on them. It counts only certified seeds. An explicit perfect circuit with two differently grouped computations has a linear shared proof and requires $2^{\Omega(\sqrt m)}$ records in the earlier flat format at $m$ input bits. This comparison holds for the supplied implementation. Minimizing over all equivalent circuits is a different problem.
+
+The final conditional theorem also allows approximate local Boolean circuits without depth or fan-out bounds. Here the verification time depends on the collapse assumption. All other representation lower bounds specify their own unconditional checking procedures.
+
+\pg{01 \quad SOURCE}{One seed space and two explicit problems}
+Use the unary hierarchy machine of U3495 and Chen's Section 5.1 \cite{chen,zak}. For its language
+\[
+ L\in\mathsf{NTIME}(2^n)\setminus\mathsf{NTIME}(2^n/n).
+\]
+The projection verifier of Ben-Sasson and Viola as applied in Chen's Lemma 5.2 \cite{bsv} is generated in polynomial time on $1^n$. It uses $n\le r=n+O(\log n)$ random bits after harmless padding. Write $s=n^{-10}$, $n\ge2$. Every literal occurrence $i$ has a required answer $b_i$ and an address $q_i(z)$ of $r$ signed seed bits or constants, with repetitions allowed. The expanded formula is
+\[
+ \Phi_n(X)=\bigwedge_{z\in\bits^r}\bigwedge_C
+                     \bigvee_{i\in C}[X_{q_i(z)}=b_i].
+\]
+Reuse every address variable across all seeds. There are polynomially many verifier clauses $C$, each of width at most three. Pad shorter nonempty clauses by repeating a literal. Constant cases can be decided separately. YES lengths admit an assignment passing every seed. On NO lengths every assignment passes all tests simultaneously on at most an $s$ fraction of seeds.
+
+\hd{Comparing candidates}
+We also use the predicate $\ee(u,v,w)=[u+v+w=1]$. Its ordinary satisfiability problem is NP-complete even in the positive distinct-variable form used here. Page 3 gives a reduction from 3-SAT, in the setting of Schaefer's classification \cite{schaefer}. Simply solving the equations over a field would lose the Boolean condition. A parity-only system has efficient elimination, and the real vector with every entry $1/3$ satisfies every positive exact-one equation.
+
+The explicit SAT instances have length $2^r\poly(n)$. Neither the generated promise family nor a succinct representation of it is asserted to be NP-complete. The compact hierarchy checker receives $1^n$ and generates the query templates. It never feeds a succinct description to an ordinary SAT solver in place of the expanded instance. All logarithms are binary.
+
+\pg{02 \quad REDUCTION}{A positive exact-one verifier with unique extension}
+\begin{lem}\label{extension}
+The formula $\Phi_n$ has a positive exact-one translation with distinct variables in every triple, the same seed gap and a unique perfect extension for every perfect $X$. Address coordinates remain signed seed bits or constants, with $O(\log n)$ extra tag bits.
+\end{lem}
+\begin{proof}
+Use five global variables and the four triples
+\[
+ \ee(F,a,b),\quad \ee(G,a,b),\quad \ee(F,G,T),\quad \ee(T,a,F).
+\]
+They force $F=G=a=0$, $T=b=1$. Repeat their checks at every seed. Supply complementary variables $X_u,\bar X_u$. At seed $z$ check $\ee(X_z,\bar X_z,F)$ and also check the complement pairs at every address queried there. The latter checks are needed for soundness on individual seeds.
+
+To compute $y=x_1\land x_2$ with a complement wire for each input, use fresh $y,\bar y,p,q,d$ and
+\[
+ \ee(y,p,\bar x_1),\quad\ee(y,q,\bar x_2),\quad
+ \ee(p,q,d),\quad\ee(y,\bar y,F).
+\]
+The first two equations give $p=x_1-y$ and $q=x_2-y$. Nonnegativity and $p+q\le1$ force $y=x_1x_2$, after which every new bit is fixed. Compute the conjunction of the three literal-failure bits by two such gates. For the final wire $y$ require $\ee(y,T,F)$. All triples have distinct variables even if two input literals coincide.
+
+Use separate tags for wire roles, clause numbers and gate numbers. Local auxiliary variables have payload $z$. Query variables use their original projected payload. Global variables use one constant payload. Only actual variable identifiers count, with unused binary codes ignored. Every passing seed passes the original verifier on $X$, so the NO bound is unchanged. A perfect $X$ has exactly the extension just constructed.
+\end{proof}
+
+The same gadgets on an explicit list of clauses, adding complement constraints for every listed variable, prove NP-hardness. Membership follows by checking an assignment. Use an order with the $X$ variables first for lexicographic search.
+
+U3608 \cite{cas} uses equality cycles to bound occurrences on a different source. Splitting a shared variable here would require proof that the new local checks preserve the seed gap. We keep the shared variable.
+
+\pg{03 \quad CIRCUIT AND PROVENANCE}{Generate both sides of each test}
+With either verifier fix a single candidate table circuit $A$ of encoded length $S$. For each test $C$ substitute the same circuit at all its address slots. The failure circuit for a positive triple is
+\[
+ B_{C,A}(z)=\left[\sum_{i\in C} A(q_i(z))\ne1\right].
+\]
+For a 3-CNF clause it is the conjunction of its three literal failures. Bounded fan-in AND, OR, XOR and negation suffice. Each gate relation has a truth-table CNF of width at most three. Requiring failure produces an ordinary SAT search for a counterexample seed. Acyclic gate order gives a unique assignment to internal gates for each seed before imposing the failure unit.
+
+A perfect original circuit can supply the extended table with polynomial overhead by evaluating projected copies and selecting the role by its tag. The reverse restriction fixes the $X$ tag. This does not imply that arbitrary numerical approximants to the original table also approximate all auxiliary variables. Their representations must be supplied in the positive test.
+
+\hd{An exact structural index}
+Use typed keys for an input, a gate with its truth table and ordered signed parents, a set constructor with its scope and parents, and a fact with its domain, wire and bit. Include the circuit copy or an explicitly identified common namespace. A structural hash can locate a candidate key. Complete tuple equality decides reuse. For reproducibility one may give inputs their ordered identifiers, compute heights, and number unique constructors lexicographically by height and keys with earlier identifiers. Keep the mapping from every original occurrence to its representative. Do not merge gates across a fixed-graph comparison unless the comparison explicitly allows it.
+
+The verifier may guess this index. It checks heights, the sorted order, duplicate keys, contiguous identifiers and referenced definitions by sorted joins. Separate proof-order numbers certify the justifications. Thus the checker need not discover the index by a long sequence of global scans. Reusing a record saves its repeated body. Every reference, occurrence record, new definition and proof line still costs space and checking time. Structural identity gives no test for general functional equivalence. A short digest alone carries no correctness guarantee.
+
+The remaining pages use $N$ for literal or variable occurrences per seed and $M$ for constraints per seed in the selected verifier. Both are polynomial in $n$.
+\pg{04 \quad FORWARD CHECK}{The local loss depends on the predicate}
+Let $U$ be a union of disjoint seed subcubes called cells, of total uniform mass $\mu$. An occurrence has its own raw answer score $f_i(z)$ in each selected cell. It can read all free coordinates, even bits ignored by the query. It casts a vote for $b\in\bits$ only if $|f_i-b|<1/8$. Define $D_0$ to be $2^{-r}$ times the sum over $z\in U$ of the following losses over its constraints. Write $x_i=f_i(z)$.
+
+\hd{Positive exact-one}
+For integer scores supplied by integer operations, use
+\[
+   L_{\mathbb Z}=\left(\sum_{i\in C}x_i-1\right)^2+
+                         \sum_{i\in C}x_i(x_i-1).
+\]
+The second term is nonnegative on integers and charges at least two for any non-Boolean integer. For general real scores use
+\[
+   L_{\mathbb R}=4\left(\sum_{i\in C}x_i-1\right)^2+
+                      100\sum_{i\in C}x_i^2(1-x_i)^2 .
+\]
+If a score casts no vote, $|x_i(1-x_i)|\ge7/64$. If all vote but violate the triple, the sum of scores differs from one by at least $5/8$. In all such cases the applicable loss is at least one.
+
+\hd{Original 3-CNF}
+Let $u_i=x_i$ for a positive literal and $u_i=1-x_i$ otherwise. Use
+\[
+          L_{\rm OR}=64\prod_{i\in C}(1-u_i)^2+
+                         100\sum_{i\in C}x_i^2(1-x_i)^2 .
+\]
+This also charges at least one for a missing vote or a false rounded clause. All losses are nonnegative on their respective domains. They cost products of at most two, four or six score factors. The quadratic test does not apply to arbitrary real weights.
+
+For a perfect table $P$ the target of every score is the raw bit $P(q_i(z))$. This convention handles complements, repeated slots and contradictions at the same address inside one occurrence.
+
+\pg{05 \quad SPARSE COMPARISONS}{Adversarial disagreements at the same address}
+Let $d_i$ be the number of distinct seed bits used by $q_i$. Each address in its image $I_i$ has mass $w_i=2^{-d_i}$ and a fiber with $r-d_i$ ignored bits. Let $z_i(a,u)$ denote its unique preimage with these ignored bits filled, in coordinate order, from the prefix of $u$.
+
+For \emph{each ordered pair} $i,j$, including $i=j$, let
+\[
+          D=r-\min(d_i,d_j),\qquad \lambda=s^2/(1000N^3).
+\]
+Use a uniform $D$-bit word $u$ and an independently drawn shift $h$ from an explicit multiset. Set
+\[
+           z=z_i(a,u),\qquad z'=z_j(a,u\oplus h).
+\]
+Use the empty word if $D=0$. Define
+\[
+ D_1=\sum_{i,j}\min(w_i,w_j)\sum_{a\in I_i\cap I_j}
+  \E_{u,h}\left[\mathbf1_{z,z'\in U}(f_i(z)-f_j(z'))^2\right].
+\]
+Take the integrand to be zero whenever either endpoint is omitted. Only polynomially many shifts are used. The verifier averages over the entire multiset, without randomness.
+
+\begin{lem}\label{mix}
+There is a polynomial-time list of shifts such that for every pair of indicator functions $g,k$ on $\bits^D$,
+\[
+ \left|\E_{u,h}g(u)k(u\oplus h)-\E g\,\E k\right|\le\lambda .
+\]
+\end{lem}
+\begin{proof}
+For $D>0$ use a binary field of size $Q$ the least power of two at least $\max(2,D/\lambda)$. For all $v,y$ in the field list $h_j=\mathrm{Tr}(vy^j)$ for $0\le j<D$. Each nonempty parity corresponds to a nonzero polynomial of degree at most $D-1$ in $y$. Unless it vanishes, averaging over $v$ gives zero sign bias. The root bound gives bias at most $\lambda$. Expand $g,k$ in the orthonormal parity basis. The constant term cancels and Cauchy--Schwarz bounds the remaining contribution by $\lambda\|g\|_2\|k\|_2$. Field construction by finite search is polynomial here because $Q$ is polynomial in $n$. See \cite{bias,ag}.
+\end{proof}
+
+\pg{06 \quad ONE TABLE}{A rounding guarantee against arbitrary votes}
+\begin{lem}\label{round}
+There exists one table passing all the seed constraints simultaneously on a fraction at least
+\[
+        \boxed{\quad \mu-D_0-\sqrt{N(4D_1+N^2\lambda)}.\quad}             \tag{1}
+\]
+\end{lem}
+\begin{proof}
+Give each vote at a selected seed mass $2^{-r}$. At address $a$ let $p_a,m_a$ count the masses voting one and zero, respectively, and write $w(a)=\sum_{i:a\in I_i}w_i$. Choose the majority bit independently at each address, breaking ties toward zero. Unused addresses can be assigned zero.
+
+For an ordered pair of occurrences at this address apply Lemma~\ref{mix} to the indicators of a selected vote for one on side $i$ and a selected vote for zero on side $j$. Each ignores unused suffix bits. The product of the independent voting probabilities is at most the coupled disagreement probability plus $\lambda$. An opposing vote along an edge has absolute score difference greater than $3/4$, so its indicator is bounded by four times the squared difference. Multiply by $w_iw_j/w(a)\le\min(w_i,w_j)$ and sum. The sum of the minimum weights over the intersection of two images is at most one. This gives
+\[
+       \sum_{a:w(a)>0}\frac{p_am_a}{w(a)}
+                           \le 4D_1+N^2\lambda .
+\]
+Since $\sum_a w(a)=N$, Cauchy--Schwarz bounds the total lost minority mass by the square root in (1). Every unsuccessful selected seed either incurred a local loss of at least one or lost at least one vote. This proves (1).
+\end{proof}
+
+The estimate is simultaneous over all choices of cells and all vote patterns, including choices made after seeing the shifts. It is essential to include pairs $i=i$ because a score may vary within a fiber. Merely comparing two answers at the same seed could miss every disagreement.
+
+Accept if (1) exceeds $s$, using a positive left difference $\mu-D_0-s$ and its squared comparison to avoid rounding. No computation of the majority table is used by this test.
+
+\pg{07 \quad ERROR TOLERANCE}{How accurate do the local answers have to be?}
+\begin{lem}\label{error}
+Suppose each score has error at most $e\le1$ from a perfect table on its own cell in the normalized norm below. Then
+\[
+\begin{array}{lcc}
+\toprule
+\text{Model}&\text{norm}&D_0\text{ at most}\\ \midrule
+\text{Positive triples, integers}&L_2&5Ne^2\\
+\text{Positive triples, real}&L_4&412Ne^2\\
+\text{Original clauses, real}&L_6&6000Ne^2\\ \bottomrule
+\end{array}
+\qquad D_1\le 4N^2e^2.
+\]
+\end{lem}
+\begin{proof}
+Write $x=b+d$ with $b$ the correct bit. For integers, $x(x-1)=d^2\pm d\le2d^2$. The squared sum error on three inputs is at most three times the sum of squared errors. For real scores,
+$\E[x^2(1-x)^2]\le 2\E(d^2+d^4)\le4e^2$.
+For a true OR clause, split the seeds by the first true literal. On each part one literal failure factor equals an error up to sign. The others have $L_6$ norm at most $1+e$. Apply H\"older to the squared factors after restricting to this part and enlarging each norm to the whole cell. This gives at most $64(1+e)^4e^2$ per choice before the Booleanity penalty. Sum over occurrences and weight each cell by its mass.
+
+For each pair the two addressed target bits coincide. Both seed marginals of the weighted edge measure are dominated by the uniform seed distribution because the weight is at most either address mass. The squared difference of scores is at most twice the sum of their squared errors. Summing gives the bound on $D_1$.
+\end{proof}
+
+Set $\epsilon=s/(1000N^2)$. At $e\le2\epsilon$ the two deductions in (1) total less than $s$. Indeed $D_0\le0.024s^2$ and the square-root term is at most $s\sqrt{0.001064}$. Hence selected mass greater than $2s$ suffices. This is a sufficient error target, without any claim of optimal constants.
+\pg{08 \quad REPRESENTATIONS}{Independent trees and exact arithmetic}
+On a cell with $l$ free coordinates use sums of binary trees. A leaf is an explicit vector table on one named bit or a constant vector. Each internal node has a dense bilinear map, and the root has a linear form. A tree may use at most $l$ leaves, with repetitions. Different summands need no common order. The total encoded size of the features for one occurrence in one cell is at most $W$. Count every coefficient, index, table and delimiter.
+
+The integer option uses integer entries and integer outer weights, all charged to $W$. Each score is then integer on every assignment. The real option uses dyadic entries with binary numerators and denominators written out, and allows arbitrary real outer weights in the approximation claim. The actual checker uses only dyadic outer weights.
+
+\hd{Why unbounded outer precision is harmless here}
+As in U3586, every feature value has polynomial bit length in $n+W$. A common denominator is the product of the denominators of the tree. A monomial uses at most one entry at each node. The number of monomials is at most exponential in a polynomial of the description length.
+
+If a real combination has normalized $L_p$ error at most $\epsilon$ from a bit function, with $p=4$ or $6$, its values have magnitude at most $1+2^{l/p}$. Take independent columns of its feature-value matrix spanning the columns, then a nonsingular square row minor on those columns. The zero-rank case needs no coefficients. By clearing denominators and using cofactors, the inverse entries have magnitude at most $2^{\poly(n+W)}$. Solve for the same function on those columns and round the coefficients to add at most $\epsilon$ pointwise error. It suffices to use $\poly(n+W)$ bits in total since the log of $1/\epsilon$ is polynomial. The minor need not be found by the checker.
+
+\hd{Evaluation}
+Expand every test into products of constant degree. Each term has at most polynomially many bits per coefficient and the number of terms per comparison is polynomial in $n+W$. Summing dyadics does not multiply unrelated denominators, and the shift-list size is a power of two. The small rational thresholds are handled separately by exact integer comparisons.
+
+\pg{09 \quad CONTRACTION}{Save time on the variables that survive}
+\begin{lem}\label{contract}
+Consider a product of constantly many such trees after signed substitutions on $v$ Boolean variables. Suppose $b$ of the variables collectively occupy at most $c b$ leaves for fixed $c$. For $b>0$ the sum over the cube can be computed in
+\[
+                   2^{v-\alpha_c b}\poly_c(n+W)
+\]
+time for some $\alpha_c>0$. The other variables may occur arbitrarily often. A zero value of $b$ permits enumeration.
+\end{lem}
+\begin{proof}
+Fix the other $v-b$ variables by enumeration. We recall the piece ordering of U3587, giving weight only to the $b$ selected variables. Cut off deepest subtrees with at least $\lfloor\beta b\rfloor$ remaining weighted leaves, replacing them by zero-weight stubs. Binarity gives at most $2\beta b$ weighted leaves per piece and $O_c(1/\beta)$ pieces. Treat bounded $b$ separately. Enumerate the coordinates on all cut edges, inserting basis vectors on incoming edges and reading the indicated outgoing coordinates. By bilinearity summing over these choices recovers the product, at polynomial cost for a constant number of cuts.
+
+Order pieces so that few variables need to be remembered. Give pieces independent uniform labels in $1,\ldots,J$. At a label boundary with prefix probability $p$, a variable touching $d\ge1$ distinct pieces occurs on both sides with probability
+$1-p^d-(1-p)^d\le1-2^{1-d}$. An ignored variable costs zero. At least half the variables touch at most $\lceil2c\rceil$ pieces. Thus the expected number remembered is at most $(1-\theta)b$ for a constant $\theta>0$ depending only on $c$.
+
+Changing one label alters that count or the weight of a label class by at most the piece weight. Each variance is at most the sum of squared weights, at most $2c\beta b^2$, by successive conditional expectations. Take $J>8c/\theta$ and then $\beta$ sufficiently small. Chebyshev and a union bound give simultaneous deviations at most $\theta b/8$ at all boundaries and for all class weights. Ordering by labels therefore leaves a constant fraction saving even during any one class, including newly read variables.
+
+\newpage
+{\small\sffamily\bfseries\color{teal}10 \quad CONTRACTION CONTINUED\par}
+\smallskip
+{\LARGE\sffamily\bfseries\color{ink}Couple the two seeds before comparing cells\par}\medskip
+Try the constant number of piece orders, or guess a valid order. Maintain a sorted table of partial sums indexed by variables appearing on both sides. Extend by all settings of newly read variables in the next piece, multiply by its value and sum out finished variables by sorted merging. Multiply by two for every ignored variable at the end. All records before merging obey the same exponent bound. Bit lengths remain polynomial by the argument on page 9 with fresh coefficient copies for each factor. This proves the lemma on fixed tapes.
+\end{proof}
+
+\begin{lem}\label{couple}
+For fixed $i,j,h$ the coupled seeds of page 6 are signed projections of $m\le r$ free parameters, with one parameter assignment for each pair $(a,u)$ used in the sum. For disjoint selected cells, nonempty ordered pairs of endpoint cells give disjoint subcubes of this parameter space.
+\end{lem}
+\begin{proof}
+Use independent active seed bits on the two sides. Equal addresses impose equations between two bits up to sign, pins or constant tests. Propagate parities in connected components. An inconsistency discards the pair. Every unpinned component contains an active coordinate from both sides. Its value is determined by the common address. Thus the number of free components is at most $\min(d_i,d_j)$, and every setting gives one distinct common address. Adjoin $D=r-\min(d_i,d_j)$ parameters for $u$. Each ignored coordinate on each side reads a signed parameter. A cell condition only pins the parameters further. A parameter assignment has unique seed endpoints, so it reaches at most one ordered pair of selected cells.
+\end{proof}
+
+This is the improvement over the two independent fibers in U3586. The exact independent average could involve as many as $2r$ free variables. The coupled comparison always has at most $r$ variables before restriction. Lemma~\ref{mix} pays explicitly for the change in soundness. Holding one ignored suffix fixed without paying for disagreement there would be unjustified.
+
+\pg{11 \quad FIRST LAYOUT}{Arbitrary disjoint cells with different sizes}
+Fix $0<\gamma<1/2$. Permit cells of varying codimension $t_E$ and arbitrary pinned coordinates, subject to
+\[
+                  t_E\le(1/2-\gamma)n,\qquad l_E=r-t_E.
+\]
+We show a verification cost of $2^{r-\Omega_\gamma(n)}$ times a polynomial in $n+W$, including validation of the supplied domains.
+
+\hd{Within one cell}
+Each expanded product in $D_0$ has at most $6l_E$ leaves. Lemma~\ref{contract} applies on $l_E$ variables with $c=6$. Multiply the saving by the identity $\sum_E2^{l_E}\le2^r$. In the integer case $c=2$ suffices and in the positive real case $c=4$ suffices. Smaller degree changes the contraction cost without assuming any similarity of the individual tree shapes.
+
+\hd{Between two cells}
+There are at most $2^{(1/2-\gamma)n}$ selected cells by disjointness. Check disjointness directly on all pairs, rejecting excessive headers before the scan. For every pair of occurrences and every shift examine every ordered cell pair in Lemma~\ref{couple}. If the remaining subcube has dimension $v<\gamma n$, enumeration over all such pairs costs at most
+\[
+                  2^{(1-2\gamma)n}\,2^{\gamma n}
+                  =2^{(1-\gamma)n}
+\]
+times a polynomial factor. Otherwise the two score factors have at most $2r$ leaves on $v\ge\gamma n$ bits. Even when a square uses the same score twice, the leaf bound still holds. Apply Lemma~\ref{contract} with $c$ fixed in terms of $\gamma$. For fixed occurrences and shift the sum of $2^v$ over compatible pairs is at most $2^r$ by disjointness. There are only polynomially many occurrences and shifts.
+
+Nested scans copying one current cell and the relevant two descriptions suffice. All computational costs mentioned here and on pages 13--14 include nondeterministic guesses and explicit numerical coefficients. In particular, a sufficiently small exponential bound on $W$ can be allowed. The affine change from a sign to its bit adds only a constant feature and halves the error. The earlier exponent budget in U3590 used $t<(1/3)n$ with fixed slack.
+
+\pg{12 \quad SECOND LAYOUT}{Most common choices of the free coordinates}
+Now select one $l$-set $F$ of free seed coordinates, using different assignments on its complement. Put $q=l^2/r$. For a coupled parameterization with $m>3r/4$, call a parameter simple if it occurs in at most two slots among the two seed strings, counting the slots separately. It survives if all its coordinate positions lie in $F$. Call $F$ suitable if for every such occurrence pair at least $q/400$ simple parameters survive. Shifts change signs only.
+
+\begin{lem}\label{layout}
+For sufficiently large $q$, a uniform $F$ is suitable except with probability at most $\poly(n)\exp(-\Omega(q))$. Suitability is checkable from the projections in polynomial time.
+\end{lem}
+\begin{proof}
+There are $2r$ slots so more than $r/12$ parameters occur at most twice. Each parameter occurs at least once. Identify the same coordinate position on the two copies. A simple parameter occupies at most two positions and each position meets at most two parameters. Greedy selection therefore yields at least $r/36$ simple parameters on disjoint position sets.
+
+First retain positions independently with probability $l/(2r)$. The survival indicators on the greedy list are independent, with total mean at least $q/144$. The elementary Chernoff bound gives probability $\exp(-\Omega(q))$ of retaining fewer than $q/400$. The probability of retaining more than $l$ coordinates is $\exp(-\Omega(l))$. If at most $l$ were retained, enlarge uniformly to size $l$. Otherwise draw a fresh uniform $l$-set. The result is uniform by symmetry and enlargement preserves survival. Union bound over the polynomially many pairs. Counting qualifying components gives the stated check.
+\end{proof}
+
+The estimate concerns the fraction of coordinate \emph{layouts}, not the seed fraction in a given layout. One first chooses a suitable layout. The argument on page 15 will then hold for every perfect assignment and every selected set of its cells. It imposes no intermediate predictors on a path of coordinate exchanges, unlike the weighted visit bounds of U3598. It does not cover every possible common layout at these small scales.
+
+\pg{13 \quad ENUMERATION}{Avoid the quadratic scan over the pinned words}
+Fix a suitable common layout, and let $m$ be as on page 11. For a given occurrence pair and shift, the parameters touching the complement of $F$ on either side form a fixed set $J$. Each assignment to $J$ specifies exactly one pair of pinned words. Conversely that pair determines the assignment, since every parameter in $J$ occurs at such a position. Inconsistent pairs therefore never need to be visited. With $v=m-|J|$, this enumerates precisely $2^{m-v}$ pairs of cells before filtering.
+
+Generate requests for the two descriptions using their pinned words and a common pair identifier. Sort the requests, merge with the supplied data and return the answers to pair order by another sort. Discard pairs with a missing endpoint. A repeated request pays for an actual copy. Uniqueness of cell words checks disjointness in this layout.
+
+\hd{When $m\le3r/4$}
+Even direct enumeration for each pair takes only $2^{3r/4}\poly(n+W)$ total time for those occurrences and shift.
+
+\hd{When $m>3r/4$}
+At least $q/400$ simple parameters survive, so $v\ge q/400$. In a product of two read-once features a simple parameter touches at most four leaves, even if the product squares a single feature. Fix the other parameters and apply Lemma~\ref{contract} to the simple ones. Multiplying by $2^{m-v}$, the total cost including the filtered join is at most
+\[
+                       2^{r-\Omega(q)}\poly(n+W).
+\]
+Within-cell tests take $2^{r-\Omega(l)}\poly(n+W)$, and $q\le l$. Thus read-once features permit any $l\ge C\sqrt{r\log n}$ and $W\le 2^{\delta q}$ for sufficiently large $C$ and small $\delta>0$.
+
+For repeated variables with at most $l$ leaves per feature, the same conclusion with new constants holds whenever $l\ge\gamma r$ for fixed $\gamma>0$. In this range $2l/v\le800/\gamma$. Apply Lemma~\ref{contract} on all $v$ variables. We do not extend this last argument to unlimited concentration on the surviving parameters when $l=o(r)$.
+
+\pg{14 \quad SIMULTANEOUS LOWER BOUND}{Approximating the actual queried answers}
+For either verifier, a cell is easy for a perfect table if every answer occurrence has error at most $\epsilon=s/(1000N^2)$ in its applicable norm from page 8, with the indicated feature budget per occurrence and cell. Use complete answers including auxiliary roles when testing the exact-one translation.
+
+\begin{thm}\label{density}
+Fix $0<\gamma<1/2$. There is one infinite sequence of YES lengths on which every sufficiently large length has the following properties. For every perfect table, disjoint easy cells in each regime below have total seed mass at most $2s$. The claim is eventually simultaneous for each fixed choice of constants with suitable size exponents.
+\[
+\begin{array}{lll}
+\toprule
+\text{Free bits or codimension}&\text{Feature use}&\log W\text{ at most}\\ \midrule
+t_E\le(1/2-\gamma)n &\text{repetitions}&\delta_\gamma n\\
+l\ge\gamma r,\ F\text{ suitable}&\text{repetitions}&\delta_\gamma n\\
+l\ge C\sqrt{r\log n},\ F\text{ suitable}&\text{read once}&\delta l^2/r\\
+\bottomrule
+\end{array}
+\]
+Here a cell has at most its number of free bits in leaves per feature. In the last row read once means at most one use per bit per feature.
+\end{thm}
+\begin{proof}
+Use one nondeterministic checker with a time cap of $O(2^n/n^2)$ for the new tests, including all parsing. Guess one verifier, layout, cell data and scores. Check all the claimed structure. Guess tensor cuts and orders if needed, but execute all sums exactly. A slow branch times out and rejects. By Lemma~\ref{round} no NO length is accepted. On any counterexample to a row, witnesses with dyadic weights as on page 9 give $e\le2\epsilon$ and the test succeeds by Lemma~\ref{error}. The preceding costs absorb all polynomial factors, including $r-n=O(\log n)$, after choosing the constants. A counter can be decremented on a dedicated tape, with extra polynomial factors absorbed in the estimates.
+
+If only finitely many YES lengths were missed, hardwire them to contradict the unary hierarchy. The same holds after taking the union with the other unconditional fast tests below. This fixes the common sequence without choosing a different machine for each $\gamma$.
+\end{proof}
+\pg{15 \quad BACKWARD CHECK}{Reuse the seed sets as well as the gates}
+For a supplied failure circuit $B$ we certify a subset of seeds forcing $B=0$. This uses a deterministic decomposable representation, with explicit justifications for all disjoint unions. Certified knowledge compilation provides related equivalence and counting methods \cite{cpog}. We need only one-sided coverage and gate entailment.
+
+\hd{Acyclic set definitions}
+A node $v$ has a coordinate scope $I_v$ and a set $X_v\subseteq\bits^{I_v}$. Base nodes encode one coordinate with a fixed value, or the empty word on empty scope. Products have disjoint child scopes and take their Cartesian product. Unions have equal child scopes and take their ordinary set union. The root has full scope. The empty certified subset is allowed as a separate case.
+
+\hd{A separate acyclic list of facts}
+A fact $(v,g,b)$ means that wire $g$ has bit $b$ on every full seed extending a member of $X_v$. Allow the following rules, citing only earlier facts.
+
+\textbf{Base and local gates.} Use the input bit at a base node or a constant gate. At a node, earlier signed facts there may force a gate by its truth table. More generally use the U3588 fragment rule with at most $\lceil\log(n+2)\rceil$ actual bounded-fan-in gates ending at the target. Cut at any supplied earlier signed boundary wire. Treat every other external input as free, identifying repeated wires. Check that the output is forced on all completions. Fragments mention only actual dependencies and cannot redefine the computation.
+
+\textbf{Products.} Inherit any fact from a factor, since every product assignment restricts to a member of that factor.
+
+\textbf{Unions.} Inherit a fact proved on both children with the same bit.
+
+\hd{What must be certified}
+For each union, supply a common wire with opposite facts on the two children. Input wires are allowed. At the root prove the output of $B$ is zero. The separation test is required even if no later gate proof uses the union. The order of the fact list is independent of the order of the set definitions.
+
+\pg{16 \quad COUNT AND COST}{Verify disjointness without assuming it}
+\begin{lem}\label{dag}
+These rules certify exactly the claimed number of covered seeds and imply that all of them pass. If $R\le2^r$ counts the explicitly supplied circuit bits and all set, fact, port, fragment, provenance and reference records across the constraints, the verification costs $R\poly(n)$ on fixed tapes.
+\end{lem}
+\begin{proof}
+First interpret every union as an ordinary union, allowing overlap. In this interpretation all facts are sound by induction in their proof order. A fragment's actual boundary is one of its tested completions. Inheritance is sound by the meanings of product and union. In particular an overlap at a union would have a full seed extension giving two different actual values to the same wire. The separation proofs now establish disjointness. Therefore the base counts are one, product counts multiply and union counts add. The root count is exact and all counted seeds pass.
+
+Guess the counts in at most $r+1$ bits and check each arithmetic equality and scope equation. The indexing procedure on page 4 verifies the topological orders, occurrence references and all fact dependencies by sorting requests by their referenced keys and merging with the defining rows. Charge the certificates of separation. Constant fan-in bounds the external ports of a local fragment by $2\lceil\log(n+2)\rceil$, giving polynomial checking cost per occurrence. Wire identifiers, scopes, counts and record numbers have polynomial bit length under the cap. A fixed number of tapes implements merge sorting by doubling runs. No scan proportional to circuit size is required per use.
+\end{proof}
+
+With $p_C$ the certified fraction for each constraint, accept when
+\[
+                \sum_C(1-p_C)<1-s,\qquad R\le 2^n/n^K              \tag{2}
+\]
+for a sufficiently large fixed $K$. The first inequality is the union bound and the second meets the deadline. Use the same $A$ throughout. Copies of its gate data needed for different tests add only a polynomial factor. The record count can vary with every test. The earlier U3588 format remains a separate option. In particular, a flat slice proof can use facts outside the slice's own coordinate scope, and we do not presume a linear translation of every such proof.
+
+\pg{17 \quad ADVERSARIAL CHALLENGE}{Cost along an adaptive sequence of pins}
+\begin{thm}\label{adverse}
+On the hard lengths of Theorem~\ref{density}, after including (2) among the tests, each $A$ of charged size at most $2^{n-1}/n^K$ has a constraint $C$ on which no shared proof of at most
+\[
+                 B_*=\left\lfloor 2^{n-1}/(Mn^K)\right\rfloor
+\]
+records certifies a fraction greater than $1-(1-s)/M$.
+\end{thm}
+\begin{proof}
+Otherwise select one such proof per constraint and combine their costs. Both inequalities in (2) would hold. The union of the checking machines still has the required time bound. The result applies separately to either verifier.
+\end{proof}
+
+Fix this $C$, put $\eta=(1-s)/(2M)$, and consider any adaptive binary decision tree choosing which seed bit to reveal next, without repetitions along a path. At depth $d$ call the prefix cheap if it admits a full-scope proof contained in its prefix cube, proving its prefix bits as well as the output, covering at least $1-\eta$ of the cube at cost at most
+\[
+                 \frac{B_*2^{-d}}{c(r+1)}                      \tag{3}
+\]
+for a sufficiently large fixed $c$. Even at depth zero at least one record must be charged.
+
+\begin{prop}\label{path}
+For every such strategy at least an $\eta$ fraction of seeds encounter no cheap prefix, including the final node.
+\end{prop}
+\begin{proof}
+Stop at the first cheap prefix on each successful path. The retained cubes are disjoint, so their $2^{-d}$ weights sum to at most one. Join their proofs by the pruned decision tree, contracting unary vertices. At a binary split, the two groups force opposite values of its queried bit. Pass all earlier prefix facts and output zero upward through unions. This takes $O(r+1)$ additional records per retained prefix. As every retained proof has at least one record, (3) pays for the total within $B_*$. If fewer than $\eta$ of seeds escaped, coverage would exceed $(1-\eta)^2>1-2\eta$, contradicting Theorem~\ref{adverse}.
+\end{proof}
+
+The adversarial seeds may change with the strategy.
+
+\pg{18 \quad A STRICT COMPARISON}{Two different circuits for the same parity}
+Consider a supplied circuit on odd $m\ge3$ inputs, with the local scale $n=m$. Put $e_j=x_{j-1}x_j$ for $2\le j\le m$. With distinct gates for the two chains, define
+\[
+ H_1=G_1=0,\quad H_j=H_{j-1}\oplus e_j,\qquad
+ G_j=G_{j-2}\oplus(e_{j-1}\oplus e_j)\quad(j\ge3\text{ odd}).
+\]
+The fixed failure output $B=H_m\oplus G_m$ is always zero. This is the failure graph for the supplied assignment $A=B$ and the unit asking $A(z)=0$. It can also be used as the failure bit of $\ee(A(z),0,1)$ with the two other outputs fixed. The example concerns the displayed gate graph.
+
+\begin{thm}\label{sep}
+A shared set proof of the whole cube uses $O(m)$ constant-arity node and fact records, with scopes and identifiers charged in their actual bit lengths. In the flat format on pages 9--13 of \cite{paired}, coverage even greater than $m^{-10}$ needs $2^{\Omega(\sqrt m)}$ records on this fixed graph. Full flat coverage is attainable with $2^{O(\sqrt m)}$ records.
+\end{thm}
+\begin{proof}
+At odd $j$ keep the nonempty states on the prefix through $j$ specified by $(x_j,H_j)$. Prove both $H_j$ and $G_j$ equal the state bit. The initial states are singletons. For an advance of two positions take products with the two newly fixed input bits. The previous last bit and new bits determine both edge terms. The two gate chains can now be evaluated, giving the same new parity.
+
+For one new state, group the predecessor products by the previous last bit and the intermediate bit. For each such pair, the required previous parity is unique. Within one previous last-bit group join by the intermediate input as separator, then join the groups using the previous last input as separator. Omit empty groups. The new last bit and both parity facts pass through every union. This uses constant work per stage. At the end prove $B=0$ on each state. Join by parity within each last-bit group and then by last bit. This proves the upper bound on shared records.
+
+\newpage
+{\small\sffamily\bfseries\color{teal}19 \quad THE FLAT LOWER BOUND\par}
+\smallskip
+{\LARGE\sffamily\bfseries\color{ink}A short fragment cannot compare both chains\par}\medskip
+Recall the flat rules. Each leaf is a product of explicitly listed assignments to a partition of the input coordinates. To justify output zero at a leaf, use a direct common proof or choose one block and prove that value separately for every assignment of that block, using earlier common facts. A gate follows by a truth table or by an actual fragment of at most $w=\lceil\log(m+2)\rceil$ gates, with signed boundary facts and unrestricted completions otherwise. In either of the flat disjointness rules the mass covered by $R$ records is contained in at most $R$ such boxes.
+
+For a large $m$ follow the $H$ input backwards in the last inference of the output proof. The fragment must stop at an external prefix wire $H_j$ with $j\ge m-w$. This wire is distinct from every right-chain wire and from all $e_i$. If its sign were free, one could flip that boundary value alone and recompute the fragment, flipping the output. Off-path total gates cannot impose a constraint on that free input. A supplied internal fact cuts out its defining gate and acts as a sign. Hence some such $H_j$ is constant on the box or on the current block slice. The index may depend on the slice.
+
+A box of mass at least $m^{-10}/R$ exists. Fix the last $w+1$ bits on this box to a most frequent suffix. The result is still a product with log volume at least $m-d$, where
+\[
+                     d=\log R+10\log m+w+1.
+\]
+Throughout it $H_m$ differs from each such $H_j$ by a constant from the suffix, so it depends on at most one block. This includes the case of a common proof. Keep all $k$ original blocks, even if some lists shrink to singletons.
+
+Group the blocks into two sides so at least half the path edges joining distinct blocks cross. Such a cut exists by random coloring. There are at least $k-1$ transitions between blocks along the path. On the resulting rectangle $X\times Y$, the mixed four-point difference of $H_m$ vanishes because it depends on just one side. Its cross matrix $D$ over $\mathbb F_2$ records exactly the crossing path edges.
+
+\newpage
+{\small\sffamily\bfseries\color{teal}20 \quad THE MATCHING UPPER BOUND\par}
+\smallskip
+{\LARGE\sffamily\bfseries\color{ink}Where the exponential cost enters\par}\medskip
+The crossing subgraph is a disjoint union of paths. Taking alternating edges in each path gives a matching of at least half the crossing edges. The submatrix on its matched vertices has a unique perfect matching, because two would produce an alternating cycle in a forest. Its determinant over $\mathbb F_2$ is one. Thus $\operatorname{rank}(D)\ge(k-1)/4$, writing $\operatorname{rank}$ for binary rank.
+
+Take the two linear spans of differences from fixed representatives of $X$ and $Y$. The mixed difference says that these subspaces are orthogonal under $D$. Their dimensions sum to at most $m-\operatorname{rank}(D)$ by rank-nullity. Each dimension is at least the logarithm of the corresponding side size. Consequently
+\[
+           m-d\le\log(|X|\,|Y|)\le m-\operatorname{rank}(D),
+           \qquad k\le4d+1.
+\]
+Every original block list has length at most $R$, so $m-d\le(4d+1)\log R$. Substitution of $d$ yields $\log R=\Omega(\sqrt m)$.
+
+For the reverse bound divide the path into $O(\sqrt m)$ consecutive blocks of length $O(\sqrt m)$ ending at odd positions. Group each block's words by first bit, last bit and parity of internal edges. The vectors of these labels define at most $8^{O(\sqrt m)}$ boxes. At each block the previous last bit, new first bit and internal parity fix the next boundary parity. Given the previous boundary facts, each word in the block permits actual local evaluation of both chains until the next odd boundary. Publish the common boundary facts, starting from the first bit and zero accumulators, and finally output zero.
+
+A binary classification tree on the block labels separates these boxes by their differing block projections. Explicit enumeration of each block's words and polynomial local evaluation per word preserve the claimed upper bound. This proves Theorem~\ref{sep}.
+\end{proof}
+
+The linear shared record construction does not imply a lower bound for an optimal implementation. A semantic simplifier can replace this particular output by zero. The purpose is to distinguish proof costs while the graph is held fixed.
+
+\pg{21 \quad UNRESTRICTED LOCAL CIRCUITS}{An additional route under a collapse}
+Use either verifier and a suitable common layout. Put $q=l^2/r$ and require $q\ge\log^2(n+2)$. In selected cells of total mass above $2s$, supply one ordinary Boolean circuit per answer occurrence of length at most $H$, with
+\[
+        \log(n+H+2)\le q/\log\log(n+4).                         \tag{4}
+\]
+No depth or fan-out restriction is imposed. Check that every local constraint always passes, and no coupled comparison with both endpoints selected ever gives different bits. These are explicit SAT emptiness tests on the local inputs by gate clauses. The descriptions are guessed before these checks. Each candidate is Boolean.
+
+\begin{lem}\label{collapse}
+The circuit option is sound. Under $\NP=\mathsf{coNP}$ its admission has a nondeterministic $O(2^n/n)$ checker. Under $\PP=\NP$ each supplied check can instead be decided deterministically in polynomial time in its own description.
+\end{lem}
+\begin{proof}
+All losses are zero, except the mixing allowance in (1). This certifies value greater than $s$. Under either assumption the absence of an error in one local check can be verified in the indicated way with cost $(n+H+2)^a$ for a fixed $a$. Use ordinary binary gates with actual written wires. The order of all guesses is consistent since references resolve to fixed descriptions.
+
+Use the enumeration of page 14. At most $2^{r-l}$ local cells are checked per constraint. Each pair with $m\le3r/4$ requires at most $2^{3r/4}$ checks per shift. Otherwise $v\ge q/400$ and at most $2^{r-q/400}$ checks suffice. This includes generation of keys for the merges. Polynomial overheads for occurrences, shifts, sorting and local witnesses give total time
+\[
+              2^{r-q/400}(n+H+2)^{O(1)}
+\]
+for all large $n$. Condition (4) eventually absorbs every fixed exponent and $q\ge\log^2(n+2)$ absorbs the seed overhead. Integer thresholds may use conservative ceilings on the logarithms, fixed as part of the checker. Finite exceptions can be decided separately.
+\end{proof}
+
+Exact small circuits on all the required restrictions of a single perfect table give passing data. Arbitrary independent local circuits still have to meet the consistency checks.
+
+\pg{22 \quad ROBUST CIRCUIT TEST}{An average error allowance for ordinary gates}
+Keep (4), the layout and $\mu>2s$. Put $\tau=s^2/(10^4 N^3)$. Let $D'_0$ count violated constraints on selected seeds with mass $2^{-r}$ per violation. This replaces numerical loss in (1) since every answer is a bit. For each constraint on a cell and each comparison on a compatible pair for one shift, let $p$ be its failure probability on the remaining uniform parameters. Guess a multiple $b$ of $\tau/4$ in $[0,1+\tau/4]$. Charge $b+\tau/2$ in place of $p$ with its original mass. Require the resulting totals to be at most $N\tau$ and $N^2\tau$, respectively.
+
+\hd{Certifying the charges}
+Use the covering argument of Sipser, G\'acs and Lautemann \cite{sgl}. Take $L=\lceil(n+2)^2(8/\tau)^2\rceil$ independent trials, and accept a trial string if its failure rate is at most $b+\tau/4$. Write $a$ for the string length, padding by one bit if necessary. Guess $a+1$ XOR translates of this accepting set whose union covers the cube. Check coverage universally.
+
+If $p\le b$, the rejecting fraction is at most $\exp(-L\tau^2/8)$ by Hoeffding. Random translates leave fewer than one string uncovered in expectation. If $p>b+\tau/2$, the accepting fraction is at most the same exponential, less than $1/(a+1)$ for large $n$ since $a\le Lr+1$. Coverage is then impossible. Use this test only above a fixed cutoff. The universal test on the supplied translates is in coNP on its local data. Hence Lemma~\ref{collapse}'s conditional time analysis applies, including the polynomial cost for the guessed translates.
+
+\begin{prop}\label{robust}
+This option is sound. It admits all large instances having local circuits as above with
+\[
+       \sum_i \Pr_z[z\in U,\ f_i(z)\ne P(q_i(z))]\le N\tau/16
+\]
+for some perfect table $P$.
+\end{prop}
+\begin{proof}
+The charged bounds in (1) deduct at most $N\tau+s\sqrt{0.0014}<s$. Conversely, a local violation needs at least one wrong bit. Marginal domination on page 8 gives $D'_0\le N\tau/16$ and $D_1\le N^2\tau/8$. Round each true rate up to the next grid point, adding at most $3\tau/4$ including the charge margin. The total masses before multiplication by rates are at most $N$ and $N^2$. Both bounds fit.
+\end{proof}
+
+\pg{23 \quad ERROR PRODUCER}{What a successful upper bound would imply}
+A canonical printer runs on $1^n$ in $2^{O(n)}$ deterministic time. It skips or prints the lexicographically first perfect $X$ for the original $\Phi_n$, skips on NO lengths and prints infinitely often. By Lemma~\ref{extension} the two problems use the same first assignment on original variables.
+
+Write $\Good(n)$ for admission by the time-capped score checks, the shared proof test (2), either local circuit option of pages 22--23, or the previous verifier of \cite{paired} at its original parameters. The previous test can be replaced throughout by any sound fixed nondeterministic $O(2^n/n)$ test, including the empty test. Retaining it gives the comparison with U3590's manuscript. Define each local circuit option by its mathematical checks, independent of whether a fast solver exists.
+
+\hd{Hypothesis $\Hnew$ \ \ (open)}
+For every canonical printer there are infinitely many printing lengths with $\Good(n)$. The admitted answer need not be the printed one.
+
+\begin{thm}\label{main}
+If $\Hnew$ holds then $\PP\ne\NP$. The previous $H_{\rm joint}$ implies $\Hnew$.
+\end{thm}
+\begin{proof}
+Suppose $\PP=\NP$. By Lemma~\ref{collapse}, Proposition~\ref{robust} and the unconditional checks, $\Good$ has a sound nondeterministic checker meeting the hierarchy deadline. Thus infinitely many YES lengths lack admission. On inputs padded to $2^n$ ones this checker is in NP, hence its language is in P under the supposition. Existence of a perfect assignment extending a prefix is also in padded NP by guessing the entire table and enumerating the seeds.
+
+Skip when no solution exists or $\Good(n)$ holds. Otherwise extend the prefix in order, choosing zero whenever a perfect extension is possible. Even $2^r$ sequential padded decisions take total time $2^{O(n)}$. This canonical printer prints infinitely often and never on a good length. The contradiction proves the first assertion. The old option proves the second by inclusion.
+\end{proof}
+
+The implication may be vacuous if no canonical printer exists. The representation separation on page 21 does not prove strict weakening of the two hypotheses for this fixed verifier. In particular, the added local circuit test need not have an unconditional fast checker.
+
+\pg{24 \quad JOINT ADVERSARIAL CRITERION}{Exclusions on the starting cells alone}
+The prediction argument of U3610 \cite{hc} combines with the new sparse comparison. We need no exclusion tests for intermediate coordinate exchanges or terminal address cells. The price is a suitable layout, the scale of (4) and a smaller allowed prediction error.
+
+\begin{prop}\label{hc}
+Suppose every canonical printer has infinitely many printing lengths with the following data for either verifier. Select cells of mass $>2s$ as on page 22, a common perfect table $P$, and a test on labeled addresses in a fixed level of the polynomial hierarchy with advice of length $K$. It accepts all samples from $P$, rejects conflicts and has permutation-invariant acceptance preserved by deletion. Use a fixed test algorithm along the subsequence. Let $d,u\ge1$ be integers with
+\[
+            \log(n+K+d+u+2)\le q/(\log\log(n+4))^2 .
+\]
+At each selected cell and occurrence let $M'$ count the distinct reached addresses and $k=\lceil M'/\lceil16/\tau\rceil\rceil$. When $k\ge 2d^2$, require that in every $k$-subset a uniform ordered tuple of $d$ distinct addresses has some rejected labeling with probability at least $1/u$. Then $\PP\ne\NP$.
+\end{prop}
+\begin{proof}
+Assume equality. As in U3610, small sites use lookup. Otherwise consider any distribution with atoms at most $1/k$. Round $k$ times its probabilities to a $k$-subset by moving two fractional entries randomly to endpoints at fixed sum and means. Distinct-entry product expectations never increase by concavity. Hence $d$ independent draws admit some rejection with probability at least $(k)_d/(uk^d)\ge1/(2u)$, using the falling factorial.
+
+For $2d$ draws, the family of accepted words shatters at least its cardinality in position sets. Split by the last bit and induct on the union and intersection of the two sections. A uniform subset has size at least $d$ with probability at least half. By deletion, the preceding rejection bound implies fair labels fail with probability at least $1/(4u)$. Switching to true labels one at a time and fixing the other positions yields advantage at least $1/(8du)$ by predicting the uniquely accepted bit, breaking ties fairly.
+
+Finite minimax gives a mixture with this advantage except on fewer than $k$ points. A majority of $O((r+1)d^2u^2)$ draws works everywhere else by a union bound. Under equality each test has polynomial cost. Charging contexts and advice still fits (4) eventually. Each projection is uniform on its image, so the error is below $\tau/16$. Apply Proposition~\ref{robust} to the avoiding printer constructed in Theorem~\ref{main}.
+\end{proof}
+
+\pg{25 \quad GAP AND ORACLES}{Why the last step still needs new information}
+\hd{A precise sufficient construction}
+If every printer has infinitely many outputs with a suitable layout, $q\ge\log^2(n+2)$ and more than a $2s$ fraction of its cells admitting exact local restrictions of one perfect assignment within (4), then Theorem~\ref{main} gives the separation. For example, take $l$ a positive fixed fraction of $r$. Polynomial-size circuits would fit easily. A polynomial-time algorithm on the expanded formula, however, may use $2^{cn}$ operations and its output need not admit small local restrictions. The average error bound of Proposition~\ref{robust} also suffices.
+
+In particular, either $\NP\ne\mathsf{coNP}$ or infinitely many YES lengths defeat even that approximate circuit option for every perfect table. Otherwise Lemma~\ref{collapse} and page 23 would decide $L$ within the forbidden time, up to finitely many exceptions. This dichotomy does not decide which case holds.
+
+\hd{Testing the fragment inference}
+Freeze the original instances. In an auxiliary lift, allow an oracle gate as one fragment vertex, charging all wires. Require semantic forcing under every completion as before. In a second lift allow a multilinear extension on Boolean points. As in U3591, take a tagged oracle $O$ with an exponential-space complete component and a component for the bits of the first perfect table, returning zero in the absence of a solution. The latter is in exponential space by enumeration. The positive extension is computed with the constant-size gadgets of page 3.
+
+On YES lengths use the table tag in $A$. For the original verifier each clause failure uses only constantly many oracle gates and ordinary combining gates. A single full domain, built as a product of the two-value sets for all seed bits, and one semantic fragment per clause suffice. The two-value unions are separated by their own input wire. All records fit (2) eventually. Yet
+\[
+                \PP^O=\NP^O=\NP^{\widetilde O}=\mathsf{EXPSPACE}.
+\]
+Indeed, at an arbitrary explicitly encoded finite-field query sum the multilinear interpolation over Boolean points in exponential space. Nondeterministic branches can also be enumerated in that space. The complete tag supplies the converse. This is the separation direction of \cite{aw}.
+
+The lifted implication fails even with just the shared proof test. The ordinary verifier enumerated only logarithmically many external ports per fragment. One oracle gate can expose every input bit. This limits substitution. The missing upper bound and both barrier escapes remain open.
+
+\pg{26 \quad SOURCES}{Proof dependencies and reproducibility}
+The fixed unary source and oracle comparison follow U3495 and U3591. The score models, contraction argument and flat proof rules build on U3586--U3590 \cite{paired}. The weighted layout result U3598 uses additional visits and a different quantifier on layouts. The ledger gives paths, comparisons and costs. The accompanying checks are finite tests of the gadgets, loss, shifts and path construction. They give no evidence for the printer hypothesis.
+
+\begingroup\small
+\begin{thebibliography}{10}
+\bibitem{chen} L. Chen. \href{https://chen-lijie.github.io/documents/Che19-journal-version.pdf}{Non-deterministic quasi-polynomial time is average-case hard for ACC circuits}. Journal version, Section 5.1, Lemmas 5.1--5.2.
+\bibitem{zak} S. \v{Z}\'ak. \href{https://doi.org/10.1016/0304-3975(83)90015-4}{A Turing machine time hierarchy}. Theoretical Computer Science 26 (1983), 327--333.
+\bibitem{bsv} E. Ben-Sasson and E. Viola. \href{https://eccc.weizmann.ac.il/report/2014/017/}{Short PCPs with projection queries}. ICALP 2014.
+\bibitem{schaefer} T. Schaefer. \href{https://www.khoury.northeastern.edu/home/lieber/courses/csg260/f06/materials/papers/max-sat/p216-schaefer.pdf}{The complexity of satisfiability problems}. STOC 1978.
+\bibitem{bias} J. Naor and M. Naor. \href{https://www.wisdom.weizmann.ac.il/~naor/PAPERS/bias.pdf}{Small-bias probability spaces: efficient constructions and applications}. SIAM Journal on Computing 22 (1993).
+\bibitem{ag} N. Alon, O. Goldreich, J. H{\aa}stad and R. Peralta. Trace construction as presented in S. Lovett, \href{https://cseweb.ucsd.edu/~slovett/teaching/WI17-CSE291/5-pseudorandomness.pdf}{CSE 291, Pseudorandomness}, Theorem 3.1.
+\bibitem{cpog} R. Bryant et al. \href{https://arxiv.org/abs/2501.12906}{Certified knowledge compilation with application to formally verified model counting}. Preprint, 2025.
+\bibitem{sgl} M. Bun. \href{https://cs-people.bu.edu/mbun/courses/535_F26/lectures/lec17.pdf}{Lecture 17, BPP and the polynomial hierarchy}. Boston University, Fall 2026. Theorem 1 and Lemma 2.
+\bibitem{hc} \href{https://github.com/j15marti/pvsnp/blob/966e97372ee3834879ae29d60c448b67f9ddf93f/latex/HC65/HC65.tex}{HC65, Adversarial labels on dense sets of proof queries}. Lemmas 1--2, 22 December 2026.
+\bibitem{cas} \href{https://github.com/j15marti/pvsnp/blob/966e97372ee3834879ae29d60c448b67f9ddf93f/latex/cas18_sparse_times_2026-12-22/CAS18_Sparse_Times.tex}{CAS-18, Sparse computation tests}. Proposition 9, 22 December 2026.
+\bibitem{paired} \href{https://github.com/j15marti/pvsnp/blob/21d4255ed3260201a3353fb59500d72a51c441b5/latex/paired_verification_2026-12-22/Paired.tex}{Verifying a candidate SAT assignment from both directions}. Prior manuscript, 22 December 2026, pp.\ 5--18.
+\bibitem{aw} S. Aaronson and A. Wigderson. \href{https://www.scottaaronson.com/papers/alg.pdf}{Algebrization: A new barrier in complexity theory}. ACM Transactions on Computation Theory 1 (2009), Definition 2.3.
+\end{thebibliography}
+\endgroup
+\end{document}
