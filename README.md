@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## CL45–CL49 · Subtracting the coordinate score · December 22, 2026
+
+[Paper](latex/CL45_centered_tests/CL45.pdf) · [LaTeX](latex/CL45_centered_tests/CL45.tex) · [Checks and provenance](latex/CL45_centered_tests/)
+
+**Conditional only. CL44 H implies R, and R implies NP is outside P/poly. R is open.** CL46 subtracts a matched coordinate on each pair and bounds the exponential moment of the difference. The sample count is linear in inverse margin for fixed policy index length. Following HC59, the selector can use the full tape to pick a policy and prefix and delete scores within budget.
+
+With $u=\lceil\log_2 M\rceil$ and $s=\lceil\log_2 u\rceil$, H requires $\log_2 S_M=\Omega(u^{3/2}/s)$ by the new analysis. R requires $\Omega(us)$ and already follows from $\Omega(us^2)$ along a subsequence. This separates the budget requirements for hypothetical sizes. Strict logical weakening for actual minimum sizes is unknown. Neither oracle barrier is resolved.
+
 ## From one-bit compression to a fixed statistical test
 
 [Conditional proof](latex/bias/Bias.pdf) · [LaTeX](latex/bias/Bias.tex)

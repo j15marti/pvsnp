@@ -1,0 +1,7 @@
+id,ingredient,source,status
+CL45,two cutoffs,CL30 and CL40 and CKR section 2,derived
+CL46,paired coordinate subtraction,CL45,derived
+CL47,stopping and deletions,CL46 and HC59 and Ville,derived
+CL48,original comparison,CL44 diagnostic and CL47,derived
+CL49,scale comparison,enumeration and CL47,derived
+R,unrestricted transfer,no derivation,open

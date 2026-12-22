@@ -1,0 +1,278 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\title{Subtracting the coordinate score in HALF-CLIQUE tests\\
+\large Stability, adaptive selection and a smaller conditional target}
+\author{P versus NP research notes \quad CL45--CL49}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coordinate nearly saturates the odds bound of CL41. Subtracting a
+matched coordinate on the same pair gives an exponential moment bound
+at a fixed positive parameter. We prove this at the full coarse cutoff
+by approximating a short truncation a second time. The resulting
+conditional separation allows a common sample, adaptive tests, deletions
+and rare post-selection. We also reduce the scale of the required
+unrestricted size bound. The transfer remains open.
+\end{abstract}
+
+\section{Model and two scales}
+All logs are binary unless marked $\ln$. Write $u=\lceil\log M\rceil$
+for even $M$ and $s=\lceil\log u\rceil$. Use the least prime $p$
+at least $u^2s^4$ (new) or $u^3$ (original). Set
+\[
+ k=\lfloor\sqrt p\rfloor,\quad c=\lfloor k/(T\lceil\log p\rceil)\rfloor,
+ \quad q=1-(1-1/p)^k,\quad r=q/(1-q).
+\]
+Take the same sufficiently large fixed $T$ as CL30 \cite{old}.
+By Bertrand's postulate the new $c$ is $\Theta(us)$, the original
+$\Theta(u^{3/2}/s)$. Both dominate $u$ asymptotically.
+
+Use the CL40 laws \cite{cl}. A uniform polynomial of degree below $c$
+over $\mathbb F_p$ gives an image of $1,\ldots,k$. The monotone
+function $f$ accepts sets containing such an image of size above $k/2$.
+Let $P$ be the image vector conditioned on this size requirement,
+$N$ independent uniform bits, and $Q$ an independent draw from $N$
+conditioned on $f(N)=0$. The CL30 embedding \cite{scat,old} still fits:
+the compatibility graph for a guessed allowed image uses
+$\mathrm{poly}(p)=o(M)$ vertices, with containment checked on free
+star edges. Universal vertices and isolates pad to threshold $M/2$.
+
+Test $D$ is a monotone fan-in-two AND/OR circuit with constants,
+unrestricted sharing and at most $B$ gates. Write
+$a=\Pr[D(P)=1]$, $v=\Pr[D(N)=1]$ and
+\[
+ F(x,y)=x(1-y)-r(1-x)y,\qquad U(D)=F(D(P),D(Q)).
+\]
+Use $E_0=(B+1)2^{-\rho c}$ with sufficiently small absolute $\rho>0$.
+The CL40 inclusion-exclusion and repeat-forest estimates give
+$\Pr[P_i=1]=q+O(2^{-\rho c})$ and
+$\Pr[f(N)=1]\le p^c2^{-k/2}$. In fact both errors are
+$2^{-\Omega(k)}$ since $c\log p=\Theta(k)$. Thus we can use $N$
+in bounded expectations at this cost. For prescribed $d\le c$ bits
+the joint occurrence probability under $P$ is at most $2(k/p)^d$
+by guessing distinct preimages.
+
+\begin{lemma}[CL45, two cutoffs]
+Assume $E_0<p^{-1000}$. Put $\delta=2^{-11}$ and
+$v_i=\Pr[D(N_{i\gets1})=1]$. Uniformly, with $\eta=p^{-1/12}$,
+\begin{align*}
+ v\le\delta &\implies a\le o(q)v+O(E_0),\\
+ v<1-E_0 &\implies a\le 2/7+E_0,\\
+ v\le 1-p^{-10} &\implies a=O(\eta),\\
+ v_i<1-p^{-10} &\implies \Pr[D(P)=1,P_i=1]=O(q\eta).
+\end{align*}
+If $v_i<1-E_0$, the last joint probability is at most $q/3+E_0$.
+\end{lemma}
+\begin{proof}
+Use the closed and trimmed approximation of \cite[Section 2]{ckr}
+as detailed in CL30. At cutoff $c$ the approximator $A$ misses
+accepted positives with probability at most $E_0$ and accepts on $N$
+with probability at most $v+E_0$. Its minterms have length at most
+$c/2$, with at most $(6B_*c\log p)^d$ of length $d\ge1$ for the
+absolute sunflower constant $B_*$. Thus the positive tail starting
+at $d$ is bounded by $(16/7)8^{-d}$ since $6B_*ck\log p/p\le1/8$.
+This proves the second claim by excluding the empty minterm. Applied
+to the restriction $D_{i\gets1}$ with $i$ removed, the joint bound
+gets an extra factor $k/p$ on the tail, since $c/2+1\le c$.
+Now $(2/7)k/p<q/3$ eventually.
+
+Keep only terms of length at most $\lceil 50\log p\rceil$ in $A$.
+This loses at most $p^{-120}$ further positive mass and cannot
+increase uniform acceptance. The resulting DNF has size
+$2^{O(\log^2 p)}$. Apply the CL40 fine approximation at
+$h=\lfloor p^{2/5}\rfloor$ to this DNF. Its error is below $p^{-120}$
+because its size is independent of $B$. The resulting $A'$ has
+combined directional errors at most $E_0+2p^{-120}$, and positive
+tail at most $4\eta^d$ by the same series with $h$ replacing $c$.
+This gives the third and fourth claims, again removing the fixed
+variable before both approximations. All uses of the fine error
+require only polynomial precision.
+
+For $p^{-20}\le v\le\delta$ the shortest term of $A'$ has length
+$d\ge10$ since $2^{-d}\le v+E_0+2p^{-120}$. Bound the tail by
+$4(2\eta)^d(v+E_0+2p^{-120})$. For $v<p^{-20}$ return to $A$:
+its shortest length $d$ is at least $19\log p$ eventually and the
+tail is at most $(16/7)4^{-d}(v+E_0)$. Zero approximators need
+only their missed mass. This proves the first claim.
+\end{proof}
+
+\section{A reference on the same pair}
+Call $i$ heavy when $v_i\ge1-p^{-10}$, and write
+$z_i=\Pr[D(N_{i\gets0})=1]$. Use $J=x_i$ if some heavy $i$
+satisfies $z_i\le\delta$, and $J=0$ otherwise. Two such coordinates
+are impossible since two heavy coordinates give $v\ge3/4-p^{-10}$
+whereas a selected one implies $v\le(1+\delta)/2$.
+This reference is defined by exact counts on uniform strings. We
+charge no time for finding it. Let $W=U(D)-U(J)$ on the same pair.
+
+\begin{theorem}[CL46, stability]
+With $\lambda=2^{-24}$ and some absolute $\alpha>0$,
+\[
+ \E W+2^{-20}\E W^2\le (B+1)2^{-\alpha c},
+ \qquad \E e^{\lambda W}\le 1+(B+1)2^{-\alpha c}.
+\]
+\end{theorem}
+\begin{proof}
+Work with $N$ in place of $Q$. It suffices to assume $E_0<p^{-1000}$
+since otherwise decreasing the exponent makes the bounds trivial.
+Write $g=F(a,v)=\E U(D)$.
+
+First take $J=0$. We show, for $\epsilon=2^{-15}$,
+\[
+ a(1-v)\le (1-\epsilon)r(1-a)v+O(E_0).
+\]
+For $v\le\delta$ use CL45. For $v\ge1-E_0$ the left side is
+at most $E_0$, and for $1-p^{-5}\le v<1-E_0$ use $a\le2/7+E_0$.
+In the remaining range $a=o(1)$. In $A'$ from CL45 a maximal disjoint
+family of minterms of length at most nine has $O(\log p)$ members:
+the probability none fires is at most $(1-2^{-9})^{\#\text{members}}$
+and at least $p^{-5}-E_0-2p^{-120}$. Their union meets every short term.
+The long tail is $4\eta^{10}=o(q)$. On accepted positives covered
+by short terms, union bound over the meeting coordinates using CL45
+for nonheavy bits. With $j$ heavy bits in total,
+\[
+ a\le jq+o(q),\qquad 1-v\le 2^{-j}+p^{-9}.
+\]
+The latter follows by bounding missed heavy bits under $N$.
+For $j=0$ use $v>\delta$. For $j\ge2$ the ratio of left side to
+$r(1-a)v$ is at most $j/(2^j-1)+o(1)\le2/3+o(1)$.
+For $j=1$, $v\ge(1+\delta-p^{-10})/2$ by the reference rule,
+giving ratio at most $(1-\delta)/(1+\delta)+o(1)$.
+This proves the display. Since $\E U(D)^2=a(1-v)+r^2(1-a)v$,
+it implies the required quadratic bound.
+
+Now let $J=x_i$, $z=z_i$, $w=1-v_i$ and
+$m=\Pr[P_i=1,D(P)=0]$. CL45 on the zero restriction gives
+\[
+ a\le q-m+o(q)z+O(E_0),\qquad v=(1+z-w)/2.
+\]
+If $w>E_0$, CL45 on the one restriction gives $m\ge q/2$
+eventually, while $w\le p^{-10}$. Hence $qw=o(1)m+O(E_0)$.
+Since $F(q,v)=q(w-z)$ and $1-v+rv\in[0.49,1]$ eventually,
+\[
+ g\le -0.4(m+qz)+O(E_0).
+\]
+Changing the positive bit from $P_i$ to $D(P)$ costs at most
+$m+o(q)z+O(E_0)$ in expected absolute score difference, holding
+$D(N)$ fixed. Changing the negative bit with $P_i$ fixed costs
+at most $(q+r+O(E_0))(z+w)/2$ by independence. Hence
+$\E |W|\le 4(m+qz)+O(E_0)$, and $|W|\le2$.
+Since $\E U(J)=O(E_0)$ the first assertion follows. Restore $Q$
+and absorb constants by decreasing $\alpha$. The second assertion
+uses $e^x\le1+x+x^2$ for $|x|\le1$.
+\end{proof}
+
+\section{Conditional transfer}
+Write $S_M$ for unrestricted minimum HALF-CLIQUE size over fan-in-two
+AND, OR and NOT. Fix a positive integer $d$ and set
+\[
+ B=(M+S_M)^d,\quad b=B\lceil\log(B+p)\rceil,\quad
+ \Delta=M^{-3}B^{-2},\qquad n=\lceil 2^{30} b/\Delta\rceil.
+\]
+Fix at most $2^b$ deterministic policies before drawing $n$ independent
+pairs. Each chooses a permitted test before each pair using the
+previous pairs. After seeing the tape select a policy and a prefix,
+then delete at most $\lfloor n\Delta/16\rfloor$ scores from that
+prefix without replaying history. Success means the remaining sum of
+$W$ is at least $n\Delta/4$. This common tape adapts an idea from
+HC59 \cite{hc}. Policy construction and selection are unrestricted.
+
+\paragraph{Hypothesis R (open).}
+At the new scale, for some fixed $d$ and infinitely many even $M$,
+some such library succeeds with probability at least $2^{-b}$.
+
+\begin{theorem}[CL47]
+At either scale, success probability at least $2^{-b}$ implies
+$\log S_M=\Omega_d(c)$ for sufficiently large $M$.
+In particular R implies $\mathrm{NP}\not\subseteq\mathrm P/\mathrm{poly}$
+and $\mathrm P\ne\mathrm{NP}$.
+\end{theorem}
+\begin{proof}
+Before deletions some prefix must reach $n\Delta/8$. Put
+$e_*=(B+1)2^{-\alpha c}$. For a fixed policy the process
+$\exp(\lambda\sum_{i\le j}W_i)/(1+e_*)^j$ is a nonnegative
+supermartingale starting at one. Stop at first crossing or $n$
+and union bound \cite{ville}. The probability is at most
+\[
+ 2^b\exp(ne_*-\lambda n\Delta/8).
+\]
+If $e_*\le\lambda\Delta/16$ this is at most $2^b e^{-4b}<2^{-b}$.
+Otherwise $\alpha c\le3\log B+3\log M+O(1)$, which gives the claim
+since $\log M=o(c)$. HALF-CLIQUE belongs to NP.
+\end{proof}
+
+\begin{proposition}[CL48, comparison to CL44]
+The CL44 hypothesis H \cite{cl} implies the same experiment at the
+original scale, and implies R.
+\end{proposition}
+\begin{proof}
+CL44's one-step diagnostic gives one test with mean $U(D)$ at least
+$r/(2ML)$ for $L=\lceil CM^2b\rceil$ and fixed $C$.
+This exceeds $4\Delta$ eventually since $rB/\lceil\log(B+p)\rceil$
+diverges. If $\log B=o(k)$, the reference mean is negligible compared
+with $\Delta$. More generally this holds for $\log B\le\beta k$
+with sufficiently small absolute $\beta>0$ by the marginal estimates.
+Then $\E W\ge 2\Delta$. Repeating this test, boundedness alone gives
+success probability at least $\Delta/2>2^{-b}$ using the full
+prefix and no deletions. For larger $\log B$, increase the fixed
+exponent $d$ by a constant factor so the new budget pays for
+$O(kp^c)$ gates enumerating all allowed images. This works since
+$c\log p\le k/T$. The exact test $f$ has $v\le p^c2^{-k/2}$,
+reference zero and score one on every pair. On the smaller-budget
+subsequence the same increase only reduces $\Delta$, and the
+expectation argument still applies with the longer tape.
+
+By CL47 on the original scale, H forces
+$\log S_M=\Omega(u^{3/2}/s)$. At the new scale the exact enumeration
+costs only $2^{O(us^2)}$ gates, with $us^2=o(u^{3/2}/s)$.
+Thus H pays for perfect tests there, giving R.
+\end{proof}
+
+\begin{proposition}[CL49, strength audit]
+For any positive sequence of budgets $S_M$, interpreted as numbers
+in the experiments, a subsequence with $\log S_M=\Omega(us^2)$
+suffices for R. R requires a subsequence with $\log S_M=\Omega(us)$.
+\end{proposition}
+\begin{proof}
+Choose $d$ large enough to pay for the new enumeration on that
+subsequence. Necessity is CL47. For example the artificial budget
+$2^{us^2}$ satisfies R but violates the necessary growth for H.
+This distinguishes the numerical requirements only. It says nothing
+about whether actual minimum circuit sizes realize this example.
+\end{proof}
+
+\paragraph{What remains.}
+No conversion of an unrestricted solver into these policies is
+proved. The test $\neg x_i$ already has raw expected score
+$(1-q-rq)/2+o(1)$, so retaining a single complemented input
+invalidates the monotone estimate. There is a necessary
+one-test condition. Replacing $e_*$ in the stopping argument by
+$\max_D \E e^{\lambda W(D)}-1$ shows that success at the required
+probability forces
+\[
+ \max_D \E e^{\lambda W(D)}>1+\lambda\Delta/16.
+\]
+This maximum is nonnegative after subtracting one because the zero
+test is available. A positive excess moment need not certify a
+positive mean. The tape length is linear
+in $1/\Delta$ for fixed $b$, as opposed to the quadratic dependence
+from a bounded-difference estimate alone. This is a sample bound,
+with no algorithmic guarantee for the reference counts or library.
+
+\paragraph{Oracle audit.}
+The explicit gate approximation fails for opaque oracle gates.
+A PSPACE-complete oracle can evaluate $f$ by a polynomial-size
+query encoding, including through Boolean points of an algebraic
+extension. Its reference is zero. This failure of one extension
+does not establish either barrier bypass for a proof of R
+\cite{aw}. The unrestricted separation remains conditional.
+\bibliographystyle{plain}
+\bibliography{CL45}
+\end{document}
