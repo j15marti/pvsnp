@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## CAS-18 · Sparse computation tests and positive exact-one SAT · December 22, 2026
+
+[LaTeX manuscript](latex/cas18_sparse_times_2026-12-22/CAS18_Sparse_Times.tex) · [Finite checks](latex/cas18_sparse_times_2026-12-22/check.py) · [Gadget and budget checks](latex/cas18_sparse_times_2026-12-22/check_addendum.py) · [Results](latex/cas18_sparse_times_2026-12-22/results.txt) · [Cost ledger](latex/cas18_sparse_times_2026-12-22/ledger.csv) · [File digests](latex/cas18_sparse_times_2026-12-22/SHA256SUMS)
+
+**Conditional separation only. P versus NP remains open.** CAS-18 keeps the fixed CAS-17 computation and adds a sufficient route through weak predictions at distinct active times. Predictors may abstain, and separate support trees at individual times need no shared query generator. Under P = NP, one head-record bit at each sufficiently large scale defeats all the stated budgets on disjoint samples within a residue class for each allowed stride. The sufficient hypothesis is open. Strict logical weakening on the fixed run has not been established.
+
+**Unconditional results U3607–U3609.** A binomial bound and a tree-dependent recursion remove adaptive queries from ranked supports. A parsimonious local encoding moves the paired instances into positive exact-one SAT with at most four occurrences per variable and preserves indexed assignment circuits in both directions. The ambient language is NP-complete and the generated promise retains its Horn structure. The stated fixed-source oracle lifts fail, while the missing compression step has neither a nonrelativizing nor a nonalgebrizing proof.
+
 ## Parity changes in shared SAT verification · December 22, 2026
 
 [Two-page proof](latex/parity_chain.pdf) · [LaTeX](latex/parity_chain.tex) · [Exhaustive checks](latex/parity_check.py)
