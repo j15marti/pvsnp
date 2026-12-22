@@ -1,0 +1,334 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{133453}
+\definecolor{teal}{HTML}{036B64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Adversarial labels on dense sets of proof queries}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries HC65 \quad / \quad Boolean complexity}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Conditional theorem \quad / \quad Hypothesis H65 is open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\titleline}[1]{{\color{ink}\sffamily\fontsize{19}{22}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\PP}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\ACC}{\mathsf{ACC}^0}
+\raggedbottom
+\begin{document}
+\newcommand{\coNP}{\mathsf{coNP}}\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\bits}{\{0,1\}}
+\newcommand{\Lw}{L_{\mathrm{win}}}
+\newcommand{\size}{\operatorname{len}}
+\titleline{Adversarial labels on dense sets of proof queries}
+\boxtext{\textbf{Status.} We give a conditional route to $\PP\ne\NP$, an unconditional lower bound for a restricted class of tests and a counterexample separating two rules for excluding assignments. The hypothesis for unrestricted circuits remains open.}
+
+\topic{Which competing answers must be excluded?}
+Take the address queries used by a verifier for one exponentially large 3-CNF. Restrict attention to a region of its proof table. An adversary chooses a dense subset of distinct queried addresses. Draw a small tuple from the subset. Can we rule out \emph{one} labeling of that tuple using a short program that describes the steps of a proof?
+
+HC64 used a sufficient condition that every small set have such a labeling under its local rule. Here only a fraction of tuples in each dense subset need to work. Entire exceptional subsets and errors on individual visits are affordable. The proof checks actual disagreement rates under the verifier's queries. A shared terminal table still determines every answer.
+
+\topic{Three results}
+\textbf{Forward.} Exclusions may use exponentially long derivations checked by a single circuit for their rows. A projection formula with a unique solution separates this rule from HC64 even with its lexicographic transformations. Failure of the old test can persist at exponential local budget.
+
+\textbf{Reverse.} At difficult lengths the unrestricted conditional argument forces sets on which almost every tuple survives \emph{all} adversarial labelings. An unconditional version works against every sound test whose one-address restrictions have small constant-depth modular circuits. The same set works for all those tests, even if the test as a whole has no short description.
+
+\textbf{Lengths.} We also construct a separate unary source where a sound fast machine misses whole logarithmic intervals of YES lengths. Under $\NP=\coNP$ we locate a sharp budget crossing between the first YES interval and its successor on an arithmetic progression of blocks. We do not attribute this interval property to an arbitrarily fixed hierarchy language.
+
+\topic{Reading guide}
+Sections 1--3 specify the verifier, adversary and proof rule. Sections 4--7 prove the conditional implication. Sections 8--10 give the unconditional reverse bound. Sections 11--15 test the rule, the interval variant and the limits of the argument.
+\newpage
+\titleline{1 \quad A formula and its proposed circuit}
+Use the fixed unary $L\in\mathsf{NTIME}(2^n)\setminus\mathsf{NTIME}(2^n/n)$ and projection verifier of U3495 \cite{hc,chen,bsv,zak}. Section 13 also allows a new choice of $L$. For $n\ge2$ let $s=n^{-10}$. On $1^n$ a polynomial-time procedure supplies a 3-CNF $V$ on answer slots and signed projections $q_i$ on $r=n+O(\log n)$ bits, padded so $r\ge n$. Count the $m$ literal occurrences separately, $m\ge1$, and write $b_i$ for the required bit. With $z$ a uniform seed the expanded instance is
+\[
+ \Phi(X)=\bigwedge_{z\in\bits^r}\bigwedge_{C\in V}
+             \bigvee_{i\in C}[X_{q_i(z)}=b_i].
+\]
+YES means some table passes every seed. On NO every table passes at most mass $s$. The ambient NP-complete problem is explicit 3-SAT. Writing out this structured family costs $2^r\poly(n)$ and we make no completeness claim for its short index. All logarithms are binary except $\ln$.
+
+\topic{Use the same variables on both sides}
+Recall U3596 \cite[Sections 2--4]{base}. For $1\le l\le r-2$, choose $l$ free address positions and for each clause $l$ free seed positions. Fixing all other bits gives $N=2^{r-l}$ cells per layout. Each occurrence starts with its clause's layout and exchanges one free position at a time until each seed cell maps into one terminal address cell. Use at most $l$ exchanges. Such paths exist since at most $r-l$ seed bits are used outside the free terminal positions. HC64's additional bound of $l+2$ moving positions is allowed but unnecessary here.
+
+A bit $Y_{i,j,z}$ accompanies each occurrence, stage and seed. Test the original clause on the starting bits, equality between successive bits and equality to $X_{q_i(z)}$ at the end. These constraints form another 3-CNF, using two implications per equality. They are equivalent to $\Phi$ by copying answers forward and reading equalities backward. Each stage cell is assigned a circuit for its bits. Adjacent cells have only two possible neighbors each. One terminal circuit per address cell serves \emph{all} incoming queries. Thus each check meets a constant number of circuits on at most $l$ free seed bits.
+\newpage
+\titleline{2 \quad Sampling distinct addresses}
+Let $J=\sum_i(k_i+2)$ for $k_i$ exchanges on path $i$. This counts all visits per seed including the $m$ terminal visits. A \emph{site} at a seed stage is one occurrence in one cell, with domain $U$ the distinct addresses it queries there. Each address in $U$ is equally likely since the map is a projection.
+
+\topic{One owner per terminal address}
+Let $e_i$ be the number of different seed bits used by $q_i$. An address in its image has $2^{r-e_i}$ preimages. Inside each terminal cell assign each reached address to the first occurrence of smallest $e_i$ among those whose image contains it. Each nonempty part $U$ is a terminal site. Membership uses tests of equalities, signs and constants, then a fixed priority order, all in polynomial size and constant depth. Unreached addresses default to zero.
+
+For a site $v$ put $M_v=|U_v|$ and let $w_v$ be the expected number of visits per seed. For a terminal site count incoming occurrences with multiplicity. Then
+\[
+ \sum_v w_v=J,\qquad
+ \Pr[a\mid v]\le m/M_v.
+\]
+Indeed in a part owned by $i$ the multiplicity is between $2^{r-e_i}$ and $m2^{r-e_i}$. This calculation avoids treating a uniform address as a uniform query. The domains need not be enumerated by the checker.
+
+\topic{A challenge at one site}
+Fix the integer $F=\lceil128mJ/s\rceil$. Given parameters $d,K,u\ge1$, put $k=\lceil M_v/F\rceil$. When $k<\max(2,d^2)$ the whole table on this site costs only $\poly(n,d)$ bits by listing addresses and answers. Otherwise ask the following of a sound exclusion test.
+\boxtext{For every $k$-element subset $S\subseteq U_v$, on a uniform ordered sample of $d$ distinct members of $S$, with probability at least $1/u$ there exists a labeling rejected by the test.}
+The adversary chooses $S$ first. The excluded word and its proof may depend on the full sample. Call the site good if small as above or if the displayed property holds. Failure means that some dense set resists even a choice of labels made after sampling.
+\newpage
+\titleline{3 \quad Checking a long derivation locally}
+Choose a common Boolean reference circuit $B(a)$. On YES lengths let $P_B$ minimize the lexicographic word $(P(a)\oplus B(a))_a$ over perfect tables in address order. Write $D_P(a)=P(a)\oplus B(a)$. The choice $B=0$ recovers HC64. The reference is charged and cannot vary between sites.
+
+A pin is an address and a bit. A row forbids a conjunction of pins $\rho$, equivalently asserting a clause. Use a circuit of encoded length at most unary $K$ with at most $K$ index bits to describe a sequence of rows in numeric order. Allow blank rows, explicit conclusions of at most $K$ pins, and the following rules. Every row and all its data must decode within polynomial time in the physical input. A local contradiction for a list of pins uses a direct conflict or at most $K$ original clauses or earlier nonblank conclusions jointly unsatisfiable with the list. Original indices include seed and clause. Earlier rows are read from the circuit, with a strict index check.
+
+\textbf{Inference.} Forbid $\rho$ by a local contradiction.
+
+\textbf{Improvement.} Give a pivot $a_*$ and a transformation $T$ of total encoding at most $K$, computing each output from its address and at most $K$ nonadaptive bit queries to $P$. Require
+\[
+ D_{T(P)}(a)\le D_P(a)\ (a<a_*),\qquad
+ D_P(a_*)=1,\quad D_{T(P)}(a_*)=0,\qquad \Phi(T(P)).
+\]
+For each separate comparison, pivot condition and individual transformed original clause, take every assignment to the consulted input bits falsifying it. Require a local contradiction after supplementing $\rho$ by those bits. Equal addresses share a bit. Only the original clauses must hold after transformation.
+
+The test $R_{B,K}$ rejects conflicting samples or a sample containing the pins forbidden by any valid derivation's designated conclusion. It accepts otherwise. Include HC64's single inference or improvement with the sample itself as pins, allowing its explicit input length in this case. The base test is U3597 \cite{base}. The indexing draws on implicit proofs \cite{implicit}, U3577 \cite{horn} and certified dominance \cite{dominance}. Here row validity is checked by quantifiers, without assuming a short propositional proof of the universal check.
+\newpage
+\titleline{4 \quad What the test certifies}
+\begin{lem}\label{rows}
+The test is in a fixed level of $\PH$ in the actual lengths of the sample, $1^n,B,1^K$. On YES it accepts every sample from $P_B$. Acceptance is hereditary under deleting pins and invariant under their order.
+\end{lem}
+\begin{proof}
+Guess the row circuit and conclusion index. Universally check each row, the required comparison or clause index, and its failing local assignment. For a local contradiction guess the small list of premise indices. Evaluate the indicated rows directly, then universally rule out a satisfying assignment on the touched variables. There are at most polynomially many such variables, even with $K$ pins per premise. The proof includes no recursive call to an earlier validity test. The same outer universal check examines each earlier row at its own index. Syntactic checks and the single-step variant use bounded additional quantification.
+
+Induct on row index. A first false inference would contradict the previous conclusions and original clauses under $P_B$. At a first false improvement, $P_B$ would extend the forbidden pins. It cannot realize any locally contradicted view. All displayed facts would therefore hold, making $T(P_B)$ a strictly earlier perfect table in the chosen order, impossible. The row need only be correct for $P_B$. Adding pins preserves a rejection by the same conclusion or the same single-step test.
+\end{proof}
+\topic{From an adversarial label to fair labels}
+For an ordered tuple of $h$ addresses let $A$ be the set of accepted words. A position set is shattered if every labeling there occurs as a restriction of a word in $A$. At least $|A|$ position sets are shattered \cite{pajor}. Indeed split by the last bit. Those shattered by the union of the two sections work without that bit. Those shattered by their intersection also work with it. Induction and inclusion-exclusion give the claim, starting with zero positions.
+
+Choose each position independently with probability $1/2$. The probability of failing to shatter is thus at most the fraction of rejected words. Shattered positions have distinct addresses and admit every labeling by heredity. For iid addresses of any law $\mu$ and $h=2d$, failure of all-label admission on the first $d$ addresses has probability at most twice the rejection probability on $h$ iid addresses with fair labels. Indeed the retained count is at least $d$ with probability at least $1/2$, and conditional on the count the retained tuple is iid. Failure is monotone in its length.
+\newpage
+\titleline{5 \quad From dense subsets to prediction}
+\begin{lem}\label{predict}
+A good site has a circuit predicting $P_B$ with uniform error less than $1/F$ on $U_v$, of length $\poly(n,\size(B),d,K,u)$, using one parallel level of the tests in Lemma~\ref{rows}. The degree is absolute for this verifier.
+\end{lem}
+\begin{proof}
+Handle small sites by lookup. Otherwise write $M=|U_v|$. Take any distribution $\mu$ on $U_v$ with all atoms at most $1/k$. Start with fractional inclusion probabilities $p_x=k\mu(x)$ and round them to a $k$-subset. Take two fractional entries, preserve their sum and choose randomly between the two endpoints of the feasible segment preserving their means. The expected product over any fixed distinct indices never increases, by concavity when both entries occur and linearity otherwise. This ends after at most $M$ steps.
+
+Count the ordered distinct $d$-tuples on which some labeling is rejected. The rounded set has at least $(k)_d/u$ such tuples, where $(k)_d=k(k-1)\cdots(k-d+1)$. Their expected count is bounded above by $k^d$ times the iid failure probability under $\mu$. Since $(k)_d/k^d\ge1-\binom d2/k\ge1/2$, Section 4 gives rejection probability at least $1/(4u)$ on $h=2d$ fair labels.
+
+Switch labels one at a time from fair to genuine. Acceptance rises by at least $1/(4u)$. Freeze a position and the other inputs and labels for a mean rise at least $\gamma=1/(4uh)$. Test both labels there, predict the uniquely accepted one, and break ties by a fair coin. Pointwise the advantage over $1/2$ is acceptance of the true bit minus mean acceptance of both bits. Fix a tie choice preserving the average.
+
+Finite minimax gives a mixture of these context predictors with mean advantage at least $\gamma$ against every such $\mu$. Fewer than $k$ points have pointwise advantage below $\gamma$, by taking the uniform law on any $k$ of them. A majority of $O((r+1)/\gamma^2)$ independent draws is simultaneously correct elsewhere for some draw, by the bounded-variable tail bound and a union bound over $2^r$ points. Thus error is at most $(k-1)/M<1/F$. Charge both calls, all frozen pins, votes, wires and unary parameters.
+\end{proof}
+This uses U1658, U1672 and U3597 \cite{entropy,smooth,base} and the smooth boosting principle \cite{boost}. The shattering step avoids paying $2^d$ for one forbidden word.
+\newpage
+\titleline{6 \quad A verifier with variable costs}
+Give each stage cell and each terminal cell a circuit outputting a bit and an absence flag, allowing the tests of Lemma~\ref{rows} in parallel with arbitrary Boolean wiring. A terminal circuit can dispatch among at most $m$ site circuits using Section 2. Count every absent visit, every failed start clause with all inputs present and every unequal edge with both ends present. Write $E$ for the expected sum per seed. A zero-loss seed passes under the terminal table with absent outputs set to zero. Consequently $E<1-s$ excludes NO lengths.
+
+There are at most $3J$ types of losses per seed. Each type partitions into checks on cells or adjacent intersections with free bits $x$ of length $l$ or $l-1$. For a local failure indicator $f$, charge its cell mass times $c/t$, where a list of $t$ masks satisfies
+\[
+             \forall x\quad \sum_{j=1}^t f(x\oplus u_j)\le c .
+\]
+Averaging proves an upper bound. With $\eta=s/(24J)$ take $t=\lceil 4(r+\lceil\log(3J+1)\rceil+1)/\eta^2\rceil$. Random independent $r$-bit masks restricted to the relevant free positions simultaneously give local upper bounds within $\eta$ by Hoeffding and a union bound over at most $3J2^r$ pairs of checks and inputs. Choose $c$ as the maximum. One shared list suffices. The tolerance in the total is at most $s/8$. Accept when the sum of upper bounds is strictly below $1-s$.
+
+\topic{Cost before any collapse}
+For every check record $e$ let $H_e$ include its actual incident descriptions, flags, reference data, masks, ports and delimiters. Include separate records for each supplied cell and all layouts and headers. For a fixed positive integer $a$ require
+\[
+              Z_a=\sum_e(n+2+H_e)^a\ \le\ 2^n/n^{12}.           \tag{1}
+\]
+The checker generates the keys itself and joins by sorting, charging every copied terminal description. Cap lengths and partial sums during reading and expansion. Before copying a large description to many requests, count the requests and reject if the copies alone exceed budget. Fixed-length keys and mask lists cost $\poly(n)$ per record. There are $N\poly(n)$ records. Merge passes and exact arithmetic cost polynomial factors in $n$ since lengths, numerators and denominators have $O(n)$ index or count bits, using common denominator $2^rt$.
+\newpage
+\titleline{7 \quad The conditional implication}
+\begin{thm}\label{main}
+Fix the HC64 source. A canonical printer runs deterministically in $2^{O(n)}$ time, prints the first perfect table in the original order or skips, always skips NO lengths and prints infinitely often. Define H65 as follows. For each integer $a\ge1$ and each such printer, some fixed HC64 budget index permits, on infinitely many printing lengths, either the data of HC64 at that index and exponent or Section 6 data satisfying (1). Then
+\[
+                    \mathrm{H64}\ \Longrightarrow\
+                    \mathrm{H65}\ \Longrightarrow\ \PP\ne\NP .
+\]
+\end{thm}
+\begin{proof}
+The first inclusion retains HC64 unchanged. Under equality, $\PH=\PP$ \cite{ph}. A violation of one mask bound is expressible in a fixed level of $\PH$ in $n+H_e$, including parallel test gates. Choose $a$ large enough for these machines, sorting, record construction and HC64. Guess and check all records in time $O(Z_a)$ for the new branch. All local assignments use the same committed descriptions. By HC64 Theorem 8 and HC63 Theorem 12 \cite{base,prev}, the old branch at each fixed index also costs $o(2^n/n)$. Both branches are sound, so infinitely many YES lengths resist both at each fixed index.
+
+Use the increasing classes of HC64 Section 11, with $2\le j\le n$ and $(nK_0)^j\le2^n$ for its two feature budgets, so each fixed index eventually qualifies. Under equality, existence of either certificate is decidable in polynomial time padded to $2^n$. For the old test use the cited padded search. For the new test guess the records and run the fixed checking machines. Perfect extension of a prefix is also in padded NP by full expansion. At YES lengths compute the largest qualifying index resisting both methods, default zero. Set zero on NO lengths. Recompute earlier values and print the first perfect table by greedy prefix search at positive strict records only. This costs $2^{O(n)}$ even with all prefix tests. Values are unbounded. The resulting printer eventually excludes every fixed index on its outputs, contradicting H65.
+\end{proof}
+Inclusion alone gives no strict logical weakening. Section 8 supplies the new sufficient criterion independently of the old alternative. The printer chooses lengths. It need not compute the table selected by $B$.
+\newpage
+\titleline{8 \quad The forward and reverse conditions}
+\begin{thm}\label{cover}
+H65 follows if every canonical printer has an infinite subsequence of printing lengths with some layouts and common $B$ such that
+\[
+ \frac l{\log n}\to\infty,\quad
+ \log(2+\size(B)+d+K+u)=o(l),\quad
+ W:=\sum_{v\ {\rm not\ good}}w_v<1-2s.                          \tag{2}
+\]
+If (2) holds along all sufficiently large YES lengths, then $\NP\ne\coNP$.
+\end{thm}
+\begin{proof}
+Use Lemma~\ref{predict} on good sites and mark the rest absent. The expected number of present errors relative to $P_B$ is at most $mJ/F$. Each visit affects at most two checks, including a starting clause if applicable. Thus $E\le W+2mJ/F$. The extra $s/8$ for masks leaves strict slack. Each $H_e$ is polynomial in the displayed parameters and $n$, so $Z_a\le2^{r-l+o(l)}$ for each fixed $a$. This proves the first assertion. Variable parameters by site work as well if the resulting actual costs meet (1) for the required exponents.
+
+If $\NP=\coNP$, then $\PH=\NP$ and one may guess a successful path for each correct local check after fixing the records. Incorrect checks have none. For one sufficiently large $a$ this again fits $O(Z_a)$. Coverage on all sufficiently large YES lengths would decide $L$ in forbidden time, hardwiring finitely many exceptions.
+\end{proof}
+
+\topic{What a failed proof attempt would have to leave}
+Under $\NP=\coNP$ there are constants $C,\delta>0$ and infinitely many common YES lengths where, for every $C\log n\le l\le r-2$, all layouts and all $B$ of length at most $b=2^{\lfloor\delta l\rfloor}$, sites of total weight at least $1-2s$ have a $k$-set on which more than $1-1/b$ of distinct $b$-tuples admit every labeling at budget $K=b$. Indeed take $d=K=u=b$. Choose $\delta$ small enough to spend at most $l/2$ exponent bits on the $b$ factors of (1), then $C$ large enough to absorb polynomial factors. Otherwise the same machine can guess the successful data. The weight is a sum over visits, not a fraction of all sites. There is no monotonicity assumption on different layouts.
+\newpage
+\titleline{9 \quad An unconditional restricted bound}
+\begin{thm}\label{acc}
+Fix a depth $D_0$ and a modulus $m_0>1$. For some rational $\delta>0$ there are infinitely many YES lengths where the following holds simultaneously for every perfect table $P$, every legal layout and
+\[
+ (\log n)^{2/\delta}\le l\le r-2,\quad p=\lfloor l^\delta\rfloor,
+ \qquad Q=2^p,\quad h=\lfloor p/4\rfloor .
+\]
+Sites of total weight at least $1-2s$ each contain a set $S$ of $k=\lceil M_v/F\rceil$ distinct addresses, $k\ge Q^6$, with this guarantee. For every test accepting the true labels of all ordered $h$-tuples from $S$ including repetitions, fewer than $8Q^{-1/2}$ of the ordered distinct tuples in $S$ have any rejected labeling, provided the test has the sections described below.
+\end{thm}
+Freeze all but one labeled address and fix its proposed bit. Each resulting rejection indicator as a function of the remaining address must have a depth-$D_0$ $\ACC[m_0]$ circuit of encoded size at most $Q/4$ on $S$. Allow different circuits for every fixing and arbitrary sharing within them. It suffices that they be correct on $S$. The test need not be hereditary. The exceptional tuples may differ by test. This is a restriction on one-address computation.
+
+\topic{A game with abstention}
+Use depth-$D_0$ circuits of at most $Q$ bits in total for an activity flag and a predicted bit. Allow constants as outputs. Pay $+1$ for an active correct guess, $-3$ for an active error and zero otherwise. On a site with $k\ge Q^6$ seek a law with atoms at most $1/k$ making the expected payoff of \emph{every} circuit at most $1/Q$.
+
+If there is no such law, minimax gives a mixture with pointwise mean payoff above $1/Q$ except at fewer than $k$ addresses. Else the uniform law on $k$ exceptions contradicts the guarantee. At each remaining point the activation probability exceeds $1/Q$ and conditional accuracy exceeds $3/4$. Use the first $t_0$ active votes among $8Qt_0$ independent draws, with $t_0$ an odd integer at least $64\ln(4F)$ and within two of it. Default zero if too few activate.
+\newpage
+\titleline{10a \quad Proof of Theorem \ref{acc}}
+The probability of too few activations is below $1/(2F)$ by a binomial tail bound. Conditional on the flags, active votes are independent with conditional accuracy above $3/4$, giving majority error at most $\exp(-t_0/8)$. A fixed list therefore has uniform error below $2/F$ including exceptions. Enumerate all choices of the first $t_0$ active indices and their majority-one patterns. Require those flags, prior intervening inactivity and the selected outputs. The resulting circuit has depth $D_0+O(1)$ and size $2^{O(t_0(p+\log t_0))}$. This use of a first active list differs from literal repair in U2466 \cite{first}. On smaller sites store the exact answers at cost $\poly(n,Q)$.
+
+If sites admitting the sought law have weight below $1-2s$, mark them absent. The other circuits yield $E<1-2s+4mJ/F<1-s$. Fix the enlarged depth bound and modulus. Guess circuits within these bounds of at most $2^{\lceil l^{2\delta}\rceil}$ bits per cell and count each loss exactly. Truncate every search path at $\lfloor2^n/n^2\rfloor$ steps to bound malformed guesses. Priority selection costs constant depth, and pinning or substituting projections preserves the class. Pad local checks to $l$ inputs and divide out unused bits. By Williams \cite[Theorem 1.2]{count} fix a counting exponent $\alpha>0$ for the resulting constant depth and modulus. Choose $0<\delta<\min(1/4,\alpha/4)$. Then $\log n\le l^{\delta/2}$ and all size exponents are $o(l^{2\delta})$. Over $N\poly(n)$ checks total time is $2^{r-l^\alpha+o(l^\alpha)}=o(2^n/n)$, including sorting and guessing. As in U3495 and U3536 \cite{hc,tape,acc}, a word-RAM trace can be guessed and its reads checked by sorting accesses by address and time with polynomial overhead in $\log$ time. Thus infinitely many YES lengths force the claimed weight of sites admitting the law.
+
+\topic{Make the law uniform}
+Include each address independently with probability $k\mu(x)$. Size has mean $k$. Each payoff sum has mean at most $k/Q$, variance at most $9k$ and bounded summands. Bernstein's inequality with tolerance $k/(8Q)$ and a union bound over at most $2^{Q+1}$ descriptions and the size give simultaneous deviations within tolerance with positive probability, since $k/Q^2\ge Q^4$. Add or remove at most $k/(8Q)$ addresses to reach $k$. Every mean payoff on this one set is at most $2/Q$.
+\newpage
+\titleline{10b \quad Adversarial labels, continued}
+\begin{proof}[Completion of Theorem~\ref{acc}]
+For a fixed admissible test sample $h$ addresses independently from the uniform law on $S$. Let $p_j$ be the rejection probability with the first $j$ labels replaced by independent fair bits and the rest genuine. Then $p_0=0$.
+
+Freeze the other $h-1$ labeled positions. Guess a fair bit at position $j$. If the test rejects, predict the opposite bit. Otherwise abstain. This is a mixture of eligible circuits by the one-address requirement. Averaged over all frozen choices, the probability of a wrong active answer is $p_{j-1}/2$ and the probability of a correct active answer is $p_j-p_{j-1}/2$. Hence
+\[
+           p_j-2p_{j-1}\le 2/Q,\qquad
+           p_h\le 2(2^h-1)/Q.
+\]
+Even a single rejected word costs $2^{-h}$ conditional rejection probability. Thus the probability of any rejected label word is at most $2^hp_h<2Q^{-1/2}$. Conditioning on distinct addresses costs less than a factor two for large $Q$, proving the stated bound with slack.
+\end{proof}
+\topic{Why the distinction matters}
+An arbitrary sound test can reject every wrong bit by looking up the full proof. The theorem rules out doing so on these sets with inexpensive individual sections. No union bound over descriptions of whole batch tests was taken. All sections are controlled by the same payoff estimate.
+
+In particular, one cannot finish (2) at these scales for $d=h$ and $1/u\ge8Q^{-1/2}$ using only tests with these sections. A different choice of $P$ or an adversarial selection of the one forbidden word does not change this conclusion. A quantified test from Section 3 need not have such sections. Even a polynomial-time algorithm for that test would only give ordinary circuits.
+
+The counting step concerns polynomially many types of losses on local inputs. It would be unjustified to apply it to a general Boolean circuit with an unbounded number of layers or to replace a hierarchy gate with a modular gate. This is the precise scope of the unconditional conclusion.
+\newpage
+\titleline{11 \quad When one improvement cannot work}
+\begin{thm}\label{control}
+For $t\ge2$, $K=2^t$ and $r=18t+2$, there is a projection-generated 3-CNF with a unique solution on $2^r$ variables for which HC64's $R_K$ accepts every labeling of the first two addresses. The indexed test with $B=0$ rejects every wrong singleton on those two addresses at cost $\poly(r)$.
+\end{thm}
+\topic{Construction}
+Let the first two bits of the proof be $x_1,x_2$. For $v=00,01,10$ give a path $Y_{v,j}$ with respectively $K^6,K^{12},K^{18}$ vertices, starting at $j=0$. Impose equality on each consecutive pair, a unit one on each final vertex and
+\[
+                  [x_1\ne v_1]\ \lor\ [x_2\ne v_2]\ \lor\
+                                 \neg Y_{v,0}.
+\]
+Use address tags $01,10,11$ for the paths, with $6t,12t,18t$ position bits and remaining payload fixed zero. Under tag $00$ only the first two addresses are used. Force every unused bit to zero. These units are generated by fixing one forbidden padding bit to one and varying the others, or one nonfinal payload bit for tag $00$. For each possible trailing-one count $j$ generate the two consecutive endpoints by copying the higher bits of a seed and appending $0\,1^j$ and $1\,0^j$. Add both implications. Units and special clauses use constant queries. This costs $\poly(r)$ projection templates as in U3597 \cite[Section 14]{base}. All paths are one and the first two bits must be $11$.
+
+\topic{Indexed proof}
+In each path enumerate the units asserting one in reverse position order. Each uses the preceding unit and one original implication, starting from the final unit. Three more clauses exclude the wrong pairs. Together they force each leading bit to one. A circuit doing range comparisons, subtraction and tag selection emits every row and a chosen final singleton conclusion with $\poly(r)$ bits. The original seeds for any required edge exist by construction. No list of all edges is supplied.
+
+The competing rule allows a single transformation with a fixed pivot and separate local refutations using only original clauses. Section 12 quantifies over all such transformations. The control is separate from the fixed hierarchy verifier.
+\newpage
+\titleline{12 \quad Hiding a transition from local tests}
+\begin{proof}[Completion of Theorem~\ref{control}]
+Fix wrong pins $w$. Set the path for $w$ to zero up to a jump and one afterward. All other paths are one and unused bits zero. Any $K$ original clauses permit some jump, since at most $K$ edges are mentioned. More generally, if a gap of more than $K$ edges contains no marked vertex in its interior, place a jump in that gap. For any $K$ clauses it can be moved to an unmentioned edge without changing marked values. Hence no view of these marked values and the pins can be locally refuted. One may do this on a second path as well, since inactive paths have no initial requirement.
+
+Fix any proposed HC64 transformation and pivot. A pivot on an unused bit is impossible since that bit can be zero. A path pivot farther than $D=(K+1)^2$ edges from the final vertex cannot be forced to one. Mark the pivot, its at most $K$ input queries and the path endpoints. Beyond the pivot there is a gap of more than $K$ edges since there are at most $K+1$ intervals. Using a jump there permits pivot zero. If the active path is different, use another such gap on it. This also handles a combined pivot check reading the transformed value.
+
+It remains to treat a leading pivot or a path pivot within $D$ edges of its end. Mark the original bits consulted for the two transformed leading bits, every transformed vertex on all paths $v<w$, and, for a path pivot, its transformed suffix through the end. Include both leading bits, the pivot and the active endpoints. At most
+\[
+                5+K\Big(3+D+\sum_{v<w}|Y_v|\Big)
+\]
+vertices are marked. The active path has more than $K$ times this many edges by the chosen powers and $K\ge4$. Put its jump inside a gap as above.
+
+All tested facts involving these views must now hold simultaneously, since a failure would need a local refutation. The transformed leading pair is at most $w$, strictly less for a leading pivot. A smaller pair $v$ is impossible because the entire shorter path $v$ must be one and its initial clause must hold. For a path pivot the transformed suffix must be one by its final unit and equalities, contradicting the required decrease. This covers every pivot. True pins survive by soundness.
+\end{proof}
+This proves a strict separation of the two tests at fixed orientation. It does not separate H64 and H65 as propositions about one language.
+\newpage
+\titleline{13 \quad A source with hard intervals}
+\begin{thm}\label{window}
+There is a unary $\Lw\in\mathsf{NTIME}(2^n)$ with a computable partition into intervals of length $\Theta(\log n)$ such that every sound nondeterministic $O(2^n/n)$ machine misses entire YES intervals infinitely often.
+\end{thm}
+\begin{proof}
+Use delayed diagonalization \cite{zak,delay}. U3234 \cite{retire} treats a different sparse schedule. Start at $B=256$ and default to NO below it. A block begins at $B$. A layer starting at $v$ consists of $w(v)=\max(1,\lfloor(\log v)/8\rfloor)$ consecutive lengths. Start the next layer immediately afterward. End the block after its first layer starting at least $2^{B^2}$. Repeat with the next unused length. Locate the current layer in polynomial time by truncated comparisons.
+
+Assign each block a binary-branching multitape nondeterministic machine, repeating every code infinitely often. Use the exponent of two dividing the positive block number as index in length-lexicographic order. Require explicit tape declarations and interpret invalid codes as rejecting. For each layer $i$ let $a_i$ be the OR of the assigned machine's acceptances on its lengths $m$, capped at $\lfloor2^m/\sqrt m\rfloor$ steps per path. The language is constant on each layer. Its value is $a_{i+1}$ except on the last layer where it is $1-a_1$.
+
+For a nonfinal layer guess a length in the next layer and an accepting transcript. There $m-n\le(\log n)/4+O(1)$, so the cap is $O(2^n n^{-1/4})$. Verify the state chain and transitions and rescan the transcript once per tape, reconstructing that tape on one work tape and checking each read and write. Explicit symbols and state indices cost polynomial in code length, which is $O(\log n)$. A binary countdown on a separate tape takes amortized constant time per record. This fits $O(2^n)$. On the final layer exhaustive branching over the first layer costs at most $2^{O(B2^B\poly(\log B))}$, absorbed by $2^n$ since $n\ge2^{B^2}$.
+
+For an assigned sound fast machine the cap is eventually sufficient. If $a_1=1$, soundness propagates ones to the last layer, where the language is zero. Thus $a_1=0$. The last layer is YES. Either it is missed or the layer just before the first one in the sequence of $a_i$ is entirely YES and missed.
+\end{proof}
+\newpage
+\titleline{14a \quad A certificate in the very next layer}
+For $\Lw$ only, fix the following refinement of its verifier. On nonfinal layers use Section 1. On final layers use Chen's construction \cite[Lemma 5.2]{chen} on the deterministic algorithm deciding the language restricted to final layers, returning NO elsewhere. Put $q=\lceil\sqrt{\lceil\log n\rceil}\rceil$. Its time is $O(T)$ for $T=2^{4^q}$, since $B\le\sqrt{\log n}$ and the first-layer brute force above has logarithmic cost $O(B2^B\poly(\log B))$. Thus initial proof and seed widths are $r_0\le\log T+O(\log\log T)=n^{o(1)}$. Pad to width at least $n$, ignoring extra seed bits and setting extra address bits to zero. This preserves soundness and the projection property. Both generators run in polynomial time in $n$.
+
+For an interval $I$ and positive integer $a$ define
+\[
+ R_a(I)=\min_{n\in I}\ \min_{\text{passing Section 6 records at }n}
+                 \frac{n^{12} Z_a}{2^n},
+\]
+using all format and success checks before imposing the cutoff (1), and infinity for an empty minimum. On final YES layers this is eventually below one for each fixed $a$. Store the $2^{r_0}$ bits of a perfect table in each required circuit by a disjunction of point indicators, take $l=r-2$, and use exact copies throughout. This costs $2^{n^{o(1)}}$ including all wires and checks. It fits the constant-depth search of Section 10a too.
+
+\begin{thm}\label{transition}
+If $\NP=\coNP$, then for every sufficiently large fixed $a$ there is an $i\ge0$ such that in every sufficiently late block of number $b\equiv 2^i\bmod 2^{i+1}$ the first YES layer $I$ exists, is nonfinal and has a YES successor $I^+$, with
+\[
+                         R_a(I)>1\ \ge\ R_a(I^+).                 \tag{3}
+\]
+\end{thm}
+\begin{proof}
+Take exactly the sound Section 6 machine for exponent $a$, using Section 8 under the assumption. It accepts a length precisely when the cutoff and all checks pass. Its code has some index $i$. On its own late blocks the cap does not bind. Soundness gives $a_1=0$ and $a_j=1\Rightarrow a_{j+1}=1$ before the last layer. The last layer is YES, hence hit by the short construction. If $j$ is the first hit, layer $j-1$ is the first YES, is missed, and layer $j$ is YES and hit. This proves (3).
+\end{proof}
+\newpage
+\titleline{14b \quad The minimum reverse target}
+\boxtext{\textbf{A sufficient condition without printers.} For arbitrarily large integers $a$, on every progression in Theorem~\ref{transition} there are arbitrarily late blocks without the stated transition. This implies $\NP\ne\coNP$, hence $\PP\ne\NP$. The condition is open.}
+
+Only the first YES layer and its successor enter this test. A block with no such pair also breaks the transition. One way to break it when the successor fits is to prove (2) along an infinite sequence of first YES layers in that progression, at one length per selected layer. All statements here refer to the new source. No search for the first YES layer in polynomial time is assumed.
+
+\topic{A control in the opposite direction}
+Unconditionally, for any fixed depth and modulus of Theorem~\ref{acc}, some progression has the analogous transition for the sound Section 10a search. Fix its code and use the same proof. Every length of the first YES layer then has the dense sets of Theorem~\ref{acc}, while at least one length of its successor has a passing restricted certificate. This shows why a transfer from one layer to the preceding one needs more than equality of the two membership bits.
+
+\topic{The cost of direct replay}
+Suppose that at length $m$ just inside the next layer one has a certificate of cost near $2^m/m^{12}$. A checker at length $n$ of the preceding layer can simulate the success as part of the definition of $\Lw$ on its own assigned block. The allowed ratio of certificate budgets is
+\[
+             \frac{2^m/m^{12}}{2^n/n^{12}}
+                      =2^{m-n}(n/m)^{12}.
+\]
+Even a gap of one gives a ratio tending to two. Across a pair of layers the ratio can grow polynomially. Direct replay can fit the language's outer $2^n$ clock without fitting (1), and supplies no local proof circuit for the preceding verifier. This is an upper-cost comparison, not a lower bound on a better construction.
+
+The terminal shortcut does not recurse for free. Recognizing a final layer is an explicit property of its length. Recognizing that the particular code scheduled inside a nonfinal block is a sound checker requires a separate justification. A uniformly supplied rule treating every scheduled machine as sound would include machines accepting false statements.
+\newpage
+\titleline{14c \quad One success per selected interval}
+\begin{prop}\label{interval}
+Use the refined verifier of Section 14a for $\Lw$. Suppose (2) holds on an infinite subsequence for each canonical printer that prints entire layers or skips entire layers. Only one successful length is needed on each of infinitely many printed layers. Then $\PP\ne\NP$.
+\end{prop}
+\begin{proof}
+Assume equality and fix a sufficient exponent $a$ for Section 6. The machine guessing just those data is sound and fast. Theorem~\ref{window} gives infinitely many entirely missed YES layers. On a padded input the deterministic search from Section 7 can test every length of the current layer for membership and for absence of any passing certificate at exponent $a$. The largest length inspected is $n+O(\log n)$. Print the first perfect table at the current length exactly when the entire layer consists of missed YES lengths. This is a canonical printer, yet every successful length in (2) eventually supplies the forbidden certificate.
+\end{proof}
+Theorem~\ref{acc} also holds throughout infinitely many entire layers for this source. The guessed machine combining its layouts, scales and descriptions is a single sound fast machine. This observation by itself gives no successful ordinary construction.
+
+\topic{A direct oracle test for the new premise}
+Keep either ordinary verifier fixed. In the lift allow wired oracle queries in $B$ and $T$ and interpret the quantified checks with that oracle. Following U3495 \cite{hc,aw}, take $O$ to be a tagged join of an EXPSPACE-complete set and the first perfect table bit service for this verifier, default zero on NO. Table enumeration fits exponential space. Use $B$ equal to this service and $T(P)=B$. Any wrong singleton has a certified pivot at its own address. Earlier discrepancies become zero and all transformed clauses are true without consulting $P$. Thus $d=u=1$ and polynomial $K$ give (2) with $l=r-2$ on every sufficiently large YES length.
+
+Yet $\PP^O=\NP^O=\NP^{\widetilde O}=\mathsf{EXPSPACE}$ for the standard multilinear extension over explicitly represented finite fields. Sum over the Boolean cube in exponential space to answer any polynomial-length extension query. Enumerate nondeterministic branches in the same space. Boolean queries supply the converse inclusions. The two specified lifts of the new conditional implication therefore fail directly, without HC63. This diagnostic keeps the source fixed. It does not certify an unconditional nonrelativizing or nonalgebrizing separation.
+\newpage
+\titleline{15 \quad What still needs proof}
+\topic{The missing estimate}
+One needs frequent low-cost exclusions in \emph{every} dense subset at enough sites of the actual hierarchy verifier, or another source of Section 6 certificates. One forbidden assignment on an entire subcube is insufficient. The proof of Theorem~\ref{control} exploits a regular predecessor for every path vertex. A long derivation with no small circuit for its rows could still take the full expansion cost.
+
+The tagged oracle achieves coverage by supplying the very answers we need. An ordinary solver on the explicit input of length $2^r\poly(n)$ may use $2^{O(n)}$ time even under $\PP=\NP$. The time allowed in (1) is smaller. The observation in the earlier \emph{pnp} locality discussion \cite{pnplocal} applies here. Succinctly naming a propagation problem does not give its answers at the shorter input scale. Likewise an expensive chosen separator need not witness cost for the best one \cite{tmr}.
+
+\topic{Auditing the construction}
+The accompanying Python check reconstructs a small three-path instance, tests both directions of every equality, and checks the indexed inferences independently by evaluating the touched variables. Its small lengths illustrate only the inference mechanism. It checks the numerical gap condition separately at powers of two, enumerates small label systems for the shattering inequality, and checks mask bounds, the abstention calculation and the layer implication. These finite checks do not establish (2).
+
+The provenance file gives SHA-256 checksums of canonical records and input artifacts. The mathematical row identifier is the actual integer index. Row order and comparisons use the full data. A digest gives no logical premise, no discount on the size of a table and no assumed collision bound. An implementation must also pay for construction, comparison and storage. Ordered clause identifiers in CaDiCaL and CakeML's explicit proof checker \cite{cadical,cake} motivated this audit. Neither program is being used as a checker for the quantified theorem.
+
+\boxtext{\textbf{Interpretation.} A fixed-depth restriction on all one-address tests yields an unconditional limitation. Proving the dense-set exclusion estimate at the stated costs and lengths would complete the separation. That estimate remains open.}
+\newpage
+\titleline{References}
+\begingroup\fontsize{9.5}{11}\selectfont\setlength{\parskip}{0pt}\let\oldbib\thebibliography\renewcommand{\thebibliography}[1]{\oldbib{#1}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}
+\renewcommand{\refname}{}
+\makeatletter\renewcommand{\section}{\@ifstar{\@gobble}{\@gobble}}\makeatother
+\bibliographystyle{unsrt}
+\bibliography{HC65}
+\endgroup
+\end{document}

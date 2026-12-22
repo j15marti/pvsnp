@@ -1,0 +1,20 @@
+ID,Operation,Scope,Cost or constraint,Proof,Provenance
+01,Generate the projection formula,Established,2^r poly(n) explicit bits,Section 1,U3495 and Chen 5.2
+02,Exchange cell coordinates,Unconditional,At most two neighbors per transition,Section 1,U3596
+03,Choose terminal owner,Unconditional,All incoming visits and at most m multiplicity distortion,Section 2,Signed projections
+04,Index canonical exclusions,Unconditional with predicate gates,Unary K plus actual circuit and pin lengths,Lemma 1,U3577 U3597 and implicit proofs
+05,Convert dense subset tests to iid rejection,Unconditional,Two times d positions and 1/(4u) rejection,Lemma 2,U1658 U1672 U3597 and Pajor
+06,Compile a local predictor,Unconditional with predicate gates,Uniform error below 1/F and every context charged,Lemma 2,Smooth boosting and minimax
+07,Bound all local losses,Unconditional,Polynomial mask list and additive s/8 slack,Section 6,Translation averaging
+08,Verify variable records,Conditional on collapse,Each copy contributes (n+2+H_e)^a,Sections 6 to 8,HC63 and HC64
+09,H65 implies P unequal NP,Conditional,Quantifiers over all exponents and printers,Theorem 3,H65 open
+10,Dense subset coverage,Conditional criterion,Site weight below 1-2s and subexponential parameters,Theorem 4,Equation 2 open
+11,First active votes,Unconditional restricted,Constant depth enumeration with size exponent O(t0 times (p+log t0)),Theorem 5,U2466 and U3536
+12,Flat simultaneous hard sets,Unconditional restricted,One-address fixed-depth modular sections only,Theorem 5,Williams 1.2 and Bernstein
+13,Two-pin path separation,Unconditional control,Exponential HC64 budget versus polynomial indexed program,Theorem 6,U3597
+14,Delayed diagonalization,Unconditional,Time 2^n with explicit transcript scans,Theorem 7,Classical delay and comparison to U3234
+15,Threshold crossing under NP equals coNP,Conditional,Some positive-density progression for each large exponent,Theorem 8,Equation 3
+16,Restricted threshold crossing,Unconditional restricted,Fixed depth and modulus search only,Section 14b,Theorems 5 and 7
+17,Interval printers,Conditional,One selected length in each of infinitely many layers,Proposition 9,Refined verifier only
+18,Oracle diagnostic,Scoped,Fixed verifier and wired oracle access in reference and rewrite,Section 14c,U3495 and Aaronson Wigderson
+19,Example and checksums,Finite,Compare complete records and charge storage separately,Section 15,check.py

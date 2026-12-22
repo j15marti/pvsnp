@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## HC65 · Adversarial labels on dense sets of proof queries · December 22, 2026
+
+[Paper (PDF)](latex/HC65/HC65.pdf) · [LaTeX](latex/HC65/HC65.tex) · [References](latex/HC65/HC65.bib) · [Checker](latex/HC65/check.py) · [Results](latex/HC65/results.txt) · [Indexed example](latex/HC65/rows.json) · [Cost ledger](latex/HC65/ledger.csv) · [Checksums](latex/HC65/manifest.json) · [HC64](latex/HC64/HC64.tex)
+
+**Conditional separation only. P versus NP remains open.** HC65 retains HC64 and proves a new sufficient condition. HC64’s small-set criterion asked for an excluded labeling on every small set. Here a fraction of samples in every dense address subset suffices, with a bounded loss on actual verifier visits. A circuit can index earlier proof rows instead of listing a long derivation. Each verification record pays for its own size, including copies of shared terminal circuits. Theorem 6 separates the two exclusion rules on a unique-solution control even at exponential HC64 budget. Strict logical weakening on the fixed hierarchy family is unknown.
+
+**What is unconditional.** Theorem 5 gives one dense set per difficult site on which almost every tuple survives all labels for each sound test with small fixed-depth modular one-address restrictions. Theorems 6 and 7 give the path example and a separate unary source with entire missed YES intervals. The restricted checker crosses its budget between adjacent YES intervals on a progression of blocks. Theorem 8 derives a corresponding transition for the more general checker **assuming NP = coNP**. Ruling out that transition at the stated quantifiers would suffice for separation. The fixed-verifier oracle tests in Section 14c do not settle either barrier for a complete proof.
+
 ## CAS-18 · Sparse computation tests and positive exact-one SAT · December 22, 2026
 
 [LaTeX manuscript](latex/cas18_sparse_times_2026-12-22/CAS18_Sparse_Times.tex) · [Finite checks](latex/cas18_sparse_times_2026-12-22/check.py) · [Gadget and budget checks](latex/cas18_sparse_times_2026-12-22/check_addendum.py) · [Results](latex/cas18_sparse_times_2026-12-22/results.txt) · [Cost ledger](latex/cas18_sparse_times_2026-12-22/ledger.csv) · [File digests](latex/cas18_sparse_times_2026-12-22/SHA256SUMS)

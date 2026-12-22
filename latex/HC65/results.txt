@@ -1,0 +1,7 @@
+Paths: 65536 assignments, 1 model, 28 axioms, 16 derived rows. Both corruptions rejected.
+Gap inequality: all 189 word and parameter pairs passed.
+Shattering: all 65536 families on four positions passed.
+Abstention payoff: all 8 pointwise identities passed.
+Translation: all 30720 tables and mask multisets passed.
+Intervals: 65532 hit patterns, 119 sound, 105 terminal hits, all required transitions verified.
+PASS. Finite checks only. H65 remains open.
