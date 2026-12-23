@@ -1,5 +1,10 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Schedule entropy and checkpoint timing in signed-square repairs
+
+[Proof and Python checks](research/signed_square_schedule_entropy.md). At the specified temperature the optimal high-success polynomial-horizon schedule entropy is asymptotic to 3n log₂ n bits on the signed domain. If only checkpoint timing carries feedback, the minimum phase count for polynomial updates has linear order given a target. A linear parity circuit supplies targets on the control family. This is a trajectory bound, with no unrestricted separation.
+
+
 ## Bilinear sign inputs for exact-(2,2) SAT
 
 [Paper](latex/bilinear_sign_exact22/BilinearSign.pdf) · [LaTeX](latex/bilinear_sign_exact22/BilinearSign.tex) · [Bibliography](latex/bilinear_sign_exact22/BilinearSign.bib) · [Finite checks](latex/bilinear_sign_exact22/audit.py)
