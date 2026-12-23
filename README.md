@@ -4,6 +4,10 @@
 
 [Proof source](latex/xor_sat_links/XORLinks.tex) · [PDF](latex/xor_sat_links/XORLinks.pdf) · U3710. For a degree-d reply profile on a shared restriction window, low-weight samples give the sharp deterministic affine-query bound. Locally certified degree bounds on the actual gates give a historical child-YES-to-parent-YES link across distinct calls. A monomial-span criterion isolates the obstruction when one query field separates the banks. The original U3671 boundary remains open.
 
+## GCR-SAT v6.2 dependency slices and overwrite gaps
+
+[Proof note](research/gcr_v62_dependency_slices.md) · U3715. Typed occurrence and operand records can index guarded proofs of the actual admission output using only its supported dependencies. Balanced cell-update proofs authenticate reuse across a certified no-write interval. An exact affine observer needs every independent write bit when no such summary is supplied. A native v6.2 edit reproduces the policy-specific stale NO. The original U3671 admission slices remain open.
+
 ## GCR-SAT v5 witness provenance and training replay
 
 [Proof note](research/gcr_v5_training_replay.md) · U3714. A checked v5 witness and a faithful recorded NO give a false NO on that query. If a prior independently checked training trial is read-equivalent to the admission call, its YES transports through the actual gates on the original clock. A projection control preserves the hard admission bit after adding checked witness records and trace provenance. Coverage of the actual training schedule remains open.
