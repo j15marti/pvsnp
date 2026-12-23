@@ -1,0 +1,351 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\MC}{\operatorname{MC}}
+\newcommand{\SAT}{\operatorname{SAT}}
+\title{Bilinear sign inputs for exact-(2,2) SAT}
+\author{P versus NP research project}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the fixed-incidence compiler U3681 from parity blocks to
+balanced bilinear blocks. A restriction inside the resulting
+NP-complete SAT language computes a conjunction of $k$ block
+outputs backed by $L$ bilinear products. On every YES execution,
+adaptive affine probes plus leaf AND gates cost at least $L+k-1$.
+The bound is attained by an explicit circuit and the exact
+unrestricted binary gate count on the independent inputs of that
+restriction is $2L+k-1$. For arbitrary outer decision functions we
+give an exact Fourier coefficient formula and its consequence for
+bounded-error affine access and AND-gate budgets. These results
+measure particular resources. They leave the unrestricted separation open.
+\end{abstract}
+
+\section{An NP-complete family with a restriction inside the SAT language}
+
+Use XOR, binary AND and constants for multiplicative complexity
+$\MC$, charging only ANDs. An affine probe returns an arbitrary
+affine Boolean function of the input bits. It may be selected after
+seeing previous answers. We also allow the controller to stop and
+choose an XOR--AND circuit on the input. Its choice and all
+constants may depend on its transcript. In this model charge
+probes and the selected circuit's ANDs. For exact correctness
+quantify over every valid input. For randomized bounds a
+worst-case cap holds on every input and random tape.
+
+Let $b_i(a_i,c_i,t_i)=t_i+a_i\cdot c_i$ over $\F$, where
+$a_i,c_i\in\F^{r_i}$ and $t_i\in\F$. A block has $2r_i+1$
+bits. The $t_i$ bit makes its output balanced under independent
+uniform input. We allow $r_i=0$ for a direct wire. To embed an
+outer verifier, place each $b_i$ immediately before its
+corresponding public input wire and apply U3681, Theorem 1, with
+all its public blocks of length one \cite{fixed}. Each underlying
+bit still controls exactly two opposite literal signs. The added
+gate count in the verifier is $2\sum r_i$ over all its public
+bits. The incidence, layout and fixed signs are canonical for
+the chosen verifier and schedule. Index each block by source
+position and its public shape. A standard SHA-256 digest of the
+static serialization may index a provenance record. Verify the
+exact serialization on a digest match. No input-dependent digest
+is supplied to the controller.
+
+Use the fixed verifier for the ordered $m$-clause source encoding in
+U3681, Section 2. It guesses one value per occurrence and checks
+agreement after a fixed sorting network sorts records by their
+identifier. Its bit length is
+$N=3m(1+\lceil\log_2(3m+1)\rceil)$ and the verifier uses
+$O(N\log^2(N+2))$ gates. For definiteness use even $m$ and append
+a harmless repeated clause to a source formula of odd clause
+count. Reserve $r=\lceil (\log_2(N+2))^3\rceil$ for each of the
+three polarity bits in every even-numbered clause. All other
+bits have $r_i=0$. The total number of products over all public
+blocks is $O(N\log^2(N+2))$, since there are $\Theta(m)$ expanded
+bits. The explicit formula length $M$ is $O(N\log^3(N+2))$.
+The self-delimiting header, layout validation and witness check
+are as in U3681. Setting all $a_i,c_i$ to zero recovers the source
+input directly via the $t_i$. This proves NP-hardness by the
+ordinary 3-SAT reduction, and the compiled satisfiability witness
+gives membership in NP.
+
+Let $m=2k$. On the source encoding, fill the two consecutive
+clause slots for index $i$ with three copies of $x_i$ in the
+first and three copies of one signed literal on $x_i$ in the
+second. The source encoding allows repetitions. Fix all IDs
+and all first-clause signs. Identify corresponding inputs of the
+three remaining bilinear blocks within each second clause, using
+one block $(a_i,c_i,t_i)$ for the three copies. This is a wire
+identification on the compiler's public input, and the compiled
+3-CNF still has distinct variables in every clause. Interpret
+$b_i=1$ as a positive literal. The first clause forces $x_i=1$,
+so the restriction of the decision function is
+\[
+       G=\bigwedge_{i=1}^k b_i.
+\]
+This restriction varies both decision labels within the ordinary
+SAT language. Put $L=kr$ for this schedule. The arguments below
+for $G$ also allow unequal block lengths and $L=\sum_i r_i$.
+Because public encoding bits are constants, wires or their
+complements, every physical affine probe restricts to a free
+affine probe on the independent block bits. Gate counts cannot
+grow under the restriction, with complemented input edges
+absorbed into the destination truth tables for general binary
+gates. Choosing the forward sign of one designated occurrence
+recovers each free bit from physical input wires.
+
+\section{An exact lower bound at every accepting execution}
+
+\begin{theorem}[Adaptive affine probes and AND gates]\label{thm:accept}
+Suppose an exact scheme for $G$ makes $q$ affine probes on a YES
+input and then computes its answer with a selected circuit that
+has $s$ AND gates. Then $q+s\geq L+k-1$. The bound holds for
+every YES input and every sound execution, even when the
+controller can first inspect any cross-block parity. The minimum
+AND count in an exact circuit for the restriction is $L+k-1$. The minimum deterministic affine-query
+depth is $L+k$. The unrestricted binary gate count on the
+$2L+k$ independent block bits is $2L+k-1$.
+\end{theorem}
+
+\begin{proof}
+The polar form of $t+a\cdot c$ is the bilinear form
+$B((a,c,t),(a',c',t'))=a\cdot c'+a'\cdot c$. Its radical is
+the $t$-axis, and the quotient is symplectic of dimension $2r$.
+A flat on which $b_i$ is constant has direction $W_i$ with
+$B$ identically zero on $W_i\times W_i$, by taking second
+differences on the flat. It cannot contain the $t$-axis, since
+translation by its nonzero vector flips $b_i$. Its image in
+the quotient is therefore injective and isotropic, of dimension
+at most $r$. Indeed, in a nondegenerate bilinear space every
+isotropic subspace lies in its orthogonal complement.
+
+If an affine flat in the product is entirely YES, its projection
+onto each block is an affine flat on which $b_i=1$. The dimension
+of the product flat is bounded by the sum of the dimensions of
+those projections. Hence its dimension is at most $L$, and its
+codimension in $\F^{2L+k}$ is at least $L+k$. This bound is sharp:
+setting every $a_i=0$ and $t_i=1$ leaves exactly $L$ free bits.
+
+After $q$ affine probes, the possible inputs form a flat of
+codimension at most $q$. To flatten the selected circuit, order
+its AND gates topologically. On the current cell the operands
+of the next AND are affine. Split on one operand, making the
+AND output affine on each side. Repeat, keeping the cell
+containing the actual input. This known partition construction
+also appears in the project M49 affine-cell analysis \cite{affinecell}.
+After at most $s$ refinements the output is affine on the cell.
+Constrain it to equal one using at most one further affine
+equation. This leaves a nonempty YES flat, so $q+s+1\ge L+k$.
+When the controller returns a constant label, its YES transcript
+already gives a YES flat, implying $q\ge L+k$ there.
+
+Computing the $k$ inner products takes $L$ ANDs and $L$ XORs,
+counting the additions of the $t_i$. Their conjunction costs
+$k-1$ ANDs. The affine-query upper bound reads all $a_i$, then
+queries $t_i+a_i\cdot c_i$ once per block using the now fixed
+$a_i$ as coefficients. It may stop after the first zero.
+Every input variable is essential for $G$: hold the other
+blocks at one, and fix a matching partner to one when testing
+an $a_i$ or $c_i$ variable. An output cone with $n$ essential
+inputs and $g$ binary gates is connected and has at least
+$n+g-1$ edges and at most $2g$. Thus $g\ge n-1$, and the
+explicit circuit attains this at $n=2L+k$.
+\end{proof}
+
+Every exact decision circuit for the entire fixed template has
+at least the above number of gates by restriction. In the
+uniform schedule $L=\Theta(N\log^2(N+2))$, while
+$N\le M=O(N\log^3(N+2))$. The first inequality holds because
+each source descriptor bit has a public $t_i$ with an explicit
+sign position in the target. Consequently the unconditional
+ordinary gate lower bound for the NP-complete subtype is
+$\Omega(M/\log M)$ along these template lengths. The displayed
+matching linear circuit applies to the restriction. The
+general decision complexity is open.
+
+\section{Fourier transfer for an arbitrary outer predicate}
+
+Use normalized Walsh coefficients
+$\widehat H(\xi)=\mathbb E_z H(z)(-1)^{\xi\cdot z}$. Write
+$h(x)=(-1)^{f(x)}$ for the outer predicate and
+$H(z)=h((b_i(z_i))_i)$. For a frequency of the form
+$(u_i,v_i,w_i)_i$, set $S=\{i:w_i=1\}$ and
+$w(S)=\sum_{i\in S}r_i$.
+
+\begin{theorem}[Weighted spectrum and affine leaves]\label{thm:fourier}
+The coefficient at that frequency vanishes if some $i\notin S$
+has $(u_i,v_i)\ne (0,0)$. Otherwise it is
+\[
+     \widehat h(S)\,2^{-w(S)}
+                (-1)^{\sum_{i\in S} u_i\cdot v_i}.
+\]
+Write $B=|\widehat h(\varnothing)|$ and
+$D=\max_{S\ne\varnothing}|\widehat h(S)|2^{-w(S)}$,
+with $D=0$ for a constant outer predicate. Under uniform
+block inputs, an adaptive scheme with at most $q$ affine
+probes and at most $s$ ANDs in its selected circuit has
+success probability at most
+\[
+    \min\{1,\tfrac12(1+B+2^{q+s} D)\}.
+\]
+The same bound holds for independently randomized schemes
+with these caps. If $f$ is balanced and nonconstant,
+every exact decision circuit for the lift has
+$\MC\geq\lceil\log_2(1/D)\rceil$.
+\end{theorem}
+
+\begin{proof}
+Expand $h$ over subsets. The independent uniform $t_i$
+variables force the chosen Fourier subset to be exactly $S$.
+Inactive blocks contribute the indicator that $u_i=v_i=0$.
+In an active block sum over $c_i$ first in
+$\mathbb E_{a_i,c_i}(-1)^{a_i\cdot c_i+u_i\cdot a_i+v_i\cdot c_i}$.
+It is nonzero only for $a_i=v_i$, giving
+$2^{-r_i}(-1)^{u_i\cdot v_i}$.
+
+Fix the random tape. The controller partitions the input into at
+most $2^q$ affine leaves. Refining its chosen circuit as in
+Theorem~\ref{thm:accept} gives at most $2^{q+s}$ cells with
+affine predictions on each. The indicator of a nonempty
+codimension-$d$ affine flat has $2^d$ Fourier coefficients of
+magnitude $2^{-d}$, supported on its dual direction space.
+Multiplication by an affine sign character shifts the support
+and keeps its Fourier $\ell_1$ norm one. Each cell thus
+contributes at most $D$ to the correlation with
+$H-\widehat h(\varnothing)$. The mean term contributes at most
+$B$ across the entire partition, since the actual prediction
+always takes values in $\{-1,1\}$. Convert correlation to
+success probability and then average over random tapes.
+Setting $q=0$ and success to one proves the last claim.
+\end{proof}
+
+For example, when $f$ is balanced with no nonzero Fourier
+coefficient of weight below $d$, the bound forces at least $d$
+ANDs for exact decision of the lift. Circuit syntax enters here
+through affine flattening of an actual circuit that is correct
+on every input. The calculation uses the normalization above
+and the elementary flat-indicator identity. The surrounding
+literature includes general Fourier growth for parity decision
+trees \cite{growth} and the quadratic half-rank
+characterization of multiplicative complexity \cite{mirwald}.
+The theorem here supplies the exact weights under the fixed
+sign encoding, together with the direct accepting-path bound
+for conjunction where the balanced outer bound need not be sharp.
+
+\section{A sharp bounded-error control}
+
+\begin{corollary}[Exact success curves]\label{thm:parity}
+For $H_0(a,c,t)=t+a\cdot c$ on $2L+1$ bits, the maximum
+worst-case success probability with $q$ adaptive affine probes
+and independent randomness is $1/2$ at $q=0$ and otherwise
+\[
+             \min\{1,\tfrac12+2^{q-L-2}\}.
+\]
+With $s$ AND gates and free affine operations, the maximum
+success under the uniform distribution is
+$\min\{1,\tfrac12+2^{s-L-1}\}$. The same value is attained
+in the worst case by independently randomized circuits with
+the same AND cap.
+\end{corollary}
+\begin{proof}
+The signed target's Fourier support lies entirely in the
+hyperplane of frequencies whose $t$ coordinate equals one,
+with magnitude $2^{-L}$ there. On any affine leaf the Fourier
+support of its indicator is a linear subspace. It meets that
+hyperplane in at most half of its elements, or has empty
+intersection. Hence the magnitude of each leaf correlation
+with the target is at most $2^{-L-1}$. A depth-$q$ tree has at
+most $2^q$ leaves. Uniform success is an upper bound on the
+worst-case guarantee of a randomized tree. The free-affine
+circuit bound follows directly from Theorem~\ref{thm:fourier}.
+
+For $1\le q\le L+1$, read $q-1$ coordinates of $a$ and query
+$t+\sum_{j<q}a_jc_j$. Guess that the remaining inner product
+is zero. Under the uniform distribution its sign has
+expectation $2^{-(L-q+1)}$, giving the specified success.
+For the circuit use $s$ products and output their sum plus $t$,
+with the same calculation. Additional resources can be ignored.
+To make each guarantee worst-case, take uniform independent
+$A,C\in\F^L$ and $T\in\F$, transform
+\[
+   (a,c,t)\longmapsto
+   (a+A,c+C,t+a\cdot C+A\cdot c+A\cdot C+T)
+\]
+and undo $T$ at the output. For every fixed input the
+transformed input is uniform, and its correct answer is the
+original answer plus $T$. For each fixed random tape the
+input map and output correction are affine, so they preserve
+the resource caps. At $q=0$ a fair coin attains one half.
+\end{proof}
+
+\section{What remains after the transfer}
+
+The earlier parity encoding U3682 is read by one affine probe per
+block. The new construction forces a joint charge even when
+arbitrary affine combinations are free. It also differs from the
+adaptive monotone matching result \cite{matching}, whose
+controller queries individual edge bits, and from the signed-square
+feedback result \cite{feedback}, which charges paths of
+witness updates. The exact YES restriction above is an input
+subfamily for the same decision function and comes with a
+matching general binary circuit. Konard's separator analysis
+\cite{konard} likewise points to a distinction between the
+number of possible states and the cost of representing or
+combining them. The latest transversal-trace bounds U3683--U3685
+likewise charge a particular NNF trace representation. Their
+fractional-feasibility control passes the local tests
+\cite{transversal}.
+
+For the minimum viable separation, a sufficient uniform target is
+a fixed NP language on whose explicit inputs every polynomial-clocked
+deterministic machine makes an error somewhere. The present
+compiler cannot create such a target from a proved easy decision
+function. For any outer $f$, computing the block labels first
+adds at most $2\sum r_i$ ordinary gates, and the restriction
+$a_i=c_i=0$ recovers $f$ itself. Allowing the public layout to
+grow or allowing different exact branch schedules preserves
+these two transfers. Growth of the block lengths is charged
+in the explicit input. The sharpened bound on the easy
+restriction is linear in the number of independent input bits.
+
+A forward proof now needs a decision invariant of the actual SAT
+predicate that exceeds the linear guarantee from the present
+restriction. A backward proof starting with an arbitrary
+polynomial-clocked candidate needs a charged extraction of
+that invariant from the candidate's code, including paths that
+combine nonlinear intermediate signals. The affine-cell simulation
+would otherwise expose a number of affine equations proportional
+to the candidate's AND budget, which a polynomial candidate
+can already make larger than the entire input dimension.
+
+\paragraph{Explicit oracle control.}
+Let $R$ be this NP-complete language of explicit templates,
+with malformed encodings rejected, and choose
+$A=\{0x:x\in R\}\cup\{1x:x\in\mathrm{TQBF}\}$.
+Since $R\in\mathsf{NP}$ and TQBF is PSPACE-complete,
+$A$ is PSPACE-complete. A single $A$-gate fed by a constant tag
+and the input wires decides the entire template language. This
+uses a query of length $M+1$ and no Boolean AND gates. In a
+model charging one unit per oracle gate, the direct lift of
+the gate bound fails. Charging query length restores a linear
+input charge, while the oracle gate still bypasses the
+affine-cell argument. The ordinary collapse
+$\mathsf{P}^A=\mathsf{NP}^A=\mathsf{PSPACE}$ is the
+Baker--Gill--Solovay type of obstruction \cite{bgs}. Using the
+low-degree extension $\widetilde A$ from the proof of
+Aaronson--Wigderson Theorem 5.1 gives
+$\mathsf{NP}^{\widetilde A}\subseteq\mathsf{P}^A$
+\cite{aw}. An extension gate queried at Boolean inputs can
+also realize $A$. Thus an explicit oracle extension defeats
+the direct transfer. This locates the failure of the
+flattening step. It does not turn the Boolean proof into a
+nonrelativizing or nonalgebrizing separation.
+
+\bibliographystyle{unsrt}
+\bibliography{BilinearSign}
+\end{document}

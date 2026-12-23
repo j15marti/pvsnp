@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tw}{\operatorname{tw}}
+\title{Validity Checks and Treewidth in Paired-Sign SAT}
+\author{P versus NP research project}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On the paired-sign encoding of a fixed SAT benchmark, both decision labels have linear DNNFs when the input is promised valid. We prove that requiring the circuit to reject malformed pairs can restore exponential DNNF complexity. With a supplied set of checked pairs, the exact parameter, up to polynomial factors and constants in the exponent, is the treewidth of the graph whose edges have both endpoint pairs checked. A linear ordinary circuit works for every mask at once. The corresponding Boolean complements, which accept malformed inputs, still have linear DNNFs for fixed masks. The result characterizes a representation cost and leaves P versus NP open.
+\end{abstract}
+
+\section{Paired coordinates and accepted labels}
+Let $G=(V,E)$ be a simple graph without isolated vertices and with maximum degree bounded by a fixed constant $\Delta$. Let $I$ be its $d=2|E|$ incidences. For each incidence $i=(v,e)$ use two raw Boolean coordinates $p_i,q_i$. The orientation of the second physical sign can be inverted for free by swapping literals. Thus in these coordinates legality for a pair means $p_i=q_i$. Let $s$ be a selector bit. Define
+\begin{align*}
+A(p)&=\bigwedge_{e=uv\in E}(p_{u,e}\lor p_{v,e}),\\
+B(q)&=\bigwedge_{v\in V}[\text{all }q_{v,e}\text{ at }v\text{ are equal}],\\
+K(p,q)&=A(p)\land B(q),\qquad f(p,q,s)=K(p,q)\oplus s.
+\end{align*}
+For $S\subseteq I$ let $E_S=\bigwedge_{i\in S}[p_i=q_i]$. For $b\in\{0,1\}$ put $T_{S,b}=E_S\land[f=b]$. Treat every $T_{S,b}$ as a total Boolean function. Both label functions return zero on a failed check. Their Boolean complements return one there. The case $S=I$ enforces full pair legality. Intermediate masks describe explicit completions, with no claim that a partially checked sign string is a valid exact-occurrence formula.
+
+The independent-pin and legal-promise comparison is the earlier shared decision DAG result \cite{pindags}. It used $K$ with the two input copies identified, then observed that disjoint raw copies permit a linear DNNF on the legal promise. Here a DNNF is a negation-normal-form circuit in which the inputs of every AND mention disjoint variable sets. Constants and arbitrary OR are allowed. We count gates and use binary fan-in.
+
+\section{A characterization for every fixed mask}
+Let $H_S$ be the spanning subgraph of $G$ containing $uv=e$ precisely when both $(u,e)$ and $(v,e)$ are in $S$. Write $k=\tw(H_S)$, with treewidth zero for an edgeless nonempty graph.
+
+\begin{theorem}\label{main}
+For each label $b$, the minimum DNNF size for $T_{S,b}$ satisfies
+\[
+2^{\Omega_\Delta(k)}\ \le\ \operatorname{size}_{\mathrm{DNNF}}(T_{S,b})\ \le\ 2^{O(k)}\operatorname{poly}(d+1).
+\]
+The upper construction uses a supplied tree decomposition of $H_S$. Each $\neg T_{S,b}$ has a linear-size DNNF. Each $T_{S,b}$ has a linear-size ordinary Boolean circuit with at most one nondecomposable AND in negation normal form.
+\end{theorem}
+\begin{proof}
+Fix $s=1-b$. The circuit is now for $E_SK$. Retain one $q$ variable from each vertex, denoted $x_v$, and existentially forget every other input. All $q$ variables at $v$ equal $x_v$. For a fully checked edge both $p$ values are determined and the clause requires $x_u\lor x_v$. For every other edge at least one $p$ value is free, and can be set to one without affecting a different edge. The remaining condition is exactly
+\[
+\exists\,\text{forgotten inputs}\ (E_SK)=\bigwedge_{uv\in E(H_S)}(x_u\lor x_v).
+\]
+Conditioning and existential forgetting preserve DNNF size up to simplification. For forgetting, replace each literal on a forgotten variable with true. Existential quantification distributes through an OR and through an AND with disjoint input support. Constant degree and arity two permit the unstructured DNNF lower bound of Amarilli, Capelli, Monet and Senellart \cite[Corollary 8.5]{width}. Its treewidth is $\tw(H_S)$, since omitted isolated vertices do not increase positive treewidth. This proves the lower bound.
+
+For a matching upper bound on $E_SK$, introduce a new bit $z_v$ per vertex, and encode $q_{v,e}=z_v$ by two binary clauses. Encode each checked equality and each edge OR by binary clauses as well. This CNF projects to $E_SK$ on the original raw variables. Its primal graph consists of a subdivision of $H_S$ on the $z$ vertices, with pendant paths and separate components that are paths. Indeed, the incidence path for an edge is
+\[
+z_u\;--\;q_{u,e}\;--\;p_{u,e}\;--\;p_{v,e}\;--\;q_{v,e}\;--\;z_v,
+\]
+with precisely the unchecked links $q_{v,e}--p_{v,e}$ removed. Given a bag containing both endpoints of a surviving edge, attach a chain of bags of size at most three that contain one endpoint and successive vertices of the subdivided path. Attach each remaining path at its sole $z$ endpoint if one exists, or add it as a separate decomposition component. The width is at most $\max(k,2)$. A graph CNF of width $w$ has a DNNF of size $2^{O(w)}\operatorname{poly}(d+1)$ by the bounded-treewidth compilation \cite{darwiche,width}. Forget all $z$ variables to obtain a DNNF for $E_SK$.
+
+For the other selector branch, $E_S\neg K$ is an OR over local violations of $A$ or $B$. One edge violation fixes two $p$ bits to zero. One vertex violation fixes two consecutive $q$ bits in opposite ways in a fixed incidence order. Each resulting term is the conjunction of $E_S$ with at most two literals. Its DNNF is the product of the disjoint pair factors, with those literals imposed in their own factors and unchecked literals in unary factors. There are $O(d)$ local violations and $O(d)$ gates per term, so the size is $O((d+1)^2)$. Select the two branches using $s$, which is absent from both branch circuits.
+
+Finally $K$ itself is a linear DNNF on the raw coordinates, since $A$ uses only $p$ and $B$ only $q$. Its complement is the OR of local violation terms and is linear as well. Consequently $[f=b]$, $[f\ne b]$, $E_S$ and $\neg E_S$ all have linear DNNFs. Combine the first and third with one AND to obtain $T_{S,b}$. Combine the second and fourth with one OR to obtain its complement. This proves the upper and complement claims.
+\end{proof}
+
+The upper and lower bounds give polynomial-size DNNFs along bounded-degree graph families exactly when $k=O(\log(d+2))$. Full checking on a bounded-degree expander sequence has $k=\Omega(d)$ \cite{bova}, while omission of one check per edge leaves $k=0$. Equality checks alone have linear decomposable cost. Requiring the SAT or UNSAT label and validity together is what can require exponential size. Accepting malformed records reverses this effect for both Boolean complements.
+
+\section{Updates and an exact release budget}
+One change to the mask can insert or delete at most one edge of $H_S$. A single edge insertion increases treewidth by at most one, since one endpoint can be added to every bag. Therefore dropping $r$ checks from the full mask leaves width at least $\tw(G)-r$. In fact the minimum number of releases from the full mask to obtain width at most $k$ is exactly
+\[
+\min\{|E\setminus E'|:\ E'\subseteq E,\ \tw(V,E')\le k\}.
+\]
+Every removed graph edge costs at least one check release, and one release at either endpoint is sufficient for that edge. Thus an adversary starting with an expander can retain linear width after any sequence of fewer than $\tw(G)/2$ releases. This claim concerns exact representations of successive functions. For a decision DAG with DNNF terminals, the earlier compilation theorem \cite{pindags} also gives $2^w L\ge 2^{\Omega_\Delta(k)}$, where $w$ is its live input width and $L$ its charged size at the selected mask.
+
+The unrestricted decision control can instead accept the mask as input. Maintain counts of violated edge clauses, unequal consecutive $q$ bits at vertices, and checked unequal pairs. A single raw-bit or mask-bit change affects a constant number of counters or local factors. In a word model with $O(\log(d+2))$-bit words, explicit incidences and their factor addresses, each update costs $O(1)$ word operations after a linear initialization and uses $O(d+1)$ words. The answer uses the three zero tests and the selector. No tree decomposition is needed to run this evaluator. For separately compiled masks, use a canonical incidence order and the full bit mask as keys, with a digest only as an optional dictionary index and exact key comparison before reuse. This does not charge equality of arbitrary continuation functions as a constant-time operation, which the companion merge audit shows can be coNP-complete \cite{merge}.
+
+Finite checks compared the projected truth values on 2,048 graph, mask and vertex-assignment cases, and compared incremental counters with direct evaluation following 6,000 raw-bit or mask changes. The asymptotic size and update claims follow from the proofs.
+
+\section{Placement in one NP-complete template family}
+Use the fixed-incidence compiler of U3681 \cite[Theorem 1 and Section 2]{fixedsign} with one share per public bit. In one verifier mode use its dense 3-SAT verifier for $m$ clauses. In the second mode use a public graph description of $m$ edges with endpoint identifiers, a vector $y$ of $2m$ logical incidence values, and $s$. Compute $A(y)$ on the ordered edges. Compute $B(y)$ by sorting the incidence records by their public endpoint identifiers and checking equal values on adjacent records with the same identifier. This is a uniform polynomial-size verifier, with a fixed graph-independent circuit for each $m$. Compile both modes together. The compiler gives one ordered incidence template per $m$. The total SAT language accepts exactly well-formed signed outputs with a satisfiable formula. Membership follows by checking layout and legality and then a SAT witness. Dense 3-SAT reduces to the first mode by fixing the other public bits and applying the compiler, so this language is NP-complete.
+
+For a fixed bounded-degree graph in the second mode, fix the graph-description and mode slots. For the remaining $y$ slots use their two oriented signs as $p,q$. On legal encodings $p=q=y$, and the two accepted-label functions with rejection of all malformed pairs restrict exactly to $T_{I,b}$. One can fix both selector slots consistently for the lower bound. If both remain free, add the selector-pair check to $E_I$ and read either slot for the selector. This check is disjoint from the other pairs. Thus the full-validity separation from ordinary circuits occurs on a slice of an NP-complete total language. The loose mask functions isolate the encoding mechanism and need not coincide with the SAT semantics of arbitrary off-template formulas.
+
+The full template retains the NP-complete mode, but the lower bound comes from its easy graph mode. A forward proof would have to identify a resource an unrestricted solver pays on a varying hard component even after semantic simplification. The backward test excludes universal claims that small total circuits, or cheap exact validation, imply a polynomial DNNF or a comparably cheap globally compiled decision DAG. The restriction proof is about explicit circuits and does not establish a nonrelativizing or nonalgebrizing transfer. A prospective transfer has to be tested in both ordinary oracle and low-degree-extension oracle models \cite{aw}. The external review's separate timeout description bound is not a consequence of a lower bound on this representation.
+
+\bibliographystyle{plain}
+\bibliography{Totalization}
+\end{document}

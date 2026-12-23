@@ -1,5 +1,24 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Bilinear sign inputs for exact-(2,2) SAT
+
+[Paper](latex/bilinear_sign_exact22/BilinearSign.pdf) · [LaTeX](latex/bilinear_sign_exact22/BilinearSign.tex) · [Bibliography](latex/bilinear_sign_exact22/BilinearSign.bib) · [Finite checks](latex/bilinear_sign_exact22/audit.py)
+
+In the fixed-incidence NP-complete subtype, a restriction of the SAT branch forces at least L+k−1 combined affine probes and AND gates on every YES path, for L products in k blocks. An exact circuit attains the bound. The weighted Fourier transfer gives sharp randomized affine-query and free-affine circuit bounds on a balanced bilinear control. These results also give a near-linear unrestricted gate lower bound for the full subtype. P versus NP remains open.
+
+## Sparse two-matrix covers
+
+[Proof](research/matrix_cover.md) · [Checks](research/matrix_checks.py) · [Index](research/matrix_index.csv). One switch per input, maximum degree four and no repeated vertex pair. Includes coNP-completeness, a monotone circuit lower bound and a near-linear count of distinct negative switch labels for polynomial circuits. The label count does not separate P and NP.
+
+## Negative inputs on individual three-dimensional matching traces
+
+[Proof, dynamic solver and checks](research/transversal_traces/README.md) · U3683–U3685. For polynomial-size NNFs, almost every bare matching of side d forces every accepting trace to use at least d(d−1)(d−2)/(log₂ d)^(5+ε) distinct negative inputs across three different matched edges, for fixed ε > 0 and large d. A polynomial fractional-feasibility control passes every local test. The proof also gives an entropy bound and an NP-complete family with a common fractional witness. No unrestricted time separation follows.
+
+## Signed square repairs and feedback
+
+[Proof and executable checks](research/signed_square_feedback.md). A parsimonious NP-complete signed-square encoding has an exact minimum peak for every batch size. From the all-zero start, predetermined local kernels preserving a common Gibbs law require exponentially many updates for constant success probability at the specified temperature. On a parity subfamily an optimal linear circuit supplies the target, and state-dependent selection among reversible kernels reaches it in polynomial expected time. No unrestricted separation.
+
+
 ## One edge and near-maximal recoloring
 
 [Proof](research/one_edge_switch.md) and [gadget checks](research/one_edge_switch_check.py). Given a proper 3-coloring, feasibility after one prescribed edge insertion is NP-complete even at maximum degree four. Every feasible repair in the reduction changes at least 2N/3 − O(√N) vertices up to global renaming. A compact indexed circuit describes the large forced change. This is an explicit update bound only. P versus NP remains open.
@@ -28,7 +47,11 @@ The compiler gives an NP-complete proper exact-(2,2) 3-SAT subtype with one inci
 
 ## Shared decision DAGs for pin-restricted SAT
 
-[Proof PDF](latex/shared_pin_dags_2026-12-22/PinDAGs.pdf) · [LaTeX](latex/shared_pin_dags_2026-12-22/PinDAGs.tex) · [Bibliography](latex/shared_pin_dags_2026-12-22/PinDAGs.bib) · U3683. Both decision polarities on independent pins require exponential charged size times the live-width factor for DAGs with DNNF terminals. On the fixed-incidence exact-(2,2) encoding the paired raw sign slots instead admit linear DNNFs on legal encodings. P versus NP remains open.
+[Proof PDF](latex/shared_pin_dags_2026-12-22/PinDAGs.pdf) · [LaTeX](latex/shared_pin_dags_2026-12-22/PinDAGs.tex) · [Bibliography](latex/shared_pin_dags_2026-12-22/PinDAGs.bib) · U3688. Both decision polarities on independent pins require exponential charged size times the live-width factor for DAGs with DNNF terminals. The paired raw sign slots admit linear DNNFs when correctness is required only on legal encodings. P versus NP remains open.
+
+## Validity checks and treewidth in paired-sign SAT
+
+[Proof PDF](latex/paired_sign_totalization/Totalization.pdf) · [LaTeX](latex/paired_sign_totalization/Totalization.tex) · [Bibliography](latex/paired_sign_totalization/Totalization.bib) · U3689. When both SAT and UNSAT labels reject a failed pair check, their DNNF size is singly exponential in the treewidth of the graph of fully checked edges, up to polynomial factors. A linear ordinary circuit handles every mask and its decision result can be maintained with constant-cost word updates. The Boolean complements have linear DNNFs for fixed masks. P versus NP remains open.
 
 ## Guarded coloring and clause deletion
 
