@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Decision circuits and Resolution on the same exact-(2,2) formulas
+
+[Paper](latex/tseitin_sign_control/TseitinSign.pdf) · [LaTeX](latex/tseitin_sign_control/TseitinSign.tex) · [Bibliography](latex/tseitin_sign_control/TseitinSign.bib) · [Finite checks](latex/tseitin_sign_control/audit.py)
+
+A connected fixed-incidence NP-complete template has a selector branch with an optimal linear decision circuit. Every negative instance on that branch requires exp(Ω(M/log M)) general Resolution lines, where M is its explicit bit length. Toggling a public charge bit changes two signs and reverses the answer. After indexed initialization a parity update takes a constant number of word accesses. P versus NP remains open.
+
 ## Schedule entropy and checkpoint timing in signed-square repairs
 
 [Proof and Python checks](research/signed_square_schedule_entropy.md). At the specified temperature the optimal high-success polynomial-horizon schedule entropy is asymptotic to 3n log₂ n bits on the signed domain. If only checkpoint timing carries feedback, the minimum phase count for polynomial updates has linear order given a target. A linear parity circuit supplies targets on the control family. This is a trajectory bound, with no unrestricted separation.

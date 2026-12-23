@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\title{Decision circuits and explicit refutations on the same exact-(2,2) SAT instances}
+\author{P versus NP research project}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a uniformly indexed, connected, fixed-incidence
+NP-complete subtype of proper exact-(2,2) 3-SAT. A selector inside
+the same template exposes a bilinear charge decision with a
+linear-size optimal binary circuit. Every rejecting input on
+that branch nevertheless requires $\exp(\Omega(M/\log M))$
+lines in general Resolution, where $M$ is the explicit formula
+length. Flipping one public bit toggles the decision and changes
+only two signs. A literal projection accounts for every clause,
+including the selector, the pin and the degree-balancing gadgets.
+The comparison refutes a proof-extraction hypothesis for
+explicit Resolution. It leaves unrestricted SAT complexity open.
+\end{abstract}
+
+\section{The fixed connected template}
+
+\paragraph{Uniform cubic source.}
+On $\mathbb Z_t^2$, use the four maps $(x,y)\mapsto(x+2y,y)$,
+$(x+2y+1,y)$, $(x,y+2x)$ and $(x,y+2x+1)$ and their inverses.
+The resulting 8-regular Margulis--Gabber--Galil multigraph has
+constant edge expansion $h>0$ by the eigenvalue bound in
+\cite[Construction 8.1 and Theorem 8.2]{hlw}. Each ordered map
+has a distinct label and is paired with its inverse even at
+vertices where their images coincide. Replace each vertex by
+an eight-cycle of ports, with each map opposite its inverse in
+the cycle order. For every positive map label at each original
+vertex, connect the port to the corresponding inverse port at
+the image. These edges form a matching on all ports. A
+self-edge of the original graph joins opposite ports, so this
+matching never duplicates a cycle edge. The result $G_t$ is
+simple, cubic and uniformly constructible. Write $v=8t^2$.
+
+For a set $S$ of at most $v/2$ ports, let $F$ be the number of
+wholly included cycles and $P$ the number of partially included
+cycles. Write $B=|\delta(S)|$. Each partial cycle has at least
+two cut edges, so $B\ge2P$. There are at least $hF$ old
+edges from full to nonfull cycles, and at most $8P$ of them
+meet partial cycles. Thus $hF\le B+8P$. Together with
+$|S|\le8(F+P)$ this proves constant edge expansion of $G_t$.
+In particular $G_t$ is connected.
+
+\paragraph{Source constraints and the selector.}
+Write $m$ for the ordered clause count in the source 3-SAT
+descriptor $z$ of U3681. Its fixed-incidence verifier uses
+$O(m\log^3(m+2))$ gates \cite[Section 2]{fixed}. Use the gate
+definitions of that verifier with witness inputs $y$ and output
+$o=V_m(z,y)$, leaving $o$ unpinned. Let
+$\ell=\lceil\log_2(m+2)\rceil$ and
+$t=2+\lceil\sqrt{m\ell^3}\rceil$. Thus the number of vertices
+$v=\Theta(m\log^3(m+2))$ dominates the verifier gate count.
+Use a public selector $d$ and impose $d\lor o$.
+
+For each vertex $i$, give independent public bits $a_i,c_i,t_i$.
+In the Boolean gate definitions compute
+\[
+       b_i=t_i+a_ic_i,
+       \qquad
+       \beta_i=b_i+d\,[i=i_0]
+       \quad\text{over }\F ,
+\]
+where $i_0$ is the first vertex. Only $\beta_{i_0}$ requires a
+gate in addition to the definitions for $b_i$. Introduce one
+existential bit $x_e$ per edge and require
+$\sum_{e\ni i}x_e=\beta_i$ for each vertex.
+Encode this local relation by excluding the eight forbidden
+assignments to its four variables, then split each clause
+of the form $\lambda_1\lor\lambda_2\lor\lambda_3\lor\lambda_4$
+into
+\[
+ (\lambda_1\lor\lambda_2\lor u),\qquad
+ (\neg u\lor\lambda_3\lor\lambda_4)
+ \tag{1}\label{eq:split}
+\]
+using fresh $u$, where $\lambda_4$ is on $\beta_i$. Existential
+elimination of $u$ recovers the original clause. The remaining
+gate definitions and binary selector can use the fixed
+width-at-most-three encoding and widening from U3681. All
+these clauses and their scopes are independent of the values of
+the public bits.
+
+\paragraph{Exact degree and sign pins.}
+Pin each public bit and exactify by the syntactic operations of
+U3681, Theorem 1. The two source pin slots use opposite
+polarities, sit in one reserved pair and therefore become the
+same clone with opposite signs. Fixed deficits are filled by the
+transparent gadget $J$ of PC22\_ALLFIELD1. The exact signed
+profile is obtained by the clone cycles and the forced-zero
+ports of $Q$, as in PC22\_TRANSFER1 \cite{fixed,allfield,transfer}.
+These operations on the proper 3-CNF are independent of the
+semantics of the source verifier. Unit pins are supplied by
+the pin construction itself. Sign changes move neither identifiers
+nor occurrences. The map back from the exactified formula identifies
+clones, sets padding auxiliaries to zero and maps each padded
+cycle implication to a tautology. Every model of the source
+with the specified pins extends to a model of the exactified
+formula.
+
+For a connectivity guarantee, before balancing take the
+source-incidence components after adding the pins. Add a
+common fresh hub $w$ and, for each component with representative
+$x_C$, one clause $(w\lor x_C\lor r_C)$ with fresh $r_C$.
+They are jointly satisfied by $w=1$. Neither satisfiability nor
+any later projection depends on a computation at the hub.
+Cloning preserves connectivity because all the clones of a
+parent are joined by the cycle, and $Q$ and $J$ are connected
+gadgets attached to the old component. Thus the complete
+template is connected. The selector already occurs genuinely
+in two groups of constraints. The transparent hub guarantees
+connectivity even if a verifier implementation leaves a
+public bit otherwise unused.
+
+The compiler introduces $O(v)$ variables and clauses, with
+$\Omega(v)$ distinct edge variables already in the core.
+Use dense IDs with a common fixed-width field, a separate sign
+field and a self-delimiting size header for $m$. The explicit
+length is $M=\Theta(v\log v)$, with two complementary sign
+positions for each public bit. Layout recognition checks each
+identifier and fixed sign and verifies the complementary pin
+pairs. To avoid excessive expansion on a malformed input,
+reject $m>M$ before rebuilding the layout. Index the construction
+by compiler version, $m$, ordered ports and directed adjacency
+labels, and the clause and literal slot addresses. Store exact
+layout bytes alongside any standard content digest. No digest of
+the changing signs enters the circuit or the proof-length bound.
+
+\begin{theorem}[Decision and hardness]\label{thm:decision}
+For the canonical encoding above, the decision is, with the sum taken over $\F$,
+\[
+    \bigl(d\lor (\exists y\,V_m(z,y))\bigr)
+        \wedge \left[\sum_i b_i=d\right].
+\]
+The resulting fixed-incidence language is NP-complete. With
+$d=1$, every $z$ is allowed and the exact unrestricted
+binary-gate count on the $3v$ independent charge inputs is
+$3v-1$. The minimum AND count with free affine operations is
+$v$, and the exact deterministic affine-query depth is $v+1$.
+\end{theorem}
+
+\begin{proof}
+A connected graph admits the edge-parity equations if and only
+if its total charge is even. Necessity follows by summing all
+vertex equations. For sufficiency take any spanning tree,
+set nontree edges to zero and fix each edge to the parent from
+the equation at its child, proceeding upward. The root equation
+then follows from the total. The degree exactification is
+equisatisfiable and the gate definitions compute the given
+charges. Setting $d=0$ and all charge inputs to zero gives the
+ordinary fixed-incidence 3-SAT reduction. NP membership
+checks a witness for the actual explicit formula.
+
+On $d=1$ the verifier definitions are satisfiable for every $z$:
+choose any $y$ and set its gate signals accordingly. Compute
+each $b_i$ with one AND and one XOR, then sum the $v$ bits with
+$v-1$ XORs. Every input is essential: for $a_i$ fix $c_i=1$,
+and conversely, while $t_i$ flips the result unconditionally.
+A connected output cone with $n$ essential inputs and $g$
+binary gates needs at least $n+g-1$ edges and has at most $2g$.
+So $g\ge3v-1$. The decision has the form
+$\sum_i t_i+a\cdot c$ with $a,c\in\F^v$. The exact free-affine
+AND and affine-query bounds follow from U3687, Corollary 3, by
+combining the $t_i$ into one free affine input for the upper
+bounds and setting all but one to zero for the lower bounds
+\cite{bilinear}. In that model the worst-case randomized
+success at cap $q\ge1$ is
+$\min(1,\tfrac12+2^{q-v-2})$, with one half at cap zero.
+\end{proof}
+
+Flipping one $t_i$ changes exactly two literal signs and
+toggles the decision throughout $d=1$. On its YES inputs the
+spanning-tree assignment, arbitrary verifier witness inputs,
+and the explicit auxiliary extensions give a satisfying
+assignment in polynomial time. The circuit decides every
+charge word on the branch, including both labels and
+arbitrary verifier descriptors.
+
+\paragraph{Dynamic contraction and updates.}
+After fixing the nontree edge bits to zero, eliminate a leaf of
+the current spanning tree. Its unique live edge to its parent
+takes the leaf's current charge. Add that charge to the parent's
+and remove the leaf and edge. This preserves the residual
+tree system and decreases the number of live vertices by one.
+The root charge is the original total charge. For decision
+under public updates, first validate the full template and
+store the two sign addresses for every raw charge bit. A
+toggle of $t_i$ changes exactly the specified two signs and
+flips one stored total-parity bit. This costs a constant
+number of $O(\log M)$-bit word accesses using the explicit
+address table. Initialization, materializing the formula and
+emitting a witness are paid separately. In an alternating
+stream of such toggles, every rejecting snapshot still has
+the Resolution lower bound below.
+
+\section{Literal projection and general Resolution}
+
+\begin{lemma}[Line-preserving literal projection]\label{lem:res}
+Let each variable map to a literal or a constant, with
+complements respected. Delete tautologies and clauses made
+true. If the remaining images of the axioms of $F$ lie in
+$H$, a Resolution refutation of $F$ with $L$ lines gives a
+Resolution refutation of $H$ with at most $L$ lines.
+\end{lemma}
+\begin{proof}
+For each line with a nontrue image keep a derived subclause of
+that image. For an axiom take its image. For a weakening reuse
+the subclause of its premise. At a resolution step write
+the original parents as $C\lor x,D\lor\neg x$ and its
+conclusion as $C\lor D$. If the conclusion image is nontrue,
+the images of $C,D$ are themselves nontrue. If $x$ maps
+to a constant, use the parent whose pivot maps to false.
+If $x$ maps to $p$ and the first parent becomes a tautology,
+$\neg p$ occurs in the image of $C$ and the second parent's
+image is a subclause of the conclusion image. It is nontrue,
+so its recorded subclause is available. The other tautological
+parent is handled symmetrically. With both parents nontrue,
+resolve the recorded subclauses if they both retain their
+pivot literals, and otherwise reuse the subclause with no
+pivot. At most one new line is needed. The final subclause
+of the empty clause is empty.
+\end{proof}
+
+\begin{theorem}[The same NO inputs require exponential proofs]\label{thm:res}
+For every encoded instance with odd effective charge and either
+$d=1$ or a satisfiable source descriptor $z$, every general
+Resolution refutation has
+$\exp(\Omega(v))=\exp(\Omega(M/\log M))$ lines. The constant in
+the exponent is independent of $z$ and of the raw bilinear bits.
+\end{theorem}
+\begin{proof}
+First undo the clone and padding transformation by its
+literal/constant map. Set $w=1$ and fix the public bits to
+their specified values. When $d=1$ choose any verifier witness $y$. When $d=0$ choose
+a satisfying source witness. Set the verifier gates to their
+evaluations, so their defining clauses and the selector clause hold. Set the gates that
+compute each $\beta_i$ to their actual evaluations. All these
+clauses and all pins become true, after selecting the indicated
+satisfying local extensions for any widened fixed clauses.
+
+For each split in (1), if $\lambda_4$ becomes true, set
+$u=1$, making both clauses true. If $\lambda_4$ becomes false,
+map $u$ to $\lambda_3$. The first clause becomes the original
+width-three constraint and the second becomes a tautology.
+The only surviving clauses are the four clauses per vertex
+of the ordinary Tseitin formula $\operatorname{Ts}(G_t,\beta)$.
+Map composition still uses only literals and constants.
+Lemma~\ref{lem:res} transfers any explicit refutation.
+
+For completeness, let $\mu(C)$ be the smallest number of
+vertex equations implying a clause $C$ in the Tseitin
+formula. Every proper subset of vertex equations is
+consistent. Their incidence rows are independent, since a
+sum of a nonempty proper set of rows has a one on a cut
+edge of the connected graph. With odd total charge the whole
+system is inconsistent, so $\mu(\bot)=v$. Each initial clause
+has measure at most one. At an inference the measure of its
+conclusion is at most the sum of those of its two parents.
+Starting at the empty clause and descending any parent of
+measure above $2v/3$ while one exists yields a clause with
+measure between $v/3$ and $2v/3$. Take a minimal implying
+set $U$ of vertices for that clause. Every edge of its cut
+must occur in the clause. If an edge to the complement
+were absent, remove its incident vertex in $U$. Minimality
+supplies an assignment satisfying the remaining equations
+and falsifying the clause. Flipping the absent edge if
+necessary satisfies the removed equation without changing
+any of the other equations or the clause. This contradicts
+implication by $U$. The cut has size $\Omega(v)$ by
+expansion. Therefore minimum refutation width is $\Omega(v)$
+for a width-three formula on $3v/2$ variables. The general
+Resolution size--width inequality \cite[Corollary 3.6]{bw}
+gives the asserted exponential lower bound.
+\end{proof}
+
+\begin{corollary}[Scope of proof extraction]\label{cor:extract}
+There is no polynomial bound in the formula length and
+circuit size for extracting explicit Resolution refutations
+merely from an exact decision circuit correct on the
+$d=1$ branch and a rejecting input of that branch. This
+also applies to a proof format that polynomially translates
+to explicit Resolution on these instances.
+\end{corollary}
+\begin{proof}
+The uniform circuits of Theorem~\ref{thm:decision} have
+$O(v)$ gates. Their correctness proof on the entire branch is
+the graph incidence identity, and each input interpretation
+can be checked by regenerating the indexed layout. Yet
+Theorem~\ref{thm:res} applies to every negative input of this
+branch. A polynomial-time explicit-output extractor cannot
+write the requisite number of lines. A polynomial translation
+from the other format would give the same contradiction.
+\end{proof}
+
+The obstruction also applies to an extractor parameterized by
+the \emph{individual input runtime} of an arbitrary globally
+correct decider. There exists a total exact decider whose
+canonical-branch dispatch answers by Theorem~\ref{thm:decision}
+and whose remaining cases are handled by a fixed existing
+exact SAT decider. The recognizer and branch computation
+are polynomial on the forcing inputs. The remaining
+running times can be exponential. Hence global correctness
+alone, even with a polynomial per-instance budget on the
+forcing inputs, does not make explicit Resolution extraction
+possible. This argument does not supply a decider with a
+global polynomial-time bound.
+
+
+\section{Forward and backward limits}
+
+The older guarded-coloring comparison proves hard
+Resolution refutations and a cheap deletion decision
+\cite{guarded}. The project's parity-ring construction has
+both labels and a short parity decision on connected
+exact-(2,2) formulas \cite{ring}. The present construction
+puts an NP-complete selector, a fixed sign interface, exact
+linear gate counts and the uniform Resolution lower bound
+for \emph{every} negative charge on one shared template.
+The affine-cell bounds of U3687 then apply to actual
+decision inputs whose NO instances have hard refutations.
+The recent independent Drive review separates such
+representation lower bounds from automatic extraction,
+and the public component-splitting analysis makes a
+similar distinction about independent components \cite{konard}.
+
+This negative branch demonstrates an escape even for an
+extractor that inspects the input, the circuit's wiring,
+and its complete correctness argument on the promised
+branch. It leaves two possible obligations for an
+unrestricted separation. One would be to find a proof
+system that admits uniformly cheap extraction from an
+arbitrary polynomial-clocked correct machine and still
+has a proved lower bound on a suitable explicit family.
+The other would be a direct invariant of ordinary
+decisions that rules out small circuits without routing
+through proof length. The sum of the charge equations
+already gives a short contradiction over $\F$ at the
+projected equation level. No lower bound for a general
+algebraic proof system on the expanded formulas is
+inferred from Resolution.
+
+An exact polynomial gate circuit on $d=1$ coexists with all
+the restricted lower bounds here, so the construction
+does not distinguish ordinary P from NP. Neither does
+inspecting ordinary gates isolate a step that breaks the
+Baker--Gill--Solovay or Aaronson--Wigderson collapse oracles
+\cite{bgs,aw}. The explicit oracle control from U3687 applies
+again by taking the disjoint tagged union of this template
+language and TQBF as the oracle. A single query with the
+template tag decides the entire language, with the full
+encoded query length charged. The unresolved extraction
+or direct invariant would need to explain why that
+extension no longer preserves its key implication.
+
+\bibliographystyle{unsrt}
+\bibliography{TseitinSign}
+\end{document}
