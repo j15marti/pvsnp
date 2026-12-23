@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Output-driven overwrites on the GCR signed chain
+
+[Proof note](research/overwrite_gcr_xor.md) · U3705. Two rows are overwritten in an order selected by the evolving parity. Every proper selected-clause subset remains balanced, and adaptive affine observations have an exact span test. The full trace requires only linearly many AND gates, even when every intermediate version must be returned. The terminal XOR shares the anchor computation. P versus NP remains open.
+
 ## Tape edits on the original U3671 timeout tableau
 
 [Proof note](research/tape_edit_timeout.md) · U3704. For a fixed one-tape machine, interval summaries jump directly to the next symbol change and give an indexed history of size near-linear in initial data and edits, with logarithmic factors in the clock. The transfer reaches the original timeout certificate. Literal unary trials already force exponential raw edit counts on the stabilized timeout branch. Verified constant-symbol sweeps can be charged as batches. No small batch decomposition of the actual run is established.
