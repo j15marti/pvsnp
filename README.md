@@ -1,5 +1,10 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Fixed arity and growing signed-power domains
+
+[Proof](research/power_arity_capacity.md) · [Python checks](research/power_arity_capacity_check.py). Two NP-complete subtypes use a single squared NAND inequality, one with normalized signs and one with every integer in a growing signed domain legal through variable powers. For reusable exact projections of the monotone width-(k) CNF family, with (k=rd) and fixed target arity (r\ge3), the worst-case total variable budget is $\Theta(n^d)$, and at that scale the row budget is $\Theta(\binom nk)$. A dynamic subset compiler matches both; for arbitrary truth tables the variable budget is $\Theta(2^{n/r})$. A compiler needs every source-mask bit, yet the corresponding decision circuit is constant on the positive branch and optimally linear across both polarities. These unconditional representation bounds exclude a naive parameter-preserving transfer to circuit-SAT speedups. They do not separate P and NP or overcome the oracle barriers.
+
+
 ## All-field calculus lower bounds and short counting refutations
 
 [Paper](latex/cardinality_sign_control/CardinalitySign.pdf) · [LaTeX](latex/cardinality_sign_control/CardinalitySign.tex) · [Bibliography](latex/cardinality_sign_control/CardinalitySign.bib) · [Finite checks](latex/cardinality_sign_control/audit.py)
