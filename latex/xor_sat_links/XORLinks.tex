@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\title{XOR Certificates for Acceptance Across Distinct SAT Queries}
+\author{P versus NP Research Project}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When the reply to a pinned SAT query has degree at most \(d\) over a
+\(k\)-bit restriction window, the existential OR of the replies is determined
+by \(\sum_{j\le d}\binom{k}{j}\) low-weight queries. This count is optimal
+for deterministic exact affine measurements of an arbitrary degree-bounded
+profile. If locally checkable degree bounds are available on the actual
+call gates, the missing child replies have historical XOR certificates.
+The resulting acceptance implication is between two actual OR banks in
+one shared restriction window. The original U3671 cross-boundary
+application remains open.
+\end{abstract}
+
+\section{The exact observation bound}
+
+Let \(1_T\in\{0,1\}^k\) denote the vector with support \(T\subseteq[k]\).
+For a Boolean function \(f\), set
+\[
+  \Delta_S f=\bigoplus_{T\subseteq S}f(1_T).
+\]
+In the multilinear polynomial for \(f\) over \(\F\), this is the coefficient
+of \(\prod_{i\in S}x_i\) \cite{anf}. Indeed, in the sum a monomial on
+\(A\subseteq S\) contributes \(2^{|S|-|A|} \bmod 2\), and monomials with
+support outside \(S\) contribute zero.
+
+\begin{theorem}
+For \(0\le d\le k\), a degree-at-most-\(d\) profile has a nonzero value
+if and only if one of its values on \(\wt(t)\le d\) is nonzero. The
+\(S(k,d)=\sum_{j=0}^d\binom{k}{j}\) evaluations on those points are
+optimal in worst-case query count, even for adaptive deterministic
+affine measurements of the entire value vector.
+\end{theorem}
+
+\begin{proof}
+Vanishing on all the sampled points makes every coefficient of degree
+at most \(d\) zero. For optimality, follow the queries on the zero
+function. If there are fewer than \(S(k,d)\) queries on this path,
+their linear parts have a nontrivial common kernel in the
+\(S(k,d)\)-dimensional space of profiles. A nonzero profile in that
+kernel produces the same replies, including the affine offsets, so
+by determinism it follows the same path and receives the wrong result.
+\end{proof}
+
+\section{A historical certificate for the bank implication}
+
+We use the historical row rule of U3698 \cite{history} and the bank and
+guard conventions of the synchronized-links proof \cite{sync}. In this
+application the two actual banks call the same ordered fan-in-two
+Boolean circuit \(B\), including identical initialization and clock
+fields apart from the explicit suffix inputs. A common guard \(E\)
+certifies that all nonsuffix input wires are copies of common bits,
+that the suffix wires carry the indexed suffix, and that the necessary
+initial wires have the asserted values. We assume charged, previously
+derived rows for these claims. All copy gates and OR gates used
+below are actual gates with available rank-zero definitions.
+
+The parent uses the suffixes \(t\in\{0,1\}^k\) of weight at most \(d\),
+where \(0\le d\le k\). The child uses suffixes \((c,t')\), with the first
+bit \(c\) fixed and the remaining \(k-1\) bits of weight at most \(d\).
+If the circuit accepts a pinned formula, each bank computes the OR of
+those answers via its actual binary OR tree. Denote the two outputs
+by \(Y_P\) and \(Y_C\). The theorem also applies if \(B\) gives arbitrary
+replies with the specified gate structure.
+
+Suppose a degree annotation \(\delta_v\) is supplied on the
+output-ancestor cone of \(B\). It assigns degree bound zero to common
+bits and constants, and bound one or higher to a varying suffix
+input. A NOT gate permits its operand's bound. An XOR gate permits the
+maximum of its operand bounds. AND and OR gates permit the sum of
+their operand bounds. Each annotation must be at least its permitted
+bound, and the output annotation is at most \(d\). This rule uses
+\(a\lor b=a+b+ab\) over \(\F\). The construction assumes a charged index
+decoder for the actual gate and rank addresses, input rows, annotations,
+bank leaves and OR paths. Its budget \(u\) includes address lengths,
+the common guard and the initial row decoder. A topological gate rank
+of height \(R_B\) and OR-tree heights \(R_P,R_C\) are assumed.
+
+\begin{theorem}
+Under these hypotheses \(E\land Y_C\Rightarrow Y_P\) has a historical
+proof with description and per-row response cost polynomial in
+\(u+2^d\), allowing \(O(2^{d+1})\) wire probes per row in addition to
+the guard. After the initial rows it uses at most
+\(R_B+R_P+R_C+O(1)\) further ranks. The actual construction and execution
+cost of the two banks is a separate resource.
+\end{theorem}
+
+\begin{proof}
+For a child suffix of weight at most \(d\), the same suffix is in
+the parent and the gate-by-gate matching argument of \cite{sync}
+applies. Any other child suffix is \(1_U\), where \(1\in U\) and
+\(|U|=d+1\). Its proper subvertices \(1_T\) for \(T\subsetneq U\)
+all occur in the parent. Let \(v(1_T)\) refer to the actual wire of
+gate \(v\) at that vertex, using the child copy for \(T=U\).
+For \(S\subseteq U\) with \(|S|>\delta_v\), derive the row
+\[
+  E\ \Longrightarrow\ \bigoplus_{T\subseteq S}v(1_T)=0.
+\]
+The inner XOR is an affine observation in the row rule.
+
+For input rows observe the wires on the subcube, and the common
+input wire when applicable. If the row fails, these observations
+identify a particular failed initial wiring row. With all observed
+wiring correct, the relevant function is constant or a coordinate
+and its indicated coefficient is zero.
+
+For an internal gate, the extra observations, fixed before their
+answers, include that gate's and its operands' wires for every
+vertex of \(S\). If any of the gate definitions fails, the observed
+bits choose a particular failed rank-zero definition. Otherwise
+compute the operands' coefficients \(\Delta_A\) for all \(A\subseteq S\)
+from the observed operand tables. If an operand exceeds its annotation,
+name a specific failed earlier row, with its \(A\) fixed by the
+observations. If both operands obey their annotations on this cube,
+the actual gate operation respects its own annotation there. This
+would make the observed output coefficient zero. Each failing fiber
+therefore forces a specific earlier failure.
+
+At the output gate the row for \(S=U\) gives the exact value
+\[
+  f(1_U)=\bigoplus_{T\subsetneq U} f(1_T)
+  \qquad\text{on }E.
+\]
+The parent OR path supplies a row from every parent sample to
+\(Y_P\), with at most one rank per path level. If the child leaf
+accepts and \(Y_P=0\), observe the proper-vertex replies. When they
+are all zero the parity row fails. When some reply is one, choose
+its already proved implication to \(Y_P\). Finally apply the same
+two-child induction as in \cite{sync} up the actual child OR tree.
+All row addresses are tuples of gate, cube, subset or tree indices.
+Decoding a row and its response takes polynomial work in \(u+2^d\),
+including enumerating the subsets of its local cube. Independent
+rows can use the same rank.
+\end{proof}
+
+\begin{corollary}
+If \(k=O(n)\) and \(d=o(n)\), the number of evaluated points and the
+local subcube cost are \(2^{o(n)}\). The certificate construction
+preserves this exponent when all charged decoder and input-row
+costs are \(2^{o(n)}\) and the rank schedule fits the historical
+compiler's cap.
+\end{corollary}
+
+\begin{proof}
+When \(d\le k/2\), the sample count is bounded by
+\(2^{kH_2(d/k)}\), where \(H_2\) is binary entropy.
+This is \(2^{o(n)}\) since \(k=O(n)\) and \(d=o(n)\).
+When \(d>k/2\), \(k<2d=o(n)\) and the full cube already has this
+bound. The polynomial overhead in the theorem preserves the
+subexponential rate.
+\end{proof}
+
+\section{Scope and the unresolved cross-boundary step}
+
+\begin{theorem}
+For a parent query set \(P\subseteq\{0,1\}^m\) and a target query
+\(q\), the implication
+\(f(q)=1\Rightarrow \bigvee_{p\in P}f(p)=1\) holds for every
+degree-at-most-\(d\) profile if and only if the vector of degree-at-most-\(d\)
+monomial evaluations at \(q\) belongs to the \(\F\)-span of those vectors
+at \(P\).
+\end{theorem}
+
+\begin{proof}
+Span membership expresses \(f(q)\) as a fixed XOR of parent values
+for every coefficient vector. Outside the span, a linear functional
+can vanish on the span and be one at the target evaluation vector.
+Its coordinates are coefficients of a degree-at-most-\(d\) profile
+that disproves the implication.
+\end{proof}
+
+For \(d\ge1\), a literal field bit that is constant across the parent
+queries and different on the child query already separates the
+evaluation vectors. Subtract its parent value to obtain the separating
+degree-one profile. This applies, for example, when a serialized
+frontier-depth bit is preserved by the encoding and changes between
+the two banks. A proposed normalization must justify why that bit
+no longer belongs to the varying query data, or must use stronger
+information than the degree bound alone.
+
+A pinned formula whose unique allowed suffix is \(a\) has the correct
+reply \(1[t=a]\). Its multilinear polynomial has top coefficient one
+and degree exactly \(k\). This profile is realizable by a circuit of
+linear size in \(k\). Taking \(a=1_{[k]}\) makes the exact reply bank of
+every smaller degree threshold miss the sole accepting suffix. Thus
+correctness of the reply, a compact circuit, and a canonical name
+cannot imply the required degree bound. The counterexample concerns
+the universal degree premise and leaves open stronger structural
+information on specially selected histories.
+
+Canonical names can index the gate and cube data. A short fingerprint
+can accelerate lookup with full key equality on a hit. The actual wire
+addresses and the parity rows supply the evidence. A deterministic
+affine fingerprint of rank below \(S(k,d)\) cannot decide nonzeroness
+for the entire degree-bounded space, by the first theorem.
+
+The construction improves exact query matching within a shared
+window \cite{sync}. U3671 requires the actual boundary between
+different frontier schedules and a rate bound on the original clock
+\cite{counter,link,tape}. No alignment or low-degree annotation is
+established for that boundary. The proof requires the indexed
+subvertices to be present as actual completed calls and accounts
+for the decoder and allowable ranks. The established XOR implication
+can be expressed in the same local form for any supplied gate
+semantics with the stated degree rules. It supplies no
+nonrelativizing or nonalgebrizing separation.
+
+\bibliographystyle{plain}
+\bibliography{XORLinks}
+\end{document}

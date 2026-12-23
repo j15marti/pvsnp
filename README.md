@@ -1,5 +1,17 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## XOR certificates for acceptance across distinct SAT queries
+
+[Proof source](latex/xor_sat_links/XORLinks.tex) · [PDF](latex/xor_sat_links/XORLinks.pdf) · U3710. For a degree-d reply profile on a shared restriction window, low-weight samples give the sharp deterministic affine-query bound. Locally certified degree bounds on the actual gates give a historical child-YES-to-parent-YES link across distinct calls. A monomial-span criterion isolates the obstruction when one query field separates the banks. The original U3671 boundary remains open.
+
+## Sparse parity checks for proposed timeout histories
+
+[Proof note](research/sparse_parity_history.md) · U3712. Comparing a direct proposal with the actual layered history, parity checks on disagreements and their interval boundaries locate a falsified pin or gate, or certify a checkpoint with many errors and many disagreement intervals. The proof charges the sketch inputs and preserves the original tableau. The link from a Cook witness to the recorded admission answer remains open.
+
+## Comparing SAT calls through permission masks
+
+[Proof note](research/paired_mask_order.md) · U3711. A guarded paired-gate comparison transports acceptance across distinct permission-mask queries using the actual gate definitions. A single comparison valid for every ordered pair of masks yields a monotone circuit with linear overhead. Fixed-template bipartite matching then forces exponential size for that uniform interface even though it has ordinary polynomial-size circuits. The certificate for the original U3671 run remains open.
+
 ## Tape edits on the original U3671 timeout tableau
 
 [Proof note](research/tape_edit_timeout.md) · U3704. For a fixed one-tape machine, interval summaries jump directly to the next symbol change and give an indexed history of size near-linear in initial data and edits, with logarithmic factors in the clock. The transfer reaches the original timeout certificate. Literal unary trials already force exponential raw edit counts on the stabilized timeout branch. Verified constant-symbol sweeps can be charged as batches. No small batch decomposition of the actual run is established.
