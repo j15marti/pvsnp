@@ -1,0 +1,412 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PC}{\mathsf{PC}}
+\newcommand{\PCR}{\mathsf{PCR}}
+\newcommand{\CP}{\mathsf{CP}}
+\title{All-field monomial lower bounds and short Cutting Planes proofs on one SAT branch}
+\author{P versus NP research project}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We place an optional subset-cardinality obstruction inside a connected
+exact-(2,2) NP-complete SAT template. A bilinear control branch
+has an optimal linear binary circuit. For each sufficiently expanding
+layout, every rejecting input of that branch needs exponentially many
+expanded monomials in Polynomial Calculus and Polynomial Calculus
+Resolution over every fixed field. The same formulas have explicit
+Cutting Planes refutations with a reusable linear-line derivation and
+a logarithmic-line input-dependent suffix. They also have
+constant-degree real sum-of-squares refutations. The lower bound uses the
+known subset-cardinality theorem. The new comparison is on the same
+compiled inputs and remains within stated circuit and proof models.
+\end{abstract}
+
+\section{One connected template and two decision settings}
+
+Use the ordered $m$-clause 3-SAT descriptor and its fixed verifier
+$V_m(z,y)$ from U3681 \cite{fixed}. Its Boolean gate count is
+$O(m\log^3(m+2))$. A layout includes $m$ and a sorted edge list of
+a simple 4-regular bipartite graph $B=(U,V,E)$ with $|U|=|V|=h$
+and $h\ge\max(5,m\lceil\log_2(m+2)\rceil^3)$.
+Select the lexicographically first nonedge $e_*$, which exists
+since $h>4$. Put $B^+=B+e_*$, and give each edge of $B^+$ a
+Boolean variable $x_e$. Write $x_*=x_{e_*}$.
+The graph is charged as part of the input. The compiler is uniform
+given its edge list, and incidence is fixed for each accepted layout.
+Expansion is used only for the lower bound and is not a condition
+for language membership.
+
+Use one public selector $d$ and $h$ public blocks $(a_i,c_i,t_i)$.
+Compute $b_i=t_i\oplus(a_i\land c_i)$, $b=\bigvee_i b_i$
+by a balanced binary OR tree, and $g=d\land b$. Impose the fixed
+gate definitions for the verifier with output $o=V_m(z,y)$,
+and require $d\lor o$. The guard $g$ acts on a subset-cardinality
+formula as follows.
+
+\begin{enumerate}
+\item[] For each $u\in U$, keep all four positive triple clauses
+on its original four incident edges.
+\item[] For each $v\in V$, include every negative triple on its
+incident edges in $B^+$.
+\item[] For each of the six new triples at the left endpoint
+of $e_*$, require $\neg g\lor x_i\lor x_j\lor x_*$. Use a
+fresh split variable $s$ and the two clauses
+$(x_i\lor x_j\lor s)$ and $(\neg s\lor x_*\lor\neg g)$.
+Also impose $g\lor\neg x_*$.
+\end{enumerate}
+
+When $g=0$, the extra edge is set to zero and the base graph
+constraints require two selected edges at each vertex. The union
+of two disjoint perfect matchings of $B$ supplies such a choice,
+since a regular bipartite graph decomposes into perfect matchings.
+When $g=1$, existential elimination of the splits gives the
+ordinary subset-cardinality formula $\mathrm{SC}(B^+)$.
+Each left vertex requires at least two selected edges, and the
+unique degree-five left vertex requires at least three. Every
+right vertex allows at most two selected edges. Summing the
+quotas gives a contradiction.
+
+Compile gate definitions in width at most three and widen
+short clauses as in U3681. Pin the public bits with the
+opposite-sign slot pairs of that construction. Use its $J$
+padding and exact signed clone cycles with forced-zero $Q$
+ports \cite{fixed,allfield}. If the source incidence is
+disconnected, use the transparent hub of U3688
+\cite{tseitin}: put one clause $(w\lor x_C\lor r_C)$
+for a representative of each component and a fresh $r_C$.
+It extends every model by $w=1$. The component calculation
+uses the fixed scopes. Exactification preserves connectivity
+by the clone cycles and the connected padding gadgets.
+Every clause is proper and every variable has two occurrences
+of each sign. The operations and the choice of paired slots
+are independent of the values of the public bits.
+
+With the charged header and dense binary variable IDs, the
+explicit input length is $M=\Theta(h\log h)$. All source
+and added clauses number $O(h)$, with $4h+1$ edge variables
+before exactification. On a malformed header first reject if
+$m$ or $h$ exceeds the encoded length. Verify the graph degrees,
+edge IDs and nonedge convention, regenerate the layout, and
+check the fixed signs and complementary pin slots. Use the
+compiler revision, ordered graph, source size and clause slots
+as canonical coordinates. A standard content digest can index
+the static layout, with exact serialization checked on a match.
+A digest of the current signs supplies no input to the circuits.
+
+\begin{theorem}[Decision and tight ordinary gate count]\label{thm:decision}
+The language of satisfiable canonical instances is NP-complete.
+Its decision is
+\[
+  \bigl(d\lor\exists y\ V_m(z,y)\bigr)\land \neg(d\land b).
+\]
+On $d=1$, the optimal binary gate count on the independent
+public block bits is $3h-1$, the optimal AND count with
+free affine operations is $2h-1$, and the optimal
+deterministic affine-query depth is $2h$.
+\end{theorem}
+\begin{proof}
+The subset-cardinality part is satisfiable exactly when $g=0$,
+as shown above. The selector clause gives the remaining
+condition. Set $d=0$ and use a circulant 4-regular bipartite
+graph of the required size for a uniform 3-SAT reduction;
+one can join left $i$ to right $i,i+1,i+2,i+3$ modulo $h$.
+Membership in NP follows by checking an ordinary assignment
+after layout validation.
+
+For $d=1$ the verifier is irrelevant to the answer because
+any $y$ extends to its gate values. The decision is the
+conjunction of the $h$ complemented block outputs. Compute
+each block using one product and one XOR and combine the
+outputs with $h-1$ binary gates, taking the output complement
+in the last gate. All $3h$ input bits are essential. A binary
+output cone with $n$ essential inputs and $s$ gates has at
+least $n+s-1$ edges and at most $2s$, so this circuit is optimal.
+The affine-query and AND equalities are U3686 with $h$ rank-one
+blocks, absorbing the complements into their $t_i$ bits
+\cite{bilinear}. Likewise every YES path in its exact hybrid
+model with $q$ affine probes and $s$ leaf AND gates has
+$q+s\ge2h-1$.
+\end{proof}
+
+\paragraph{Updates.}
+After validating the layout, store the block values, their
+outputs and the count of true block outputs. Changing a single
+$t_i$ swaps the signs in exactly two literal slots. Update one
+block and the count, with a constant number of accesses to
+$O(\log M)$-bit words. The answer on $d=1$ changes precisely
+when the count crosses zero. This charges stored sign addresses,
+the materialized formula and the initial validation separately.
+The lower bound below holds on every negative snapshot of an
+expanding layout, regardless of the update sequence.
+
+\section{A uniform PC/PCR lower bound on every rejecting block word}
+
+Use expanded Polynomial Calculus (PC) over a fixed field.
+The axiom of a clause is the product of its falsifying factors,
+set equal to zero, and $x^2-x=0$ is the Boolean axiom.
+PCR uses complementary rails, with $x+\bar x-1=0$ and
+the Boolean axioms. The size measure is expanded monomial
+occurrences, including local algebraic repairs.
+
+\begin{theorem}[All fields]\label{thm:pc}
+Fix $\gamma,\delta>0$ and suppose that for every left
+$X$ of size at most $\gamma h$, its neighbor set in $B$
+has size at least $(5/2+\delta)|X|$. On $d=1$ and
+$b=1$, every compiled instance requires PC and PCR degree
+$\Omega(h)$ and size $\exp(\Omega(h))=\exp(\Omega(M/\log M))$
+over every fixed field. The same lower bound holds for
+all $z$ and all rejecting block words of such a layout.
+Layouts with the expansion property exist at unbounded sizes
+for appropriate fixed constants.
+\end{theorem}
+\begin{proof}
+First identify clones and zero the padding as in
+PC22\_TRANSFER1. Set the pins and the definitional gate
+signals to their actual values. The source verifier can use
+any $y$ because $d=1$. Set $w=1$ in the transparent
+hub and take the fixed local extensions for widened clauses
+whose original forms are true under these assignments.
+Now $g=1$. Map each split variable to the \emph{positive}
+edge variable $x_*$. The first clause of the split projects
+to the active triple. The second clause's polynomial becomes
+$x_*(1-x_*)$ in PC or $x_*\bar x_*$ in PCR.
+The simplified $g\lor\neg x_*$ and its widened clauses
+are true. Every base and right triple remains. Thus the
+clause images are $\mathrm{SC}(B^+)$ and Boolean consequences
+of degree at most two or zero. In particular we do not
+identify a semantic tautology with the formal zero polynomial.
+
+All images of underlying variables are variables or constants.
+Send complementary rails consistently. Products in PC and PCR
+map to products with no degree increase, and the rules of
+linear combination and variable multiplication commute with
+the map after discarding trivial lines. The only nonzero
+tautology repairs are signed Boolean axioms or
+$x\bar x=x(x+\bar x-1)-(x^2-x)$. Hence the translated
+refutation has degree at most the maximum of the old degree
+and three. It ends in one. Theorem 4.8 of the 24-page version
+of Mik\v{s}a--Nordstr\"om \cite{mn} supplies the source degree
+$\Omega(h)$ for precisely this graph and one extra edge.
+Their field convention is arbitrary. Their Theorem 2.2, the
+Impagliazzo--Pudl\'ak--Sgall degree--size tradeoff, applies to
+the compiled width-three formula with $O(h)$ variables.
+Their discussion preceding Theorem 4.8 gives existence of
+suitable expanding layouts. The compiler consumes the graph;
+we make no claim of deterministic construction of an
+expanding layout from $h$ alone. The field and block
+assignments are absent from the expansion test.
+\end{proof}
+
+\begin{corollary}[Resolution on the same inputs]\label{cor:res}
+General Resolution requires exponentially many lines in $h$.
+\end{corollary}
+\begin{proof}
+Use the preceding variable/constant projection on clauses
+and the line-preserving Resolution lemma of U3689
+\cite{tseitin}, then work on $\mathrm{SC}(B^+)$. A
+width-$w$ Resolution refutation gives a PC refutation of
+degree at most $w+1$: for a resolution step, multiply the
+parents by the missing literal-falsifying factors for the
+resolvent's remaining variables, then sum to eliminate the
+pivot. Multiplication by $1-x$ costs multiplication by
+$x$ and a linear combination. Use non-tautological
+resolvents and omit tautological premises by retaining
+subclauses as needed. Weakening is just multiplication by
+additional falsifying factors. The source PC degree lower
+bound thus forces Resolution width $\Omega(h)$. The
+Ben-Sasson--Wigderson size--width theorem yields the source
+line bound and the projection transfers it to the target
+\cite{bw}.
+\end{proof}
+
+\section{Short Cutting Planes, with a shared proof across all signs}
+
+Use integer inequalities with Boolean bounds and standard
+addition, nonnegative integer scaling, and rounded
+division when all coefficients are divisible by the
+positive divisor. Write a clause inequality as $\sum\ell\ge1$.
+In this notation constant shifts are moved to the right before
+division, so all divisions below are legal.
+
+\begin{theorem}[Reusable counting refutation]\label{thm:cp}
+For every layout, including the expanding ones, the
+fixed-sign portion of the compiled formula derives
+$1-g\ge1$ on the representative of $g$ in $O(h)$ Cutting
+Planes lines, with $O(h\log^2(h+2))$ encoded bits. On a
+negative input with $d=1$ and $b=1$, append $O(\log(h+2))$
+lines after preparing fixed representative inequalities and
+fixed-width clauses, obtaining a refutation. This is a short
+explicit proof of the actual compiled instance, including
+its degree-balancing and pin axioms.
+\end{theorem}
+\begin{proof}
+We use the constant-size port proofs and clone inequality
+preparation of CP22LIFT1 \cite{cplift}. Each cycle $Q$
+has a fixed CP derivation of its forced-zero ports. From
+$-u+v+p\ge0$ and $-p\ge0$ obtain $v-u\ge0$.
+Prefix and suffix sums around a clone cycle derive both
+directions between each clone and its chosen representative,
+in a linear number of two-variable lines. Replacing any
+source-clause clone in its inequality requires adding one
+of these directions. These steps use only fixed clauses.
+For the $Q$ copies inside the pin gadgets, recover their
+fixed clauses on representatives and use the same constant
+port proof. Do not use the two moving sign clauses at
+each pin in the shared derivation. From widened
+$(D\lor u),(D\lor\neg u)$ obtain $D$ by addition followed
+by division by two on the inequality $2\sum_{\ell\in D}\ell\ge1$.
+
+On representatives put $\lambda=1-g$. Adding the two
+split clause inequalities eliminates its split variable
+and yields $x_i+x_j+x_*+\lambda\ge1$. At the special left
+vertex add $\lambda\ge0$ to the four base triples, so every
+triple of its five variables has the same guard. For each
+four-element subset sum its four triple inequalities, then
+add $2\lambda\ge0$:
+\[
+        3\sum_{e\text{ in the four}}x_e+6\lambda\ge4 .
+\]
+Divide by three to get $\sum_{e\text{ in the four}}x_e+2\lambda\ge2$.
+Sum the five resulting inequalities and add $2\lambda\ge0$:
+\[
+        4\sum_{e\text{ in the five}}x_e+12\lambda\ge10 .
+\]
+Divide by four to get $\sum_{e\text{ in the five}}x_e+3\lambda\ge3$.
+The shifts in these two affine displays are divisible by the
+respective divisors. For every ordinary left vertex the
+unguarded four-triple sum and division by three give its
+quota two. For every right vertex do the same unguarded
+four- or five-variable calculation on the literals $1-x_e$.
+This gives upper quota two in $x_e$. Summation over the
+two sides yields
+\[
+       \sum_{e\in E(B^+)} x_e+3\lambda\ge2h+1,
+       \qquad -\sum_{e\in E(B^+)} x_e\ge-2h .
+\]
+Add and divide by three to derive $\lambda\ge1$. The
+entire derivation uses only clauses that keep their signs
+under every allowed input update.
+
+On a rejecting branch input choose any $i$ with $b_i=1$.
+Use the four pins for $d$ and $(a_i,c_i,t_i)$, whose
+moving clause and forced-zero port inequalities give the
+specified input units. Gate propagation on that block
+derives $b_i=1$. A true input at each OR on its path
+to the root proves the parent true using an already
+prepared implication. The AND with $d$ gives $g\ge1$.
+Adding this to $1-g\ge1$ proves $0\ge1$. The balanced OR
+tree gives $O(\log(h+2))$ appended lines. These lines
+are small even if the witness $i$ is located by an
+ordinary scan of the block descriptor.
+
+There are $O(h)$ prepared small lines and $O(h)$ sums
+in two balanced aggregation trees for the global quotas.
+The support sizes sum to $O(h\log(h+2))$ over those trees.
+At each level an edge occurs at most once per side. All
+normalized coefficients and right sides have $O(\log(h+2))$
+bits, as do variable identifiers and proof references.
+The resulting encoded size bound includes the prepared
+lines, axioms used and references to the appended lines.
+A fresh standalone proof still emits the shared derivation.
+\end{proof}
+
+\begin{corollary}[Constant-degree real sum-of-squares]\label{cor:sos}
+The same compiled NO inputs have real equality-style
+sum-of-squares refutations of constant degree and polynomial
+explicit size. The constraint certificate can be generated
+uniformly from the layout and raw input bits.
+\end{corollary}
+
+\begin{proof}
+For a fixed finite set of Boolean variables, let
+$\delta_a$ be the product of their literal indicators for a
+Boolean assignment $a$. Any affine polynomial $f$ nonnegative
+on the satisfying assignments of a local set of clause equations
+has a local certificate of the form
+\[
+       f=\sum_j \alpha_j p_j^2+\sum_C r_C p_C+\sum_x s_x(x^2-x),
+       \qquad \alpha_j\ge0.
+\]
+To construct it, expand $f$ modulo the Boolean axioms as
+$\sum_a f(a)\delta_a$. On satisfying assignments replace
+$\delta_a$ by $\delta_a^2$ modulo Boolean axioms. On each
+other assignment choose one falsified clause $C$ and use
+$\delta_a p_C=\delta_a$ modulo Boolean axioms. The reduction
+of powers using $x^2=x$ gives explicit Boolean multipliers,
+with degree at most twice the number of local variables.
+The signed values $f(a)$ on nonsatisfying assignments multiply
+clause axioms and need no sign restriction.
+
+Each source quota, guard quota, gate implication and pin
+unit used above is valid on a constant-size neighborhood of
+compiled clauses. For a quota take its at most five source
+edge variables, the guard and its local split variables as
+needed, their clone cycles, and the $Q$ gadgets forcing the
+cycle ports to zero. Every one of these source variables has
+bounded occurrence in the source and after balancing. For
+pins and an individual gate the same argument uses their
+bounded number of local source variables and the relevant
+cycles and gadgets. The unbounded hub and the verifier
+variables play no role. Thus the local certificates give
+all ordinary quota inequalities, the guarded special quota
+$\sum x_e+3(1-g)\ge3$, and the gate and pin inequalities
+along a true OR path on the actual instance. Add them as
+above to certify $3(1-g)-1\ge0$ and $g-1\ge0$. Adding
+three times the latter yields a certificate for $-1$.
+Positive combinations preserve the degree bound. There
+are $O(h)$ local certificates of bounded size apart from
+variable names, so the explicit encoding is polynomial.
+\end{proof}
+
+\section{Consequences for the proposed separation}
+
+The previous Tseitin construction and the recent independent
+Drive review distinguish proof output from decision. The present
+test also defeats a proposed repair that simply changes the
+coefficient field. The underlying all-field subset-cardinality
+bound and a counting decision shortcut already appear in
+PC22\_ALLFIELD1's earlier subset-cardinality version
+\cite{allfieldold}. The new part is the common sign-varying
+NP-complete layout, exact affine and ordinary decision
+resources on the same branch, and the explicit shared
+Cutting Planes proof that ignores every changing sign until
+its final suffix. This proves a failure of polynomial
+translation into expanded PC or PCR from that branch's
+linear circuit or from its short CP or real sum-of-squares proofs. It does not
+claim a new lower-bound method for subset cardinality.
+Konard's proof-system audit makes the corresponding general
+distinction between a lower bound for one proof system and
+a lower bound for every polynomially checkable system
+\cite{konard}.
+
+The missing implication for a proof-extraction route is an
+extraction theorem into a system that is hard on some actual
+inputs of a fixed NP-complete language even after all
+allowed reasoning is charged. The local counting proof removes this branch as a candidate for
+a Cutting Planes or real sum-of-squares lower bound. On the other route, a direct invariant
+must handle ordinary circuits that compute both the integer
+quota and the bilinear control without producing any proof.
+It must rule out every fixed polynomial clock on the actual
+hard language. Uniformity of the compiler given its graph
+header does not supply either implication.
+
+All-field hardness concerns one proof calculus and is not
+the Aaronson--Wigderson extension test. As in U3687--U3689,
+put the entire explicit template language in one tagged
+part of a PSPACE-complete oracle and TQBF in the other part.
+One tagged query then answers the template decision, with
+its full query length charged. The ordinary collapse
+\cite{bgs} and the low-degree extension collapse
+\cite{aw} still apply to this oracle. Only a proof of the
+missing ordinary-computation implication could locate a
+load-bearing step that fails under both extensions.
+
+\bibliographystyle{unsrt}
+\bibliography{CardinalitySign}
+\end{document}

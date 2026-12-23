@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## All-field calculus lower bounds and short counting refutations
+
+[Paper](latex/cardinality_sign_control/CardinalitySign.pdf) · [LaTeX](latex/cardinality_sign_control/CardinalitySign.tex) · [Bibliography](latex/cardinality_sign_control/CardinalitySign.bib) · [Finite checks](latex/cardinality_sign_control/audit.py)
+
+On a fixed-incidence NP-complete exact-(2,2) SAT template, an expanding subset-cardinality layout has a control branch with an optimal linear circuit and exponential PC/PCR size over every field on every NO input. The same instances have short Cutting Planes proofs with a reusable prefix and constant-degree real sum-of-squares proofs. P versus NP remains open.
+
 ## Partial witnesses at AND gates
 
 [Proof and counterexample](research/and_conflicts.md). An NP-complete matching family passes the same fractional test even on its exposed core. A distribution on maximal NO graphs forces missed conflicts at an internal AND under small monotone corrections. An easy circuit exhibits the same obstruction, limiting the inference to correction cost.
