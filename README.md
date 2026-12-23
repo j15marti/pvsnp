@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Independent proofs for the last NO in U3671 · December 23, 2026
+
+[Proof](research/history_jobs.md) · [Finite checks](research/history_jobs_check.py) · [Original machine](latex/Counterexamples/Counterexamples.tex)
+
+**Conditional separation criterion. P versus NP is open.** U3700 replaces the explicit sum of private proof lengths in the parallel assembly of U3698 with a validity-circuit charge. Under equality one fixed polynomial-hierarchy test supplies that circuit. The common statement decoder and rank windows remain charged. On the final error query, one witnessed path and one-sided links suffice. Balanced composition uses logarithmically many joining ranks. The sharp batch bound for finding a failed link applies only to the answer-bit model and uses Rossman’s affine argument. Cheap witness descriptions and verified links on the actual solver remain open, as do both barrier escapes.
+
 ## Historical rows and hard paths in U3671 · December 23, 2026
 
 [Paper](latex/History_U3671/History.pdf) · [LaTeX](latex/History_U3671/History.tex) · [References](latex/History_U3671/History.bib) · [Checks](latex/History_U3671/check.py) · [Results](latex/History_U3671/results.txt) · [Original U3671](latex/Counterexamples/Counterexamples.tex)
