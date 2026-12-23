@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Fixed-incidence exact-(2,2) SAT and parity expansion
+
+[Paper](latex/fixed_sign_exact22/FixedSign.pdf) · [LaTeX](latex/fixed_sign_exact22/FixedSign.tex) · [Bibliography](latex/fixed_sign_exact22/FixedSign.bib) · [Finite gadget audit](latex/fixed_sign_exact22/audit.py)
+
+The compiler gives an NP-complete proper exact-(2,2) 3-SAT subtype with one incidence template per size and two opposite literal signs per data bit. Public, possibly unequal parity blocks give exact weighted adaptive bit-query and certificate costs. In the same template, a parity control requires every free share to be read and has an optimal linear binary circuit. The results concern the explicit encoding and the stated access model. P versus NP remains open.
+
 ## One deletion from a critical graph, followed by insertions
 
 [Proof](research/critical_chain.md) and [exhaustive controls](research/critical_chain_check.py). After one fixed deletion, inserting edges among designated vertices gives exactly (q−1)-colorability. A fixed list needs S(n,q−1) complete repairs even for linear insertion budgets. A uniform quadratic circuit generates witnesses on the inputs forcing that bound. P versus NP remains open.
