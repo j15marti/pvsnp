@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Predicting one-unit extensions of a fixed base · December 23, 2026
+
+[U3695 proof](research/horn_average_decision.md). U3677 now has a fixed binary query distribution where even a small signed advantage can recover every computation cell. The converse uses disjoint binary intervals for the frozen history. The ambient supplied-model extension problem is NP-complete. The equivalence charges retained preprocessing and measures predictors on addresses. **P versus NP remains open.**
+
 ## Actual reads after discarding the busiest positions
 
 [Proof](research/trimmed_hankel.md) and [checks](research/trimmed_hankel_check.py). On a Hankel restriction of one-edge coloring, a BSSV rectangle argument forces superlinear actual data probes on almost all x for fixed good headers, even after excluding the busiest n^β coordinates and selecting among 2^(n^β) exact programs each of log-size at most n^β, for fixed 0 < β < 1. The restriction has polynomial circuits. P versus NP remains open.
