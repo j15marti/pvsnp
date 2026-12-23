@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One versus two witness controls for GCR-SAT-v5 overwrites
+
+[Proof note](research/witness_gcr_overwrite.md) · [Replay and checks](research/check_witness_gcr.py) · U3708. With one affine witness bit per round, the last reset gives a polynomial-time solver. With two witness bits per round, the two-row construction is NP-complete even over an affine background. A prime-indexed replay certifies a false NO for a solver that checks its first background witness.
+
 ## Prime-indexed GCR-SAT-v5 overwrite replay
 
 [Proof note](research/nonce_gcr.md) · [Replay and verifier](research/check_nonce_gcr.py) · U3707. A single sign edit gives a witnessed false NO for a cache that keeps every state and reuses an unchanged suffix. An exact solver with the same retention and sharing returns YES. An affine key permits blind reuse on the signed-chain slice precisely when its row span contains parity.

@@ -101,6 +101,7 @@ def run_candidate(policy):
 
 def valid_witness(query, witness):
     """Check the source inequalities, cyclic menus and terminal pin."""
+    # A None sign or target denotes an omitted comparison in the relaxed background.
     r = len(query["z"])
     q = 3 * (r + 1)
     if not isinstance(witness, dict) or set(witness) != {"X", "Y", "U"}:
@@ -126,9 +127,11 @@ def valid_witness(query, witness):
 
     if modular_comparison(u[-1], x[0], x[1]) != (query["anchor"] == 0):
         return False
-    if modular_comparison(u[0], x[0], x[1]) != (query["target"] == 0):
+    if query["target"] is not None and (
+        modular_comparison(u[0], x[0], x[1]) != (query["target"] == 0)
+    ):
         return False
-    return all(modular_comparison(u[i], u[i + 1], x[0]) == (sign == 0)
+    return all(sign is None or modular_comparison(u[i], u[i + 1], x[0]) == (sign == 0)
                for i, sign in enumerate(query["z"]))
 
 
