@@ -1,5 +1,10 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Signed square repairs and feedback
+
+[Proof and executable checks](research/signed_square_feedback.md). A parsimonious NP-complete signed-square encoding has an exact minimum peak for every batch size. From the all-zero start, predetermined local kernels preserving a common Gibbs law require exponentially many updates for constant success probability at the specified temperature. On a parity subfamily an optimal linear circuit supplies the target, and state-dependent selection among reversible kernels reaches it in polynomial expected time. No unrestricted separation.
+
+
 ## One edge and near-maximal recoloring
 
 [Proof](research/one_edge_switch.md) and [gadget checks](research/one_edge_switch_check.py). Given a proper 3-coloring, feasibility after one prescribed edge insertion is NP-complete even at maximum degree four. Every feasible repair in the reduction changes at least 2N/3 − O(√N) vertices up to global renaming. A compact indexed circuit describes the large forced change. This is an explicit update bound only. P versus NP remains open.
