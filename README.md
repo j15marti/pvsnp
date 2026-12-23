@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One edge and near-maximal recoloring
+
+[Proof](research/one_edge_switch.md) and [gadget checks](research/one_edge_switch_check.py). Given a proper 3-coloring, feasibility after one prescribed edge insertion is NP-complete even at maximum degree four. Every feasible repair in the reduction changes at least 2N/3 − O(√N) vertices up to global renaming. A compact indexed circuit describes the large forced change. This is an explicit update bound only. P versus NP remains open.
+
 ## Adaptive edge inspections before a monotone circuit
 
 [Proof and recursive domain encoding](research/adaptive_matching_leaf.md). An adaptive controller with polynomial-size monotone leaves needs Ω(n²) individual edge inspections on bipartite matching. The adversary preserves a matching problem of order n/log n. The result transfers to a coNP-complete deletion template and already holds on a polynomial-time slice. P versus NP remains open.
