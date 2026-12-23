@@ -1,5 +1,24 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Fixed host, one read versus two
+
+[Proof](research/fixed_host_reads.md) and [checks](research/fixed_host_reads_check.py). A common coloring survives all data insertions before the trigger. Both decision polarities require exponential DNNFs by separate restrictions. On each control two reads suffice in linear size, despite exponentially many distinct residuals at one gate under semantic decomposition. This bounds compilation, not general running time. P versus NP remains open.
+
+## Full three-dimensional matching after adaptive inspections
+
+[Proof and executable check](research/adaptive_tensor.md). Below n³/4096 adaptive bit inspections an adversary retains full 3DM of side Θ(n/log n) by a count-preserving restriction. Polynomial monotone leaves require Θ(n³) inspections even with a supplied common fractional witness after doubling. A converse explains the logarithm for disjoint same-round ports. Unrestricted P versus NP remains open.
+
+## Decision circuits and Resolution on the same exact-(2,2) formulas
+
+[Paper](latex/tseitin_sign_control/TseitinSign.pdf) · [LaTeX](latex/tseitin_sign_control/TseitinSign.tex) · [Bibliography](latex/tseitin_sign_control/TseitinSign.bib) · [Finite checks](latex/tseitin_sign_control/audit.py)
+
+A connected fixed-incidence NP-complete template has a selector branch with an optimal linear decision circuit. Every negative instance on that branch requires exp(Ω(M/log M)) general Resolution lines, where M is its explicit bit length. Toggling a public charge bit changes two signs and reverses the answer. After indexed initialization a parity update takes a constant number of word accesses. P versus NP remains open.
+
+## Schedule entropy and checkpoint timing in signed-square repairs
+
+[Proof and Python checks](research/signed_square_schedule_entropy.md). At the specified temperature the optimal high-success polynomial-horizon schedule entropy is asymptotic to 3n log₂ n bits on the signed domain. If only checkpoint timing carries feedback, the minimum phase count for polynomial updates has linear order given a target. A linear parity circuit supplies targets on the control family. This is a trajectory bound, with no unrestricted separation.
+
+
 ## Bilinear sign inputs for exact-(2,2) SAT
 
 [Paper](latex/bilinear_sign_exact22/BilinearSign.pdf) · [LaTeX](latex/bilinear_sign_exact22/BilinearSign.tex) · [Bibliography](latex/bilinear_sign_exact22/BilinearSign.bib) · [Finite checks](latex/bilinear_sign_exact22/audit.py)
@@ -47,11 +66,15 @@ The compiler gives an NP-complete proper exact-(2,2) 3-SAT subtype with one inci
 
 ## Shared decision DAGs for pin-restricted SAT
 
-[Proof PDF](latex/shared_pin_dags_2026-12-22/PinDAGs.pdf) · [LaTeX](latex/shared_pin_dags_2026-12-22/PinDAGs.tex) · [Bibliography](latex/shared_pin_dags_2026-12-22/PinDAGs.bib) · U3688. Both decision polarities on independent pins require exponential charged size times the live-width factor for DAGs with DNNF terminals. The paired raw sign slots admit linear DNNFs when correctness is required only on legal encodings. P versus NP remains open.
+[Proof PDF](latex/shared_pin_dags_2026-12-22/PinDAGs.pdf) · [LaTeX](latex/shared_pin_dags_2026-12-22/PinDAGs.tex) · [Bibliography](latex/shared_pin_dags_2026-12-22/PinDAGs.bib) · U3690. Both decision polarities on independent pins require exponential charged size times the live-width factor for DAGs with DNNF terminals. Paired raw sign slots admit linear DNNFs on the legal promise.
 
 ## Validity checks and treewidth in paired-sign SAT
 
-[Proof PDF](latex/paired_sign_totalization/Totalization.pdf) · [LaTeX](latex/paired_sign_totalization/Totalization.tex) · [Bibliography](latex/paired_sign_totalization/Totalization.bib) · U3689. When both SAT and UNSAT labels reject a failed pair check, their DNNF size is singly exponential in the treewidth of the graph of fully checked edges, up to polynomial factors. A linear ordinary circuit handles every mask and its decision result can be maintained with constant-cost word updates. The Boolean complements have linear DNNFs for fixed masks. P versus NP remains open.
+[Proof PDF](latex/paired_sign_totalization/Totalization.pdf) · [LaTeX](latex/paired_sign_totalization/Totalization.tex) · [Bibliography](latex/paired_sign_totalization/Totalization.bib) · U3691. When SAT and UNSAT labels reject invalid sign pairs, DNNF size is singly exponential in the treewidth of the fully checked edge graph, up to polynomial factors. A linear ordinary circuit handles all masks and supports constant-cost word updates.
+
+## Local SAT circuit errors and universal diagnostics
+
+[Proof PDF](latex/sat_recurrence_audit/RecurrenceAudit.pdf) · [LaTeX](latex/sat_recurrence_audit/RecurrenceAudit.tex) · [Bibliography](latex/sat_recurrence_audit/RecurrenceAudit.bib) · U3692. Counting local recurrence defects is #P-complete even with a correct root and all leaves. For candidates of size s on Θ(r) inputs and r ≤ s ≤ rᵏ for fixed k, a universal pointwise checker requires and suffices with Θ(s log r) program bits and bounded-fan-in gates. The checker fits a fixed-incidence exact-(2,2) template. P versus NP remains open.
 
 ## Guarded coloring and clause deletion
 

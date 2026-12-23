@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Local SAT Circuit Errors and the Cost of Reproducing Them}
+\author{P versus NP research project}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We use a fixed-incidence exact-$(2,2)$ SAT template to check a proposed SAT circuit's local restriction recurrence. The standard recurrence certifies finite-domain correctness. Our extension gives a parsimonious reduction from circuit model counting to counting faulty addresses, even on a fixed one-bit verifier and with every leaf and the root correctly labeled. For candidates of size $s$ on $\Theta(r)$ inputs, with $r\le s\le r^k$ for fixed $k$, a universal pointwise diagnostic needs $\Theta_k(s\log r)$ program bits and bounded-fan-in gates in the worst case on that verifier. The cost concerns exact reproduction of all local errors, leaving open whether a smaller code-dependent construction can force one error for each hypothetical fast SAT solver.
+\end{abstract}
+
+\section{The same-length recurrence}
+For a public instance $z$ and deterministic Boolean verifier $V(z,y)$ with $R$ witness bits, use addresses $h=(a,v)$ of length $2R$. Here $a=1^j0^{R-j}$ and $v$ contains the fixed prefix values followed by zeros. This gives exactly one address per prefix. Define $F(z,h)$ to mean that some completion of the prefix is accepted by $V$. Both children of an internal address keep $z$ and physical length unchanged. More explicitly, let $t_i=a_{i-1}\land\neg a_i$ with $a_0=1$. Set $a'_i=a_i\lor t_i$, and take $v'_i=v_i\lor(b\land t_i)$ in child $b$. Validity and both substitutions require only $O(R)$ gates and change at most two logical bits along an edge. These are local substitutions on the address encoding even though deciding an extension remains global.
+
+For a deterministic Boolean circuit $C$ on $(z,h)$, define its defect bit $D_C$ on valid addresses by
+\[
+D_C(z,h)=\begin{cases}
+C(z,h)\oplus V(z,v), & j=R,\\
+C(z,h)\oplus\bigl(C(z,h0)\lor C(z,h1)\bigr), & j<R.
+\end{cases}
+\]
+On invalid addresses the diagnostic is zero. Absence of defects is equivalent to correctness on all valid addresses, by reverse induction on $R-j$. This is the local consistency certificate from the classical downward self-reduction \cite{karp} and the repository's preceding recurrence audits \cite{lra,lsc}. A known false positive descends through a child labeled one until encountering an error. A false negative accompanied by a witness descends along that witness. Both take at most $R+1$ local checks. These procedures start with an error or its certificate already provided.
+
+\section{Exact transfer of defect counts}
+\begin{theorem}\label{count}
+Counting the valid addresses with $D_C=1$ is \#P-complete by parsimonious reductions, even for a fixed verifier of the form $V(y)=y_R$, with $C$ correct at the root and every leaf. The input records the witness width in unary or gives an explicit list of input ports. Deciding whether any such defect exists is NP-complete under the same restrictions.
+\end{theorem}
+\begin{proof}
+Membership follows by guessing one canonical address and evaluating the deterministic diagnostic. For hardness take an arbitrary circuit $g$ on $r$ variables, set $R=r+2$, and fix $V(y)=y_R$. Its true answer equals one at every internal prefix. On leaves it equals $y_R$. Define $C_g$ equal to these true answers except at depth $R-1$. At that depth write the prefix as $(x,u)\in\{0,1\}^{r}\times\{0,1\}$. Output zero precisely if $u=0$ and $g(x)=1$. This uses a single copy of $g$ and constant additional gates on promised addresses. In particular, depth $R-1$ is tested by $a_{R-1}=1,a_R=0$. All leaves and the root are correct.
+
+At depth $R-1$ the two true leaf answers have OR equal to one, so the changed values are exactly the defects at that depth. At depth $R-2$ the child with $u=1$ always returns one. Thus each such parent still satisfies the equation. Above depth $R-2$ all labels remain one. The leaves are correct. Therefore the faulty addresses are exactly $(x,0)$ at depth $R-1$ with $g(x)=1$. This gives one defect per satisfying input of $g$. The usual assignment-preserving gate encoding establishes \#P-hardness of circuit model counting, and the same reduction maps circuit satisfiability to defect existence.
+\end{proof}
+
+There is an additional error-distribution control. Use an easy unique-witness verifier $V(y)=[y=y^*]$. Keep all internal values zero and all leaves correct. Its only defect is the parent of $y^*$, while its root is wrong. For a false-positive control take $V\equiv 0$ and label only strict prefixes of one fixed word $y^*$ by one. Again the unique defect is at its parent. Both circuits have $O(R)$ gates even if checking address validity is included. Uniform sampling of valid addresses sees the defect with probability $1/(2^{R+1}-1)$ in either control. The explicit verifier or circuit description can reveal the chosen word, so this is a lower bound for uniform sampling alone.
+
+Finite checks verified the parsimonious mapping for 276 complete truth tables, distinguished 455 pointwise diagnostic signatures, and checked 20 one-defect controls.
+
+\section{The exact cost of a universal pointwise diagnostic}
+A pointwise program is a string $p_C$ furnished once for a candidate. One fixed deterministic evaluator must return $D_C(h)$ for every valid address $h$ when supplied $p_C$. The entire candidate-dependent contribution is charged in $p_C$, including any chosen template, description or advice. In the fixed circuit variant, the evaluator is a one-output circuit of fan-in at most two with program pins and address pins.
+
+\begin{theorem}\label{size}
+Fix an integer $k\ge1$. On the fixed verifier of Theorem~\ref{count}, for all sufficiently large $r$ and $r\le s\le r^k$, exact pointwise diagnosis for every candidate of at most $s$ gates requires $\Omega_k(s\log r)$ program bits in the worst case. A fixed bounded-fan-in Boolean diagnostic circuit needs $\Omega_k(s\log r)$ gates. A common circuit with $O_k(s\log r)$ program bits and gates suffices. The lower bounds already hold for candidates correct at the root and every leaf.
+\end{theorem}
+\begin{proof}
+Choose the constant $t=k+1$. Let $b=\lfloor s/(2t)\rfloor$ and select $b$ distinct $t$-subsets of $[r]$ to form a family $J$. Set
+\[
+g_J(x)=\bigvee_{A\in J}\bigwedge_{i\in A}x_i.
+\]
+Its binary circuit has at most $tb$ gates. On an assignment with exactly the coordinates in a $t$-set $A$ equal to one, its value is $[A\in J]$. By Theorem~\ref{count}, the diagnostic at address $(x,0)$ of depth $R-1$ recovers $g_J(x)$. All programs for distinct $J$ must therefore be different. The candidate $C_{g_J}$ has at most $s$ gates for large $r$. Put $M=\binom rt$. Then
+\[
+ \log_2\binom Mb\ \ge\ b\log_2(M/b)\ =\ \Omega_k(s\log r).
+\]
+For variable-length strings, maximum length $L$ admits fewer than $2^{L+1}$ programs. In the fixed Boolean evaluator, if only $q$ program pins lie in the output's ancestor cone it can realize at most $2^q$ functions of the address. Hence $q=\Omega_k(s\log r)$. A connected ancestor cone with fan-in at most two and $G$ gates has at most $G+1$ input vertices. This proves the gate bound irrespective of program length or internal simplification.
+
+For the upper bound use Valiant's programmable universal circuit \cite{valiant,kiss}, on $2R$ address inputs with gate budget $s$. Count the inputs as well as the bounded-fan-in gates in its size parameter. Normalizing fan-out to two costs $O(R+s)$ vertices since the original gate input edge count is $O(s)$ and one wire can be added for the designated output. A programmable switch and a programmable binary gate each convert to ordinary binary gates at constant cost. The universal circuit uses $O((R+s)\log(R+s+2))$ gates and program pins. Use three copies with shared program pins, feed the current and two child addresses, then compute the local test in $O(R)$ gates. The fixed leaf verifier is one bit. This matches the lower bound in the stated range.
+\end{proof}
+
+The pointwise requirement is essential. On the counting family, the auditor could retain $g$ and ask its satisfiability, with no obligation to reproduce the pointwise diagnostic in a universal template. An exact one-bit existential summary has a different specification. The bound excludes a universal format with an $O(r)$-bit program budget even for linear-size candidates. It does not prove an obstruction to a shorter existential-only, candidate-specific construction.
+
+\section{Embedding and a possible separation interface}
+Use the fixed-incidence compiler U3681 \cite[Theorem 1]{fixedsign}. Its public bits include the selector, program pins and any public instance data. In the audit mode existentially guess the canonical address, and accept if the diagnostic returns one. An additional public bit chooses its leaf test, either the dense 3-SAT verifier of U3681 or the one-bit control. In the SAT mode use the dense verifier directly and ignore the program. For each source size $m$, choose $R=3m$ so the dense verifier uses one witness bit per literal occurrence, with an explicit consistency test among occurrences. Use a size parameter $s\ge R$ and count it explicitly in the format. Hardness follows by programming the SAT mode with an arbitrary densely encoded 3-CNF and a fixed unused program. Membership follows by checking the template and then one satisfying assignment. Both modes therefore inhabit one ordinary NP-complete language of valid explicit exact-$(2,2)$ instances. The diagnostic pins are the same two opposite sign positions per public bit on every input. For a pointwise variant make the address public; a child changes at most four physical signs. In a template built for the one-bit verifier alone, the number of variables and clauses is $O((s+R)\log(s+R+2))$, with one more logarithmic factor for explicit variable identifiers. The common template also charges the dense-verifier gates and instance inputs. The statements about counting concern canonical defect addresses; they do not assume the occurrence compiler preserves numbers of full SAT witnesses.
+
+Canonical addresses use the prefix mask, values and fixed template dimensions. They change along a branch without rebuilding incidence. A diagnostic query is identified by its exact dimensions, compiler version, program string and address or address mask. A digest may index the record, with exact comparison on a match. Hashing neither acquires a program nor proves two distinct executable programs have equal diagnostics.
+
+The latest connected Tseitin control U3688--U3689 \cite{tseitin} separates fast decision from explicit Resolution proof extraction. The present auditor avoids requiring a Resolution proof and gives a different obstruction: generic same-budget replay of all local defects costs more than linear physical programming space. The earlier local-check theorem still supplies no reason for a defect of a correct solver to exist. A code-dependent separation would need a construction that forces one genuine defect for each fixed polynomial clock, and that fits a budget on which the simulated solver's correctness is available. The lower bound identifies a universal pointwise subtask that such a construction cannot treat as free.
+
+The recurrence and the counting of programs with a fixed decoder are insensitive to a fixed oracle. The gate lower bound uses fan-in two; an unrestricted oracle gate can depend on many pins at once. For a separation one must additionally audit the appropriate low-degree-extension oracle access \cite{aw}. No unrestricted candidate contradiction follows from either audit. The Drive review's separate timeout direction still requires an independent bound on eventual-timeout descriptions.
+
+\bibliographystyle{plain}
+\bibliography{RecurrenceAudit}
+\end{document}
