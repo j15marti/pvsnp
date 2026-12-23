@@ -1,0 +1,5 @@
+id,claim,scope,source,base
+FS1,star forest projection,global negative labels,MC01 and arXiv:2507.16105,c6a338d1f3ae7da00187a3cf99895bdf6e6d6a7e
+FS2,product forcing,every accepting trace on sampled inputs,FS1 and transversal_traces,c6a338d1f3ae7da00187a3cf99895bdf6e6d6a7e
+FS3,programmed control,P with charged selectors,FS1,c6a338d1f3ae7da00187a3cf99895bdf6e6d6a7e
+FS4,positive expansion,conditional upper bound given circuit,monotonicity,c6a338d1f3ae7da00187a3cf99895bdf6e6d6a7e

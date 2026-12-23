@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Negative switches in HALF-CLIQUE and matrix covers
+
+[Proof](research/forest_switches.md) · [Checks](research/forest_checks.py) · [Ledger](research/forest_index.csv). In polynomial-size NNFs all but polylogarithmically many graph positions must occur negatively. Independent matching blocks force many such labels on one trace. Polynomial-time controls delimit both conclusions. P versus NP remains open.
+
 ## Sparse versus full 3DM after adaptive inspection
 
 [Proof and executable check](research/tensor_owners.md). Every short transcript of the tensor adversary preserves arbitrary degree-three supports of linear side, including an NP-complete family. Some legal transcripts limit full 3DM to O(n/√log n) side even for arbitrary single-occurrence placements with constant auxiliary edges. Repeated variables and unrestricted solvers remain open.
