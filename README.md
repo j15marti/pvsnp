@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Tape edits on the original U3671 timeout tableau
+
+[Proof note](research/tape_edit_timeout.md) · U3704. For a fixed one-tape machine, interval summaries jump directly to the next symbol change and give an indexed history of size near-linear in initial data and edits, with logarithmic factors in the clock. The transfer reaches the original timeout certificate. Literal unary trials already force exponential raw edit counts on the stabilized timeout branch. Verified constant-symbol sweeps can be charged as batches. No small batch decomposition of the actual run is established.
+
 ## First failed links with exact terminals
 
 [Proof note](research/normalized_first_error.md) · U3703. With checked YES witnesses and exact fully assigned queries, the first wrong answer and first failed same-length restriction link coincide. Under P = NP a single fixed polynomial clock suffices to embed arbitrary halting delays. Consequently the maximum finite first-link length over short programs eventually exceeds every total computable function. This constrains universal code-based error arguments. The required finite proof for the actual U3671 run remains open.
