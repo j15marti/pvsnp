@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Negative inputs on individual three-dimensional matching traces
+
+[Proof, dynamic solver and checks](research/transversal_traces/README.md) · U3683–U3685. For polynomial-size NNFs, almost every bare matching of side d forces every accepting trace to use at least d(d−1)(d−2)/(log₂ d)^(5+ε) distinct negative inputs across three different matched edges, for fixed ε > 0 and large d. A polynomial fractional-feasibility control passes every local test. The proof also gives an entropy bound and an NP-complete family with a common fractional witness. No unrestricted time separation follows.
+
 ## Signed square repairs and feedback
 
 [Proof and executable checks](research/signed_square_feedback.md). A parsimonious NP-complete signed-square encoding has an exact minimum peak for every batch size. From the all-zero start, predetermined local kernels preserving a common Gibbs law require exponentially many updates for constant success probability at the specified temperature. On a parity subfamily an optimal linear circuit supplies the target, and state-dependent selection among reversible kernels reaches it in polynomial expected time. No unrestricted separation.

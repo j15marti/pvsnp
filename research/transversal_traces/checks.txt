@@ -1,0 +1,9 @@
+padding: 256/256, pair-complete, common exact half-integral witness; multiplicity 8
+local LP graph: connected; 128 availability patterns by allowed modes [((), 105), ((0,), 15), ((0, 1), 1), ((1,), 7)]
+mode products: 256/256 on 2 x 2, including compulsory on and off
+orbit 2 side 14 permutations 2 transversal misses 14 canonical SHA256 ae77a8107bd9f773df73e21c75c836d2d8b76202a2bc07bbcc5031ef7cb12f8a
+orbit 3 side 30 permutations 6 transversal misses 33 canonical SHA256 5ee8ea817130a3e1d538896580dd2896ac5d3ae7e13f982b02212b4c66751b8a
+orbit 4 side 52 permutations 24 transversal misses 60 canonical SHA256 fc94734ce8564a99c0bf7d922fd9ff73d2543d56ad2c852cb0f99f2686eeca37
+orbit 5 side 80 permutations 120 transversal misses 95 canonical SHA256 bef629007671e753e6d4ee24c5bb1b321f1249b3ea68c7cc29da63f898242f78
+orbit 6 side 114 permutations 720 transversal misses 138 canonical SHA256 3491bacaa841176d038699a44f2892aa169e2408ea2881cf3f6a4cfbd167ed34
+entropy product: all 2016 two-position sets against 576 matchings
