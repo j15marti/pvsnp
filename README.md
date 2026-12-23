@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Partial witnesses at AND gates
+
+[Proof and counterexample](research/and_conflicts.md). An NP-complete matching family passes the same fractional test even on its exposed core. A distribution on maximal NO graphs forces missed conflicts at an internal AND under small monotone corrections. An easy circuit exhibits the same obstruction, limiting the inference to correction cost.
+
 ## Fixed host, one read versus two
 
 [Proof](research/fixed_host_reads.md) and [checks](research/fixed_host_reads_check.py). A common coloring survives all data insertions before the trigger. Both decision polarities require exponential DNNFs by separate restrictions. On each control two reads suffice in linear size, despite exponentially many distinct residuals at one gate under semantic decomposition. This bounds compilation, not general running time. P versus NP remains open.
@@ -66,15 +70,15 @@ The compiler gives an NP-complete proper exact-(2,2) 3-SAT subtype with one inci
 
 ## Shared decision DAGs for pin-restricted SAT
 
-[Proof PDF](latex/shared_pin_dags_2026-12-22/PinDAGs.pdf) · [LaTeX](latex/shared_pin_dags_2026-12-22/PinDAGs.tex) · [Bibliography](latex/shared_pin_dags_2026-12-22/PinDAGs.bib) · U3690. Both decision polarities on independent pins require exponential charged size times the live-width factor for DAGs with DNNF terminals. Paired raw sign slots admit linear DNNFs on the legal promise.
+[Proof PDF](latex/shared_pin_dags_2026-12-22/PinDAGs.pdf) · [LaTeX](latex/shared_pin_dags_2026-12-22/PinDAGs.tex) · [Bibliography](latex/shared_pin_dags_2026-12-22/PinDAGs.bib) · U3692. Both decision polarities on independent pins require exponential charged size times the live-width factor for DAGs with DNNF terminals. Paired raw sign slots admit linear DNNFs on the legal promise.
 
 ## Validity checks and treewidth in paired-sign SAT
 
-[Proof PDF](latex/paired_sign_totalization/Totalization.pdf) · [LaTeX](latex/paired_sign_totalization/Totalization.tex) · [Bibliography](latex/paired_sign_totalization/Totalization.bib) · U3691. When SAT and UNSAT labels reject invalid sign pairs, DNNF size is singly exponential in the treewidth of the fully checked edge graph, up to polynomial factors. A linear ordinary circuit handles all masks and supports constant-cost word updates.
+[Proof PDF](latex/paired_sign_totalization/Totalization.pdf) · [LaTeX](latex/paired_sign_totalization/Totalization.tex) · [Bibliography](latex/paired_sign_totalization/Totalization.bib) · U3693. When SAT and UNSAT labels reject invalid sign pairs, DNNF size is singly exponential in the treewidth of the fully checked edge graph, up to polynomial factors. A linear ordinary circuit handles all masks and supports constant-cost word updates.
 
 ## Local SAT circuit errors and universal diagnostics
 
-[Proof PDF](latex/sat_recurrence_audit/RecurrenceAudit.pdf) · [LaTeX](latex/sat_recurrence_audit/RecurrenceAudit.tex) · [Bibliography](latex/sat_recurrence_audit/RecurrenceAudit.bib) · U3692. Counting local recurrence defects is #P-complete even with a correct root and all leaves. For candidates of size s on Θ(r) inputs and r ≤ s ≤ rᵏ for fixed k, a universal pointwise checker requires and suffices with Θ(s log r) program bits and bounded-fan-in gates. The checker fits a fixed-incidence exact-(2,2) template. P versus NP remains open.
+[Proof PDF](latex/sat_recurrence_audit/RecurrenceAudit.pdf) · [LaTeX](latex/sat_recurrence_audit/RecurrenceAudit.tex) · [Bibliography](latex/sat_recurrence_audit/RecurrenceAudit.bib) · U3694. Counting local recurrence defects is #P-complete even with a correct root and all leaves. For candidates of size s on Θ(r) inputs and r ≤ s ≤ rᵏ for fixed k, a universal pointwise checker requires and suffices with Θ(s log r) program bits and bounded-fan-in gates. The checker fits a fixed-incidence exact-(2,2) template. P versus NP remains open.
 
 ## Guarded coloring and clause deletion
 
