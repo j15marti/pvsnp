@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Guarded coloring and clause deletion
+
+[Proof and circuit](research/guarded_coloring_deletions.md). For each of nine finite-domain widths and domain sizes, minimally UNSAT instances need exp(Ω(N/log N)) general resolution lines in the specified encoding. Their fixed-template UNSAT deletion function takes exactly M−1 binary gates for M clauses. The general decision problem is NP-complete. No unrestricted separation follows.
+
 ## Indexed Horn certificates under an adaptive clock · December 22, 2026
 
 [U3677 proof](research/horn_certificate_rate.md). A fixed unique-model Horn formula and its one-unit UNSAT companion have a zero lower certificate rate for either side exactly when both rates tend to zero, equivalently when P differs from NP. The converse uses a shrinking simulation budget and explicit 3-SAT training. **This is an equivalence, with no separation or barrier escape.**
