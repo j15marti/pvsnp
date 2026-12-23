@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Prime-indexed GCR-SAT-v5 overwrite replay
+
+[Proof note](research/nonce_gcr.md) · [Replay and verifier](research/check_nonce_gcr.py) · U3707. A single sign edit gives a witnessed false NO for a cache that keeps every state and reuses an unchanged suffix. An exact solver with the same retention and sharing returns YES. An affine key permits blind reuse on the signed-chain slice precisely when its row span contains parity.
+
 ## Witness-selected overwrites and the eight-point certificate
 
 [Proof note](research/overwrite_cube.md) · [Checks](research/check_overwrite_cube.py) · U3706. With one paid product short of the fixed-descriptor threshold, even a free quadratic readout misses at least one eighth of the inputs. Elimination finds a concrete error or preserves the SAT bit in a smaller circuit. The note compares this parity argument with the eight-clause minimum for exact-width 3-SAT. The threshold is linear.
