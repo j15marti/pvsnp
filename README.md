@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## First failed links with exact terminals
+
+[Proof note](research/normalized_first_error.md) · U3703. With checked YES witnesses and exact fully assigned queries, the first wrong answer and first failed same-length restriction link coincide. Under P = NP a single fixed polynomial clock suffices to embed arbitrary halting delays. Consequently the maximum finite first-link length over short programs eventually exceeds every total computable function. This constrains universal code-based error arguments. The required finite proof for the actual U3671 run remains open.
+
 ## From comparison SAT to forced bits · December 23, 2026
 
 [Paper (50 pages)](research/gcr_search/GCR_search.pdf) · [LaTeX](research/gcr_search/GCR_search.tex) · [Bibliography](research/gcr_search/GCR_search.bib) · [Code and data](research/gcr_search/)
