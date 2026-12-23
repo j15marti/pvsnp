@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Present edges in fully specified rejection traces
+
+[Proof](research/present_edges.md) and [finite checks](research/present_edges_check.py). U3696 counts distinct present edges even with every absent edge free. Independent CLIQUE blocks force nearly linear support in every rejecting trace of a small signed circuit with high probability. Perfect matching supplies an efficient control. The bound concerns support, not running time.
+
 ## Predicting one-unit extensions of a fixed base · December 23, 2026
 
 [U3695 proof](research/horn_average_decision.md). U3677 now has a fixed binary query distribution where even a small signed advantage can recover every computation cell. The converse uses disjoint binary intervals for the frozen history. The ambient supplied-model extension problem is NP-complete. The equivalence charges retained preprocessing and measures predictors on addresses. **P versus NP remains open.**
