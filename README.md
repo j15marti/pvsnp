@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One circuit for all star-forest layouts and a two-grid boundary
+
+[Proof](research/forest_overlap.md) · [Checks](research/overlap_checks.py) · [Ledger](research/overlap_index.csv). A graph-only theta test handles every original matching layout, even when the adversary chooses the layout after seeing the circuit. Two grids on the same leaves give an NP-complete generalization with cospectral YES and NO examples at identical theta. No general circuit separation follows.
+
 ## Adaptive SAT challenges with shared restriction states
 
 [Proof](research/restriction_cut.md) and [finite checks](research/restriction_cut_check.py). U3697 gives the sharp number of fresh local challenges against wrong answers with consistent boundary levels. One small circuit can repair all failures at once. This limits what counting cached equations proves about time.
