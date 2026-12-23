@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\DNNF}{\mathrm{DNNF}}
+\title{Shared Decision DAGs for Pin-Restricted SAT}
+\author{}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An existing pin benchmark separates decomposable circuits from ordinary Boolean circuits even when the latter use just one nondecomposable conjunction. Its adaptive lower bound counted terminal contexts of a tree. We extend that bound to reconvergent decision DAGs that may reread inputs and use decomposable circuits at their terminals. The cost is exponential in a precisely defined live-variable width and linear in the charged representation. A separate bound charges only reachable live histories. Both apply to both decision polarities on the same fixed template. The explicit ordinary circuit defeats a universal transfer from running time to either representation bound. The result is a restricted lower bound and leaves P versus NP open.
+\end{abstract}
+
+\section{Model and cost}
+Let $B$ be a finite, rooted, acyclic binary decision graph over a finite set $X$ of Boolean inputs. Prune vertices unreachable from the root in the underlying graph. A nonterminal $v$ reads an input $x_v$ and follows the edge labeled by its value. A terminal evaluates a supplied binary DNNF on the original input. Negation in a DNNF occurs only on input literals, and an AND has children whose syntactically used variables are disjoint. Constants are allowed. Rereads, different variable orders on different paths, and both edges going to the same child are allowed. Terminal circuits may use inputs tested earlier. Count decision vertices and terminal vertices in $V$, and write $s_t$ for the full size of the DNNF at terminal $t$, including leaves. Let $L=V+\sum_t s_t$. This accounting charges each terminal circuit at its use site. The bounds below can also describe an implementation that interns identical output gates.
+
+Let $P(v)$ be the union of variables read strictly before $v$ on directed paths to $v$. Let $Q(v)$ be the union of decision labels at and below $v$ and of input variables used by terminal circuits below $v$. In particular $Q(t)$ is the syntactic variable set of the terminal circuit. Define $I(v)=P(v)\cap Q(v)$ and $w=\max_v|I(v)|$. These sets use reachability in the underlying graph, even when an individual directed path contains inconsistent tests. They can be computed by two DAG passes with bit sets. A fixed input order defines exact dense indices for assignments to $I(v)$. Bit encodings and gate references add polynomial factors to this structural accounting.
+
+\begin{theorem}[Compilation with full frontier assignments]\label{full}
+The function evaluated by $B$ has a DNNF of size
+\[
+O\!\left(\sum_v 2^{|I(v)|}+\sum_{(v,u)\in E(B)}2^{|I(u)|}+\sum_t s_t 2^{|I(t)|}\right),
+\]
+which is at most $O(2^wL)$ since the decision graph has at most $2V$ edges. Compilation is deterministic and takes time polynomial in the input representation and the displayed expansion budget.
+\end{theorem}
+\begin{proof}
+For each $v$ and each complete assignment $a$ to $I(v)$, construct the function computed from $v$ with $a$ fixed. Its circuit uses variables only in $Q(v)\setminus I(v)$. At a terminal, substitute $a$ into its DNNF. This preserves decomposability and costs $O(s_t)$.
+
+For a labeled edge $v\xrightarrow{b}u$, the frontier sets satisfy
+\[
+Q(u)\subseteq Q(v),\qquad P(v)\cup\{x_v\}\subseteq P(u),\qquad
+I(v)\cap Q(u)\subseteq I(u).
+\]
+Fix the values in $I(u)\cap I(v)$ from $a$ and, if $x_v\in I(u)$, fix it to $b$. An inconsistent edge label is unused when $x_v$ is fixed by $a$. If $x_v\notin I(u)$, it is absent from $Q(u)$. The remaining frontier variables at $u$ form the set $J=I(u)\setminus (I(v)\cup\{x_v\})$. Combine the child circuits over assignments to $J$ by Shannon expansion on $J$, with one shared expansion per assignment to $I(u)\setminus J$ consistent with the edge label. Each introduced literal is conjoined to a subcircuit that contains no occurrence of its variable. For the whole edge, the total number of new gates is $O(2^{|I(u)|})$, since the disjoint groups of child assignments together have size at most $2^{|I(u)|}$. The resulting edge circuit uses variables only in $Q(v)\setminus(I(v)\cup\{x_v\})$.
+
+At $v$, select the edge indicated by $a$ if $x_v\in I(v)$. Otherwise join the two edge circuits with one Shannon step on $x_v$. The step is decomposable by the support statement for the edge circuits. Evaluation under any extension of $a$ takes exactly the indicated branch and selects the correct assignment to $J$, proving the invariant. Charge the edge expansion once per labeled edge, including edges with the same endpoints. The root frontier is empty, giving the desired output.
+\end{proof}
+
+\begin{theorem}[Compilation with reachable histories]\label{reachable}
+For each vertex $v$, let $R_v$ be the set of partial assignments on $I(v)$ obtained by retaining the values of already tested variables on consistent root-to-$v$ paths. Include the domain in the key. The function has a DNNF of size
+\[
+O\!\left(\sum_v |R_v|+\sum_t s_t|R_t|\right).
+\]
+In particular $|R_v|\le 3^{|I(v)|}$. Exact compilation uses time polynomial in the input representation and this expansion budget.
+\end{theorem}
+\begin{proof}
+At $(v,h)$ skip a test if its value is already recorded. Otherwise Shannon expand on the tested variable and record its value for each branch. In the child discard variables outside $Q(u)$. Any value needed from a prior test at the child was either retained at $v$ or read at $v$, by $Q(u)\subseteq Q(v)$. If a branch literal newly tests $x_v$, then all references to $x_v$ are fixed in its child circuit or $x_v$ is absent from $Q(u)$. The AND with that literal is therefore decomposable. At a terminal condition its DNNF on the recorded assignment. Starting at the empty root state and memoizing the exact pairs $(v,h)$ visits at most the stated number of states. Correctness follows by the same evaluation invariant, with unspecified frontier coordinates left as input variables. Discarded bits cannot constrain a later test or terminal. Use an ordered list or a ternary index to intern keys. If a digest is used to locate a dictionary bucket, merge only after comparing the entire key. This uses syntactic identities. Equality of arbitrary residual Boolean functions is already coNP-complete in the companion repository's merge audit \cite{contraction}.
+\end{proof}
+
+\section{The two polarities and the circuit control}
+Use the prior attainable-vector overlap note, Sections 2--4 \cite{overlap}. Its NP-complete subtype consists of two explicit partitions of Boolean ports into blocks of at most three coordinates. Each block has a menu of at most four allowed patterns. The question is whether both partitions admit a common port assignment. A fan-in-two circuit is encoded with one partition for gate relations and the other for wire equalities. Binary copy gates bound fan-out in the port representation. A satisfying circuit input gives one accepting port assignment, and every accepting port assignment gives a satisfying input. NP membership follows by checking all blocks. The complement is coNP-complete. This subtype keeps the existing bounded local structure while admitting general variable templates. The signed exact-$(2,2)$ 3-CNF compiler supplies a separate useful proof-system benchmark \cite{exact22}, with additional occurrence and projection overhead and a different interface. The DNNF claim here is for the port template and its literal pins.
+
+For a bounded-degree expander graph $G$ from the DNNF lower bound of Bova, Capelli, Mengel and Slivovsky \cite{bova}, use one input $y_{v,e}$ per incidence. Set
+\[
+\begin{aligned}
+A(y)&=\bigwedge_{e=uv}(y_{u,e}\lor y_{v,e}),\\
+B(y)&=\bigwedge_v[\text{all incidence bits at }v\text{ agree}],\\
+f(y,s)&=(A(y)\land B(y))\oplus s.
+\end{aligned}
+\]
+Fix the topology and pin every input independently. The gate relations are deterministic, so this is a family with zero or one common port assignment on every pinned input. A DNNF for $f$ restricted at $s=0$, or a DNNF for $\neg f$ restricted at $s=1$, computes $A\land B$. Forget all but one incidence bit per vertex. Existential forgetting in DNNF is substitution of both literals of forgotten variables by true. This follows from disjointness at AND and distribution over OR. The output is the expander graph CNF $\bigwedge_{uv\in E}(x_u\lor x_v)$. Its DNNF size is $2^{\Omega(d)}$, where $d=2|E|+1$ is the number of pins including $s$. The lower bound holds along the sequence of expander sizes.
+
+\begin{corollary}\label{hard}
+On this fixed-template sequence, every decision DAG with DNNF terminals for either decision polarity satisfies $2^wL\ge 2^{\Omega(d)}$ and
+\[
+\sum_v |R_v|+\sum_t s_t|R_t|\ge 2^{\Omega(d)}.
+\]
+Consequently polynomial total representation requires linear live width. For pin-only encodings $d$ is the bit length. For the explicit sparse port encoding of length $N=O(d\log(d+2))$, the right side is at least $2^{\Omega(N/\log(N+2))}$.
+\end{corollary}
+
+This extends the earlier bound for trees of terminal contexts to DAGs without counting paths as distinct when their live histories coincide. For example, parity of $d$ inputs has a two-state-per-layer branching program that reads a fresh variable at each layer. It has $w=0$ and linear size, even though direct tree unfolding has $2^d$ paths. With arbitrary polynomial preprocessing of the fixed template, the bound still applies to the final representation if its only varying inputs are the pins. An exhaustive adversary can compare an under-budget proposed representation against $f$ to locate an incorrect pin assignment. This supplies an existence theorem for erroneous compiled representations and charges up to $2^d$ evaluations for that method of finding an error.
+
+The unrestricted control has linear fan-in-two size. $A$ is a DNNF over edge blocks and $B$ one over vertex blocks. The single shared conjunction $A\land B$ can overlap on all incidence bits. Its complement is a linear DNNF obtained by OR of one local violation per block. At a vertex an equality violation can be written as the OR of unequal consecutive bits in a fixed order. A disjoint selector on $s$ yields $f$ or $\neg f$ using one nondecomposable conjunction. Hence even this simplest escape defeats the lower bound as a claim about unrestricted circuit size or solver running time. A solver need not materialize the continuation functions for all pin assignments.
+
+As a finite check, we sampled 320 acyclic decision graphs with six possible input variables, reconvergence, rereads and terminal conjunctions of literals. The full-frontier rule passed 130,688 comparisons to direct evaluation, including support and decomposability checks. The reachable-history rule passed 20,480 root-output comparisons. These checks exercise the construction. The asymptotic lower bound follows from the expander argument.
+
+\section{The remaining transfer}
+Assume there is a fixed polynomial-time decider for the variable-template subtype. Instantiating it on the templates and hardwiring the structural part of the input gives polynomial-size ordinary circuits on the pins. The corollary cannot contradict that fact: the same pin functions already have unconditional linear circuits. Any black-box bridge that only needs a small ordinary pin circuit and promises a subexponential charged decision DAG is false on this benchmark. A code-aware bridge would need an additional property from a solver on varying templates, and a family for which that property forces a resource lower bound after allowing unrestricted equivalent representations. For a uniform separation the end target can be one error on one valid input for every fixed polynomially clocked machine. An adversary with a separate search mechanism needs a proved bound only if the final contradiction uses such a bound. An unrestricted nonuniform circuit lower bound would be stronger than this uniform target.
+
+The earlier U3677 rate equivalence \cite{horn} leaves the missing property open. Its short-certificate direction uses divergence of training, which the hard tag makes equivalent to the desired separation. The Williams algorithmic method in the reviewed proposal has a different target. A suitable general Circuit-SAT speedup implies $\mathrm{NEXP}\not\subseteq\mathrm{P/poly}$ \cite{williams}. This conclusion would also follow from $\mathrm{P}=\mathrm{NP}$, since $\mathrm{EXP}\subseteq\mathrm{P/poly}$ implies $\mathrm{EXP}=\Sigma_2^{\mathrm P}$ and the collapse would then violate the deterministic time hierarchy. Invoking the speedup theorem alone gives no lower bound for the NP-complete port subtype. Replacing the general circuit class by the benchmark class would require a proved translation preserving the quantitative speedup, including the number of free variables.
+
+There are two separate oracle checks on a transfer. First the representation proof applies to literal tests and DNNF terminals, while an unrestricted polynomial-time oracle computation can query all pins at once. Second Aaronson--Wigderson's separation test compares $\mathrm{NP}^{\widetilde A}$ with $\mathrm{P}^{A}$, with a low-degree extension on the larger-class side \cite{aw}. Their Theorem 5.1 takes a PSPACE-complete $A$ and its per-length multilinear extension over the queried finite field. Evaluating the extension by streaming over Boolean points uses polynomial space in the query length. Thus $\mathrm{NP}^{\widetilde A}\subseteq\mathrm{PSPACE}=\mathrm{P}^{A}$, just as $\mathrm{NP}^{A}\subseteq\mathrm{P}^{A}$ by polynomial-space enumeration of nondeterministic branches. A proposed universal bridge must identify its failing step with Boolean oracle gates and with extension gates. The present construction uses ordinary gate syntax and gives no such unrestricted transfer or barrier escape.
+
+\bibliographystyle{plain}
+\bibliography{PinDAGs}
+\end{document}

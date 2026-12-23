@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Shared decision DAGs for pin-restricted SAT
+
+[Proof PDF](latex/shared_pin_dags_2026-12-22/PinDAGs.pdf) · [LaTeX](latex/shared_pin_dags_2026-12-22/PinDAGs.tex) · [Bibliography](latex/shared_pin_dags_2026-12-22/PinDAGs.bib) · U3681. DAGs with DNNF terminals can share branches and reread pins. Both SAT and UNSAT on the fixed template require exponential charged size times the live-width factor, while an ordinary linear-size circuit uses one overlapping AND. P versus NP remains open.
+
 ## One deletion from a critical graph, followed by insertions
 
 [Proof](research/critical_chain.md) and [exhaustive controls](research/critical_chain_check.py). After one fixed deletion, inserting edges among designated vertices gives exactly (q−1)-colorability. A fixed list needs S(n,q−1) complete repairs even for linear insertion budgets. A uniform quadratic circuit generates witnesses on the inputs forcing that bound. P versus NP remains open.
