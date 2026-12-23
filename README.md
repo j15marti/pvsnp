@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Adaptive edge inspections before a monotone circuit
+
+[Proof and recursive domain encoding](research/adaptive_matching_leaf.md). An adaptive controller with polynomial-size monotone leaves needs Ω(n²) individual edge inspections on bipartite matching. The adversary preserves a matching problem of order n/log n. The result transfers to a coNP-complete deletion template and already holds on a polynomial-time slice. P versus NP remains open.
+
 ## Fixed-incidence exact-(2,2) SAT and parity expansion
 
 [Paper](latex/fixed_sign_exact22/FixedSign.pdf) · [LaTeX](latex/fixed_sign_exact22/FixedSign.tex) · [Bibliography](latex/fixed_sign_exact22/FixedSign.bib) · [Finite gadget audit](latex/fixed_sign_exact22/audit.py)
