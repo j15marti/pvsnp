@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Repair paths and negative inputs in matching circuits
+
+[Proof, compiler and replay](research/repair_polarity/README.md) · U3678–U3680. For all nine domain and width pairs, one failed clause can coexist with a linear violation barrier along local repair paths. A matching restriction forces many distinct negative inputs in every accepting trace on almost all permutation matrices for polynomial-size NNF circuits. A polynomial-time control shows why this does not separate P from NP.
+
 ## Two attainable vector sets and shared circuit inputs
 
 [Proof and executable check](research/attainable_vector_overlap.md). Fixed dimension with bounded unit increments admits type compression. Growing dimension is NP-complete even for two partitions into blocks of at most three ports. On a fixed family with zero or one intersection point, both decision polarities require exponential DNNFs yet have linear circuits with one overlapping AND. This is a restricted separation. P versus NP remains open.

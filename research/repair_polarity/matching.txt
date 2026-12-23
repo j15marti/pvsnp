@@ -1,0 +1,7 @@
+256 side-two masks: Boolean matching recurrence
+full side-two YES / seed check 30504 clauses
+augmenting path cross-check 1 2
+augmenting path cross-check 2 16
+augmenting path cross-check 3 512
+augmenting path cross-check 4 65536
+262144 mask/input pairs: exact-test DNF erasure soundness
