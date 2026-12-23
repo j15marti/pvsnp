@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Fixed host, one read versus two
+
+[Proof](research/fixed_host_reads.md) and [checks](research/fixed_host_reads_check.py). A common coloring survives all data insertions before the trigger. Both decision polarities require exponential DNNFs by separate restrictions. On each control two reads suffice in linear size, despite exponentially many distinct residuals at one gate under semantic decomposition. This bounds compilation, not general running time. P versus NP remains open.
+
 ## Full three-dimensional matching after adaptive inspections
 
 [Proof and executable check](research/adaptive_tensor.md). Below n³/4096 adaptive bit inspections an adversary retains full 3DM of side Θ(n/log n) by a count-preserving restriction. Polynomial monotone leaves require Θ(n³) inspections even with a supplied common fractional witness after doubling. A converse explains the logarithm for disjoint same-round ports. Unrestricted P versus NP remains open.
