@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Bilinear sign inputs for exact-(2,2) SAT
+
+[Paper](latex/bilinear_sign_exact22/BilinearSign.pdf) · [LaTeX](latex/bilinear_sign_exact22/BilinearSign.tex) · [Bibliography](latex/bilinear_sign_exact22/BilinearSign.bib) · [Finite checks](latex/bilinear_sign_exact22/audit.py)
+
+In the fixed-incidence NP-complete subtype, a restriction of the SAT branch forces at least L+k−1 combined affine probes and AND gates on every YES path, for L products in k blocks. An exact circuit attains the bound. The weighted Fourier transfer gives sharp randomized affine-query and free-affine circuit bounds on a balanced bilinear control. These results also give a near-linear unrestricted gate lower bound for the full subtype. P versus NP remains open.
+
 ## Sparse two-matrix covers
 
 [Proof](research/matrix_cover.md) · [Checks](research/matrix_checks.py) · [Index](research/matrix_index.csv). One switch per input, maximum degree four and no repeated vertex pair. Includes coNP-completeness, a monotone circuit lower bound and a near-linear count of distinct negative switch labels for polynomial circuits. The label count does not separate P and NP.
