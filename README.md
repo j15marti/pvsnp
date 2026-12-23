@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Witness-selected overwrites and the eight-point certificate
+
+[Proof note](research/overwrite_cube.md) · [Checks](research/check_overwrite_cube.py) · U3706. With one paid product short of the fixed-descriptor threshold, even a free quadratic readout misses at least one eighth of the inputs. Elimination finds a concrete error or preserves the SAT bit in a smaller circuit. The note compares this parity argument with the eight-clause minimum for exact-width 3-SAT. The threshold is linear.
+
 ## Output-driven overwrites on the GCR signed chain
 
 [Proof note](research/overwrite_gcr_xor.md) · U3705. Two rows are overwritten in an order selected by the evolving parity. Every proper selected-clause subset remains balanced, and adaptive affine observations have an exact span test. The full trace requires only linearly many AND gates, even when every intermediate version must be returned. The terminal XOR shares the anchor computation. P versus NP remains open.
