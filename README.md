@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Partial witnesses at AND gates
+
+[Proof and counterexample](research/and_conflicts.md). An NP-complete matching family passes the same fractional test even on its exposed core. A distribution on maximal NO graphs forces missed conflicts at an internal AND under small monotone corrections. An easy circuit exhibits the same obstruction, limiting the inference to correction cost.
+
 ## Fixed host, one read versus two
 
 [Proof](research/fixed_host_reads.md) and [checks](research/fixed_host_reads_check.py). A common coloring survives all data insertions before the trigger. Both decision polarities require exponential DNNFs by separate restrictions. On each control two reads suffice in linear size, despite exponentially many distinct residuals at one gate under semantic decomposition. This bounds compilation, not general running time. P versus NP remains open.
