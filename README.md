@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Ranked rereads in degree-four three-coloring
+
+[Proof](research/ranked_rereads.md) and [checks](research/ranked_rereads_check.py). A permutation network transfers Borodin–Razborov–Smolensky Theorem 12 to any chosen subset of ternary data positions. In polynomial-size nondeterministic branching programs only O(4^k k³ log n) positions can have syntactic read ceiling k or less. Maxima can occur on different paths. The programmed masks admit O(n log n) circuits. P versus NP remains open.
+
 ## Output refutation width and adaptive descriptions
 
 [Proof and polynomial-time control](research/output_width.md). On the fixed-exponent CLIQUE family the optimal worst-case Resolution width over polynomial-size existential encodings is Θ(k) for the subinput test. A common distribution handles short input-dependent descriptions. Perfect matching also forces polynomial width despite efficient decision.
