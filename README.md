@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Historical rows and hard paths in U3671 · December 23, 2026
+
+[Paper](latex/History_U3671/History.pdf) · [LaTeX](latex/History_U3671/History.tex) · [References](latex/History_U3671/History.bib) · [Checks](latex/History_U3671/check.py) · [Results](latex/History_U3671/results.txt) · [Original U3671](latex/Counterexamples/Counterexamples.tex)
+
+**P versus NP remains open.** The original deterministic program, printer and clock are unchanged. U3698 uses gates outside the timeout flag’s dependency region to stage many proofs about the completed history in parallel. Each local implication can have its own indexed proof. Tape geometry bounds the number needed for a shallow derivation. U3699 tests a cut even when the extra observations in different responses have no common low-rank bound.
+
+**Conditional consequences.** If P = NP, exponentially many separated regions of the designated simulation admit long backward challenges, including after granting the earlier regions’ true bits as hypotheses. Only the first challenge starts at the timeout flag. On a separate erasure control, a polynomial-size chronological Mode 2 description coexists under the same assumption with a large historical rank at almost every waiting interval. This rules out a generic shortcut through short current-state checkpoints. It does not prove that the actual solver admits cheap historical implications or that either oracle barrier is overcome.
+
 ## One circuit for all star-forest layouts and a two-grid boundary
 
 [Proof](research/forest_overlap.md) · [Checks](research/overlap_checks.py) · [Ledger](research/overlap_index.csv). A graph-only theta test handles every original matching layout, even when the adversary chooses the layout after seeing the circuit. Two grids on the same leaves give an NP-complete generalization with cospectral YES and NO examples at identical theta. No general circuit separation follows.
