@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Full three-dimensional matching after adaptive inspections
+
+[Proof and executable check](research/adaptive_tensor.md). Below n³/4096 adaptive bit inspections an adversary retains full 3DM of side Θ(n/log n) by a count-preserving restriction. Polynomial monotone leaves require Θ(n³) inspections even with a supplied common fractional witness after doubling. A converse explains the logarithm for disjoint same-round ports. Unrestricted P versus NP remains open.
+
 ## Decision circuits and Resolution on the same exact-(2,2) formulas
 
 [Paper](latex/tseitin_sign_control/TseitinSign.pdf) · [LaTeX](latex/tseitin_sign_control/TseitinSign.tex) · [Bibliography](latex/tseitin_sign_control/TseitinSign.bib) · [Finite checks](latex/tseitin_sign_control/audit.py)
