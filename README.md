@@ -4,6 +4,10 @@
 
 [Proof source](latex/xor_sat_links/XORLinks.tex) · [PDF](latex/xor_sat_links/XORLinks.pdf) · U3710. For a degree-d reply profile on a shared restriction window, low-weight samples give the sharp deterministic affine-query bound. Locally certified degree bounds on the actual gates give a historical child-YES-to-parent-YES link across distinct calls. A monomial-span criterion isolates the obstruction when one query field separates the banks. The original U3671 boundary remains open.
 
+## GCR-SAT v5 witness provenance and training replay
+
+[Proof note](research/gcr_v5_training_replay.md) · U3714. A checked v5 witness and a faithful recorded NO give a false NO on that query. If a prior independently checked training trial is read-equivalent to the admission call, its YES transports through the actual gates on the original clock. A projection control preserves the hard admission bit after adding checked witness records and trace provenance. Coverage of the actual training schedule remains open.
+
 ## GCR-SAT v5 with native cyclic menus and exact cancellation
 
 [Proof note](research/gcr_v5_native_embedding.md) · U3713. A parsimonious 3-SAT embedding uses width-two cyclic menus and only the native comparison predicates. A signed chain preserves NP-completeness and exact proper-subset cancellation under source pins, while the promised target is public parity. The reduction translates Cook witnesses and leaves the original U3671 admission implication open.
