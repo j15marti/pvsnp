@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Sparse two-matrix covers
+
+[Proof](research/matrix_cover.md) · [Checks](research/matrix_checks.py) · [Index](research/matrix_index.csv). One switch per input, maximum degree four and no repeated vertex pair. Includes coNP-completeness, a monotone circuit lower bound and a near-linear count of distinct negative switch labels for polynomial circuits. The label count does not separate P and NP.
+
 ## Negative inputs on individual three-dimensional matching traces
 
 [Proof, dynamic solver and checks](research/transversal_traces/README.md) · U3683–U3685. For polynomial-size NNFs, almost every bare matching of side d forces every accepting trace to use at least d(d−1)(d−2)/(log₂ d)^(5+ε) distinct negative inputs across three different matched edges, for fixed ε > 0 and large d. A polynomial fractional-feasibility control passes every local test. The proof also gives an entropy bound and an NP-complete family with a common fractional witness. No unrestricted time separation follows.

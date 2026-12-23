@@ -1,0 +1,6 @@
+id,claim,source,scope
+MC01,one-switch compilation,Fano deletion and CNF construction,unconditional
+MC02,degree four linear cover,MC01 and 3DM,coNP-complete
+MC03,monotone size,MC01 and arXiv:2012.03883,monotone circuits
+MC04,negative labels,MC01 and Alon-Boppana via arXiv:2012.03883,global NNF support
+MC05,rejecting traces,transversal_traces theorem A at 8c428d78e21a610746d5f4d03b217a1c03981e2e,dependent transfer
