@@ -4,6 +4,10 @@
 
 [Proof source](latex/xor_sat_links/XORLinks.tex) · [PDF](latex/xor_sat_links/XORLinks.pdf) · U3710. For a degree-d reply profile on a shared restriction window, low-weight samples give the sharp deterministic affine-query bound. Locally certified degree bounds on the actual gates give a historical child-YES-to-parent-YES link across distinct calls. A monomial-span criterion isolates the obstruction when one query field separates the banks. The original U3671 boundary remains open.
 
+## GCR-SAT v5 with native cyclic menus and exact cancellation
+
+[Proof note](research/gcr_v5_native_embedding.md) · U3713. A parsimonious 3-SAT embedding uses width-two cyclic menus and only the native comparison predicates. A signed chain preserves NP-completeness and exact proper-subset cancellation under source pins, while the promised target is public parity. The reduction translates Cook witnesses and leaves the original U3671 admission implication open.
+
 ## Sparse parity checks for proposed timeout histories
 
 [Proof note](research/sparse_parity_history.md) · U3712. Comparing a direct proposal with the actual layered history, parity checks on disagreements and their interval boundaries locate a falsified pin or gate, or certify a checkpoint with many errors and many disagreement intervals. The proof charges the sketch inputs and preserves the original tableau. The link from a Cook witness to the recorded admission answer remains open.
