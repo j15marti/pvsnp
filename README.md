@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Actual reads after discarding the busiest positions
+
+[Proof](research/trimmed_hankel.md) and [checks](research/trimmed_hankel_check.py). On a Hankel restriction of one-edge coloring, a BSSV rectangle argument forces superlinear actual data probes on almost all x for fixed good headers, even after excluding the busiest n^β coordinates and selecting among 2^(n^β) exact programs each of log-size at most n^β, for fixed 0 < β < 1. The restriction has polynomial circuits. P versus NP remains open.
+
 ## Negative switches in HALF-CLIQUE and matrix covers
 
 [Proof](research/forest_switches.md) · [Checks](research/forest_checks.py) · [Ledger](research/forest_index.csv). In polynomial-size NNFs all but polylogarithmically many graph positions must occur negatively. Independent matching blocks force many such labels on one trace. Polynomial-time controls delimit both conclusions. P versus NP remains open.
