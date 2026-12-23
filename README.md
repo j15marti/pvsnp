@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## All-field calculus lower bounds and short counting refutations
+
+[Paper](latex/cardinality_sign_control/CardinalitySign.pdf) · [LaTeX](latex/cardinality_sign_control/CardinalitySign.tex) · [Bibliography](latex/cardinality_sign_control/CardinalitySign.bib) · [Finite checks](latex/cardinality_sign_control/audit.py)
+
+On a fixed-incidence NP-complete exact-(2,2) SAT template, an expanding subset-cardinality layout has a control branch with an optimal linear circuit and exponential PC/PCR size over every field on every NO input. The same instances have short Cutting Planes proofs with a reusable prefix and constant-degree real sum-of-squares proofs. P versus NP remains open.
+
 ## Partial witnesses at AND gates
 
 [Proof and counterexample](research/and_conflicts.md). An NP-complete matching family passes the same fractional test even on its exposed core. A distribution on maximal NO graphs forces missed conflicts at an internal AND under small monotone corrections. An easy circuit exhibits the same obstruction, limiting the inference to correction cost.
@@ -70,15 +76,15 @@ The compiler gives an NP-complete proper exact-(2,2) 3-SAT subtype with one inci
 
 ## Shared decision DAGs for pin-restricted SAT
 
-[Proof PDF](latex/shared_pin_dags_2026-12-22/PinDAGs.pdf) · [LaTeX](latex/shared_pin_dags_2026-12-22/PinDAGs.tex) · [Bibliography](latex/shared_pin_dags_2026-12-22/PinDAGs.bib) · U3692. Both decision polarities on independent pins require exponential charged size times the live-width factor for DAGs with DNNF terminals. Paired raw sign slots admit linear DNNFs on the legal promise.
+[Proof PDF](latex/shared_pin_dags_2026-12-22/PinDAGs.pdf) · [LaTeX](latex/shared_pin_dags_2026-12-22/PinDAGs.tex) · [Bibliography](latex/shared_pin_dags_2026-12-22/PinDAGs.bib) · U3694. Both decision polarities on independent pins require exponential charged size times the live-width factor for DAGs with DNNF terminals. Paired raw sign slots admit linear DNNFs on the legal promise.
 
 ## Validity checks and treewidth in paired-sign SAT
 
-[Proof PDF](latex/paired_sign_totalization/Totalization.pdf) · [LaTeX](latex/paired_sign_totalization/Totalization.tex) · [Bibliography](latex/paired_sign_totalization/Totalization.bib) · U3693. When SAT and UNSAT labels reject invalid sign pairs, DNNF size is singly exponential in the treewidth of the fully checked edge graph, up to polynomial factors. A linear ordinary circuit handles all masks and supports constant-cost word updates.
+[Proof PDF](latex/paired_sign_totalization/Totalization.pdf) · [LaTeX](latex/paired_sign_totalization/Totalization.tex) · [Bibliography](latex/paired_sign_totalization/Totalization.bib) · U3695. When SAT and UNSAT labels reject invalid sign pairs, DNNF size is singly exponential in the treewidth of the fully checked edge graph, up to polynomial factors. A linear ordinary circuit handles all masks and supports constant-cost word updates.
 
 ## Local SAT circuit errors and universal diagnostics
 
-[Proof PDF](latex/sat_recurrence_audit/RecurrenceAudit.pdf) · [LaTeX](latex/sat_recurrence_audit/RecurrenceAudit.tex) · [Bibliography](latex/sat_recurrence_audit/RecurrenceAudit.bib) · U3694. Counting local recurrence defects is #P-complete even with a correct root and all leaves. For candidates of size s on Θ(r) inputs and r ≤ s ≤ rᵏ for fixed k, a universal pointwise checker requires and suffices with Θ(s log r) program bits and bounded-fan-in gates. The checker fits a fixed-incidence exact-(2,2) template. P versus NP remains open.
+[Proof PDF](latex/sat_recurrence_audit/RecurrenceAudit.pdf) · [LaTeX](latex/sat_recurrence_audit/RecurrenceAudit.tex) · [Bibliography](latex/sat_recurrence_audit/RecurrenceAudit.bib) · U3696. Counting local recurrence defects is #P-complete even with a correct root and all leaves. For candidates of size s on Θ(r) inputs and r ≤ s ≤ rᵏ for fixed k, a universal pointwise checker requires and suffices with Θ(s log r) program bits and bounded-fan-in gates. The checker fits a fixed-incidence exact-(2,2) template. P versus NP remains open.
 
 ## Guarded coloring and clause deletion
 
