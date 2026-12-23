@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Three-lane GCR-SAT-v6.2 with one witness input per round
+
+[Proof note](research/gcr62_overwrite.md) · [Replay and checks](research/check_gcr62_overwrite.py) · U3709. The three-lane template lets an eight-round program implement a two-witness-bit test while reading at most one witness bit per round. This yields an NP-complete restriction and a globally prime-indexed false NO for a specified checked-YES solver.
+
 ## One versus two witness controls for GCR-SAT-v5 overwrites
 
 [Proof note](research/witness_gcr_overwrite.md) · [Replay and checks](research/check_witness_gcr.py) · U3708. With one affine witness bit per round, the last reset gives a polynomial-time solver. With two witness bits per round, the two-row construction is NP-complete even over an affine background. A prime-indexed replay certifies a false NO for a solver that checks its first background witness.
