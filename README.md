@@ -1,5 +1,11 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One-sided acceptance from actual gates · December 23, 2026
+
+[Proof](research/solver_link.md) · [Checks](research/solver_link_check.py) · [Previous assembly theorem](research/history_jobs.md)
+
+**P versus NP remains open.** U3701 derives acceptance from a guarded witness when the actual NO branch checks a bounded-width resolution trace. Parent addresses and pivots may be data-dependent. U3702 reduces a single historical acceptance link on an easy pair of SAT queries to the U3671 timeout certificate. Under P = NP two correct implementations can therefore have very different proof costs on the same link. The hard example is a constructed circuit, and the trained candidate has not been shown to have either structure.
+
 ## Independent proofs for the last NO in U3671 · December 23, 2026
 
 [Proof](research/history_jobs.md) · [Finite checks](research/history_jobs_check.py) · [Original machine](latex/Counterexamples/Counterexamples.tex)
