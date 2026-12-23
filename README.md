@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Self-similar degree-three matching under adaptive erasures
+
+[Proof, compiler and finite controls](research/slot_matching.md). With 6k variable edges on a fixed degree-three template, q < k adaptive zero answers preserve the same decision family at parameter k−q. The mask problem is NP-complete and polynomial monotone leaves need linear inspections. A linear-size threshold circuit satisfies the same contraction identity. No unrestricted separation follows.
+
 ## Present edges in fully specified rejection traces
 
 [Proof](research/present_edges.md) and [finite checks](research/present_edges_check.py). U3696 counts distinct present edges even with every absent edge free. Independent CLIQUE blocks force nearly linear support in every rejecting trace of a small signed circuit with high probability. Perfect matching supplies an efficient control. The bound concerns support, not running time.
