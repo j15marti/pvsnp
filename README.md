@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## First failed links with exact terminals
+
+[Proof note](research/normalized_first_error.md) · U3703. With checked YES witnesses and exact fully assigned queries, the first wrong answer and first failed same-length restriction link coincide. Under P = NP a single fixed polynomial clock suffices to embed arbitrary halting delays. Consequently the maximum finite first-link length over short programs eventually exceeds every total computable function. This constrains universal code-based error arguments. The required finite proof for the actual U3671 run remains open.
+
 ## From comparison SAT to forced bits · December 23, 2026
 
 [Paper (50 pages)](research/gcr_search/GCR_search.pdf) · [LaTeX](research/gcr_search/GCR_search.tex) · [Bibliography](research/gcr_search/GCR_search.bib) · [Code and data](research/gcr_search/)
@@ -154,19 +158,23 @@ The compiler gives an NP-complete proper exact-(2,2) 3-SAT subtype with one inci
 
 ## Shared decision DAGs for pin-restricted SAT
 
-[Proof PDF](latex/shared_pin_dags_2026-12-22/PinDAGs.pdf) · [LaTeX](latex/shared_pin_dags_2026-12-22/PinDAGs.tex) · [Bibliography](latex/shared_pin_dags_2026-12-22/PinDAGs.bib) · U3703. Both decision polarities on independent pins require exponential charged size times the live-width factor for DAGs with DNNF terminals. Paired raw sign slots admit linear DNNFs on the legal promise.
+[Proof PDF](latex/shared_pin_dags_2026-12-22/PinDAGs.pdf) · [LaTeX](latex/shared_pin_dags_2026-12-22/PinDAGs.tex) · [Bibliography](latex/shared_pin_dags_2026-12-22/PinDAGs.bib) · U3704. Both decision polarities on independent pins require exponential charged size times the live-width factor for DAGs with DNNF terminals. Paired raw sign slots admit linear DNNFs on the legal promise.
 
 ## Validity checks and treewidth in paired-sign SAT
 
-[Proof PDF](latex/paired_sign_totalization/Totalization.pdf) · [LaTeX](latex/paired_sign_totalization/Totalization.tex) · [Bibliography](latex/paired_sign_totalization/Totalization.bib) · U3704. When SAT and UNSAT labels reject invalid sign pairs, DNNF size is singly exponential in the treewidth of the fully checked edge graph, up to polynomial factors. A linear ordinary circuit handles all masks and supports constant-cost word updates.
+[Proof PDF](latex/paired_sign_totalization/Totalization.pdf) · [LaTeX](latex/paired_sign_totalization/Totalization.tex) · [Bibliography](latex/paired_sign_totalization/Totalization.bib) · U3705. When SAT and UNSAT labels reject invalid sign pairs, DNNF size is singly exponential in the treewidth of the fully checked edge graph, up to polynomial factors. A linear ordinary circuit handles all masks and supports constant-cost word updates.
 
 ## Local SAT circuit errors and universal diagnostics
 
-[Proof PDF](latex/sat_recurrence_audit/RecurrenceAudit.pdf) · [LaTeX](latex/sat_recurrence_audit/RecurrenceAudit.tex) · [Bibliography](latex/sat_recurrence_audit/RecurrenceAudit.bib) · U3705. Counting local recurrence defects is #P-complete even with a correct root and all leaves. For candidates of size s on Θ(r) inputs and r ≤ s ≤ rᵏ for fixed k, a universal pointwise checker requires and suffices with Θ(s log r) program bits and bounded-fan-in gates. The checker fits a fixed-incidence exact-(2,2) template. P versus NP remains open.
+[Proof PDF](latex/sat_recurrence_audit/RecurrenceAudit.pdf) · [LaTeX](latex/sat_recurrence_audit/RecurrenceAudit.tex) · [Bibliography](latex/sat_recurrence_audit/RecurrenceAudit.bib) · U3706. Counting local recurrence defects is #P-complete even with a correct root and all leaves. For candidates of size s on Θ(r) inputs and r ≤ s ≤ rᵏ for fixed k, a universal pointwise checker requires and suffices with Θ(s log r) program bits and bounded-fan-in gates. The checker fits a fixed-incidence exact-(2,2) template. P versus NP remains open.
 
 ## Local SAT circuit errors under every restriction order
 
-[Proof PDF](latex/all_order_error_audit/AllOrderAudit.pdf) · [LaTeX](latex/all_order_error_audit/AllOrderAudit.tex) · [Bibliography](latex/all_order_error_audit/AllOrderAudit.bib) · U3706. A parity guard places defects on one prescribed layer for every variable order while the root and leaves remain correct. Exact black-box query bounds and a conditional communication obstruction quantify limits on finding or compressing an existential error. P versus NP remains open.
+[Proof PDF](latex/all_order_error_audit/AllOrderAudit.pdf) · [LaTeX](latex/all_order_error_audit/AllOrderAudit.tex) · [Bibliography](latex/all_order_error_audit/AllOrderAudit.bib) · U3707. A parity guard places defects on one prescribed layer for every variable order while the root and leaves remain correct. Exact black-box query bounds and a conditional communication obstruction quantify limits on finding or compressing an existential error. P versus NP remains open.
+
+## Synchronized SAT acceptance links within a restriction block
+
+[Proof PDF](latex/synchronized_sat_links/SynchronizedLinks.pdf) · [LaTeX](latex/synchronized_sat_links/SynchronizedLinks.tex) · [Bibliography](latex/synchronized_sat_links/SynchronizedLinks.bib) · U3708. Identically indexed calls give a short historical proof of the within-block link, independent of the number of matched calls. The exact reply-only normalization needs every distinct frontier query. A separate boundary link can still inherit the U3671 timeout budget under P = NP. P versus NP remains open.
 
 ## Guarded coloring and clause deletion
 

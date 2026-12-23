@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Synchronizing SAT Acceptance Links Within a Restriction Block}
+\author{P versus NP research project}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A proposed proof of the U3671 timeout needs a historically checkable implication from a restricted child's acceptance to its parent's acceptance. We prove this implication for a normal form in which the parent and child evaluate identical ordinary circuits on a common set of completed prefixes. The proof has a short indexed description even when a block contains exponentially many calls. Exact normalization with an arbitrary leaf solver requires all leaf calls. A link between consecutive blocks remains a separate obligation. We extend U3702 to exhibit a hard boundary link, conditional on P = NP, even when both neighboring blocks have the synchronized normal form. The results resolve the within-block implication in this model. The link on the designated timeout run and the class separation remain open.
+\end{abstract}
+
+\section{Matched calls in the historical proof system}
+Use the row rule of U3698 \cite{history}, with all gates in the argument supplied by the actual region and their definitions among the rank-zero rows. A row is a Boolean test of affine forms over $\mathbb F_2$. Its extra forms are chosen before replies. On each nonempty failing fiber the observations must force one specific earlier row to fail throughout that fiber. Charge the common decoder and every response as in U3669 \cite{counter}. Let $E$ be a common guard on a charged list of forms. A conditional equality of two wires is a permitted row. This setup uses the same proof system as U3702 \cite{link}. It is also a restricted form of synchronous relational verification \cite{product,congruence}.
+
+Consider two actual circuits. Each has a bank of calls to the same deterministic ordered, fan-in-two circuit $B$ with the same output convention, and a final binary OR tree of the returned answer bits. The parent and child banks may have different numbers of calls. The label of a call specifies its complete argument, including any initialization, serialized prefix and clock fields. Suppose there is a supplied indexing map from each child leaf to a parent leaf. The map and all gate and rank addresses below must be computable by charged circuits of size polynomial in an address and decoder budget $u$. For each matched pair of calls, assume that every corresponding primary input is equal on $E$. The input equality rows are assumed previously derived, with a common charged decoder. In the application they follow from literal prefix wiring. The corresponding gate definitions use the same truth table and ordered operand indices within the copy.
+
+\begin{theorem}[Synchronized acceptance]\label{thm:sync}
+In this setting the row $E\land Y_{\rm child}\Rightarrow Y_{\rm parent}$ has a historical proof of description and response cost polynomial in $u$ and the guard and input-equality budgets. It uses at most $D_B+D_P+D_C+O(1)$ ranks after the supplied input equalities, where $D_B$ is the depth of a matched call and $D_P,D_C$ are the OR-tree depths. A supplied topological rank schedule may be used in place of $D_B$. The number of calls does not multiply the cost bound. In a model that exposes only arbitrary Boolean replies per distinct query label, inclusion of the child's label set in the parent's is necessary and sufficient for this unconditional implication.
+\end{theorem}
+\begin{proof}
+For every child leaf and every gate of $B$, derive the equality of that gate to its parent counterpart under $E$. Derive the rows in topological ranks in parallel. On a failed equality, observe the two copies of each operand in advance. If a pair of operands differs its earlier equality fails. Otherwise the two outputs cannot differ with both gate definitions true. Together with the conclusion's observed outputs, the queried bits determine a specific false local clause. A constant or unary gate uses the same test with fewer operands. This proves equality of each matched answer using a common decoder on the tuple (child leaf, gate).
+
+For every matched parent leaf, propagate its implication to the parent output along the ancestor path in its OR tree. This uses one rank per OR level, with the path given by the leaf index. Compose with its matched child answer. Then induct up the child OR tree, deriving $E\land v\Rightarrow Y_{\rm parent}$ for each child node $v$. On a failing row, observe its two children. A false gate definition or one definite failed earlier implication accounts for the fiber. The construction uses a constant number of extra wires per non-input row and canonical leaf, gate and node names. The row and response circuits can name those indices without enumerating the bank. In the reply-only model, set a child label missing from the parent to one and every parent label to zero. This proves necessity. Inclusion gives sufficiency by the Boolean semantics of OR.
+\end{proof}
+
+The ranks in Theorem~\ref{thm:sync} must fit the U3698 schedule when the proof is used there. If one call is absent from the completed region, its indexed name alone supplies no physical wires. The equality argument also requires actual agreement of operands and clocks, including any call state read by the program. Agreement on the formula string alone would be insufficient for a stateful invocation with different advice or memory.
+
+\section{A normal form for one block}
+In prefix SAT, write $(F,p)$ for a formula and its assigned prefix $p$. Use fixed addresses for variables and a canonical encoding $Q(F,v)$ for a formula with prefix $v$. Choose an absolute end depth $h$. At a prefix $p$ at depth at most $h$, compute
+\[
+L_h(F,p)=\bigvee_{v\,\succeq\,p,\ |v|=h} B(Q(F,v)).
+\]
+At depth $h$ this is the single invocation $B(Q(F,p))$. If $B$ is a correct SAT decider, this is a correct answer to prefix SAT. For an adjacent child $pc$, within the same block, the child suffix $t$ maps to parent suffix $ct$. Both copies receive exactly $Q(F,pct)$. Ordinary literal wiring or a paired evaluation of the same fixed pin compiler certifies the input equalities. Apply Theorem~\ref{thm:sync}. The opposite child has the same property on its own guard. Histories with different guessed prefix bits use the corresponding guarded matching.
+
+Thus one can choose a uniform solver that performs this normalization for logarithmic-size windows and remains polynomial-time if a base solver exists. The construction gives short acceptance implications throughout a block, including its incoming view at the right endpoint. The earlier U3701 argument instead uses an actual resolution checker inside a solver \cite{link}; the present normal form has no proof-producing requirement on $B$. The fixed-incidence compiler U3681 supplies fixed slots for the prefixes if that syntax is desired \cite{fixed}.
+
+\begin{proposition}[Cost of an exact reply-only block]\label{prop:cost}
+With arbitrary black-box $B$, any exact deterministic implementation of $L_h(F,p)$ must query all $2^{h-|p|}$ distinct frontier labels on a worst-case execution. The bound applies even if the implementation may query other labels and reuse previous answers. For several required outputs with respective frontier sets, the corresponding worst-case cost is the size of their union.
+\end{proposition}
+\begin{proof}
+Answer zero to all queries. If a frontier label was missed, switch its reply to one, preserving every queried value. At least one required output changes without changing the computation. Querying each label in the union once suffices. The lower bound allows arbitrary local computation but assumes arbitrary replies and exact output.
+\end{proof}
+
+Consequently, using this blind normalization across all $r$ remaining witness bits entails $2^r$ calls. For a query with $r$ greater than the exponent parameter of the $2^n$ cap, even a one-step cost per call exceeds that cap. This is a bound for the stated normalization, not for a SAT solver given the formula's syntax. The safe-exclusion work similarly charges the exact work of its own interface, including the possibility of finding an erroneous deletion only after access to additional information \cite{exclusion}.
+
+\section{The boundary between two blocks}
+At a boundary prefix $p$, the incoming block uses $Y^-(F,p)=B(Q(F,p))$. The outgoing block uses
+\[
+Y^+(F,p)=\bigvee_{|t|=k}B(Q(F,pt)).
+\]
+Transporting a later acceptance to the earlier block requires $Y^+\Rightarrow Y^-$. Its query sets use different prefix lengths. Proposition~\ref{prop:cost} does not by itself address this implication, and the reply-only criterion of Theorem~\ref{thm:sync} makes it fail for arbitrary $B$. A correct $B$ gives the implication semantically. The following control shows that a short historical proof of it is a further demand, even when all calls are normalized within their own blocks.
+
+\begin{theorem}[Hard boundary with synchronized neighbors]\label{thm:cross}
+Let $G$ and $z$ be the completed region and timeout wire of U3698. For each $n$, take a padded prefix-SAT language at physical source length $N=2^n$, with the all-zero formula body representing repetitions of $\neg x_0$. Use at least $k+1$ named variables and a prefix format with fixed positions and an explicit length. There is a uniform ordinarily indexed gate construction for two neighboring normalized blocks, of respective heights $1$ and $k$, and a fixed boundary prefix $p=0$, with the following properties.
+
+The matching proofs of Theorem~\ref{thm:sync} apply to the corresponding within-block links. Any historical proof of the boundary link on these pinned calls, of cost $K$ and depth at most $H^2$ in the U3698 convention, entails
+\[
+J_2(n)\le\operatorname{poly}(n+K+2^k).
+\]
+If $\mathrm{P}=\mathrm{NP}$ and $1\le k=o(n)$, both blocks can be implemented by correct uniform polynomial-time solver families, and the boundary budget is $2^{\Omega(n)}$ at the stated depth. The parameters can also be supplied explicitly up to a fixed polynomial physical circuit budget. This comparison concerns the constructed solver families.
+\end{theorem}
+\begin{proof}
+Use the masked-copy convention of U3702. Let $b$ be the OR of the formula body. A masked ordinary baseline solver returns $c=b\land C(F,p)$, with every internal masked wire zero if $b=0$. Use a copy of $G$ and two public-prefix tests. The first, $P_-$, detects the length-one zero prefix. The second, $P_+$, detects any longer prefix whose first bit is zero, and may also accept the empty prefix. These tests are disjoint. Add a special branch returning $(P_-\land z)\lor P_+$ on zero body, and combine it with $c$ using the zero-body guard. These are bounded-fan-in gates. The masked NOT implementation and the zero-body OR tree are those from U3702. The prefix tests inspect the length field and only the first value bit. Dense padding and prefix encodings are chosen once for both blocks. Nonzero bodies retain a standard padded 3-SAT reduction. Under equality use an ordinary correct baseline $C$. U3671 implies $z=1$ for all sufficiently large $n$. Patch the finitely many earlier lengths. The special branch is then correct on every prefix of the zero-body formula, while the nonzero-body branch is correct by $C$.
+
+The incoming view at $p=0$ uses the old answer $z$. Every one of the $2^k$ outgoing calls has zero body, begins with zero, and has larger prefix length, so its answer is one independently of its copy of $z$. Its OR is one. These are actual circuit definitions, including all copies of the base solver. For the proof reduction identify all copies of completed-region wires with the matching original wire of $G$. Send every masked baseline wire and every zero-body OR wire to zero. Substitute canonical pinned constants for the prefix inputs and for the test circuits. Within a copy all new gate images are Boolean tautologies after substituting its result: the old answer and the constant-size shell carrying it map to $z$, and the outgoing calls and their OR tree map to one. The implication now reduces to $z=1$.
+
+Each old wire has at most $2^k+O(1)$ preimages in the two endpoint banks. The list of all wires sent to one outside the region there has size $O((n+k+1)(2^k+1))$. The only such wires are the prefix pins, the small prefix tests and output shells, and the outgoing OR tree. Prefix slots set to one are listed directly using the leaf address; the formula body and entire masked baseline use zero. One may also include banks for all intermediate prefixes in these blocks. That increases both bounds by a factor $O(k+1)$, since there are $2^k$ calls counted with multiplicity at each depth of the outgoing block. The identical region copies and these lists have ordinary enumerators with cost polynomial in $n+2^k$. Thus the sparse affine substitution of U3702 applies even to dense coefficient descriptions, charging the parity of the full preimage lists. The U3698 compiler gives the displayed bound on $J_2(n)$, using the final normalization rank as in U3702. Under equality, U3671 gives $J_2(n)>2^{\delta n}$ eventually for some $\delta>0$. The polynomial bound above implies $K+2^k+n\ge 2^{\delta' n}$ for a fixed $\delta'>0$ at all sufficiently large lengths. With $k=o(n)$ this is an exponential budget lower bound for the boundary. All circuit layouts remain of polynomial size in $N$ in the stated regime.
+\end{proof}
+
+There is a separate cost in trying to remove the $2^k$ term from this particular proof translation. If a row places coefficient $a_v(\lambda)$ on the $\lambda$-th copy of wire $v$, then its new coefficient after identification is $\bigoplus_{\lambda\in\{0,1\}^k}a_v(\lambda)$. Even for a single $v$, allowing an arbitrary coefficient circuit makes the generic evaluation task exactly parity of circuit model count: take $a_v$ to be the supplied verifier on its $k$ guess bits. On the other hand, a coefficient function of multilinear degree less than $k$ sums to zero, since each of its monomials omits a coordinate. So a known low-degree or sparse coefficient representation can reduce this translation cost. It is an additional property of proof rows, independent of the circuits having identical copies.
+
+\section{Application to the designated timeout}
+The U3700 composition of accepted links needs no additional discovery once all its local, guarded obligations are supplied \cite{jobs}. Theorem~\ref{thm:sync} establishes the links for calls that actually have the required matching in their completed gate definitions. Changing the solver to the block normal form changes those definitions and therefore changes the original fixed timeout run. Even for that modified solver the boundary implication needs its own proof. Inserting a supplied satisfying witness as an extra input could make an acceptance check trivial; the actual counterexample query in U3671 has no such witness input. Obtaining and authenticating one within the clock is part of the problem.
+
+The error-location results in the GCR notes assume failure or a wrong deletion somewhere in a specified run. U3703 \cite{first} proves exact first-link delays under equality for a normalized clocked family. Its delay construction also survives a fixed block width $k$. Use its checked-witness payload as $B$, with the direct test on fully assigned inputs, and wrap it in the block normal form. This adds at most $2^k$ base calls and a fixed polynomial overhead. Use the outgoing view at boundaries. Before the simulated machine halts the payload and all blocks are correct. Once it halts, the payload refuses every witness on nonterminal inputs. At any padded length admitting a fixed satisfiable formula with more than $k$ variables, the root block then returns zero and a satisfying full assignment still returns one at the terminal. A failed link must appear across a boundary, because the within-block links hold for arbitrary payload replies. With $N_0$ chosen to admit that example at every legal length, the first possible failure is again exactly $\max(N_0,T)$, where $T$ is the simulated halting time scanned by the payload. Thus computable deadlines for all such finite failures would still decide nonhalting under equality. Short within-block proofs are compatible with those unbounded first-error delays.
+
+U3671 still requires an independent budget bound for its timeout certificate on an infinite subsequence, for example $\liminf \log_2(2+J_n)/n=0$. The synchronization argument applies to identical Boolean oracle calls when the paired oracle operation is supplied. It gives no step distinguishing an ordinary computation from low-degree-extension access \cite{aw}. The proof of P versus NP remains open.
+
+Finite checks covered 1,024 local paired-gate cases, 961 label-bank pairs, 3,688 within-block implications, and 20 boundary controls. These checks exercise the constructions and their scopes.
+
+\bibliographystyle{plain}
+\bibliography{SynchronizedLinks}
+\end{document}
