@@ -1,0 +1,4 @@
+Predecessor checks: 524256
+Roots and alternative rules: (25600, 148860)
+Semantic splits and fiber tests: (2816, 14616)
+Matched gates and erasure trials: (512, 256)

@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Local SAT Circuit Errors Under Every Restriction Order}
+\author{P versus NP research project}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An earlier SAT circuit audit encoded errors along one fixed variable order. We give an exact construction for the stronger audit that checks every valid split from every ternary restriction state. A parity guard prevents additional errors at predecessor states. Even on a fixed one-bit verifier, with the root and leaves correct and a clean band around both, the erroneous states can be exactly the satisfying inputs of a supplied circuit. This yields a sharp query bound for hidden single errors and a communication obstruction for explicit-code existential auditing under the Dell--van Melkebeek assumption. The conditional obstruction does not apply under $\mathrm{P}=\mathrm{NP}$. The remaining separation problem is to force an error or obtain a certified answer within the clock for one actual uniform candidate.
+\end{abstract}
+
+\section{All-order audit}
+Let $V$ be a verifier on $R$ Boolean witness bits. A state $\rho\in\{*,0,1\}^{R}$ records exactly which bits are fixed. Encode each coordinate by a flag and a value, with value zero if unset. An equation key consists of a state and one free coordinate $i$. For a Boolean candidate $C$, let $D_C(\rho,i)=1$ when
+\[
+C(\rho)\ne \bigl(C(\rho[i\leftarrow 0])\lor C(\rho[i\leftarrow 1])\bigr).
+\]
+At a full state a distinguished leaf key records $C(\rho)\ne V(\rho)$. Validity, each child update, and the check for one supplied key are polynomial-time. The absence of all defects implies correctness on all states by induction from leaves. This is the classical local self-reduction check used in LRA-1 \cite{lra}. The one-order diagnostic \cite{recurrence} and the all-order wrong-root count of U3697 \cite{cut} are the two starting points. The present construction maintains the correct root while isolating errors in the middle.
+
+\begin{theorem}[Exact defect placement]\label{thm:placement}
+Let $g$ be any Boolean circuit on $r\ge 1$ variables, and let $a,b\ge 0$ be padding lengths. Use $R=r+2+a+b$ witness bits and the fixed verifier $V(y)=y_R$. There is a candidate $C_g$ of size $O(|g|+R)$ with correct root and leaves. Its only faulty parent states have depth $r+1+a$, with one such state for each satisfying assignment of $g$. At each faulty state every free split fails. Consequently there are exactly $(b+1)\#\mathrm{SAT}(g)$ defective equation keys and no defective leaf keys. With $b=0$, counting keys is parsimoniously \#P-complete, and deciding whether any key fails is NP-complete. Hardness holds with the stated correctness promises.
+\end{theorem}
+\begin{proof}
+Name coordinates $x_1,\ldots,x_r$, a parity bit $u$, $a$ left padding bits, $b$ right padding bits, and the final bit $y_R$. The actual extension answer for $V$ is $T(\rho)=1$ exactly when $y_R$ is unset or is one. Let $S$ consist of the $x$ coordinates, $u$, and all left padding coordinates. Mark a state if its assigned set is exactly $S$, its left padding is zero, and its values satisfy
+\[
+g(x)=1,\qquad u=x_1\oplus\cdots\oplus x_r.
+\]
+Return $C_g(\rho)=T(\rho)$ except at marks, where $C_g=0$. The statically indexed flags, equality constraints, parity, and one copy of $g$ yield the stated size. A marked state's children are unmarked, and at least one child has true answer one for every free split. Thus every split from it fails.
+
+At an unmarked state with true answer zero, both child answers are zero. At an unmarked state with true answer one, consider any split. If neither child is marked, its equation holds by the true recurrence. If one child is marked, the parent assigned set is $S$ minus the split coordinate and $y_R$ is unset. The sibling either changes one parity coordinate or changes one left padding bit. In either case it is unmarked and its true answer is one. The equation holds. The root and full states are unmarked. A guessed canonical key is an NP certificate, and counting the accepting keys is in \#P with the width recorded explicitly. Each model of $g$ specifies exactly one mark. This proves both complexity claims by the standard assignment-preserving gate reduction for circuit model counting.
+\end{proof}
+
+For example, equal left and right padding place all errors far from both boundaries of the restriction lattice. Parity is used here to ensure at most one modified child per split, rather than to force a gate count. This is a use of the parity comparison from the recent GCR overlap work \cite{overlap}. The depth band is adjustable without altering the external verifier. For the NP-complete exact-$(2,2)$ benchmark, use the U3681 compiler \cite{fixedsign} on a verifier with a dense SAT mode and an audit mode that guesses $(\rho,i)$ and tests the local equation using the supplied candidate circuit. A uniform polynomial-size circuit reads the program by the standard bounded circuit evaluator, or uses the programmable evaluator in \cite{recurrence}. One public selector fixes the native SAT mode for the hardness reduction. The compiler keeps the same clause and variable slots at each fixed size. In a pointwise version one newly assigned coordinate changes at most two logical bits, or four physical sign slots. The defect counts here are for addresses, independent of any multiplicity of assignments to compiler auxiliaries.
+
+\section{Exact hidden-error query bound}
+Use $a=b=0$ and $g_z(x)=[x=z]$, together with $g_\emptyset\equiv 0$. On this family each candidate with a mark differs from the baseline at exactly one ternary state and has one defective key. All candidates have $O(r)$ gates. Give the auditor oracle access to values of $C_g$ or $D_{C_g}$ at individual states or keys, and the full fixed verifier. It must distinguish the baseline from a candidate with one mark.
+
+\begin{theorem}\label{thm:query}
+For worst-case query cap $q$ and error at most $0\le\varepsilon<1/2$ on every table, the optimal cap is
+\[
+q=\left\lceil 2^r\frac{1-2\varepsilon}{1-\varepsilon}\right\rceil .
+\]
+In the deterministic search variant promised exactly one mark, $2^r-1$ queries are necessary and sufficient. Any total extension to all tables using local answer certificates that must output the mark on each singleton and a failure symbol on the baseline needs a certificate with at least $2^r$ inspections on the baseline.
+\end{theorem}
+\begin{proof}
+Write $M=2^r$. For any fixed random tape, run the protocol on the baseline. On a singleton input its execution can first differ only at a query specific to that marker. Each query is specific to at most one. Let $p\le\varepsilon$ be the probability of incorrectly reporting an error on the baseline. Among tapes reporting none there are at most $q$ markers that can change the run. For a uniform marker the average probability of reporting an error is therefore at most $p+(1-p)q/M$. Since it must be at least $1-\varepsilon$, the displayed cap is necessary. For sufficiency, sample $q$ distinct possible marked addresses uniformly, accept any hit, and otherwise report an error with independent probability $\varepsilon$. For exact deterministic search, fewer than $M-1$ negative answers leave at least two singleton possibilities, and one remaining possibility suffices. All queries shared by the baseline and a singleton are identical. Any baseline certificate inspecting fewer than $M$ marker-specific locations remains valid on an uninspected singleton. The baseline answer cannot be that singleton's required marked location, since there is no mark on the baseline. This proves the certificate bound.
+\end{proof}
+
+Appendix C of GCR Search \cite{gcr} gives shallow decision trees for a small family of tables when the search rule has short certificates on every possible table. The last claim explains why that global totality premise does not give a shallow first-error audit here. The baseline is a correct candidate. Its certificate cannot consist of a short list of tested positions. With explicit access to the program, the singleton control exposes a simple equality predicate, so the same lower bound does not transfer to code-aware search.
+
+\section{Explicit-code existential audits}
+Consider a deterministic, polynomial-time caller who sees the whole candidate. It decides whether any defect exists either by its own computations or through adaptive messages to a fixed computationally unbounded helper. The helper initially knows only public dimensions, the fixed verifier and the protocol. Charge all input-dependent messages to that helper, including instance-specific preprocessing data. A single compressed exact-$(2,2)$ query is a special case. A search protocol that returns a valid defect on every faulty candidate also fits, by checking the returned key and imposing its stated time and communication caps. Correct candidates have no passing key.
+
+\begin{theorem}[Compression of existential audits]\label{thm:compression}
+Fix $d\ge 3$ and $\eta>0$. If there is such a protocol of outbound cost $O(r^{d-\eta})$ for the candidates of Theorem~\ref{thm:placement} obtained from $r$-variable $d$-CNF formulas, then $\mathrm{coNP}\subseteq\mathrm{NP}/\mathrm{poly}$. In particular, for any fixed $\delta>0$ and $c\ge 0$, an outbound bound $O(s^{1-\delta}r^c)$ for all candidates of gate size $s$ on the one-bit verifier has the same consequence. Here one may take $0<\delta\le 1$.
+\end{theorem}
+\begin{proof}
+From a $d$-CNF on $r$ named variables, remove duplicate clauses and tautologies. For fixed $d$ it has $O_d(r^d)$ distinct clauses. Compile its truth predicate as the circuit $g$ and build the candidate in Theorem~\ref{thm:placement}, taking $a=b=0$. It has $s=O_d(r^d)$ gates and possesses a fault exactly when the original formula is satisfiable. By feeding this explicit circuit to the hypothesized caller we obtain an oracle communication protocol for $d$-SAT. The caller runs in time polynomial in the input length, while the helper receives no independent source descriptor. One can send $r$ itself in $O(\log r)$ bits if it is not public. The main theorem of Dell and van Melkebeek \cite{dell} rules out this protocol unless $\mathrm{coNP}\subseteq\mathrm{NP}/\mathrm{poly}$. It counts all caller-to-helper bits across rounds. One may reduce $\eta$ to a positive value below one to absorb the dimension header. For the second claim choose the constant $d$ such that $\delta d>c$, so that the proposed cost is $O(r^{d-(\delta d-c)})$.
+\end{proof}
+
+Fortnow--Santhanam OR-compression \cite{fortnow} also rules out a polynomial bound in $r$ alone on a mapping to a single query whose membership bit decides the audit for unbounded program size, under the same assumption. Combine a list of independent SAT instances by OR of their evaluation circuits on a common renamed set of witness variables, and then apply the placement theorem to that circuit. The Dell--van Melkebeek form quantifies how much dependence on $s$ an interactive acquisition can remove. Both conclusions are compatible with $\mathrm{P}=\mathrm{NP}$, which implies the collapse.
+
+\begin{proposition}[Very short exact queries]\label{prop:short}
+For the explicit audit language, a polynomial-time map sending every candidate of encoded length $N$ to one equisatisfiable explicit exact-$(2,2)$ query of size $O(\log(N+2)\log\log(N+4))$ exists if and only if $\mathrm{P}=\mathrm{NP}$. The claim uses ordinary dense variable identifiers and clauses, with no candidate-dependent side input to the query.
+\end{proposition}
+\begin{proof}
+If $\mathrm{P}=\mathrm{NP}$, decide the audit in polynomial time and output one of two fixed legal formulas of opposite satisfiability, supplied by the fixed verifier compiler. For the converse, a dense exact-$(2,2)$ query with $v$ variables has $4v$ literal slots, each using $\Theta(\log(v+2))$ identifier bits. The asserted length bound implies $v=O(\log(N+2))$. Exhaustive evaluation of that one query is polynomial in $N$. Audit existence is NP-complete by Theorem~\ref{thm:placement}, proving the implication.
+\end{proof}
+
+\section{What a candidate-specific separation still needs}
+The GCR first-error statement reformulates the problem at the level of all clocked candidates. The U3671 and U3702 timeout arguments instead seek a short historical certificate for a particular charged execution \cite{link}. The present results give exact constraints on two proposed intermediate steps. Querying local values can miss an isolated defect even with correct boundaries. A generic explicit-code compression must pay the conditional communication cost above, and under the collapse itself it can spend time deciding the entire audit before writing a constant answer. Thus output length alone does not enforce a gain inside the hypothesized solver's own clock. This specializes the distinction between short queries and their charged acquisition in the companion project's literature audit \cite{shrinker}.
+
+Chen, Jin, Santhanam and Williams \cite{constructive} place efficient refuters after a lower bound for NP versus P: a suitable constructive separation follows if the separation holds. The step needed here is to establish error existence independently, or to force a specified decision from the actual candidate by a self-referential construction with a separately proved clock and encoding budget. Correct candidates satisfy every recurrence by definition. These recurrence arguments can be run with Boolean oracle verifiers, and a PSPACE-complete oracle also allows the appropriate collapse with a multilinear extension \cite{aw}. Any next proof step must use a property of the ordinary code that the corresponding oracle construction does not preserve. The Missing-String access distinction in \cite{missing} illustrates that requirement for its stated circuit bounds. No connection from the present audit to that circuit lower-bound model is assumed.
+
+Finite checks tested 828 padded truth-table constructions across 2,768,148 local equations, as well as the arithmetic of 48 query thresholds. The proofs above supply the all-input guarantees.
+
+\bibliographystyle{plain}
+\bibliography{AllOrderAudit}
+\end{document}

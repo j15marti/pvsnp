@@ -1,5 +1,83 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## From comparison SAT to forced bits · December 23, 2026
+
+[Paper (50 pages)](research/gcr_search/GCR_search.pdf) · [LaTeX](research/gcr_search/GCR_search.tex) · [Bibliography](research/gcr_search/GCR_search.bib) · [Code and data](research/gcr_search/)
+
+**P versus NP remains open.** The paper connects satisfiable witness search to forced-bit prediction, two-instance minimax games and threshold pruning. Sections 8–12 relate the first failing input length to the surviving mass of clocked programs. With weights $2^{-i}$, a change of the first surviving solver removes at least half that mass. Proving infinitely many changes is equivalent to separation. The appendices give exact conflict counts, cumulative-information bounds and a restricted circuit lower bound alongside efficient controls.
+
+Build with `tectonic GCR_search.tex` inside `research/gcr_search/`. The Python checks cover [forced-bit circuits](research/gcr_search/GCR_forced_bit.py), [pruning and survival](research/gcr_search/GCR_pruning_check.py), [memory](research/gcr_search/GCR_memory_check.py) and [visible circuits](research/gcr_search/GCR_transfer_check.py). The [sample netlist](research/gcr_search/GCR_forced_bit.json) uses an exponential reference solver.
+
+## One-sided acceptance from actual gates · December 23, 2026
+
+[Proof](research/solver_link.md) · [Checks](research/solver_link_check.py) · [Previous assembly theorem](research/history_jobs.md)
+
+**P versus NP remains open.** U3701 derives acceptance from a guarded witness when the actual NO branch checks a bounded-width resolution trace. Parent addresses and pivots may be data-dependent. U3702 reduces a single historical acceptance link on an easy pair of SAT queries to the U3671 timeout certificate. Under P = NP two correct implementations can therefore have very different proof costs on the same link. The hard example is a constructed circuit, and the trained candidate has not been shown to have either structure.
+
+## Independent proofs for the last NO in U3671 · December 23, 2026
+
+[Proof](research/history_jobs.md) · [Finite checks](research/history_jobs_check.py) · [Original machine](latex/Counterexamples/Counterexamples.tex)
+
+**Conditional separation criterion. P versus NP is open.** U3700 replaces the explicit sum of private proof lengths in the parallel assembly of U3698 with a validity-circuit charge. Under equality one fixed polynomial-hierarchy test supplies that circuit. The common statement decoder and rank windows remain charged. On the final error query, one witnessed path and one-sided links suffice. Balanced composition uses logarithmically many joining ranks. The sharp batch bound for finding a failed link applies only to the answer-bit model and uses Rossman’s affine argument. Cheap witness descriptions and verified links on the actual solver remain open, as do both barrier escapes.
+
+## Historical rows and hard paths in U3671 · December 23, 2026
+
+[Paper](latex/History_U3671/History.pdf) · [LaTeX](latex/History_U3671/History.tex) · [References](latex/History_U3671/History.bib) · [Checks](latex/History_U3671/check.py) · [Results](latex/History_U3671/results.txt) · [Original U3671](latex/Counterexamples/Counterexamples.tex)
+
+**P versus NP remains open.** The original deterministic program, printer and clock are unchanged. U3698 uses gates outside the timeout flag’s dependency region to stage many proofs about the completed history in parallel. Each local implication can have its own indexed proof. Tape geometry bounds the number needed for a shallow derivation. U3699 tests a cut even when the extra observations in different responses have no common low-rank bound.
+
+**Conditional consequences.** If P = NP, exponentially many separated regions of the designated simulation admit long backward challenges, including after granting the earlier regions’ true bits as hypotheses. Only the first challenge starts at the timeout flag. On a separate erasure control, a polynomial-size chronological Mode 2 description coexists under the same assumption with a large historical rank at almost every waiting interval. This rules out a generic shortcut through short current-state checkpoints. It does not prove that the actual solver admits cheap historical implications or that either oracle barrier is overcome.
+
+## One circuit for all star-forest layouts and a two-grid boundary
+
+[Proof](research/forest_overlap.md) · [Checks](research/overlap_checks.py) · [Ledger](research/overlap_index.csv). A graph-only theta test handles every original matching layout, even when the adversary chooses the layout after seeing the circuit. Two grids on the same leaves give an NP-complete generalization with cospectral YES and NO examples at identical theta. No general circuit separation follows.
+
+## Adaptive SAT challenges with shared restriction states
+
+[Proof](research/restriction_cut.md) and [finite checks](research/restriction_cut_check.py). U3697 gives the sharp number of fresh local challenges against wrong answers with consistent boundary levels. One small circuit can repair all failures at once. This limits what counting cached equations proves about time.
+
+## Coupled signed domains, row budgets and algebraic queries
+
+[Proof](research/multivalued_table_budget.md) · [Python checks](research/multivalued_table_budget_check.py). Arithmetic table-SAT remains NP-complete with $N$ signed values, $N$ variables and at most $N$ rows. For exact pin-preserving encodings of arbitrary $M$-bit truth tables with $n$ distinguished inputs, arity $r$ and row cap $N^\gamma$ ($\gamma\ge1$), the optimal worst-case variable budget is $\Theta(\max(n,M^{1/(r+\min(\gamma,r))}))$. A dynamic block compiler matches it, exploits genuinely different numerical states, and pays the table bits. On the same control a linear OR circuit decides SAT; one canonical multilinear-extension query suffices even though ordinary decision requires every table bit in the worst case. Exact algebraic reconstruction has matching charged field-query bounds. No unrestricted separation or oracle-barrier escape follows.
+
+
+## Self-similar degree-three matching under adaptive erasures
+
+[Proof, compiler and finite controls](research/slot_matching.md). With 6k variable edges on a fixed degree-three template, q < k adaptive zero answers preserve the same decision family at parameter k−q. The mask problem is NP-complete and polynomial monotone leaves need linear inspections. A linear-size threshold circuit satisfies the same contraction identity. No unrestricted separation follows.
+
+## Present edges in fully specified rejection traces
+
+[Proof](research/present_edges.md) and [finite checks](research/present_edges_check.py). U3696 counts distinct present edges even with every absent edge free. Independent CLIQUE blocks force nearly linear support in every rejecting trace of a small signed circuit with high probability. Perfect matching supplies an efficient control. The bound concerns support, not running time.
+
+## Predicting one-unit extensions of a fixed base · December 23, 2026
+
+[U3695 proof](research/horn_average_decision.md). U3677 now has a fixed binary query distribution where even a small signed advantage can recover every computation cell. The converse uses disjoint binary intervals for the frozen history. The ambient supplied-model extension problem is NP-complete. The equivalence charges retained preprocessing and measures predictors on addresses. **P versus NP remains open.**
+
+## Actual reads after discarding the busiest positions
+
+[Proof](research/trimmed_hankel.md) and [checks](research/trimmed_hankel_check.py). On a Hankel restriction of one-edge coloring, a BSSV rectangle argument forces superlinear actual data probes on almost all x for fixed good headers, even after excluding the busiest n^β coordinates and selecting among 2^(n^β) exact programs each of log-size at most n^β, for fixed 0 < β < 1. The restriction has polynomial circuits. P versus NP remains open.
+
+## Negative switches in HALF-CLIQUE and matrix covers
+
+[Proof](research/forest_switches.md) · [Checks](research/forest_checks.py) · [Ledger](research/forest_index.csv). In polynomial-size NNFs all but polylogarithmically many graph positions must occur negatively. Independent matching blocks force many such labels on one trace. Polynomial-time controls delimit both conclusions. P versus NP remains open.
+
+## Sparse versus full 3DM after adaptive inspection
+
+[Proof and executable check](research/tensor_owners.md). Every short transcript of the tensor adversary preserves arbitrary degree-three supports of linear side, including an NP-complete family. Some legal transcripts limit full 3DM to O(n/√log n) side even for arbitrary single-occurrence placements with constant auxiliary edges. Repeated variables and unrestricted solvers remain open.
+
+## Ranked rereads in degree-four three-coloring
+
+[Proof](research/ranked_rereads.md) and [checks](research/ranked_rereads_check.py). A permutation network transfers Borodin–Razborov–Smolensky Theorem 12 to any chosen subset of ternary data positions. In polynomial-size nondeterministic branching programs only O(4^k k³ log n) positions can have syntactic read ceiling k or less. Maxima can occur on different paths. The programmed masks admit O(n log n) circuits. P versus NP remains open.
+
+## Output refutation width and adaptive descriptions
+
+[Proof and polynomial-time control](research/output_width.md). On the fixed-exponent CLIQUE family the optimal worst-case Resolution width over polynomial-size existential encodings is Θ(k) for the subinput test. A common distribution handles short input-dependent descriptions. Perfect matching also forces polynomial width despite efficient decision.
+
+## Fixed arity and growing signed-power domains
+
+[Proof](research/power_arity_capacity.md) · [Python checks](research/power_arity_capacity_check.py). Two NP-complete subtypes use a single squared NAND inequality, one with normalized signs and one with every integer in a growing signed domain legal through variable powers. For reusable exact projections of the monotone width-$k$ CNF family, with $k=rd$ and fixed target arity $r\ge3$, the worst-case total variable budget is $\Theta(n^d)$, and at that scale the row budget is $\Theta(\binom nk)$. A dynamic subset compiler matches both; for arbitrary truth tables the variable budget is $\Theta(2^{n/r})$. A compiler needs every source-mask bit, yet the corresponding decision circuit is constant on the positive branch and optimally linear across both polarities. These unconditional representation bounds exclude a naive parameter-preserving transfer to circuit-SAT speedups. They do not separate P and NP or overcome the oracle barriers.
+
+
 ## All-field calculus lower bounds and short counting refutations
 
 [Paper](latex/cardinality_sign_control/CardinalitySign.pdf) · [LaTeX](latex/cardinality_sign_control/CardinalitySign.tex) · [Bibliography](latex/cardinality_sign_control/CardinalitySign.bib) · [Finite checks](latex/cardinality_sign_control/audit.py)
@@ -76,15 +154,19 @@ The compiler gives an NP-complete proper exact-(2,2) 3-SAT subtype with one inci
 
 ## Shared decision DAGs for pin-restricted SAT
 
-[Proof PDF](latex/shared_pin_dags_2026-12-22/PinDAGs.pdf) · [LaTeX](latex/shared_pin_dags_2026-12-22/PinDAGs.tex) · [Bibliography](latex/shared_pin_dags_2026-12-22/PinDAGs.bib) · U3694. Both decision polarities on independent pins require exponential charged size times the live-width factor for DAGs with DNNF terminals. Paired raw sign slots admit linear DNNFs on the legal promise.
+[Proof PDF](latex/shared_pin_dags_2026-12-22/PinDAGs.pdf) · [LaTeX](latex/shared_pin_dags_2026-12-22/PinDAGs.tex) · [Bibliography](latex/shared_pin_dags_2026-12-22/PinDAGs.bib) · U3703. Both decision polarities on independent pins require exponential charged size times the live-width factor for DAGs with DNNF terminals. Paired raw sign slots admit linear DNNFs on the legal promise.
 
 ## Validity checks and treewidth in paired-sign SAT
 
-[Proof PDF](latex/paired_sign_totalization/Totalization.pdf) · [LaTeX](latex/paired_sign_totalization/Totalization.tex) · [Bibliography](latex/paired_sign_totalization/Totalization.bib) · U3695. When SAT and UNSAT labels reject invalid sign pairs, DNNF size is singly exponential in the treewidth of the fully checked edge graph, up to polynomial factors. A linear ordinary circuit handles all masks and supports constant-cost word updates.
+[Proof PDF](latex/paired_sign_totalization/Totalization.pdf) · [LaTeX](latex/paired_sign_totalization/Totalization.tex) · [Bibliography](latex/paired_sign_totalization/Totalization.bib) · U3704. When SAT and UNSAT labels reject invalid sign pairs, DNNF size is singly exponential in the treewidth of the fully checked edge graph, up to polynomial factors. A linear ordinary circuit handles all masks and supports constant-cost word updates.
 
 ## Local SAT circuit errors and universal diagnostics
 
-[Proof PDF](latex/sat_recurrence_audit/RecurrenceAudit.pdf) · [LaTeX](latex/sat_recurrence_audit/RecurrenceAudit.tex) · [Bibliography](latex/sat_recurrence_audit/RecurrenceAudit.bib) · U3696. Counting local recurrence defects is #P-complete even with a correct root and all leaves. For candidates of size s on Θ(r) inputs and r ≤ s ≤ rᵏ for fixed k, a universal pointwise checker requires and suffices with Θ(s log r) program bits and bounded-fan-in gates. The checker fits a fixed-incidence exact-(2,2) template. P versus NP remains open.
+[Proof PDF](latex/sat_recurrence_audit/RecurrenceAudit.pdf) · [LaTeX](latex/sat_recurrence_audit/RecurrenceAudit.tex) · [Bibliography](latex/sat_recurrence_audit/RecurrenceAudit.bib) · U3705. Counting local recurrence defects is #P-complete even with a correct root and all leaves. For candidates of size s on Θ(r) inputs and r ≤ s ≤ rᵏ for fixed k, a universal pointwise checker requires and suffices with Θ(s log r) program bits and bounded-fan-in gates. The checker fits a fixed-incidence exact-(2,2) template. P versus NP remains open.
+
+## Local SAT circuit errors under every restriction order
+
+[Proof PDF](latex/all_order_error_audit/AllOrderAudit.pdf) · [LaTeX](latex/all_order_error_audit/AllOrderAudit.tex) · [Bibliography](latex/all_order_error_audit/AllOrderAudit.bib) · U3706. A parity guard places defects on one prescribed layer for every variable order while the root and leaves remain correct. Exact black-box query bounds and a conditional communication obstruction quantify limits on finding or compressing an existential error. P versus NP remains open.
 
 ## Guarded coloring and clause deletion
 

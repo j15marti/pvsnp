@@ -1,0 +1,4 @@
+id,claim,scope,source,base
+FO1,common theta circuit,promise P,forest_switches and math/9312214,e481f5d4cea28c31316e1f8739d53d7f983521d2
+FO2,two grids,NP-complete,transversal_traces and 3DM,e481f5d4cea28c31316e1f8739d53d7f983521d2
+FO3,Latin pair,theta and spectrum coincide,incidence Gram identity,e481f5d4cea28c31316e1f8739d53d7f983521d2
