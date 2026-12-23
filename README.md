@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Adaptive SAT challenges with shared restriction states
+
+[Proof](research/restriction_cut.md) and [finite checks](research/restriction_cut_check.py). U3697 gives the sharp number of fresh local challenges against wrong answers with consistent boundary levels. One small circuit can repair all failures at once. This limits what counting cached equations proves about time.
+
 ## Coupled signed domains, row budgets and algebraic queries
 
 [Proof](research/multivalued_table_budget.md) · [Python checks](research/multivalued_table_budget_check.py). Arithmetic table-SAT remains NP-complete with $N$ signed values, $N$ variables and at most $N$ rows. For exact pin-preserving encodings of arbitrary $M$-bit truth tables with $n$ distinguished inputs, arity $r$ and row cap $N^\gamma$ ($\gamma\ge1$), the optimal worst-case variable budget is $\Theta(\max(n,M^{1/(r+\min(\gamma,r))}))$. A dynamic block compiler matches it, exploits genuinely different numerical states, and pays the table bits. On the same control a linear OR circuit decides SAT; one canonical multilinear-extension query suffices even though ordinary decision requires every table bit in the worst case. Exact algebraic reconstruction has matching charged field-query bounds. No unrestricted separation or oracle-barrier escape follows.
