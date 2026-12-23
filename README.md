@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## From comparison SAT to forced bits · December 23, 2026
+
+[Paper (50 pages)](research/gcr_search/GCR_search.pdf) · [LaTeX](research/gcr_search/GCR_search.tex) · [Bibliography](research/gcr_search/GCR_search.bib) · [Code and data](research/gcr_search/)
+
+**P versus NP remains open.** The paper connects satisfiable witness search to forced-bit prediction, two-instance minimax games and threshold pruning. Sections 8–12 relate the first failing input length to the surviving mass of clocked programs. With weights $2^{-i}$, a change of the first surviving solver removes at least half that mass. Proving infinitely many changes is equivalent to separation. The appendices give exact conflict counts, cumulative-information bounds and a restricted circuit lower bound alongside efficient controls.
+
+Build with `tectonic GCR_search.tex` inside `research/gcr_search/`. The Python checks cover [forced-bit circuits](research/gcr_search/GCR_forced_bit.py), [pruning and survival](research/gcr_search/GCR_pruning_check.py), [memory](research/gcr_search/GCR_memory_check.py) and [visible circuits](research/gcr_search/GCR_transfer_check.py). The [sample netlist](research/gcr_search/GCR_forced_bit.json) uses an exponential reference solver.
+
 ## One-sided acceptance from actual gates · December 23, 2026
 
 [Proof](research/solver_link.md) · [Checks](research/solver_link_check.py) · [Previous assembly theorem](research/history_jobs.md)

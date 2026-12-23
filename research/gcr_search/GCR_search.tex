@@ -1,0 +1,1202 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.93in,bottom=0.93in,left=0.98in,right=0.98in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{132D42}\definecolor{sea}{HTML}{006B66}\definecolor{tint}{HTML}{EFF7F6}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={From comparison SAT to forced bits},pdfauthor={GCR research notes}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\bfseries\color{ink}GCR-SEARCH\quad /\quad COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{sea}23 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}SATISFIABLE INSTANCES\qquad /\qquad RESEARCH NOTE}
+\fancyfoot[R]{\sffamily\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.4pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{topic\thepage}{\sffamily\bfseries\small\color{sea}#1\par}\vspace{2pt}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\term}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F}\newcommand{\CM}{\mathrm{CM}}\newcommand{\bits}{\mathcal B}\newcommand{\HH}{\mathsf H}\newcommand{\mi}{\mathsf I}\newcommand{\KL}{\mathsf D}
+\newcommand{\fin}{\hfill\(\square\)}
+\renewcommand{\arraystretch}{1.22}\raggedbottom
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{ink}\LARGE #1\par}\vspace{3pt}}
+\newcommand{\head}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{tea}\large #1\par}\nobreak}
+\newcommand{\claim}[1]{\textbf{\color{ink}#1}\quad}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\DP}{\mathsf{DP}}
+\newcommand{\PT}{\mathsf{P}}
+\newcommand{\SAT}{\mathrm{SAT}}
+\newcommand{\UNSAT}{\mathrm{UNSAT}}
+\newcommand{\tp}{\tau_+}
+\newcommand{\tm}{\tau_-}
+\newcommand{\done}{\hfill$\square$}
+\colorlet{tea}{sea}\colorlet{pale}{tint}
+\newcommand{\ac}{\mathsf{AC}^0}
+\begin{document}
+\topic{01 \quad RESEARCH MONOGRAPH}{From comparison SAT to forced bits}
+{\large\color{sea}Pruning, adversarial pairs and the first counterexample\par}
+\medskip
+Can an algorithm always find a witness if we supply only satisfiable instances? We start with simultaneous numerical choices and end with a question about the length of the first mistake of a clocked program. Along the way we measure explicit conflicts, live information, circuit gates, and the probability of losing the last satisfying completion.
+
+\boxnote{\term{Main equivalence.} Fix the effective enumeration in Section 8. The following are equivalent. Every finite panel admits two satisfiable threshold queries with identical panel outputs and opposite forced bits. The lowest surviving program changes infinitely often. The limiting mass of correct programs is computable. Finite first-error lengths have a total computable upper bound in the program index. Each statement is equivalent to $\PT\ne\NP$. Which side holds remains open.}
+
+\sect{Reading guide}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Question & Location \\ \midrule
+What do the numerical examples force? & 2--3\\
+Can a single bit recover a complete witness? & 4\\
+Which errors can an adversary verify? & 5\\
+How do two queries defeat an entire panel? & 6\\
+What is the probability of losing the last solution? & 7\\
+When does a solver survive indefinitely? & 8--10\\
+What does the halting reduction establish? & 11--12\\
+Exact comparison thresholds and conflict covers & Appendix A\\
+Cumulative memory and gate reuse & Appendix B\\
+Visible circuits, query complexity and parity & Appendix C\\
+\bottomrule
+\end{tabular*}
+
+\sect{Scope}
+Sections 1--12 give the synthesis and the proofs about prediction. The three earlier notes are integrated as technical appendices with local numbering. In each appendix, unqualified references to pages and theorems use its own numbering. The same letters can denote different parameters across parts. Logs are base two unless indicated. No claim of historical priority is made.
+
+\topic{02 \quad THE SEARCH PROBLEM}{What must the solver return?}
+Let $n$ variables range independently over $[q]$, usually $q=n$. Ties are legal. A generalized comparison relation (GCR) instance has the form
+\[
+ \bigwedge_{i=1}^n\bigvee_{a=1}^{d_i}[X_i=f_{ia}(X)]
+ \quad\land\quad
+ \bigwedge_{j=1}^m\bigvee_{b=1}^{k_j} L_{jb}(X).
+\]
+An unrestricted menu can be omitted. A menu such as $A\in\{1,B-1,C-1,3\}$ is itself a clause. Interpret circular menus simultaneously. An expression outside the domain cannot equal its target. Literals compare bounded expressions or assert short comparison chains. Fix the semantics of exceptional arithmetic and require polynomial evaluation cost and polynomial witness length in the explicit encoding length $N$.
+
+\sect{Search, promise and totality}
+The requested output is one complete tuple. For $q=n$ it takes $n\lceil\log n\rceil$ bits in a zero-based encoding. Checking all slots takes $O(\sum_i d_i+\sum_j k_j)$ evaluations. A successful index per clause permits checking one chosen slot each with random access. Enumeration of all solutions is a separate output problem.
+
+Use $X_i\in\{1,2\}$ and replace positive and negative Boolean literals by $X_i=2$ and $X_i=1$. This preserves witnesses in both directions. Thus general decision is NP-complete, its complement coNP-complete, and the search relation FNP-complete by the usual witness-preserving SAT encoding. Alternatively, three distinct shared palette variables and the menus $X_v\in\{A,B,C\}$ encode graph coloring with clauses $X_u<X_v\lor X_v<X_u$.
+
+A solver clocked on all inputs need only be correct on satisfiable inputs. Verification then decides SAT. Conversely, a decision algorithm can bisect domains by adding comparisons, recovering a witness in $O(n\log q)$ calls. This equivalence uses the general language. A planted distribution may reveal the assignment, and a relation total on every syntactically valid input belongs to TFNP under the usual balance and verification conditions.
+
+\sect{Two meanings of a point of no return}
+For the completion cylinder $[P]$ of a partial assignment, minimize $|P|$ subject to $[P]\subseteq S(F)$ for $\tp$, or $[P]\cap S(F)=\varnothing$ for $\tm$. Use infinity for an empty minimum. With bounded variable support per clause and explicit polynomial domains, checking universal success is local. Minimizing the budget is already NP-hard since $(X_u=1)\lor(X_v=1)$ on every edge gives exactly vertex cover. Appendix A treats growing width and full-assignment thresholds.
+
+\topic{03 \quad MODEL COMPARISONS}{What survives arbitrary sharing?}
+\sect{Three controls}
+Appendix A gives $n^n-1$ near-solutions and a related factorial conflict count. A single cycle test resolves the latter family. Likewise, for a fixed minimally unsatisfiable template, the UNSAT function of clause-presence bits is simply their AND. Even exponential resolution size for the full formula need not make that function hard. See the repository studies of \href{https://github.com/j15marti/pvsnp/blob/main/research/guarded_coloring_deletions.md}{guarded coloring}, \href{https://github.com/j15marti/pvsnp/blob/main/research/one_edge_switch.md}{single-edge repair} and \href{https://github.com/j15marti/pvsnp/blob/main/research/adaptive_tensor.md}{adaptive matching}. A forced change to many stored values can have a short rule.
+
+\sect{An exact rectangular extension of Appendix B}
+Use the row and slack rule of Appendix C, page 9, with fixed nonempty permitted slack set, $d$ uniform independent pins and $q$ designated words. Let $r=\min(d,q)$. With whole-word irrevocable outputs and free processing, minimum cumulative mutual information at probe boundaries is
+\[
+ \left(rd-\tfrac{r(r+1)}2\right)\log p.
+\]
+Every output follows at least $d$ distinct reads. The $j$th write lies in windows of $d$ consecutive events starting at at least $d-j$ preceding reads for $j\le r$. The restart lemma charges $\log p$ per incidence. Conversely fix one legal slack vector. After $i$ reads in order retain the prefix or the $q$ partial sums, whichever is smaller. Their entropy is $\min(i,q)\log p$ by full rank. Emit at the last transition. Summing for $0\le i<d$ proves equality. With separate writes each output belongs to $d$ windows. Retaining just the remaining outputs adds $\sum_{j=1}^q\min(j,d)\log p$, giving exactly $dq\log p$. This upper bound concerns the projected output.
+
+\sect{The oracle baseline}
+For $L=2^{\lceil\log m\rceil}$ and $R=2^m/L\ge2$, every table from $LR$ addresses to $R$ labels has an $L$-fold collision. A deterministic adversary can cap each label at $L-1$ occurrences through $(L-1)R$ probes. An unqueried proposed address permits spoiling the answer. The next probe suffices by counting. For independent uniform labels, include guesses among $Q+L$ exposed entries. The union bound gives $\binom{Q+L}{L}R^{1-L}$ success at most, so constant success requires $\Omega(2^m)$ probes as $m$ grows. Appendix C explains why small explicit descriptions change this argument.
+
+\topic{04 \quad CIRCUIT REDUCTION}{From a single forced bit to a witness}
+Let $A(F,i)$ be a total clocked Boolean predictor. Require correctness only when $F$ is satisfiable and all witnesses agree on bit $i$. On flexible bits and unsatisfiable formulas its answer is arbitrary. This is the feasible-variable principle of Sheldon and Young \cite{sy}.
+
+\boxnote{\term{Reduction.} Set $F_0=F$ and wire
+\[
+ b_i=A(F_{i-1},i),\qquad F_i=F_{i-1}\land[x_i=b_i].
+\]
+Return $W_A(F)=(b_1,\ldots,b_n)$ and decide by $D_A(F)=F(W_A(F))$.}
+
+If the current prefix extends, either both next choices work or correctness forces the only viable one. Induction preserves extendibility. On UNSAT inputs verification always rejects. Conversely $A(F,i)=\SAT(F\land[x_i=1])$ works. This proves the uniform equivalence with $\PT=\NP$.
+
+\sect{Wire accounting}
+Represent each clause by $2n$ literal-enable bits. Reserve $n$ additional slots initially filled with tautologies. A unit pin uses the bit and its complement in two positions. Each predictor sees all earlier pins. With ordinary binary gates, free fan-out and constants, write $S_D,S_A$ for minimum decision and predictor sizes at the indicated dimensions. Then
+\[
+ \begin{aligned}
+ S_D(n,m)&\le nS_A(n,m+n)+O(mn+n),\\
+ S_A(n,m)&\le S_D(n,m+1)+O(n).
+ \end{aligned}
+\]
+Hardwire the stage index. In the reverse direction decode an input index to one-hot form by a binary tree. Sharing may reduce these upper bounds. Standard polynomial padding and conversion between explicit encodings give the nonuniform equivalence with $\NP\subseteq\PT/\mathrm{poly}$. Defeating individual uniform programs suffices for the uniform objective.
+
+\sect{Reproduction}
+The supplied Python builder uses a truth-table SAT module for finite testing. It shares identical gates and tests both tie preferences. Of 256 two-variable two-row encodings, 221 are satisfiable. Of 4,096 three-variable two-row encodings, 3,963 are satisfiable. All 8,704 evaluations match exhaustive verification. The respective gate counts are 35 and 87. These are implementation counts with an exponential reference module, without a minimality claim.
+
+\topic{05 \quad CODE AND MINIMAX}{A verified failure and a two-point game}
+For a finite panel $\mathcal A=(A_1,\ldots,A_k)$ let $D=\bigvee_i D_{A_i}$. A bounded challenge encodes
+\[
+ \exists F,w,\tau\quad |F|\le N,\quad F(w)=1,\quad
+ \tau\text{ is a valid run of }D(F)\text{ returning zero}.
+\]
+Unroll the actual clocked programs with local transition checks, including memory operations in a fixed machine model. This has polynomial description size in $N$ for each fixed panel. A satisfying assignment gives a common verified failure. Running the panel on this challenge either finds such a failure, fails on the satisfiable challenge itself, or faces an unsatisfiable challenge and is collectively correct through $N$. The last possibility prevents diagonal closure. See also work on constructive refuters \cite{gst,refuters}.
+
+Each failed sequential reconstruction has a first nonextendible prefix. At that step its previous formula forces the opposite bit. Verifying the final failure does not require locating this step. If $\PT\ne\NP$, every finite panel has a common reconstruction failure, since otherwise $D$ decides SAT. A perfect predictor proves the converse.
+
+\sect{The game for individual bits}
+On promised forced inputs $x$ let $b(x)$ be the answer, $R(x)$ the vector of predictions and $E_i(x)=[A_i(x)\ne b(x)]$. There are at most $2^k$ error vectors. Finite minimax \cite{vm} yields
+\[
+ V=\max_\mu\min_i\E_\mu E_i=\min_{\lambda\in\Delta_k}\max_x\sum_i\lambda_i E_i(x).
+\]
+If $V<1/2$, a strict weighted majority predicts perfectly. Rational approximation preserves the margin on finitely many patterns. Carath\'eodory gives support at most $k+1$ for the achieved mean vector. Including both constant predictors caps the value at $1/2$.
+
+\boxnote{\term{Two-point characterization.} $\PT\ne\NP$ iff every finite panel has $x_0,x_1$ with $R(x_0)=R(x_1)$ and $b(x_j)=j$.}
+
+Otherwise hardwire the unique label for each observed vector, extending arbitrarily elsewhere. The resulting finite decoder is polynomial time. Conversely a perfect predictor prevents the pair. A fair draw from the pair gives each predictor error $1/2$ and $\mi(b;R)=0$. The two-point result concerns the universal quantifier over panels. An individual panel may admit a nonlinear decoder even when no weighted majority works.
+
+\topic{06 \quad THRESHOLD PRUNING}{Two queries with the same constraints}
+Take a formula $F$ and an ordered list $P=(p_1,\ldots,p_r)$ of prefixes. Let $S$ be the indices having satisfying extensions. Define $X_t$ for $0\le t\le r$ by
+\[
+ F(x)\land J\in[r]\land
+ \bigwedge_{j=1}^r(J=j\Rightarrow x\text{ extends }p_j)
+ \land (b\leftrightarrow J\le t).
+\]
+A fixed comparator with a pinned threshold field keeps the layout constant. If $S\ne\varnothing$, all queries are satisfiable. Below $L=\min S$ the bit is zero, from $U=\max S$ onward it is one, and the intervening thresholds are flexible.
+
+\sect{When is an elimination safe?}
+Suppose $R(X_a)=R(X_b)$ with $a<b$, where the second subscript denotes a threshold. Deleting indices in $(a,b]$ destroys all completions exactly when $\varnothing\ne S\subseteq(a,b]$. In that case the identical responses occur on opposite forced answers. Otherwise the deletion preserves at least one solution whenever one existed.
+
+\boxnote{\term{Restricted pair theorem.} $\PT\ne\NP$ iff every finite panel admits such a destructive threshold collision. Even the same $F$ and $P$ can be used at the two endpoints.}
+
+\term{Proof.} Suppose one panel has only safe collisions. Start with the empty prefix. Extend each retained prefix by both bits. While the list exceeds $M=2^k$, evaluate all threshold vectors, choose the lexicographically first equal pair, delete its interval and reindex. There are more than $M$ vectors counted with multiplicity. Each deletion shortens the list. No extendible list becomes empty. Verify all surviving full assignments. On UNSAT inputs no correctness assumption about the predictors is needed. There are $O(nM^2)$ vector evaluations on polynomial-length encodings for fixed $k$. This gives a polynomial SAT solver. A perfect predictor precludes destructive pairs in the other direction. \fin
+
+\sect{The quantifier that counting misses}
+For $S\ne\varnothing$ form the sets of responses at $t<L$ and $t\ge U$. Their intersection must be nonempty to witness destruction. Even arbitrarily many thresholds are consistent with just two response codes separated exactly at $L$. A failed pruning run has a first destructive step. An arbitrary destructive pair need not be selected by that particular run. The pruning argument is related to sparse-set pruning \cite{mahaney,grochow}.
+
+\topic{07 \quad LOCAL PROBABILITIES}{Two ways to sample an interval}
+Choose two distinct endpoints uniformly among $0,\ldots,r$. For fixed nonempty $S$ there are $L(r-U+1)$ destructive intervals. Thus
+\[
+ p_{\rm loss}=\frac{2L(r-U+1)}{r(r+1)},\qquad p_{\rm safe}=1-p_{\rm loss}.
+\]
+For a single extendible index $J$ uniform on $[r]$ and independently sampled endpoints, summing $J(r-J+1)$ gives $(r+2)/(3r)$ for loss. With $r=100,J=50$ the fixed-position probability is $51/101$.
+
+\sect{Conditioning on predictor agreement}
+For code $v$ let $n_v$ count all thresholds, $\ell_v$ those below $L$, and $u_v$ those at least $U$ with this code. Among equal-code intervals put
+\[
+ C=\sum_v\binom{n_v}{2},\qquad D=\sum_v\ell_v u_v .
+\]
+Uniform sampling from the $C>0$ collisions gives probabilities $D/C$ and $1-D/C$. For $J=5$ among eight options and outputs $010101010$ at thresholds 0 through 8, $C=16,D=10$. This law need not describe a deterministic pruning rule.
+
+For a unique extendible candidate and a uniform threshold let $B$ denote the forced bit. Within a nonempty class put $q_v=u_v/n_v$. Two independent draws with replacement disagree with probability $2q_v(1-q_v)$. Equivalently $D>0$ iff $\HH(B\mid R)>0$, since
+\[
+ \HH(B\mid R)=\sum_{v:n_v>0}\frac{n_v}{r+1}h_2(q_v).
+\]
+For several extendible candidates restrict this entropy calculation to forced thresholds. Randomizing the hidden position need not conceal it from a program reading the formula.
+
+\sect{Across a run}
+For conditional hazards $p_j$ given previous survival, pad a stopped run with safe steps. Survival through $T$ is $\prod_{j\le T}(1-p_j)=2^{-\Lambda}$ with $\Lambda=\sum_j-\log(1-p_j)$. Loss is at least $1-\exp(-\sum_j p_j)$. A zero survival factor ends the calculation. Independent fresh restarts with fixed success probability require $2^\Lambda$ attempts in expectation. Thus $\Lambda=\omega(\log N)$ forces superpolynomial expected attempts in this restart model. An algorithm may instead reuse work or change its search.
+
+\topic{08 \quad COUNTING PROGRAMS}{A probability measure on candidate solvers}
+Fix an effective enumeration of syntactic, explicitly clocked deterministic polynomial-time SAT deciders, indexed from one. Include all polynomial clocks, permit padding and allow an effective compiler from code to index. Test on well-formed encodings. Use length bound zero for the empty test. Equivalently one may use the verified sequential solvers of Section 4 or the pruning panels of Section 6 with the specified tie rule. For the computability proofs the family must support the delayed failure construction on page 11.
+
+Let $T_i$ be the first error length, infinite for a correct solver. Define
+\[
+ G_i(N)=[T_i>N],\quad Q(N)=\sum_{i\ge1}2^{-i}G_i(N),
+ \quad Q_\infty=\sum_{T_i=\infty}2^{-i}.
+\]
+These are probabilities of sampling programs under a chosen distribution. They assign no prior probability to mathematical truth. Exhaustive finite testing and truncation at $k$ give absolute error at most $2^{-k}$, uniformly in $N$. Hardwired solutions through any finite length ensure $Q(N)>0$. The same tail estimate shows $Q(N)\downarrow Q_\infty$.
+
+\boxnote{\term{Survival theorem.} $\PT=\NP$ iff $Q_\infty>0$. A correct solver contributes its positive weight. Without one every summand in the limit is zero. This part works for any full-support distribution.}
+
+\sect{Three finite progress measures}
+Let $m(N)=\min\{i:T_i>N\}$. This computable nondecreasing function is unbounded iff $\PT\ne\NP$. Alternatively enumerate predictors individually. Let $k^*(N)$ be the shortest prefix distinguishing all opposite-label forced inputs through $N$. Finite lookup predictors ensure existence. A bounded prefix yields the fixed decoder of Section 5, so unboundedness is equivalent to separation.
+
+Finally let $V_{k,N}$ restrict the game to the first $k$ predictors and inputs through $N$. Put the value zero for an empty test set. The maximum of $\{0\}\cup\{k\le N:V_{k,N}\ge1/2\}$ is computable by finite linear programming and nondecreasing. Under separation the two-point theorem eventually supplies each target $k$. Under equality a perfect predictor bounds this maximum. These three measures can have different growth rates.
+
+\topic{09 \quad GEOMETRIC WEIGHTS}{When the leading solver fails}
+Put $e_N=1-Q(N)/Q(N-1)$, with $Q(0)=1$. All rates belong to $[0,1)$. The mass of the leading program bounds the entire tail,
+\[
+ 2^{-m(N)}\le Q(N)\le 2^{1-m(N)}.
+\]
+If the leading program at $N-1$ first fails at $N$, its weight alone removes at least half the remaining mass. If the leader survives, the fraction removed is strictly less than half. Indeed the other mass is at most the leader's weight, and equality in the loss bound would require that the entire infinite tail was present and was removed. Arbitrarily late indices hardwire the finite test.
+
+\boxnote{\term{Major losses.} A change of leader occurs exactly when $e_N\ge1/2$. Thus
+\[
+ \PT\ne\NP\iff e_N\ge1/2\text{ infinitely often}
+ \iff\limsup_N e_N\ge1/2.
+\]
+Under equality $Q_\infty>0$ forces $e_N\to0$. Conversely this convergence precludes infinitely many changes.}
+
+\sect{Products and cumulative loss}
+The identity $Q(N)=\prod_{j\le N}(1-e_j)$ gives
+\[
+ \PT\ne\NP\iff\sum_{j\ge1}e_j=\infty.
+\]
+Indeed $-\ln(1-x)\ge x$ and is at most $2x$ for $x\le1/2$. If infinitely many terms exceed $1/2$, divergence follows immediately. A smooth harmonic loss $e_N\sim1/N$ is therefore impossible here. It would imply both divergence and vanishing rates.
+
+\sect{What the choice of weights changes}
+With weights $(1-\rho)\rho^{i-1}$, $0<\rho<1$, a leader change costs at least $1-\rho$ of the remaining mass. For general weights such a constant need not exist. The zero versus positive limit remains invariant. Reordering or duplicating programs can alter individual losses and long quiet stretches. Finite experiments can neither certify eventual stabilization nor prove infinitely many changes.
+
+\topic{10 \quad SERIES}{Which reciprocals retain the distinction?}
+Write $S_N=\sum_{j\le N}e_j$. Under the extended convention $1/0=+\infty$, the series $\sum 1/e_N$ diverges in both cases. Its terms tend to infinity exactly under equality. Under separation $\liminf 1/e_N\le2$. The bounded sequence $1/(1+S_N)$ tends to zero exactly under separation, but its sum always diverges by comparison with $1/(1+N)$.
+
+\sect{Expected samples}
+Independent draws of program indices until one survives the finite test cost $W_N=1/Q(N)$ draws on average, ignoring the cost of testing. Hence
+\[
+ 2^{m(N)-1}\le W_N\le2^{m(N)},\qquad
+ \sum_{j=1}^N\frac{Q(j-1)-Q(j)}{Q(j-1)Q(j)}=W_N-1.
+\]
+The reciprocal increments sum to infinity exactly under separation. So do the odds $e_j/(1-e_j)$, since in the convergent case the tail odds are at most $2e_j$. These counts concern finding an algorithm by sampling.
+
+\sect{The critical exponent}
+For real $\alpha$ define
+\[
+ S_\alpha^*=\sum_{j\ge1}\frac{Q(j-1)-Q(j)}{Q(j-1)^\alpha}.
+\]
+For $\alpha<0$ the sum is at most one. At zero it is $1-Q_\infty$. For $0<\alpha<1$, integrate $x^{-\alpha}$ from $Q(j)$ to $Q(j-1)$ to dominate the term. The total is bounded by $1/(1-\alpha)$. For $\alpha\ge1$ each term dominates $e_j$, and if the limit is positive the sum is at most $(1-Q_\infty)Q_\infty^{-\alpha}$. Thus separation is equivalent to divergence at any one fixed exponent at least one.
+
+\boxnote{\term{Interpretation.} The transformations change how a finite observation is weighted. None supplies a decay estimate for the actual enumeration. A sequence with very late large drops can have a long initial segment indistinguishable from a stable sequence.}
+
+\topic{11 \quad EFFECTIVE LIMITS}{The cost of recognizing a correct solver}
+\term{Delayed failure lemma.} Suppose $\PT=\NP$, and fix one correct clocked algorithm. For each machine $M$ construct a clocked program which on inputs of length $n$ simulates $M$ for $n$ steps on blank input. If it has halted, reject. Otherwise use the correct algorithm. Its index is computable from $M$ with the fixed algorithm built in. Arbitrarily long SAT encodings exist. Hence the resulting program is universally correct iff $M$ never halts.
+
+For sequential search, switch instead to constant zero predictions. Use growing satisfiable formulas forcing the first variable to one. For singleton pruning panels switch to constant responses, retaining the correct predictor before the switch. For sufficiently large formulas all query encodings contain the entire original formula. Once the switch applies throughout, the first collision deletes the first candidate in lexicographic order. An all-zero unique witness is lost at the first pruning step for arbitrarily large inputs. Without a switch all deletions are safe.
+
+\sect{A computability dichotomy}
+The failure set is computably enumerable by finite testing. Under equality the lemma makes correctness as hard as nonhalting. The binary expansion $Q_\infty=0.G_1G_2\ldots$ records exactly these correctness bits. Padding gives infinitely many correct and incorrect indices under equality. Thus the real is non-dyadic. Computable approximations could recover each digit by refining until the interval misses all boundaries at that precision. This contradicts halting undecidability \cite{turing}. Conversely a halting oracle decides each bit and the geometric tail controls approximation.
+
+\boxnote{Under equality the limit has the Turing degree of the halting problem. Under separation it is computable because it is zero. This concerns an index set of programs, even when the underlying decision task has an efficient solver.}
+
+\sect{A modulus}
+If a total computable $f$ satisfies $Q(f(k))-Q_\infty\le2^{-k}$, finite approximation computes the limit. Under separation, dovetail upper approximations for all $N$ until one certifies $Q(N)<2^{-k}$. This terminates and supplies a modulus. A polynomial hierarchy collapse would concern bounded polynomial quantifiers. The unbounded correctness test here lies outside that inference.
+
+\topic{12 \quad FIRST ERRORS}{The counterexample-length criterion}
+Define the largest finite first failure in a prefix by
+\[
+ B(k)=\max\big(\{T_i:i\le k,\ T_i<\infty\}\cup\{0\}\big).
+\]
+For any $N$ there is a useful pair of finite comparisons,
+\[
+ Q(N)-Q_\infty<2^{-k}\ \Longrightarrow\ B(k)\le N
+ \ \Longrightarrow\ Q(N)-Q_\infty\le2^{-k}.
+\]
+Indeed a later finite failure among the first $k$ carries at least $2^{-k}$ mass. If none remains, only the tail can contribute. Thus a modulus at $k+1$ bounds $B(k)$, and any upper bound on $B$ gives a modulus.
+
+\boxnote{\term{First-error theorem.} $\PT\ne\NP$ iff a total computable function bounds $B$. Under separation $B$ itself is computable. Under equality no total computable majorant exists.}
+
+\term{Proof.} Under separation find the first error of each of the first $k$ solvers by exhaustive testing. All searches halt. Conversely a proposed computable majorant would decide correctness of solver $i$ by checking through the bound at $i$. Under equality this contradicts the delayed failure lemma. \fin
+
+\sect{What a proof still needs}
+A bound on the simulation time for one input gives no bound on when a program first changes behavior. Likewise a proof of eventual stabilization would need a solver correct on all lengths. The leading solver can survive any finite audit before failing. Neither minimax nor halting undecidability alone selects the branch. No step here resolves the relativization or algebrization barriers \cite{bgs,aw}.
+
+\sect{Reproduction and provenance}
+Build with Tectonic or a standard LaTeX and BibTeX workflow. The three Python checks for memory, transfer and forced bits and the pruning check use only the standard library. The numerical tables in Appendix A are retained from the earlier comparison study. Appendices B and C use separate local models. In particular, a free transition in B can solve an arbitrarily expensive finite problem. Its cost cannot be interpreted as ordinary running time.
+\clearpage\setcounter{page}{1}\renewcommand{\thepage}{A-\arabic{page}}\fancyfoot[L]{\small\sffamily Appendix A\quad / \quad Comparison thresholds}
+\newgeometry{left=.88in,right=.88in,top=.88in,bottom=.86in,headheight=15pt}\setlength{\parskip}{5pt}\renewcommand{\arraystretch}{1.12}\pdfbookmark[0]{Comparison thresholds}{appA}
+
+\titleline{Points of no return in symmetric comparison SAT}
+\textit{An exact five-variable result, an extremal family, and a test of the proposed lower-bound argument}
+
+\boxnote{A puzzle can have a unique solution, require all $n$ coordinates to force success, and have every other assignment fail exactly one clause. These three properties coexist with a short proof of the answer. A related family needs factorially many explicit conflicts for every UNSAT instance. A quadratic graph algorithm decides the entire family.}
+
+\head{1. Which object is being assessed?}
+Write $[n]=\{1,\ldots,n\}$. An instance $I$ has $n$ variables taking values independently in $[n]$. Ties and unused values are legal. There are $n$ clauses with $n$ alternatives each. The formula and solution set are
+\[
+  F_I(x)=\bigwedge_{i=1}^n\bigvee_{j=1}^n L_{ij}(x),
+  \qquad S(I)=\{x\in[n]^n:F_I(x)=1\}.
+\]
+An alternative is a comparison, or a chain of two comparisons with the middle operand shared. A single comparison $u<v$ can be written $u<v>u$, with analogous forms for the other signs. Operands can be variables, integer constants of $O(\log n)$ bits, or one binary arithmetic operation on such atoms. Both comparison signs range over $\{<,>,=,\le,\ge\}$. We allow $+,-,\times,/,\bmod$ with exact rational division, integer remainder in $[0,|b|-1]$ for divisor $b\ne0$, and false chains on undefined operations. All reductions use bounded expressions. Repetition is allowed except where local indispensability is proved.
+
+For partial numerical values $P$, the set $[P]$ consists of their full extensions. Define
+\[
+ \tp(I)=\min_{[P]\subseteq S(I)}|P|,\qquad
+ \tm(I)=\min_{[P]\cap S(I)=\varnothing}|P|,\qquad
+ \min\varnothing=\infty.
+\]
+These are minimum certificates for the \emph{assignment verifier}. A successful $P$ is a finite-domain implicant, related to shortest Boolean implicants \cite{umans}. A failing $P$ rules out only its extensions. Global UNSAT is exactly $\tm=0$. When the algorithm reads a partially hidden \emph{formula}, its answer is forced when all legal completions of that formula give the same decision.
+
+\head{Resource accounting}
+For a fixed-width explicit comparison array with a constant number of addresses per slot, $N=\Theta(n^2\log n)$ bits. The indexed witness uses $2n\lceil\log_2n\rceil$ bits for values and successful columns. On a well-formed random-access array, checking it takes $O(n)$ slot reads and bounded-size arithmetic operations. A full scan costs $O(n^2)$ such operations. Exact arithmetic costs $\operatorname{poly}(\log n)$ bit operations per slot. Every lower bound below specifies whether it charges queries, listed conflicts, or circuit gates.
+\head{Decision and enumeration}
+Scanning all $n^n$ assignments gives a decision upper bound of $O(n^{n+2})$ slot evaluations. For explicit enumeration all $n^n$ candidate tuples may be solutions, as when every slot is $x_i=x_i$. Writing the tuples then needs $n^{n+1}\lceil\log_2 n\rceil$ bits using fixed-width coordinates. Neither the candidate count nor the output length lower-bounds the time to decide existence.
+\newpage
+\titleline{2. The five-variable puzzle}
+For $A,B,C,D,E\in[5]$, the user's five rows are
+\[
+\begin{aligned}
+C_1&=(A>B\lor B>C\lor C>A\lor B>A\lor B>D),\\
+C_2&=(A>E\lor B>E\lor D>C\lor B=D\lor A=B),\\
+C_3&=(D>B\lor D>C\lor D=C\lor D=B\lor A>E),\\
+C_4&=(A+B=D\lor D+C=E\lor E-D=B\lor C-B=A\lor A>B),\\
+C_5&=(B-A=D\lor E-C=D\lor A+B=D\lor C-D=E\lor D-C=B).
+\end{aligned}
+\]
+\claim{Theorem 1.} The unique smallest successful partial assignment is
+$(B,C,D)=(1,2,3)$. In particular $\tp=3$.
+
+\claim{Proof.} For these values, $C_1$ contains $A>1$ or $2>A$, rows 2 and 3 have $D>C$, row 4 contains $A=1$ or $A>1$, and row 5 has $D-C=B$. All 25 values of the pair $(A,E)$ work.
+
+\claim{Why three variables are necessary.} Every alternative of $C_5$ has the form $u+v=w$ with distinct variables. If at least one remains free, it covers at most one fifth of the completions. If two or more remain free, it covers strictly less. With an addend fixed, one endpoint of the other addend's range overflows. With the sum fixed, at most four positive ordered pairs work. The all-free case follows by conditioning on one addend.
+
+If no alternative is fixed true, to cover the full set all five must therefore depend on exactly one free variable each and cover disjoint fifths. Two tests on different free variables would intersect. Thus a single common free variable would have to occur in all five tests. Only $D$ does, and the other four variables would have to be fixed. Hence fixing at most three variables can guarantee $C_5$ only by fixing an entire true alternative. Its support must be $ABD$, $CDE$ or $BCD$.
+
+\claim{Case $ABD$.} Taking $C=E=5$ in $C_3$ forces $D\ge B$. Then $C_1$ forces $A\ne B$ by taking $C=B$. With $C=E=5$, row 2 now forces $B=D$. Neither $B-A=D$ nor $A+B=D$ is possible.
+
+\claim{Case $CDE$.} Set $A=B=C$ in row 1 to force $C>D$. Set $A=1,B=5$ in row 3 to force $D\ge C$, a contradiction.
+
+\claim{Case $BCD$.} Row 5 forces $D=B+C$. If $B=C$, taking $A=B$ kills row 1. With $E=1$ and $A\le B$, row 4 forces $A\in\{C,C-B\}$. Thus $[B]$ lies in this pair. $B\ge3$ is impossible, and for $B=2$ the two numbers differ by 2 so cannot cover 1 and 2. Hence $B=1$, $C=2$ and $D=3$.\done
+\newpage
+\titleline{3. Minimum and worst-case certificates}
+\claim{Theorem 2.} The sample has $\tm=2$. Its worst-case deterministic query complexity for classifying an unknown numerical assignment is exactly five, on both successful and failing inputs.
+
+\claim{Proof.} Fix $B=D=5$. In row 5 the first and third alternatives force $A=0$, the second forces $E>5$, the fourth forces $E\le0$, and the fifth forces $C=0$. No singleton suffices, as proved by the complete enumeration below. The following two assignments are sensitive to every coordinate.
+\begin{center}
+\begin{tabular}{lcrrrrr}\toprule
+Original tuple & Result & $A'$ & $B'$ & $C'$ & $D'$ & $E'$\\\midrule
+$(1,2,2,2,4)$ & Pass &2&3&1&1&1\\
+$(2,1,1,4,1)$ & Fail &3&2&3&2&5\\\bottomrule
+\end{tabular}
+\end{center}
+Each entry gives a replacement for just that coordinate which reverses the outcome. A skipped coordinate would leave two indistinguishable inputs. Five probes suffice.\done
+
+\head{Exhaustive finite proof}
+For each support $J$ and value tuple $v$, count solutions whose projection onto $J$ equals $v$. A count of $5^{5-|J|}$ forces success, a count of zero forces failure, and every other count is mixed. The script visits all $6^5$ partial assignments including the empty one.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+Fixed & Partial assignments & Force success & Force failure & Mixed\\\midrule
+0&1&0&0&1\\
+1&25&0&0&25\\
+2&250&0&4&246\\
+3&1,250&1&158&1,091\\
+4&3,125&136&1,438&1,551\\
+5&3,125&582&2,543&0\\\bottomrule
+\end{tabular}
+\end{center}
+The four minimum failed restrictions all have $B=5$, together with exactly one of $C=4$, $C=5$, $D=5$, or $E=1$. The independent arithmetic rearrangement in the checker agrees on all 3,125 complete assignments.
+\head{Clause effects}
+In the displayed order the survivor counts are $3125,3050,2585,2341,1331,582$. Deleting rows 1 through 5 separately restores $15,67,32,218,749$ solutions respectively. Hence 1,081 assignments fail exactly one clause, and every row changes the exact solution set. The example witness $(1,3,2,4,5)$ can be verified by $B>C$, $D>C$ and $A+B=D$.
+\newpage
+\titleline{4. An extremal family with one solution}
+For $n\ge 3$, number the variables around a circle, choosing a starting position to break ties. Use the following $n$ rows of exactly $n$ chains each.
+\[
+ C_i=(1=x_i\le 1)
+ \ \lor\ \bigvee_{j<i}(1<x_j\le x_i)
+ \ \lor\ \bigvee_{j>i}(1<x_j<x_i).
+ \tag{1}
+\]
+Call the first chain the anchor. Off-diagonal chain $i\to j$ requires $x_j>1$ and a strict decrease from $(x_i,i)$ to $(x_j,j)$ in lexicographic order.
+
+\claim{Theorem 3.} The all-ones assignment is the unique solution. Every other assignment violates exactly one row. All $n$ rows are necessary, all $n^2$ slots are locally indispensable, and $\tp=n$.
+
+\claim{Proof.} Every anchor holds at all ones. Otherwise, among variables greater than 1 let $s$ be the smallest value and let $i$ be its first position. The anchor of row $i$ fails and no smaller eligible pair exists. Every other position with a value above 1 can use the chain pointing to $i$. Every position with value 1 satisfies its anchor. Precisely row $i$ fails.
+
+Changing $x_i$ alone from 1 to 2 shows the need for row $i$. The anchor is uniquely successful in its row at all ones. To isolate the alternative pointing to $j$, take $x_i=3,x_j=2$, with all others 1. A partial assignment fixing fewer than $n$ positions has at least $n$ completions, so it cannot force a unique solution.\done
+\head{The exact number of near-solutions}
+Define a near-solution as an assignment failing exactly one row. For fixed $i$, an assignment failing row $i$ has $x_i=s>1$. Earlier positions use 1 or a value above $s$. Later positions may also use $s$. The number restored on deleting row $i$ is
+\[
+ H_i=\sum_{s=2}^{n}(n-s+1)^{i-1}(n-s+2)^{n-i}.
+\]
+The disjoint failure sets partition all non-solutions. In particular
+\[
+              \sum_{i=1}^{n} H_i=n^n-1.
+\]
+This is the maximum possible among satisfiable instances. For $n=5$ the resulting 3,124 near-solutions belong to the constructed family, distinct from the user's example.
+\boxnote{The same extremal properties that motivated a time lower bound come with a short proof. The first minimum above 1 identifies a failed row directly. The unique successful tuple can be written immediately for the promised family.}
+\newpage
+\titleline{5. An adversarial change to one anchor}
+Choose positions $s\ne h$ and replace the anchor in row $s$ by
+\[
+                         (1=x_s<x_h).
+ \tag{2}
+\]
+This strengthens the old anchor and excludes all ones. Denote the resulting formula by $U_{n,s,h}$. Its $n^2$ alternatives remain locally indispensable. The new anchor alone succeeds in its row when $x_s=1,x_h=2$. All other local examples on page 4 still work.
+
+\claim{Theorem 4.} The marked formula is minimally unsatisfiable. The worst-case number of adaptive deterministic slot queries to distinguish (1) from (2) with unknown row-wise permutations and unknown marked row is exactly $n^2$ on each outcome.
+
+\claim{Proof.} Remove row $s$ and use all ones. To remove row $i\ne s$, set $x_i=2,x_s=3$ and the rest to 1. Row $s$ points to $i$ and every other retained row uses its anchor. Thus every proper subset is feasible.
+
+Now hide the location of the anchor independently within every row. On the first $n-1$ distinct queries of any row return its off-diagonal chains without repetition. On its last query reveal its normal anchor unless this is the last row completed. Until that final query there is an unrevealed anchor. All normal anchors give SAT, while marking just one unseen anchor gives UNSAT. Both are legal completions. This proves the lower bound, and reading the array suffices in this query model. The answers also distinguish a singleton solution set from the empty set. Thus the same bound holds for retrieving the exact solution set or its size.\done
+
+\head{Explicit lists of conflicts}
+A selection picks one slot in every row. A partial selection specifies slots in only some rows. It is a \emph{conflict} if no numerical assignment satisfies the selected chains alone. A refutation in this format is a list of conflicts such that every one of the $n^n$ selections extends a listed conflict. Write $Q(U)$ for the minimum list length.
+ 
+Even two chosen slots can conflict. For example $i\to j$ requires $x_j>1$, whereas the anchor of $j$ requires $x_j=1$. Every singleton is feasible, so the minimum conflict size is exactly two. Counting by minimum size alone gives only $Q\ge n^2$.
+\boxnote{The larger bound comes from many complete selections that cannot share a conflict. This remains true with all variable pairs present, no duplicated chains within any row, and a minimum conflict size of just two.}
+\newpage
+\titleline{6. A quadratic algorithm for an entire family}
+Keep all ordered pairs $i\ne j$. Independently allow each to use either of two chains
+\[
+   1<x_j<x_i \quad\text{or}\quad 1<x_j\le x_i .
+\]
+Let $G$ have the $n$ variables as vertices and precisely the \emph{weak} arrows $i\to j$ as its directed edges. There are $2^{n(n-1)}$ possible comparison patterns. Denote the ordinary formula by $F_G$ and its marked version (2) by $U_{G,s,h}$. Here $n\ge3$.
+
+\claim{Theorem 5.} The following three conditions are equivalent.
+\[
+ G\text{ is acyclic}\quad\Longleftrightarrow\quad
+ S(F_G)=\{(1,\ldots,1)\}\quad\Longleftrightarrow\quad
+ S(U_{G,s,h})=\varnothing .
+\]
+\claim{Proof.} Call a position active when $x_i>1$. In any solution, each active position needs an arrow to another active position of equal or smaller value. Following such arrows must eventually repeat a vertex. No strict decrease is possible along the resulting cycle, so it lies in $G$. The marked anchor excludes the all-ones tuple.
+
+Conversely, given a directed cycle in $G$, assign 2 to its vertices and 1 elsewhere. This is a second solution of $F_G$. If $s$ is on the cycle the same tuple satisfies the marked formula. Otherwise raise $x_s$ to 3. It can point to any cycle vertex using either type of chain. Every remaining inactive row has its ordinary anchor.\done
+
+\head{Which patterns maximize near-solutions?}
+Suppose $F_G$ has a unique solution and every other assignment fails just one row. Then $G$ is acyclic. Set only $x_i=x_j=2$ above 1. Without an edge in either direction both rows would fail. Thus every pair has exactly one directed edge. Conversely any such acyclic orientation has a total order with all arrows pointing earlier, giving (1) after relabeling. There are exactly $n!$ such patterns.
+
+\head{Decision cost with one input bit per ordered pair}
+Repeatedly delete vertices with no outgoing weak edge. A nonempty remainder contains a cycle. Maintaining edge counts and predecessor lists takes $O(n^2)$ word operations including input. For a matching order lower bound, take all arrows to earlier vertices weak, all others strict. Any one of the $\binom n2$ strict signs can be changed to weak to create a two-cycle. A correct deterministic decider must probe them all on this UNSAT input. Changing the last such sign yields a SAT input with the same earlier answers.
+\boxnote{Thus the marked problem takes $\Theta(n^2)$ deterministic bit probes in the worst case on either outcome. The next result applies to \emph{every} unsatisfiable member of this family.}
+\head{Exact stopping conditions for the marked formula}
+Let $G_-$ contain the confirmed weak arrows and $G_+$ also include every unread arrow. Both extremes are legal. Monotonicity and Theorem 5 force SAT exactly when $G_-$ has a cycle, and force UNSAT exactly when $G_+$ is acyclic. A shortest cycle thus gives the minimum SAT certificate. Every UNSAT input has minimum certificate size $\binom n2$. At least one direction of every pair must be confirmed strict. A vertex order with weak arrows pointing earlier attains this by revealing all forward directions as strict.
+
+For the exact solution set, all $n(n-1)$ bits can be necessary. At the all-weak input, set $x_i=x_j=2$ and all other values to 1, raising $x_s$ to 3 if $s$ is outside the pair. Changing only $i\to j$ to strict destroys this solution.
+\newpage
+\titleline{7. An exact factorial lower bound}
+\claim{Theorem 6.} For $n\ge4$, every acyclic $G$ and $s\ne h$ satisfy
+\[
+ \boxed{Q(U_{G,s,h})=1+n(n-1)+
+       \sum_{k=2}^n {n\choose k}(k-1)! .}
+\]
+\claim{Upper bound.} Encode a full selection by a function $f:[n]\to[n]$. A fixed point denotes an anchor, and otherwise $i\to f(i)$ is the chosen chain. List the conflicting pair of anchors at $s,h$. Also list $i\to j$ together with the anchor of $j$ for each $i\ne j$. Finally list each directed simple cycle of length at least two. A cycle must contain a strict step, since $G$ is acyclic. There are $(k-1)!$ cyclic orders on each set of $k$ vertices. Every full selection has all anchors, an arrow into an anchor, or a directed cycle. This proves coverage.
+
+\claim{Lower bound.} Build a set of full selections such that any two have jointly feasible \emph{common slots}. A conflict covering both would lie in those slots, which is impossible. Use one selection per item in the upper bound.
+
+\claim{Anchors.} Include the all-anchor selection.
+
+\claim{Ordered pairs.} For each $i\ne j$ include the selection with anchor $j$, arrow $i\to j$, and all other vertices pointing to $i$. Any conflict in it contains both the anchor and the arrow. Indeed, dropping the arrow allows $x_j=1,x_i=2$ and all others 3, including the case of a marked anchor since $h\ne s$. Dropping the anchor allows $x_j=2,x_i=3$ and all others 4. The required pair occurs in no other selected example. The all-anchor example shares at most one anchor with any other example.
+
+\claim{Cycles.} For each directed simple cycle select its arrows. If there is one outside vertex choose its anchor. If there are two or more, point all of them to a single cycle vertex. There is no arrow into an anchor, so no ordered-pair example shares its required pair. Distinct cycle examples have acyclic common arrows, since each contains only its designated cycle.
+
+Every directed path of common arrows has length at most $n-2$. Indeed, any example with a cycle of length $k\le n-2$ has simple paths of length at most $k$. A cycle of length $n-1$ with one outside anchor also has the required bound. Finally two distinct Hamiltonian cycles cannot share a path of length $n-1$, since the closing edge would be forced.
+
+Assign each vertex 2 plus its common path length to a sink. This stays in $[n]$ and gives strict descent on every common arrow. A shared anchor, if present, is isolated. Set its variable to 1. If it is marked then $h$ still has value at least 2. Thus every pair of examples shares only feasible slots.\done
+
+\head{Adaptive trees and fractional covers}
+A decision tree that branches on the selected columns and ends each leaf with one fixed conflict needs at least $Q$ leaves. Its leaf labels form a cover. Even a fractional cover, with nonnegative weights summing to at least one around each selection, has total weight at least $Q$. Sum these constraints over the packed selections. No conflict is counted twice.
+\newpage
+\titleline{8. Why the factorial bound does not transfer}
+Dividing the cycle sum by $(n-1)!$ and putting $j=n-k$ gives
+\[
+ \sum_{j=0}^{n-2}\frac{n}{(n-j)j!}\ \longrightarrow\ \sum_{j\ge0}\frac1{j!}=e.
+\]
+Indeed $n/(n-j)\le j+1$ and $(j+1)/j!$ is summable. The polynomial terms disappear in the ratio. Thus $Q\sim e(n-1)!$. This is superpolynomial in the original explicit array length $N=\Theta(n^2\log n)$.
+\head{Theorem 7. A polynomial resolution refutation}
+Assume $G$ is acyclic and the formula is marked.
+Use Boolean indicators $X_{it}$ for $x_i=t$ and $W_{ij}$ for selecting slot $j$ in row $i$, numbered by its destination, with $j=i$ the anchor. Use at least one value and one choice per row, and at most one value per variable. Include the following direct implication clauses.
+\[
+\begin{aligned}
+ &\neg W_{ii}\lor\neg X_{it} &&(t>1),\\
+ &\neg W_{ss}\lor\neg X_{h1},\\
+ &\neg W_{ij}\lor\neg X_{it}\lor\neg X_{ju}
+  &&(i\ne j,\ (t,u)\text{ fails chain }i\to j).
+\end{aligned}
+\]
+The encoding has $O(n^4)$ clauses. At most one choice per row is optional. This encoding is satisfiable exactly for satisfying numerical assignments with successful slots.
+
+\claim{Proof.} Derive $\neg X_{it}$ for $t=2,\ldots,n$, in increasing order of $(t,r(i))$, where $r$ orders the vertices so every weak arrow points to an earlier vertex. Such an order follows from the deletion algorithm on page 6. For $j\ne i$, resolve the at-least-one value clause for $j$ against one clause per possible value $u$. For an inadmissible pair use the displayed three-literal clause. For an admissible pair $u>1$ and $(u,r(j))<(t,r(i))$, so the unit $\neg X_{ju}$ is already available. This gives $\neg W_{ij}\lor\neg X_{it}$. The anchor supplies this directly for $j=i$. Resolving all $n$ possibilities against the choice clause gives the desired unit.
+ 
+After $n(n-1)$ units, all $X_{i1}$ follow. These eliminate every off-diagonal choice in row $s$ and the marked anchor, yielding the empty clause. The stated order uses
+\[
+ n(n-1)\big[n(n-1)+n\big]+n(n-1)+2(n-1)+1+n
+ =n^4-n^3+n^2+2n-1
+\]
+binary resolution steps, excluding axioms. Writing every intermediate clause and its indices is still polynomial. The checker generates and replays these steps.\done
+\boxnote{Thus no polynomial-size conversion of every short refutation into an explicit conflict list can hold for this family. A single derived fact can participate in many later deductions.}
+\newpage
+\titleline{9. How hard is it to recognize the threshold?}
+These are classification results for the general square input, allowing repetitions, bounded arithmetic and constants. A test $x=1$ or $x=2$ encodes a Boolean literal when $x\le 2$. From 3-SAT \cite{trevisan}, use one row to restrict each variable and one row per input clause. Add unused variables and pad by repetition to make the array square. This proves NP-hardness. The certificate on page 1 gives NP membership. Complementing gives coNP-completeness of nonexistence.
+\head{Theorem 8. The endpoint is DP-complete}
+An axis line fixes all coordinates but one and lets the remaining one range over all $n$ values. A successful partial assignment of size less than $n$ contains an axis line of solutions, and conversely. An entire line can be certified with $n$ direct checks. Therefore
+\[
+    \{\tp=n\}=\{S(I)\ne\varnothing\}\ \cap\
+    \{\text{no axis line lies in }S(I)\}.
+\]
+This is in $\DP$, the class of intersections of an NP language with a coNP language. The two languages can be different.
+
+\claim{Hardness.} Reduce from the DP-complete paired CNF problem $(A\in\SAT,B\in\UNSAT)$ \cite{dp}. Rename variables so $A$ and $B$ use a common pool of $p$ Boolean variables. Let $m$ be their total clause count. Use $p$ coordinates restricted to $\{1,2\}$, a switch $s\in\{1,2\}$, and $2(m+1)$ further coordinates in pairs $(u_j,v_j)$. Thus $n=p+1+2(m+1)$.
+ 
+Enforce every clause of $A$ when $s=1$ by adding the disjunct $s=2$. Enforce $B$ when $s=2$ in the opposite way. For each additional pair impose $(s=2)\lor(u_j+v_j=2)$. Positivity fixes both to 1 on the first branch. This uses $p+1+m+(m+1)=n-1$ rows. Repeat a row and pad each row with copies of its alternatives.
+ 
+If $B$ is satisfiable the second branch has a full axis line. If $B$ is unsatisfiable, only the first branch can succeed and no coordinate can traverse $[n]$. Hence $\tp=n$ exactly when $A$ is satisfiable and $B$ is not.\done
+\head{A known solution does not settle maximality}
+Choose $A$ to force each Boolean variable to 1. The all-ones assignment is a known solution. Now $B$ unsatisfiable gives a unique solution and $\tp=n$, while $B$ satisfiable gives $\tp\le p+1$. The endpoint with a valid supplied witness is coNP-complete, and asking for even one free coordinate is NP-complete. The latter statement also holds without the promise.
+\newpage
+\titleline{10. The general threshold has two quantifiers}
+\claim{Theorem 9.} With the budget $t$ supplied as input, deciding $\tp(I)\le t$ is $\Sigma_2^p$-complete, even if a satisfying assignment is supplied. Here the sought partial assignment may differ from that supplied witness.
+
+\claim{Membership.} Guess at most $t$ assigned coordinates and their values. Universally quantify the remaining values and test the formula. Both quantifier blocks have polynomial bit length. A supplied witness can be checked separately in polynomial time.
+
+\claim{Hardness.} Start with $\exists u\,\forall v\,D(u,v)$, where $D$ is a disjunction of conjunctions of at most three Boolean literals. This is the standard second-level problem \cite{ph}. To obtain this form from a general Boolean matrix, encode a counterexample to the matrix by a 3-CNF with existential gate variables, then negate that CNF and put the gate variables in the universal block.
+ 
+Add a universal bit $w$ and replace $D$ by $w\lor D$. This preserves truth and gives a known passing assignment at $w=\mathrm{true}$. Use numerical 1 for false and 2 for true. Force each of the $p$ existential coordinates into $\{1,2\}$ by one mandatory row $u_i\le2$. Set $t=p$.
+
+Use one additional disjunctive row. It accepts any universal coordinate exceeding 2, or $w=2$, or any satisfied term of $D$. To express a Boolean conjunction, let $b_i\in\{1,2\}$ be the required value at its $i$th occurrence and put $\sigma_i=1$ for $b_i=2$, $-1$ for $b_i=1$. On Boolean inputs the single equality
+\[
+             \sum_i\sigma_i x_i =\sum_i\sigma_i b_i
+\]
+is true exactly when all terms have their required values. Each signed summand is bounded above by its target. For three positive occurrences use $x+y=6-z$. For two positive use $x+y=3+z$. For one positive use $x=y+z$ and for zero positives use $x+y=3-z$. Shorter terms may repeat occurrences.
+ 
+Choose $n$ polynomially large enough for all coordinates, rows and the longest row, with $n\ge6$. Repeat existing alternatives and rows to fit the square. Extra variables are unrestricted.
+ 
+Every successful restriction of size at most $p$ must fix all $u_i$, since an unfixed one can be set to 3. The entire budget is spent. Thus the remaining universal Boolean choices test exactly the quantified formula, with non-Boolean values handled by the escape alternatives. Conversely any successful existential string fixes $p$ coordinates and forces the whole instance.\done
+
+\boxnote{The condition $\tp\le n-1$ has a short line certificate. The general threshold can leave a growing block of universal coordinates. The two classifications are consistent.}
+\newpage
+\titleline{11. Charging internal Boolean gates}
+The following bound applies to a specified binary encoding of the whole problem. It is independent of the marked family's conflict count. We give the gate-elimination argument explicitly, following the general method in \cite{gate}.
+
+\claim{Projection lemma.} Suppose a Boolean function has $M$ independent data bits and control inputs. For each data bit a setting of the controls makes the output that bit or its complement for every data string. Every fan-in-two Boolean circuit computing this function needs at least $2(M-1)$ binary gates, with arbitrary fan-out, constants and free negations.
+
+\claim{Proof.} Induct on circuit size, the case $M=1$ being trivial. Simplify unary and redundant gates. If one data bit feeds two distinct gates, fixing it removes both. The remaining $M-1$ projections survive. Otherwise every data bit has one use. Choose the earliest gate fed directly by data. It cannot merge two such bits, since later computation would see that pair through one bit and could not recover both on demand. The two requested projections would require four distinct pairs of outcomes from just two states.
+ 
+Its other input is a control-only function $h$. A nonlinear two-input gate has a setting of its data bit that makes it constant. This removes the gate and a successor, as the gate cannot be the output for $M\ge2$. Again $M-1$ projections survive. In the remaining case the gate is XOR up to negations. Replace its output by a new data input $d'=d\oplus h$ absorbing any complement into $h$. At each fixed control setting this is a bijection, so all $M$ projections survive up to complementation with one fewer gate. Induction proves the bound.\done
+\head{Application to the explicit array}
+Consider a pure array of three variable identifiers and two 3-bit comparison fields per slot. Let $b=\lceil\log_2 n\rceil$, $N=n^2(3b+6)$. Number identifiers from 0. Set $L=\lfloor\log_2(n/\log_2 n)\rfloor$. Reserve three disjoint aligned identifier blocks of size $q=2^L$ and two reference variables $\ell<h$. For sufficiently large $n$, use $3q+1$ guard rows to force $\ell<h$ and pin each block variable to $\ell$ or $h$, selectable separately. Repeat each guard chain in its row. Each remaining slot refers to one variable per block. Its three independent $L$-bit address suffixes are data.
+ 
+To read any target bit, make all block values low except in its block, where an index with that bit set means high. At most one operand per slot is high. Disable competitors in the target row by $a<b<c$, which needs three distinct levels. For operands $a,b,c$ use the corresponding column below.
+\[
+\begin{array}{lccc}
+\text{Position read}&1&2&3\\
+\text{Target slot}&a>b=c&a<b>c&a=b<c\\
+\text{All slots in other unguarded rows}&a\ge b=c&a\le b\ge c&a=b\le c
+\end{array}
+\] Thus the output projects the requested bit. All addresses remain valid. The lemma gives
+\[
+       2\big[3n(n-3q-1)L-1\big]=(2-o(1))N
+\]
+binary gates for SAT and its complement. This is linear in input length. XOR gates count here, unlike a multiplicative-complexity bound.
+\newpage
+\titleline{12. Testing the proposed contradiction}
+\claim{Hypothesis.} Suppose $\PT=\NP$. A polynomial-time decider for the explicit puzzle then exists. The polynomial hierarchy also collapses to $\PT$, so the threshold classifications on pages 9 and 10 remain consistent with the hypothesis.
+
+\claim{Proposed transfer.} One might try to turn a polynomial-time UNSAT decision into a polynomial-length explicit list of inconsistent partial selections. In particular, a transfer polynomial in the instance size and the length of a shared proof would contradict Theorem 6.
+
+\claim{Failure of the transfer.} Theorems 6 and 7 disprove the latter conversion even on the same family. The unsatisfiable marked instances admit a polynomial number of resolution steps and a direct minimum argument, while a list needs $\sim e(n-1)!$ conflicts. A general decider could recognize the template by checking the rows, then handle all $2^{n(n-1)}$ sign patterns with the quadratic cycle algorithm. Thus the conflict count by itself imposes no corresponding lower bound on general decision time.
+ 
+The circuit argument charges actual computation, but yields only a linear bound. There is no valid step here deriving a superpolynomial lower bound for every deterministic decider. Nor has a separation overcoming relativization \cite{bgs} and algebrization \cite{aw} been established. The unconditional conclusions concern the stated models. No priority claim is made.
+\head{Finite audit}
+The original finite study checked the sample, the extremal construction, both sides of the cover equality on small instances, the resolution inferences, the signed-triple tests and the projection truth tables. In the table, conflicts are counted as list entries and resolution is counted in binary inferences excluding axioms. Column sizes compare different models.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$n$ & Complete selections & Minimum list & Packing pairs tested & Resolution steps\\\midrule
+4 & 256 & 33 & 528 & 215\\
+5 & 3,125 & 105 & 5,460 & 534\\
+6 & 46,656 & 440 & 96,580 & 1,127\\
+10 & $10^{10}$ & 1,112,164 & & 9,119\\
+80 & $\approx1.77\,10^{152}$ & $\approx2.46\,10^{117}$ & & 40,454,559\\\bottomrule
+\end{tabular}
+\end{center}
+Cover entries and packing pairs are exhaustively checked for $n=4,5,6$. The resolution checker replays $n=4,5,6,10$. The counts at $n=80$ follow from the formulas. The packing tests use both the ordered and all-strict patterns, with $s=n,h=1$. Each pair count is per pattern. The graph test covers all 64 patterns for $n=3$ and all 4,096 for $n=4$, giving 25 and 543 marked UNSAT cases respectively. The stopping conditions agree with the possible outcomes of all completions on all $3^6$ and $3^{12}$ partially known inputs. The script is standalone. Its optional \texttt{--solutions} argument takes the prior five-variable CSV to cross-check the 582 records. An empty table cell indicates a check that was not run.
+\newpage
+\titleline{Sources and proof provenance}
+The symmetric puzzle and five-variable example come from the problem statement. The earlier comparison and arithmetic notes supplied the common domain, the slot model and the original literal-selection cover. This note uses minimum positive and negative certificates for the assignment predicate. The text gives proofs of the ordered-minimum construction, cycle test, packing count, resolution derivation, restricted reductions and gate argument.
+ 
+The earlier research records on cube certificates and the distinction between oracle access and explicit computation motivated the separate accounting of witnesses, queries, proof lines and gates. The following records identify the background for this work.
+\begin{center}
+\begin{tabular}{p{.19\linewidth}p{.70\linewidth}}\toprule
+Record & Role in this note\\\midrule
+\href{https://github.com/j15marti/pnp/blob/bb49be4eda0e084e6b486ed138598ed0eb595968/research/agents/tmr-1/2026-11-14_0816_TMR1_CUBE_CERTIFICATE_COST_BARRIER022.md}{TMR-1/022} & Distinguish the cost of inspecting coordinates from later computation.\\
+\href{https://github.com/j15marti/pvsnp/blob/1ce78b3ecc74934f290e528146dfb1e7d53881d6/research/three_spine_agents/B4_lsc_resource_transfer/2026-12-13_042947Z_certificate_defect_aggregate_quotient.md}{B4, 13 Dec.} & Avoid inferring an unrestricted circuit bound from a constrained representation.\\
+22 Dec. review & Check that a proposed transfer does not already assume the desired separation.\\\bottomrule
+\end{tabular}
+\end{center}
+\clearpage\setcounter{page}{1}\renewcommand{\thepage}{B-\arabic{page}}\fancyfoot[L]{\small\sffamily Appendix B\quad / \quad Cumulative memory}
+\restoregeometry\setlength{\parskip}{5.4pt}\renewcommand{\arraystretch}{1.22}
+
+\topic{01 \quad PRINCIPAL RESULT}{The cost of retaining a GCR witness}
+{\large\color{sea}An exact cumulative information bound for satisfiable search\par}
+\medskip
+A solver may generate any satisfying assignment, vary its memory from one read to the next and decide for itself when to write each value. How much information about the input must it retain over the course of the computation?
+
+\boxnote{\term{Sharp bound for complete values.} For the explicit cyclic family below, let $A$ consist of $d$ independent uniform values modulo a prime $8d<p<16d$. Let $M_t$ be the entire state just before input probe $t$. In the exact deterministic model,
+\[
+ \min_{\text{correct solvers}}\ \sum_t \mi(A;M_t)
+       =\binom d2\log_2p.
+\]
+The sum counts bits retained across probe boundaries. Its value is exact in the model that allows free local computation and a final burst of output.}
+
+\sect{What forces the cost}
+Every designated output reveals which of two linear equations the solver chose to satisfy. Any $r$ such equations are jointly uniform if at least $r$ numerical inputs are still free. Restarting a solver on fresh data turns this fact into a lower bound on the information that its actual state supplies. Counting overlapping portions of the execution gives an additional cost for outputs written far apart.
+
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Setting & Consequence proved here\\
+\midrule
+Complete values, variable memory & Exact minimum and a schedule penalty, pp.~4--5\\
+Bits committed in any order & $\Omega(d^2\log d)$, p.~6\\
+Readable external storage & Charge information imported across cuts, p.~7\\
+Bit-addressed input variant & $\Omega(d^2\log^2d)$, p.~8\\
+Additional public polynomial labels & Sharp leading term for bit writes, pp.~9--10\\
+Separate whole-value writes & At least $d^2\log p$ bit-steps, p.~12\\
+Fan-in two circuits, arbitrary sharing & Joint entropy across gate windows, p.~13\\
+\bottomrule
+\end{tabular*}
+\endgroup
+
+\sect{Scope and antecedents}
+The established matrix--vector bounds include time--space tradeoffs \cite{ab} and cumulative memory of $\Omega(d^2\log|\F|)$ for many fixed transforms \cite{bk}. Here the solver has alternative, recursively constrained answers. The arguments study state entropy, the placement of writes, and the exact limit of this method for that relation. No historical priority claim is made.
+
+The same construction admits an efficient control algorithm. A time separation requires a source of superpolynomial cost beyond the information retained here. All logarithms below are base two unless marked otherwise.
+
+\topic{02 \quad CONSTRUCTION}{A satisfiable ring with many answers}
+Fix $d\ge 3$ and a prime $8d<p<16d$. Let $K\ge 2$ be a power of two with $K=O(\log d)$. Take $K=2$ for the simplest case. For growing menus take $K$ to be a power of two of order $\log d$. Values below use zero-based codes. A stored code $v$ means the GCR variable has value $v+1$.
+
+\sect{Two rows per coordinate}
+The formula pins $d$ variables to the supplied $a_j\in\F_p$. Define $2d$ candidate values by
+\[
+ C_{rj}=(r+j)^{-1}\ \text{in }\F_p,\qquad
+ Z_i^b=\sum_{j=1}^d C_{2i-1+b,j}a_j\pmod p,\quad b\in\{0,1\}.
+\]
+Use representatives $0,\ldots,p-1$. For each $i$, choose a slack $s_i\in\{0,\ldots,K-1\}$ and set $w_i=s_i\bmod 2$. Require $H(w)=1$, where $H$ is a supplied satisfiable Boolean formula. Taking $H$ identically true gives satisfiable instances for every input. Write $S(H)$ for its set of satisfying assignments.
+
+Form the two numerical candidates
+\[
+ v_i^b=K(2Z_i^b+b)+s_i,\quad
+ L_i=\min_b v_i^b,\quad U_i=\max_b v_i^b,\quad
+ \theta_i=K(p+w_i\lfloor p/2\rfloor).
+\]
+They are distinct since their quotient by $K$ has different parity. Indices wrap around the ring. Impose the comparison clauses
+\[
+ (Y_{i+1}<\theta_i\ \lor\ Y_i=U_i)
+ \ \land\
+ (Y_{i+1}\ge\theta_i\ \lor\ Y_i=L_i).
+\]
+Thus the next value determines which candidate is selected. The selected coefficient row can change as the proposed assignment changes.
+
+\sect{Every permitted slack vector extends}
+For fixed $a,s$ the simultaneous update is monotone on the product of the ordered pairs $\{L_i,U_i\}$. Starting from all lower values produces an increasing sequence with at most $d$ strict steps. Its fixed point satisfies every clause. Since $Y_i\bmod K=s_i$, distinct slack vectors yield distinct projected answers. There are at least
+\[
+ |S(H)|(K/2)^d
+\]
+answers on the $Y$ coordinates, at least $K^d$ when $H$ is identically true. Also $w_i=(Y_i\bmod K)\bmod2$. Consequently any returned $Y$ solves the supplied satisfiable Boolean search instance. This is a witness-preserving embedding. Our numerical lower bound already holds with $H$ fixed and known, even if a satisfying $w$ is supplied for free.
+
+\topic{03 \quad MODEL AND INPUT GEOMETRY}{What can be learned from one output?}
+\sect{The model}
+Hold $H$ and all public parameters fixed. Draw $A$ uniformly from $\F_p^d$. Only the $d$ numerical pins vary. A probe reveals any one $A_j$ at the solver's choice. Repeated probes count. Local computation is free. Each probe transition may emit a finite ordered list of irrevocable, addressed output writes and determine the next state. The initial state is independent of $A$. Exact runs terminate. There is a common finite horizon $T$ for fixed input size, padded with an absorbing halt state.
+
+$M_t$ includes every fact that can affect the future, including control position, pointers, any readable output and timing information except the public probe ordinal $t$. The output in the base model is write-only. Each required position is written once. Bit outputs use fixed-width binary codes of the zero-based values. Count only writes of the designated $Y$ variables in the event argument. Other witness coordinates are still required in the full problem.
+
+Define $\mathcal I=\sum_{t=1}^T\mi(A;M_t)$. For deterministic programs this equals $\sum_t\HH(M_t)$. A prefix-free encoding of states at each ordinal, including halt, with length $\ell_t$ gives
+\[
+ \E\CM=\sum_{t=1}^T\E\ell_t(M_t)\ \ge\ \sum_t\HH(M_t)\ \ge\ \mathcal I.
+\]
+Layer log-width also bounds entropy. For unpadded variable stopping, adding one active/stop bit per layer suffices to convert prefix-free active codes. Results on entropy refer to the specified padded variables throughout.
+
+\sect{Linear independence and forced change}
+Every square submatrix of $C$ is nonsingular. For $k$ columns in $J$, a nonzero linear combination gives the rational function $g(x)=\sum_{j\in J}u_j/(x+j)$. Clearing denominators gives a polynomial of degree at most $k-1$, nonzero by evaluating at $-j$ for a nonzero coefficient. Hence it vanishes on at most $k-1$ of the distinct row indices. No denominator vanishes since $3d<p$.
+
+An equal output $Y_i$ forces equal $s_i$, equal row choice $b_i=\lfloor Y_i/K\rfloor\bmod 2$ and equal $Z_i^{b_i}=\lfloor Y_i/(2K)\rfloor$. If inputs differ on $k\ge1$ pins, equal coordinates give distinct zeros of $g$ for their difference. Thus every pair of valid answers obeys
+\[
+ \boxed{d_H(Y,Y')\ \ge\ d-k+1.}
+\]
+In particular, changing one pin forces all $d$ outputs to change across all witness choices. Every exact solver must inspect all pins before the first complete $Y$ write. Otherwise an unseen pin can be altered while preserving the execution up to that write.
+
+\topic{04 \quad ENTROPY PROOF}{An exact charge for separated writes}
+\term{Restart lemma.} At a fixed probe ordinal start a window from the real state $M$. End it by any rule determined from the state and subsequent transcript $\Pi$. Suppose that when restarted at a fixed state on fresh uniform input, conditional on transcript $\pi$, the fraction of inputs compatible with the commitments in that transcript is at most $2^{-q(\pi)}$. If the true executions always satisfy those commitments, then
+\[
+                 \mi(A;M)\ \ge\ \E q(\Pi).
+\]
+
+\term{Proof.} Let $P$ be the actual joint law and $Q$ the product of the state marginal and a fresh input. Run the same transition rules under both laws. For any off-path simulation, truncate at the common horizon and assign score zero to malformed transcripts. Relative entropy in bits gives
+\[
+\begin{split}
+\mi(A;M)&=\KL(P_{M,A}\Vert Q_{M,A})\\
+ &=\KL(P_{M,\Pi}\Vert Q_{M,\Pi})
+    +\E_{P_{M,\Pi}}\KL(P_{A|M,\Pi}\Vert Q_{A|M,\Pi})\\
+ &\ge \E q(\Pi).
+\end{split}
+\]
+The equality holds because the transcript is a function of the state and input. The true conditional law is supported on a set of fresh conditional probability at most $2^{-q}$, which costs at least $q$ bits of divergence. This step avoids assuming that the true state leaves unseen pins independent. \fin
+
+\sect{The event window}
+Record a P for every probe and a Y for each whole designated output. From the cut immediately before each P, examine the next $d$ events including that P, or stop at the end of the run. Let $r_t$ be the number of Y events in this window. A halted cut has $r_t=0$.
+
+With $h$ probes, at least $d-h\ge r_t$ numerical pins remain free under the fresh law conditional on the transcript. Indeed the transcript fixes only the queried values, including when the queries are adaptive. Each proposed word names one matrix row and a required field value. Their joint chance is $p^{-r_t}$ by the submatrix argument, even if every other constraint is waived. Thus $\mi(A;M_t)\ge\E r_t\log p$.
+
+\sect{Count the overlaps exactly}
+Let $F$ count unordered pairs of Y writes whose positions in the event string differ by at least $d$. Each Y has $d-1$ preceding positions since all $d$ pins precede the first Y. Its contribution to $\sum_t r_t$ is the number of P events among these positions. Subtracting the close Y pairs gives the pathwise identity
+\[
+ \sum_t r_t=d(d-1)-\left(\binom d2-F\right)=\binom d2+F.
+\]
+Therefore $\mathcal I\ge [\binom d2+\E F]\log p$. \fin
+
+\topic{05 \quad VARIABLE MEMORY}{Peak space controls the cost of delay}
+\sect{Exact upper bound}
+Read the inputs in order, storing the first $t-1$ values before probe $t$. At the final probe a transition has access to all $d$ values. Compute and emit a complete solution on that transition. The state entropies are $0,\log p,\ldots,(d-1)\log p$. Their sum is $\binom d2\log p$. Fixed-width state codes of length $\lceil(t-1)\log p\rceil$ add less than $d$ bits in total. This upper bound uses a nonuniform transition table with free local processing. Page 11 discusses its uniform counterpart.
+
+\sect{Small peaks force a larger sum}
+Assume at most $2^S$ possible states before every probe. For $0\le k\le d-1$ let
+\[
+ \delta_k=\min\{1,T2^Sp^{-(k+1)}\}.
+\]
+At any cut, fix one restart state. The fresh-input probability of at least $k+1$ valid complete writes within the event window is at most $p^{-(k+1)}$, by summing over transcripts. Every real input reaching this state and writing that many words is among those successful restarts. Union over possible states and cuts to obtain $\Pr[\max_t r_t>k]\le\delta_k$.
+
+On the complementary event, the $j$th Y has at most $\min(j-1,k)$ earlier Y writes among the preceding $d-1$ events. To see the $k$ bound, take the last P at or before the first position in that interval. A window of length $d$ from that P covers at least as many Y events. If the P lies $q>0$ positions earlier, $q-1$ intervening writes compensate for at most $q-1$ lost events at the right. There are at most $d-1$ earlier writes in total. Thus $F\ge\sum_j(j-1-k)_+=\binom{d-k}2$, proving
+\[
+ \boxed{\quad TS\ge \mathcal I \ge
+ \left[\binom d2+(1-\delta_k)\binom{d-k}2\right]\log p.\quad}
+\]
+
+If $T\le d^c$ for constant $c$ and $S=o(d\log p)$, take $k=\lceil S/\log p\rceil+\lceil c\rceil+2$. Then $\delta_k=o(1)$ and $k=o(d)$, giving
+\[
+                 \mathcal I\ge (1-o(1))d^2\log p .
+\]
+The leading lower bound doubles relative to the minimum without a peak restriction. In particular, a solver with logarithmic peak space needs $\Omega(d^2)$ word probes. A superpolynomial $T$ already exceeds this time bound.
+
+\sect{The simpler additive construction}
+For comparison, take $Z_i=\sum_j C_{ij}a_j$ and $Y_i=Z_i+w_i\bmod p$ with $w_i\in\{0,1\}$ constrained by $H$. One unseen pin lets $Z_i$ run over the whole field, so again the first write requires all pins. Here a proposed $Y_i$ leaves two possible field values. The restart probability is at most $(2/p)^{r_t}$. Consequently
+\[
+ \mathcal I\ \ge\ \left[\binom d2+\E F\right](\log p-1).
+\]
+This also holds for ordinary addition without wraparound. The cyclic construction recovers the missing bit per equation by encoding the row and slack in the output.
+
+\topic{06 \quad INTERLEAVED OUTPUT}{Writing one bit at a time}
+An exact solver might finish no whole number until the very end. The preceding schedule proof would then charge work to a fictitious commitment. Here a separate argument applies directly to individual output bits.
+
+Let $d\ge8$, $m=\lfloor\log d\rfloor$, $h=\lfloor d/2\rfloor$ and $\ell=\log K$. In the binary code of $Y_i$, monitor positions $\ell+1,\ldots,\ell+m$, numbering from zero. They are the low $m$ bits of the chosen $Z_i^{b_i}$. Let $B=dm$.
+
+\sect{An upper bound on the chance of a lucky guess}
+Consider a fresh restart window of $h$ probes with $r$ distinct monitored bit writes. Fix its transcript, with $r_i$ bits at coordinate $i$. Select the $s=\lfloor(d-h)/2\rfloor$ heaviest coordinates. They account for at least $(s/d)r$ bits. Both candidates for each selected coordinate are jointly uniform and independent across the $2s$ rows. This follows from the remaining $d-h$ or more free input pins.
+
+A prescribed $j\ge1$ bit pattern holds for a uniform field representative with probability at most $q_j=(1+2^m/p)2^{-j}\le(9/8)2^{-j}$ by counting full residue blocks and the last partial block. Even giving the solver free choice of either row, the chance is at most
+\[
+ 1-(1-q_j)^2\le(13/16)^j.
+\]
+For $j=1$ the bound before rounding is $207/256$. For $j\ge2$ use $2q_j\le(9/4)2^{-j}$. Thus the score in the restart lemma can be taken as $\gamma r$, where
+\[
+ \gamma=\frac{s}{d}\log(16/13)>0 .
+\]
+All choices of addresses and write order were fixed only after conditioning on the fresh transcript. No union bound over possible output orders is necessary.
+
+\sect{Summing the sliding windows}
+No monitored bit can be emitted in the first $h$ probes by an exact solver. Such an initial transcript would have positive probability but allow a completion invalidating a bit, by the same estimate with a fixed initial state. Every monitored bit is therefore counted in $h$ windows. The lemma gives
+\[
+ \boxed{\mathcal I\ge\gamma hB=\Omega(d^2\log d).}
+\]
+The same order holds for exact randomized solvers after conditioning on an independent public random tape and averaging. Use tapes indexed by layer or charge the tape position in the state. The universal leading constant from page 4 is not asserted for these interleaved writes.
+
+\topic{07 \quad INFORMATION TRANSFER}{How much earlier work must be imported?}
+\sect{External memory}
+Allow a small private state $M_t$ and an external array that can be read and overwritten. In a window pay for the first read of each external cell whose value has not been written in that window. Repeated reads and locally overwritten cells incur no further cost there. Let $D_t$ count the imported bits, with fixed cell widths. Addresses must be computed from local information. Any additional replies, including data-dependent timing signals, must be encoded too.
+
+In the fresh experiment of page 4, simulate each first read of an unknown cell with uniform independent bits. Remember those values and all subsequent writes. A real transcript has probability factor $2^{-D_t}$ for its guessed replies once the true initial private state and input are fixed. Thus the divergence of the actual joint law of state, input and transcript from this experiment is
+\[
+ \mi(A;M_t)+\E D_t .
+\]
+Indeed, conditional on the input and state the actual transcript is deterministic, since the run can be reconstructed from the input. In the fresh experiment, conditioning on the transcript still fixes only the probed pins. The guessed replies have a transcript-dependent probability constant on that set. The same support argument gives $\mi(A;M_t)+\E D_t\ge\E q(\Pi_t)$.
+
+\boxnote{In the whole-word model,
+\[
+ \sum_t\mi(A;M_t)+\E\sum_t D_t\ \ge\
+        \left[\binom d2+\E F\right]\log p .
+\]
+No read is charged for storage merely reserved and never consulted. The same left side for the bit windows is at least $\gamma hB$.}
+
+\sect{A bound in terms of actual reuse distances}
+Let every external access take place in a probe transition, after its input read and before the next probe. For an external read $e$ of $b_e$ bits during probe $j_e$, let $l_e$ be the ordinal of the previous access to that cell, or zero if none. The array starts input independent. A window importing this read must start after $l_e$, no later than $j_e$, and at most $d-1$ probes before $j_e$. Therefore
+\[
+ \sum_t D_t \le \sum_{e\ \mathrm{read}} b_e\min\{d,j_e-l_e\}.
+\]
+This upper bound on the repeated charges can replace $\sum_tD_t$ on the left of the lower bound. For bit windows replace $d$ by $h$. A cell read immediately after a same-transition write contributes zero. The weighted expression is distinct from raw bandwidth. A single long-lived cell can legitimately contribute to many cuts.
+
+\topic{08 \quad STRENGTHENINGS}{Errors, early stopping and bit probes}
+\sect{Success on a small set of inputs}
+Use the bit-output model on page 6, without external memory. Allow error, guesses and arbitrary stopping. Suppose an event $E$ of probability $q>0$ comprises successful runs with at most $t$ probes and cumulative prefix-coded state length at most $c$, using a common $t$-layer horizon that includes the halt symbol. The bound is
+\[
+ \boxed{ c+(t+h)\log(1/q)\ \ge\ \gamma hB . }
+\]
+For a randomized algorithm fix an independent tape with at least that success mass. For a deterministic algorithm let $P$ be the input law conditional on $E$. Its divergence from uniform is $\log(1/q)$. Restart at each cut using the $P$ state marginal but independent fresh uniform pins. The divergence of the joint law is now $\mi_P(A;M_t)+\log(1/q)$, by the product rule. The support argument is unchanged on the successful runs.
+
+Include $h-1$ earlier windows ending in the first $h-1$ probes, using the fixed initial state, so that even early guesses are counted $h$ times. Between the initial state and first read a solver may emit guesses, treated as part of the first transition with an ignored probe if necessary. Sum and use $\sum_j\HH_P(M_j)\le c$. Count at least one transition. For active prefix codes without padding replace $c$ by $c+t$ to distinguish active from halted states. The displayed bound is informative when the allowed time makes the error term small.
+
+\sect{A binary pin variant}
+Set $l=\lceil\log p\rceil$. Replace each numerical pin by an independent block of $8l$ input bits $x$. Form the $l$-bit vector $Rx$ over $\F_2$, interpreted as an integer and reduced modulo $p$. Choose a binary $l\times8l$ matrix $R$ with every nonzero row combination of weight at least $2l$. For a random matrix, the expected number of bad combinations is at most $2^l 2^{-8l(1-H_2(1/4))}<1$, by the binomial entropy bound, where $H_2$ is binary entropy. A deterministic polynomial-in-$d$ construction fixes columns minimizing conditional expectation. Enumerate $2^l$ candidate columns and all nonzero row combinations, using the remaining binomial tails.
+
+Sample independent blocks uniformly conditional on $Rx<p$. Fixing fewer than $2l$ bits of a block leaves full rank on its remaining columns, so the pin remains exactly uniform on $\F_p$. After $dl$ bit probes at least $d/2$ blocks remain light. Condition additionally on all heavy blocks. The proof of page 6 works with $\lfloor d/4\rfloor$ heaviest output coordinates and windows of $dl$ probes. This yields $\Omega(d^2\log^2 d)$ cumulative information in the raw input blocks. This variant changes the representation. All bit strings still induce satisfiable instances for tautological $H$.
+
+\topic{09 \quad OPTIONAL ENRICHMENT}{A sharp leading term for bit writes}
+The bound on page 6 has a small constant because a solver may scatter its output over many partially completed words. We now require an additional numerical value per position, used in the feedback rule. This is a separate version of the problem. The solver may interleave its bits arbitrarily. For this version, public labels sampled by an efficient procedure suffice with high probability.
+
+\sect{The added variables}
+Let $b=\log p$, $J=\lceil b^2\rceil$, $v=\lceil\log(KJ)\rceil$, and $L=\lfloor\log(p/J^2)\rfloor-v$. Assume $K=O(\log d)$ and $d$ sufficiently large, so $L=(1-o(1))b>0$. Sample independent polynomials $f_i$ of degree less than $J$ with uniform coefficients in $\F_p$. They are public before the solver is chosen. Require
+\[
+ R_i=f_i(Z_i^0)+s_i
+\]
+with the field value taken in $[0,p-1]$ before ordinary addition. Add $R_i$ to $\theta_i$ on page 2. This threshold is fixed given $a,s$. The same monotone iteration and tag decoding still work. Monitor positions $v,\ldots,v+L-1$ of the zero-based $R_i$.
+
+\boxnote{\term{Uniform pattern claim.} Except for probability $o(1)$ over the public coefficients, the following holds simultaneously on every cylinder obtained by fixing any pins. If $u$ pins remain free, any specified pattern of $t\le uL$ monitored bits has probability at most $2^{-(1-9b/J)t}$ under uniform completion, even allowing any slack vector.}
+
+\sect{A moment estimate}
+For a fixed pattern, let $I$ be its support of size $s\ge1$, with $t_i>0$ positions at $i\in I$. Let $D$ be the fraction of completions passing all local tests when each slack is freely selectable. For a uniform field value, the probability of passing one local test is bounded by
+\[
+ q_i\le 2^{-t_i}(1+1/J)(1+1/J^2).
+\]
+Indeed the accepted residues modulo $2^{v+L}$ form runs of length at least $2^v$. Allowing shifts from 0 to $K-1$ enlarges their total size by at most $1+K/2^v$. The incomplete final period costs at most the other factor.
+
+Sample $J$ independent completions and let $N_i$ be $J$ minus the number of distinct arguments to $f_i$ among them. Evaluation at up to $J$ distinct arguments is independent uniform by polynomial interpolation. Therefore
+\[
+ \E_f D^J\ \le\ 2^{-Jt}e^{2s}
+       \E\prod_{i\in I} 2^{t_iN_i}.
+\]
+
+\topic{10 \quad OPTIONAL ENRICHMENT}{Uniformity over adaptive restrictions}
+\sect{Bounding the cost of repeated arguments}
+The vector with entries $t_i/L$ lies in $[0,1]^s$ with coordinate sum at most $u$. It is a convex combination, with coefficients $\lambda_D$, of incidence vectors of subsets $D\subseteq I$ of size at most $u$. Indeed, a vertex cannot have two fractional coordinates, since they could be perturbed oppositely. A lone fractional coordinate cannot be pinned by an integral sum bound.
+
+Weighted Hölder gives
+\[
+ \E\prod_i2^{t_iN_i}\le
+ \prod_D\left(\E\prod_{i\in D}2^{L N_i}\right)^{\lambda_D}.
+\]
+For each $D$ the arguments in each sample are independent uniform by the Cauchy property. At draw $j$, a repeat at one coordinate has conditional probability at most $(j-1)/p$. Thus
+\[
+ \E 2^{L N_i}\le \exp\left(\frac{J(J-1)2^L}{2p}\right)\le e^{1/2}.
+\]
+The product is at most $e^{s/2}$. Markov's inequality now gives
+$\Pr_f[D>2^{-t+9sb/J}]\le e^{3s}p^{-9s}$.
+
+\sect{Counting projected input laws}
+There are at most $p^s$ supports and $3^{Ls}\le p^{2s}$ bit patterns on one support. If $u\ge s$, the selected arguments are fully uniform, so every such cylinder induces the same law. For $u<s$, only the free columns and the affine offset on the $s$ rows matter. There are at most $\sum_{j<s}d^j\le p^s$ choices of columns and $p^s$ offsets. Including the uniform case, at most $p^{6s}$ tests suffice. Summing $e^{3s}p^{-3s}$ for $1\le s\le d$ proves the claim since $s\le t$. This counting step also covers cylinders with very few free pins.
+
+\sect{Charging the bits}
+From each probe cut take the longest prefix with $h'$ probes and $r$ monitored writes satisfying $h'+r/L\le d$. Stop before a probe that would exceed the budget, or truncate a write list. The next event type is known from the state and transcript. Score $(1-9b/J)r$ by the pattern claim. No exact solver can emit a monitored bit until it has inspected all $d$ pins. The $j$th monitored write belongs to at least $d-\lceil j/L\rceil$ such windows, by taking that many most recent probe cuts. Hence
+\[
+ \mathcal I\ge(1-9b/J)L\binom d2=(1-o(1))\binom d2\log p .
+\]
+The upper bound on page 5 matches this leading term. One may also treat the coefficients as additional input fields $U$, revealed for free. Every such instance is satisfiable for tautological $H$. Averaging over $U$ proves the same leading bound for $\sum_t\mi(A;M_t\mid U)$ under an explicit distribution. This needs no test of the sampled labels. Efficient deterministic certification of an individual list remains open here.
+
+\topic{11 \quad CONSTRUCTION COST}{How much of the formula is explicit?}
+\sect{A compact encoding}
+The notation $d$ counts the independent numerical pins. It does not count the total variables $n$ or the full encoded length $N$. No multilinear, inverse or dense-matrix query is a primitive in the input model. All the coefficients are public constants computable from $d,p$.
+
+Write $h_j=j^{-1}\bmod p$ for $2\le j\le 3d$. The coefficient of $X^{d+r}$ in
+\[
+ \left(\sum_{j=1}^d a_jX^{d-j}\right)
+ \left(\sum_{k=2}^{3d}h_kX^k\right)
+\]
+is the integer sum needed for row $r$ before reduction modulo $p$. Use a power-of-two packing base above $d(p-1)^2$. The product is recovered without interdigit carries from one multiplication of $O(d\log d)$-bit integers. Fast multiplication \cite{hv} and the $O(t\log t)$ circuit simulation \cite{pf} give a constructible $O(d\log^3 d)$ gate bound. Each modular reduction on $O(\log d)$ bits costs $O(\log^2 d)$ gates by binary long division.
+
+The remaining comparisons, tags and Boolean tests have bounded-width Boolean implementations. Translate each Boolean gate into constant-size clauses for its truth table. Represent bits by 1 and 2, use bounded addition and doubling to assemble and decompose numbers, and implement longer operations with temporary variables. Every ring variable has code below $4Kp$. Intermediate larger numbers in the computation use bit vectors. Pad with fixed variables so $n\ge4Kp$ if needed. A compulsory value can be enforced by a clause even when its menu has other entries. Only the pin constraints contain variable data for fixed $H$ and labels. One probe to a numerical pin can simulate any read of one bit of its value.
+
+For a bounded-width $H$ of $O(d)$ clauses, an explicit encoding with binary variable addresses uses $N=O(d\log^4 d)$ bits. The inner binary map of page 8 adds $O(d\log^2 d)$ Boolean gates. The labelled variant also has $N=d\,\mathrm{polylog}(d)$, since each of its $d$ degree-$O(\log^2 d)$ polynomials is evaluated by repeated multiplication and addition modulo $p$. No claim here requires quadratic padding into a square array.
+
+\sect{The uniform control algorithm}
+With $H$ tautological, set all slacks to zero, compute both candidate vectors and then solve the cycle. The status of coordinate $i$ (low or high) is a constant or a copy of the status of $i+1$. If any coordinate is forced, propagate backward from it once. If none is forced, all-low works. This takes linear time after the candidates and thresholds are available. Fill all auxiliary values by evaluating the circuit. For variable satisfiable $H$, the same algorithm works after one satisfying Boolean assignment has been found.
+
+\topic{12 \quad CHARGED OUTPUT}{When each write takes a step}
+The first model allows all output to be produced at the last probe. Now put input reads and complete designated writes on separate steps. The next action is determined by the current state and ordinal. Each step either reads one pin or commits one $Y_i$. Allow arbitrary local computation. Other actions may be folded into transitions or counted as additional steps with no pin read or designated write. Write $\mathcal I_{\rm step}$ for the sum of mutual information just before \emph{every} step, using a padded horizon.
+
+\boxnote{\term{Output cost theorem.} For the cyclic construction on page 2, every exact deterministic solver obeys
+\[
+                    \mathcal I_{\rm step}\ge d^2\log p .
+\]
+This includes the solver that emits all designated values consecutively at the very end.}
+
+\sect{Proof}
+Start a window at every step. Take the next $d$ steps, including the start, truncating at termination. If there are $r$ writes, there are at most $d-r$ probes. A fixed fresh transcript leaves at least $r$ free pins. The probability bound $p^{-r}$ from page 4 therefore holds at every start, including a start at an output instruction. The restart lemma charges $r\log p$ in expectation. Since the first designated write follows at least $d$ reads, each of the $d$ writes occurs in exactly $d$ windows. Sum over starts. \fin
+
+\sect{A nearly matching schedule}
+For the projected task, choose one fixed permitted $s$ and read all pins. On the last read compute the least fixed point, retaining the selected output vector. This vector has entropy at most $d\log p$, as a deterministic function of the input. Emit the values in order and discard them as they are written. Each remaining word ranges over at most $2p$ possibilities, since the slack is fixed. For this schedule
+\[
+ \mathcal I_{\rm step}\le
+ \underbrace{\binom d2\log p}_{\text{before reads}}
+ +\underbrace{d\log p+\binom d2(\log p+1)}_{\text{before writes}}
+ =d^2\log p+\binom d2 .
+\]
+Thus the leading coefficient is sharp for projected output. The lower bound still applies if a solver must produce every auxiliary variable. No corresponding upper bound for separately writing all auxiliary values is claimed here.
+
+\sect{Numerical scale}
+For $d=1024$ and $p=8209$, the exact probe-boundary minimum is about $6.81$ million bit-probe units. With separate reads and writes the lower bound is $13.63$ million bit-step units. The projected schedule costs under $14.16$ million. These figures sum information over boundaries. They measure neither peak bytes nor elapsed seconds.
+
+\topic{13 \quad BOOLEAN CIRCUITS}{Sharing a gate across several uses}
+Use the binary input variant of page 8 and the interleaved output convention of page 6. Consider any Boolean circuit of fan-in at most two with unrestricted fan-out, in any topological evaluation order of its $G$ gates. Each gate can read primary inputs directly. A gate can designate its result as output when computed. If needed, include copy gates for direct input outputs. Constants and the schedule are public.
+
+Let $l=\lceil\log p\rceil$, $h_*=\lfloor dl/2\rfloor$, $B=d\lfloor\log d\rfloor$ and $\eta=(\lfloor d/4\rfloor/d)\log(16/13)$. At cut $t$ take gates $t,\ldots,\min(G,t+h_*-1)$. Let $U_t$ consist of the distinct earlier gate results read by this window. A gate used many times in the window contributes only once. Let $V_t$ be the random vector of their values and $L_t$ the number of all earlier gates with at least one use from $t$ onward.
+
+\boxnote{\term{Circuit bound.} For every such circuit solving the relation and every such order,
+\[
+ \sum_t L_t\ \ge\ \sum_t |U_t|\ \ge\ \sum_t\HH(V_t)\
+ \ge\ \eta h_* B=\Omega(d^2\log^2 d).
+\]
+The entropy term counts correlated values jointly. The bound allows sharing without any limit on how many later gates may use one result.}
+
+\term{Proof.} The window is determined by $V_t$ and at most $2h_*\le dl$ raw input-bit reads. Its restart can ignore all other earlier gates. Under the fresh law at least half the input blocks remain light. The bound on page 8 gives a score of $\eta$ per monitored bit written. No such bit is possible in the first $h_*$ gates by the same argument starting from a fixed initial state. Every monitored bit is counted $h_*$ times. Sum the restart bounds, using $\mi(X;V_t)=\HH(V_t)$ for raw input $X$. \fin
+
+\sect{A constraint on actual uses}
+For gate $a$, list its production time $j_0$ and the increasing distinct times $j_1,\ldots,j_q$ of gates using it. For a window to first use that old value at $j_r$, its start must be in $(j_{r-1},j_r]$ and at least $j_r-h_*+1$. Consequently
+\[
+ \sum_a\sum_{r=1}^{q(a)}\min\{h_*,j_r-j_{r-1}\}
+        =\sum_t|U_t|\ \ge\ Q,\qquad Q=\eta h_* B .
+\]
+There are at most $2G$ gaps. Those shorter than $Q/(4G)$ contribute at most $Q/2$. At least $Q/(2h_*)=\Omega(d\log d)$ gaps therefore have length at least $Q/(4G)$. This bounds the spacing of uses in evaluation order. It does not prove a superlinear gate count, since a single retained value can span many gates.
+
+\sect{A size bound with limited reuse distances}
+If all use gaps are at most $R$, then $2GR\ge Q$. For the explicit encoding of page 11 with $H$ identically true this gives
+\[
+        GR=\Omega(d^2\log^2d)=\Omega(N^2/\log^6 N).
+\]
+Here $N$ counts all formula bits. For example, $R=O(\log N)$ forces $G=\Omega(N^2/\log^7 N)$. The restriction concerns the distance to the previous use or production of a gate, in some evaluation order. Primary input wires remain unrestricted.
+
+\topic{14 \quad VERIFICATION AND LIMITS}{Where the lower bound stops}
+\sect{A small-space control}
+For the projected $Y$ task with tautological $H$, recompute one pair of candidates at a time by scanning the $d$ pins. Consecutive candidates suffice to recognize whether a status is forced. Find an anchor in a first sweep, or select all-low. Recompute candidates in reverse cyclic order in a second sweep and write the selected values. This uses $O(\log d)$ retained bits and $O(d^2)$ probes. In blocks of $k$ consecutive positions, a one-position overlap suffices. Retaining $O(k\log d)$ bits gives $O(d\lceil d/k\rceil)$ probes for $1\le k\le d$. These smaller-space upper bounds concern $Y$ alone. The final-transition bound on page 5 covers every auxiliary value.
+
+\sect{Finite audit}
+The companion Python program checks the following cases with the standard library.
+\par\smallskip
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Check & Cases\\
+\midrule
+All square minors, $d=3,4,5,6$ & 22,142\\
+Numerical inputs, $d=3$, $p=29$ & 24,389\\
+Nonzero input differences at those parameters & 24,388\\
+Input and slack pairs with $K=2$ & 195,112\\
+Probe and output schedules, $d=2,\ldots,7$ & 280,391\\
+Gate reuse windows & 45,056\\
+Two-candidate bit patterns & 3,262\\
+Small examples of the repeat-moment inequality & 43\\
+\bottomrule
+\end{tabular*}\par}
+The cycle had one fixed point in 178,224 cases and two in 16,888. The schedule check truncates every probe gap at $d$ since longer gaps add only zero windows or preserve an already-far pair. The small moment calculation tests only the Hölder step.
+
+\boxnote{\term{Ceiling.} For every satisfiable search relation on $d$ numerical inputs, a free final transition can read the last pin, use the stored prefix and emit a valid answer. Under independent uniform inputs the upper bound is always $\binom d2\log p$. The cyclic relation attains this ceiling. Further progress toward unrestricted time requires a measure that charges the transition computation itself.}
+\clearpage\setcounter{page}{1}\renewcommand{\thepage}{C-\arabic{page}}\fancyfoot[L]{\small\sffamily Appendix C\quad / \quad Visible circuits}
+
+\topic{01 \quad MAIN RESULTS}{GCR search with visible circuits}
+{\large\color{sea}How a short description changes the lower-bound argument\par}
+\medskip
+The task is to return one complete assignment to a satisfiable system of numerical choices and bounded-width clauses. A solver may choose any satisfying witness. This note tests whether high query complexity on arbitrary tables survives a restriction to tables given by small circuits. The distinction between black-box and explicit total search is central to the generalized pigeonhole literature \cite{jlrx}.
+
+\boxnote{\term{Main obstruction.} Consider a search rule valid on every table, with at least one answer per table certified by $c$ entries. Restrict to tables with descriptions of $B$ bits. Even when the description is hidden, the deterministic query depth on this family is at most
+\[
+                 O\!\left(\frac{cB}{\log(c+1)}\right).
+\]
+The tree may have exponential size. Thus an exponential lower bound for arbitrary tables cannot be carried over by just counting evaluations on polynomial-size descriptions.}
+
+\sect{An explicit construction that does give a lower bound}
+For a visible family of local equations there are exponentially many satisfying assignments. Every one of them reveals the same collection of prefix parities. Write $M$ for the number of independent instance bits. For each fixed $D\ge2$, polynomial-size depth-$D$ AND/OR circuits with input negations succeed on at most
+\[
+                  2^{-\Omega_D(M/\log^{D-1}M)}
+\]
+of the uniform instances, even with shared gates and independent randomness. A matching construction attains this order in the exponent. The proof uses H{\aa}stad's correlation theorem \cite{hastad}. It allows a quantitative bound on extra information computed at arbitrary depth.
+
+\sect{Where to look}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Question & Pages\\ \midrule
+How large must the support of a hard distribution be? & 2--3\\
+What information is forced by every complete assignment? & 4\\
+How many correct outputs can a shared shallow circuit produce? & 5--6\\
+What happens with unrestricted gates or parity gates? & 7--8\\
+Does adding the numerical constraints amplify hardness? & 9\\
+What remains open and what was checked? & 10\\ \bottomrule
+\end{tabular*}\par}
+These results are scoped mathematical arguments. No priority claim or unrestricted complexity-class separation is asserted. All logs are base two except $\ln$.
+
+\topic{02 \quad THE QUERY MODEL}{Short descriptions cap the number of probes}
+Let $\Sigma^I$ be the space of all tables on a finite address set $I$ with finite alphabet $\Sigma$. A certificate consists of an answer and at most $c\ge1$ address-value pairs. Every table agreeing with those pairs must accept that answer. Assume \emph{every} table has such a certificate, including tables outside the family of interest. Adaptive certificate checks also work, by fixing the accepting transcript.
+
+Let $\mathcal F$ be a known nonempty family of $M_0$ distinct tables. The queried table is unknown and belongs to $\mathcal F$. A probe returns one entry. Only the number of probes counts. Denote minimum worst-case deterministic depth by $D_{\mathcal F}$.
+
+\boxnote{\term{Theorem 1.} Let $u>1$ be the unique solution of $u^{-1}+u^{-c}=1$. Then
+\[
+                D_{\mathcal F}\le\left\lfloor\log_u M_0\right\rfloor.
+\]
+In particular, if all tables have fixed-length $B$-bit descriptions, then $D_{\mathcal F}\le B/\log_2u$.}
+
+\sect{Proof by a decreasing potential}
+At any node let $V$ be the remaining nonempty family, and give the node potential $\log_u|V|$. A singleton requires no more probes. The node can be completed using one of two cases.
+
+\term{Case 1.} Some address has no value occurring on more than $|V|/u$ members. Splitting on this address uses one probe. Every nonempty child loses at least one unit of potential.
+
+\term{Case 2.} At every address a value occurs on strictly more than $|V|/u$ members. Use these values to form a table $P$. It may lie outside $\mathcal F$, which explains the totality requirement. Fix a size-at-most-$c$ certificate for $P$ and split on its entries in sequence. Full agreement certifies a valid answer. A first disagreement leaves fewer than
+\[
+            (1-u^{-1})|V|=u^{-c}|V|
+\]
+members, a loss of at least $c$ units for at most $c$ probes. When $|V|>1$, some address varies, so its minority has size at least one and strictly less than $u^{-c}|V|$. Hence even a fully matching branch has enough starting potential to pay for the certificate.
+
+Induction gives the bound. Existence and uniqueness of $u$ follow from continuity and strict decrease of the left side from 2 to 0. \fin
+
+\term{Scope.} This is a nonuniform decision-tree bound. Both the branching tests and the terminal answers can require expensive computations to specify. There is no bound here on the time to construct the tree, compute its next address, or find a certificate of $P$.
+
+\topic{03 \quad SHARPNESS AND APPLICATION}{How much support does hardness need?}
+\sect{Asymptotic cost}
+Set $z=c\ln u$. Then $e^{-z}=1-e^{-z/c}$. The inequalities $y/(1+y)\le1-e^{-y}\le y$ for $y\ge0$ imply $c\le ze^z\le c+z$. Hence $z\sim\ln c$ as $c\to\infty$. The coefficient $1/\log_2u$ is asymptotic to $c/\log_2c$.
+
+\term{Sharpness.} Consider a $c\times c$ Boolean matrix. Report an all-zero row or one marked position in every row. Every input admits a certificate of length $c$. Restrict to matrices with one mark per row. There are $c^c$ possibilities. An adversary can answer zero until the last unqueried position of a row is forced. On this family the deterministic depth is exactly $c(c-1)$, since each row can be finished after $c-1$ probes. Theorem 1 gives $(1+o(1))c^2$. The leading asymptotic constant is attained along this sequence.
+
+\sect{The earlier generalized pigeonhole proposal}
+Use $m$ address bits, $L=2^{\lceil\log_2 m\rceil}$ and $R=2^m/L$ labels. The search rule requires $L$ distinct addresses assigned one common label. All $R^{2^m}$ tables obey the existence principle because $LR=2^m$. A valid output is certified by $L$ entries. The earlier large query count applies to arbitrary tables. On a family with at most $2^B$ different tables the depth satisfies
+\[
+ D_{\mathcal F}\le B/\log_2 u_L
+       =O\left(Bm/\log m\right),
+       \qquad u_L^{-1}+u_L^{-L}=1.
+\]
+For example, circuits with $O(m)$ bounded-fan-in gates and $O(m)$ outputs have $O(m\log m)$-bit descriptions by listing gate types, predecessors and output addresses. The depth on this family is $O(m^2)$ even when those descriptions are hidden.
+
+\boxnote{\term{Necessary support size.} Any distribution on which every depth-$Q$ tree fails with positive probability needs support larger than $u_L^Q$. If $Q=\Omega(2^m)$ then the logarithm of its support must be $\Omega(2^m\log m/m)$. Polynomially many description bits cannot achieve this.}
+
+\sect{Even memory in the table-query model is limited}
+At any probe ordinal, the possible live nodes partition a subset of the family. There are at most $M_0$ such nodes. Include one halt symbol. If the tree is free, a node label of $\lceil\log_2(M_0+1)\rceil$ bits suffices at each boundary. Thus a tree of depth $D_{\mathcal F}$ has cumulative state cost at most $D_{\mathcal F}\lceil\log_2(M_0+1)\rceil$ in this model after pruning empty branches. Its description can still be huge.
+
+\sect{Why the promise matters}
+For a table promised to contain exactly one marked position among $2^m$ addresses, one entry certifies the mark. Deterministic search still needs $2^m-1$ probes. The all-zero table lacks a certificate. This is precisely the type of table used in Case 2. A promise of satisfiability and syntactic totality over all tables lead to different arguments.
+\topic{04 \quad EXPLICIT SATISFIABLE FAMILY}{All valid answers reveal the same bits}
+Take $m\ge 4$, $\ell=\lceil\log m\rceil$, $L=2^\ell$, $t=m-\ell$ and $M=(L-1)t$. The variable part of an instance consists of bits $x_{a,i}$ for $1\le a<L$, $1\le i\le t$. Set $x_{0,i}=0$. An address has an $\ell$-bit row label $a$ followed by $t$ bits $v_1,\ldots,v_t$. Define $v_0=0$ and the visible rule
+\[
+                  C_x(a,v)_i=v_i\oplus v_{i-1}\oplus x_{a,i}.
+\]
+This is a fixed public computation with explicitly supplied data. Its value at a fixed address uses just one data bit per coordinate. A circuit description has a fixed layout with the $x$'s supplied as constants. Label selection can use an ordinary binary multiplexer.
+
+\sect{Witness structure}
+For every fixed $a$, the map from $v$ to its label vector is a bijection. The defining equations determine successive bits uniquely for any prescribed label vector. Consequently any $L$ distinct addresses with one common label vector must contain exactly one address from each row. In increasing address order the row numbers are fixed. There are exactly $2^t$ sorted witnesses. Let $v^{(a)}$ denote the suffix for row $a$.
+
+\boxnote{\term{Theorem 2.} Every witness, regardless of its common label vector, satisfies
+\[
+           v^{(a)}_i\oplus v^{(0)}_i
+                 =P_{a,i}:=\bigoplus_{j=1}^{i}x_{a,j}.
+\]
+Subtracting the two local equations over $\F_2$ cancels the common label. Summing the resulting recurrence proves the identity. Conversely, the identities imply the required equalities.}
+
+\sect{Explicit GCR representation}
+The direct representation imposes the local equality
+\[
+ v^{(a)}_i\oplus v^{(a)}_{i-1}\oplus
+ v^{(0)}_i\oplus v^{(0)}_{i-1}=x_{a,i}.
+\]
+Use codes 1 and 2 for Boolean values, with two choices per variable. Exclude each wrong four-bit pattern with one OR clause. At most eight clauses of width four per equation suffice. Use a repeated literal for padding and fixed slots for boundary constants. Each bit of this formula's description is constant, an input bit or its complement, since each clause slot depends on at most one $x_{a,i}$. Return all suffix variables. No auxiliary witness is required in this version.
+
+With binary variable addresses the explicit bit length is $N=\Theta(M\log M)$. A proposed witness is checked by a conjunction of constant-size local tests. On the fixed layout this gives an $\ac$ verifier. The solver may inspect every bit of the description. The proof on page 5 uses no restriction on input access.
+
+For example, $m=8$ gives $L=8$, $t=5$ and $M=35$. There are 32 valid sorted tuples per instance. If one row of data is $10110$, its suffix differs from the reference by $11011$ under bitwise XOR in all 32 tuples.
+
+\topic{05 \quad SHARED CIRCUITS}{A simultaneous bound on all answers}
+Let a depth-$D$ circuit of size $S$ output the suffix bits. It has unbounded AND/OR gates, input literals and unrestricted fan-out, with $D\ge2$ fixed. Independent coins can be fixed and averaged. Use the uniform law on $x$. Put
+\[
+ H=\left\lceil C_D\log^{D-1}(2+S+M)\right\rceil,\qquad
+ k=(L-1)\lfloor t/H\rfloor ,
+\]
+where $C_D$ is a sufficiently large constant. The statement is useful for $H\le t$.
+
+\boxnote{\term{Theorem 3.} The probability that the circuit outputs any valid witness is at most $(3/4)^k$. For $S=M^{O(1)}$, this is $2^{-\Omega_D(M/\log^{D-1}M)}$, with the implicit constant also depending on the polynomial size exponent.}
+
+\sect{Proof}
+Test the identities of Theorem 2 at positions $H,2H,\ldots$ in each nonreference row. For a nonempty subset $J$ of $b$ tests, the XOR of the true prefix parities is parity on at least $bH/2$ input bits. Within one row pair the selected endpoints from right to left. Each pair contributes a disjoint interval of length at least $H$ and an unpaired endpoint contributes an initial interval. The rows use disjoint inputs.
+
+The corresponding XOR of the circuit predictions uses at most $2b$ output bits, after cancellation of any repeated reference bits. Replace these bits by signs. Negate individual bits if needed to arrange that every selected function $f_i$ has an AND at the top, adjusting one overall sign. Dual gates implement complements with at most twice the original size. A literal can be a singleton AND. Expanding
+\[
+               \prod_{i=1}^{r}(1-2f_i)
+                =\sum_{U\subseteq[r]}(-2)^{|U|}\prod_{i\in U} f_i,
+                \qquad r\le2b,
+\]
+has coefficient absolute sum at most $9^b$. Each term is a conjunction that merges into the top AND layer without increasing depth. Fixing the bits outside the target parity and using H{\aa}stad's Corollary 3.2 \cite{hastad}, the absolute correlation with that parity is at most
+\[
+       9^b\,2^{-\Omega_D(bH/\log^{D-1}(2+S+M))}\ \le\ 2^{-b}.
+\]
+An empty conjunction has zero correlation with a nonempty parity. Taking $C_D$ large covers all $b\ge1$. Expanding the product of the $k$ agreement indicators now bounds overall success by
+\[
+                 2^{-k}\sum_{b=0}^{k}\binom kb 2^{-b}=(3/4)^k .
+\]
+No independence assumption about solver errors or shared gates was used. \fin
+
+\topic{06 \quad AMPLIFICATION AND ITS LIMIT}{How much unrestricted work can be hidden?}
+Allow arbitrary preprocessing of the explicit input. The preprocessing supplies a message $W$ to a shallow circuit that can also read all of $x$. Conditioned on each possible message, the residual circuit has depth $D$ and size at most $S$. Even its wiring can depend on the message. The processor and the circuit may share an independent random tape $R$. Use $k$ from page 5 and let $p_s$ be success probability.
+
+\boxnote{\term{Theorem 4.} For messages of $b$ bits, $p_s\le\min\{1,2^b(3/4)^k\}$. More generally,
+\[
+              \mi(X;W\mid R)\ \ge\ p_s k\log(4/3)-1 .
+\]
+For exact success the $-1$ may be omitted. An exact list of $J$ shallow candidates covering every instance requires $J\ge(4/3)^k$.}
+
+\term{Proof.} Union-bound over all messages, or all list entries. For the information inequality compare the true law with one drawing $W$ independently of $X$ conditional on $R$ using the same message marginal. Under that law success is at most $(3/4)^k$ by Theorem 3. Relative entropy between the two laws is $\mi(X;W\mid R)$. Project onto the bit indicating success. Binary divergence gives at least $p_s k\log(4/3)-H_2(p_s)$, with $H_2$ the binary entropy. \fin
+
+\sect{A consequence for arbitrary Boolean circuits}
+Cut any set of $b$ single-output gates whose replacement by independent input wires leaves a depth-$D$ AND/OR circuit with literals at the inputs. The true gate values supply a message of length $b$. They may be correlated, arbitrarily hard to compute and reused without limit. For polynomial-size circuits with constant success, their joint information is $\Omega_D(M/\log^{D-1}M)$ bits. This applies to each such cut separately. Overlapping cuts may charge the same gates.
+
+\sect{Matching construction}
+Partition every row into blocks of length $h=\Theta_D(\log^{D-1}M)$. Within each block, every prefix parity has a polynomial-size depth-$D$ circuit. Indeed depth two uses a truth table. For higher depth split $n$ bits into $\lceil n^{1/(D-1)}\rceil$ groups, use both polarities of each group parity, and merge the top of each subcircuit with the bottom of the outer parity formula. This gives both top-gate types and size $\exp(O_D(n^{1/(D-1)}))$.
+
+Use the zero reference row. One bit per interior block boundary giving the preceding cumulative parity makes all outputs exact, using $O_D(M/\log^{D-1}M)$ bits. Guessing those bits all zero succeeds with probability $2^{-(L-1)(\lceil t/h\rceil-1)}$ because the required completed block parities are independent. These match the orders in Theorems 3 and 4.
+\topic{07 \quad UNRESTRICTED CIRCUITS}{Counting gates without a depth limit}
+On the same explicit family consider circuits of any depth with arbitrary Boolean gates, each with one output bit. Constants, input wires, complements and fan-out are free. The comparison below counts the gates needed for the suffixes. The model even allows arbitrary fan-in. The upper bound uses fan-in two. Take $t\ge3$.
+
+\boxnote{\term{Theorem 5.} If $G$ is the minimum gate count for exact search in this model, then
+\[
+                (L-2)(t-2)\ \le\ G\ \le\ (L-1)(t-1).
+\]
+As $m$ grows with $L=2^{\lceil\log m\rceil}$, this gives $G=(1+o(1))M$.}
+
+\sect{Proof of the lower bound}
+Treat Boolean functions of the $M$ independent data bits as vectors over $\F_2$ modulo the constant functions. Complemented wires then represent the same vector. The gate functions may be nonlinear.
+
+Fix $i\ge3$. The XOR of any two distinct row outputs at position $i$ has input support $i$ if one row is the reference, or $2i$ otherwise. This follows from Theorem 2 and disjoint inputs across nonreference rows. Two direct literals or constants have XOR of support at most two. Hence at most one row output at this position can be a direct input literal or constant. This argument covers the actual formula bits because each is a literal or constant.
+
+For positions $3,\ldots,t$, all output functions lie in the span of the $G$ gate functions and at most $t-2$ input literals. Their span contains all $(L-1)(t-2)$ prefix parities at these positions. The latter are linearly independent even modulo constants. In each nonempty combination, the last selected variable in any contributing row occurs once. It follows that
+\[
+                    G+(t-2)\ge (L-1)(t-2).
+\]
+
+\sect{A matching control}
+Set the reference suffix to zero. The first bit in each other row is an input literal. Each later bit is the XOR of the previous bit and the next input. This uses $(L-1)(t-1)$ two-input gates and satisfies every local equality. \fin
+
+The exact depth-$D$ AND/OR size is $\exp(\Theta_D(t^{1/(D-1)}))$. Indeed Theorem 3 forces $H>t$ for certainty. Conversely one can use the full row as a block in the parity construction on page 6. The polynomial factor for all outputs is absorbed by the exponent.
+
+The unrestricted counts above are for the stated basis. With two-input AND/OR and negations, a constant-size implementation per XOR gives $\Theta(M)$ gates. For the direct encoding, a fixed slot in each equation exposes $x_{a,i}$ up to a possible negation. Choose the first three entries of each excluded pattern in a fixed order and toggle only the fourth. Where fewer variables occur, use the analogous order on the available literals.
+
+\topic{08 \quad STRONGER GATE BASES}{What if the solver can compute parity?}
+The bit version is easy with parity gates. Two variations give size lower bounds for circuits allowed any one fixed prime modulus. These concern exact circuits.
+
+\sect{A word version of the local equations}
+Let $w=\lceil\log(t+1)\rceil$ and $B_0=2^w$. Replace XOR by addition or subtraction modulo $B_0$ and take $v_i$ to be a $w$-bit word. Keep $x_{a,i}$ Boolean. Use row labels of length $\ell$ and suffixes of length $wt$. For instance, given $m$, choose $t$ maximal with $t\lceil\log(t+1)\rceil\le m-\lceil\log m\rceil$ and copy all leftover bits. The displayed rule becomes
+\[
+       C_x(a,v)_i=v_i-v_{i-1}-x_{a,i}\pmod {B_0}.
+\]
+Each row still has one preimage per label vector. Every sorted witness satisfies
+\[
+            (v^{(a)}_t-v^{(0)}_t)\bmod B_0=\sum_{j=1}^t x_{a,j}.
+\]
+The right side is an ordinary integer since $B_0>t$. A two-layer DNF on the two returned words tests a strict majority, using at most $B_0^2$ terms. The words may be stored as zero-based binary variables. The local relations are polynomial-size GCR constraints by expanding their finite truth tables or by using carry variables. Only the pinned constants vary with $x$.
+
+An exact depth-$D$ solver with unbounded AND, OR, negation and MOD-$r$ gates for a fixed prime $r$ would therefore compute majority at depth $D+2$ after decoding. Use the usual convention of free complements. The Razborov--Smolensky bound \cite{aaronson} implies size $2^{\Omega_{D,r}(t^{1/(2D+4)})}$. Polynomial decoding overhead does not change this estimate.
+
+\sect{A direct projection in the original numerical family}
+For $d$ pins, $q\ge1$ outputs, $p>d+2q$ prime, the two candidate rows for $Y_1$ have coefficients $1/(1+j)$ and $1/(2+j)$ over $\F_p$. For $u=2j$ set
+\[
+       A_{u-1}=-2u(u+1)x_j,\qquad A_u=2(u+1)(u+2)x_j\pmod p.
+\]
+Use $t'=2^a-1$ maximal with $2t'\le d$, and zero remaining pins. Each pair contributes $2x_j$ to both rows. For $K$ a power of two, $b\in\{0,1\}$ and $0\le s<K$, the returned value $Y_1=K(4|x|+b)+s$ satisfies $\lfloor(Y_1+\delta)/(4K)\rfloor=|x|$ for either offset $\delta=0,1$. One bit gives majority. Even with XOR gates the size is $2^{\Omega_D((t')^{1/(2D-4)})}$ for fixed $D\ge3$ by \cite{oss}, without extra decoding depth.
+
+\topic{09 \quad NUMERICAL CONSTRAINTS}{What the combined construction can force}
+Let $X$ describe a nonempty set of admissible slack vectors $\mathcal S(X)\subseteq\{0,\ldots,K-1\}^q$, with $K\ge2$ a power of two. Fix a prime $p>d+2q$. It can encode the full tuple from page 4 with one Boolean coordinate per slack. Let $A$ consist of $d$ independent uniform field elements independent of $X$. With cyclic indexing require
+\[
+  b_i=s_{i+1}\bmod 2,\quad Z_i^b=\sum_{j=1}^d\frac{A_j}{2i-1+b+j}\pmod p,\quad
+  Y_i=K(2Z_i^{b_i}+b_i)+s_i,\quad s\in\mathcal S(X).
+\]
+Use least nonnegative representatives and shift codes by one for domains starting at one. Pad the domain as needed. The equations compile into polynomially many bounded-width clauses. Every legal $s$ extends for every $A$. Reading $Y_i\bmod K$ recovers $s_i$ in zero-based codes. Fixing the pins reduces the underlying search to the combined problem. Given an underlying witness, completing the numerical equations takes polynomial time. Thus the two search problems are polynomially equivalent for this explicit construction.
+
+\sect{An additive information inequality}
+Use separate steps, each reading one field input or one bit of $X$, writing one whole designated word, or computing locally. Outputs are irrevocable and write-only. At a cut before step $j$ let $M_j$ include all retained state except the public clock. Pad termination with a halt state. On a deterministic exact run consider the next $d$ steps and let $r_j$ count their designated writes. Restart independently with the same state distribution but fresh $(A,X)$. On a fixed real transcript let $\rho_j$ be the fresh conditional probability that the $X$ component permits the specified partial slack vector, given the $X$ probes in that window.
+\[
+ \boxed{\displaystyle
+      \sum_j \mi(A,X;M_j)\ \ge\ dq\log p+
+                 \sum_j \E[-\log\rho_j].}
+\]
+Indeed, given the state and fresh transcript, the two input components are independently restricted by their own probes. At least $r_j$ pins remain free. Each output specifies its row, its field value and its slack. The selected rows have rank $r_j$ on the free columns by the Cauchy determinant formula. Compatibility has fresh probability at most $p^{-r_j}\rho_j$. The actual conditional law is supported there. The relative entropy chain rule, first exposing state and transcript, charges at least $r_j\log p-\log\rho_j$ on average. Each designated write follows all $d$ distinct pin reads, since changing one unseen pin changes every proposed row value. It occurs in exactly $d$ windows. This gives the result.
+
+For uniform $B$-bit $X$ the extra score is at most $Bdq$ since $\rho_j\ge 2^{-B}$ on real paths and only windows with a write contribute. For projected outputs and free transitions we also have an upper bound. Read $X$ first and retain a selected $s(X)$. Read the $d$ pins, then emit $q$ words, retaining at most the remaining selected row values plus $s(X)$. The pin contribution is at most $dq\log p$ if during reads we keep the smaller of the input prefix and $q$ partial sums. Thus
+\[
+    \min\sum_j\mi(A,X;M_j)\ \le\ dq\log p+\binom B2+(d+q)\HH(s(X)).
+\]
+Indeed $\sum_{i=0}^{d-1}\min(i,q)+\sum_{i=1}^q\min(i,d)=dq$. Charging computation within transitions requires another argument \cite{bk}.
+
+\topic{10 \quad AUDIT AND OPEN QUESTION}{What remains after the transfer test}
+\sect{The unresolved implication}
+Theorem 1 rules out a superpolynomial evaluation-count argument on a polynomial-description family of total tables with short certificates. It does not bound the computation within a decision-tree node. Theorems 2--4 show that a polynomial-size shallow circuit cannot solve the visible local family even on a modest fraction of inputs. Theorem 5 gives a linear-size unrestricted circuit for those same instances. The information inequality on page 9 holds even when all local numerical processing is free.
+
+\boxnote{\term{Missing theorem.} To separate $\mathsf P$ from $\mathsf{NP}$ by this route one must rule out each uniform polynomial-time selector on some satisfiable inputs of a single polynomially verifiable, polynomially balanced relation. For a fixed total relation, it suffices that every clocked polynomial-time program fail on some input. A superpolynomial general circuit lower bound would be stronger than needed.}
+
+In particular, when $\mathsf P=\mathsf{NP}$ a polynomial-time prefix-extension test can construct a witness one bit at a time. Quantify over a single solver across all lengths. Taking a separate minimum over programs at each length permits hardwiring finite answer tables. No step here supplies an unrestricted separation, a nonrelativizing argument for it, or an escape from algebrization.
+
+\sect{Finite checks}
+The companion program uses only the Python standard library. It checks finite identities and small examples. The asymptotic claims rely on the proofs.\par
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Object checked & Cases\\ \midrule
+Small supports for the one-mark-per-row problem & 526\\
+Numerical potential decreases & 768,339\\
+Valid tuples across six local families & 91,648\\
+Individual identities in those tuples & 1,089,024\\
+Nonempty subsets of sampled prefix identities & 16,380\\
+Block success counts and numerical tag checks & 66 and 1,568\\ \bottomrule
+\end{tabular*}\par}
+\clearpage\renewcommand{\thepage}{R-\arabic{page}}\setcounter{page}{1}\fancyfoot[L]{\small\sffamily References}
+\pdfbookmark[0]{References}{refs}
+\small\bibliographystyle{unsrt}\bibliography{GCR_search}
+\end{document}
