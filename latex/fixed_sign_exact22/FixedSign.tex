@@ -1,0 +1,360 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\SAT}{SAT}
+\title{Fixed-incidence exact-(2,2) SAT and the cost of parity expansion}
+\author{P versus NP research project}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a fixed-incidence NP-complete subtype of exact-(2,2) 3-SAT in
+which each data bit controls two opposite literal signs. On this same
+subtype we prove an exact weighted randomized bit-query transfer for
+parity-expanded data. In the unrestricted Boolean gate model the same
+expansion adds at most one XOR gate per added data bit. A common
+incidence template contains an NP-complete slice and a parity slice that
+requires every free sign to be read in the worst case and has a linear
+decision circuit. These are scoped results. The unrestricted separation remains open.
+\end{abstract}
+
+\section{A fixed-incidence compiler}
+
+An ordered proper clause contains three distinct variable identifiers.
+Exact-(2,2) means two occurrences of each sign per variable in the
+entire explicit ordered list. Encode each literal by a fixed-width
+binary identifier field and a separate sign bit. Clause order and
+within-clause slot order are fixed by construction. A projection
+here means a map whose output coordinates are constants, input wires
+or their complements.
+
+\begin{theorem}[Two polarity slots per bit]\label{thm:compiler}
+Let $V(x,y)$ be a fan-in-two Boolean verifier of size $s$, with $k$
+public bits $x$ and private bits $y$. After fixing positive integers
+$r_1,\ldots,r_k$, let $a_i\in\{0,1\}^{r_i}$, and put
+$K=\sum_i r_i$ and $x_i=\bigoplus_j a_{ij}$.
+There is a fixed ordered incidence template $T$ with $O(s+K+1)$
+variables and clauses, and a projection $E_T$ from $a$ to its signed
+encodings, such that every output is proper and exact-(2,2), and
+\[
+  \SAT(E_T(a))=\exists y\ V(x,y).
+\]
+Each $a_{ij}$ controls two complementary sign bits, at slots
+disjoint from those of every other bit. All other encoding bits are
+fixed. The map from the verifier and the explicit block layout to
+the template and slot table is polynomial-time. The expanded bit
+length is $O((s+K+1)\log(s+K+2))$.
+\end{theorem}
+
+\begin{proof}
+Build a verifier computing the block parities and feeding them into
+$V$. Use a fixed constant-size truth-table encoding for each
+fan-in-two gate and require the output to be true. Such encodings
+have width at most three. Normalize gate clauses by removing
+tautologies and repeated literals before using fresh variables to
+replace each binary clause $D$ by $(D\lor u),(D\lor\neg u)$.
+Replace each unit $D$ by all four clauses $(D\lor(\pm u)\lor(\pm v))$
+on fresh $u,v$. An empty fixed clause can be replaced by the
+eight signings of three fresh variables as a fixed contradiction.
+These operations are independent of $a$. Drop unused private variables.
+Retain each share variable $z$ even if the verifier ignores it.
+
+For each share use the forced-zero gadget $Q$ in the appendix
+\cite{qsource}. Denote its three forced-zero ports by $p,q,t$ and
+let $d$ be fresh. Add
+\[
+ (\ell_z\lor p\lor q),\qquad
+ (\neg\ell_z\lor\neg t\lor d),
+ \qquad
+ \ell_z=\begin{cases}z & a_{ij}=1,\\ \neg z & a_{ij}=0.\end{cases}
+\]
+The first clause pins $z$ and the second is satisfied for both
+values of $z$. Reserve the two slots of $\ell_z,\neg\ell_z$
+as one opposite-sign pair. This uses the paired-sign pin idea
+from the exact-(2,2) tape control \cite{tape}. Freshness allows
+the rest of the construction to use fixed positions.
+
+Use the transparent seven-clause padding gadget $J(\ell)$
+from PC22\_ALLFIELD1 \cite{allfield} for fixed signed deficits.
+It contributes one occurrence of $\ell$ and introduces five
+variables with profile $(2,2)$. The all-zero auxiliary assignment
+satisfies it for either boundary value. For a variable with
+counts $(p_v,n_v)$, raise each count to
+$h_v=\max(2,p_v,n_v)$. Each reserved pair contributes one to each
+count regardless of the public bit. All deficits are therefore
+fixed. The number of padding gadgets is linear in the source
+occurrence count, since $2h_v-p_v-n_v\leq 3(p_v+n_v)$ for every
+active variable. For each variable pair the remaining positive and
+negative slots in fixed slot order, keeping its reserved pair
+together. The positive and negative positions within an individual
+reserved pair can swap without altering the pair's clone identifier.
+
+Now apply the balanced-source clone-cycle construction of
+PC22\_TRANSFER1 \cite{transfer}. Each pair becomes a separate
+variable, and a directed implication cycle ties a parent's clones.
+The length of every cycle is at least two. The total number of
+pairs is half the clause-slot count and is divisible by three.
+For every three implications pad them with the three positive
+ports of a fresh $Q$. These ports are forced zero, so each padded
+clause acts as the original implication. Each clone gains one
+positive and one negative cycle occurrence, and the fresh $Q$'s
+ports each gain their missing positive occurrence. All variables
+have profile $(2,2)$. An assignment to the compiled formula
+projects along the cycles to an assignment of the pinned verifier.
+Conversely any accepting verifier assignment extends by copying
+parent values around the cycles and taking the all-zero extension
+on the padding gadgets. Every step after pairing depends only on
+slot identities. Properness is preserved by freshness and by the
+cycle length bound. Pairing within each parent variable introduces
+no identification between two distinct variables in a source clause.
+The size bounds follow from the constant overhead of every step.
+\end{proof}
+
+\paragraph{Provenance.}
+Use the compiler version, dimensions, block lengths, clause number
+and literal slot as the addresses. Canonically serialize the ordered
+incidence, the fixed signs and the map from each variable sign to
+its share ID and orientation. A standard SHA-256 content digest may
+index the serialization in a ledger. Keep the exact serialization
+or check it on a digest match. The digest of the varying signs is
+outside the query input. No mathematical step depends on digest
+uniqueness or on canonicalizing variable names up to isomorphism.
+
+\section{An NP-complete subtype and its control slice}
+
+For $m\geq 1$ encode a source formula by $m$ ordered 3-clauses,
+with $w=\lceil\log_2(3m+1)\rceil$ identifier bits and one sign
+per occurrence. Denote its bit length by $N=3m(w+1)$.
+An identifier is any $w$-bit word. This allows repetitions in source
+clauses and includes densely numbered 3-SAT. A fixed verifier
+$V_m(z,y)$ takes one guessed truth value per occurrence. It checks
+each clause using its sign bits, sorts $(\mathrm{identifier},\mathrm{value})$
+records by identifier, and requires adjacent genuine records with
+equal IDs to have equal values. Sort using a fixed Batcher network
+\cite{batcher}, with a fixed sentinel flag on any padding records.
+Each comparator, comparison and multiplexing of the payload costs
+$O(w)$ gates. The total is $s_m=O(N\log^2(N+2))$. A consistent
+occurrence labeling is exactly an assignment on the active IDs.
+
+Apply Theorem~\ref{thm:compiler} to
+\[
+ V'_m(b,z,v,y)=
+ (\neg b\wedge V_m(z,y))\vee
+ (b\wedge \bigoplus_{j=1}^{N} v_j).
+\]
+Use $r_b=1$ and, for example, $r_i=\lceil\log_2(N+2)\rceil$ on
+the $z$ and $v$ bits. Other predetermined positive block lengths
+are valid for the pointwise claims below. For language membership
+use the canonical explicit formula together with a self-delimiting
+size header for $m$, with this fixed schedule for $r_i$. Reject
+malformed encodings before asking for a witness. The size check
+uses the actual explicit length to reject $m$ greater than that
+length before expanding anything. The verifier recomputes the
+layout and checks every constant, identifier, and complementary
+sign pair in polynomial time. Hardness follows by dense renaming,
+setting $b=0$, putting each source bit in the first position of
+its block and zeroing every other share. This is a polynomial
+many-one reduction from 3-SAT. Membership in NP follows by
+checking one satisfying assignment. The explicit output size of
+this reduction is $O(N\log^3(N+2))$. The header is fixed in every
+fixed-template query or circuit comparison.
+
+\section{Exact adaptive access cost}
+
+Let $f$ be a Boolean function, let $F(a)=f((\bigoplus_j a_{ij})_i)$,
+and use distinct single-bit queries on the shares. Give a query
+to $x_i$ weight $r_i$ and write $R_{\varepsilon,\mathbf r}(f)$
+for the least worst-case total weight of a randomized algorithm
+with error at most $\varepsilon$ on each input. The cap applies
+to every input and all coin outcomes. Write $C_{\mathbf r}(f,x)$
+for the minimum weighted size of a certificate for $f(x)$.
+
+\begin{theorem}[Exact query and certificate transport]\label{thm:queries}
+For every $0\leq\varepsilon<1/2$,
+\[
+ R_{\varepsilon}(F)=R_{\varepsilon,\mathbf r}(f),\qquad
+ C(F,a)=C_{\mathbf r}(f,x).
+\]
+The same statement holds for deterministic decision-tree depth
+with weighted depth on the right. Each equality still holds
+with $F$ represented by the explicit sign template of
+Theorem~\ref{thm:compiler}, on its valid inputs.
+\end{theorem}
+\begin{proof}
+For the upper bounds, read a whole block when its parity is
+needed. This costs exactly its weight. For the randomized lower
+bound simulate the share algorithm with virtual independent
+blocks, each uniformly distributed among share vectors of parity
+$x_i$. Store every queried bit. Whenever a previously unseen share
+is requested in a block with at least two unknown shares, return
+a fresh fair coin. On the last unseen share query $x_i$ and
+return the only bit consistent with parity. This exactly
+reproduces the transcript law conditional on $x$, including
+the simulator's adaptive choice of query positions. It has
+the same per-input error, since every completed hidden string
+in the support has the same $f(x)$. Each weighted query is
+charged only after $r_i$ distinct share reads in a block and
+distinct blocks are disjoint. Thus the simulator respects the
+original worst-case cap. For a deterministic zero-error
+algorithm replace the interim fair coins by zeros. The transcript
+always extends to some $a$ of the given parities, so every answer
+is correct and the same cap holds.
+
+A partial share record determines exactly the parities of its
+completed blocks. Every assignment to the other parities remains
+possible by choosing an unqueried share in each such block.
+Thus it is a certificate exactly when the resulting partial
+assignment to $x$ is a certificate for $f$. Paying for incomplete
+blocks cannot reduce the minimum. On the formula encoding each
+probe is a constant or one signed copy of one share. Reading a
+duplicate conveys no additional information. Conversely one
+designated sign suffices to read any share. This gives the same
+exact costs in the formula encoding.
+\end{proof}
+
+\paragraph{Adaptive admission.}
+On a valid template, any sound stopping rule may return a
+decision once the completed blocks contain a certificate. Allowing
+the rule to change its next block, choose a different test, or
+abstain does not permit a sound earlier decision with the same
+partial record. It may reduce work by using a cheaper certificate
+on a different input. This is a statement about the information
+available from bit reads, with unrestricted processing between
+them.
+
+\section{What a circuit sees}
+
+Count gates over all Boolean functions of at most two inputs,
+with constants and fan-out free. Let $L(f)$ be minimum gate count.
+For the function of the independent shares,
+\[
+   L(f)\ \leq\ L(F)\ \leq\ L(f)+K-k .
+\]
+The lower inequality restricts every block to one free share
+with the rest zero. The upper inequality wires XOR trees into
+a circuit for $f$, using $r_i-1$ gates for block $i$.
+A circuit on the explicit formula bits can be restricted to
+the valid template by substitution of constants, wires and
+their complements. In this gate convention complemented input
+edges can be absorbed into destination gate truth tables, with
+at most a single output negation if the restricted output is
+a bare input. In the other direction select the designated
+sign of the forward orientation for each share. These transfers
+are uniform given a uniform circuit and a uniform layout. The
+price of emitting the full encoding is charged separately from
+nonuniform gate count.
+
+\begin{corollary}[Matched adversary and circuit]
+Fix the branch bit at $b=1$ and fix all $z$ shares in the template
+above. Let $A=\sum_{i\text{ from }v} r_i$. The answer is parity of
+$A$ free share bits. Every bounded-error randomized bit-query
+algorithm with a worst-case cap requires $A$ probes, and the
+minimum binary-fan-in gate count on the independent shares is
+$A-1$.
+\end{corollary}
+\begin{proof}
+On independent fair shares any transcript leaving a free share
+unread has equally many YES and NO completions. In particular,
+any cap below $A$ has average success exactly one half even with
+internal randomness. A single unread share can be flipped to
+produce the opposite valid instance by changing only its two
+sign slots. An XOR tree uses $A-1$ gates. For the lower bound,
+the output cone contains all $A$ distinct essential input nodes.
+With $g$ gates it is connected as an undirected graph, has at
+least $A+g-1$ edges, and has at most $2g$ edges. Hence
+$g\geq A-1$.
+\end{proof}
+
+\section{Forward and backward proof obligations}
+The critical-chain and matching repair results count local repair
+steps or supports of an accepting trace \cite{critical,repair}.
+Our weighted simulation accounts for adaptive observation without
+requiring a proposed execution to follow either representation.
+
+
+The earlier guarded-coloring work has hard resolution refutations
+and a cheap deletion decision on its fixed family
+\cite{guarded}. The two-vector construction exhibits a cheap
+shared gate on a family with exponential DNNF size \cite{vectors}.
+The present test changes the interface. Even with no fixed-formula
+answer to hardwire and with a valid opposite-answer completion
+after every short transcript, the parity branch has a linear
+decision circuit. The ratio between a bit-read budget and a
+circuit budget therefore cannot certify an unrestricted lower
+bound through ambiguity alone. Increasing the share sizes enlarges
+the explicit input and the available XOR circuit by the same
+linear number of share bits. Free preprocessing of a fixed
+template does not reveal the shares, but the circuit still
+aggregates them directly. If an affine probe were permitted, a
+whole block parity would cost one probe in that model.
+
+Working backward from $P\ne NP$, a sufficient uniform target is
+\[
+ \forall M\ \forall c\geq 1\ \forall n_0\quad
+ \exists m\geq n_0\ \exists a\quad
+ [M \text{ errs or exceeds } |E_T(a)|^c \text{ on the canonical input}].
+\]
+Here $M$ ranges over deterministic machines and the omitted size
+header can be counted explicitly without changing the polynomial
+criterion. An equivalent way to set this target is to quantify
+over all polynomial-clocked candidates. The analogous target
+against every nonuniform circuit family is stronger. The
+quantifier over adversarial $a$ is meaningful on the SAT branch;
+the displayed parity control already supplies perfect circuits on
+its own branch and cannot discharge it. A transfer from restricted
+resolution, a boundary record or a query transcript would have to
+justify and charge the extraction of the required object from the code or wiring of an
+\emph{arbitrary correct candidate}, within the exponent budget. The ambient NP-completeness of the template supplies
+no such extraction. The exact two-way gate comparison above
+leaves the unrestricted source decision complexity intact up to
+the additive parity cost.
+
+The ordinary verifier and clone compilation inspect explicit gate
+syntax. Baker--Gill--Solovay give an oracle where the ordinary
+class separation fails \cite{bgs}, and Aaronson--Wigderson,
+Theorem 5.1, give a base oracle $A$ and low-degree extension
+$\widetilde A$ with $\mathsf{NP}^{\widetilde A}\subseteq\mathsf{P}^{A}$
+\cite{aw}. Ordinary Boolean syntax by itself establishes neither
+escape. The certificate transport has no theorem for arbitrary
+oracle gates or access to a low-degree extension. A completed
+argument would need to identify the particular unrestricted
+circuit invariant and prove the needed implication in the
+ordinary model, then test the load-bearing implication against
+both extensions. The adaptive Horn rate U3677 remains an
+equivalence with separation, and the Drive audit of that result
+identifies training divergence as a dependence on the desired
+conclusion \cite{horn,review}.
+
+\appendix
+\section{Constant gadgets}
+The prior $Q$ is the following 19-clause formula, written as
+signed indices. Its ports are 1, 7 and 13. All zero satisfies it,
+and its 244 models all set the ports to zero, as checked by the
+finite enumeration in \texttt{audit.py}. Each port has profile
+$(1,2)$ and the remaining variables have profile $(2,2)$.
+\begin{verbatim}
+(-1,3,-14)   (2,-8,9)   (10,-13,14)  (3,7,-13)
+(-4,-9,-11)  (5,8,-14)  (4,-8,-11)   (1,-7,10)
+(-5,-6,-15)  (-2,-6,12) (-4,9,-10)   (-2,5,-12)
+(-3,6,-15)   (6,-7,11)  (2,-9,11)    (4,8,-10)
+(-3,12,15)   (-5,-12,15) (-1,13,14)
+\end{verbatim}
+The transparent padding gadget on five fresh variables is
+\begin{align*}
+J(\ell)={}&(\ell\vee\neg a\vee\neg b)\land
+(a\vee c\vee\neg d)\land(a\vee d\vee\neg e)\land
+(b\vee e\vee\neg c)\\
+&{}\land(b\vee\neg d\vee\neg e)\land
+(\neg a\vee c\vee d)\land(\neg b\vee\neg c\vee e).
+\end{align*}
+All five variables have profile $(2,2)$ and every clause has
+a negated auxiliary literal.
+\bibliographystyle{plain}
+\bibliography{FixedSign}
+\end{document}

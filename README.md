@@ -1,8 +1,18 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
-## Shared decision DAGs for pin-restricted SAT
+## One edge and near-maximal recoloring
 
-[Proof PDF](latex/shared_pin_dags_2026-12-22/PinDAGs.pdf) · [LaTeX](latex/shared_pin_dags_2026-12-22/PinDAGs.tex) · [Bibliography](latex/shared_pin_dags_2026-12-22/PinDAGs.bib) · U3681. DAGs with DNNF terminals can share branches and reread pins. Both SAT and UNSAT on the fixed template require exponential charged size times the live-width factor, while an ordinary linear-size circuit uses one overlapping AND. P versus NP remains open.
+[Proof](research/one_edge_switch.md) and [gadget checks](research/one_edge_switch_check.py). Given a proper 3-coloring, feasibility after one prescribed edge insertion is NP-complete even at maximum degree four. Every feasible repair in the reduction changes at least 2N/3 − O(√N) vertices up to global renaming. A compact indexed circuit describes the large forced change. This is an explicit update bound only. P versus NP remains open.
+
+## Adaptive edge inspections before a monotone circuit
+
+[Proof and recursive domain encoding](research/adaptive_matching_leaf.md). An adaptive controller with polynomial-size monotone leaves needs Ω(n²) individual edge inspections on bipartite matching. The adversary preserves a matching problem of order n/log n. The result transfers to a coNP-complete deletion template and already holds on a polynomial-time slice. P versus NP remains open.
+
+## Fixed-incidence exact-(2,2) SAT and parity expansion
+
+[Paper](latex/fixed_sign_exact22/FixedSign.pdf) · [LaTeX](latex/fixed_sign_exact22/FixedSign.tex) · [Bibliography](latex/fixed_sign_exact22/FixedSign.bib) · [Finite gadget audit](latex/fixed_sign_exact22/audit.py)
+
+The compiler gives an NP-complete proper exact-(2,2) 3-SAT subtype with one incidence template per size and two opposite literal signs per data bit. Public, possibly unequal parity blocks give exact weighted adaptive bit-query and certificate costs. In the same template, a parity control requires every free share to be read and has an optimal linear binary circuit. The results concern the explicit encoding and the stated access model. P versus NP remains open.
 
 ## One deletion from a critical graph, followed by insertions
 
@@ -16,6 +26,9 @@
 
 [Proof and executable check](research/attainable_vector_overlap.md). Fixed dimension with bounded unit increments admits type compression. Growing dimension is NP-complete even for two partitions into blocks of at most three ports. On a fixed family with zero or one intersection point, both decision polarities require exponential DNNFs yet have linear circuits with one overlapping AND. This is a restricted separation. P versus NP remains open.
 
+## Shared decision DAGs for pin-restricted SAT
+
+[Proof PDF](latex/shared_pin_dags_2026-12-22/PinDAGs.pdf) · [LaTeX](latex/shared_pin_dags_2026-12-22/PinDAGs.tex) · [Bibliography](latex/shared_pin_dags_2026-12-22/PinDAGs.bib) · U3683. Both decision polarities on independent pins require exponential charged size times the live-width factor for DAGs with DNNF terminals. On the fixed-incidence exact-(2,2) encoding the paired raw sign slots instead admit linear DNNFs on legal encodings. P versus NP remains open.
 
 ## Guarded coloring and clause deletion
 
