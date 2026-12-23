@@ -1,5 +1,10 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Two attainable vector sets and shared circuit inputs
+
+[Proof and executable check](research/attainable_vector_overlap.md). Fixed dimension with bounded unit increments admits type compression. Growing dimension is NP-complete even for two partitions into blocks of at most three ports. On a fixed family with zero or one intersection point, both decision polarities require exponential DNNFs yet have linear circuits with one overlapping AND. This is a restricted separation. P versus NP remains open.
+
+
 ## Guarded coloring and clause deletion
 
 [Proof and circuit](research/guarded_coloring_deletions.md). For each of nine finite-domain widths and domain sizes, minimally UNSAT instances need exp(Ω(N/log N)) general resolution lines in the specified encoding. Their fixed-template UNSAT deletion function takes exactly M−1 binary gates for M clauses. The general decision problem is NP-complete. No unrestricted separation follows.
