@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One deletion from a critical graph, followed by insertions
+
+[Proof](research/critical_chain.md) and [exhaustive controls](research/critical_chain_check.py). After one fixed deletion, inserting edges among designated vertices gives exactly (q−1)-colorability. A fixed list needs S(n,q−1) complete repairs even for linear insertion budgets. A uniform quadratic circuit generates witnesses on the inputs forcing that bound. P versus NP remains open.
+
 ## Repair paths and negative inputs in matching circuits
 
 [Proof, compiler and replay](research/repair_polarity/README.md) · U3678–U3680. For all nine domain and width pairs, one failed clause can coexist with a linear violation barrier along local repair paths. A matching restriction forces many distinct negative inputs in every accepting trace on almost all permutation matrices for polynomial-size NNF circuits. A polynomial-time control shows why this does not separate P from NP.
