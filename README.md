@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Sparse versus full 3DM after adaptive inspection
+
+[Proof and executable check](research/tensor_owners.md). Every short transcript of the tensor adversary preserves arbitrary degree-three supports of linear side, including an NP-complete family. Some legal transcripts limit full 3DM to O(n/√log n) side even for arbitrary single-occurrence placements with constant auxiliary edges. Repeated variables and unrestricted solvers remain open.
+
 ## Ranked rereads in degree-four three-coloring
 
 [Proof](research/ranked_rereads.md) and [checks](research/ranked_rereads_check.py). A permutation network transfers Borodin–Razborov–Smolensky Theorem 12 to any chosen subset of ternary data positions. In polynomial-size nondeterministic branching programs only O(4^k k³ log n) positions can have syntactic read ceiling k or less. Maxima can occur on different paths. The programmed masks admit O(n log n) circuits. P versus NP remains open.
