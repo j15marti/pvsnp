@@ -1,5 +1,10 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Coupled signed domains, row budgets and algebraic queries
+
+[Proof](research/multivalued_table_budget.md) · [Python checks](research/multivalued_table_budget_check.py). Arithmetic table-SAT remains NP-complete with $N$ signed values, $N$ variables and at most $N$ rows. For exact pin-preserving encodings of arbitrary $M$-bit truth tables with $n$ distinguished inputs, arity $r$ and row cap $N^\gamma$ ($\gamma\ge1$), the optimal worst-case variable budget is $\Theta(\max(n,M^{1/(r+\min(\gamma,r))}))$. A dynamic block compiler matches it, exploits genuinely different numerical states, and pays the table bits. On the same control a linear OR circuit decides SAT; one canonical multilinear-extension query suffices even though ordinary decision requires every table bit in the worst case. Exact algebraic reconstruction has matching charged field-query bounds. No unrestricted separation or oracle-barrier escape follows.
+
+
 ## Self-similar degree-three matching under adaptive erasures
 
 [Proof, compiler and finite controls](research/slot_matching.md). With 6k variable edges on a fixed degree-three template, q < k adaptive zero answers preserve the same decision family at parameter k−q. The mask problem is NP-complete and polynomial monotone leaves need linear inspections. A linear-size threshold circuit satisfies the same contraction identity. No unrestricted separation follows.
