@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Sharp forced-triple capacity for full-domain 3DM (U3714)
+
+[LaTeX proof](latex/forced_triple_capacity.tex). Adding one vertex per part forces at least 2n²+n additional ANDs with affine gates free. This is the exact private cell capacity under a forced 000 triple. Iteration yields a linear bound in tensor length. P versus NP remains open.
+
 ## PWC48 · Individual completions on both sides
 
 [Proof and resource audit](research/PWC48.md). Exponentially many individually selectable witnesses coexist with tight deterministic communication bounds and polynomial shared computation. The unrestricted separation remains open.
