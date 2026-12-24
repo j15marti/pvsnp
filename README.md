@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Signed error with preprocessing charged
+
+[OTR-4-v2 error floor](research/otr4_error_floor.md). An affine cube of instances forces odd error counts on half the probes under a total AND budget. Includes an amplification criterion and its limitations.
+
 ## OTR-4-v2 matrix encoding after a solver prefix
 
 [U3758 proof](research/otr4_matrix_prefix.md) · [Finite checks](research/check_matrix_prefix.py). A shared matrix-vector encoding lets an affine restriction remove t products while keeping every child input, with bounded success loss for free mixtures.
