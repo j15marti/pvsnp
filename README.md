@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-4 robust activation and approximate repair
+
+[Proof](research/otr4_robust.md) · [Local checks](research/check_otr4_robust.py). Private checks and assignment testing prevent distant active candidates from concentrating errors. An approximate product bound survives shared circuits. No separation.
+
 ## One failed equation in OTR-4-v2
 
 [Weak prediction equivalence](research/otr4_one_defect.md). Inverse-polynomial absolute advantage on random parities of each unique repair suffices for RP search. Includes a full-rank easy family.
