@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 forced witness bits across a machine cut
+
+[Proof and limits](research/reservoir_cut.md) · [Adversary and checks](research/reservoir_cut.py). A polynomial-time construction forces all patterns on independent witness coordinates in one common kernel. The resulting bound 2t+b ≥ r(b−s) permits arbitrary preprocessing and free input rereading. P versus NP remains open.
+
 ## One missing label in the timeout game
 
 [Proof](research/limited_exclusion.md) · [Checks](research/check_limited_exclusion.py). U3742 excludes some parity labels unconditionally when the necessary tape changes are too far apart. Under P = NP the two guards can agree on the actual values of both separated lists and each can vary an entire block with the other fixed at truth. This covers every matching. Exclusion for arbitrary lists remains open.
