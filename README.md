@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## CL50–CL54 · Adaptive checks of contradictory traces · December 24, 2026
+
+[Paper](latex/CL50_inspections/CL50.pdf) · [LaTeX](latex/CL50_inspections/CL50.tex) · [Checks and ledger](latex/CL50_inspections/)
+
+**P versus NP remains open.** CL51–52 give unconditional limits on adaptive consistency checks for signed circuits on the HALF-CLIQUE projection. Even after selecting an inspection from a fixed library, almost every negative input retains contradictory accepting terms within the stated budgets. Redundant contradictions can be cheap, so counting them alone cannot prove a size lower bound.
+
+**Conditional comparison.** Write $u=\lceil\log_2 M\rceil$ and $s=\lceil\log_2 u\rceil$. CL49's R requires $\log_2 S_M=\Omega(us)$ on a subsequence. CL53 proves that the new G is equivalent to $\log_2 S_M=\Omega(u\sqrt{s})$ on a subsequence. Thus R implies G, which implies NP is outside P/poly. The threshold is smaller and matched in both directions. G remains unproved. Strict logical weakening for actual minimum sizes and both oracle barrier bypasses remain open.
+
 ## Sharp forced-triple capacity for full-domain 3DM (U3714)
 
 [LaTeX proof](latex/forced_triple_capacity.tex). Adding one vertex per part forces at least 2n²+n additional ANDs with affine gates free. This is the exact private cell capacity under a forced 000 triple. Iteration yields a linear bound in tensor length. P versus NP remains open.

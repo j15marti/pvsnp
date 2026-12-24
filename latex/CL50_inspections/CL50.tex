@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\title{Adaptive consistency checks in HALF-CLIQUE circuits\\
+\large Contradictory traces on negative inputs and a calibrated size comparison}
+\author{P versus NP research notes \quad CL50--CL54}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any small exact circuit on a polynomial-image projection we
+bound the probability that a bounded-depth adaptive inspection rules
+out every relaxed accepting trace. The inspection may be selected
+after the negative example from an exponentially large fixed list.
+The argument counts sparse paths and preserves sharing inside each
+copy. A new conditional criterion has matching necessary and sufficient
+growth rates up to constants in the exponent. It is equivalent to
+an open unrestricted size bound. We do not separate P from NP.
+\end{abstract}
+
+\section{A projection with matching exponents}
+All logs are binary. For even $M$, put $u=\lceil\log M\rceil$,
+$s=\lceil\log u\rceil$, and take the first prime $p\ge u^4$.
+Put $k=\lfloor\sqrt p\rfloor$, $c=\lfloor u/\sqrt s\rfloor$ and
+$L=c\log p=\Theta(u\sqrt s)$. In particular $k\gg L$.
+Let $P$ be the indicator of the image of $1,\ldots,k$ under a
+uniform polynomial over $\mathbb F_p$ of degree below $c$, conditioned
+on image size above $k/2$. Let $f$ accept supersets of permitted
+images, and $Q$ be independent uniform bits $N$ conditioned on
+$f(N)=0$. Pairwise independence and Markov's inequality on colliding
+pairs give conditioning probability at least $1-(k-1)/p$ for $P$.
+For $N$ the excluded probability is at most $p^c2^{-k/2}$.
+Any prescribed $j\le c$ distinct coordinates occur jointly in $P$
+with probability at most $2(k/p)^j$, by guessing distinct preimages.
+
+The CL30 projection \cite{old,scat} uses $\mathrm{poly}(p)=o(M)$
+vertices. A polynomial-size Boolean verifier guesses the coefficients
+and a set $y$ containing the permitted image. Convert to 3-CNF,
+use parts for variable values and satisfying clause assignments,
+and join agreeing choices across parts. A singleton center has an
+edge controlled by $x_i$ to the choice $y_i=1$, and all other
+incident edges present. A clique meeting every part exists exactly
+when $f(x)=1$. For $v$ vertices and target $t$ add $M/2-t$
+universal clique vertices adjacent to the original graph and fill
+the remaining places with isolates. Thus the free bits are distinct
+edges of HALF-CLIQUE.
+
+\begin{lemma}[CL50]
+There is an absolute $a\in(0,1/100)$ such that every monotone binary
+AND/OR circuit $D$ of size $m$ satisfies, for large $M$,
+\[
+ \Pr[D(P)=1]\ge 1/2\quad\Longrightarrow\quad
+ \Pr[D(Q)=0]\le (m+1)2^{-aL}.
+\]
+\end{lemma}
+\begin{proof}
+Use the closure and trimming construction of Cavalar, Kumar and
+Rossman \cite[Section 2]{ckr} as in CL30, with the present $c$.
+Here are the parameter details. Close each monotone gate result
+by adding triggers of size at most $c$ whose conditional uniform
+acceptance after forcing the trigger exceeds $1-p^{-2c}$.
+There are at most $\sum_{j\le c}\binom pj\le p^c$ additions for
+large $p$, so the uniform false-positive cost is at most $p^{-c}$.
+The closed-function minterm bound \cite[Lemma 2.11]{ckr} gives
+at most $(Kc\log p)^j$ terms of length $1\le j\le c$, for an
+absolute $K$. Trim to minterms of length at most $\lfloor c/2\rfloor$.
+When combining two trimmed inputs, any accepted set before closure
+has a witness of size at most $c$. That witness contains a minterm
+of the closure. Thus a lost acceptance requires a closure minterm
+of length strictly above $c/2$ and at most $c$. Its total probability
+under $P$ is at most
+\[
+ 2\sum_{j>c/2}(Kc\log p\cdot k/p)^j\le 2^{-\Omega(L)}
+\]
+since the ratio is at most $p^{-1/5}$ eventually. This counts unions
+via closure even for overlapping AND witnesses. A union bound over
+gates controls each directional error, since AND and OR preserve
+order. If $m2^{-\Omega(L)}$ is below $1/8$ using the preceding
+error bound, the final approximator must be constant one. Otherwise
+its positive mass is at most the same series starting at one, which
+is $o(1)$. Hence uniform rejection of $D$ is at most $mp^{-c}$.
+Conditioning costs at most a factor two. Decreasing $a$ covers
+the large-error regime trivially.
+\end{proof}
+
+\section{Forward from an arbitrary exact circuit}
+Take any exact circuit $C$ for $f$ with $B$ gates over binary
+AND/OR, unary NOT and constants. Compute both polarities of each
+gate using De Morgan's laws, sharing them, in at most $2B$ binary
+gates with signed leaves. An accepting term chooses one child at OR
+and both at AND in the unfolded expression, omitting terms containing
+constant zero. Write $A,T$ for its positive and negative supports.
+A term is contradictory if $A\cap T\ne\varnothing$.
+This use of formal terms is related to the hazard literature
+\cite{jukna}. We never construct an expanded DNF.
+
+An inspection is any fixed binary decision tree asking distinct
+coordinates along a path. It may stop early. Fix
+\[
+ l=\lfloor ac/16\rfloor,\qquad h=\lfloor l\sqrt p/16\rfloor.
+\]
+Use depth at most $h$. At a leaf with queried ones $I$ and zeros $Z$,
+discard paths with more than $l$ ones. On input $x$, a surviving
+leaf admits a term when
+\[
+ I\cup A\subseteq\operatorname{supp}(x),\qquad
+ A\cap Z=T\cap I=\varnothing .
+\]
+A zero answer is a choice to suppress that positive literal, even
+when $x$ contains it. The path describes a potential subassignment,
+not a transcript of reading $x$ verbatim. Unqueried complements are
+allowed freely. A tree clears $x$ if no leaf admits any term.
+The test is deliberately stronger than checking a single path in
+the sense that clearing requires eliminating every retained path.
+
+\begin{theorem}[CL51]
+For every fixed tree the probability of clearing $Q$ is at most
+$(B+1)2^{-aL/2}$. Even selecting a tree after seeing $Q$ from a
+fixed library of at most $2^{aL/8}$ trees, the probability is at
+most $(B+1)2^{-3aL/8}$.
+\end{theorem}
+\begin{proof}
+Follow the truthful path on $P$. To reach $l+1$ ones, their first
+$l+1$ positions specify all preceding answers and hence their distinct
+addresses. Thus the probability of overflow is at most
+\[
+ 2\binom h{l+1}(k/p)^{l+1}\le 2(e/16)^{l+1}=o(1),
+\]
+where $e$ is Euler's number. On every other positive input a true
+accepting term survives. To implement admission, replace positives
+on $Z$ by zero, keep other positives, replace negative leaves on
+$I$ by zero and all other negative leaves by one. Conjoin the
+required $I$ bits. OR over retained leaves. This monotone circuit
+has size at most
+\[
+ (2B+l+2)\sum_{j=0}^l\binom hj\le (B+1)2^{aL/2}
+\]
+with slack to absorb an extra gate, since $\log h\le\log p$ and
+early leaves can be padded with zeros injectively. Apply CL50 and
+union bound. Each tree may depend on $C$, but the library precedes
+the draw. No running time bound on its construction is used.
+\end{proof}
+
+\begin{proposition}[CL52]
+Except with probability $(B+1)2^{-aL/4}$ over $Q$, the family
+\[
+ \{A\cap T: (A,T)\text{ a term of } C,\ A\subseteq\operatorname{supp}(Q)\}
+\]
+has hitting number greater than $l$.
+\end{proposition}
+\begin{proof}
+Every such conflict is nonempty. Otherwise the assignment supported
+on $A$ satisfies the term, contradicting monotonicity of $f$ and
+$f(Q)=0$. For each set of at most $l$ addresses use a tree querying
+exactly that set. A conflict touching the set fails either its zero
+or its one check. A hitting set therefore clears $Q$. There are at
+most $(l+1)p^l\le2^{aL/8}$ trees, so CL51 suffices.
+\end{proof}
+
+\section{Backward from the required size}
+Let $S_M$ be minimum unrestricted HALF-CLIQUE size in the above
+basis. Use the following open criterion G. For some fixed positive
+integer $d$ and infinitely many even $M$, an exact HALF-CLIQUE
+circuit of size at most $(M+S_M)^d$, restricted to the projection
+and simplified by constant propagation, has a library as in CL51
+clearing $Q$ with probability at least $2^{-aL/8}$.
+The circuit is fixed before sampling. Complemented edges are expanded
+in the two-polarity construction, with redundant double inversions
+removed.
+
+\begin{theorem}[CL53]
+G is equivalent to $\log S_M=\Omega(L)$ along an infinite subsequence.
+Thus G implies $\mathrm{NP}\not\subseteq\mathrm P/\mathrm{poly}$
+and $\mathrm P\ne\mathrm{NP}$.
+\end{theorem}
+\begin{proof}
+CL51 forces $B+1\ge2^{aL/4}$. Since $u=o(L)$, the claimed growth
+follows. Conversely the exact monotone DNF costs $O(kp^c)$ gates.
+Check the fixed edges of the projection in $O(M^2)$ gates. Select
+the DNF there and an optimal unrestricted solver elsewhere. After
+constant propagation only the DNF remains on the projection. The
+empty inspection clears every negative. A fixed $d$ pays for this
+construction along the assumed subsequence.
+\end{proof}
+
+\begin{proposition}[CL54, comparison with CL49]
+The previous hypothesis R implies G. At the level of substitute
+numerical budgets, G can hold below the necessary scale of R.
+\end{proposition}
+\begin{proof}
+CL47 \cite{cl45} forces $\log S_M=\Omega(us)$ along a subsequence,
+which suffices for CL53. For the numerical comparison keep the
+optimal solver cost $S_M$ and replace the allowance base $M+S_M$
+in both experiments by $M+S_M+2^{\lceil L\rceil}$. If $S_M$ were
+polynomial, the wrapper above would always fit the modified G budget.
+The CL47 stopping bound still excludes modified R since the new
+base has logarithm $o(us)$. This is a budget comparison only.
+No strict separation of the actual hypotheses is inferred.
+\end{proof}
+
+\paragraph{A control and a failed converse.}
+Appending $\bigvee_i(x_i\land\neg x_i)$ to any circuit by OR
+adds only linear size and supplies singleton conflicts for every
+present coordinate. Thus high hitting number alone cannot be charged
+as high circuit size. Conversely the subcube selector in CL53
+can isolate a branch from the rest of a computation, as in the
+project's reversible guard example \cite{guard}. An argument about
+one chosen representation cannot settle the minimum over all of them.
+The proof charges the testing copies explicitly. It makes no claim
+that the original circuit must pay for those copies.
+
+\paragraph{Scope.}
+The gain over CL49 is a matched threshold at a smaller scale and
+a structural statement for arbitrary exact circuits. G still asks
+for more than superpolynomial growth alone. Even a proof of G would
+target a nonuniform separation. Opaque gates reading all free bits
+can decide $f$ with a PSPACE-complete oracle, including on Boolean
+points of an algebraic extension. The term expansion and CL50 do
+not treat those gates. This gives neither a nonrelativizing nor a
+nonalgebrizing solution \cite{aw}. No novelty claim is made.
+\bibliographystyle{plain}
+\bibliography{CL50}
+\end{document}

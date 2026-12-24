@@ -1,0 +1,7 @@
+index,ingredient,source,scope
+CL50,closure and new parameters,CKR section 2 and CL30,monotone tests
+CL51,adaptive sparse paths,CL50 and signed term expansion,unconditional inspection bound
+CL52,conflict hitting,CL51,unconditional structural bound
+CL53,exact threshold,CL51 and subcube guard,conditional separation only
+CL54,budget comparison,CL47 and CL53,necessary scale compared
+G,unrestricted growth,no proof,open
