@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 full degree and reversible edits
+
+[Proof](research/half_clique_parity.md) · [Checks](research/half_clique_parity_check.py). At 3·4^j active vertices the labelled YES count is odd. This NP-complete size restriction has full translation rank, an adaptive affine adversary and a linear AND lower bound. A matching control limits this method. P vs NP remains open.
+
 ## GCR-7 reversible half-clique edits
 
 [Proof](research/reversible_guard.md). At three-quarter activation, a single linear-overhead wrapper covers every clique block. Almost all internal XOR corrections cost linearly many extra ANDs even for constant-factor optimal implementations. Exact AND minima obey a separate partition rank bound. No P vs NP separation.
