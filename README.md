@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 unique-witness direction adversary
+
+[Proof](research/pair_direction.md) · [Checks](research/check_pair_direction.py). Every multi-pin direction forces n−2 independent variations in witness differences. A prefix rank test extracts a single uniquely satisfiable failure below ceil((N−1)/2)+n−3 products for N pair pins. General polynomial clocks remain open.
+
 ## GCR-7 simultaneous failure and additive cost for a list of witnesses
 
 [Proof](research/list_clique.md) · [Checks](research/check_list_clique.py). A polynomial list sharing arbitrary gates still pays (1−o(1))b² ANDs for b paired choices of width b, on top of unrestricted smaller half-clique list search. A SAT-preserving construction defeats bounded lists and local refinement rules together. The bound is polynomial.
