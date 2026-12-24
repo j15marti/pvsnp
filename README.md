@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 joint quadratic equations before terminal slack
+
+[Proof and limits](research/joint_kernel.md) · [Adversary and checks](research/joint_kernel.py). A common kernel of execution equations gives a computable contraction bound after anchored restrictions. Dependence across shared child gates suffices for further savings. Universal amplification remains open.
+
 ## Separated wire labels under the false timeout claim
 
 [Proof](research/guarded_labels.md) · [Checks](research/check_guarded_labels.py). Assuming P = NP, every labeling of exponentially many separated record wires survives a fixed number of disclosed rounds even with the incorrect terminal pin. One common list of pairwise XOR probes also supports every labeling separately under either terminal pin. The strategies may differ. This extends the true-pin result in the timeout game. P versus NP remains open.
