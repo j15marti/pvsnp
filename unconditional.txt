@@ -17546,3 +17546,5 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3711] Exact affine covers at GCR-7 reversible cuts (2026-12-24, scoped unconditional, U3710 U3168). A k-product YES family needs exactly 2^k−1 affine sets for its full accepting region, and a reversible NO family needs exactly 2^k sets for each side of its cut, although one shared quadratic equation per side gives a direct refutation. Proof: https://github.com/j15marti/pvsnp/blob/main/research/quadratic_cut.md
 
 [U3712] GCR-7 last-coordinate recovery and history bias (2026-12-24, scoped unconditional). For a gated completion graph with s=2m+c ANDs, a distribution of s-m AND predictors doubles blind success pointwise and for 0<=c<m at least 2^(m-c)-1 history parities are biased. Proof: https://github.com/j15marti/pvsnp/blob/main/research/history_balance.md
+
+[U3713] One-pin GCR-7 witness density (2026-12-24, scoped unconditional). Balanced cut mismatch gives YES density at least 2^(-1-ceil(k/2)) for k reversible product rows. Proof: https://github.com/j15marti/pvsnp/blob/main/research/cut_density.md
