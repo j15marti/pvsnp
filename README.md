@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 switching and cumulative rank loss
+
+[Proofs](research/switching_budget.md) · [Checks](research/check_switching_budget.py). An affine encoding hides all single-star loss at unchanged AND cost. Native compact search with variable witness size admits a two-way restriction budget without conversion gates. Divergence and P versus NP remain open.
+
 ## GCR-7 two versus three choices on the NO side
 
 [Proofs](research/ternary_no_flats.md). The logarithm of affine NO cover size grows from at most O(n log n) to Θ(n²). A linear-size circuit on the restricted data still implements the exponential cover implicitly. P versus NP remains open.
