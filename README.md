@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 balanced rectangles for one-sided acceptance
+
+[Proof and limitation](research/balanced_accept.md) · [Checks](research/check_balanced_accept.py). Exponential cover cost survives tape-dependent partitions and yields a circuit overlap bound. A polynomial sound circuit covers the entire test with unrestricted overlap.
+
 ## GCR-7 common failure for lists with many choices
 
 [U3750 proof](research/many_choices.md) · [Finite checks](research/check_many_choices.py). On 2k vertices, a polynomial list sharing one circuit needs at least k² − O_d(k^(3/2)) ANDs for half-clique search, where d bounds the list exponent. The charge also adds to arbitrary smaller half-clique search under complete join. On the constructed promise a polynomial list of separate O(k log k)-AND candidates covers every input. The shared lower bound is linear in the dense input length.
