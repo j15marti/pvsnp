@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## PWC49 · Active cuts and local candidate lists
+
+[Proof and resource bounds](research/PWC49.md). Every row is consequential. On almost every group-balanced split, two independent local generators need exponentially many candidates, while joint witness recovery uses linearly many AND gates in the row count. Binary extension field variant, no class separation.
+
 ## CL55–CL59 · Present bits in rejection traces and narrow proofs · December 24, 2026
 
 [Paper](latex/CL55_thinning/CL55.pdf) · [LaTeX](latex/CL55_thinning/CL55.tex) · [Checks and ledger](latex/CL55_thinning/)
