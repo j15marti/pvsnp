@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 reversible half-clique edits
+
+[Proof](research/reversible_guard.md). At three-quarter activation, a single linear-overhead wrapper covers every clique block. Almost all internal XOR corrections cost linearly many extra ANDs even for constant-factor optimal implementations. Exact AND minima obey a separate partition rank bound. No P vs NP separation.
+
 ## Half-clique and local correction recovery
 
 [Guard construction and proof](research/half_clique_guard.md). An O(n²)-gate wrapper hides every internal solver wire on the active half layer. Almost every clique-mask correction still needs at least (1−o(1))n/log₂ n additional ANDs. The universal cheap-recovery premise fails. General half-clique remains open.
