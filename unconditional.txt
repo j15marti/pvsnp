@@ -17640,3 +17640,9 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3758] Matrix encoding after a solver prefix (five-bit OTR-4-v2). With z=Xy and 2t-1<r columns, a q-AND free mixture for the encoded family, q>=t, yields a (q-t)-AND child mixture losing at most (2^(2t-1)-1)/(2^r-1) in worst-input success. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr4_matrix_prefix.md
 
 [U3759] Adaptive prefix deletion (U3758). In the free-mixture model q>=t gates on the matrix family transfer to q-t gates with worst-input loss at most (2^t-1)/(2^r-1), or at most (2^k-1) times this bound for k sliding rows including witness-selected pairs. Proof: https://github.com/j15marti/pvsnp/blob/main/research/adaptive_prefix.md
+
+[U3760] Stability under excess AND gates (U3753, U3756, U3758). On five-bit OTR-4-v2 compressed triples, every exact DAG with at most 3g+e ANDs retains at least g−2e independent diagonal directions beyond the answers, and g extra ANDs suffice to erase all of them. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr4_stability.md (Sections 1–4).
+
+[U3761] One-gate randomized boundary (U3753, U3760). A fixed fair-coin DAG with 3g+1 gates achieves worst-input success 3/4 with no nonzero exact diagonal readout on any fixed tape, whereas strictly higher success at that budget implies exactness. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr4_stability.md (Section 5).
+
+[U3762] Control distributions for prefix deletion (U3758, U3759). With r≥2, deleting t gates costs at most (2^t−1) times 4(k+r−2)/2^r in worst-YES success on the original sliding family, or times 2/(2^r−1) on a different family with the same k+r−1 data pins when k≤r. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr4_incidence.md
