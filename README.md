@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 three overlapping matches
+
+[Proof](research/three_match_protocol.md). A third XOR-dependent choice doubles exact one-way communication on the same data length. Independent batches force linear joint rank throughout interleaved circuits and linear communication in adaptive protocols. Repeated data limits accumulation.
+
 ## Repeated GCR-7 witnesses and retained state
 
 [Exact tradeoff](research/repeated_witness_cut.md). With k common-factor outputs and 0 < s < k retained Boolean bits, each required repeat costs exactly k−s+1 new ANDs even with arbitrary summaries. At s=k the repeat cost vanishes. Single-instance search remains open.
