@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-4 witness-generated products
+
+[Proof](research/otr4_image.md) · [Local checks](research/check_otr4_image.py). A rank bound permits approximate answers and arbitrary witness selection. A matching solver gives the exact AND budget for a routed subfamily. No separation.
+
 ## Sharp probe budget for OTR-4-v2
 
 [Absolute correlation bound](research/otr4_probe_budget.md). One unique repair defeats a portfolio below the probe gate budget. A matching linear circuit establishes the limit.
