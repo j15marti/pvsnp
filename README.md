@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Coordinated restrictions of compiled GCR-7 solvers
+
+[Proof and limits](research/compiled_slices.md) · [Checks](research/check_compiled_slices.py). Each independent affine selector equation costs at most one guaranteed pivot. Excess rank loss gives a separate lower bound on residual redesign savings. Superpolynomial amplification remains open.
+
 ## GCR-7 competing point tests
 
 [Proof](research/competing_point_tests.md). A tie-independent adversary bounds how many witness queries can be restored cheaply from arbitrary shared features. Matching fixed-budget exponential rate, with a linear unrestricted solver.
