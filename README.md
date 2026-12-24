@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 conditional witness complexity under edge edits
+
+[Proof and counterexample](research/edit_transfer.md) · [Checks](research/check_edit_transfer.py). Robust clique projection handles arbitrary edge locations. Unrestricted edits can transmit the witness, while efficiently generated edits admit a clocked transfer. The separation remains open.
+
 ## GCR-7 linked copies after specialization
 
 [Proof](research/linked_copies.md) · [Checks](research/check_linked_copies.py). Dense completely unread pairs preserve Ω(n/log n) variables on an adaptive zero transcript. Dense partially unread pairs preserve Ω(n/log² n) on some fixed-layout transcript. Reading all (0,0) pins still permits floor(n/2) variables. Unrestricted decoding remains open.
