@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## U3723 · Shared cut states for reversible GCR-7 edits
+
+[Proof](research/edit_teaching.md) · [Checks](research/edit_teaching_check.py). At most w stored states recover witnesses for all successful translation edits of a fixed prefix. Guarded edits can require exponentially many fixed tests even when dynamic search is easy. Uniform acquisition for arbitrary translation prefixes is equivalent to P=NP.
+
 ## GCR-7 address-first elimination
 
 [Proof](research/address_first.md) · [Rank checks](research/check_address_first.py). The chain gains 3m above reset. A translated vector search variant has exact additive cost with a unique-witness slice, including partial address sharing within each coordinate. No separation.
