@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One-vertex rank loss and witness expansion
+
+[Proof and decoder cost](research/vertex_rank.md) · [Checks](research/check_vertex_rank.py). Every vertex deletion removes at least a fifth of minimum nonlinear rank for sufficiently large expanded selectors. The output contribution falls to one dimension for compact selection. P versus NP remains open.
+
 ## GCR-7 half-clique with no fresh input bits
 
 [Proof and sharp cover bound](research/internal_controls.md) · [Checks](research/check_internal_controls.py). Ordinary graph edges support quadratic selector elimination while retaining a smaller NP-hard family. The bound for fixed coordinate tests telescopes. P versus NP remains open.
