@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-SAT v6.2 moving addresses
+
+[Proof](research/moving_address.md) and [finite checks](research/check_moving_address.py). Residual extraction with arbitrary sharing, full-range addresses and exact restoration cost for affine point addresses. The bounds apply to exposed query pins. P versus NP remains open.
+
 ## U3713 · Witness density in reversible one-pin GCR-7
 
 [Proof](research/cut_density.md) · [Exhaustive check](research/cut_density_check.py). Splitting k product rows between forward and inverse evaluation guarantees witness density at least $2^{-1-\lceil k/2\rceil}$ on YES instances. This yields a one-sided randomized search bound and a converse for predicate-preserving implementations.
