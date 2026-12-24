@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 second charge after selector elimination
+
+[Proof and limits](research/selector_second_charge.md) · [Checks](research/check_selector_second_charge.py). A deterministic branch choice preserves independent compact witness outputs until final isolation. This saves Q+t products for t removed vertices, including t beyond the selector count. The growth remains polynomial.
+
 ## GCR-7 three overlapping matches
 
 [Proof](research/three_match_protocol.md). A third XOR-dependent choice doubles exact one-way communication on the same data length. Independent batches force linear joint rank throughout interleaved circuits and linear communication in adaptive protocols. Repeated data limits accumulation.
