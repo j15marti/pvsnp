@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 with a common prefix and guarded edits
+
+[Proof](research/guarded_batch.md) · [Checks](research/guarded_batch_check.py) · U3722. Guarded changes to one public reversible template per size give an NP-complete family with disjoint witness fibers. Constant native edits on polynomially many templates give a sparse language, so NP-hardness there would imply P=NP. The unrestricted separation is open.
+
 ## GCR-7 partial witness recovery (U3721)
 
 [Proof](research/partial_bits.md) · [Finite checks](research/check_partial_bits.py). A rank bound charges adaptive one-bit tests even with unspecified answers. Prefix groups attain the leading cumulative bound. Ordinary search remains open.
