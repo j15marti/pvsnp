@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 common failure for lists with many choices
+
+[U3750 proof](research/many_choices.md) · [Finite checks](research/check_many_choices.py). On 2k vertices, a polynomial list sharing one circuit needs at least k² − O_d(k^(3/2)) ANDs for half-clique search, where d bounds the list exponent. The charge also adds to arbitrary smaller half-clique search under complete join. On the constructed promise a polynomial list of separate O(k log k)-AND candidates covers every input. The shared lower bound is linear in the dense input length.
+
 ## GCR-7 conditional witness complexity under edge edits
 
 [Proof and counterexample](research/edit_transfer.md) · [Checks](research/check_edit_transfer.py). Robust clique projection handles arbitrary edge locations. Unrestricted edits can transmit the witness, while efficiently generated edits admit a clocked transfer. The separation remains open.
