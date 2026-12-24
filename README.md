@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-345-v3 exact randomized overlapping repairs
+
+[Proof](research/v3_products.md) · [Checks](research/check_v3_products.py). Exact worst-input success for any graph of pair products and downward-closed higher products. Includes a memory bound and matching translations under free seed selection. Explicit outputs only.
+
 ## OTR-345-v2 with one initial error
 
 [Fixed decoder and proof](research/otr_v2_mode.md) · [Checks](research/check_otr_v2_mode.py). An explicit indexed opcode variant preserves circuit witness counts, exponential pair ambiguity and large repair distance. Shared evaluation can concentrate errors into one check. No time separation.
