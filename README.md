@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## U3717–U3719 · GCR-7 two-sided affine/Walsh witness recovery
+
+[Proof](research/affine_walsh_join.md) · [Finite checks](research/check_affine_walsh_join.py). Exact deterministic joint counts and witness extraction via common affine row-space rank t and primal/dual cell histograms, in poly(N)[2^t+(2^g_a+2^g_b)2^floor(t/2)] time. A unique pinned witness forces full union rank and, for two nonempty private spaces, intersection rank w−2. A native reversible path-following control takes exponentially many links despite an easy pinned witness. Scoped unconditional; no FP versus FNP separation or barrier escape.
+
 ## First matching parity and dense 3DM search (U3720)
 
 [LaTeX proof](latex/first_matching_parity.tex). Every nonconstant witness parity needs nearly n³ fixed linear measurements. Charging the first such parity and the remaining independent outputs separately gives at least (3/2 − o(1))n³ ANDs with free affine gates. Impossible inputs are unrestricted. The bound is linear in input length.
