@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 compatible vertex flags
+
+[Proof and limits](research/compatible_flags.md). One vertex subset with a fixed positive color bias among polynomially many candidates suffices via Feige–Langberg–Nissim witness decoding. A fixed menu requires exponentially many subsets even on graphs where an adjacency row solves the task. General input-dependent algorithms remain open.
+
 ## GCR-7 vector recovery after a late mask
 
 [Proof](research/late_mask_vector.md). With n data bits, k polynomially many output multipliers and n^a arbitrary cached bits for fixed a>1, worst-case fresh AND cost is k plus asymptotically n/((a−1) log₂ n). Free specialization and arbitrary sharing are allowed. The indexed task still has a linear circuit.
