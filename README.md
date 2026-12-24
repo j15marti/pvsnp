@@ -1,5 +1,10 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 parity certificates on overlapping affine subspaces
+
+[Construction and proof](research/parallel_flats.md). Eliminate shared products, then use a linear dependence across parallel affine subspaces to certify an error for every bounded repair. Includes an exact preprocessing threshold for late inputs and a parity-counting barrier for general verification. P versus NP remains open.
+
+
 ## GCR-7 affine restrictions on every branch
 
 [Proof](research/affine_core.md) · [Checks](research/check_affine_core.py). Every consistent rank-q cell for q ≤ l retains CLIQUE on 3l−q vertices with target 2l. A matching forces NO at l+1. All syndromes can share the same embedded core exactly. A linear-size control tests the limits of regional degree. P vs NP remains open.
