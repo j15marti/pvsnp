@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## SAT witness algorithms and their circuits at the same cut (U3737 to U3739)
+
+[Proofs](research/continuations.md) · [Finite checks](research/check_continuations.py). One polynomial-size set of satisfiable inputs tests every cut of a fixed polynomial clock and all continuations with a fixed number of new ANDs from the pooled signals. Minimum circuits have distinct pivotal inputs. An exponential prefix circuit resists all simultaneous affine deletions with surviving product equations fixed, although a full redesign uses exactly n−1 products. A single efficient labelled test generator across all clocks is impossible by lookup. FP versus FNP remains open.
+
 ## Coordinated restrictions of compiled GCR-7 solvers
 
 [Proof and limits](research/compiled_slices.md) · [Checks](research/check_compiled_slices.py). Each independent affine selector equation costs at most one guaranteed pivot. Excess rank loss gives a separate lower bound on residual redesign savings. Superpolynomial amplification remains open.
