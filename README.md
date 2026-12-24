@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One failed equation in OTR-4-v2
+
+[Weak prediction equivalence](research/otr4_one_defect.md). Inverse-polynomial absolute advantage on random parities of each unique repair suffices for RP search. Includes a full-rank easy family.
+
 ## OTR-4-v2 experiment with overlapping opcodes and routed checks
 
 [U3756 and U3757](research/otr4_merge.md) · [Finite checks](research/check_otr4_merge.py). One NAND seed and 01111 elsewhere suffice for three easy pairs, a parsimonious NAND-SAT compiler and an exact-optimum family forcing hidden products. Fixed-address signed single-mux rows alone cannot implement the same affine witness transfer. No separation.
