@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## U3745 · Adding a variable to dense SAT
+
+[Proof and limits](research/dense_variable.md). Two reference formulas force quadratic additive growth in variable count for decision and witness search under arbitrary redesign. Four-variable search costs 24 to 62 products. A uniform multiplicative gap remains open.
+
 ## Half-clique beyond common neighborhoods
 
 [U3744 reduction](research/visible_squares.md#u3744-defeat-bounded-common-neighborhood-tests) preserves general search while excluding short intersections of closed neighborhoods as direct witnesses.
