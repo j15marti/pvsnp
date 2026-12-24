@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Nonlinear OTR-4 with one exceptional row
+
+[Fixed decoder and proof](research/otr4_seed.md) · [Checks](research/check_otr4_seed.py). The zero witness solves the seed-free case. One NAND row and a single overlapping word suffice for parsimonious Circuit-SAT, maximal nonseed flip response and the parity criterion. Global evaluation bypasses the error count.
+
 ## Compressed pair products and hidden computations in v3
 
 [U3753 and U3754](research/compressed_pairs.md) · [Finite checks](research/check_compressed_pairs.py). Distinct nonzero columns force all n individual products in every optimal fixed circuit, even for logarithmic output length. Logarithmic extra cost can erase that guarantee. The exact success curve for random circuit selection includes a literal framed v3 family with no product sites. No separation.
