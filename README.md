@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-345 with private shares and exact randomized cost
+
+[U3751 proof](research/otr_random_cost.md) · [Finite checks](research/check_otr_random_cost.py). Any two cross families hide the instance for a fixed verifier. Overlapping quadratic corrections add exactly D ANDs to completed witness search above half success in one fixed circuit with fair input coins. Free random selection of entire circuits has a different threshold. The extra cost is polynomial.
+
 ## OTR logarithmic chain and mixed parity queries
 
 [Proof](research/otr_chain.md) · [Tests](research/check_otr_chain.py). Exact r(M−1) deterministic parity cost for r nonempty masks, a shared AND lower bound and randomized memory tradeoff. Two-state factorization defeats global product counting. No separation.
