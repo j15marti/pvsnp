@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 half-clique with no fresh input bits
+
+[Proof and sharp cover bound](research/internal_controls.md) · [Checks](research/check_internal_controls.py). Ordinary graph edges support quadratic selector elimination while retaining a smaller NP-hard family. The bound for fixed coordinate tests telescopes. P versus NP remains open.
+
 ## Spine 2 · High-degree loss before gate deletion (U3735 and U3736)
 
 [Proofs and limitations](research/filtered_loss.md) · [Checks](research/check_filtered_loss.py). Fresh units force simultaneous losses through linearly many degree thresholds before the separate two-anchor charge. A support bound extends the analysis to larger minimal contradictions. The losses across thresholds can count the same gates. Multiplicative loss for minimum selectors and P versus NP remain open.
