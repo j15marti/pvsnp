@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 silent and visible square rank
+
+[U3743 proof and limitation](research/visible_squares.md). Every planted residual with 2 <= t <= k-2 forces silent internal rank and the full even output space on explicit tests. One uniform neighborhood solver passes all these tests.
+
 ## GCR-7 relevance with the address visible from the start
 
 [Proof and limits](research/addressed_rows.md) · [Adversary and checks](research/addressed_rows.py). Two addressed cores require exactly b(2r−1) ANDs on the promise. A joint memory bound distinguishes shared summaries from address-dependent state. P versus NP remains open.
