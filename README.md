@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 quadratic cuts and affine covers
+
+[Proof](research/quadratic_cut.md) · [Checks](research/quadratic_cut_check.py) · U3711. A reversible YES family needs exactly 2^k−1 affine pieces to cover its witnesses. A NO family needs 2^k pieces on each side of a cut, and a shared quadratic equation gives a short refutation. The cover lower bound also holds on the YES side of a guarded NP-complete family. P versus NP remains open.
+
 ## GCR-7 joint certification at a NO cut
 
 [Proof and matching shared circuit](research/no_cut_probes.md). Forward reachability and backward exclusion force parity on a common interface. Width-w checks force a harmonic lower bound on isolated auxiliary probes. A balanced XOR tree achieves the fixed-width scale with linear shared work. No unrestricted separation follows.
