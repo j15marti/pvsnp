@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Universal ternary pair contraction
+
+[Proof](research/universal_pair_contraction.md). One solver-specific wiring preserves every smaller pairwise instance and saves at least 3m ANDs when removing position m+1, or exposes a YES error. The resulting bound is linear in dense input length.
+
 ## GCR-7 simultaneous solver tests
 
 [Proofs](research/solver_tests.md) · [Checks](research/check_solver_tests.py). One polynomial-size YES suite covers every affine readout and bounded internal edits of a fixed computation with ordered clique slots. Interpolation and hidden errors limit broader claims. P versus NP remains open.
