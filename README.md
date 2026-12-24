@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## U3713 · Witness density in reversible one-pin GCR-7
+
+[Proof](research/cut_density.md) · [Exhaustive check](research/cut_density_check.py). Splitting k product rows between forward and inverse evaluation guarantees witness density at least $2^{-1-\lceil k/2\rceil}$ on YES instances. This yields a one-sided randomized search bound and a converse for predicate-preserving implementations.
+
 ## GCR-7 completion recovery and history bias (U3712)
 
 [Proof](research/history_balance.md) · [Finite checks](research/check_history_balance.py). One residual evaluation covers both last-bit choices at no extra AND cost. A basis-independent parity count is tight for the displayed circuits through c ≤ floor(m/2). P versus NP remains open.
