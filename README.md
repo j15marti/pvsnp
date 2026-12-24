@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 overlapping repair rank
+
+[Proof](research/repair_span.md) · [Checks](research/check_repair_span.py). A single shared clique witness must pass every enabled parity test. Eliminating repair gates saves at least the edge count times the binary bank rank while preserving unrestricted half-clique. A related selector meets the bound exactly. The rank saturates on reused pins. P versus NP remains open.
+
 ## GCR-SAT v6.2 moving addresses
 
 [Proof](research/moving_address.md) and [finite checks](research/check_moving_address.py). Residual extraction with arbitrary sharing, full-range addresses and exact restoration cost for affine point addresses. The bounds apply to exposed query pins. P versus NP remains open.
