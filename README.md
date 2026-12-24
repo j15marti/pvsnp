@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Exact matching sketch and second parity threshold (U3724)
+
+[LaTeX proof](latex/exact_matching_sketch.tex). For n ≥ 112, the cheapest nonconstant dense 3DM witness parity requires exactly (n−1)³+1 fixed binary linear measurements over all selectors. Two independent parities require at least n³−2n²−108n. This improves the lower-order circuit bound from U3720. Early acquisition can avoid a later measurement delay.
+
 ## GCR-7 deletion audits with one possible missing class
 
 [Proof](research/one_hole.md) · [Checks](research/one_hole_check.py) · [Index](research/one_hole.csv). Auditing all ones is Θ₂^P-complete even with at most one error. An index parity rule passes those hardness images. On the broader three-step promise, polynomial-time prediction is equivalent to P=NP. No separation follows.
