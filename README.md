@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 joint certification at a NO cut
+
+[Proof and matching shared circuit](research/no_cut_probes.md). Forward reachability and backward exclusion force parity on a common interface. Width-w checks force a harmonic lower bound on isolated auxiliary probes. A balanced XOR tree achieves the fixed-width scale with linear shared work. No unrestricted separation follows.
+
 ## GCR-7 single-output repair compatibility
 
 [Proof and competing circuits](research/repair_split.md) · [Finite checks](research/check_repair_split.py). A two-bank rank bound gives sharp mixed AND-depth scales. On an intersection half-clique restriction, eliminating m repair gates preserves the full core, while 2m extra ANDs suffice. The charge is additive. P versus NP remains open.
