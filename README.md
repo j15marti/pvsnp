@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 translated search without unique witnesses
+
+[Proof and counterexample](research/ambiguous_translations.md). On graphs promised at least two half-cliques the exact translated search increment is 2kd+k for 2k vertices and d addresses. Zero intersection of difference spans alone fails. No class separation.
+
 ## Exact matching sketch and second parity threshold (U3724)
 
 [LaTeX proof](latex/exact_matching_sketch.tex). For n ≥ 112, the cheapest nonconstant dense 3DM witness parity requires exactly (n−1)³+1 fixed binary linear measurements over all selectors. Two independent parities require at least n³−2n²−108n. This improves the lower-order circuit bound from U3720. Early acquisition can avoid a later measurement delay.
