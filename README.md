@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-345-v2 selection repair with quadratic tags
+
+[Proof](research/otr_v2_joint.md) · [Checks](research/check_otr_v2_joint.py). A fixed positional decoder. Mixed adaptive parity cost is at least Q(P)+D for any underlying repair P and D paired tag inputs. Includes shared-gate and randomized memory bounds. Linear ceiling on the constructed family.
+
 ## OTR-345 with private shares and exact randomized cost
 
 [U3751 proof](research/otr_random_cost.md) · [Finite checks](research/check_otr_random_cost.py). Any two cross families hide the instance for a fixed verifier. Overlapping quadratic corrections add exactly D ANDs to completed witness search above half success in one fixed circuit with fair input coins. Free random selection of entire circuits has a different threshold. The extra cost is polynomial.
