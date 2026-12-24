@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 single-output repair compatibility
+
+[Proof and competing circuits](research/repair_split.md) · [Finite checks](research/check_repair_split.py). A two-bank rank bound gives sharp mixed AND-depth scales. On an intersection half-clique restriction, eliminating m repair gates preserves the full core, while 2m extra ANDs suffice. The charge is additive. P versus NP remains open.
+
 ## GCR-7 with one fixed initial bit
 
 [Proof](research/one_pin.md) · [Compiler and solver checks](research/one_pin_check.py) · U3710. With public reversible local rows, any odd output can be reached from a free initial state. Fixing one bit makes existential parity NP-complete even for an involution. A NO instance is exactly equality of the inverse pin and parity. P versus NP remains open.
