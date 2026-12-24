@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Linear fixed-slot SAT search increment
+
+[Proof and audit consequence](research/address_increment.md) · [Checks](research/check_address_increment.py). A shared address table forces at least (N−L)/6 − o(N) additional ANDs above length-L search for 2 ≤ L ≤ N/2. One-call universal audit compression must also pay this gap. No superlinear bound or class separation follows.
+
 ## GCR-7 upward closures and paired witnesses
 
 [Proofs and error extraction](research/upward_pairs.md). Two prescribed upward closures cost exactly the number of distinct required edges minus one AND. Every weight-k projection of a fixed 2-CNF on 2k membership bits fits one perfect matching. This gives an exponential module count for a restricted architecture. Unrestricted P versus NP remains open.
