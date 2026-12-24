@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-4-v2 matrix encoding after a solver prefix
+
+[U3758 proof](research/otr4_matrix_prefix.md) · [Finite checks](research/check_matrix_prefix.py). A shared matrix-vector encoding lets an affine restriction remove t products while keeping every child input, with bounded success loss for free mixtures.
+
 ## OTR-4 witness-generated products
 
 [Proof](research/otr4_image.md) · [Local checks](research/check_otr4_image.py). A rank bound permits approximate answers and arbitrary witness selection. A matching solver gives the exact AND budget for a routed subfamily. No separation.
