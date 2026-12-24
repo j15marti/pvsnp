@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Four-coordinate routing experiment for OTR-4-v2
+
+[U3755 working variant](research/four_routes.md) · [Checks](research/four_routes.py). Routing implements NAND, and a single error distinguishes all genuine solutions. A small operand cover permits efficient search.
+
 ## Adaptive feedback contexts
 
 [Proof](research/otr4_v2_cut.md) · [Checks](research/check_otr4_v2_cut.py). A proposed OTR-4-v2 core forces exponential size for sound covers with low-degree accepting contexts. Direct evaluation remains polynomial.
