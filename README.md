@@ -1,5 +1,10 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 upward closures and paired witnesses
+
+[Proofs and error extraction](research/upward_pairs.md). Two prescribed upward closures cost exactly the number of distinct required edges minus one AND. Every weight-k projection of a fixed 2-CNF on 2k membership bits fits one perfect matching. This gives an exponential module count for a restricted architecture. Unrestricted P versus NP remains open.
+
+
 ## GCR-7 joint recovery at a NO cut
 
 [Proof and sharp examples](research/no_cut_joint.md). For width w and n>w, full joint recovery needs n−w+1 distinct coordinate reads on every even input. A weighted tail bound allows adaptive omissions, errors and cached advice. Shared XOR work remains linear on the example. P versus NP remains open.
