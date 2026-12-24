@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 solver-specific flag adversary
+
+[Kernel proof](research/flag_kernel.md) · [Fixed-depth proof](research/flag_depth.md) · [Checks](research/check_flag_kernel.py). One graph balances all L input-dependent flags against every proper coloring below Ω(n²/log(2L)) binary ANDs with free XOR, for polynomial L and fixed bias. Deterministic parity-only access needs quadratic rank. Fixed-depth AND/OR/NOT circuits need exponential size in a power of n. The unrestricted size bound remains polynomial in the input length.
+
 ## GCR-7 joint quadratic equations before terminal slack
 
 [Proof and limits](research/joint_kernel.md) · [Adversary and checks](research/joint_kernel.py). A common kernel of execution equations gives a computable contraction bound after anchored restrictions. Dependence across shared child gates suffices for further savings. Universal amplification remains open.
