@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Framed OTR-345-v3 with one initial error
+
+[Fixed decoder and proof](research/otr_v3_cube.md) · [Checks](research/check_otr_v3_cube.py). A hypercube of mode checks forces linear simultaneous violations on local paths. Any two opcode widths leave exponentially many assignments in the logical dimension. Global evaluation bypasses the path barrier.
+
 ## OTR-345-v3 exact randomized overlapping repairs
 
 [Proof](research/v3_products.md) · [Checks](research/check_v3_products.py). Exact worst-input success for any graph of pair products and downward-closed higher products. Includes a memory bound and matching translations under free seed selection. Explicit outputs only.
