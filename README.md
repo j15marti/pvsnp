@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Adaptive affine exclusions on the timeout tableau
+
+[Proof](research/affine_cover.md) · [Checks](research/affine_cover_check.py). A width-$w$ affine cover of dual VC dimension $d$ admits search in at most $dw(w+1)/2$ parity queries. Under P = NP, succinct certified covers of the bad U3671 guard require exponential dual VC dimension when description and private proof budgets are subexponential. The needed low-dimensional cover is open. The finite search bound is unconditional. P versus NP remains open.
+
 ## One-vertex rank loss and witness expansion
 
 [Proof and decoder cost](research/vertex_rank.md) · [Checks](research/check_vertex_rank.py). Every vertex deletion removes at least a fifth of minimum nonlinear rank for sufficiently large expanded selectors. The output contribution falls to one dimension for compact selection. P versus NP remains open.
