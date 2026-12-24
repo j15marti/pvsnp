@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 live-block witness selection
+
+[Proof](research/live_block_selector.md). With N independent pins in blocks of r, the ternary chain witness costs between N−r−2 and N−r−1 ANDs. A one-hot block report costs exactly N−r−1. Overlapping restrictions force distinct YES failures below budget. The bound is linear.
+
 ## GCR-7 nonlinear NO covers
 
 [Proof](research/nonlinear_no_covers.md). For fixed degree, the logarithm of NO cover size rises from at most O(n log n) to quadratic with three choices. Equations can mix all blocks. The restricted function still has linear AND cost.
