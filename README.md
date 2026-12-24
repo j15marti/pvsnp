@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-345-v2 with one initial error
+
+[Fixed decoder and proof](research/otr_v2_mode.md) · [Checks](research/check_otr_v2_mode.py). An explicit indexed opcode variant preserves circuit witness counts, exponential pair ambiguity and large repair distance. Shared evaluation can concentrate errors into one check. No time separation.
+
 ## OTR-345-v2 selection repair with quadratic tags
 
 [Proof](research/otr_v2_joint.md) · [Checks](research/check_otr_v2_joint.py). A fixed positional decoder. Mixed adaptive parity cost is at least Q(P)+D for any underlying repair P and D paired tag inputs. Includes shared-gate and randomized memory bounds. Linear ceiling on the constructed family.
