@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 forced errors under bounded repair
+
+[Exact tree recurrence and sharp examples](research/prefix_errors.md) · [Exhaustive checks](research/check_prefix_errors.py). Moving free bits before forced pins can raise the minimum genuine-error count from linear to exponential at fixed tree rank. A shared polynomial-size predictor attains the bound on an easy family. P versus NP remains open.
+
 ## GCR-7 quadratic cuts and affine covers
 
 [Proof](research/quadratic_cut.md) · [Checks](research/quadratic_cut_check.py) · U3711. A reversible YES family needs exactly 2^k−1 affine pieces to cover its witnesses. A NO family needs 2^k pieces on each side of a cut, and a shared quadratic equation gives a short refutation. The cover lower bound also holds on the YES side of a guarded NP-complete family. P versus NP remains open.
