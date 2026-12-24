@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 simultaneous failure and additive cost for a list of witnesses
+
+[Proof](research/list_clique.md) · [Checks](research/check_list_clique.py). A polynomial list sharing arbitrary gates still pays (1−o(1))b² ANDs for b paired choices of width b, on top of unrestricted smaller half-clique list search. A SAT-preserving construction defeats bounded lists and local refinement rules together. The bound is polynomial.
+
+## U3741 follow-up · Identical clique selectors, different common ranks
+
+[Proof](research/selector_bases.md) · [Checks](research/check_selector_bases.py). Two implementations agree everywhere with the same AND count and individual planted ranks. Their respective common intersections have dimensions zero and Ω(k²). Global optimality is open.
+
 ## U3746 and U3747 · Free edges and families of half-clique errors
 
 [Proof](research/affine_padding.md) · [Checks](research/check_affine_padding.py). Preserving every 2k-vertex graph and projecting every large clique permits exactly 2kr + 3 binom(r,2) independent affine padding bits on 2r added vertices. The extremal family is rigid for k ≥ 3. Below the existing anchored-spoke threshold, each prescribed padding lies in a constructible affine family of errors on one core. The arbitrary-clock case is open.
