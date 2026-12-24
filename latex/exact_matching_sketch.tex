@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact fixed linear measurement cost of a first matching parity}
+\author{P versus NP research notes}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+Use the feasible-input search model of
+\href{https://github.com/j15marti/pvsnp/blob/main/latex/first_matching_parity.tex}{U3720}.
+At side $n\ge112$ put $N=n^3$. A selector returns any available perfect three-dimensional matching. A fixed binary linear sketch $Hx$ may be decoded arbitrarily. Independence of witness parities is modulo constants on feasible inputs. Call a cell unread if its unit vector is outside the row space of $H$. Let $U$ be their set.
+\begin{theorem}
+If the sketch determines one nonconstant witness parity then
+$|U|\le 3n^2-3n$. The minimum possible rank over selectors and nonconstant parities is exactly $(n-1)^3+1$.
+If $|U|>2n^2+108n$, the space of determined witness parities modulo constants has dimension at most one.
+\end{theorem}
+\paragraph{Pair test.}
+By U3720, for independently relabeled
+$A_i=(i,i,i)$ and $B_i=(i,i+1,i-1)$ (indices cyclic), if both matchings meet $U$, any determined coefficient array $c$ satisfies
+$\langle c,A+B\rangle=0$ over $\mathbb F_2$ using incidence vectors.
+Indeed a kernel word can be chosen one at an unread cell in each matching. The weights $-3^i-3^{i+1}+3^j+3^{k+1}$ on $(i,j,k)$, with indices reduced before exponentiation, sum to zero on every matching and vanish precisely on the union. Put the full $A$ in one input and full $B$ in the other, enforcing the word as their difference there. Assign its remaining ones only to the first input on positive cells and only to the second on negative cells, and set remaining entries zero. Only zero cells can participate in a matching. The cyclic shift forces either all of $A$ or all of $B$, and each input misses an edge of the opposite matching. This proves the test.
+
+\paragraph{Rectangle observation.}
+Fix disjoint unread anchors at $A_0$ and $B_4$. On labels avoiding both anchors, every two-by-two rectangle in two parts at a fixed third label has coefficient sum zero. To see this, put one corner at $A_{10}$ and the two replacement labels in their respective parts at positions 14 and 18 of $A$. Sum the pair test for the four choices of independently swapping each of those labels with its position-10 counterpart. Only triples involving both swapped label sets survive the double difference. The only such original triple is $A_{10}$ since distinct indices among $10,14,18$ are separated by more than two and each $B_i$ uses distinct positions. This yields the rectangle. Thus on the remaining cube $c$ is a sum of three one-coordinate functions, by taking mixed differences from a base point.
+
+\paragraph{Four disjoint unread triples are impossible.}
+Suppose four exist, numbered 1 through 4. Choose base labels outside them and subtract a sum of one-coordinate functions making $c$ zero on the three lines through the base point parallel to the axes. This changes the parity by a constant. The rectangle observation for any two of the four anchors implies the normalized array vanishes on every cell avoiding those two. Hence any surviving cell must use labels from three distinct numbered triples.
+For such a cell put it at $A_0$, renumbering so its labels come from 1,2,3 respectively. Put triple 1 at $B_0$ and triple 4 at $A_4$. This is consistent since $B_0$ shares the first coordinate of $A_0$. Place the remaining unused numbered labels at separate $A$ positions $10,14,18,22$ as needed, then complete the permutations. Among the $A$ triples only $A_0$ can have nonzero normalized coefficient. Among the $B$ triples, $B_0$ uses just triple 1, and every other $B$ uses at most two numbered labels (near zero the only positions are $-1,0,1$, and only $B_0$ uses all three). The pair test kills the chosen coefficient. Thus all coefficients vanish, contradicting nonconstancy.
+
+\paragraph{Large unread sets.}
+Suppose $|U|>2n^2+108n$ and some nonconstant parity is determined. A maximal disjoint subfamily covers $U$ by at most nine vertices. Call vertices of unread degree greater than $12n$ centers. There cannot be four centers: choose one unread edge through each in turn avoiding the other three centers and all vertices of earlier edges. At most twelve forbidden vertices each exclude at most $n$ edges through the current center. Likewise if there are three centers, any unread edge avoiding them could be extended to four disjoint edges by the same greedy rule. There must be at least three centers since otherwise the nine covering vertices account for at most $2n^2+108n$ edges. Thus exactly three centers cover $U$.
+
+Normalize at base labels avoiding the centers as before. Every cell containing at most one center has normalized coefficient zero. Indeed choose two absent centers and disjoint unread anchors through them avoiding the other centers, the cell and the base labels. At the second choice at most $2+3+3+3=11$ vertices are forbidden. Apply the rectangle observation on the cube avoiding these anchors.
+
+For a cell containing exactly two centers, put it at $A_0$. Choose an unread $B$ triple sharing one of its centers and otherwise avoiding all centers and the other labels of the cell. Use $B_0,B_{-1}$ or $B_1$ according as the shared coordinate is first, second or third. Put a disjoint unread triple through the absent center at $A_6$, avoiding the cell, the chosen $B$ triple and other centers. The degree threshold permits both choices. The positions are consistent and extend to permutations. No other $A$ or $B$ triple contains two centers, since the two at position zero separate in $B$ and the last is at position six. The pair test kills this coefficient too.
+
+The only possible support is now a cell containing all three centers. This requires one center per part and gives at most one dimension. That cell must be read: otherwise put it at $A_0$ and an unread triple through its first center alone at $B_0$. The pair test again kills its coefficient. The three stars minus this cell have size $3n^2-3n$. Below the large-set threshold the same bound holds since $n\ge112$.
+
+\paragraph{Attainment and circuit consequence.}
+Prioritize a specified triple whenever it extends to a matching. Its selection bit is determined by that availability bit and the entire cube avoiding its three vertices, using $(n-1)^3+1$ measurements. It is nonconstant on bare matchings. Conversely every read unit contributes one rank dimension. This proves sharpness for a single parity with unrestricted decoding.
+
+For a circuit with free affine operations and binary ANDs let $j_k$ be the first prefix whose gate span modulo affine functions contains $k$ independent witness directions. As in U3720, witness span dimension is $r=N-3n+2$ and no nonconstant witness parity is affine. The raw linear parts of two factors per gate and $k$ final linear forms suffice as a common sketch. Thus
+\[
+ 2j_1+1\ge(n-1)^3+1,\qquad
+ 2j_2+2\ge N-2n^2-108n.
+\]
+After $j_k$ at least $r-k$ additional ANDs are needed. In particular the total is at least
+$N-3n+\lceil(N-2n^2-108n-2)/2\rceil$.
+The same sketch accounting gives $2K+q$ raw forms for $q$ affine readouts of inputs and $K$ shared ANDs followed by arbitrary decoding. If a first sketch has rank $d$ and is retained, reaching two parities by appending linear rows requires at least $\max(0,N-2n^2-108n-d)$ further independent rows. A circuit may front-load all rows. Subtracting two lower bounds on prefix lengths would be invalid. There is no superpolynomial conclusion or oracle barrier claim.
+\end{document}
