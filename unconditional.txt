@@ -17550,3 +17550,5 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3713] One-pin GCR-7 witness density (2026-12-24, scoped unconditional). Balanced cut mismatch gives YES density at least 2^(-1-ceil(k/2)) for k reversible product rows. Proof: https://github.com/j15marti/pvsnp/blob/main/research/cut_density.md
 
 [U3714] Sharp forced-triple capacity (2026-12-24, scoped unconditional). Full-domain 3DM with free affine gates satisfies M(n+1)>=M(n)+2n^2+n for n>=2, sharp in private cell count for forced-000 restrictions. Proof: https://github.com/j15marti/pvsnp/blob/main/latex/forced_triple_capacity.tex
+
+[U3715] GCR-7 exact child flag costs (scoped unconditional, U3712). Jointly producing r independent outputs supported on permutation inner-product eligibility needs m+r-1 ANDs or more, with exact prefix examples costing m for answer and flag, m+k for zero-filled answer and flag, and m+2^k-1 for all leaf flags. Proof: https://github.com/j15marti/pvsnp/blob/main/research/child_flags.md
