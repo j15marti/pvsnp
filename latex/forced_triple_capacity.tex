@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Sharp private coordinate count for one forced triple in three-dimensional matching}
+\author{P versus NP research notes}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+Let $M(n)$ denote the minimum binary AND count for deciding perfect matching on all Boolean $n\times n\times n$ tensors. Affine operations over $\mathbb F_2$ and fan-out are free. All input bits are resident. This adapts the elimination method of \href{https://github.com/j15marti/pvsnp/blob/main/latex/F28_collective_rank_2026-12-21/F28.tex}{U3500, F28, Theorem 1} to a different domain. Its complete-projection promise is absent here.
+
+\begin{theorem}
+For $n\ge2$, $M(n+1)\ge M(n)+2n^2+n$. The increment is the largest possible number of independent private boundary cells in a restriction retaining the old cube and forcing triple $000$ in every protected perfect matching, even with the old cube full. Here private cells can simultaneously be one in the protected mode and exclude $000$. This optimality concerns coordinate count only.
+\end{theorem}
+\begin{proof}
+Add label zero to each part. Keep the old cube $X$. Make every cell with $k>0$ and $ij=0$ a separate bit of $y$. Set $000$ to $1+b$ and all other cells with $k=0$ to $b$. At $b=0$ the third zero forces $000$, leaving precisely the old problem. At $b=1$ with $X$ full the answer is $\bigvee y$. Indeed the triple covering the third zero cannot cover both other zeros. A single enabled $00k$ can be paired with $110$. A single $0jk$ with $j>0$ can be paired with $i00$ for any old $i$, and symmetrically for $i0k$. The remaining old vertices match freely.
+
+Write each AND as a product of affine forms in inputs and earlier products. While any private coordinates remain, some factor must mention one explicitly, since otherwise the final affine output has identical private slopes in both modes. Take the earliest such gate and write the factor as $y_i+L$. Earlier gates ignore all remaining private bits. Substitute $y_i=L+c$ everywhere with $c$ the value of $L$ at the active full cube and private origin. This is acyclic, kills the product by making one factor constant, and preserves the active OR since the origin maps to the origin and every nonzero surviving vector stays nonzero. The protected answer remains independent of all private bits. Repeat, then fix $b=0$. Each substitution uses only free affine operations on already available wires. Fan-out never duplicates a charge. The surviving circuit computes the old function.
+
+For the converse, partition single-zero cells into $n^2$ disjoint groups of three using old indices modulo $n$ (old residue zero is distinct from the new symbol $*$). For each $j,k$ put $i=j+k$ and group
+\[
+ (*,j,k),\quad(i,*,k+1),\quad(i+1,j+1,*).
+\]
+Each face is enumerated bijectively. The three triples are vertex-disjoint and extend through the full old cube, so at most two are private. If at most one type of double-zero cell is private this gives the claim. Otherwise each represented double-zero type forbids the entire opposite single-zero face, since any such pair extends through the old cube. Thus at most $n^2+3n\le 2n^2+n$ cells are private.
+\end{proof}
+
+\paragraph{Iteration.}
+For $d$ the largest power of two at most $N\ge2$,
+\[
+ M(N)\ge d^3-1+\sum_{j=d}^{N-1}(2j^2+j)
+ \ge \tfrac{17}{24}N^3-O(N^2).
+\]
+Indeed independent cyclic translations in the three parts at side $d$ form a 2-group acting on accepting tensors. Only the full tensor is fixed by the entire group, so their count is odd. This is the coefficient of the full monomial in the multilinear Boolean polynomial. Degree is at most one plus AND count by induction, replacing the first product by a new variable then substituting its quadratic formula back into the multilinear result. Finally $d>N/2$ gives the stated estimate.
+
+\paragraph{Limit.}
+The increment counts only distinct raw coordinates. Even charging every new coordinate once telescopes to at most $N^3$ on a nested chain. This gives no bound on repeated internal work, no time or space simulation claim, and no separation of complexity classes.
+\end{document}
