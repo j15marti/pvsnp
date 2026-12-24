@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One missing label in the timeout game
+
+[Proof](research/limited_exclusion.md) · [Checks](research/check_limited_exclusion.py). U3742 excludes some parity labels unconditionally when the necessary tape changes are too far apart. Under P = NP the two guards can agree on the actual values of both separated lists and each can vary an entire block with the other fixed at truth. This covers every matching. Exclusion for arbitrary lists remains open.
+
 ## GCR-7 clique reconstruction across a memory cut
 
 [Proof](research/clique_memory_cut.md). Arbitrary preprocessing retaining at most a fixed fraction below b bits leaves Ω(b²) suffix ANDs for half-clique on 4b vertices even with free raw input access. A common kernel bounds all state-dependent answer patterns at once. Linear state suffices on the test family.
