@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 partial witness recovery (U3721)
+
+[Proof](research/partial_bits.md) · [Finite checks](research/check_partial_bits.py). A rank bound charges adaptive one-bit tests even with unspecified answers. Prefix groups attain the leading cumulative bound. Ordinary search remains open.
+
 ## PWC49 · Active cuts and local candidate lists
 
 [Proof and resource bounds](research/PWC49.md). Every row is consequential. On almost every group-balanced split, two independent local generators need exponentially many candidates, while joint witness recovery uses linearly many AND gates in the row count. Binary extension field variant, no class separation.
