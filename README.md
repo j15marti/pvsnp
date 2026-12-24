@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Matching under adaptive parity probes and AND elimination
+
+[Proof and exhaustive local check](research/slot_parity.md). Both outcomes of each effective parity probe preserve a smaller matching mask after affine restriction. At depth q < k there are 2^q disjoint copies. Shared XOR–AND circuits incur an additive q-gate charge. A common suffix circuit serves every exhibited copy in an explicit construction. No unrestricted separation follows.
+
 ## GCR-7 overlapping repair rank
 
 [Proof](research/repair_span.md) · [Checks](research/check_repair_span.py). A single shared clique witness must pass every enabled parity test. Eliminating repair gates saves at least the edge count times the binary bank rank while preserving unrestricted half-clique. A related selector meets the bound exactly. The rank saturates on reused pins. P versus NP remains open.
