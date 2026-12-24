@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 nonlinear NO covers
+
+[Proof](research/nonlinear_no_covers.md). For fixed degree, the logarithm of NO cover size rises from at most O(n log n) to quadratic with three choices. Equations can mix all blocks. The restricted function still has linear AND cost.
+
 ## GCR-7 switching and cumulative rank loss
 
 [Proofs](research/switching_budget.md) · [Checks](research/check_switching_budget.py). An affine encoding hides all single-star loss at unchanged AND cost. Native compact search with variable witness size admits a two-way restriction budget without conversion gates. Divergence and P versus NP remain open.
