@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 vector recovery after a late mask
+
+[Proof](research/late_mask_vector.md). With n data bits, k polynomially many output multipliers and n^a arbitrary cached bits for fixed a>1, worst-case fresh AND cost is k plus asymptotically n/((a−1) log₂ n). Free specialization and arbitrary sharing are allowed. The indexed task still has a linear circuit.
+
 ## GCR-7 second charge after selector elimination
 
 [Proof and limits](research/selector_second_charge.md) · [Checks](research/check_selector_second_charge.py). A deterministic branch choice preserves independent compact witness outputs until final isolation. This saves Q+t products for t removed vertices, including t beyond the selector count. The growth remains polynomial.
