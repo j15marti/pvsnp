@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Separated wire labels under the false timeout claim
+
+[Proof](research/guarded_labels.md) · [Checks](research/check_guarded_labels.py). Assuming P = NP, every labeling of exponentially many separated record wires survives a fixed number of disclosed rounds even with the incorrect terminal pin. One common list of pairwise XOR probes also supports every labeling separately under either terminal pin. The strategies may differ. This extends the true-pin result in the timeout game. P versus NP remains open.
+
 ## GCR-7 complete-graph witness preservation
 
 [Proof](research/anchored_spokes.md) · [Checks](research/anchor_checks.py). Preserve the solver’s chosen witness during elimination. Each deletion saves k−1 ANDs for n≥k+2 and k≥4, giving a constructive YES lower bound of k²−2 at n=2k. Superpolynomial contraction remains open.
