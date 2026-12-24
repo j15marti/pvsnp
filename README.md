@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 adaptive witness order and shared nonlinear control
+
+[Proof](research/adaptive_errors.md) · [Adaptive checks](research/check_adaptive_errors.py). At discrepancy demand d, paired bits have exact minimum forced-error count F(d+3) − 2 even under adaptive coordinate order. Shared nonlinear controls preserve exponential error counts while adding exactly one AND per vector coordinate. P versus NP remains open.
+
 ## CL50–CL54 · Adaptive checks of contradictory traces · December 24, 2026
 
 [Paper](latex/CL50_inspections/CL50.pdf) · [LaTeX](latex/CL50_inspections/CL50.tex) · [Checks and ledger](latex/CL50_inspections/)
