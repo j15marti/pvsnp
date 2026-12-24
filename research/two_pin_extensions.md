@@ -172,6 +172,31 @@ Thus the sharp split is:
 
 No claim is made that separate algebraic oracle access is the full Aaronson-Wigderson model. In fact the freely supplied joint extension is an explicit counterexample to such a proposed lift.
 
+### XOR-only joint extension also bypasses the split
+
+The full joint predicate is not needed for this gadget. Let X=G_1 XOR G_2 on Boolean inputs, with borrowed workspace fixed to zero. Write d=ell+3 and I=|{x:f(x)=g(x)=1}|. For every x, the two pin-zero sets each have size four and intersection size two. Their symmetric difference thus has size four. On odd scratch labels the respective sizes are one and two, with intersection f(x)g(x). Consequently
+
+$
+ \sum_y X(y)=4M,\qquad
+ \sum_{y:\,h(y)=1}X(y)=3M-2I.
+$
+
+Here y ranges over the d free physical coordinates. Given only the canonical multilinear extension of the Boolean XOR, form the univariate polynomial P(t)=\widetilde X(t,\ldots,t), of degree at most d. From d+1 queries at 0,...,d, compute its leading coefficient by the finite difference formula
+
+$
+ a_d=\frac{1}{d!}\sum_{i=0}^d(-1)^{d-i}{d\choose i}P(i).
+$
+
+Since p>3^w, d! is invertible. By the interpolation formula, the parity correlation C=(-1)^d a_d equals the number of even X=1 states minus the number of odd X=1 states. Hence
+
+$
+ O=(4M-C)/2,\qquad I=(3M-O)/2 \pmod p.
+$
+
+O is the number of odd X=1 states and I is an integer in [0,M], so the residue decides intersection exactly. This is O(ell) queries to the joint XOR extension alone, without separate pin queries or the full joint predicate. The checker verifies the identity on raw lanes.
+
+This does not conflict with the split lower bound: extending a Boolean XOR is not the same as adding or XORing two independently returned field residues. Over an odd field, on the Boolean cube X=G_1+G_2-2G_1G_2; its canonical extension requires the extension of the product. It is not necessarily the product of the two extensions. Queries to arbitrary field-linear combinations of the separate extensions can instead be simulated with at most two separate queries each, so the split lower bound survives those linear combinations. The exact XOR extension can encode #SAT counts too (take the other bank constant one). No compulsory acquisition of this extension by an ordinary solver is proved.
+
 ### Charge the extension itself, not just its output
 
 In the two-pin construction the exposed pin functions are 1-f and g. Exact rational evaluation at their restricted center recovers the corresponding #SAT count. The joint acceptance center recovers #SAT(f AND g), so in particular setting g=1 shows #P-hard exact evaluation from succinct ordinary CNF input (via exact rational arithmetic, or an explicitly chosen odd sufficiently large ring modulus; no assumption of polynomial-time deterministic large-prime generation).
@@ -211,7 +236,7 @@ This is a sharper boundary than the previous ordinary table-query example: a low
 - [Konard separator consistency](https://github.com/konard/p-vs-np/blob/ecedd2b45f1c524d85c00b2da27a9c140025550c/proofs/experiments/issue532/ideas/Idea26.md) is the analogous ordinary shared-boundary issue. [Xu, Reversible Logic Synthesis with Minimal Usage of Ancilla Bits](https://arxiv.org/abs/1506.03777) discusses borrowed bits; the native compiler uses the explicit U3710 inductive identities instead.
 - [Razborov, On the Distributional Complexity of Disjointness](https://people.cs.uchicago.edu/~razborov/files/dis.pdf); [Sherstov, Thirty-Five Years of Set Disjointness](https://web.cs.ucla.edu/~sherstov/pdf/mfcs-disjointness.pdf). The randomized lower bound is a known communication theorem.
 - [Vyas and Williams, On Oracles and Algorithmic Methods for Proving Lower Bounds](https://eccc.weizmann.ac.il/report/2024/113/) (revised/erratum); [Aaronson and Wigderson, Algebrization](https://eccc.weizmann.ac.il/report/2008/005/); [Carmosino, Dang and Jackman, Constructive Separations from Gate Elimination](https://arxiv.org/abs/2604.23958) (efficient refuters for specified insufficient gate counts, not arbitrary polynomial-time solvers). No claim these supply a missing uniform transfer.
-- [Python check](two_pin_extensions_check.py) enumerates all four local permutations, compiles sixteen small inverse circuits to actual cyclic native rows (all borrowed initial states verified), evaluates the one-pin weighted prefix identity and witness recovery, and validates the raw-lane split and joint extension formulas. These finite tests do not prove the asymptotic communication theorem. The code generates native rows, not an efficient general solver.
+- [Python check](two_pin_extensions_check.py) enumerates all four local permutations, compiles sixteen small inverse circuits to actual cyclic native rows (all borrowed initial states verified), evaluates the one-pin weighted prefix identity and witness recovery, and validates the raw-lane split, joint extension and XOR-only extension formulas. These finite tests do not prove the asymptotic communication theorem. The code generates native rows, not an efficient general solver.
 
 Recorded output:
 
@@ -219,5 +244,5 @@ Recorded output:
 four reversible permutations {(0, 0): [0, 4, 2, 3, 6, 1, 5, 7], (0, 1): [0, 2, 4, 3, 6, 7, 1, 5], (1, 0): [0, 4, 3, 2, 7, 1, 5, 6], (1, 1): [0, 2, 1, 6, 3, 7, 5, 4]} key 8c1070c19ad19a8f
 16 native inverse circuits, all raw states 131072 last width 13 last rows 1551669
 one-pin weighted prefix checks 420
-two-pin joint tables and separate reconstruction queries (50, 180)
+two-pin tables, separate queries, XOR-only queries (50, 180, 350)
 ```
