@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-3 balance and conditional witness recovery
+
+[Proof and limitation](research/otr_balance.md) · [Checks](research/check_otr_balance.py). Exact adjacent balance leaves eight paths. High-entropy weakly balanced planted tables admit a fixed prefix decoder at constant description deficiency.
+
 ## GCR-7 balanced rectangles for one-sided acceptance
 
 [Proof and limitation](research/balanced_accept.md) · [Checks](research/check_balanced_accept.py). Exponential cover cost survives tape-dependent partitions and yields a circuit overlap bound. A polynomial sound circuit covers the entire test with unrestricted overlap.
