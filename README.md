@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 competing point tests
+
+[Proof](research/competing_point_tests.md). A tie-independent adversary bounds how many witness queries can be restored cheaply from arbitrary shared features. Matching fixed-budget exponential rate, with a linear unrestricted solver.
+
 ## GCR-7 live-block witness selection
 
 [Proof](research/live_block_selector.md). With N independent pins in blocks of r, the ternary chain witness costs between N−r−2 and N−r−1 ANDs. A one-hot block report costs exactly N−r−1. Overlapping restrictions force distinct YES failures below budget. The bound is linear.
