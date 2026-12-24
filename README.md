@@ -1,5 +1,10 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 exact point extension and error extraction
+
+[Proof and algorithm](research/point_extension.md). Each independent late literal costs exactly one additional AND for a singleton target with arbitrary core features. A qualifying circuit cut yields a concrete wrong input in polynomial time given the row certificate. The existence of such cuts on hard instances remains open.
+
+
 ## GCR-7 with one internal edit
 
 [Proof](research/internal_edit.md) · [Checks](research/internal_edit_check.py) · U3716. Inserting one native NOT at a certified cancelling cut gives an NP-complete problem as the prefix varies. At a fixed cut all NO translations form a subspace, and a bounded-degree pulled-back pin permits shared polynomial-time preprocessing for every edit. P versus NP remains open.
