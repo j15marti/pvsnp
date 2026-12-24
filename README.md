@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 clique reconstruction across a memory cut
+
+[Proof](research/clique_memory_cut.md). Arbitrary preprocessing retaining at most a fixed fraction below b bits leaves Ω(b²) suffix ANDs for half-clique on 4b vertices even with free raw input access. A common kernel bounds all state-dependent answer patterns at once. Linear state suffices on the test family.
+
 ## GCR-7 four-point rank on overlapping residuals
 
 [U3741 proof](research/residual_squares.md). Most planted residuals force quadratic internal rank even at a single unique answer. An optimal auxiliary computation exhibits complete reuse across all residuals. Superpolynomial growth remains open.
