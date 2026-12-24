@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Spine 2 · High-degree loss before gate deletion (U3735 and U3736)
+
+[Proofs and limitations](research/filtered_loss.md) · [Checks](research/check_filtered_loss.py). Fresh units force simultaneous losses through linearly many degree thresholds before the separate two-anchor charge. A support bound extends the analysis to larger minimal contradictions. The losses across thresholds can count the same gates. Multiplicative loss for minimum selectors and P versus NP remain open.
+
 ## Spine 2 · SAT witness circuits and rank after restriction (U3729 to U3734)
 
 **Unconditional structural results, December 24, 2026. P versus NP remains open.** We count binary ANDs with free affine operations, arbitrary reuse and cancellation. The fixed-slot selector now satisfies $s(N)\ge s(L)+2(N-L)/3-O(N\log\log N/\log N)$ for $2\le L\le N/2$. A matching ceiling limits what two prescribed inputs alone can prove.
