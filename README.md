@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Repeated GCR-7 witnesses and retained state
+
+[Exact tradeoff](research/repeated_witness_cut.md). With k common-factor outputs and 0 < s < k retained Boolean bits, each required repeat costs exactly k−s+1 new ANDs even with arbitrary summaries. At s=k the repeat cost vanishes. Single-instance search remains open.
+
 ## SAT witness algorithms and their circuits at the same cut (U3737 to U3739)
 
 [Proofs](research/continuations.md) · [Finite checks](research/check_continuations.py). One polynomial-size set of satisfiable inputs tests every cut of a fixed polynomial clock and all continuations with a fixed number of new ANDs from the pooled signals. Minimum circuits have distinct pivotal inputs. An exponential prefix circuit resists all simultaneous affine deletions with surviving product equations fixed, although a full redesign uses exactly n−1 products. A single efficient labelled test generator across all clocks is impossible by lookup. FP versus FNP remains open.
