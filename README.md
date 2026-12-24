@@ -1,5 +1,10 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 four-point rank on overlapping residuals
+
+[U3741 proof](research/residual_squares.md). Most planted residuals force quadratic internal rank even at a single unique answer. An optimal auxiliary computation exhibits complete reuse across all residuals. Superpolynomial growth remains open.
+
+
 ## GCR-7 solver-specific flag adversary
 
 [Kernel proof](research/flag_kernel.md) · [Fixed-depth proof](research/flag_depth.md) · [Checks](research/check_flag_kernel.py). One graph balances all L input-dependent flags against every proper coloring below Ω(n²/log(2L)) binary ANDs with free XOR, for polynomial L and fixed bias. Deterministic parity-only access needs quadratic rank. Fixed-depth AND/OR/NOT circuits need exponential size in a power of n. The unrestricted size bound remains polynomial in the input length.
