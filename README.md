@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 common failures for clocked programs
+
+[Proofs and limits](research/population.md) · [Tests and finite search](research/check_population.py). A common YES distribution defeats lists under separate state and AND budgets. Polynomial padding menus and random padding give different separation targets. The unrestricted clock question remains open. Restored the checks for addressed rows and the reservoir cut.
+
 ## GCR-7 unique-witness direction adversary
 
 [Proof](research/pair_direction.md) · [Checks](research/check_pair_direction.py). Every multi-pin direction forces n−2 independent variations in witness differences. A prefix rank test extracts a single uniquely satisfiable failure below ceil((N−1)/2)+n−3 products for N pair pins. General polynomial clocks remain open.
