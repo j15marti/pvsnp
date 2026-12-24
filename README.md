@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 consequential switches
+
+[Proof and affine graph construction](research/consequential.md) · [Checks](research/check_consequential.py). Each of 2^l independent branches retains half-clique. The single selected output costs exactly l additional ANDs beyond the base circuit, even under global redesign. P vs NP remains open.
+
 ## GCR-7 exact point extension and error extraction
 
 [Proof and algorithm](research/point_extension.md). Each independent late literal costs exactly one additional AND for a singleton target with arbitrary core features. A qualifying circuit cut yields a concrete wrong input in polynomial time given the row certificate. The existence of such cuts on hard instances remains open.
