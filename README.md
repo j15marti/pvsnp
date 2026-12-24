@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 exact memory preparation cost
+
+[Proof](research/paired_preparation.md) · [Checks](research/preparation_checks.py). On the paired promise, storing s≥b bits for an unlimited decoder with q adaptive parity rereads costs exactly max(0,br−s−q) prefix ANDs. A deficient clean execution yields a YES failure by linear algebra. The slice itself is polynomial-time solvable.
+
 ## GCR-7 forced witness bits across a machine cut
 
 [Proof and limits](research/reservoir_cut.md) · [Adversary and checks](research/reservoir_cut.py). A polynomial-time construction forces all patterns on independent witness coordinates in one common kernel. The resulting bound 2t+b ≥ r(b−s) permits arbitrary preprocessing and free input rereading. P versus NP remains open.
