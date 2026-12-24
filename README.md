@@ -1,5 +1,18 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Spine 2 · SAT witness circuits and rank after restriction (U3729 to U3734)
+
+**Unconditional structural results, December 24, 2026. P versus NP remains open.** We count binary ANDs with free affine operations, arbitrary reuse and cancellation. The fixed-slot selector now satisfies $s(N)\ge s(L)+2(N-L)/3-O(N\log\log N/\log N)$ for $2\le L\le N/2$. A matching ceiling limits what two prescribed inputs alone can prove.
+
+| Result | Proof | Finite checks |
+|---|---|---|
+| U3729 | [Two anchors, delayed gate deletion and the capped near-length bound](research/two_anchor.md) | [Python](research/check_two_anchor.py) |
+| U3730 | [All low-degree identities on satisfiable inputs through degree 7(b+1)−1](research/yes_kernel.md) | [Python](research/check_yes_kernel.py) |
+| U3731 to U3733 | [Forced witness parities, sample thresholds and rank losses across lengths](research/rank_budget.md) | [Python](research/check_rank_budget.py) |
+| U3734 | [Sharp quadratic cost on a dense family of minimum candidate circuits](research/block_audit.md) | [Python](research/check_block_audit.py) |
+
+The two-anchor bound fails with one-bit PSPACE oracle gates. The quadratic audit cost is linear in the dense description length for the displayed family. The missing step is to force enough loss of shared internal rank after restriction to exceed every polynomial growth budget. No full barrier escape or new conditional separation is claimed.
+
 ## Overlapping SAT residuals and small length increments
 
 [Proof and reuse control](research/overlap_chain.md) · [Checks](research/check_overlap_chain.py). Guarded search tasks add their worst private parity depths above the shared core. A separate capped 3-CNF encoding admits a near-length additive bound across index-width changes. The full circuit direct sum remains open.
