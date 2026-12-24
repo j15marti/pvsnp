@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Compressed pair products and hidden computations in v3
+
+[U3753 and U3754](research/compressed_pairs.md) · [Finite checks](research/check_compressed_pairs.py). Distinct nonzero columns force all n individual products in every optimal fixed circuit, even for logarithmic output length. Logarithmic extra cost can erase that guarantee. The exact success curve for random circuit selection includes a literal framed v3 family with no product sites. No separation.
+
 ## Static v3 feedback: polynomial planted recovery
 
 [Proof](research/v3_suffix.md) · [Checks](research/check_v3_suffix.py). Reordering suffix variables gives exact local counting in 2^O(√b) poly(d). At log² feedback width the earlier planted distribution admits polynomial average recovery with at most four exact local draws in expectation. General worst-case consistency remains open.
