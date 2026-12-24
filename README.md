@@ -2,7 +2,7 @@
 
 ## GCR-7 adaptive YES adversary
 
-[Proof and limits](research/adaptive_spokes.md) · [Checks](research/adaptive_spokes.py). Choosing spokes after inspecting the circuit nearly doubles the leading attack budget. A terminal rank test and quadratic pruning work for arbitrary candidate circuits. Superpolynomial growth remains open.
+[Proof and limits](research/adaptive_spokes.md) · [Checks](research/adaptive_spokes.py). Choosing spokes after inspecting the circuit nearly doubles the leading attack budget. The terminal star kernel and quadratic pruning work for arbitrary candidate circuits. Superpolynomial growth remains open.
 
 ## GCR-7 terminal YES adversary
 

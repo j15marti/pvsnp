@@ -27,10 +27,12 @@ Zero all wU edges, retaining the graph reconstruction wires **before** rewriting
 
 At n=k+1 evaluate the complete graph minus two or three edges incident to each center. The unique witness omits that center. If all pass, consider any parity of membership outputs affine on the test set. Comparing each two-edge deletion with a three-edge extension at the same center forces every input coefficient to vanish. The parity must be constant across centers, so its coefficient vector is constant. Conversely the all-ones parity is constant. Thus the outputs have rank n-1=k modulo affine functions on these tests. Fewer than k ANDs cannot pass, regardless of cancellation. Enumerating failures is polynomial.
 
-For n=3l,k=2l,l>=3 the guaranteed attack budget is
+The executable uses the stronger [terminal star kernel](terminal_star_kernel.md) from the parallel GCR-7 track. It cancels the last k-1 products by a parity of k marked outputs on the complete graph. On a chosen marked center in that parity, enforce even missing-edge weight and fix one operand per remaining prefix gate to its value at zero. For s<2k-3 this leaves two independent directions. Their three nonzero combinations must flip the parity from its value at zero, impossible for an affine function. The star test and the rank test are alternatives and are never added together.
+
+For n=3l,k=2l,l>=3 the combined guaranteed attack budget is
 
 $$
-k-1+\sum_{d=2}^{l}(d+1)=(l^2+7l-6)/2.
+2k-4+\sum_{d=2}^{l}(d+1)=(l^2+11l-12)/2.
 $$
 
 The minimum correct count is at least one greater. For comparison the previous guaranteed attack budget was floor(l²/4)+l-1.
@@ -39,6 +41,6 @@ The minimum correct count is at least one greater. For comparison the previous g
 
 At a successful step let h=s-d-1 be the remaining count before extra pruning. Scan these products in order, substituting eliminated outputs. Treat inputs and kept earlier products as formal Boolean pins. Expand each operand product into affine terms and a row of square-free quadratic coefficients. Reduce the row against earlier kept rows while tracking the affine correction. A dependent row computes an affine combination of earlier wires. Keep an independent row as a new formal pin. Every replacement holds identically, including on incorrect circuits. The implementation does not require computing functional rank. If r rows survive the exact additional saving is h-r. Equivalently if, after substitutions, all the rows use a common space of dimension at most D, at least max(0,h-D) extra gates disappear. Later pins can enlarge that space. This is a testable condition, not a universal bound on D.
 
-Along successful steps let alpha_i=(h_i-r_i)/h_i for positive h_i. For a path still above the terminal threshold, its surviving size is at most the starting size times the product of (1-alpha_i). Thus the adversary also wins if the accumulated negative log survival exceeds log(s_start/k). If a stage runs out of gates, the YES tests force failure. These statements give no lower bound on alpha_i for arbitrary solvers. For example a chain multiplying successive independent input bits retains a distinct formal quadratic row at every gate. That example is not a clique solver.
+Along successful steps let alpha_i=(h_i-r_i)/h_i for positive h_i. For a path still above the terminal threshold, its surviving size is at most the starting size times the product of (1-alpha_i). Thus the adversary also wins if the accumulated negative log survival exceeds log(s_start/(2k-3)). If a stage runs out of gates, the YES tests force failure. These statements give no lower bound on alpha_i for arbitrary solvers. For example a chain multiplying successive independent input bits retains a distinct formal quadratic row at every gate. That example is not a clique solver.
 
 All records use polynomially many explicit wires and masks. Lifting evaluates one record per stage. An explicitly unrolled polynomial-clock computation including memory access is eligible. The algorithm runs in polynomial time in the supplied description, with no common claim about compilation cost for unknown clocks. The unconditional budget is linear in adjacency length. General superpolynomial contraction and both oracle barrier escapes remain open.

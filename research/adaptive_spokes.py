@@ -195,6 +195,46 @@ def reduce_one(parent,n,k):
     return Step(parent,prune(child),emb,k)
 
 def terminal(c,n,k):
+    assert n==k+1 and len(c.gates)<2*k-3
+    E=edges(n)
+    full=[1]*len(E)
+    y=c.run(full)
+    if not valid(full,y,k): return checked(c,full,[1]*n,k)
+    prefix=max(0,len(c.gates)-k+1)
+    basis={}
+    for i in [j for j in range(n) if y[j]][:k]:
+        row=c.out[i]>>(1+c.m+prefix)
+        support=1<<i
+        while row and row.bit_length() in basis:
+            b,a=basis[row.bit_length()]
+            row ^= b
+            support ^= a
+        if not row: break
+        basis[row.bit_length()]=(row,support)
+    assert not row and support
+    v=support.bit_length()-1
+    star=[1<<i for i,e in enumerate(E) if v in e]
+    directions=[a^star[0] for a in star[1:]]
+    def state(x):
+        mask=1+sum(bit(i)*a for i,a in enumerate(full)) ^ (x<<1)
+        for j,(a,b) in enumerate(c.gates[:prefix]):
+            mask |= bit(c.m+j)*((a&mask).bit_count()%2)*((b&mask).bit_count()%2)
+        return mask
+    zero=state(0)
+    for left,_ in c.gates[:prefix]:
+        def changed(x):
+            return ((state(x)^zero)&left).bit_count()%2
+        pivot=next((x for x in directions if changed(x)),0)
+        if pivot:
+            directions=[x^pivot if changed(x) else x for x in directions if x!=pivot]
+    p,q=directions[:2]
+    for a in (p,q,p^q):
+        x=[1^((a>>i)&1) for i in range(c.m)]
+        if not valid(x,c.run(x),k):
+            return checked(c,x,[int(i!=v) for i in range(n)],k)
+    raise AssertionError("common kernel parity contradiction")
+
+def terminal_rank(c,n,k):
     assert n==k+1 and len(c.gates)<k
     E=edges(n)
     for v in range(n):
@@ -216,7 +256,7 @@ def attack(c,n,k):
         history.append(a)
         c,n=a.child,n-1
     else:
-        if len(c.gates)>=k: return history
+        if len(c.gates)>=2*k-3: return history
         f=terminal(c,n,k)
     for a in reversed(history):
         f=a.lift(f)
@@ -227,10 +267,19 @@ def selftest():
     for l in (3,4,5,6):
         n,k=3*l,2*l
         m=comb(n,2)
-        for s in range(sum(d+1 for d in range(2,l+1))+k):
+        for s in range(sum(d+1 for d in range(2,l+1))+2*k-3):
             gates=[tuple(rng.randrange(bit(m+j)) for _ in range(2)) for j in range(s)]
             c=Circuit(m,gates,[rng.randrange(bit(m+s)) for _ in range(n)])
             f=attack(c,n,k)
+            checked(c,f.x,f.witness,k)
+    for k in range(5,14):
+        n=k+1
+        m=comb(n,2)
+        for s in range(2*k-3):
+            gates=[tuple(rng.randrange(bit(m+j)) for _ in range(2)) for j in range(s)]
+            c=Circuit(m,gates,[rng.randrange(bit(m+s)) for _ in range(n)])
+            c.out=[a^b^1 for a,b in zip(c.out,c.run([1]*m))]
+            f=terminal(c,n,k)
             checked(c,f.x,f.witness,k)
     # Correct exhaustive solver and an intentionally faulty version.
     n,k=7,5
