@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Cyclic GCR-7 and adaptive parity tests
+
+[Proof and closure check](research/cyclic_affine.md). A semantic rank deficit bounds joint coverage and survives further affine restrictions. A fixed solver attains full rank on this slice.
+
 ## GCR-7 specialization at superlinear rank
 
 [Proof](research/specialization_rank.md) · [Checks](research/check_specialization_rank.py). Every rank-a homogeneous restriction of ternary pair bans preserves all smaller instances on Ω(n²/(n+a)) positions. Within-group observations match this order for literal embeddings. Arbitrary decoding remains open.
