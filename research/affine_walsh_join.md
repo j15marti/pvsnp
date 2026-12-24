@@ -2,6 +2,8 @@
 
 24 December 2026. Scoped unconditional results. P versus NP and FP versus FNP remain open. [Finite checks](check_affine_walsh_join.py).
 
+**Strengthening (U3725–U3728, [balanced private-rank and sparse dual join](private_rank.md)).** Separate balance of each function eliminates the two-positive-private-dimensions alternative in Theorem 2 when w>=3 and Z=1: one dependence space must be full. The new proof also gives a sharp quantitative two-private lower bound, a forced high-rank crossing, and a sparse Walsh join with an explicit representation lower bound. The older implication below remains valid but its apparently possible case is vacuous in the native width range.
+
 ## 1. Interface and provenance
 
 Use the explicit reversible one-pin interface of [U3710](one_pin.md), with odd width w, pin p=0, final parity h=1, and a fixed public gate list U=V composed with W. Let a(z)=p(W^{-1}(z)), b(z)=h(V(z)) at the cut. Both are balanced; the number Z of legal accepting initializations is the number of cut states with (a,b)=(0,1), also the number with (a,b)=(1,0). These identities are U3710/U3713 ([density](cut_density.md)). We count every free and borrowed bit and all explicitly supplied ordinary gates. We do not charge only the gates touched by a particular witness.
