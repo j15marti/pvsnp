@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## First matching parity and dense 3DM search (U3720)
+
+[LaTeX proof](latex/first_matching_parity.tex). Every nonconstant witness parity needs nearly n³ fixed linear measurements. Charging the first such parity and the remaining independent outputs separately gives at least (3/2 − o(1))n³ ANDs with free affine gates. Impossible inputs are unrestricted. The bound is linear in input length.
+
 ## GCR-7 inverse pins and separate algebraic extensions
 
 [Proof](research/two_pin_extensions.md) · [Native compiler and checks](research/two_pin_extensions_check.py). One pinned inverse bit needs one canonical multilinear-extension query for decision and $O(w)$ for witness recovery. A native two-pin NP-complete reversible subtype embeds two independent $M=2^\ell$-bit tables so the separate inverse-pin extensions require $\Theta(M/\ell)$ polynomial-bit field-value queries, even with adaptive public-coin access and arbitrary local computation; one supplied joint acceptance extension suffices. The communication bound matches a packed reconstruction and an ordinary $2M-1$-gate decision control. Exact extension acquisition from succinct formulas recovers #SAT, but is not compulsory for deciding. No unrestricted separation follows.
