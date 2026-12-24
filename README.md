@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 address-first elimination
+
+[Proof](research/address_first.md) · [Rank checks](research/check_address_first.py). The chain gains 3m above reset. A translated vector search variant has exact additive cost with a unique-witness slice, including partial address sharing within each coordinate. No separation.
+
 ## GCR-7 common switch and constructive search reduction
 
 [Proof](research/common_switch.md) · [Checks](research/check_common_switch.py). One shared switch charges parity decision tree depth above the preserved core for relations with a rigid input. A point-test mode gives an explicit error or removes m ANDs, with a matching upper bound. Reusing identical banks collapses the charge. P versus NP remains open.
