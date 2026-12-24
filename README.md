@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 routing for paired YES graphs
+
+[Proofs and limits](research/population_flow.md) · [Tests and finite search](research/check_population_flow.py). A two-sided flow bound detects different bottlenecks across candidates even with unlimited total gate count. A fixed program solves this slice.
+
 ## GCR-7 fixed strategy selection
 
 [Proof](research/specialization.md) · [Checks](research/check_specialization.py). A selector with rank a on its all-zero run leaves every ternary pairwise problem on n−a variables inside that same specialization, with affine retained data. Large rank remains a barrier.
