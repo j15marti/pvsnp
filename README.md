@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-345-v3 with shared data and nonlinear corrections
+
+[Fixed decoder and proof](research/v3_same_input.md) · [Checks](research/check_v3_same_input.py). Exact additive cost for explicit independent product columns and residual search on the same data in a fixed fair-coin DAG. The one-error cube still applies. No separation.
+
 ## Framed OTR-345-v3 with one initial error
 
 [Fixed decoder and proof](research/otr_v3_cube.md) · [Checks](research/check_otr_v3_cube.py). A hypercube of mode checks forces linear simultaneous violations on local paths. Any two opcode widths leave exponentially many assignments in the logical dimension. Global evaluation bypasses the path barrier.
