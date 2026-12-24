@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 rare-witness rank crossing and sparse Walsh budgets (U3725–U3728)
+
+[Proofs](research/private_rank.md) · [Finite checks](research/private_rank_check.py). Separate balance forces one full dependence space at every unique-full-witness cut, and for 0<Z<2^(w−2) a product row has both adjacent shared ranks at least w−2 floor(log2 Z)−2. Exact sparse dual joins avoid the dense shared-syndrome table, but the product of their two nonzero Walsh support sizes is at least 2^(t+d_0)/Z. These are unconditional structural and representation bounds, not a lower bound on arbitrary SAT witness selectors. FP versus FNP remains open.
+
 ## GCR-7 joint prefix elimination
 
 [Proof](research/prefix_chain.md) · [Checks](research/check_prefix_chain.py). On the original equal-width chain the lower bound above half-clique rises from 3m to (d+1)m for d ≥ 2. A witness-selected variant charges the stacked rank of overlapping windows. Quadratic stop controls have a sharp capacity bound. The charge remains linear in explicit pins. P versus NP remains open.
@@ -88,7 +92,7 @@ CL56 replaces enumeration of selected supports by random thinning. This combines
 
 ## U3717–U3719 · GCR-7 two-sided affine/Walsh witness recovery
 
-[Proof](research/affine_walsh_join.md) · [Finite checks](research/check_affine_walsh_join.py). Exact deterministic joint counts and witness extraction via common affine row-space rank t and primal/dual cell histograms, in poly(N)[2^t+(2^g_a+2^g_b)2^floor(t/2)] time. A unique pinned witness forces full union rank and, for two nonempty private spaces, intersection rank w−2. A native reversible path-following control takes exponentially many links despite an easy pinned witness. Scoped unconditional; no FP versus FNP separation or barrier escape.
+[Proof](research/affine_walsh_join.md) · [Finite checks](research/check_affine_walsh_join.py). Exact deterministic joint counts and witness extraction via common affine row-space rank t and primal/dual cell histograms, in poly(N)[2^t+(2^g_a+2^g_b)2^floor(t/2)] time. A unique pinned witness forces full union rank; the originally stated two-nonempty-private-spaces alternative is excluded by separate balance in U3725 at w≥3, so one space is full. A native reversible path-following control takes exponentially many links despite an easy pinned witness. Scoped unconditional; no FP versus FNP separation or barrier escape.
 
 ## First matching parity and dense 3DM search (U3720)
 
