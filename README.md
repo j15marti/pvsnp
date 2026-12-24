@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 completion recovery and history bias (U3712)
+
+[Proof](research/history_balance.md) · [Finite checks](research/check_history_balance.py). One residual evaluation covers both last-bit choices at no extra AND cost. A basis-independent parity count is tight for the displayed circuits through c ≤ floor(m/2). P versus NP remains open.
+
 ## Locating a forced GCR-7 error inside one deletion run
 
 [Proof](research/audit_cut.md) · [Checks](research/audit_cut_check.py) · [Index](research/audit_cut.csv). With a supplied initial matching and a constant zero predictor, testing the second deletion of three for the unique forced error is DP-complete. Returning the location is complete for FP with logarithmically many NP queries under metric reductions. No general separation follows.
