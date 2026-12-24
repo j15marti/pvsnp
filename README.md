@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 adaptive YES adversary
+
+[Proof and limits](research/adaptive_spokes.md) · [Checks](research/adaptive_spokes.py). Choosing spokes after inspecting the circuit nearly doubles the leading attack budget. A terminal rank test and quadratic pruning work for arbitrary candidate circuits. Superpolynomial growth remains open.
+
 ## GCR-7 terminal YES adversary
 
 [Proof](research/terminal_star_kernel.md). Cancel a suffix by output parity and linearize the remaining products through the complete graph. This forces 2k−3 ANDs at slack one and a polynomial-time YES failure below the bound. Combined with paired spokes the lower bound for (3ℓ,2ℓ) becomes floor(ℓ²/4)+5ℓ−4.
