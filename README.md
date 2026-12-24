@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One shared control for matching decision and witness generation
+
+[Proof and checks](research/shared_control_matching.md). A paired 3DM mask with edits x + yAb needs exactly rank(A) extra ANDs for decision and separately for arbitrary valid search. An early elimination stall yields a four-input audit, entirely on YES instances for search. Repeated banks with one shared control can collapse to a single bank. No unrestricted separation follows.
+
 ## GCR-7 with a common prefix and guarded edits
 
 [Proof](research/guarded_batch.md) · [Checks](research/guarded_batch_check.py) · U3722. Guarded changes to one public reversible template per size give an NP-complete family with disjoint witness fibers. Constant native edits on polynomially many templates give a sparse language, so NP-hardness there would imply P=NP. The unrestricted separation is open.
