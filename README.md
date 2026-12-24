@@ -1,5 +1,10 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 two versus three choices on the NO side
+
+[Proofs](research/ternary_no_flats.md). The logarithm of affine NO cover size grows from at most O(n log n) to Θ(n²). A linear-size circuit on the restricted data still implements the exponential cover implicitly. P versus NP remains open.
+
+
 ## Adaptive affine exclusions on the timeout tableau
 
 [Proof](research/affine_cover.md) · [Checks](research/affine_cover_check.py). A width-$w$ affine cover of dual VC dimension $d$ admits search in at most $dw(w+1)/2$ parity queries. Under P = NP, succinct certified covers of the bad U3671 guard require exponential dual VC dimension when description and private proof budgets are subexponential. The needed low-dimensional cover is open. The finite search bound is unconditional. P versus NP remains open.
