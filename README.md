@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 with one fixed initial bit
+
+[Proof](research/one_pin.md) · [Compiler and solver checks](research/one_pin_check.py) · U3710. With public reversible local rows, any odd output can be reached from a free initial state. Fixing one bit makes existential parity NP-complete even for an involution. A NO instance is exactly equality of the inverse pin and parity. P versus NP remains open.
+
 ## GCR-7 full degree and reversible edits
 
 [Proof](research/half_clique_parity.md) · [Checks](research/half_clique_parity_check.py). At 3·4^j active vertices the labelled YES count is odd. This NP-complete size restriction has full translation rank, an adaptive affine adversary and a linear AND lower bound. A matching control limits this method. P vs NP remains open.
