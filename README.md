@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 translation extraction
+
+[Proof](research/translation_chain.md) · [Checks](research/check_translation_chain.py). A surviving pivot direction exposes the next nonlinear layer through the stored translation while preserving the half-clique reset. The resulting minimum recurrence covers affine overlap and charges nonlinear corrections. Full reuse can collapse to a two-cycle. P versus NP remains open.
+
 ## U3717–U3719 · GCR-7 two-sided affine/Walsh witness recovery
 
 [Proof](research/affine_walsh_join.md) · [Finite checks](research/check_affine_walsh_join.py). Exact deterministic joint counts and witness extraction via common affine row-space rank t and primal/dual cell histograms, in poly(N)[2^t+(2^g_a+2^g_b)2^floor(t/2)] time. A unique pinned witness forces full union rank and, for two nonempty private spaces, intersection rank w−2. A native reversible path-following control takes exponentially many links despite an easy pinned witness. Scoped unconditional; no FP versus FNP separation or barrier escape.
