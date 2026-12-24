@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Overlapping matching reductions with exact cost
+
+[U3749 proof](research/overlapping_crowns.md) and [checks](research/check_overlapping_crowns.py). Exponentially many compatible reductions cost exactly p additional ANDs on a labeled affine family. The remaining core has no nontrivial modules or nonempty crowns.
+
 ## GCR-7 routing for paired YES graphs
 
 [Proofs and limits](research/population_flow.md) · [Tests and finite search](research/check_population_flow.py). A two-sided flow bound detects different bottlenecks across candidates even with unlimited total gate count. A fixed program solves this slice.
