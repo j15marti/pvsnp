@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-4-v2 experiment with overlapping opcodes and routed checks
+
+[U3756 and U3757](research/otr4_merge.md) · [Finite checks](research/check_otr4_merge.py). One NAND seed and 01111 elsewhere suffice for three easy pairs, a parsimonious NAND-SAT compiler and an exact-optimum family forcing hidden products. Fixed-address signed single-mux rows alone cannot implement the same affine witness transfer. No separation.
+
 ## Four-coordinate routing experiment for OTR-4-v2
 
 [U3755 working variant](research/four_routes.md) · [Checks](research/four_routes.py). Routing implements NAND, and a single error distinguishes all genuine solutions. A small operand cover permits efficient search.
