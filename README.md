@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 with one internal edit
+
+[Proof](research/internal_edit.md) · [Checks](research/internal_edit_check.py) · U3716. Inserting one native NOT at a certified cancelling cut gives an NP-complete problem as the prefix varies. At a fixed cut all NO translations form a subspace, and a bounded-degree pulled-back pin permits shared polynomial-time preprocessing for every edit. P versus NP remains open.
+
 ## GCR-7 exact child flag costs (U3715)
 
 [Proof](research/child_flags.md) · [Finite checks](research/check_child_flags.py). On one family, answer plus flag costs m ANDs, zero-filling adds k, and keeping all leaf flags adds 2^k−1. The last cost requires simultaneous outputs. P versus NP remains open.
