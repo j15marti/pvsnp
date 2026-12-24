@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Framed OTR-345-v3 parity prediction spine
+
+[Fixed decoder and proof](research/v3_parity.md) · [Checks](research/check_v3_parity.py). A single-bit prediction criterion for RP versus NP with common hard circuits, a tight Fourier bound under an AND budget, and its limitation.
+
 ## OTR-345-v3 static cyclic feedback
 
 [Proof](research/v3_feedback.md) · [Checks](research/check_v3_feedback.py). Endogenous addressed repairs, arbitrary valid witnesses and full input retention. A planted Fourier bound forces d−O(b+1) ANDs with b feedback bits. Superpolynomial restoration remains open.
