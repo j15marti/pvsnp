@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 exact child flag costs (U3715)
+
+[Proof](research/child_flags.md) · [Finite checks](research/check_child_flags.py). On one family, answer plus flag costs m ANDs, zero-filling adds k, and keeping all leaf flags adds 2^k−1. The last cost requires simultaneous outputs. P versus NP remains open.
+
 ## GCR-7 adaptive witness order and shared nonlinear control
 
 [Proof](research/adaptive_errors.md) · [Adaptive checks](research/check_adaptive_errors.py). At discrepancy demand d, paired bits have exact minimum forced-error count F(d+3) − 2 even under adaptive coordinate order. Shared nonlinear controls preserve exponential error counts while adding exactly one AND per vector coordinate. P versus NP remains open.
