@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-345-v3 static cyclic feedback
+
+[Proof](research/v3_feedback.md) · [Checks](research/check_v3_feedback.py). Endogenous addressed repairs, arbitrary valid witnesses and full input retention. A planted Fourier bound forces d−O(b+1) ANDs with b feedback bits. Superpolynomial restoration remains open.
+
 ## OTR-345-v4 | One error, exponentially many responses
 
 [U3752 specification and proofs](research/otr4.md) · [Decoder and tests](research/otr4.py). Every layer pair is easy. The triple preserves Circuit-SAT. Exponentially many distinct responses also occur with linear-time search.
