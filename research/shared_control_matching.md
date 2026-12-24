@@ -100,4 +100,4 @@ for x in product((0,1),repeat=len(T)):
 print(n,2**len(T))
 ```
 
-Background: [3DM NP-completeness, Theorem 2.2](https://www.math.ias.edu/~avi/PUBLICATIONS/GIMOWW20_CCC.pdf), [vector multiplicative complexity](https://arxiv.org/abs/1407.6169).
+Background: [3DM NP-completeness, Theorem 2.2](https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/GIMOWW20_CCC.pdf), [vector multiplicative complexity](https://arxiv.org/abs/1407.6169).
