@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## U3746 and U3747 · Free edges and families of half-clique errors
+
+[Proof](research/affine_padding.md) · [Checks](research/check_affine_padding.py). Preserving every 2k-vertex graph and projecting every large clique permits exactly 2kr + 3 binom(r,2) independent affine padding bits on 2r added vertices. The extremal family is rigid for k ≥ 3. Below the existing anchored-spoke threshold, each prescribed padding lies in a constructible affine family of errors on one core. The arbitrary-clock case is open.
+
 ## Universal ternary pair contraction
 
 [Proof](research/universal_pair_contraction.md). One solver-specific wiring preserves every smaller pairwise instance and saves at least 3m ANDs when removing position m+1, or exposes a YES error. The resulting bound is linear in dense input length.
