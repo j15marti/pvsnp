@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 specialization at superlinear rank
+
+[Proof](research/specialization_rank.md) · [Checks](research/check_specialization_rank.py). Every rank-a homogeneous restriction of ternary pair bans preserves all smaller instances on Ω(n²/(n+a)) positions. Within-group observations match this order for literal embeddings. Arbitrary decoding remains open.
+
 ## Overlapping matching reductions with exact cost
 
 [U3749 proof](research/overlapping_crowns.md) and [checks](research/check_overlapping_crowns.py). Exponentially many compatible reductions cost exactly p additional ANDs on a labeled affine family. The remaining core has no nontrivial modules or nonempty crowns.
