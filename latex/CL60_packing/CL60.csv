@@ -1,0 +1,7 @@
+id,source,scope
+CL60,CL55 and CKR,omitted coordinates
+CL61,CL56 and Finner,conditional fractional packing
+CL62,U3694 and U3696,signed rejection and Resolution
+CL63,GCR address work and U3709,adaptive stage example on exposed inputs
+CL64,all-zero rejection control,identical bank repetition fails
+uniform transfer,no derivation,open

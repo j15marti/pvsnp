@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\title{Adaptive addresses and a product bound for rejection traces\\
+\large Thinning with overlapping inputs, signed guards and full retention}
+\author{P versus NP research notes \quad CL60--CL64}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single signed circuit sees the entire input and can share every
+gate across all challenges. We bound the chance of a rejection trace
+using few distinct present bits by an exponential in a fractional
+packing of active tests. Tests and their addresses may change with
+the retained bits. A small common set of pins may be deleted before
+packing, even when all tests use it. We exhibit an adaptive overwrite
+example and a counterexample to charging repeated addresses as fresh.
+The product concerns probabilities. The resource bound is additive.
+\end{abstract}
+
+\section{A local test with omissions}
+All logs are binary. Use the CL55 family \cite{thin}:
+$p$ prime, $c\to\infty$, $k=\lceil8c\log p\rceil$,
+$k^2=o(p)$, and $\beta=Kck\log p/p$ for a large absolute $K$.
+Let $f$ accept subsets of $\mathbb F_p$ containing the image on
+$1,\ldots,k$ of a polynomial of degree below $c$ with image size
+above $k/2$. Write $P$ for a uniform polynomial's image conditioned
+on that size. Pairwise independence bounds the expected colliding
+pairs by $\binom k2/p$, so conditioning has probability at least
+$1-(k-1)/p$. Any $j\le c$ prescribed bits occur together with
+probability at most $2(k/p)^j$ by guessing distinct preimages.
+A uniform set contains an allowed image with probability at most
+$p^c2^{-k/2}\le p^{-3c}$.
+
+\begin{lemma}[CL60]
+Let $J\subseteq[p]$ omit at most $h=\lfloor p/(8k)\rfloor$
+coordinates. A binary monotone circuit on $J$ of size at most $m$
+accepting every permitted image contained in $J$ rejects
+independent density-$\beta$ bits with probability at most
+$\delta=\min(1,(m+1)2^{-ac})$ for an absolute $a>0$.
+\end{lemma}
+\begin{proof}
+Ignore omitted input bits. The acceptance mass on $P$ is at
+least $1-2hk/p\ge3/4$. Recall the CL55 approximation
+\cite{thin,ckr}. At each gate close under triggers of size at most
+$c$ with conditional acceptance above $1-p^{-2c}$ at density $\beta$,
+then keep minterms of length at most $\lfloor c/2\rfloor$.
+Closure costs at most $p^{-c}$ false-positive probability per gate
+by counting triggers. The robust sunflower bound
+\cite[Theorem 1.3]{ckr} gives at most $(C c\log p/\beta)^j$
+closed minterms of length $1\le j\le c$, since otherwise their
+proper core would force acceptance above the closure threshold.
+A preclosure witness at a combined gate has size at most $c$
+and contains a minterm of its closure. Thus trimming loses at most
+$2\sum_{j>c/2}8^{-j}$ positive probability per gate, using
+$Cck\log p/(\beta p)\le1/8$. Union bound across gates.
+If total trimming loss is below $1/4$, the final approximation
+is constant one since otherwise its mass is at most
+$2\sum_{j\ge1}8^{-j}=2/7$. Rejection then costs at most $mp^{-c}$.
+A sufficiently small $a$ covers larger loss trivially.
+\end{proof}
+
+\section{The product mechanism}
+Let $F$ be any predicate on $N$ physical bits. It need not be
+monotone. At a set $R$ a test consists of $J$ as in CL60 and an
+injection $\iota:J\to[N]$ such that
+\[
+ F(R\cup\iota(P'))=1
+ \quad\text{for every permitted image }P'\subseteq J.
+\]
+An inclusion into already present bits is allowed. For a finite
+list of such tests choose weights $\lambda_e\in[0,1]$ such that
+$\sum_{e:i\in\iota_e(J_e)}\lambda_e\le1$ at every physical bit $i$.
+Write $v(R)$ for the maximum total weight, zero for an empty
+family. The maximization can use all valid tests, without any
+efficient recognition assumption.
+
+Use a rejection rule $E(y,H)$ with $H\subseteq y$, persistent
+under enlarging $H$ inside $y$. Suppose for every $R$ there is a
+monotone circuit $D_R$ of size at most $m$ with
+\[
+ F(R\cup z)=1\ \Longrightarrow\ D_R(z)=1,\qquad
+ E(R\cup z,R)\ \Longrightarrow\ D_R(z)=0.
+\]
+No soundness on other assignments is required beyond these implications.
+Let $R,Z$ be independent product sets of densities
+$\rho=(1/2-\beta)/(1-\beta)$ and $\beta$. Then $Y=R\cup Z$ is
+uniform, and conditional on $Y$ each present bit is retained in $R$
+independently with probability $\theta=(1-2\beta)/(1-\beta)$.
+
+\begin{theorem}[CL61]
+For a fixed catalogue of at most $2^b$ rules satisfying the above,
+\[
+ \Pr_Y[\exists j,\ H\subseteq Y,\ |H|\le t,\ E_j(Y,H)]
+ \le \theta^{-t}\,\E_R\min\{1,2^b\delta^{v(R)}\}.
+\]
+In particular if $v(R)\ge r$ always and $\delta<1$, the bound is
+\[
+ \boxed{2^{b+4\beta t-r(ac-\log(m+1))}.}
+\]
+\end{theorem}
+\begin{proof}
+Fix $R$ first. For any test, restrict $D_R$ to its injected
+coordinates and set all other inputs to zero. By the test condition
+and CL60 this restriction rejects $Z$ with probability at most
+$\delta$. Rejection on the entire $Z$ forces rejection on every
+restriction by monotonicity of $D_R$. Their rejection indicators
+are functions of independent physical bits with the indicated
+overlaps. Finner's inequality \cite{finner} bounds the intersection
+probability by $\prod_e\delta^{\lambda_e}$. For completeness,
+discard zero weights and integrate one bit at a time in the product
+of indicators. Apply H\"older to the factors involving that bit
+with exponents $1/\lambda_e$, filling unused weight with a constant.
+Each factor becomes its conditional $1/\lambda_e$ norm. Iteration
+gives the product of the full norms, as claimed. Union bound over
+rules and cap at one.
+
+Conversely fix $Y$ and choose a successful pair $(j,H)$, if any,
+before revealing the thinning. The event $H\subseteq R$ has
+conditional probability at least $\theta^t$ and ensures $E_j(Y,R)$.
+Average in the two orders. Finally $\log(1/\theta)\le4\beta$
+eventually. The packing can depend on $R$ because $Z$ is still fresh.
+Choosing it after seeing $Z$ would invalidate the argument.
+\end{proof}
+
+\begin{proposition}[CL62, unrestricted sharing]
+CL61 applies to true rejection traces of signed binary AND/OR DAGs
+of size $m$ sound for $F=0$, counting distinct positive input leaves
+by physical address. It also applies to width-$w$ Resolution on a
+fixed existential CNF for $F$ with $V$ variables, for
+$m=10(2V+1)^{4w}$, counting distinct present units.
+\end{proposition}
+\begin{proof}
+For a trace keep one true child at OR and both at AND.
+In the rejection circuit replace $x_i$ by $[i\in R]$ and
+$\neg x_i$ by zero on $R$, by $\neg z_i$ elsewhere. This tests
+exactly whether a true trace on $R\cup z$ uses positives only
+in $R$. Dualize for $D_R$. This is the U3696 substitution
+\cite{present}. Soundness at $R\cup z$ suffices even for signed
+guards. A trace using $t'$ distinct positive inputs has at least
+$t'-1$ distinct binary gates: its connected DAG has at most twice
+as many edges as gates and at least the vertex count minus one.
+
+For Resolution, assert positive units in $R$ and missing units
+outside $R\cup z$. Saturate all width-$w$ clauses by binary
+Resolution in at most $(2V+1)^w$ rounds, with at most that many
+clauses. All parent pairs and pivots fit the displayed bound as in
+U3694 \cite{out}. Dualize the empty-clause detector. A positive
+$R\cup z$ supplies a satisfying extension. With a nonmonotone $F$,
+a negative may still have a positive subassignment compatible with
+the units. We count only actual refutations, with no promise that
+one exists for each partial pinning. The bound applies to the
+present units actually used by a full refutation.
+\end{proof}
+
+\section{Adaptive overwrites with a common bank}
+Use $q$ stages, $h$ common bits, and a private bank of $p-h$ bits
+per stage, for $N=h+q(p-h)$. A public polynomial-size circuit at
+stage $i$ selects a permutation of the private bank from the common
+bits, earlier banks, and an optional witness prefix. It cannot read
+the current private bank to select its permutation. An overwritten
+address register may summarize any past computation. Require a
+legal prefix to exist on every history, independently of current
+and future private bits. The predicate is existence of a stage,
+a legal prefix and a permitted polynomial image in the selected
+$p$-bit word, common bits first. Later overwrites cannot revoke that
+stage's witness. Use polynomial-length prefixes checked by explicit
+circuits. To keep negatives frequent impose at most $p^d$ possible
+permutations per stage for a fixed $d$ and take $q$ polynomial in $p$.
+The packing argument itself needs no such permutation cap.
+
+For example start $s_1=0$. At each stage choose identity or reversal
+according to $s_i$. A witness bit $w_i$ and the observed ordered
+word $x^{(i)}$ update the next address by
+\[
+ s_{i+1}=(s_i\land x^{(i)}_{h+1})\oplus
+          (w_i\land x^{(i)}_{h+2}).
+\]
+Use every prefix as legal. The witness chooses the stopping stage.
+This is an explicit variant inspired by the GCR-7 address work
+\cite{address}. We use the exposed data bits. The verifier can be
+compiled to 3-CNF and then to the project's coupled-overwrite
+verifier \cite{ow}: choose one literal per clause using odd parity
+and forbidden selector pairs, forbid a selected false literal,
+and implement each forbidden pair $(a,b)$ by the eight-round reset
+$(s,0,0)\mapsto(s\land\neg(ab),0,0)$. These are verifier operations,
+not a lower bound on solving time. The theorem concerns circuits
+on the original pins. An encoding that computes new input features
+must charge their computation and account for support anew.
+
+\begin{theorem}[CL63]
+For the stage predicate $v(R)\ge q$ for every $R$, despite the
+common bits. Suppose $c=\lceil\log p\log\log p\rceil$,
+$m$ is polynomial in $p$, $b\le aqc/8$ and
+$t\le aqc/(32\beta)$. Conditional on a uniform negative input,
+the probability of any successful explanation in CL62 with at
+most $t$ present bits is $2^{-\Omega(qc)}$. In particular the
+support threshold has order
+\[
+ \frac{qp}{(\log p)^3\log\log p}.
+\]
+\end{theorem}
+\begin{proof}
+Fix $R$. At each stage independently choose a legal prefix at $R$
+and freeze that permutation. Inject only the private coordinates,
+omitting the common bits. Adding a permitted image confined to
+the private bank cannot change the earlier prefix or address.
+Thus it makes that stage a YES witness. These $q$ tests have
+disjoint injected supports. Their prefixes need not be mutually
+consistent: each test supplies its own YES input to the same
+$D_R$. CL61 now gives the stated exponent since $\log(m+1)=o(c)$.
+Under uniform data the chance of YES is at most $qp^d p^{-3c}$
+by a union bound over fixed permutations. Conditioning costs at
+most two eventually. Finally $c/\beta=p/(Kk\log p)$.
+\end{proof}
+
+The result allows a single circuit to see future inputs, keep all
+earlier states, mix all banks, and choose the trace after the entire
+input. For fixed $b=0$, CL63 also bounds the probability of an
+exceptionally cheap joint trace exponentially in $q$, where a union
+bound on one-bank exceptions alone would not give this rate.
+
+\begin{proposition}[CL64, identical banks]
+No bound of the form $2^{-\Omega(qc)}$ for zero-support sound
+rejection events can follow from the stage count alone.
+\end{proposition}
+\begin{proof}
+Reuse one identical $p$-bit word at every stage with identity
+permutation. The predicate equals $f$. The linear-size circuit
+$\bigwedge_i\neg x_i$ is a sound partial rejection and succeeds
+with zero present support with probability $2^{-p}$ on uniform
+bits, at least that much conditional on a negative. Taking $q=p$
+contradicts the proposed rate. Moreover, given any exact solver,
+repeating the identical obligation reuses that solver unchanged.
+\end{proof}
+
+\paragraph{Backward check and barriers.}
+A polynomial-time search algorithm correct on positives gives a
+signed rejection circuit by checking its answer and complementing.
+CL63 would force large present support on most negatives. Even
+reading every one of the $N$ bits is polynomial. The exponential
+factor is a probability bound, and the forced number of gates is
+at most linear as a consequence of this support argument alone.
+There is no proof that an efficient generator supplies a trace
+below the cap. Nor is there a reapplication to a new layer of
+physical inputs on the same pins without another packing argument.
+Opaque oracle gates have no supplied small signed expansion. A
+PSPACE-complete oracle can decide the predicate, including through
+Boolean points of an algebraic extension. Neither barrier bypass
+nor a conditional or unconditional P versus NP separation is claimed
+\cite{aw}. No priority claim is made.
+\bibliographystyle{plain}
+\bibliography{CL60}
+\end{document}

@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## CL60–CL64 · Adaptive addresses and joint rejection · December 24, 2026
+
+[Paper](latex/CL60_packing/CL60.pdf) · [LaTeX](latex/CL60_packing/CL60.tex) · [Checks and ledger](latex/CL60_packing/)
+
+**Unconditional support and probability bounds. P versus NP remains open.** CL61 combines CL56 thinning with Finner's inequality. The exponent counts tests that fit together after accounting for shared physical inputs. The tests can depend on the retained set. CL63 gives a witness-controlled overwrite example with $q$ private banks and a common set of pins. One signed circuit may see the entire input, share gates and select its rejection trace afterward. For support below the stated threshold, the joint success probability is at most $2^{-\Omega(qc)}$.
+
+CL64 shows why repeating one identical bank cannot supply this exponent. The number of distinct present inputs forced by CL63 grows additively. No superpolynomial time bound or new conditional separation is claimed.
+
 ## GCR-7 translated search without unique witnesses
 
 [Proof and counterexample](research/ambiguous_translations.md). On graphs promised at least two half-cliques the exact translated search increment is 2kd+k for 2k vertices and d addresses. Zero intersection of difference spans alone fails. No class separation.
