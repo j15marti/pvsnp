@@ -1,5 +1,8 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+[GCR-7 adaptive selector parity tests](research/gcr7_parity_transcripts.md). Leaf rank bounds the total reduction in minimum AND count while preserving the full child.
+
+
 ## GCR-7 partial witness recovery (U3721)
 
 [Proof](research/partial_bits.md) · [Finite checks](research/check_partial_bits.py). A rank bound charges adaptive one-bit tests even with unspecified answers. Prefix groups attain the leading cumulative bound. Ordinary search remains open.
