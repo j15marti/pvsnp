@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 polynomial-time YES adversary
+
+[Proof and limits](research/yes_adversary.md) · [Checks](research/yes_adversary.py). A deterministic branch choice preserves independent compact witness outputs until final isolation. This saves Q+t products for t removed vertices, including t beyond the selector count. The growth remains polynomial.
+
 ## Adaptive challenges and memory on the timeout computation
 
 [Proof](research/timeout_game.md) · [Checks](research/check_timeout_game.py). An online responder to an unsatisfiable bounded-width CNF needs retained memory growing with the number and size of query batches. Under P = NP, U3671 admits polynomial-time responses to a fixed number of disclosed adaptive programs even with the wrong terminal pin. With the true terminal pin, all labelings of one wire in each of exponentially many separated intervals survive bounded interactions. These are different games. P versus NP remains open.
