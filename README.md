@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Universal SAT search audits
+
+[Proof](research/audit_groups.md). In fixed-slot 3-CNF with free affine maps, every universal auditor against all smaller selectors leaves Ω(√N) product groups after distinct-group basis elimination. Holds at every sufficiently large length with arbitrary sharing. P versus NP remains open.
+
 ## CL60–CL64 · Adaptive addresses and joint rejection · December 24, 2026
 
 [Paper](latex/CL60_packing/CL60.pdf) · [LaTeX](latex/CL60_packing/CL60.tex) · [Checks and ledger](latex/CL60_packing/)
