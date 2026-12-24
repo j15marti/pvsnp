@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 relevance with the address visible from the start
+
+[Proof and limits](research/addressed_rows.md) · [Adversary and checks](research/addressed_rows.py). Two addressed cores require exactly b(2r−1) ANDs on the promise. A joint memory bound distinguishes shared summaries from address-dependent state. P versus NP remains open.
+
 ## GCR-7 exact memory preparation cost
 
 [Proof](research/paired_preparation.md) · [Checks](research/preparation_checks.py). On the paired promise, storing s≥b bits for an unlimited decoder with q adaptive parity rereads costs exactly max(0,br−s−q) prefix ANDs. A deficient clean execution yields a YES failure by linear algebra. The slice itself is polynomial-time solvable.
