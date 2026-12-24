@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 affine restrictions on every branch
+
+[Proof](research/affine_core.md) · [Checks](research/check_affine_core.py). Every consistent rank-q cell for q ≤ l retains CLIQUE on 3l−q vertices with target 2l. A matching forces NO at l+1. All syndromes can share the same embedded core exactly. A linear-size control tests the limits of regional degree. P vs NP remains open.
+
 ## GCR-7 forced errors under bounded repair
 
 [Exact tree recurrence and sharp examples](research/prefix_errors.md) · [Exhaustive checks](research/check_prefix_errors.py). Moving free bits before forced pins can raise the minimum genuine-error count from linear to exponential at fixed tree rank. A shared polynomial-size predictor attains the bound on an easy family. P versus NP remains open.
