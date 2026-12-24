@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Static v3 feedback: polynomial planted recovery
+
+[Proof](research/v3_suffix.md) · [Checks](research/check_v3_suffix.py). Reordering suffix variables gives exact local counting in 2^O(√b) poly(d). At log² feedback width the earlier planted distribution admits polynomial average recovery with at most four exact local draws in expectation. General worst-case consistency remains open.
+
 ## Framed OTR-345-v3 parity prediction spine
 
 [Fixed decoder and proof](research/v3_parity.md) · [Checks](research/check_v3_parity.py). A single-bit prediction criterion for RP versus NP with common hard circuits, a tight Fourier bound under an AND budget, and its limitation.
