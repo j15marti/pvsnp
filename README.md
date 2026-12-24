@@ -1,5 +1,10 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 witness tags and clique separator rigidity
+
+[Proof](research/clique_rigidity.md). At the minimum cost of checking one clique, a sound separator accepting a minimal graph is exactly its clique monomial. A single tagged decision requires at least m+t products with unrestricted sharing. This is linear in exposed inputs. P versus NP remains open.
+
+
 ## One shared control for matching decision and witness generation
 
 [Proof and checks](research/shared_control_matching.md). A paired 3DM mask with edits x + yAb needs exactly rank(A) extra ANDs for decision and separately for arbitrary valid search. An early elimination stall yields a four-input audit, entirely on YES instances for search. Repeated banks with one shared control can collapse to a single bank. No unrestricted separation follows.
