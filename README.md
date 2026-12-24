@@ -2,7 +2,7 @@
 
 ## GCR-7 rare-witness rank crossing and sparse Walsh budgets (U3725–U3728)
 
-[Proofs](research/private_rank.md) · [Finite checks](research/private_rank_check.py). Separate balance forces one full dependence space at every unique-full-witness cut, and for 0<Z<2^(w−2) a product row has both adjacent shared ranks at least w−2 floor(log2 Z)−2. Exact sparse dual joins avoid the dense shared-syndrome table, but the product of their two nonzero Walsh support sizes is at least 2^(t+d_0)/Z. These are unconditional structural and representation bounds, not a lower bound on arbitrary SAT witness selectors. FP versus FNP remains open.
+[Proofs](research/private_rank.md) · [Finite checks](research/private_rank_check.py). Separate balance forces one full dependence space at every unique-full-witness cut, and for 0<Z<2^(w−2) a product row has both adjacent shared ranks at least w−2 floor(log2 Z)−2. Exact sparse dual joins avoid the dense shared-syndrome table, but the product of their two nonzero Walsh support sizes is at least 2^(t+d_0)/Z. An explicit easy SAT family has exponential spectral cost at the forced crossing, and an easy cancelled NO family also has dense spectra. These are unconditional structural and representation bounds, not a lower bound on arbitrary SAT witness selectors. FP versus FNP remains open.
 
 ## GCR-7 joint prefix elimination
 
