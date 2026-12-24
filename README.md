@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 joint recovery at a NO cut
+
+[Proof and sharp examples](research/no_cut_joint.md). For width w and n>w, full joint recovery needs n−w+1 distinct coordinate reads on every even input. A weighted tail bound allows adaptive omissions, errors and cached advice. Shared XOR work remains linear on the example. P versus NP remains open.
+
 ## Universal SAT search audits
 
 [Proof](research/audit_groups.md). In fixed-slot 3-CNF with free affine maps, every universal auditor against all smaller selectors leaves Ω(√N) product groups after distinct-group basis elimination. Holds at every sufficiently large length with arbitrary sharing. P versus NP remains open.
