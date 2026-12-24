@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Adaptive feedback contexts
+
+[Proof](research/otr4_v2_cut.md) · [Checks](research/check_otr4_v2_cut.py). A proposed OTR-4-v2 core forces exponential size for sound covers with low-degree accepting contexts. Direct evaluation remains polynomial.
+
 ## Nonlinear OTR-4 with one exceptional row
 
 [Fixed decoder and proof](research/otr4_seed.md) · [Checks](research/check_otr4_seed.py). The zero witness solves the seed-free case. One NAND row and a single overlapping word suffice for parsimonious Circuit-SAT, maximal nonseed flip response and the parity criterion. Global evaluation bypasses the error count.
