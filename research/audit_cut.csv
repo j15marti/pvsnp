@@ -1,0 +1,4 @@
+id,claim,scope,source,base
+AC1,marked cells,all deletion subsets,forest_overlap,21d9ff7058fe53e69cac5e86f5c3f1042a768355
+AC2,exact cut,DP-complete,grid7 and AC1,21d9ff7058fe53e69cac5e86f5c3f1042a768355
+AC3,locate cut,FP with log NP queries,Krentel and AC1,21d9ff7058fe53e69cac5e86f5c3f1042a768355

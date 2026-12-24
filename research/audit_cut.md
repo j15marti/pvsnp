@@ -1,0 +1,37 @@
+# Locating the unique forced error in a GCR-7 deletion run
+
+[Checks](audit_cut_check.py) · [Index](audit_cut.csv) · [Grid prediction](grid7.md) · [Earlier first-link result](normalized_first_error.md)
+
+Unconditional classification of a finite audit task. No P versus NP separation or priority claim. The earlier first-link work studies candidate programs across lengths. Here the program is constant and the unknown is the cut inside one explicit run.
+
+## Interface
+
+Use the [two-grid board](forest_overlap.md) with a row permutation of symbols, an enabled mask and a supplied valid initial matching. An explicit nonempty list deletes distinct enabled cells, one per step. Immediately before deletion i ask for membership of that cell in the current matching. Use the [v7 profile](grid7.md) with b equal to that membership bit, fresh free masks and the parity lookup. A single mixed round suffices. The predictor always answers zero and commits the deletion. This is an external sequence of instances with the same board. No witness substitution inside a four-probe snapshot is allowed.
+
+For a simple total endpoint check require that the last mask contains no solution, or allow a sentinel output if it still has one. We use the sentinel convention for total algorithms. All hardness images have no final solution. Malformed syntax or invalid supplied witnesses can be handled by a fixed error code.
+
+Let W_i be the surviving matchings after i deletions. At a step with both possible answers, zero is safe. If W_i is nonempty the predictor cannot be wrong on a promised query at step i. If W_{i-1} is nonempty but W_i is empty, every prior matching uses the deleted cell and the zero answer is genuinely wrong. Later queries have no witness and hence no forced prediction promise. Thus there is exactly one wrong promised answer whenever the board dies. Keeping the full history, replaying probes and knowing the original matching are allowed.
+
+## A compiler preserving independently deletable bits
+
+Given a Boolean verification circuit with designated bits y_i, impose gate equivalences and a true output by width-at-most-three CNF. Keep the y_i as variables. For each variable with k occurrences give it k private positions in parts one and two, and two tokens per occurrence in part three. Supply one dummy occurrence for an unused variable. At position j a choice b in {0,1} covers first position j, second position j+b cyclically within the variable and token (j,b). Covering the first two cycles forces constant b since each second position has exactly one selected predecessor. This includes k=1.
+
+For each clause add a fresh paired position in the first two parts which can consume one of its literal tokens (j,1−b*) where b* satisfies that literal. Precisely true literals have this token available. With K total positions before clauses and m nonempty clauses add K−m further paired positions, each able to consume any token. Thus all three parts have size 2K. A satisfying assignment extends constructively by choosing a true literal per clause and filling leftover tokens in order. Conversely every matching decodes a satisfying assignment. Deleting one b=1 choice of a variable enforces zero, simultaneously for any designated subset.
+
+Replace each triple by the seven-edge linear switch in [the two-grid proof](forest_overlap.md). Its central private triple is selected exactly in the on mode. Delete only this central triple for a marked choice. This disables the original triple, retaining its off mode. The resulting linear triples specify a partial permutation per row. Complete each row arbitrarily and disable filler cells. The central triples give distinct, vertex-disjoint marked cells. All projections commute with any subset of deletions. The dense dummy links use O(K²) triples, the new order is O(K²), and the explicit board takes O(K⁴ log(K+2)) bits. The supplied initial matching is computable from any known initial satisfying assignment. No parsimonious count is claimed.
+
+## Exact step is DP-complete, even step two of three
+
+DP here denotes intersections of an NP and a coNP language. Testing cut i requires W_{i−1} nonempty and W_i empty. For hardness take independent formulas A,B and implement a score s in {0,1,2}. Zero is always allowed. One requires a witness for A. Two requires witnesses for both A and B. Designate y_i = [s<i] for i=1,2,3. Delete the three marks in order. A score-zero assignment gives the supplied matching. After i deletions feasibility means that an allowed score is at least i. Cut two occurs exactly for A satisfiable and B unsatisfiable. This pair language is DP-hard by reducing each NP side separately to SAT. The endpoint is always empty. This proves hardness even though the operation and predicted answer never change.
+
+**Certificate consequence.** Polynomial-size NP certificates for the exact step on these three-step runs exist iff NP=coNP. Fix A true for the forward implication. Conversely both sides of the cut test would be in NP. In contrast a certificate of *some* error only needs the initial witness on these guaranteed-death images. No certificate of the exact location follows from that initial witness alone by this argument.
+
+## Location is complete for FP with O(log N) adaptive NP queries
+
+Use polynomial-time metric reductions (one function application and polynomial-time postprocessing). Membership follows by binary search on prefix feasibility, including the sentinel. For hardness, fix a deterministic polynomial-time transducer making t=O(log N) SAT queries on length N inputs. Pad halted runs with false queries and retain the saved output. Guess a t-bit answer transcript. Simulate the transducer using the guessed answers and require a checked satisfying assignment for every guessed yes. A guessed no is unchecked. The all-zero transcript is always feasible. The lexicographically greatest feasible transcript is exactly the true one: at its first possible departure an incorrect yes cannot supply a witness, and a true yes can always be followed by unchecked zeros.
+
+Interpret the transcript as a score, most significant bit first. Use y_i = [score<i] for i=1 through 2^t, explicitly charging all comparators. The compiler gives a polynomial board with a known start. The cut minus one is precisely the true transcript as an integer. Recover its leading zeros and simulate to get the output. This is the bounded-output optimization principle of [Krentel (1988)](https://www.sciencedirect.com/science/article/pii/0022000088900396), proved directly here for the deletion interface.
+
+## What this does and does not force
+
+For arbitrary total predictors the adversary above need not work. On the very same inputs an algorithm holding the supplied matching can answer truthfully for it while it survives. The fixed deletion schedule may discard it even on a correct one answer. If instead the schedule always retains the answer branch, that one witness survives forever. Confusing those protocols would turn a locator hardness result into a spurious diagonal argument. Under P=NP binary search is efficient, with no contradiction. Unlimited circuit sharing is permitted. The query count is an upper bound, not a deterministic time lower bound. The transcript simulation is generic and supplies no established nonrelativizing or nonalgebrizing separation. The concrete grid encoding uses ordinary explicit gates and gives no cost bound for arbitrary oracle gates.

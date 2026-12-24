@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Locating a forced GCR-7 error inside one deletion run
+
+[Proof](research/audit_cut.md) · [Checks](research/audit_cut_check.py) · [Index](research/audit_cut.csv). With a supplied initial matching and a constant zero predictor, testing the second deletion of three for the unique forced error is DP-complete. Returning the location is complete for FP with logarithmically many NP queries under metric reductions. No general separation follows.
+
 ## GCR-7 parity certificates on overlapping affine subspaces
 
 [Construction and proof](research/parallel_flats.md). Eliminate shared products, then use a linear dependence across parallel affine subspaces to certify an error for every bounded repair. Includes an exact preprocessing threshold for late inputs and a parity-counting barrier for general verification. P versus NP remains open.
