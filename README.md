@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 simultaneous static mask tests
+
+[Proof](research/static_mask_blocks.md). Exact b(d+k−1) ANDs with k−1 shared multipliers and one private multiplier per block. Fully shared multipliers and unlimited mask-independent state give a lower bound within b−1 gates. Static dependence only, with a linear upper bound.
+
 ## GCR-7 compatible vertex flags
 
 [Proof and limits](research/compatible_flags.md). One vertex subset with a fixed positive color bias among polynomially many candidates suffices via Feige–Langberg–Nissim witness decoding. A fixed menu requires exponentially many subsets even on graphs where an adjacency row solves the task. General input-dependent algorithms remain open.
