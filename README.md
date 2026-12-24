@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR logarithmic windows and compulsory repairs
+
+[Proof](research/otr_log_repair.md) · [Checks](research/check_otr_log_repair.py). Every repair selects a marked table entry. For M independent entries the restricted family requires at least M/2−1 randomized bit probes and M−n−1 deterministic AND gates for witness search. Both costs are linear in the input. RP versus NP remains open.
+
 ## OTR-3 balance and conditional witness recovery
 
 [Proof and limitation](research/otr_balance.md) · [Checks](research/check_otr_balance.py). Exact adjacent balance leaves eight paths. High-entropy weakly balanced planted tables admit a fixed prefix decoder at constant description deficiency.
