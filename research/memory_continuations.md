@@ -22,6 +22,12 @@ Proof. Fix u. Given a transcript of the original snapshot bits inspected so far,
 
 On X_uc keep a basis of evaluation rows of all squarefree monomials of degree at most q in that basis. A violation vanishing there vanishes on the fiber. Union these actual inputs over controls and clauses. The choice is independent of the continuation. This uses the row argument of U3737 with the degree of a decision tree in place of the degree of a circuit. Existence does not supply efficient discovery on an implicit domain. For an explicit truth table Gaussian elimination suffices.
 
+**Word refinement.** For L fixed word locations of b bits each, Q adaptive word probes give the stronger alternative per control and clause
+
+    sum over i=0,...,min(L,Q) of binom(L,i) (2^b-1)^i.
+
+For each location take equality indicators for all but one word value. The omitted indicator is one plus their sum over F2. Each transcript specifies at most Q distinct original locations, since rereads are determined. Its indicator is a product of the corresponding equalities. Expanding omitted values gives the stated monomial count. A partially overwritten word can be simulated by querying the original word once and merging the known changes. For a fixed set of allowed unaligned windows one may count all those windows as locations, even if they overlap. The bound is polynomial for polynomial L, b=O(log N), and fixed Q. It also holds for arbitrary correlated snapshot words. On a full independent word cube these monomials are linearly independent by the tensor product of the single-word bases.
+
 ## Theorem 2. Interleaving branches and shared products
 
 Allow each node to compute new ANDs of affine combinations of snapshot bits and earlier gate values, and to branch on any available affine combination. Allow different gates on different branches, and affine output bits from the available values on each leaf. If each path has at most p products and q branch tests, the same proof works with B(r_u,p+q+3). Here snapshot coordinates are freely available as circuit inputs. This is a separate extension of the model.
@@ -36,4 +42,4 @@ For a positive selector lower bound use all M-bit strings x, units forcing the d
 
 ## Uniformity and limits
 
-A bounded-time algorithm can be unrolled with polynomial overhead by tracking every touched cell and using multiplexers for reads and updates. That unrolling and execution are two views of a single computation. The test above covers all alternative suffixes obeying its interface. A completely different prefix can prepare different snapshot functions or encode the answer in the control. With s control bits there can be 2^s distinct controls, and with logarithmic-width words even a constant number of reads can make the displayed bit bound superpolynomial. No unconditional superpolynomial time lower bound, nonrelativizing separation or nonalgebrizing separation follows.
+A bounded-time algorithm can be unrolled with polynomial overhead by tracking every touched cell and using multiplexers for reads and updates. That unrolling and execution are two views of a single computation. The test above covers all alternative suffixes obeying its interface. A completely different prefix can prepare different snapshot functions or encode the answer in the control. With s control bits there can be 2^s distinct controls, and growing probe budgets can make even the word bound superpolynomial. No unconditional superpolynomial time lower bound, nonrelativizing separation or nonalgebrizing separation follows.
