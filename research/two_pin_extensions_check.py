@@ -209,7 +209,7 @@ def one_queries(rng):
     return count
 
 def two_queries(rng):
-    checks=queries=0
+    checks=queries=xorqueries=0
     for ell in range(1,6):
         M=1<<ell;w=ell+3;p=prime_after(3**w)
         for _ in range(10):
@@ -222,6 +222,16 @@ def two_queries(rng):
                 if not(v&3) and y.bit_count()&1:J|=1<<y
             assert J.bit_count()==(f&g).bit_count()
             assert mle(J,[pow(2,-1,p)]*w,p)*pow(2,w,p)%p==J.bit_count()
+            # XOR-only joint extension: leading coefficient of X(t,...,t).
+            X=G1^G2
+            from math import comb, factorial
+            lead=sum((-1)**(w-i)*comb(w,i)*mle(X,[i]*w,p)
+                     for i in range(w+1))*pow(factorial(w),-1,p)%p
+            corr=(-1)**w*lead%p
+            odd=(4*M-corr)*pow(2,-1,p)%p
+            assert odd==3*M-2*(f&g).bit_count()
+            assert (3*M-odd)*pow(2,-1,p)%p==J.bit_count()
+            xorqueries+=w+1
             # Restrict physical scratch bits 0,1 to 3 or 1; lane 2 arbitrary.
             # Remaining extension is complement(f) or g, globally on x.
             for i,tab in ((1,((1<<M)-1)^f),(2,g)):
@@ -242,7 +252,7 @@ def two_queries(rng):
                     queries+=1
                 assert result==tab
             checks+=1
-    return checks,queries
+    return checks,queries,xorqueries
 
 def main():
     rng=Random(20261224)
@@ -253,6 +263,6 @@ def main():
         states+=count
     print("16 native inverse circuits, all raw states",states,"last width",w,"last rows",rows)
     print("one-pin weighted prefix checks",one_queries(rng))
-    print("two-pin joint tables and separate reconstruction queries",two_queries(rng))
+    print("two-pin tables, separate queries, XOR-only queries",two_queries(rng))
 
 if __name__=='__main__':main()
