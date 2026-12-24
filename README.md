@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 fixed strategy selection
+
+[Proof](research/specialization.md) · [Checks](research/check_specialization.py). A selector with rank a on its all-zero run leaves every ternary pairwise problem on n−a variables inside that same specialization, with affine retained data. Large rank remains a barrier.
+
 ## Half-clique after matching preprocessing
 
 [U3748 proof](research/matching_remainder.md) and [checks](research/check_matching_remainder.py). A prime graph excludes short common-neighborhood candidates while a matching reduction still recovers a prescribed below-half search problem.
