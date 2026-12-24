@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Adaptive challenges and memory on the timeout computation
+
+[Proof](research/timeout_game.md) · [Checks](research/check_timeout_game.py). An online responder to an unsatisfiable bounded-width CNF needs retained memory growing with the number and size of query batches. Under P = NP, U3671 admits polynomial-time responses to a fixed number of disclosed adaptive programs even with the wrong terminal pin. With the true terminal pin, all labelings of one wire in each of exponentially many separated intervals survive bounded interactions. These are different games. P versus NP remains open.
+
 ## GCR-7 simultaneous static mask tests
 
 [Proof](research/static_mask_blocks.md). Exact b(d+k−1) ANDs with k−1 shared multipliers and one private multiplier per block. Fully shared multipliers and unlimited mask-independent state give a lower bound within b−1 gates. Static dependence only, with a linear upper bound.
