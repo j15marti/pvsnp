@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 joint prefix elimination
+
+[Proof](research/prefix_chain.md) · [Checks](research/check_prefix_chain.py). On the original equal-width chain the lower bound above half-clique rises from 3m to (d+1)m for d ≥ 2. A witness-selected variant charges the stacked rank of overlapping windows. Quadratic stop controls have a sharp capacity bound. The charge remains linear in explicit pins. P versus NP remains open.
+
 ## Linear fixed-slot SAT search increment
 
 [Proof and audit consequence](research/address_increment.md) · [Checks](research/check_address_increment.py). A shared address table forces at least (N−L)/6 − o(N) additional ANDs above length-L search for 2 ≤ L ≤ N/2. One-call universal audit compression must also pay this gap. No superlinear bound or class separation follows.
