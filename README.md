@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## PWC48 · Individual completions on both sides
+
+[Proof and resource audit](research/PWC48.md). Exponentially many individually selectable witnesses coexist with tight deterministic communication bounds and polynomial shared computation. The unrestricted separation remains open.
+
 ## Matching under adaptive parity probes and AND elimination
 
 [Proof and exhaustive local check](research/slot_parity.md). Both outcomes of each effective parity probe preserve a smaller matching mask after affine restriction. At depth q < k there are 2^q disjoint copies. Shared XOR–AND circuits incur an additive q-gate charge. A common suffix circuit serves every exhibited copy in an explicit construction. No unrestricted separation follows.
