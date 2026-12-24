@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 adaptive overwrite corrections
+
+[Proof and matching circuit](research/adaptive_products.md). For L polynomially growing as a fixed positive power of n, the sharp cumulative AND cost is asymptotic to Ln/log₂ L, including preprocessing and arbitrary reuse. The adversary may restrict all requests to distinct half-size masks. The static OR is just a threshold test. P versus NP remains open.
+
 ## GCR-7 on simultaneous grids
 
 [Proof](research/grid7.md) · [Checks](research/grid7_check.py) · [Index](research/grid7_index.csv). On b disjoint XOR blocks, all forced affine tests leave 64^b candidates for 8^b matchings. Degree-two candidate tests are exact. A changing mask converts a failed search on a YES instance into a forced prediction error, but existence of such failure remains open.
