@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\title{How many present bits must a rejection use?\\
+\large Random thinning for signed traces and Resolution on one HALF-CLIQUE projection}
+\author{P versus NP research notes \quad CL55--CL59}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a single explicit polynomial-image family, a small signed rejection
+circuit must use nearly linearly many distinct present bits in every
+true rejection trace on most negatives. The same bound applies to
+present units used by narrow Resolution refutations of arbitrary fixed
+existential encodings. All absent bits are free. Randomly retaining
+present bits replaces the cost of enumerating support sets by a
+density factor. The result concerns support among free coordinates.
+It gives no superpolynomial time lower bound.
+\end{abstract}
+
+\section{One projection and two input densities}
+All logs are binary. Take a large prime $p$, integer $c\ge4$ tending
+to infinity, and $k=\lceil 8c\log p\rceil$ with $k^2=o(p)$.
+Use the CL50 polynomial-image projection \cite{cl50} with these
+parameters. A random polynomial of degree below $c$ over $\mathbb F_p$
+gives its image on $1,\ldots,k$. Condition on image size above $k/2$
+to obtain a random set $P$. Let $f(x)=1$ iff $x$ contains any
+permitted image. We identify sets with incidence vectors.
+The conditioning has probability at least $1-(k-1)/p$ by counting
+colliding pairs. For every fixed $j$-set with $j\le c$ the probability
+of containment in $P$ is at most $2(k/p)^j$, by guessing preimages
+and using polynomial independence. For uniform $Y$,
+\[
+ \Pr[f(Y)=1]\le p^c2^{-k/2}\le p^{-3c}.
+\]
+Write $Q$ for $Y$ conditioned on $f(Y)=0$. Drawing uniform bits
+already incurs negligible probability of a positive. Exact conditioning
+is a mathematical distribution, with no efficient sampler assumed.
+
+For completeness a verifier guesses coefficients and a set $y$
+containing their image of size above $k/2$. Encode this check by
+polynomial-size 3-CNF. Use parts for variable values and satisfying
+clause assignments, joining consistent choices across parts.
+Add a singleton part joined to each $y_i=1$ choice by edge $x_i$
+and to all other choices unconditionally. Meeting every part tests
+$f$. For $v$ vertices and target $t$, add $M/2-t$ clique vertices
+adjacent to all original vertices and pad with isolates to a sufficiently
+large even $M=\mathrm{poly}(p)$. The new target is $M/2$.
+Only the $p$ star edges vary. We claim NP-completeness for the
+host HALF-CLIQUE, with hardness on this slice only in the measures
+proved below.
+
+\begin{lemma}[CL55, sparse negative law]
+For an absolute sufficiently large $K$ set
+$\beta=Kck\log p/p$. Let $Z$ have independent bits of probability
+$\beta$. Any monotone fan-in-two AND/OR circuit $D$ of size $m$
+accepting every permitted image satisfies
+\[
+ \Pr[D(Z)=0]\le (m+1)2^{-ac}
+\]
+for some absolute $a>0$ and all large parameters.
+\end{lemma}
+\begin{proof}
+Eventually $\beta<1/2$. Apply closure as in \cite[Section 2]{ckr},
+using product density $\beta$ and error $\epsilon=p^{-2c}$.
+Whenever a trigger of size at most $c$ is rejected but forcing its
+bits to one yields acceptance above $1-\epsilon$, add the trigger
+by OR. There are at most $p^c$ additions so uniform-in-the-gate
+false-positive cost on $Z$ is at most $p^{-c}$ per closure.
+A closed function has at most $(C c\log p/\beta)^j$ minterms of
+length $1\le j\le c$. Indeed Theorem 1.3 of \cite{ckr} otherwise
+gives a robust sunflower with a proper core forcing acceptance
+above $1-\epsilon$, contrary to closure and minimality.
+
+At each gate close the result of combining the two approximations
+and trim to minterms of size at most $\lfloor c/2\rfloor$.
+An accepted input before closure has a witness of size at most $c$
+containing a minterm of the closure. A lost acceptance on $P$ thus
+costs at most
+\[
+ 2\sum_{j>c/2}(Cck\log p/(\beta p))^j
+ \le 2\sum_{j>c/2}8^{-j}
+\]
+for $K\ge8C$. This counts minterms of the closure even when
+child witnesses overlap. Inputs and constants need no approximation.
+Union bound directional errors across gates, preserving sharing.
+If $m$ times the displayed bound is below $1/2$, the output
+approximator accepts more than half the positive mass. It must be
+constant one since the same series starting at one sums to $2/7$.
+Then rejection on $Z$ costs at most $mp^{-c}$. Otherwise a small
+enough $a$ makes the claimed bound trivial.
+\end{proof}
+
+\section{Thinning after the support has been selected}
+Suppose $E(y,H)$ means that $y$ can be rejected using only
+present coordinates in $H\subseteq y$, with all absent bits free.
+Assume persistence under enlarging $H$ within $y$. For each fixed
+$H$, suppose a monotone circuit $D_H$ of size at most $m$ accepts
+every permitted image and rejects $z$ whenever $E(H\cup z,H)$ holds.
+
+\begin{theorem}[CL56]
+For $0\le t\le p$,
+\[
+ \Pr_Q[\exists H\subseteq Q,\ |H|\le t,\ E(Q,H)]
+ \le 2(m+1)2^{-ac}\left(\frac{1-\beta}{1-2\beta}\right)^t .
+\]
+\end{theorem}
+\begin{proof}
+Draw independent random sets $R,Z$ with respective product densities
+$\rho=(1/2-\beta)/(1-\beta)$ and $\beta$. Put $Y=R\cup Z$.
+Then $Y$ is uniform. Given $Y$, the set $R$ retains each present
+coordinate independently with probability
+$\theta=2\rho=(1-2\beta)/(1-\beta)$.
+Choose any witnessing $H$ as a function of $Y$ alone when one
+exists. It is covered by $R$ with conditional probability at least
+$\theta^t$. By persistence $E(Y,R)$ then holds. Conversely, fixing
+$R$ first leaves $Z$ independent, so CL55 bounds the probability
+of $E(Y,R)$ by $(m+1)2^{-ac}$. Divide by $\theta^t$ and condition
+on a negative, losing at most a factor two.
+\end{proof}
+This avoids a factor $\sum_{i\le t}\binom pi$. Selection can inspect
+all bits and use unlimited computation. A catalogue of $2^b$ fixed
+entries costs a further $2^b$ by union bound. For small $\beta$,
+$\log(1/\theta)\le4\beta$.
+
+\begin{proposition}[CL57, actual signed traces]
+Theorem CL56 applies to any signed binary AND/OR DAG of size $m$
+accepting only negatives, when $E$ means existence of a true output
+trace using positive leaves only in $H$.
+\end{proposition}
+\begin{proof}
+Retain both children at AND and one true child at OR. Replace
+positive leaves by membership in $H$. Replace negative leaves by
+zero on $H$ and by $\neg z_i$ elsewhere, as in U3696 \cite{present}.
+This keeps exactly the allowed true traces at $H\cup z$. Any true
+trace certifies rejection there. Dualize to get $D_H$, monotone
+in $z$ and accepting all positives by monotonicity of $f$.
+The argument uses distinct coordinates, even with repeated reads.
+Two polarities per gate cover ordinary bounded fan-in Boolean
+circuits at constant overhead.
+\end{proof}
+
+\begin{proposition}[CL58, existential encodings]
+Fix any CNF $A(x,v)$ on $V$ variables representing $f$ by existential
+quantification of $v$. Let $E(y,H)$ mean existence of a width at most
+$w\ge1$ Resolution refutation using $A$, all missing units
+$\neg x_i$ for $i\notin y$, and present units $x_i$ for $i\in H$.
+Then CL56 applies with $m=10(2V+1)^{4w}$.
+\end{proposition}
+\begin{proof}
+For fixed $H$ the positive units are permanent. The missing units
+outside $H$ are controlled by $\neg z_i$. Saturate clauses of width
+at most $w$ as in U3694 \cite{out}. At most $J=(2V+1)^w$ clauses
+are possible. In each of $J$ rounds keep known clauses and OR in
+all eligible binary resolvents, using at most $J^2 V$ parent-pivot
+choices across the round. This fits $10J^4$ binary gates. Fixed
+axioms are hardwired. The empty clause detects a refutation
+monotonically in missing bits, so dualizing gives $D_H$.
+If $z$ is positive then $H\cup z$ is positive and has an extension
+satisfying the units. Adding available units preserves existence
+of a proof. Proof length, clause reuse and inference order are free.
+\end{proof}
+
+\section{Scale, search and limits}
+\begin{theorem}[CL59]
+Let $g=\lceil\log\log p\rceil$, $c=\lceil g\log p\rceil$.
+For a sufficiently small absolute $\delta>0$ take
+\[
+ t=\lfloor\delta c/\beta\rfloor
+ =\Theta\left(\frac{p}{(\log p)^3 g}\right).
+\]
+For any fixed catalogue with $b+\log(m+1)\le ac/2$,
+the chance that any entry succeeds with support at most $t$ on
+$Q$ is $2^{-\Omega(c)}$. This includes all fixed polynomial
+sizes and polynomial catalogue lengths in CL57. In CL58 with
+$V\le p^d$ for fixed $d$, it includes polynomial catalogue lengths
+and $w\le\delta_d g$ for a sufficiently small positive $\delta_d$.
+\end{theorem}
+\begin{proof}
+Take $4\delta<a/4$ in CL56. For CL58 use
+$\log m=\log 10+4w\log(2V+1)$. The same calculation allows any
+slowly diverging $g$ with $(g\log^2 p)^2=o(p)$. For a prescribed
+polynomial size exponent and fixed width one can instead choose
+a sufficiently large constant $g$, giving order $p/\log^3 p$
+on the corresponding family.
+\end{proof}
+
+\paragraph{Quantifiers and improvement.}
+The distribution is common. The exceptional inputs may depend on
+the catalogue. U3696 obtains an exponent $3+\gamma$ for every
+fixed $\gamma>0$ by many independent blocks on a different family.
+Here one projection suffices and $(\log p)^\gamma/g$ diverges.
+This compares rates in free bits, not the full encoded graph length.
+The proof charges presence even when selected retrospectively after
+seeing the input. In particular CL58 applies to an actual refutation
+by taking just the distinct present units used. No syntactic
+contradictions need be counted. Redundant branches can be removed
+or the circuit completely replaced before sampling.
+
+\paragraph{Forward from witness generation.}
+A polynomial-time HALF-CLIQUE search algorithm returning a valid
+witness on every YES gives a polynomial-size signed rejection circuit
+by negating verification of its answer. Restrict the fixed graph
+coordinates. The resulting circuit is covered by CL57.
+Its wire truth tables with rejection output forced false also give
+an encoding for CL58. Pinning every bit allows a width-three
+refutation on a NO by forward gate evaluation. Hence the issue
+is how many present units a proof needs, even with arbitrary
+reuse. Neither conclusion forces the generator to fail.
+
+\paragraph{Backward test.}
+A sufficient extra lemma for a uniform separation would convert
+every correct polynomial-time search algorithm to polynomial-size
+sound rejection circuits admitting traces of support $o(t)$ on an
+inverse-polynomial fraction of $Q$ for infinitely many primes.
+CL59 would contradict this. We have no such conversion. The support
+cap is sublinear. Reading all inputs is allowed in polynomial time.
+One shared $\bigwedge_i(x_i\vee\neg x_i)$ forces every true trace
+through it to use every present coordinate at linear extra cost.
+This shows why a bound on the traces of a particular implementation
+cannot by itself force repeated work. U3696 also gives a polynomial-time
+matching control on a different distribution. This paper makes no
+new conditional separation claim.
+
+\paragraph{Oracle scope.}
+Ordinary signed gates admit the trace substitution. A single opaque
+oracle query can evaluate $f$ given the free bits and a PSPACE-complete
+oracle, including via Boolean points of an algebraic extension.
+The proof offers no small signed expansion of such a query and
+establishes neither barrier bypass \cite{aw}. No priority claim
+is made for thinning or the imported proof techniques.
+\bibliographystyle{plain}
+\bibliography{CL55}
+\end{document}

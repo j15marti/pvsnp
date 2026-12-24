@@ -1,5 +1,13 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## CL55–CL59 · Present bits in rejection traces and narrow proofs · December 24, 2026
+
+[Paper](latex/CL55_thinning/CL55.pdf) · [LaTeX](latex/CL55_thinning/CL55.tex) · [Checks and ledger](latex/CL55_thinning/)
+
+**Unconditional support bound. P versus NP remains open.** On a single HALF-CLIQUE projection with $p$ free bits, every true rejection trace of a fixed polynomial-size signed circuit needs $\Omega(p/((\log p)^3\log\log p))$ distinct present bits on almost every negative under the paper's distribution. The same holds for present units in sufficiently narrow Resolution refutations of fixed polynomial-size existential encodings. All absent bits are free. The exceptional inputs can depend on the circuit or encoding.
+
+CL56 replaces enumeration of selected supports by random thinning. This combines [U3694](research/output_width.md) and [U3696](research/present_edges.md) with a biased version of CL50. The comparison uses free coordinates on different families. The result gives no superpolynomial time bound or new conditional separation.
+
 ## GCR-7 translation extraction
 
 [Proof](research/translation_chain.md) · [Checks](research/check_translation_chain.py). A surviving pivot direction exposes the next nonlinear layer through the stored translation while preserving the half-clique reset. The resulting minimum recurrence covers affine overlap and charges nonlinear corrections. Full reuse can collapse to a two-cycle. P versus NP remains open.
