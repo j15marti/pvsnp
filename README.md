@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## U3740 · SAT search through adaptive memory
+
+[Proof](research/memory_continuations.md). One test set covers every bounded-probe continuation of a fixed machine snapshot, including adaptive reads, overwrites and committed output. The word bound is polynomial for polynomially many controls and locations, logarithmic word width and fixed probe count. The cost of preparing the snapshot remains open.
+
 ## GCR-7 adaptive YES adversary
 
 [Proof and limits](research/adaptive_spokes.md) · [Checks](research/adaptive_spokes.py). Choosing spokes after inspecting the circuit nearly doubles the leading attack budget. The terminal star kernel and quadratic pruning work for arbitrary candidate circuits. Superpolynomial growth remains open.
