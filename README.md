@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Half-clique beyond common neighborhoods
+
+[U3744 reduction](research/visible_squares.md#u3744-defeat-bounded-common-neighborhood-tests) preserves general search while excluding short intersections of closed neighborhoods as direct witnesses.
+
 ## GCR-7 silent and visible square rank
 
 [U3743 proof and limitation](research/visible_squares.md). Every planted residual with 2 <= t <= k-2 forces silent internal rank and the full even output space on explicit tests. One uniform neighborhood solver passes all these tests.
