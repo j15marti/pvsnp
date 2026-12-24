@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-345-v4 | One error, exponentially many responses
+
+[U3752 specification and proofs](research/otr4.md) · [Decoder and tests](research/otr4.py). Every layer pair is easy. The triple preserves Circuit-SAT. Exponentially many distinct responses also occur with linear-time search.
+
 ## OTR-345-v3 late selection with full data retention
 
 [Proof](research/v3_late.md) · [Checks](research/check_v3_late.py). Exact late selection costs Θ(d/log d) fresh ANDs with d² prepared bits and free selector-specific wiring. Joint randomized recovery across a schedule admits a rank bound. Online scope only.
