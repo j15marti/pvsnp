@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Half-clique after matching preprocessing
+
+[U3748 proof](research/matching_remainder.md) and [checks](research/check_matching_remainder.py). A prime graph excludes short common-neighborhood candidates while a matching reduction still recovers a prescribed below-half search problem.
+
 ## GCR-7 common failures for clocked programs
 
 [Proofs and limits](research/population.md) · [Tests and finite search](research/check_population.py). A common YES distribution defeats lists under separate state and AND budgets. Polynomial padding menus and random padding give different separation targets. The unrestricted clock question remains open. Restored the checks for addressed rows and the reservoir cut.
