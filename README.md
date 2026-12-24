@@ -1,5 +1,10 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 inverse pins and separate algebraic extensions
+
+[Proof](research/two_pin_extensions.md) · [Native compiler and checks](research/two_pin_extensions_check.py). One pinned inverse bit needs one canonical multilinear-extension query for decision and $O(w)$ for witness recovery. A native two-pin NP-complete reversible subtype embeds two independent $M=2^\ell$-bit tables so the separate inverse-pin extensions require $\Theta(M/\ell)$ polynomial-bit field-value queries, even with adaptive public-coin access and arbitrary local computation; one supplied joint acceptance extension suffices. The communication bound matches a packed reconstruction and an ordinary $2M-1$-gate decision control. Exact extension acquisition from succinct formulas recovers #SAT, but is not compulsory for deciding. No unrestricted separation follows.
+
+
 ## GCR-7 consequential switches
 
 [Proof and affine graph construction](research/consequential.md) · [Checks](research/check_consequential.py). Each of 2^l independent branches retains half-clique. The single selected output costs exactly l additional ANDs beyond the base circuit, even under global redesign. P vs NP remains open.
