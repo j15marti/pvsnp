@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Adaptive prefix deletion in five-bit OTR-4-v2
+
+[U3759 proof](research/adaptive_prefix.md) · [Checks](research/check_adaptive_prefix.py). One equation per AND improves U3758's randomized transfer. Sliding input windows also allow witness-selected rows.
+
 ## Signed error with preprocessing charged
 
 [OTR-4-v2 error floor](research/otr4_error_floor.md). An affine cube of instances forces odd error counts on half the probes under a total AND budget. Includes an amplification criterion and its limitations.
