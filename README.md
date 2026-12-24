@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-345-v3 late selection with full data retention
+
+[Proof](research/v3_late.md) · [Checks](research/check_v3_late.py). Exact late selection costs Θ(d/log d) fresh ANDs with d² prepared bits and free selector-specific wiring. Joint randomized recovery across a schedule admits a rank bound. Online scope only.
+
 ## OTR-345-v3 with shared data and nonlinear corrections
 
 [Fixed decoder and proof](research/v3_same_input.md) · [Checks](research/check_v3_same_input.py). Exact additive cost for explicit independent product columns and residual search on the same data in a fixed fair-coin DAG. The one-error cube still applies. No separation.
