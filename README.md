@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 deletion audits with one possible missing class
+
+[Proof](research/one_hole.md) · [Checks](research/one_hole_check.py) · [Index](research/one_hole.csv). Auditing all ones is Θ₂^P-complete even with at most one error. An index parity rule passes those hardness images. On the broader three-step promise, polynomial-time prediction is equivalent to P=NP. No separation follows.
+
 ## U3723 · Shared cut states for reversible GCR-7 edits
 
 [Proof](research/edit_teaching.md) · [Checks](research/edit_teaching_check.py). At most w stored states recover witnesses for all successful translation edits of a fixed prefix. Guarded edits can require exponentially many fixed tests even when dynamic search is easy. Uniform acquisition for arbitrary translation prefixes is equivalent to P=NP.
