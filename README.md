@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Sharp probe budget for OTR-4-v2
+
+[Absolute correlation bound](research/otr4_probe_budget.md). One unique repair defeats a portfolio below the probe gate budget. A matching linear circuit establishes the limit.
+
 ## OTR-4 robust activation and approximate repair
 
 [Proof](research/otr4_robust.md) · [Local checks](research/check_otr4_robust.py). Private checks and assignment testing prevent distant active candidates from concentrating errors. An approximate product bound survives shared circuits. No separation.
