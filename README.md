@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Half-clique and local correction recovery
+
+[Guard construction and proof](research/half_clique_guard.md). An O(n²)-gate wrapper hides every internal solver wire on the active half layer. Almost every clique-mask correction still needs at least (1−o(1))n/log₂ n additional ANDs. The universal cheap-recovery premise fails. General half-clique remains open.
+
 ## GCR-7 adaptive overwrite corrections
 
 [Proof and matching circuit](research/adaptive_products.md). For L polynomially growing as a fixed positive power of n, the sharp cumulative AND cost is asymptotic to Ln/log₂ L, including preprocessing and arbitrary reuse. The adversary may restrict all requests to distinct half-size masks. The static OR is just a threshold test. P versus NP remains open.
