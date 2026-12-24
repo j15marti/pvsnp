@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 linked copies after specialization
+
+[Proof](research/linked_copies.md) · [Checks](research/check_linked_copies.py). Dense completely unread pairs preserve Ω(n/log n) variables on an adaptive zero transcript. Dense partially unread pairs preserve Ω(n/log² n) on some fixed-layout transcript. Reading all (0,0) pins still permits floor(n/2) variables. Unrestricted decoding remains open.
+
 ## Cyclic GCR-7 and adaptive parity tests
 
 [Proof and closure check](research/cyclic_affine.md). A semantic rank deficit bounds joint coverage and survives further affine restrictions. A fixed solver attains full rank on this slice.
