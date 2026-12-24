@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 complete-graph witness preservation
+
+[Proof](research/anchored_spokes.md) · [Checks](research/anchor_checks.py). Preserve the solver’s chosen witness during elimination. Each deletion saves k−1 ANDs for n≥k+2 and k≥4, giving a constructive YES lower bound of k²−2 at n=2k. Superpolynomial contraction remains open.
+
 ## U3740 · SAT search through adaptive memory
 
 [Proof](research/memory_continuations.md). One test set covers every bounded-probe continuation of a fixed machine snapshot, including adaptive reads, overwrites and committed output. The word bound is polynomial for polynomially many controls and locations, logarithmic word width and fixed probe count. The cost of preparing the snapshot remains open.
