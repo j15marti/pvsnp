@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR logarithmic chain and mixed parity queries
+
+[Proof](research/otr_chain.md) · [Tests](research/check_otr_chain.py). Exact r(M−1) deterministic parity cost for r nonempty masks, a shared AND lower bound and randomized memory tradeoff. Two-state factorization defeats global product counting. No separation.
+
 ## OTR-345 with exponential ambiguity in every layer pair
 
 [Proof and limitation](research/otr_cycle.md) · [Checks](research/check_otr_cycle.py). Every pair leaves exponentially many candidates. Full solutions correspond exactly to circuit fixed points. Includes the unique case, a privacy example and the RP equivalence.
