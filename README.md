@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 terminal YES adversary
+
+[Proof](research/terminal_star_kernel.md). Cancel a suffix by output parity and linearize the remaining products through the complete graph. This forces 2k−3 ANDs at slack one and a polynomial-time YES failure below the bound. Combined with paired spokes the lower bound for (3ℓ,2ℓ) becomes floor(ℓ²/4)+5ℓ−4.
+
 ## GCR-7 polynomial-time YES adversary
 
 [Proof and limits](research/yes_adversary.md) · [Checks](research/yes_adversary.py). A deterministic branch choice preserves independent compact witness outputs until final isolation. This saves Q+t products for t removed vertices, including t beyond the selector count. The growth remains polynomial.
