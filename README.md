@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## GCR-7 on simultaneous grids
+
+[Proof](research/grid7.md) · [Checks](research/grid7_check.py) · [Index](research/grid7_index.csv). On b disjoint XOR blocks, all forced affine tests leave 64^b candidates for 8^b matchings. Degree-two candidate tests are exact. A changing mask converts a failed search on a YES instance into a forced prediction error, but existence of such failure remains open.
+
 ## Three-lane GCR-SAT-v6.2 with one witness input per round
 
 [Proof note](research/gcr62_overwrite.md) · [Replay and checks](research/check_gcr62_overwrite.py) · U3709. The three-lane template lets an eight-round program implement a two-witness-bit test while reading at most one witness bit per round. This yields an NP-complete restriction and a globally prime-indexed false NO for a specified checked-YES solver.

@@ -1,0 +1,5 @@
+id,claim,scope,source,base
+G7G1,mixed address shortcut,explicit profile,Guide 07 p12,c490858d30b437b5e6a5b6873a5b4f0070dc4708
+G7G2,affine survivors,fixed witness set,order four XOR grids,c490858d30b437b5e6a5b6873a5b4f0070dc4708
+G7G3,degree two,candidate consistency,forest_overlap,c490858d30b437b5e6a5b6873a5b4f0070dc4708
+G7G4,first bad mask,search reduction,gcr_search,c490858d30b437b5e6a5b6873a5b4f0070dc4708
