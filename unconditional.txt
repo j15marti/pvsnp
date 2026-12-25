@@ -17766,3 +17766,5 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3821] Directory-free OTR-5 (U3820). Matching local labels exclude unintended starts in a parsimonious NAND reduction, proving NP-completeness of unrestricted existence. Proof: https://github.com/j15marti/pvsnp/blob/main/research/OTR-5.tex
 
 [U3822] Direct signed-clause OTR-5 (U3821). A parsimonious 3-SAT reduction uses r+2m selected words for r variables and m clauses even at quadratic payload length. The positions relation is FNP-complete. Proof: https://github.com/j15marti/pvsnp/blob/main/research/OTR-5.tex
+
+[U3823] Last-position search in OTR-5 (U3818 U3819 U3821 U3822). One physical digit per graph pin preserves the adaptive state plus possible reread bound even when only the final answer position varies. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr5_last_position.md

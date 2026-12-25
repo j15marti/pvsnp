@@ -64,5 +64,19 @@ const clause=s=>Array(3).fill(lit(s)).join("11000");
 const raw=(clause("01000")+"11111"+clause("01001")).padEnd(256,"0");
 const starts=[5,31,41,67,77,106,113,139,149,175,185];
 ok(starts.map(p=>raw.slice(p,p+5)).join(" ")==="01000 11000 01000 11000 01000 11000 01001 11000 01001 11000 01001");
-console.log({tests,windows,sparseTests});
+let edgeTests=0;
+for(let mask=0;mask<16;mask++)for(let pins=0;pins<16;pins++){
+ const C=i=>"0"+"1".repeat(10)+"0"+E(i.toString(2).padStart(3,"0"));
+ let P="",expected=0;
+ function add(i,W,z,u,v){
+  P+=C(i)+W+flip(C(i%5+1))+"0"+z+E("00"+u.toString(2).padStart(3,"0"))+E("00"+v.toString(2).padStart(3,"0"))+"01";
+ }
+ for(let i=1;i<=4;i++)add(i,"00110",pins>>(i-1)&1,i,0);
+ for(let j=0;j<4;j++)if(mask>>j&1){
+  let u=1+(j>>1),v=3+(j&1);add(5,"00010",1,u,v);
+  expected+=(pins>>(u-1))&(pins>>(v-1))&1;
+ }
+ for(let pad of ["","01".repeat(25)]){ok(count(P+pad,5,C(1))===expected);edgeTests++}
+}
+console.log({tests,windows,sparseTests,edgeTests});
 })();

@@ -2,6 +2,8 @@
 
 ## OTR-5
 
+[U3823, adaptive memory for the last selected position](research/otr5_last_position.md). A single varying output position suffices for a linear adaptive read-once memory bound in the number of variable digits. An indexed scan with rereads solves the restriction in logarithmic space.
+
 [OTR-5, U3821 and U3822](research/OTR-5.tex) · [Finite checks](research/check_otr5.js) · [Earlier framed model U3820](research/OTR-5-framed.tex). Every five-bit window is a candidate. Local labels connect the selected positions. The direct signed-clause reduction preserves solution counts even at quadratic payload length. The note also gives a counterexample to unguarded infix selection.
 
 ## Adaptive access order and memory on a single satisfiable input
