@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Failure probability and random-tape restrictions
+
+[Counterexample](research/otr4_tapes.md) · [Finite checks](research/check_otr4_tapes.py). Almost-certain failure can coexist with success in every large affine flat. A uniform change of random tape preserves even amplified probabilities while controlling low-cost conditioning.
+
 ## Exact hidden-product tradeoff through four excess ANDs
 
 [U3767 proof](research/otr4_four.md) · [C++17 finite checker](research/check_otr4_four.cpp). For the five-bit OTR-4-v2 adjacent-sum triples, the sharp minimum at 3g+4 ANDs is max(0,g−4) hidden diagonal dimensions. Full erasure on five triples takes twenty gates. The proof uses an exhaustive four-pair section lemma and controls two discrepancies via input translations. This easy family gives no class separation.
