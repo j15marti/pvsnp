@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Adaptive access order and memory on a single satisfiable input
+
+[U3818 and U3819](research/adaptive_reentry.md) · [Finite checks](research/check_adaptive_reentry.js). Matching across every balanced cut removes the fixed-order assumption for read-once table probes, even for witness search. After a quarter of the distinct pins have been read, a YES prefix needs linear resumable state or a linear set of pins that can be revisited across compatible completions. Those possible rereads need not occur together.
+
 ## Memory and access order for witness search
 
 [U3815 through U3817](research/access_phases.md) · [Finite checks](research/check_access_phases.js). Two tables in one graph force a choice between retaining information and reading outside a prescribed schedule on a satisfiable input. The proof covers mask search with arbitrary answers on negative inputs. Adaptive ordering can defeat this particular construction. A separate parity argument gives exact full-family query depths at powers of four.
