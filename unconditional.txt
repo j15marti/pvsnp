@@ -17736,3 +17736,9 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3806] Superpolynomial size at the minimum for one-hot block selection (U3805, Rao Theorem 1). With h=2^t matching matrices of side t^3, t NOTs suffice and are necessary without size limits, but exact selection at t and half success at t-1 each require size 2^Omega(t^(3/2)). Proof: https://github.com/j15marti/pvsnp/blob/main/research/monotone_chain.md
 
 [U3807] Positive-pin mask and frame transfers (U3795 U3798 U3758 U3806). The two size lower bounds apply to full half-clique masks and five-bit OTR witnesses on explicit layouts, without claiming the same exact NOT minimum for full answers. Proof: https://github.com/j15marti/pvsnp/blob/main/research/monotone_chain.md
+
+[U3808] Repeated matching probes (U3805–U3807, Rao Theorem 1). With K rounds on the same h blocks under the stated monotone separator hypothesis, average selection success is at most 1/h+(L-1)/(hK)+epsilon for L adaptive leaves, including L=2^r for r NOTs, with a scalar advantage variant. Proof: https://github.com/j15marti/pvsnp/blob/main/research/repeated_matching.md
+
+[U3809] A common static input for an algorithm and its simulating circuit (U3808). For pointwise identical implementations with success p, some YES input has probability at least p-u(b_A)-u(b_C) of success exceeding both the adaptive program budget and the whole-circuit budget in the stated model. Proof: https://github.com/j15marti/pvsnp/blob/main/research/repeated_matching.md
+
+[U3810] Full disjoint matching mask minimum (U3798 U3802 U3803 U3807). For h side-n blocks the exact unrestricted-size deterministic NOT minimum is ceil(log2(h((n-1)^2+1))), attained by uniform polynomial-size selectors on an infinite subsequence of the U3806 scales. Proof: https://github.com/j15marti/pvsnp/blob/main/research/repeated_matching.md

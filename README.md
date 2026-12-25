@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Reusing matching inputs for an algorithm and its circuit
+
+[U3808 through U3810](research/repeated_matching.md) · [Finite checks](research/check_repeated_matching.js). Repeated tests on the same matrices drive success to zero at the index minimum for polynomial-size solvers. One static YES input witnesses a joint bound for a program and its simulating circuit under explicit resource caps. Full disjoint GCR-7 masks have a higher exact minimum, attained in polynomial size on an infinite subsequence. No P versus NP separation follows.
+
 ## Selecting one feasible block with few negations
 
 [U3805 through U3807](research/monotone_chain.md) · [Finite checks](research/check_monotone_chain.js). A common distribution of YES probes bounds randomized selection with arbitrary answers on NO. For 2^t matching blocks of side t³, one-hot selection requires exactly t NOTs without a size cap, yet exact selection at that count needs superpolynomial size. At t−1 NOTs even half success is impossible at polynomial size. Necessary bounds transfer to GCR-7 masks and five-bit OTR frames. The unrestricted matching task is in P.
