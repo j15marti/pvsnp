@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Single-edge repairs from a supplied maximum clique
+
+[U3779 and U3780](research/edge_repair.md) · [Finite checks](research/check_edge_repair.js). Each query deletes one hidden edge from the original graph. The last repair can encode SAT even with all earlier answers supplied. For robust filtered clique instances, a branch count transfers a mask solver to the underlying search at unchanged success with nearly a matrix worth of AND gates removed. The bound is additive and remains input-scale on the explicit example.
+
 ## Uniform repeated matrix construction and simultaneous clique witnesses
 
 [U3777 and U3778](research/uniform_orbit.md) · [Finite checks](research/check_uniform_orbit.js). One uniform router gives joint control of all extracted blocks against bounded circuits. On a noncomplete YES graph even separate predictors can fail together on one input when asked for arbitrary valid cliques across implicit relabelings. The AND threshold is linear in the matrix description, and one clique can be reused.
