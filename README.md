@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Fixed wiring and additive witness cost with full retention
+
+[U3828–U3829](research/masked_verifier.md) · [Checks](research/check_masked_verifier.js). One feedback wiring per verifier length preserves every accepting witness exactly once for each auxiliary bank pair. Even redesigned XOR/AND circuits pay at least the original witness cost plus the bank length. An adaptive version combines operation and reread bounds on one execution. The overhead remains polynomial.
+
 ## Cyclic output-dependent swaps and one common YES instance
 
 [U3826–U3827](research/shift_feedback.md) · [Checks](research/check_shift_feedback.js). Local nonlinear wiring gives NP-complete fixed-point search instances. A second moment gives positive YES density for every fixed feedback map. Counting completed outputs removes the switch penalty for restricted probe and circuit bounds. Full retention remains possible.

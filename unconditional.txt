@@ -17776,3 +17776,7 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3826] Cyclic correlation fixed points (U3824 U3825). Local triple wiring gives NP-complete decision and FNP-complete search, and every fixed output-to-swap map has positive YES density and a planted sampling bound. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shift_feedback.md
 
 [U3827] Common YES with output-dependent swaps (U3770 U3811 U3821 U3824 U3825 U3826). Counting completed answers removes the switch penalty for actual raw probes and gives a simultaneous restricted nonlinear exclusion for a portfolio on one YES instance. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shift_feedback.md
+
+[U3828] Masked verifier with fixed feedback wiring (U3770 U3811 U3821 U3825 U3826). One uniform set of triples per verifier length lifts every accepting witness uniquely for every bank pair, with two feedback shares per logical bit. Proof: https://github.com/j15marti/pvsnp/blob/main/research/masked_verifier.md
+
+[U3829] Additive full-retention transfer (U3763 U3811 U3824 U3827 U3828). Every exact redesigned XOR/AND circuit costs at least R+max(C,w-1), and a parity-tree quantile bound and literal-probe tradeoff hold on the same exact execution. Proof: https://github.com/j15marti/pvsnp/blob/main/research/masked_verifier.md
