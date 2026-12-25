@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Uniform repeated matrix construction and simultaneous clique witnesses
+
+[U3777 and U3778](research/uniform_orbit.md) · [Finite checks](research/check_uniform_orbit.js). One uniform router gives joint control of all extracted blocks against bounded circuits. On a noncomplete YES graph even separate predictors can fail together on one input when asked for arbitrary valid cliques across implicit relabelings. The AND threshold is linear in the matrix description, and one clique can be reused.
+
 ## Recursive repair using one matrix and one fixed routing function
 
 [Proof](research/otr4_orbit.md) · [Checks](research/check_otr4_orbit.py). A quotient-space argument preserves a near-matrix-size lower bound through sublinear recursion depth without fresh data. The constructed family still has a polynomial solver.
