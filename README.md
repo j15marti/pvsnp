@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Overlapping edge challenges and bounded sampling
+
+[U3781 and U3782](research/shared_views.md) · [Finite checks](research/check_shared_views.js). Many linear views of one N-bit input share the same graph and initial vector. Even average batch success forces an additive N−o(N) ANDs above the underlying search cost at fixed success. Bounded trials implement the circuit sampler without reducing the target success. The generator's own work is separate and the rank charge remains at most N.
+
 ## Single-edge repairs from a supplied maximum clique
 
 [U3779 and U3780](research/edge_repair.md) · [Finite checks](research/check_edge_repair.js). Each query deletes one hidden edge from the original graph. The last repair can encode SAT even with all earlier answers supplied. For robust filtered clique instances, a branch count transfers a mask solver to the underlying search at unchanged success with nearly a matrix worth of AND gates removed. The bound is additive and remains input-scale on the explicit example.
