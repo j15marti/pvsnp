@@ -17670,3 +17670,7 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3773] Sparse unique repairs and common-input errors (U3758, U3771). On n independent one-hot rows of width m the sharp joint mixture success is the product of (m+1+q_i)/(2m) for balanced gate allocations capped at m−1, even with free address-only functions, yielding a fixed-input error of at least 1/(2m) one gate below the exact threshold. Proof: https://github.com/j15marti/pvsnp/blob/main/research/joint_rows.md (Sections 3–5).
 
 [U3774] No-loss matrix deletion above three quarters (U3758 U3759 U3772). For the five-bit OTR-4-v2 matrix frame with r>=4 and exposed products, worst-input success p>3/4 transfers to the child with k(r-1) fewer ANDs in free mixtures, plus the YES affine dimension at exact success. Proof: https://github.com/j15marti/pvsnp/blob/main/research/fiber_rank.md
+
+[U3775] Hidden matrix product responses (U3758 U3759 U3762 U3772 U3774). Flat agreement bounds for Xy force at least kr/2 ANDs for one projected bit (k even) and (k-1)r for a 3k-2 bit vector at 7/8 worst-input success in free mixtures, without requiring product outputs. Proof: https://github.com/j15marti/pvsnp/blob/main/research/hidden_flats.md
+
+[U3776] Matrix prefix transfer with parity queries (U3759 U3775). Deleting t ANDs leaves at most d-1 adaptive child parity queries with worst-input loss at most 2^(d-1)(2^floor(t/d)-1)/(2^r-1), in the separate free tree-mixture model. Proof: https://github.com/j15marti/pvsnp/blob/main/research/hidden_flats.md

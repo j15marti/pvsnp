@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Hidden products with one-bit and short responses
+
+[U3775 and U3776](research/hidden_flats.md) · [Finite checks](research/check_hidden_flats.py). At 7/8 worst-input success, one projected bit costs at least kr/2 ANDs and a short vector costs at least (k−1)r. Arbitrary YES relations admit a gate versus parity-query transfer. No separation.
+
 ## Several simultaneous first intersections
 
 [Proof](research/otr4_windows.md) · [Finite checks](research/check_otr4_windows.py). An overlapping shift bank forces n−1 dimensions beyond b primary answers. A common circuit prefix bounds joint success despite arbitrary sharing. This restricted family remains easy.
