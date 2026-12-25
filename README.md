@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One signed OTR-5 family against all short controllers
+
+[Characterization](research/otr5_common_orbit.md) · [Checks](research/check_otr5_common_orbit.py). A single formula and almost all polarity changes suffice to express the uniform RP separation target simultaneously for logarithmic-length programs. The required success bound remains open.
+
 ## OTR-5 and GCR-SAT-v5
 
 [Approximate restoration](research/otr5_shift.md) · [Checks](research/check_otr5_shift.py). A Fourier bound allows exponentially many witness-selected permutations and a constant fraction of designated errors. Affine feedback still admits elimination. No separation.
