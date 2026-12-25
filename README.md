@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Two versus three choices in half-clique search
+
+[U3798 through U3800](research/choice_walk.md) · [Finite checks](research/check_choice_walk.js). Three choices per part suffice to encode matching with one edge per switch. Two choices need exponentially larger monotone encodings on a single matrix. Correlated tests force high choice entropy and give one graph for a catalogue of randomized candidates on which successful verification with small negative support is rare. Matching itself has polynomial algorithms.
+
 ## Half-clique search and low-rank changes to circuit wiring
 
 [U3795 through U3797](research/rank_cuts.md) · [Finite checks](research/check_rank_cuts.js). On 2k vertices, a single exact YES selector needs at least 3 binom(k,2) − k binary ANDs even with arbitrary behavior on NO. A parity argument also bounds the rank needed to reduce depth. Exact counting can use either operand rank or an automatically discovered depth-one cut. A tractable 2-SAT restriction attains the same lower-bound guarantees.
