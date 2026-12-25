@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Static GCR-7 and OTR-4-v2 coupling
+
+[U3770 and U3771](research/coupled_hidden.md) · [Finite checks](research/check_coupled_hidden.js). A literal family couples g = ℓ² product triples to half-clique search of cost S including the counting trace. Full retention attains the exact optimum S + 3g. A vertex-swap implementation eliminates all hidden affine dimensions at cost at most S + 9g − ℓ. For that implementation the extra cost of any diagonal parity is exactly the number of rows with odd cells. The unrestricted cost of the core remains open.
+
 ## Invertible tape change and signed discrepancies
 
 [Counterexample](research/otr4_tape_involution.md) · [Finite checks](research/check_otr4_lift.py). All nonzero linear combinations can have high degree even when every tape fails somewhere. The joint law of all outputs survives the degree increase.
