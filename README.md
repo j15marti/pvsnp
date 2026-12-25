@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Sparse permutation repair and tape errors
+
+[Proof](research/otr4_perm.md) · [Finite checks](research/check_otr4_perm.py). A grouped compiler with row, column and switched column checks preserves witnesses. A separate permutation family gives an exact nonlinear threshold and a fixed-input error bound.
+
 ## Sparse grouped repair and nearby errors
 
 [Proof](research/otr4_group_tapes.md) · [Finite checks](research/check_otr4_group_tapes.py). A one-hot OTR-4-v2 compiler accounts for auxiliary sites. Requiring nearby failure from every tape is equivalent to NP outside P/poly. A fraction of centers suffices for RP separation.
