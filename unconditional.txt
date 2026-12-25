@@ -17704,3 +17704,9 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3790] Answer-dependent operand prediction (U0003 U3758 U3788 U3789). In a multibit coupled verifier, after a prefix of up to n-k-1 ANDs, affine operand predictions indexed by the compact mask with up to 2^(cn/4) corrections per answer cover exponentially little joint success probability for the stated constant-rate parameters, without bounding the number of subsequent gates. Proof: https://github.com/j15marti/pvsnp/blob/main/research/operand_prediction.md
 
 [U3791] Limits of deletion from concentration (U3789). A minimum scalar circuit can have suffix collision probability tending to one, and a concentrated 3j-output example has optimum worst-input success 5/6 at 3j-1 gates in the free-mixture model. Proof: https://github.com/j15marti/pvsnp/blob/main/research/operand_prediction.md
+
+[U3792] Randomized agreement after circuit cuts (U2541 U3744 U3758 U3784 CAC-1). On ordinary half-clique encodings, after a prefix of at most n/2 ANDs, cuts of rank at most floor(sqrt(n)/8) leaving depth h with 2^h <= (log2 n)/2 on all cells and tapes imply success at most 2^(-Omega(sqrt(n))) on a common input. Proof: https://github.com/j15marti/pvsnp/blob/main/research/path_cuts.md
+
+[U3793] Simultaneous exact path constraints (U3792 CAC-1). For n=2^(6u), any exact selector on that family after at most n/2 prefix ANDs requires Omega(n/4^h) independent removed signals to leave depth h for each 0<=h<=2u-2, forcing Omega(n/((h+1)4^h)) vertex-disjoint paths at each such scale. Proof: https://github.com/j15marti/pvsnp/blob/main/research/path_cuts.md
+
+[U3794] Counting through a supplied depth-one cut (U0003 U3792 CAC-1). Exact single-output counting takes 2^p 5^t times polynomial work given a p-AND prefix and a t-gate cut leaving depth at most one, with the stated extra charges for functional compression. Proof: https://github.com/j15marti/pvsnp/blob/main/research/path_cuts.md

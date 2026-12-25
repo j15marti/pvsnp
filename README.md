@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Disjoint nonlinear paths on ordinary half-clique instances
+
+[U3792 through U3794](research/path_cuts.md) · [Finite checks](research/check_path_cuts.js). One polynomial-size family forces disjoint AND paths at several depths even when the solver chooses the core clique. A separate exact counting algorithm uses a supplied cut leaving at most one nonlinear layer. Paths can overlap across depths and polynomial-time extension given a core solution remains possible.
+
 ## Simultaneous cumulative memory and replay exclusions
 
 [Proof](research/otr4_same_cut.md) · [Finite checks](research/check_otr4_same_cut.py). One sparse OTR-4-v2 family forces three resource inequalities on the same successful executions under ordered witness output. These bounds remain compatible with polynomial evaluation.
