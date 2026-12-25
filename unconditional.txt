@@ -17730,3 +17730,9 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3803] A uniform frontier on ordinary half-clique masks (U3801 U3802). An explicit NP-complete layout at scale 2^r needs exactly r NOT gates without a size cap and at least r-6 for randomized success at least half, with uniform polynomial-size realizability at r equivalent to P=NP. Proof: https://github.com/j15marti/pvsnp/blob/main/research/selection_chains.md
 
 [U3804] Partial matching through the correlated sampler (U3799 U3800, Rao Theorem 1). The verified low-support common-input bound extends to recovering at least ceil(n/2) matching edges per block for all fixed rational 0<beta<1/2. Proof: https://github.com/j15marti/pvsnp/blob/main/research/selection_chains.md
+
+[U3805] A distribution of YES probes for randomized selection (U3802, Cruz TR26-361 comparison). Under the stated monotone size hypothesis, h independent blocks with persistent individual markers and at most r NOTs have worst-case success at most (2^r(h-1)+1)/h^2 + (h-1)epsilon/h, allowing arbitrary NO behavior. Proof: https://github.com/j15marti/pvsnp/blob/main/research/monotone_chain.md
+
+[U3806] Superpolynomial size at the minimum for one-hot block selection (U3805, Rao Theorem 1). With h=2^t matching matrices of side t^3, t NOTs suffice and are necessary without size limits, but exact selection at t and half success at t-1 each require size 2^Omega(t^(3/2)). Proof: https://github.com/j15marti/pvsnp/blob/main/research/monotone_chain.md
+
+[U3807] Positive-pin mask and frame transfers (U3795 U3798 U3758 U3806). The two size lower bounds apply to full half-clique masks and five-bit OTR witnesses on explicit layouts, without claiming the same exact NOT minimum for full answers. Proof: https://github.com/j15marti/pvsnp/blob/main/research/monotone_chain.md

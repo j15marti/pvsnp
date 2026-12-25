@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Selecting one feasible block with few negations
+
+[U3805 through U3807](research/monotone_chain.md) · [Finite checks](research/check_monotone_chain.js). A common distribution of YES probes bounds randomized selection with arbitrary answers on NO. For 2^t matching blocks of side t³, one-hot selection requires exactly t NOTs without a size cap, yet exact selection at that count needs superpolynomial size. At t−1 NOTs even half success is impossible at polynomial size. Necessary bounds transfer to GCR-7 masks and five-bit OTR frames. The unrestricted matching task is in P.
+
 ## A common NO set for the algorithm and its circuit
 
 [Proof](research/otr4_joint_decision.md) · [Finite checks](research/check_otr4_joint_decision.py). A paired OTR variant forces linear affine restrictions on accepting paths and linear AND count in sound decision circuits with nonempty acceptance. No witness output is required.
