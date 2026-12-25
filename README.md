@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Exact hidden-product tradeoff through three extra ANDs
+
+[U3765 and U3766](research/otr4_lift.md) · [Finite checks](research/check_otr4_lift.js). For the OTR-4-v2 adjacent-sum triples, exact circuits at budget 3g+e retain at least max(0,g−e) hidden diagonal dimensions for e up to three, and this is sharp at arbitrary depth. Full erasure requires twelve ANDs on three triples and sixteen on four. The first open budget is nineteen ANDs on five triples. These are restricted structural results.
+
 ## Stronger hidden-product bounds on OTR-4-v2 triples
 
 [U3763 and U3764](research/otr4_excess.md) · [Finite checks](research/check_otr4_excess.js). With 3g+e ANDs an arbitrary exact circuit preserves at least g−floor(3e/2) hidden diagonal dimensions. For circuits whose retained labels have degree at most two, the sharp minimum is max(0,g−e). This strengthens U3760 on its easy witness family. No complexity-class separation follows.
