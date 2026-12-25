@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-4-v2 matrix gates beyond the prefix
+
+[U3774 proof](research/fiber_rank.md) · [Checks](research/check_fiber_rank.py). Mandatory product outputs permit deletion of k(r−1) ANDs with no success loss above 3/4 in the free-mixture model.
+
 ## Cyclic permutation repair with hidden intermediate functions
 
 [Proof](research/otr4_cycle.md) · [Finite checks](research/check_otr4_cycle.py). Three coupled permutations force a logarithmic additive cost above the primary answer dimension, with a quantitative error bound below budget. The family has a polynomial inverse.
