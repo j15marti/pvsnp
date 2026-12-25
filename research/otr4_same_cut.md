@@ -1,0 +1,44 @@
+# Same-input reconstruction and cumulative memory for sparse OTR-4-v2
+
+[Controls](check_otr4_same_cut.py) · [Dynamic audit](../latex/forbidden_region_audit_2026-12-22/Audit.tex) · [Prior lookup comparison](otr4_table_access.md)
+
+This is an unconditional exclusion of resource combinations for one-sided **search with prescribed explicit outputs**. It is not an exclusion of unrestricted polynomial time. The data length h and full input length N differ by polylog factors. Logs are base two.
+
+## One static frame family
+
+Use h even data bits x (h even refers to length), m=h/2, and h+m-1 public bits t. Let Y_i=sum_j t_(i+j) x_j over F2 for i=0,...,m-1, j=0,...,h-1. Choose t so every nonempty XOR of rows of this matrix has weight strictly between h/16 and 15h/16. Such t are typical: for any nonzero row mask the h output entries are independent uniform under uniform t, by the distinct first nonzero positions of the h shifts of the mask. Union bound gives failure at most 2^(m+1-h(1-H_2(1/16)))=2^(-Omega(h)). No efficient search for a good t is assumed. The same fixed t works for all x, machines and tapes of that length. Alternatively supply t as ordinary input and sample it uniformly.
+
+Consequently under uniform even-parity x, Y is uniform even conditional on any at most floor(h/16) specified x coordinates and their values. Indeed a nonzero row combination in the span of the parity row and those coordinate vectors would be too light or too heavy. This also applies at any leaf of an adaptive bit-probe tree.
+
+Use the standard OTR-4-v2 root b, constant one and gated input sites (zero local value routed to b or zero according to the data bit). Compute even parity and Y on the masked pins. For compactness reverse the x array and pack the two arrays into integers in radix 2^ceil(log(h+1)); coefficient h-1+i of their product modulo two gives Y_i without carries between digits. A quasi-linear bounded fan-in multiplication circuit suffices (see [multiplication circuit bound](https://ics-archive.science.uu.nl/research/techreps/repo/CS-1989/1989-06.pdf#page=26), Theorem 9). Equivalently one may take the fixed circuit layout as public at each length. The estimates need only h polylog(h) gates.
+
+Emit consecutive sites for W_i=Y_i XOR x_(2i+W_(i-1)), with W_(-1)=0, using masked x. Copy Y_i by local AND with the constant one and route to the two earlier data addresses selected by the preceding W. Use o=b AND Even(masked x), u=NAND(o,o), z=NAND(z,u). Initialize b=0, evaluate the prefix and set z=1, copying all registers. The starting triple is constant, with just the final equation violated. For b=1 there is one solution on even inputs and none on odd; the W sites are compulsory in the complete answer. They do not affect the decision. Pad the g-site layout by g ceil(log(g+2)) forced-zero sites, e.g. 01111 with zero operands and zero route, before the final test. Hence N=h polylog(h), active and changed density O(1/log h), and each frame bit queries at most one x bit for fixed t. This sparsity is padding and can be stripped. No hard core is hidden by the padding.
+
+## Model and conclusion
+
+Use the mask-free [LB040172](../LowerBounds/04/LB040172.md) RAM with polynomial clock, serialized operations, read-only input, charged control and memory, and a fixed independent random tape. Use a one-sided solver that never accepts an odd instance and accepts with a correct repair with probability at least 1/2 on each even instance. Require a write-only append stream containing W in order (a canonical full triple suffices). Serialize the output to one bit per step. All preprocessing including verification is in the clock T. Read-only random tape contents can be fixed globally. A configuration at time j has a binary description of length S_j including metadata, or use an explicitly charged snapshot encoding for sparse RAM. CM=sum_j S_j. Put L=ceil(log(N+2)). Time indices take O(L) bits.
+
+Use a fixed charged checkpoint decoder with B common bits, private bits d_j totaling R over interior times, immutable preprocessing P per checkpoint and fresh query cost Q>=1. Charge input and tape accesses and all metadata. Use the standard contract for control and words whose next access is a read. Define P,Q as in the audit. A length O(L) instruction accesses O(L) raw bits, and replay from a cut uses at most C L(P+Q w) data bits for w steps by memoizing local writes and using the decoder for initial reads. The decoder need only work on the actual successful computation. No efficiency of finding its representation is assumed.
+
+For every fixed epsilon in (0,1), on a 1-o(1) fraction of the SAME even x, with tape probability >=1/2-o(1) the run succeeds and simultaneously satisfies
+
+    CM + T L = Omega(h^2/L),
+    max{(B+1) max(P,Q), (R+1) Q} > N^(1-epsilon),
+    either P or Q >= c h/L, or
+        Q [ T(B+L) + R ] = Omega(h^2/L).
+
+The last two assertions hold for every valid representation of that run. Constants depend on the fixed machine and decoder. R is private storage, not tape length. The first bound charges configuration bits; it is not a bound for an uncharged random-address memory support. With address lists S_j=O((live words+1)L), translate accordingly.
+
+## Sliding-window proof
+
+Fix the random tape and t. Consider any start time, guessed configuration or replay data, and window length with at most h/32 raw x probes. Cap simulations on malformed guesses. If the window emits k consecutive W positions, reveal also the preceding W bit by guessing it. Query one additional x bit per output to recover the k corresponding Y bits. For k<=h/32 the completed transcript uses at most h/16 probes. Each leaf fixes its positions and guesses, so agreement on all k has conditional probability 2^-k. For a longer output use its first floor(h/32) entries. A union over times, lengths, start positions, the preceding bit, and all descriptions of length s, with k chosen just above s+C' L, proves that except with inverse-polynomial probability every valid such window emits O(s+L) W bits. Large s is covered trivially by m=O(h). This holds for variable-length encodings and all simultaneous valid guesses, as sum_s 2^s 2^(-s-C'L) is polynomially small after truncating at O(h). At the initial blank state a stronger observation holds: in a first window with at most h/32 probes the number of correct W bits on a successful run is O(L) by the same argument with s=0. No common information is needed at time zero.
+
+For raw machine snapshots take width w=floor(c h/L) with c small. Sum the valid window inequalities over all start times j=0,...,T-1, truncating at halt. All but O(L) initial W bits on a successful run are counted w times. Hence (m-O(L))w <= O(CM+TL). For replay, when P,Q<c h/L, use w=floor(c h/(L Q))>=1, shrinking c for the probe budget. The initial window uses the ordinary blank start. At other times the description costs B+|d_j|+O(L), including prices and decoding metadata. Summing gives (m-O(L))w <= O(T(B+L)+R). Dyadic rounding or guessing the polynomially bounded caps costs O(L). This proves the coupled condition. No gate or read must be attributed uniquely to an output; the multiplicity w is from overlapping time intervals.
+
+## Dynamic floor on the same runs
+
+Apply the proof of the linked dynamic audit, not a black-box reduction from arbitrary SAT. For a fixed tape the one-sided accepting history is sound only on even x. Each x probe of the OTR simulation is local, and the initial configuration is blank. The last-write replay test and sparse checkpoint directory therefore apply unchanged to accepting histories here. In brief, for caps B<=N^b,R<=N^r,P<=N^p,Q<=N^q with b+max(p,q)<1 and r+q<1, take a checkpoint stride N^lambda just above max(1,N^(p-q)) in exponent. The witness exponent is u=max(b,r-lambda,0), local query exponent v=max(p,q+lambda), with u+v<1. For a fixed witness the conjunction of polynomially many width N^(v+o(1)) DNFs is contained in even parity. The common partial decision tree and isolated-solution coding estimate in the audit gives density 2^(-N^(1-v-o(1))) up to polynomial factors, since h=N^(1-o(1)). Union over 2^(N^(u+o(1))) witnesses and the audit's finite rounded cap grid gives o(1). All bounds are uniform in tape contents, fixed layout and t. No union over random tapes is needed. Average the union of the exceptional sets over tapes and apply Markov in x. Success is at least 1/2 per even input. This gives the stated common-input conclusion.
+
+## Limit
+
+The dense responses are compulsory only for explicit repair. Even parity is easy to decide. A uniform solver can evaluate the supplied acyclic prefix at b=1, check acceptance, fill the remaining sites and stream the triple, in polynomial time and space. A full state record per checkpoint also permits cheap replay queries with large private cost. Thus these simultaneous exclusions are compatible with P. No superpolynomial amplification or RP separation follows.
