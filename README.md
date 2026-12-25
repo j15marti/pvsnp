@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Arbitrary-order repair with witness-dependent selection
+
+[Proof](research/otr4_pairs.md) · [Checks](research/check_otr4_pairs.py). The cumulative memory and checkpoint bounds survive solver-selected cliques, arbitrary indexed output order and any fixed error fraction below one quarter. Decision can bypass the responses.
+
 ## Disjoint nonlinear paths on ordinary half-clique instances
 
 [U3792 through U3794](research/path_cuts.md) · [Finite checks](research/check_path_cuts.js). One polynomial-size family forces disjoint AND paths at several depths even when the solver chooses the core clique. A separate exact counting algorithm uses a supplied cut leaving at most one nonlinear layer. Paths can overlap across depths and polynomial-time extension given a core solution remains possible.
