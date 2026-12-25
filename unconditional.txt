@@ -17768,3 +17768,7 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3822] Direct signed-clause OTR-5 (U3821). A parsimonious 3-SAT reduction uses r+2m selected words for r variables and m clauses even at quadratic payload length. The positions relation is FNP-complete. Proof: https://github.com/j15marti/pvsnp/blob/main/research/OTR-5.tex
 
 [U3823] Last-position search in OTR-5 (U3818 U3819 U3821 U3822). One physical digit per graph pin preserves the adaptive state plus possible reread bound even when only the final answer position varies. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr5_last_position.md
+
+[U3824] Actual bank probes for witness-selected correlations (U1196 U1197 U3819 U3823). Outside an explicit exceptional probability, a successful run producing m labelled outputs under a switch bits satisfies m <= (floor(Q/q)+1)(S+a+h) for q=n/8, actual raw first-bank probes Q, peak resumable bits S and tail parameter h, plus a cumulative bound. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shift_traffic.md
+
+[U3825] Same-source OTR-5 and GCR-7 shift tests (U3770 U3811 U3821 U3824). Compact OTR-5 and a coupled clique mask encode the shift relation, yielding simultaneous probe and nonlinear cost exclusions on successful executions, with a near-quadratic probe floor for polylogarithmic state and switch budgets in compact OTR-5. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shift_traffic.md

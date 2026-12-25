@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Actual input rereads on successful witness computations
+
+[U3824 and U3825](research/shift_traffic.md) · [Finite checks](research/check_shift_traffic.py). Adaptive input and output order are allowed. With small resumable state, a vector of witness-selected correlations forces repeated literal reads of one bank even with free access to the other. Both coupled GCR-7 and compact OTR-5 encode the test. Linear retention remains a polynomial escape.
+
 ## OTR-5 and GCR-5 overlapping inputs
 
 [Exact sharing counterexample](research/otr5_overlap.md) · [Checks](research/check_otr5_overlap.py). Exponentially many independent specializations cost exactly as much as one on a linked family. Simultaneous affine readout requires exponential nonlinear cost.
