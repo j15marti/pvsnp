@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Joint hidden-product recovery and sparse error probabilities
+
+[U3772 and U3773](research/joint_rows.md) · [Finite checks](research/check_joint_rows.py). For repeated controls, the exact mixture success for a batch of hidden parities is governed by subspaces of the row images. For sparse unique repairs with n independent rows of width m, the exact threshold is n(m−1) ANDs. One gate below threshold forces error at least 1/(2m) on a common input. A uniform linear-size solver meets the threshold on this family.
+
 ## Sparse permutation repair and tape errors
 
 [Proof](research/otr4_perm.md) · [Finite checks](research/check_otr4_perm.py). A grouped compiler with row, column and switched column checks preserves witnesses. A separate permutation family gives an exact nonlinear threshold and a fixed-input error bound.
