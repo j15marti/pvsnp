@@ -17710,3 +17710,9 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3793] Simultaneous exact path constraints (U3792 CAC-1). For n=2^(6u), any exact selector on that family after at most n/2 prefix ANDs requires Omega(n/4^h) independent removed signals to leave depth h for each 0<=h<=2u-2, forcing Omega(n/((h+1)4^h)) vertex-disjoint paths at each such scale. Proof: https://github.com/j15marti/pvsnp/blob/main/research/path_cuts.md
 
 [U3794] Counting through a supplied depth-one cut (U0003 U3792 CAC-1). Exact single-output counting takes 2^p 5^t times polynomial work given a p-AND prefix and a t-gate cut leaving depth at most one, with the stated extra charges for functional compression. Proof: https://github.com/j15marti/pvsnp/blob/main/research/path_cuts.md
+
+[U3795] Multipartite parity for half-clique search (U3750 comparison, U3758 transfer). On 2k vertices one deterministic YES clique selector requires at least 3 binom(k,2) - k binary ANDs with free affine gates, and decision requires at least 4 binom(k,2) - 1, already on a tractable paired restriction. Proof: https://github.com/j15marti/pvsnp/blob/main/research/rank_cuts.md
+
+[U3796] Rank needed to reduce nonlinear depth (U3792 U3793 U3795). On one odd prefix cell of dimension L, any depth-h rewiring of the paired selector's operand matrix with binary rank difference r satisfies L <= binom(k,2) + k 2^h + (2^h-1)r, with a fixed-schedule completion formula. Proof: https://github.com/j15marti/pvsnp/blob/main/research/rank_cuts.md
+
+[U3797] Automatic counting through operand rank or vertex cover (U0003 U3794 U3796). Exact single-output counting costs polynomial overhead times the sum over prefix cells of min(2^b,5^t), for residual operand rank b and minimum structural depth-one deletion size t, including finding a usable cut. Proof: https://github.com/j15marti/pvsnp/blob/main/research/rank_cuts.md
