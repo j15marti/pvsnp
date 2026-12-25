@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Conflicting obligations on overlapping OTR-5 and GCR-5 inputs
+
+[Proof](research/otr5_conflict.md) · [Checks](research/check_otr5_conflict.py). Each unit region costs one AND. Their union needs exactly m even for a single output bit. The slope bound also controls randomized prediction.
+
 ## Entropy of successive OTR-5 inputs
 
 [Proof](research/otr5_innovation.md) · [Checks](research/check_otr5_innovation.py). Witness multiplicity and the direction of new input information determine a bound on joint success across correlated inputs. A repeated-seed calculation separates fresh information from reuse.
