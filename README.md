@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Recursive permutation prediction with earlier states supplied
+
+[Proof](research/otr4_history.md) · [Checks](research/check_otr4_history.py). Sequential reconstruction forces exponential cost in varying data length even with free histories. Fixed tables also have exponential length, so this gives no class separation.
+
 ## Coupled masks and randomized directional errors
 
 [U3788 and U3789](research/coupled_masks.md) · [Finite checks](research/check_coupled_masks.js). On a modified implicit clique verifier, two disjoint gate deletions charge nearly 2N binary ANDs in addition to core search at inverse-polynomial success. Exact selectors require nearly 2.5N total and 1.5N internal dimensions. Counting all colliding pairs gives a common-input error bound for mixtures, which can be exponentially small. All gate bounds are linear in raw data length apart from the separately accounted core. A control still admits polynomial extension given the core.
