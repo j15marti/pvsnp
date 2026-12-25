@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Predicting internal operands from the submitted answer
+
+[U3790 and U3791](research/operand_prediction.md) · [Finite checks](research/check_operand_prediction.js). For a multibit coupled mask, even answer-dependent affine predictions with exponentially many listed corrections cover exponentially little successful probability at the stated cut. This counts correction patterns, which can coexist with polynomial computation. Concentrated signals alone do not justify gate deletion. The vector counterexample has sharp worst-input success 5/6 with one fewer AND.
+
 ## Recursive permutation prediction with earlier states supplied
 
 [Proof](research/otr4_history.md) · [Checks](research/check_otr4_history.py). Sequential reconstruction forces exponential cost in varying data length even with free histories. Fixed tables also have exponential length, so this gives no class separation.
