@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## The selector’s own marked outputs and an exact negation threshold
+
+[U3801 through U3804](research/selection_chains.md) · [Finite checks](research/check_selection_chains.js). Opening random pairs forces linear negative support in the selector's marked outputs on some successful runs without appending a verifier. Matching faces give the exact NOT count at unrestricted size. A joined NP-complete half-clique family calibrates the uniform question at that count. Rao's matching bound separately extends verified coverage to partial recovery. No separation follows.
+
 ## Two versus three choices in half-clique search
 
 [U3798 through U3800](research/choice_walk.md) · [Finite checks](research/check_choice_walk.js). Three choices per part suffice to encode matching with one edge per switch. Two choices need exponentially larger monotone encodings on a single matrix. Correlated tests force high choice entropy and give one graph for a catalogue of randomized candidates on which successful verification with small negative support is rare. Matching itself has polynomial algorithms.
