@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Exact hidden-product tradeoff through five excess ANDs
+
+[U3768 and U3769](research/otr4_five.md) · [Section tests](research/check_otr4_five.js). An affine section argument for arbitrary block sizes replaces the earlier four-pair enumeration. For exact five-bit OTR-4-v2 adjacent sums at 3g+5 ANDs, the sharp minimum is max(0,g−5) hidden diagonal dimensions. On six triples, 18 gates compute the answers, 23 can leave just one hidden dimension, and 24 are necessary and sufficient to erase all six. This is a readout bound on an easy family.
+
 ## Counting defective deterministic specializations
 
 [Joint degree bound](research/otr4_joint_tapes.md) · [Finite checks](research/check_otr4_joint_tapes.py). One missed input coefficient forces a sharp fraction of defective tapes under a total AND budget. No affine failure set required.
