@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-5 and GCR-SAT-v5
+
+[Approximate restoration](research/otr5_shift.md) · [Checks](research/check_otr5_shift.py). A Fourier bound allows exponentially many witness-selected permutations and a constant fraction of designated errors. Affine feedback still admits elimination. No separation.
+
 ## Generated universal OTR-5 circuits
 
 [Proof and calibration](research/otr5_generated_portfolios.md). Arbitrary covering tapes characterize nonuniform advice. Efficiently sampling complete verified search circuits with inverse-polynomial probability characterizes RP = NP. Includes a sparse GCR-7 mask slice and its linear decision bound.
