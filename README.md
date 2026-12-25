@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-5 and GCR-5 overlapping inputs
+
+[Exact sharing counterexample](research/otr5_overlap.md) · [Checks](research/check_otr5_overlap.py). Exponentially many independent specializations cost exactly as much as one on a linked family. Simultaneous affine readout requires exponential nonlinear cost.
+
 ## One signed OTR-5 family against all short controllers
 
 [Characterization](research/otr5_common_orbit.md) · [Checks](research/check_otr5_common_orbit.py). A single formula and almost all polarity changes suffice to express the uniform RP separation target simultaneously for logarithmic-length programs. The required success bound remains open.
