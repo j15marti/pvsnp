@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Explicit synthesis and a multivalued directional guard
+
+[U3786 and U3787](research/cyclic_synthesis.md) · [Finite checks](research/check_cyclic_synthesis.js). The cyclic task can require exponentially many cheap candidates or hidden-shift oracle queries even when an explicit polynomial-time algorithm extends any given core solution. A modified verifier on the same raw bits forces more than N independent nonlinear functions outside the compact answer for every exact selector, with arbitrary sharing and many legal outputs. The lower bound remains linear. Both constructions preserve polynomial-time extension given a core solution.
+
 ## One clique mask that determines its own forbidden edges
 
 [U3783 through U3785](research/cyclic_mask.md) · [Finite checks](research/check_cyclic_mask.js). Every underlying solution extends, yet every large affine section of the joint data and answer space has small acceptance density. This yields an internal gate-rank bound, matching preparation rates for bounded candidates at constant success, and a polynomial-time map with full image on YES but no large affine right inverse. The single-circuit lower bound remains linear in the raw data length.
