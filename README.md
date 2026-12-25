@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## A common NO set for the algorithm and its circuit
+
+[Proof](research/otr4_joint_decision.md) · [Finite checks](research/check_otr4_joint_decision.py). A paired OTR variant forces linear affine restrictions on accepting paths and linear AND count in sound decision circuits with nonempty acceptance. No witness output is required.
+
 ## The selector’s own marked outputs and an exact negation threshold
 
 [U3801 through U3804](research/selection_chains.md) · [Finite checks](research/check_selection_chains.js). Opening random pairs forces linear negative support in the selector's marked outputs on some successful runs without appending a verifier. Matching faces give the exact NOT count at unrestricted size. A joined NP-complete half-clique family calibrates the uniform question at that count. Rao's matching bound separately extends verified coverage to partial recovery. No separation follows.
