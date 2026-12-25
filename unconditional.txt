@@ -17750,3 +17750,9 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3813] Odd counts with prescribed second sums (U3770 U3795 U3811). On multipartite layouts with M cross edges and g cells, minimum worst YES parity depths with constant flag are M+2g for decision and M+3g for decision with witness, each one lower with a free affine flag. Proof: https://github.com/j15marti/pvsnp/blob/main/research/odd_trace.md
 
 [U3814] Full-frame query ceiling and traffic (U3809 U3812 U3813). For B active pairs of vertices and l^2 cells, decision-with-witness depth lies between B+3l^2-l and B+3l^2 with a constant flag, precluding 1/log N fractional growth per O(N/log^2 N) shrinkage for this measure. Proof: https://github.com/j15marti/pvsnp/blob/main/research/odd_trace.md
+
+[U3815] Exact full-family parity depths at powers of four (U3770 U3811 U3813 U3814). At l=4^j for positive j, decision and decision plus witness have minimum worst YES parity depth B+2g and B+3g with constant flag, each one lower for a free affine flag. Proof: https://github.com/j15marti/pvsnp/blob/main/research/access_phases.md
+
+[U3816] Information across fixed access phases (U3770 U3798 U3813). With H designated pins, phase sets of total size at most pH and individual size at most H/(16p), one YES run needs Omega(H 2^(-3p)) combined boundary state, control and exception communication budget even for mask search. Proof: https://github.com/j15marti/pvsnp/blob/main/research/access_phases.md
+
+[U3817] Scheduled probes with deviations (U3814 U3816). For O(H) fixed table access slots, one YES execution needs Omega(H) peak resumable bits or Omega(H/log H) unscheduled table probes, and with no deviations and H^(1-delta) space for fixed 0<delta<1 the slot lower bound is Omega_delta(H log H). Proof: https://github.com/j15marti/pvsnp/blob/main/research/access_phases.md

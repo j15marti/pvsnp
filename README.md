@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Memory and access order for witness search
+
+[U3815 through U3817](research/access_phases.md) · [Finite checks](research/check_access_phases.js). Two tables in one graph force a choice between retaining information and reading outside a prescribed schedule on a satisfiable input. The proof covers mask search with arbitrary answers on negative inputs. Adaptive ordering can defeat this particular construction. A separate parity argument gives exact full-family query depths at powers of four.
+
 ## Exact adaptive depth for deciding and returning a witness
 
 [U3813 and U3814](research/odd_trace.md) · [Finite checks](research/check_odd_trace.js). Odd input counts give an exact extra question per cell for decision with the full witness on multipartite layouts, including an NP-complete one. Tight bounds on the full family rule out the proposed fractional growth for query depth alone. The cost of computing the answer after reading the graph remains open.
