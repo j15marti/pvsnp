@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\NAND}{\operatorname{NAND}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{OTR-5: Selecting overlapping five-bit instructions\\in a padded binary chain}
+\author{Research note U3820}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A solution lists exactly $x$ five-bit occurrences. The positions supply
+the Boolean assignment. We specify a framing convention using all 32
+opcodes and give a solution-count preserving reduction from circuit
+satisfiability. The unrestricted existence problem is NP-complete.
+The player receives a satisfiable instance and must find one solution.
+\end{abstract}
+\section{Rules of the puzzle}
+One binary string encodes a payload $P$ of $L\ge5$ digits and an ordered
+directory of $x\ge1$ roles. Role $i$ lists one or two eligible starts
+$p_{i,0}$ and optionally $p_{i,1}$ in increasing order, and two addresses
+$a_i,b_i$. Starts are one-based in $P$, at most $L-4$, and distinct
+across the directory. Intervals may overlap, even between roles.
+Shared digits have one physical value. Only listed starts are eligible.
+Unused digits are padding. This framing choice prevents accidental
+instructions straddling padding from introducing extra solutions.
+
+Return exactly one start per role in directory order. The first start
+means $v_i=0$ and the second means $v_i=1$. A one-start role thus has
+$v_i=0$. Set $v_{x+1}=0$. Define the addressed bit
+\[
+ D(j)=\begin{cases}
+ 0&j=0,\\
+ v_j&1\le j\le x,\\
+ P_{j-x}&x<j\le x+L.
+ \end{cases}
+\]
+An address may refer to an earlier or later digit, a role or itself.
+The selected five digits are $t_{00}t_{01}t_{10}t_{11}h$. Require
+\[
+ \boxed{v_i=t_{D(a_i),D(b_i)}\oplus h v_{i+1}.}
+\]
+The first four digits form a truth table. The last enables XOR with
+the next selected role's value, skipping arbitrary intervening padding.
+All equations must hold simultaneously. No extra assignment is submitted.
+
+\newpage
+\section{All 32 instructions}
+Write $u=D(a_i)$, $v=D(b_i)$ and $w=v_{i+1}$. The columns give
+the two codes for each table in input order $00,01,10,11$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Function $f$ & Output $f$ & Output $f\oplus w$\\
+\midrule
+$0$&\code{00000}&\code{00001}\\
+$u\land v$&\code{00010}&\code{00011}\\
+$u\land\neg v$&\code{00100}&\code{00101}\\
+$u$&\code{00110}&\code{00111}\\
+$\neg u\land v$&\code{01000}&\code{01001}\\
+$v$&\code{01010}&\code{01011}\\
+$u\oplus v$&\code{01100}&\code{01101}\\
+$u\lor v$&\code{01110}&\code{01111}\\
+$\neg(u\lor v)$&\code{10000}&\code{10001}\\
+$\neg(u\oplus v)$&\code{10010}&\code{10011}\\
+$\neg v$&\code{10100}&\code{10101}\\
+$v\Rightarrow u$&\code{10110}&\code{10111}\\
+$\neg u$&\code{11000}&\code{11001}\\
+$u\Rightarrow v$&\code{11010}&\code{11011}\\
+$\NAND(u,v)$&\code{11100}&\code{11101}\\
+$1$&\code{11110}&\code{11111}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Setting $w=0$ distinguishes different tables and setting $w=1$
+distinguishes their flags. This realizes the maximum of $2^5$ distinct
+opcodes. Address fields are counted separately.
+
+\textbf{SAT formula.} Let $T_{ij},h_{ij}$ be the table and flag
+at start $p_{i,j}$. Conjoin, over every listed $(i,j)$,
+\[
+ (v_i=j)\ \Longrightarrow\
+ \bigl(v_i=T_{ij}(D(a_i),D(b_i))\oplus h_{ij}v_{i+1}\bigr)
+\]
+and add $\neg v_i$ for each one-start role. Each constraint uses at most
+four Boolean variables. For each violating local assignment include a
+clause excluding precisely that local assignment. This gives an ordinary
+CNF with $O(x)$ clauses. The starts determine a satisfying assignment
+exactly when the selection is valid.
+
+\textbf{Serialization.} Write $1^x0\,1^L0$, then $x$ records, then $P$.
+Each record has two starts followed by two addresses, all unsigned
+big-endian of width $b=\lceil\log_2(x+L+1)\rceil$. Reserve second start
+zero for absence. Reject malformed encodings, including extra digits.
+Total length is $x+L+2+4xb$ bits.
+
+\newpage
+\section{NP-completeness}
+\begin{theorem}[U3820]
+Unrestricted OTR-5 existence is NP-complete, even when every two-start
+role has starts four digits apart and operand addresses use only zero
+or earlier roles. The reduction preserves the number of solutions.
+\end{theorem}
+\begin{proof}
+A verifier checks the directory, decodes the submitted starts and tests
+the equations in polynomial time. Thus existence belongs to NP.
+
+Reduce from single-output NAND circuit satisfiability. Circuit-SAT is
+NP-complete by standard polynomial-time verifier simulation \cite{sipser}.
+NAND suffices since $\neg a=\NAND(a,a)$ and AND is a negated NAND.
+Take $n$ input bits and $g$ gates in topological order. Give each input
+and gate a choice role followed immediately by a one-start spacer with
+code \code{00000} and addresses $(0,0)$. Its value is zero, so the next-role
+term vanishes at each choice.
+
+For each choice use a nine-bit block with starts at its first and fifth
+digits. The two words physically share the fifth digit.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Role & Block & First word & Second word\\
+\midrule
+Free input & \code{000011110} & \code{00001} & \code{11110}\\
+NAND gate & \code{111011100} & \code{11101} & \code{11100}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Input addresses are $(0,0)$. The first word returns zero and the second
+returns one, so both selections work. At a gate address its two earlier
+operand roles. Both words return NAND of those values. Exactly one
+position agrees with that result.
+
+Finally append a one-start role with word \code{11000} and addresses
+$(o,0)$, where $o$ is the circuit output role. Its equation is
+$0=\neg v_o$, forcing acceptance. All spacers and the final check occupy
+their own five-bit blocks.
+
+Every accepting input extends uniquely through the gates, spacers and
+check. Conversely induction in gate order forces every computed value
+to be correct and the final role forces acceptance. These maps are inverse.
+Without padding, $x=2(n+g)+1$ and $L=14(n+g)+5$. Serialization takes
+$O((n+g+1)\log(n+g+2))$ bits and polynomial time. Polynomial amounts
+of unused padding may be inserted between blocks by updating starts.
+\end{proof}
+
+\textbf{Scope.} Hardness holds with a small subset of the codebook.
+Each role has bounded local dependence. The number of later references
+to a role is unrestricted. The proof gives no average-case hardness
+or separation of complexity classes.
+
+\newpage
+\section{Worked examples and the promise}
+Consider a circuit with one input $u$ and output $\NAND(u,u)$.
+Spaces separate blocks and are not digits. The block \code{101} is padding.
+\[
+\code{000011110\ 00000\ 101\ 111011100\ 00000\ 11000}
+\]
+\begin{center}
+\begin{tabular}{clccc}
+\toprule
+Role & Meaning & Starts & Addresses & Selected start\\
+\midrule
+1 & $u$ & $1,5$ & $(0,0)$ & 1\\
+2 & Spacer & $10$ & $(0,0)$ & 10\\
+3 & $\NAND(u,u)$ & $18,22$ & $(1,1)$ & 22\\
+4 & Spacer & $27$ & $(0,0)$ & 27\\
+5 & Acceptance & $32$ & $(3,0)$ & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+The answer $(1,10,22,27,32)$ gives $(0,0,1,0,0)$.
+Choosing $u=1$ forces a zero gate output and fails the final check.
+The two identical spacer words illustrate why positions matter.
+
+\textbf{Overlapping selected words.} Take $P=\code{0111100}$.
+Give role 1 starts $1,2$ and addresses $(0,0)$. Give role 2 the
+single start $3$ and addresses $(1,1)$. The selection $(2,3)$ reads
+\code{11110} and \code{11100}. The first returns one and the second
+returns $\NAND(1,1)=0$. These selected windows share four digits.
+
+\textbf{Guaranteed-SAT play.} Give the player only instances admitting
+a valid selection. A generator can choose an input $a$ and a circuit $C$
+and compile $C(u)\lor[u=a]$. It may then insert padding and withhold $a$.
+This guarantees existence but may leave visible clues about $a$.
+
+\textbf{Decision versus search.} On promised inputs the existence answer
+is always yes. Finding a selection still recovers an accepting circuit
+input. A searcher with a polynomial time bound on all promised instances
+would decide unrestricted existence by running for that bound and
+verifying its answer. Reject invalid output or timeout. No selection
+can verify on a negative instance. Conversely, a polynomial existence
+solver allows choices to be fixed successively by testing satisfiability
+of the CNF with a fixed prefix via the reduction. Thus polynomial-time
+solution of the promised puzzles is equivalent to $\mathrm P=\mathrm{NP}$.
+This argument applies to all satisfiable instances, not just the output
+distribution of one generator.
+
+\begin{thebibliography}{1}
+\bibitem{sipser} Michael Sipser. \emph{Introduction to the Theory of
+Computation}, third edition, Cengage, 2013, Chapter 7.
+\end{thebibliography}
+\end{document}

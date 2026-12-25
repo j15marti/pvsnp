@@ -2,7 +2,7 @@
 
 ## OTR-5
 
-[U3820, OTR-5 specification and proof](research/OTR-5.tex). All 32 instructions, overlapping choices, padding and a parsimonious NAND reduction. Unrestricted existence is NP-complete. Guaranteed satisfiable puzzles ask for positions.
+[OTR-5, U3821](research/OTR-5.tex) · [Finite checks](research/check_otr5.js) · [Earlier framed model U3820](research/OTR-5-framed.tex). Every five-bit window is a candidate. Local labels connect the selected positions. The reduction preserves solution counts.
 
 ## Adaptive access order and memory on a single satisfiable input
 

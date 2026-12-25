@@ -6,51 +6,65 @@
 \newcommand{\NAND}{\operatorname{NAND}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
-\title{OTR-5: Selecting overlapping five-bit instructions\\in a padded binary chain}
-\author{Research note U3820}
+\title{OTR-5: Finding five-bit instructions in a padded chain}
+\author{Research note U3821}
 \date{December 25, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-A solution lists exactly $x$ five-bit occurrences. The positions supply
-the Boolean assignment. We specify a framing convention using all 32
-opcodes and give a solution-count preserving reduction from circuit
-satisfiability. The unrestricted existence problem is NP-complete.
-The player receives a satisfiable instance and must find one solution.
+Every consecutive five-bit window is a candidate. A player chooses exactly
+$x$ starts. Local digits determine how the chosen words link, where they
+read and which Boolean equations they impose. There is no list of eligible
+positions. We give a parsimonious reduction for unrestricted existence and
+separate it from the guaranteed-satisfiable search puzzle.
 \end{abstract}
-\section{Rules of the puzzle}
-One binary string encodes a payload $P$ of $L\ge5$ digits and an ordered
-directory of $x\ge1$ roles. Role $i$ lists one or two eligible starts
-$p_{i,0}$ and optionally $p_{i,1}$ in increasing order, and two addresses
-$a_i,b_i$. Starts are one-based in $P$, at most $L-4$, and distinct
-across the directory. Intervals may overlap, even between roles.
-Shared digits have one physical value. Only listed starts are eligible.
-Unused digits are padding. This framing choice prevents accidental
-instructions straddling padding from introducing extra solutions.
 
-Return exactly one start per role in directory order. The first start
-means $v_i=0$ and the second means $v_i=1$. A one-start role thus has
-$v_i=0$. Set $v_{x+1}=0$. Define the addressed bit
+\section{What the player sees}
+The input consists of $x\ge1$, an initial binary label $R$, and a payload
+$P$ of length $L\ge x+4$. Put $b=\lceil\log_2(x+1)\rceil$ and
+$k=12+2b$. Serialize as $1^x0\,R\,P$ with exactly $k$ bits for $R$.
+The total length is $N=x+1+k+L$. The answer is
 \[
- D(j)=\begin{cases}
- 0&j=0,\\
- v_j&1\le j\le x,\\
- P_{j-x}&x<j\le x+L.
- \end{cases}
+ 0\le p_1<\cdots<p_x\le L-5.
 \]
-An address may refer to an earlier or later digit, a role or itself.
-The selected five digits are $t_{00}t_{01}t_{10}t_{11}h$. Require
-\[
- \boxed{v_i=t_{D(a_i),D(b_i)}\oplus h v_{i+1}.}
-\]
-The first four digits form a truth table. The last enables XOR with
-the next selected role's value, skipping arbitrary intervening padding.
-All equations must hold simultaneously. No extra assignment is submitted.
+These are zero-based starts. Only the five-bit instructions must fit
+without wrapping. Read surrounding context modulo $L$ so even boundary
+starts have a complete interpretation. Write $P[s,n]$ for $n$ consecutive
+digits starting at $s$ with this convention.
+
+At any start $p$ decode the following fixed offsets. The bar complements
+each bit. Let $q=p+5+k$.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Meaning & Digits\\
+\midrule
+Incoming label $I(p)$ & $P[p-k,k]$\\
+Instruction & $P[p,5]$\\
+Outgoing label $O(p)$ & $\overline{P[p+5,k]}$\\
+Unused digit & $P[q,1]$\\
+Selected value $V(p)$ & $P[q+1,1]$\\
+First operand field & $P[q+2,2(b+2)]$\\
+Second operand field & $P[q+2+2(b+2),2(b+2)]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Require $I(p_1)=R$ and $O(p_i)=I(p_{i+1})$ for $i<x$.
+There is no final label test. Any start may be considered. The equations
+and links determine which selections work. Overlaps share physical digits.
 
 \newpage
-\section{All 32 instructions}
-Write $u=D(a_i)$, $v=D(b_i)$ and $w=v_{i+1}$. The columns give
-the two codes for each table in input order $00,01,10,11$.
+\section{Addresses and all 32 instructions}
+Read the second bit of each consecutive pair in an operand field.
+The first two decoded bits give a mode and the remaining $b$ give an
+unsigned big-endian integer $d$. For role $i$ set $v_i=V(p_i)$ and
+$v_0=v_{x+1}=0$. Mode \code{00} reads $v_{d\bmod(x+1)}$,
+\code{01} reads $P[p_i-1-d,1]$, \code{10} reads $P[p_i+5+d,1]$,
+and \code{11} reads $v_{i+1}$. Thus changing a selected position can
+change the addresses themselves. Earlier, later and self reads are legal.
+
+Write the operand values as $u,v$ and $w=v_{i+1}$. The selected word
+$t_{00}t_{01}t_{10}t_{11}h$ requires $v_i=t_{uv}\oplus hw$.
 \begin{center}
 \begin{tabular}{lll}
 \toprule
@@ -79,125 +93,112 @@ Setting $w=0$ distinguishes different tables and setting $w=1$
 distinguishes their flags. This realizes the maximum of $2^5$ distinct
 opcodes. Address fields are counted separately.
 
-\textbf{SAT formula.} Let $T_{ij},h_{ij}$ be the table and flag
-at start $p_{i,j}$. Conjoin, over every listed $(i,j)$,
-\[
- (v_i=j)\ \Longrightarrow\
- \bigl(v_i=T_{ij}(D(a_i),D(b_i))\oplus h_{ij}v_{i+1}\bigr)
-\]
-and add $\neg v_i$ for each one-start role. Each constraint uses at most
-four Boolean variables. For each violating local assignment include a
-clause excluding precisely that local assignment. This gives an ordinary
-CNF with $O(x)$ clauses. The starts determine a satisfying assignment
-exactly when the selection is valid.
 
-\textbf{Serialization.} Write $1^x0\,1^L0$, then $x$ records, then $P$.
-Each record has two starts followed by two addresses, all unsigned
-big-endian of width $b=\lceil\log_2(x+L+1)\rceil$. Reserve second start
-zero for absence. Reject malformed encodings, including extra digits.
-Total length is $x+L+2+4xb$ bits.
+\textbf{SAT semantics.} Introduce one Boolean selector for every pair
+$(i,p)$ of rank and candidate start. Require exactly one per rank.
+Forbid pairs violating order or link equality and first choices violating
+the initial label. Each selector implies its corresponding value $v_i$
+and instruction equation. Once a start is fixed its references are known,
+so each implication uses a constant number of variables and converts
+to CNF by excluding its falsifying assignments. This is polynomial even
+with pairwise exclusions. Only the positions need be returned.
 
 \newpage
-\section{NP-completeness}
-\begin{theorem}[U3820]
-Unrestricted OTR-5 existence is NP-complete, even when every two-start
-role has starts four digits apart and operand addresses use only zero
-or earlier roles. The reduction preserves the number of solutions.
+\section{A reduction without a directory}
+\begin{theorem}[U3821]
+Unrestricted OTR-5 existence is NP-complete. The reduction preserves
+the exact number of accepting circuit inputs.
 \end{theorem}
 \begin{proof}
-A verifier checks the directory, decodes the submitted starts and tests
-the equations in polynomial time. Thus existence belongs to NP.
+The verifier reads $x$ positions, checks order and labels, recovers all
+values and tests the equations. This takes polynomial time.
 
-Reduce from single-output NAND circuit satisfiability. Circuit-SAT is
-NP-complete by standard polynomial-time verifier simulation \cite{sipser}.
-NAND suffices since $\neg a=\NAND(a,a)$ and AND is a negated NAND.
-Take $n$ input bits and $g$ gates in topological order. Give each input
-and gate a choice role followed immediately by a one-start spacer with
-code \code{00000} and addresses $(0,0)$. Its value is zero, so the next-role
-term vanishes at each choice.
+Use single-output NAND circuit satisfiability, NP-complete by verifier
+simulation and functional completeness of NAND \cite{sipser}. As in
+the framed predecessor U3820, a choice represents an input or gate.
+Here local labels force the order. For $n$ inputs and $g$ gates use
+$x=n+g+1$ roles in topological order, ending with an acceptance test.
 
-For each choice use a nine-bit block with starts at its first and fifth
-digits. The two words physically share the fifth digit.
+Let $E$ replace each bit 0 by \code{10} and 1 by \code{01}.
+For each $1\le i\le x$ form
+\[
+ C_i=0\,1^{10}\,0\,E(\mathrm{bin}_b(i)).
+\]
+Use $R=C_1$ and $C_{x+1}=C_1$. For each option of role $i$ append
+the block
+\[
+ C_i\;\; W\;\; \overline{C_{i+1}}\;\;0\;\;z\;\;
+ E(00\,\mathrm{bin}_b(a))\;\; E(00\,\mathrm{bin}_b(c))\;\; 01 .
+\]
+Here $W$ is the five-bit instruction, $z$ the proposed value, and
+$a,c$ the two role addresses. Append blocks by increasing role.
 \begin{center}
 \begin{tabular}{llll}
 \toprule
-Role & Block & First word & Second word\\
+Role & Options $(z,W)$ & Addresses & Effect\\
 \midrule
-Free input & \code{000011110} & \code{00001} & \code{11110}\\
-NAND gate & \code{111011100} & \code{11101} & \code{11100}\\
+Input & $(0,\code{00000}),(1,\code{11110})$ & $0,0$ & Free bit\\
+Gate & $(0,\code{11100}),(1,\code{11100})$ & Operands & NAND\\
+Final & $(0,\code{11000})$ & Output, 0 & Force acceptance\\
 \bottomrule
 \end{tabular}
 \end{center}
-Input addresses are $(0,0)$. The first word returns zero and the second
-returns one, so both selections work. At a gate address its two earlier
-operand roles. Both words return NAND of those values. Exactly one
-position agrees with that result.
 
-Finally append a one-start role with word \code{11000} and addresses
-$(o,0)$, where $o$ is the circuit output role. Its equation is
-$0=\neg v_o$, forcing acceptance. All spacers and the final check occupy
-their own five-bit blocks.
-
-Every accepting input extends uniquely through the gates, spacers and
-check. Conversely induction in gate order forces every computed value
-to be correct and the final role forces acceptance. These maps are inverse.
-Without padding, $x=2(n+g)+1$ and $L=14(n+g)+5$. Serialization takes
-$O((n+g+1)\log(n+g+2))$ bits and polynomial time. Polynomial amounts
-of unused padding may be inserted between blocks by updating starts.
-\end{proof}
-
-\textbf{Scope.} Hardness holds with a small subset of the codebook.
-Each role has bounded local dependence. The number of later references
-to a role is unrestricted. The proof gives no average-case hardness
-or separation of complexity classes.
+\textbf{Exclusion of shifted windows.} In the circular payload the only
+runs of ten ones occur in the displayed headers $C_i$. Their flanking
+zeros fix the start. Encoded pairs have runs of length at most two.
+A word $W$ can join at most two preceding ones and the single leading
+one of a complemented label, for at most eight. Complemented headers
+contain ten zeros. The guard zero, one value digit, paired addresses
+and final \code{01} cannot create ten ones, including across the final
+boundary. Extra \code{01} pairs between blocks are safe. Thus an incoming
+label $C_i$ occurs only at the designated words of role $i$. Induction
+from $R$ forces one such word at each rank.
 
 \newpage
-\section{Worked examples and the promise}
-Consider a circuit with one input $u$ and output $\NAND(u,u)$.
-Spaces separate blocks and are not digits. The block \code{101} is padding.
-\[
-\code{000011110\ 00000\ 101\ 111011100\ 00000\ 11000}
-\]
-\begin{center}
-\begin{tabular}{clccc}
-\toprule
-Role & Meaning & Starts & Addresses & Selected start\\
-\midrule
-1 & $u$ & $1,5$ & $(0,0)$ & 1\\
-2 & Spacer & $10$ & $(0,0)$ & 10\\
-3 & $\NAND(u,u)$ & $18,22$ & $(1,1)$ & 22\\
-4 & Spacer & $27$ & $(0,0)$ & 27\\
-5 & Acceptance & $32$ & $(3,0)$ & 32\\
-\bottomrule
-\end{tabular}
-\end{center}
-The answer $(1,10,22,27,32)$ gives $(0,0,1,0,0)$.
-Choosing $u=1$ forces a zero gate output and fails the final check.
-The two identical spacer words illustrate why positions matter.
+Each input choice works. Each gate has exactly one matching value
+because both options compute NAND on the earlier values. The final
+constraint is $0=\neg v_o$ for output role $o$. Every accepting circuit
+input therefore has exactly one valid selection. Conversely every valid
+selection gives a circuit input and topological induction forces the
+correct gate values and acceptance. There are $2x-1$ blocks of length
+$2k+9+4(b+2)$ each, hence $N=O(x\log(x+1))$ without extra padding.
+The construction takes polynomial time.
+\end{proof}
 
-\textbf{Overlapping selected words.} Take $P=\code{0111100}$.
-Give role 1 starts $1,2$ and addresses $(0,0)$. Give role 2 the
-single start $3$ and addresses $(1,1)$. The selection $(2,3)$ reads
-\code{11110} and \code{11100}. The first returns one and the second
-returns $\NAND(1,1)=0$. These selected windows share four digits.
+\section{Examples and limits}
+\textbf{Overlapping selected codes.} Let $x=2$, $P=(01)^{40}$ and
+$R=(01)^8$. Then $k=16$. Select starts $(0,2)$. Both windows are
+\code{01010} and share three digits. Each has incoming label $R$ and
+outgoing label $R$ because the raw outgoing bits are $(10)^8$.
+Each value is zero and each operand field consists of \code{10} pairs
+decoding to mode \code{00} and address zero. Both equations hold.
+The same calculation works for any two increasing even starts.
+There are 38 even starts and $\binom{38}{2}=703$ such answers.
+One suffices.
 
-\textbf{Guaranteed-SAT play.} Give the player only instances admitting
-a valid selection. A generator can choose an input $a$ and a circuit $C$
-and compile $C(u)\lor[u=a]$. It may then insert padding and withhold $a$.
-This guarantees existence but may leave visible clues about $a$.
+\textbf{Guaranteed-SAT play.} Supply only solvable strings. A generator
+can compile $C(u)\lor[u=a]$ for a chosen $a$ and insert safe padding.
+This guarantees existence and makes no hardness claim about this
+distribution. Arbitrary padding is legal in general, but can introduce
+additional solutions. The proof uses controlled padding.
 
-\textbf{Decision versus search.} On promised inputs the existence answer
-is always yes. Finding a selection still recovers an accepting circuit
-input. A searcher with a polynomial time bound on all promised instances
-would decide unrestricted existence by running for that bound and
-verifying its answer. Reject invalid output or timeout. No selection
-can verify on a negative instance. Conversely, a polynomial existence
-solver allows choices to be fixed successively by testing satisfiability
-of the CNF with a fixed prefix via the reduction. Thus polynomial-time
-solution of the promised puzzles is equivalent to $\mathrm P=\mathrm{NP}$.
-This argument applies to all satisfiable instances, not just the output
-distribution of one generator.
+The existence answer on promised inputs is constant. Polynomial-time
+search on all such inputs is equivalent to $\mathrm P=\mathrm{NP}$.
+Run a promised solver for its polynomial bound and verify, rejecting
+timeout or invalid output. No negative instance can pass. Conversely
+use SAT prefix extension on the selector formula to find a solution.
+For randomized polynomial-time search with success at least one half
+the corresponding equivalence is $\mathrm{RP}=\mathrm{NP}$. Verify
+to get one-sided error. In reverse, amplify each SAT extension test
+to error below $1/(3s)$ for $s$ selector variables, try setting the
+next variable to zero, otherwise set it to one, and verify. A union
+bound gives success at least two thirds on satisfiable instances.
 
+\textbf{Scope.} The general rules allow $\binom{L-4}{x}$ candidate lists.
+The reduction deliberately makes its labels easy to scan. It proves no
+hardness of locating headers alone, no necessity of enumeration and no
+separation of complexity classes.
 \begin{thebibliography}{1}
 \bibitem{sipser} Michael Sipser. \emph{Introduction to the Theory of
 Computation}, third edition, Cengage, 2013, Chapter 7.
