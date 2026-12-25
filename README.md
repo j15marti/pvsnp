@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Several simultaneous first intersections
+
+[Proof](research/otr4_windows.md) · [Finite checks](research/check_otr4_windows.py). An overlapping shift bank forces n−1 dimensions beyond b primary answers. A common circuit prefix bounds joint success despite arbitrary sharing. This restricted family remains easy.
+
 ## OTR-4-v2 matrix gates beyond the prefix
 
 [U3774 proof](research/fiber_rank.md) · [Checks](research/check_fiber_rank.py). Mandatory product outputs permit deletion of k(r−1) ANDs with no success loss above 3/4 in the free-mixture model.
