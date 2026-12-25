@@ -17746,3 +17746,7 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3811] Adaptive elimination on resilient coupled frames (U3740 U3758 U3763 U3770 U3776 U3795). On some YES run with all products zero the binary AND plus affine-question cost is at least 3l^2+D_l for core affine-leaf parity depth D_l >= (7l^2-10l)/8, with even l. Proof: https://github.com/j15marti/pvsnp/blob/main/research/robust_trace.md
 
 [U3812] Same-input control and literal traffic (U3811 U3770 U3795 U3809). The explicit adaptive lower bound and at least 15l^2/4 raw input bits delivered hold on one run with charged addressing, alongside a separate whole-circuit bound and a polynomial four-track simulation. Proof: https://github.com/j15marti/pvsnp/blob/main/research/robust_trace.md
+
+[U3813] Odd counts with prescribed second sums (U3770 U3795 U3811). On multipartite layouts with M cross edges and g cells, minimum worst YES parity depths with constant flag are M+2g for decision and M+3g for decision with witness, each one lower with a free affine flag. Proof: https://github.com/j15marti/pvsnp/blob/main/research/odd_trace.md
+
+[U3814] Full-frame query ceiling and traffic (U3809 U3812 U3813). For B active pairs of vertices and l^2 cells, decision-with-witness depth lies between B+3l^2-l and B+3l^2 with a constant flag, precluding 1/log N fractional growth per O(N/log^2 N) shrinkage for this measure. Proof: https://github.com/j15marti/pvsnp/blob/main/research/odd_trace.md

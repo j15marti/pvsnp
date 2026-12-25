@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Exact adaptive depth for deciding and returning a witness
+
+[U3813 and U3814](research/odd_trace.md) · [Finite checks](research/check_odd_trace.js). Odd input counts give an exact extra question per cell for decision with the full witness on multipartite layouts, including an NP-complete one. Tight bounds on the full family rule out the proposed fractional growth for query depth alone. The cost of computing the answer after reading the graph remains open.
+
 ## Adaptive computation and input traffic on one coupled frame
 
 [U3811 and U3812](research/robust_trace.md) · [Finite checks](research/check_robust_trace.js). Twin vertices preserve feasibility after any single cell edit. On one YES run with every product zero, adaptive elimination charges three operations per cell plus the parity-query depth of a remaining NP-complete clique problem. The same run requires a separate input-read budget. The explicit bounds fit a polynomial simulation of the algorithm, circuit, kernel and memory.
