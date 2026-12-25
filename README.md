@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One clique mask that determines its own forbidden edges
+
+[U3783 through U3785](research/cyclic_mask.md) · [Finite checks](research/check_cyclic_mask.js). Every underlying solution extends, yet every large affine section of the joint data and answer space has small acceptance density. This yields an internal gate-rank bound, matching preparation rates for bounded candidates at constant success, and a polynomial-time map with full image on YES but no large affine right inverse. The single-circuit lower bound remains linear in the raw data length.
+
 ## Overlapping edge challenges and bounded sampling
 
 [U3781 and U3782](research/shared_views.md) · [Finite checks](research/check_shared_views.js). Many linear views of one N-bit input share the same graph and initial vector. Even average batch success forces an additive N−o(N) ANDs above the underlying search cost at fixed success. Bounded trials implement the circuit sampler without reducing the target success. The generator's own work is separate and the rank charge remains at most N.
