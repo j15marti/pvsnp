@@ -17764,3 +17764,5 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3820] Framed OTR-5. A parsimonious NAND circuit reduction proves unrestricted existence NP-complete even with one-bit overlaps between alternatives, while polynomial search on all satisfiable instances is equivalent to P=NP. Proof: https://github.com/j15marti/pvsnp/blob/main/research/OTR-5-framed.tex
 
 [U3821] Directory-free OTR-5 (U3820). Matching local labels exclude unintended starts in a parsimonious NAND reduction, proving NP-completeness of unrestricted existence. Proof: https://github.com/j15marti/pvsnp/blob/main/research/OTR-5.tex
+
+[U3822] Direct signed-clause OTR-5 (U3821). A parsimonious 3-SAT reduction uses r+2m selected words for r variables and m clauses even at quadratic payload length. The positions relation is FNP-complete. Proof: https://github.com/j15marti/pvsnp/blob/main/research/OTR-5.tex

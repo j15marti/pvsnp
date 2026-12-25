@@ -7,7 +7,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \title{OTR-5: Finding five-bit instructions in a padded chain}
-\author{Research note U3821}
+\author{Research notes U3821 and U3822}
 \date{December 25, 2026}
 \begin{document}
 \maketitle
@@ -16,7 +16,7 @@ Every consecutive five-bit window is a candidate. A player chooses exactly
 $x$ starts. Local digits determine how the chosen words link, where they
 read and which Boolean equations they impose. There is no list of eligible
 positions. We give a parsimonious reduction for unrestricted existence and
-separate it from the guaranteed-satisfiable search puzzle.
+separate it from the guaranteed-satisfiable search puzzle. A direct signed-clause encoding also proves hardness for sparse selections.
 \end{abstract}
 
 \section{What the player sees}
@@ -199,6 +199,101 @@ bound gives success at least two thirds on satisfiable instances.
 The reduction deliberately makes its labels easy to scan. It proves no
 hardness of locating headers alone, no necessity of enumeration and no
 separation of complexity classes.
+\newpage
+\section{Why unguarded infix selection needs repair}
+A proposed alternative uses five-bit words as infix syntax. In that
+alternative alone, \code{11000} means OR and \code{11111} separates
+clauses by AND. These meanings differ from the truth tables above.
+The intended reduction chooses $6m-1$ tokens for $m$ three-literal
+clauses, with five zero bits at the start of each literal gadget.
+
+\textbf{Counterexample.} Take
+\[
+ (a\lor a\lor a)\land(\neg a\lor\neg a\lor\neg a).
+\]
+Keep all intended starts except the clause separator. The string there
+is \code{1111100000}. Advancing the start three bits reads
+\code{11000}. The next literal still begins later. The resulting eleven
+tokens express a tautological disjunction, although the input is false.
+With eight-bit indices stuffed by $0\mapsto00$, $1\mapsto01$, the draft's
+payload has length 211 before padding to 256. The spurious zero-based
+starts are
+\[
+ 5,31,41,67,77,106,113,139,149,175,185.
+\]
+The intended separator starts at 103. No malformed index or unary
+operator is involved. Even with three distinct variables per clause,
+take all eight sign patterns on the same triple. Each assignment falsifies
+one clause. Shifting every separator again yields one satisfiable
+disjunction. This refutes that reduction only.
+
+\textbf{Certificate issue.} In the infix version a selection can name a
+formula without specifying a satisfying assignment. Checking syntax
+does not verify satisfiability. A certificate for decision can include
+the assignment. A claim about efficient verification of positions alone
+needs a separate argument. In OTR-5 the selected values supply it.
+Zeroing rejected windows could also corrupt overlapping choices and
+their operands. Prefix extension should constrain selector variables in
+the CNF, leaving the payload intact.
+
+\textbf{Input convention.} Equivalently use just $(S,x)$ by taking
+$S=R\,P$ with $k$ fixed by $x$. Only the payload has candidate windows.
+The initial label is metadata. This does not identify the infix language
+with OTR-5.
+
+\newpage
+\section{Direct signed clauses and sparse instances}
+\begin{theorem}[U3822]
+There is a parsimonious reduction from 3-SAT to OTR-5 with $x=r+2m$
+for $r$ variables and $m$ clauses. Existence remains NP-complete with
+$x=\Theta(\sqrt L)$, backward role operands only and no next-role XOR.
+The polynomially checkable relation returning positions is FNP-complete
+under polynomial search reductions.
+\end{theorem}
+\begin{proof}
+Use the local blocks and labels of U3821 with the new $x$. Allocate one
+free role per variable, with exactly the same two options as before.
+For sign bits $s,t$ define the truth table
+\[
+ B_{st}(u,v)=(u\oplus s)\lor(v\oplus t).
+\]
+In sign order $00,01,10,11$ the words with flag zero are
+\code{01110}, \code{10110}, \code{11010}, \code{11100}.
+For clause $j$ on variables $a,b',c$ with signs $s,t,h$ allocate
+roles $i=r+2j-1$ and $i+1$.
+The first has both proposed values with the same word for $B_{st}$
+and addresses $a,b'$. The second has only value one with word for
+$B_{0h}$ and addresses $i,c$. Thus
+\[
+ v_i=B_{st}(v_a,v_{b'}),\qquad
+ 1=B_{0h}(v_i,v_c).
+\]
+The first selection is forced once the assignment is fixed. The second
+exists precisely when the clause holds. The run-length proof of U3821
+applies to every five-bit word here. Hence there are no additional
+choices, including in shifted windows. This gives the claimed bijection.
+
+Append $x^2$ copies of \code{01} at the end. The label width depends
+only on $x$, and the run-length exclusion still holds across both
+boundaries. With $2r+3m$ blocks the exact payload length is
+\[
+ L=(2r+3m)(2k+9+4(b+2))+2x^2.
+\]
+This is quadratic in $x$. For an explicit restriction one can require
+$2x^2\le L\le 3x^2$ for sufficiently large $x$, handling finitely many
+small decision instances separately.
+
+For search, compile any polynomial-time verifier with the instance
+fixed and witness bits free into a polynomial-size Boolean circuit.
+For variable-length witnesses include a length field and check canonical
+padding. U3821 maps that circuit to OTR-5. Any valid answer reveals an
+accepted witness through the input roles. Together with polynomial
+verification this proves FNP-completeness of the relation. The promised
+decision question remains trivial.
+\end{proof}
+The padding establishes a density restriction, not a lower bound on
+discovery time. In particular, the headers of this reduction are easy
+to locate.
 \begin{thebibliography}{1}
 \bibitem{sipser} Michael Sipser. \emph{Introduction to the Theory of
 Computation}, third edition, Cengage, 2013, Chapter 7.
