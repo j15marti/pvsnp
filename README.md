@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-5
+
+[U3820, OTR-5 specification and proof](research/OTR-5.tex). All 32 instructions, overlapping choices, padding and a parsimonious NAND reduction. Unrestricted existence is NP-complete. Guaranteed satisfiable puzzles ask for positions.
+
 ## Adaptive access order and memory on a single satisfiable input
 
 [U3818 and U3819](research/adaptive_reentry.md) · [Finite checks](research/check_adaptive_reentry.js). Matching across every balanced cut removes the fixed-order assumption for read-once table probes, even for witness search. After a quarter of the distinct pins have been read, a YES prefix needs linear resumable state or a linear set of pins that can be revisited across compatible completions. Those possible rereads need not occur together.

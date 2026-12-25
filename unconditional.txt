@@ -17760,3 +17760,5 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3818] Product of two public matching relations (U3770 U3798 U3811 U3813 U3816). A four-chain frame realizes the edge search problem on M=2m^2 independent pins with bounded degree and a matching of size at least M/2048 across every cut with sides of size at least M/8 for m divisible by 32. Proof: https://github.com/j15marti/pvsnp/blob/main/research/adaptive_reentry.md
 
 [U3819] Memory under adaptive access order (U3818 U3816). After M/4 distinct probes on some YES run, the resumable state bits plus the number of old pins revisitable across all compatible completions are Omega(M), implying linear state for adaptive read-once decision or mask search with arbitrary NO search answers. Proof: https://github.com/j15marti/pvsnp/blob/main/research/adaptive_reentry.md
+
+[U3820] Framed OTR-5. A parsimonious NAND circuit reduction proves unrestricted existence NP-complete even with one-bit overlaps between alternatives, while polynomial search on all satisfiable instances is equivalent to P=NP. Proof: https://github.com/j15marti/pvsnp/blob/main/research/OTR-5.tex
