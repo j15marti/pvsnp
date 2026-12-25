@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Counting defective deterministic specializations
+
+[Joint degree bound](research/otr4_joint_tapes.md) · [Finite checks](research/check_otr4_joint_tapes.py). One missed input coefficient forces a sharp fraction of defective tapes under a total AND budget. No affine failure set required.
+
 ## Failure probability and random-tape restrictions
 
 [Counterexample](research/otr4_tapes.md) · [Finite checks](research/check_otr4_tapes.py). Almost-certain failure can coexist with success in every large affine flat. A uniform change of random tape preserves even amplified probabilities while controlling low-cost conditioning.
