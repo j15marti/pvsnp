@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Adaptive computation and input traffic on one coupled frame
+
+[U3811 and U3812](research/robust_trace.md) · [Finite checks](research/check_robust_trace.js). Twin vertices preserve feasibility after any single cell edit. On one YES run with every product zero, adaptive elimination charges three operations per cell plus the parity-query depth of a remaining NP-complete clique problem. The same run requires a separate input-read budget. The explicit bounds fit a polynomial simulation of the algorithm, circuit, kernel and memory.
+
 ## Reusing matching inputs for an algorithm and its circuit
 
 [U3808 through U3810](research/repeated_matching.md) · [Finite checks](research/check_repeated_matching.js). Repeated tests on the same matrices drive success to zero at the index minimum for polynomial-size solvers. One static YES input witnesses a joint bound for a program and its simulating circuit under explicit resource caps. Full disjoint GCR-7 masks have a higher exact minimum, attained in polynomial size on an infinite subsequence. No P versus NP separation follows.
