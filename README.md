@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Exact hidden-product tradeoff through four excess ANDs
+
+[U3767 proof](research/otr4_four.md) · [C++17 finite checker](research/check_otr4_four.cpp). For the five-bit OTR-4-v2 adjacent-sum triples, the sharp minimum at 3g+4 ANDs is max(0,g−4) hidden diagonal dimensions. Full erasure on five triples takes twenty gates. The proof uses an exhaustive four-pair section lemma and controls two discrepancies via input translations. This easy family gives no class separation.
+
 ## Exact hidden-product tradeoff through three extra ANDs
 
 [U3765 and U3766](research/otr4_lift.md) · [Finite checks](research/check_otr4_lift.js). For the OTR-4-v2 adjacent-sum triples, exact circuits at budget 3g+e retain at least max(0,g−e) hidden diagonal dimensions for e up to three, and this is sharp at arbitrary depth. Full erasure requires twelve ANDs on three triples and sixteen on four. The first open budget is nineteen ANDs on five triples. These are restricted structural results.

@@ -17654,3 +17654,5 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3765] Lifting optimal sections (U3753, U3760, U3763). In the exact OTR-4-v2 triple model, b=e forces m≤e, excluding full erasure at eleven ANDs on three triples and implying 2m≤3e−1 whenever m>e. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr4_lift.md (Sections 1–3).
 
 [U3766] One spare gate on the section (U3763–U3765). For arbitrary exact DAGs on these triples, m>e forces 2m≤3e−2, yielding the sharp minimum h=max(0,g−e) for e≤3 even with higher-degree intermediates. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr4_lift.md (Sections 4–5).
+
+[U3767] Four excess ANDs (U3753, U3760, U3763–U3766, computer-assisted). In the exact five-bit OTR-4-v2 adjacent-sum family at budget 3g+4, the minimum hidden diagonal dimension is max(0,g−4) for arbitrary nonlinear depth, so nineteen gates cannot erase all five hidden dimensions on five triples. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr4_four.md (Sections 1–6). Checker: https://github.com/j15marti/pvsnp/blob/main/research/check_otr4_four.cpp
