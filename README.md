@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Coupled masks and randomized directional errors
+
+[U3788 and U3789](research/coupled_masks.md) · [Finite checks](research/check_coupled_masks.js). On a modified implicit clique verifier, two disjoint gate deletions charge nearly 2N binary ANDs in addition to core search at inverse-polynomial success. Exact selectors require nearly 2.5N total and 1.5N internal dimensions. Counting all colliding pairs gives a common-input error bound for mixtures, which can be exponentially small. All gate bounds are linear in raw data length apart from the separately accounted core. A control still admits polynomial extension given the core.
+
 ## Explicit synthesis and a multivalued directional guard
 
 [U3786 and U3787](research/cyclic_synthesis.md) · [Finite checks](research/check_cyclic_synthesis.js). The cyclic task can require exponentially many cheap candidates or hidden-shift oracle queries even when an explicit polynomial-time algorithm extends any given core solution. A modified verifier on the same raw bits forces more than N independent nonlinear functions outside the compact answer for every exact selector, with arbitrary sharing and many legal outputs. The lower bound remains linear. Both constructions preserve polynomial-time extension given a core solution.
