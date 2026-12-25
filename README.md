@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Entropy of successive OTR-5 inputs
+
+[Proof](research/otr5_innovation.md) · [Checks](research/check_otr5_innovation.py). Witness multiplicity and the direction of new input information determine a bound on joint success across correlated inputs. A repeated-seed calculation separates fresh information from reuse.
+
 ## Actual input rereads on successful witness computations
 
 [U3824 and U3825](research/shift_traffic.md) · [Finite checks](research/check_shift_traffic.py). Adaptive input and output order are allowed. With small resumable state, a vector of witness-selected correlations forces repeated literal reads of one bank even with free access to the other. Both coupled GCR-7 and compact OTR-5 encode the test. Linear retention remains a polynomial escape.
