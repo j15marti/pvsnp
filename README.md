@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Recursive history resource audit and exact table access
+
+[Proof](research/otr4_table_access.md) · [Checks](research/check_otr4_table_access.py). A charged odd-weight table on a counter orbit costs exactly M−gcd(M,t)−1 ANDs for a proper t-step window, despite a small probe cost. No forbidden-region crossing.
+
 ## Predicting internal operands from the submitted answer
 
 [U3790 and U3791](research/operand_prediction.md) · [Finite checks](research/check_operand_prediction.js). For a multibit coupled mask, even answer-dependent affine predictions with exponentially many listed corrections cover exponentially little successful probability at the stated cut. This counts correction patterns, which can coexist with polynomial computation. Concentrated signals alone do not justify gate deletion. The vector counterexample has sharp worst-input success 5/6 with one fewer AND.
