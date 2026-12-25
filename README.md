@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Sparse grouped repair and nearby errors
+
+[Proof](research/otr4_group_tapes.md) · [Finite checks](research/check_otr4_group_tapes.py). A one-hot OTR-4-v2 compiler accounts for auxiliary sites. Requiring nearby failure from every tape is equivalent to NP outside P/poly. A fraction of centers suffices for RP separation.
+
 ## Static GCR-7 and OTR-4-v2 coupling
 
 [U3770 and U3771](research/coupled_hidden.md) · [Finite checks](research/check_coupled_hidden.js). A literal family couples g = ℓ² product triples to half-clique search of cost S including the counting trace. Full retention attains the exact optimum S + 3g. A vertex-swap implementation eliminates all hidden affine dimensions at cost at most S + 9g − ℓ. For that implementation the extra cost of any diagonal parity is exactly the number of rows with odd cells. The unrestricted cost of the core remains open.
