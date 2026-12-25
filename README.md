@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Simultaneous cumulative memory and replay exclusions
+
+[Proof](research/otr4_same_cut.md) · [Finite checks](research/check_otr4_same_cut.py). One sparse OTR-4-v2 family forces three resource inequalities on the same successful executions under ordered witness output. These bounds remain compatible with polynomial evaluation.
+
 ## Recursive history resource audit and exact table access
 
 [Proof](research/otr4_table_access.md) · [Checks](research/check_otr4_table_access.py). A charged odd-weight table on a counter orbit costs exactly M−gcd(M,t)−1 ANDs for a proper t-step window, despite a small probe cost. No forbidden-region crossing.
