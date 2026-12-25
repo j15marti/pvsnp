@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Generated universal OTR-5 circuits
+
+[Proof and calibration](research/otr5_generated_portfolios.md). Arbitrary covering tapes characterize nonuniform advice. Efficiently sampling complete verified search circuits with inverse-polynomial probability characterizes RP = NP. Includes a sparse GCR-7 mask slice and its linear decision bound.
+
 ## OTR-5
 
 [U3823, adaptive memory for the last selected position](research/otr5_last_position.md). A single varying output position suffices for a linear adaptive read-once memory bound in the number of variable digits. An indexed scan with rereads solves the restriction in logarithmic space.
