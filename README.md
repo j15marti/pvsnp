@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Cyclic permutation repair with hidden intermediate functions
+
+[Proof](research/otr4_cycle.md) · [Finite checks](research/check_otr4_cycle.py). Three coupled permutations force a logarithmic additive cost above the primary answer dimension, with a quantitative error bound below budget. The family has a polynomial inverse.
+
 ## Joint hidden-product recovery and sparse error probabilities
 
 [U3772 and U3773](research/joint_rows.md) · [Finite checks](research/check_joint_rows.py). For repeated controls, the exact mixture success for a batch of hidden parities is governed by subspaces of the row images. For sparse unique repairs with n independent rows of width m, the exact threshold is n(m−1) ANDs. One gate below threshold forces error at least 1/(2m) on a common input. A uniform linear-size solver meets the threshold on this family.
