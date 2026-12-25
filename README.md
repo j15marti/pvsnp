@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Recursive repair using one matrix and one fixed routing function
+
+[Proof](research/otr4_orbit.md) · [Checks](research/check_otr4_orbit.py). A quotient-space argument preserves a near-matrix-size lower bound through sublinear recursion depth without fresh data. The constructed family still has a polynomial solver.
+
 ## Hidden products with one-bit and short responses
 
 [U3775 and U3776](research/hidden_flats.md) · [Finite checks](research/check_hidden_flats.py). At 7/8 worst-input success, one projected bit costs at least kr/2 ANDs and a short vector costs at least (k−1)r. Arbitrary YES relations admit a gate versus parity-query transfer. No separation.
