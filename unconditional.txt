@@ -17772,3 +17772,7 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3824] Actual bank probes for witness-selected correlations (U1196 U1197 U3819 U3823). Outside an explicit exceptional probability, a successful run producing m labelled outputs under a switch bits satisfies m <= (floor(Q/q)+1)(S+a+h) for q=n/8, actual raw first-bank probes Q, peak resumable bits S and tail parameter h, plus a cumulative bound. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shift_traffic.md
 
 [U3825] Same-source OTR-5 and GCR-7 shift tests (U3770 U3811 U3821 U3824). Compact OTR-5 and a coupled clique mask encode the shift relation, yielding simultaneous probe and nonlinear cost exclusions on successful executions, with a near-quadratic probe floor for polylogarithmic state and switch budgets in compact OTR-5. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shift_traffic.md
+
+[U3826] Cyclic correlation fixed points (U3824 U3825). Local triple wiring gives NP-complete decision and FNP-complete search, and every fixed output-to-swap map has positive YES density and a planted sampling bound. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shift_feedback.md
+
+[U3827] Common YES with output-dependent swaps (U3770 U3811 U3821 U3824 U3825 U3826). Counting completed answers removes the switch penalty for actual raw probes and gives a simultaneous restricted nonlinear exclusion for a portfolio on one YES instance. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shift_feedback.md

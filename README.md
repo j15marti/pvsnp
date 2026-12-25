@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Cyclic output-dependent swaps and one common YES instance
+
+[U3826–U3827](research/shift_feedback.md) · [Checks](research/check_shift_feedback.js). Local nonlinear wiring gives NP-complete fixed-point search instances. A second moment gives positive YES density for every fixed feedback map. Counting completed outputs removes the switch penalty for restricted probe and circuit bounds. Full retention remains possible.
+
 ## Conflicting obligations on overlapping OTR-5 and GCR-5 inputs
 
 [Proof](research/otr5_conflict.md) · [Checks](research/check_otr5_conflict.py). Each unit region costs one AND. Their union needs exactly m even for a single output bit. The slope bound also controls randomized prediction.
