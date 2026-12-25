@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Stronger hidden-product bounds on OTR-4-v2 triples
+
+[U3763 and U3764](research/otr4_excess.md) · [Finite checks](research/check_otr4_excess.js). With 3g+e ANDs an arbitrary exact circuit preserves at least g−floor(3e/2) hidden diagonal dimensions. For circuits whose retained labels have degree at most two, the sharp minimum is max(0,g−e). This strengthens U3760 on its easy witness family. No complexity-class separation follows.
+
 ## OTR-4-v2 under extra gates and adaptive restrictions
 
 [U3760 and U3761](research/otr4_stability.md) · [U3762](research/otr4_incidence.md) · [Finite checks](research/check_otr4_stability.py). On g triples an exact circuit with 3g+e ANDs retains at least g−2e hidden product directions. A single extra randomized gate can defeat exact readout at 3/4 success. For adaptive deletion, averaging over irreducible controls improves the sliding bound. A second encoding reaches multiplicity two with k+r−1 data pins for k≤r. These are scoped circuit results.

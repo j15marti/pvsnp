@@ -17646,3 +17646,7 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3761] One-gate randomized boundary (U3753, U3760). A fixed fair-coin DAG with 3g+1 gates achieves worst-input success 3/4 with no nonzero exact diagonal readout on any fixed tape, whereas strictly higher success at that budget implies exactness. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr4_stability.md (Section 5).
 
 [U3762] Control distributions for prefix deletion (U3758, U3759). With r≥2, deleting t gates costs at most (2^t−1) times 4(k+r−2)/2^r in worst-YES success on the original sliding family, or times 2/(2^r−1) on a different family with the same k+r−1 data pins when k≤r. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr4_incidence.md
+
+[U3763] Whole-pair specialization (U3760). On the five-bit OTR-4-v2 adjacent-sum triples, every exact circuit with at most 3g+e ANDs retains at least max(0,g−floor(3e/2)) hidden diagonal dimensions, so complete erasure costs at least ceil(2g/3) extra gates. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr4_excess.md (Sections 1 and 2).
+
+[U3764] Sharp quadratic-label tradeoff (U3753, U3760, U3761). On the same triples with all AND labels of Boolean degree at most two, the exact minimum hidden dimension at budget 3g+e is max(0,g−e), also on each tape for jointly quadratic fixed fair-coin circuits above 3/4 joint success on every input. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr4_excess.md (Sections 1 and 3).
