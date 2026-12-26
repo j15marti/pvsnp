@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Compressed edge edits and one requested column
+
+[U3876–U3880](research/compressed_edits.md) · [Checks](research/check_compressed_edits.py). A 4t-bit bank generates 2t² independent edit products. Exposure and simultaneous masks force the quadratic increment. A single requested test column admits a shift shortcut. On a fixed two-evaluation test the optimal randomized mixture succeeds with probability (3/4)^d at deficit d.
+
 ## Clique masks with shared edit controls
 
 [U3872–U3875](research/mask_edits.md) · [Checks](research/check_mask_edits.py). With 32 controls and the original mask alone, the extra AND cost lies between 2ℓ²−1 and 2ℓ². One shared bit suffices for the exact 2ℓ² decision increment. The note also gives a randomized circuit transformation and tight literal acquisition on one YES input.

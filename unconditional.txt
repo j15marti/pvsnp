@@ -17872,3 +17872,13 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3874] Random pivot extraction for shared edits (U3853 U3872). Sampling a symbolic path directly transfers m−r+1 deletions at error at most (3+2/ρ)ε for row-basis coverage ρ in the static mixture model. Proof: https://github.com/j15marti/pvsnp/blob/main/research/mask_edits.md
 
 [U3875] Literal acquisition for mask search (U3814 U3872). A single YES input has exact deterministic mask-only raw acquisition cost 2ℓ²+binom(ℓ,2)+16+ℓ under 32 shared controls. Proof: https://github.com/j15marti/pvsnp/blob/main/research/mask_edits.md
+
+[U3876] Compressed edge banks (U3852 U3855 U3872). With 32 controls affine rank r costs at most 32r extra ANDs, while a different layout with 4t raw bank bits has exact table cost 2t². Proof: https://github.com/j15marti/pvsnp/blob/main/research/compressed_edits.md
+
+[U3877] Hidden column masks (U3770 U3811 U3859 U3872). The compressed graph charges 2t ANDs above arbitrary base mask, decision or hidden count-trace cost with constructive deletion or error. Proof: https://github.com/j15marti/pvsnp/blob/main/research/compressed_edits.md
+
+[U3878] Exposure and shared tests (U3833 U3876 U3877). Exposed traces and simultaneous test masks add exactly 2t² gates above their respective cores, whereas one addressed test mask admits O(t log t) gates. Proof: https://github.com/j15marti/pvsnp/blob/main/research/compressed_edits.md
+
+[U3879] Randomized extraction on one-column tests (U3853 U3874 U3877). At t≥16 fewer than 2t gates per tape cannot reach 2/3 on every forced mask, with explicit success losses for extraction. Proof: https://github.com/j15marti/pvsnp/blob/main/research/compressed_edits.md
+
+[U3880] Two evaluations on one graph (U3879). A fixed modified test has optimal worst-input static mixture success (3/4)^d at deficit d and an adaptive cheap-success bound including control costs. Proof: https://github.com/j15marti/pvsnp/blob/main/research/compressed_edits.md
