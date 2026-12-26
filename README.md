@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Prediction with unrestricted low-degree computation
+
+[Proof](research/otr5_degree.md) · [Controls](research/check_otr5_degree.py). Overlapping shifted products force conditional signal entropy on successful OTR-5 selections and a common outlier for degree-restricted tapes. An explicit polynomial implementation calibrates the limit.
+
 ## Missing shifts and adaptive success on one input
 
 [U3835–U3837](research/hankel_space.md) · [Checks](research/check_hankel_space.js). A Hankel subspace bound improves the success exponent from roughly half the missing dimensions to nearly all of them. It gives a common masked input under joint AND and branch budgets. A separate cyclic Construction C algorithm exploits small circular bandwidth.
