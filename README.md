@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## When a parity test cannot be replaced by existence
+
+[U3830–U3831](research/crossing_context.md) · [Checks](research/check_crossing_context.js). One unique-witness context exposes exponentially many false proposals for a menu of compressed crossing tests even after cancellation within each cut. The same instance can carry the masked verifier bounds. Direct verification remains polynomial.
+
 ## Fixed wiring and additive witness cost with full retention
 
 [U3828–U3829](research/masked_verifier.md) · [Checks](research/check_masked_verifier.js). One feedback wiring per verifier length preserves every accepting witness exactly once for each auxiliary bank pair. Even redesigned XOR/AND circuits pay at least the original witness cost plus the bank length. An adaptive version combines operation and reread bounds on one execution. The overhead remains polynomial.

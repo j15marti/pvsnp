@@ -17780,3 +17780,7 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3828] Masked verifier with fixed feedback wiring (U3770 U3811 U3821 U3825 U3826). One uniform set of triples per verifier length lifts every accepting witness uniquely for every bank pair, with two feedback shares per logical bit. Proof: https://github.com/j15marti/pvsnp/blob/main/research/masked_verifier.md
 
 [U3829] Additive full-retention transfer (U3763 U3811 U3824 U3827 U3828). Every exact redesigned XOR/AND circuit costs at least R+max(C,w-1), and a parity-tree quantile bound and literal-probe tradeoff hold on the same exact execution. Proof: https://github.com/j15marti/pvsnp/blob/main/research/masked_verifier.md
+
+[U3830] Common crossing context after internal cancellation. For two crossing summands of ranks r,s in their respective cuts, at most (r+s)t pins have fewer than t false tuples surviving both sides of a unique-witness test. Proof: https://github.com/j15marti/pvsnp/blob/main/research/crossing_context.md
+
+[U3831] Masked common crossing test (U3824 U3825 U3828 U3829 U3830). A common pin can simultaneously carry the restricted probe and nonlinear cheap-success exclusions for a fixed portfolio, without requiring general solvers to enumerate false proposals. Proof: https://github.com/j15marti/pvsnp/blob/main/research/crossing_context.md
