@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Removing many gates with one selector
+
+[U3868–U3871](research/routed_clique.md) · [Checks](research/check_routed_clique.py). One address bit forces 2k−1 removable gates for ordinary clique masks while leaving the entire old graph free. The original coupled frame has an exact decision overhead of two ANDs per cell.
+
 ## Composition with a shared selector
 
 [U3864–U3867](research/shared_selector.md) · [Checks](research/check_shared_selector.py). Exact Walsh granularity for disjoint composition and field masks sharing one selector. Symbolic recovery is efficient for logarithmic blocks. The note bounds repeated pivot charges, tests local oracle gates and sharpens two-sided transfer for independent rows.
