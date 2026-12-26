@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Feedback with a witness chosen after the banks
+
+[U3842–U3843](research/feedback_cost.md) · [Checks](research/check_feedback_cost.py). Active OTR-5 feedback forces an additional n ANDs beyond the nc products and core trace cost, even for a bank-dependent witness. Below nc+n gates a fixed circuit fails on some pair with at most three ones. Two can be insufficient. A randomized extension quantifies the loss under bounded error.
+
 ## Which rank survives redesign?
 
 [U3840–U3841](research/restart_projection.md) · [Checks](research/check_restart_projection.js). Cancelling gates can fill every formal output dimension without changing a single answer. We characterize the minimum rank over equivalent designs and construct one deterministic YES input meeting both the circuit and memory tests when short continuations have compact branching programs and designated outputs follow a fixed order.

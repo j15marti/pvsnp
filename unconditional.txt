@@ -17804,3 +17804,7 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3840] Rank under equivalent redesign (U3832 U3838 U3839). The minimum formal rank equals output dimension modulo the corresponding affine functions, full rank can be padded at polynomial cost, and deciding an intrinsic deficiency is coNP-complete for arbitrary proposals. Proof: https://github.com/j15marti/pvsnp/blob/main/research/restart_projection.md
 
 [U3841] Deterministic simultaneous memory and circuit test (U3824 U3828 U3829 U3838). Two stages of conditional expectation construct one YES input bounding listed circuit success and violations of the probe inequalities under fixed emission order and efficient short restart programs with bounded overlap. Proof: https://github.com/j15marti/pvsnp/blob/main/research/restart_projection.md
+
+[U3842] Arbitrary witness selection in active feedback (U3821 U3825 U3833 U3840). Full positions cost at least C+nc+n ANDs, tight for a free bit, and a fixed circuit below nc+n fails on a YES bank pair of total weight at most three, with two insufficient in general. Proof: https://github.com/j15marti/pvsnp/blob/main/research/feedback_cost.md
+
+[U3843] Randomized feedback transfer (U3833 U3842). For n>=6 a distribution of static circuits with success p on every YES input pays nc+n above the core cost at p>3/4+3*2^(-n), and at least nc+n-3 at p>=2/3. Proof: https://github.com/j15marti/pvsnp/blob/main/research/feedback_cost.md
