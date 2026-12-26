@@ -17796,3 +17796,7 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3836] Adaptive aggregate success (U3774 U3824 U3828 U3832–U3835). Charging branch transcripts gives a common masked instance with aggregate cheap success below 1/N for a restricted short portfolio, and an AND transfer with explicit branch loss. Proof: https://github.com/j15marti/pvsnp/blob/main/research/hankel_space.md
 
 [U3837] Cyclic Construction C upper bound. Six translation maps reduce to four steps, giving uniform search in 2^O(s^(3/4)) poly(s) time and polynomial time for logarithmic circular width. Proof: https://github.com/j15marti/pvsnp/blob/main/research/hankel_space.md
+
+[U3838] Deterministic common input for coin circuits (U3828 U3832 U3833 U3835 U3836). With d missing AND readout dimensions on each of P explicit paths, conditional character sums construct banks certifying aggregate listed success at most P beta_R(d) in 2^d times polynomial time without enumerating tapes. Proof: https://github.com/j15marti/pvsnp/blob/main/research/tape_projection.md
+
+[U3839] Excluding all tapes by joint output rank (U3838). If h independent readout combinations on each path eliminate both AND labels and coins and P beta_R(h)<1, the same construction rules out success on every listed path for every tape on one common input. Proof: https://github.com/j15marti/pvsnp/blob/main/research/tape_projection.md

@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Finding a common input without enumerating tapes
+
+[U3838–U3839](research/tape_projection.md) · [Checks](research/check_tape_projection.js). For explicit circuits or a polynomial list of computation paths, a logarithmic rank deficit lets us construct one masked YES input with low aggregate success. If the deficit survives inclusion of coin wires, every tape fails on the listed paths. The proof also separates deterministic input construction from simultaneous memory bounds.
+
 ## Prediction with unrestricted low-degree computation
 
 [Proof](research/otr5_degree.md) · [Controls](research/check_otr5_degree.py). Overlapping shifted products force conditional signal entropy on successful OTR-5 selections and a common outlier for degree-restricted tapes. An explicit polynomial implementation calibrates the limit.
