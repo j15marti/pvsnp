@@ -17942,3 +17942,15 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3909] Aligned bank reductions. A deterministic reduction producing legal SAT-tag audit instances at parameter 2m+1 is equivalent to constructing 4m+5 simultaneous hitting tapes, and logarithmic seed enumeration suffices for decision. Proof: https://github.com/j15marti/pvsnp/blob/main/research/bank_alignment.md
 
 [U3910] Separating audit lengths (U3909). Adding a tag-only even-length mode makes the global bank audit NP-complete while preserving the hitting-tape equivalence at odd lengths. Proof: https://github.com/j15marti/pvsnp/blob/main/research/bank_alignment.md
+
+[U3911] Exact cyclic extension test (U3826 U3904). For scalar tables with all independent offsets, invertibility of a linear part and acyclicity of its residual graph characterize universal extension and give a polynomial evaluator. Proof: https://github.com/j15marti/pvsnp/blob/main/research/cyclic_offsets.md
+
+[U3912] Sharp missing-offset gap (U3911). A failure rate above zero is at least two to the power minus one minus the sum of the port widths less one per site, attained by guarded rings. Proof: https://github.com/j15marti/pvsnp/blob/main/research/cyclic_offsets.md
+
+[U3913] Paired-control ring audit (U3912). A ring with control bits shared in pairs has polynomial pointwise evaluation and a coNP-complete universal audit, with exact fault counts at odd parity. Proof: https://github.com/j15marti/pvsnp/blob/main/research/cyclic_offsets.md
+
+[U3914] Cyclic mask transfer (U3811 U3828 U3895 U3904 U3911). The independently tested cyclic extension preserves NP-completeness and FNP-completeness of the combined frame with polynomial uniform overhead. Proof: https://github.com/j15marti/pvsnp/blob/main/research/cyclic_offsets.md
+
+[U3915] Paired feedback ports (U3913 U3914). Four-port tables with each offset used at two distinct sites simulate Boolean verifiers with exact logical witness counts, giving a Pi_2^P-complete universal audit. Proof: https://github.com/j15marti/pvsnp/blob/main/research/cyclic_offsets.md
+
+[U3916] Total paired families (U3915). Efficient deterministic solution of every uniform total family is equivalent to FP solvability of TFNP, with the unique version equivalent to P = UP intersect coUP. Proof: https://github.com/j15marti/pvsnp/blob/main/research/cyclic_offsets.md

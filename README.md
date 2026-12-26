@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Cyclic feedback and shared offsets
+
+[U3911–U3916](research/cyclic_offsets.md) · [Checks](research/check_cyclic_offsets.py). For explicit scalar tables, extension at every independent offset forces a unique polynomially computable solution by a linear change of variables and acyclic evaluation. The fraction of missing offsets has a sharp gap above zero. Paired external controls give a coNP-complete ring audit. Pairing feedback ports permits arbitrary verifier logic with four-port tables, preserving the number of logical witnesses. The resulting total-search equivalences do not separate complexity classes.
+
 ## When an audit reduction must generate hitting tapes
 
 [U3909–U3910](research/bank_alignment.md). A legal length-aligned SAT-tag audit reduction at the specified parameter is equivalent to constructing hitting tapes for the embedded machine. A separate easy length class can make the global audit NP-complete without constructing tapes for the hard lengths.
