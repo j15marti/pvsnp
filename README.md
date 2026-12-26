@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Missing shifts and adaptive success on one input
+
+[U3835–U3837](research/hankel_space.md) · [Checks](research/check_hankel_space.js). A Hankel subspace bound improves the success exponent from roughly half the missing dimensions to nearly all of them. It gives a common masked input under joint AND and branch budgets. A separate cyclic Construction C algorithm exploits small circular bandwidth.
+
 ## Outer shifts and randomized witness generation
 
 [U3832–U3834](research/masked_diagonals.md) · [Checks](research/check_masked_diagonals.js). The existing masked verifier exposes 2R−2+L−a independent bilinear forms. This increases the additive exact AND bound and gives a success-preserving randomized transfer. Separate bounds cover timeouts and zero-error adaptive controllers.
