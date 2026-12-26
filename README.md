@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Clique masks with shared edit controls
+
+[U3872–U3875](research/mask_edits.md) · [Checks](research/check_mask_edits.py). With 32 controls and the original mask alone, the extra AND cost lies between 2ℓ²−1 and 2ℓ². One shared bit suffices for the exact 2ℓ² decision increment. The note also gives a randomized circuit transformation and tight literal acquisition on one YES input.
+
 ## Removing many gates with one selector
 
 [U3868–U3871](research/routed_clique.md) · [Checks](research/check_routed_clique.py). One address bit forces 2k−1 removable gates for ordinary clique masks while leaving the entire old graph free. The original coupled frame has an exact decision overhead of two ANDs per cell.

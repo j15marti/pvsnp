@@ -17864,3 +17864,11 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3870] Ordinary half-clique recurrences (U3746 U3795 U3859). Resetting the output slope charges 2k or 4k+3 gates above a smaller decision circuit and k above a smaller mask solver. Proof: https://github.com/j15marti/pvsnp/blob/main/research/routed_clique.md
 
 [U3871] Exact decision cost for coupled edits (U3770 U3813 U3851). Independent essential edge toggles add exactly 2ℓ² ANDs to active graph decision, with polynomial gate removal or a decision error. Proof: https://github.com/j15marti/pvsnp/blob/main/research/routed_clique.md
+
+[U3872] Two incompatible clique masks (U3770 U3811 U3859 U3868 U3871). For ℓ divisible by four the 32-control private edit bank adds 2ℓ²−1 to 2ℓ² ANDs above arbitrary active mask search with no extra answer bits, with constructive removal or a YES error. Proof: https://github.com/j15marti/pvsnp/blob/main/research/mask_edits.md
+
+[U3873] Single-control edits (U3795 U3870 U3871 U3872). One common bit gives exact decision increment 2ℓ² and mask increment at least ℓ², with a one-gate interval for masks on a small rectangle. Proof: https://github.com/j15marti/pvsnp/blob/main/research/mask_edits.md
+
+[U3874] Random pivot extraction for shared edits (U3853 U3872). Sampling a symbolic path directly transfers m−r+1 deletions at error at most (3+2/ρ)ε for row-basis coverage ρ in the static mixture model. Proof: https://github.com/j15marti/pvsnp/blob/main/research/mask_edits.md
+
+[U3875] Literal acquisition for mask search (U3814 U3872). A single YES input has exact deterministic mask-only raw acquisition cost 2ℓ²+binom(ℓ,2)+16+ℓ under 32 shared controls. Proof: https://github.com/j15marti/pvsnp/blob/main/research/mask_edits.md
