@@ -16,6 +16,8 @@ Compile with functional fan-in two gates and pin bank bits by unit clauses repea
 
 ## Correlation proof
 
+The correlation argument uses the classical generalized inner product method. See [Viola and Wigderson, Norms, XOR Lemmas, and Lower Bounds for Polynomials and Protocols](https://theoryofcomputing.org/articles/v004a007/). We apply it to linear combinations of shifts sharing the same Y bank and then to the selection interface.
+
 Put t=d-1, epsilon=(1-2^(-t))^(n/2^t). For any nonzero output mask a and any Boolean polynomial P of degree <d in the raw banks,
 
     |E (-1)^(a.Z + P)| <= epsilon.

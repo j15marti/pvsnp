@@ -17800,3 +17800,7 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3838] Deterministic common input for coin circuits (U3828 U3832 U3833 U3835 U3836). With d missing AND readout dimensions on each of P explicit paths, conditional character sums construct banks certifying aggregate listed success at most P beta_R(d) in 2^d times polynomial time without enumerating tapes. Proof: https://github.com/j15marti/pvsnp/blob/main/research/tape_projection.md
 
 [U3839] Excluding all tapes by joint output rank (U3838). If h independent readout combinations on each path eliminate both AND labels and coins and P beta_R(h)<1, the same construction rules out success on every listed path for every tape on one common input. Proof: https://github.com/j15marti/pvsnp/blob/main/research/tape_projection.md
+
+[U3840] Rank under equivalent redesign (U3832 U3838 U3839). The minimum formal rank equals output dimension modulo the corresponding affine functions, full rank can be padded at polynomial cost, and deciding an intrinsic deficiency is coNP-complete for arbitrary proposals. Proof: https://github.com/j15marti/pvsnp/blob/main/research/restart_projection.md
+
+[U3841] Deterministic simultaneous memory and circuit test (U3824 U3828 U3829 U3838). Two stages of conditional expectation construct one YES input bounding listed circuit success and violations of the probe inequalities under fixed emission order and efficient short restart programs with bounded overlap. Proof: https://github.com/j15marti/pvsnp/blob/main/research/restart_projection.md

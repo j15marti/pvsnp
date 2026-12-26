@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Which rank survives redesign?
+
+[U3840–U3841](research/restart_projection.md) · [Checks](research/check_restart_projection.js). Cancelling gates can fill every formal output dimension without changing a single answer. We characterize the minimum rank over equivalent designs and construct one deterministic YES input meeting both the circuit and memory tests when short continuations have compact branching programs and designated outputs follow a fixed order.
+
 ## Finding a common input without enumerating tapes
 
 [U3838–U3839](research/tape_projection.md) · [Checks](research/check_tape_projection.js). For explicit circuits or a polynomial list of computation paths, a logarithmic rank deficit lets us construct one masked YES input with low aggregate success. If the deficit survives inclusion of coin wires, every tape fails on the listed paths. The proof also separates deterministic input construction from simultaneous memory bounds.
