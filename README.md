@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Selecting hidden rows adaptively
+
+[U3900–U3903](research/addressed_rows.md) · [Checks](research/check_addressed_rows.py). A core witness bit controls every addressed target. Independent address tests have an exact static success curve and cost n(n−1) ANDs above unrestricted core search. Adaptive control and nonlinear work require n log₂ n up to lower-order terms even for inverse-polynomial success. A common-input memory bound coexists with polynomial address decoding.
+
 ## Hidden compatibility and shared products
 
 [U3895–U3899](research/hidden_compatibility.md) · [Checks](research/check_hidden_compatibility.py). Hidden row edits add exactly k(k−1) deterministic ANDs to three-choice search and decision even under one shared control. Overlapping the edits with mask products saves exactly one gate per identification. On independent-control matching tests the optimal average success has an exact extremal formula and constant success requires k(k−1)−O(k) static ANDs. Polynomial preprocessing remains possible.

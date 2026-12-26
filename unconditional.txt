@@ -17920,3 +17920,11 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3898] Randomized compatibility extraction (U3874 U3897). Bounded size-bias coupling yields an exponential matching bound, forcing m−O(k) gates for constant success and allowing extraction of a smaller base mixture with explicit error loss. Proof: https://github.com/j15marti/pvsnp/blob/main/research/hidden_compatibility.md
 
 [U3899] Common matching test (U3883 U3891 U3898). On one YES frame a preselected portfolio has small aggregate success within the static, adaptive or multicut budgets, with an explicit polynomial escape. Proof: https://github.com/j15marti/pvsnp/blob/main/research/hidden_compatibility.md
+
+[U3900] Witness-controlled addressed rows (U3811 U3828 U3895). Every core answer extends uniquely to a legal addressed mask in an NP-complete family, with a fixed affine projection recovering the masked selected data. Proof: https://github.com/j15marti/pvsnp/blob/main/research/addressed_rows.md
+
+[U3901] Exact static address cost (U3897 U3900). Independent uniform addresses give a balanced-omission success curve on any fixed YES core and the deterministic all-core search increment is exactly n(n−1) ANDs. Proof: https://github.com/j15marti/pvsnp/blob/main/research/addressed_rows.md
+
+[U3902] Adaptive row selection (U3883 U3900). A rank and path-mass count forces log₂ K minus O(log² N) charged ANDs and binary questions for inverse-polynomial success on K=n^n address tuples or K=n! permutations. Proof: https://github.com/j15marti/pvsnp/blob/main/research/addressed_rows.md
+
+[U3903] Same-extension test above each core (U3891 U3901 U3902). Every YES core admits a single extension with small aggregate cheap success across a preselected portfolio under the static, adaptive or multicut budgets, while row decoding is polynomial. Proof: https://github.com/j15marti/pvsnp/blob/main/research/addressed_rows.md
