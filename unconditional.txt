@@ -17890,3 +17890,13 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3883] Simultaneous adaptive product agreement (U3093 U3880). On uniform fixed-test banks, success with q ANDs and b binary questions satisfying q+b≤2t−d has probability at most (3/4)^d, sharp for mixtures. Proof: https://github.com/j15marti/pvsnp/blob/main/research/live_tape.md
 
 [U3884] Shared-prefix memory bound (U3819 U3824 U3883). A k-continuation count bounds cheap success with h prior control answers, S restart bits and R later data answers on the same fixed test, with S+R≥2t at zero prior control access and exact correctness. Proof: https://github.com/j15marti/pvsnp/blob/main/research/live_tape.md
+
+[U3885] Covering number at a mask checkpoint (U3884). With h early coordinate probes, exact restart state count at zero later data reads equals the asymmetric covering number K(n,h) in the two-stage model. Proof: https://github.com/j15marti/pvsnp/blob/main/research/delayed_mask.md
+
+[U3886] Delayed cyclic column (U3877 U3884). With column-independent prefix and exact correctness, restart bits plus later binary data answers total at least 2t even when every control is known. Proof: https://github.com/j15marti/pvsnp/blob/main/research/delayed_mask.md
+
+[U3887] Split emission with random graph polarities (U3884). Two prefix-code counts give a joint success moment using information content, early polarity answers, restart length and later data answers. Proof: https://github.com/j15marti/pvsnp/blob/main/research/delayed_mask.md
+
+[U3888] Sharp polarity deficit (U3887). All-one controls give success at most 2^(-d/2) under a d-bit deficit, attained for even deficits at a public column and at zero message for a modified hidden-column layout. Proof: https://github.com/j15marti/pvsnp/blob/main/research/delayed_mask.md
+
+[U3889] Common memory and gate test (U3883 U3887). Under uniform controls the average cut threshold is n H_2(1/4) to leading order, with a common input bound for portfolios under memory or nonlinear budgets. Proof: https://github.com/j15marti/pvsnp/blob/main/research/delayed_mask.md

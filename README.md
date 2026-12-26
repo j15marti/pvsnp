@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Delayed information and early clique answers
+
+[U3885–U3889](research/delayed_mask.md) · [Checks](research/check_delayed_mask.py). Exact restart cost with early coordinate probes reduces to asymmetric covering. An unknown column restores the full 2t data bits at exact correctness with no rereads. With random edge polarities, a joint deficit of d bits bounds success by 2^(-d/2) for all-one controls. A single input distribution also tests adaptive nonlinear work and memory. These tests admit polynomial solvers.
+
 ## Live random inputs and adaptive execution
 
 [U3881–U3884](research/live_tape.md) · [Checks](research/check_live_tape.py). For U3880 the optimal live-tape success is 2^(-d), compared with (3/4)^d for mixtures. Each binary branch now costs one in the adaptive estimate. The exposed frame retains its exact quadratic increment at success above one half. The fixed test costs 2t ANDs for certainty on a raw graph with Θ(t²) pins.
