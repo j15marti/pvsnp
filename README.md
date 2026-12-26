@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Live random inputs and adaptive execution
+
+[U3881–U3884](research/live_tape.md) · [Checks](research/check_live_tape.py). For U3880 the optimal live-tape success is 2^(-d), compared with (3/4)^d for mixtures. Each binary branch now costs one in the adaptive estimate. The exposed frame retains its exact quadratic increment at success above one half. The fixed test costs 2t ANDs for certainty on a raw graph with Θ(t²) pins.
+
 ## Compressed edge edits and one requested column
 
 [U3876–U3880](research/compressed_edits.md) · [Checks](research/check_compressed_edits.py). A 4t-bit bank generates 2t² independent edit products. Exposure and simultaneous masks force the quadratic increment. A single requested test column admits a shift shortcut. On a fixed two-evaluation test the optimal randomized mixture succeeds with probability (3/4)^d at deficit d.

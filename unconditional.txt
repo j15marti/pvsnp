@@ -17882,3 +17882,11 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3879] Randomized extraction on one-column tests (U3853 U3874 U3877). At t≥16 fewer than 2t gates per tape cannot reach 2/3 on every forced mask, with explicit success losses for extraction. Proof: https://github.com/j15marti/pvsnp/blob/main/research/compressed_edits.md
 
 [U3880] Two evaluations on one graph (U3879). A fixed modified test has optimal worst-input static mixture success (3/4)^d at deficit d and an adaptive cheap-success bound including control costs. Proof: https://github.com/j15marti/pvsnp/blob/main/research/compressed_edits.md
+
+[U3881] Live random input rank (U3839 U3840 U3880). On the fixed two-evaluation mask, a circuit with fair tape pins and 2t−d ANDs has exact optimal worst-input success 2^(-d), with efficient refutation below higher guarantees. Proof: https://github.com/j15marti/pvsnp/blob/main/research/live_tape.md
+
+[U3882] Live success-preserving deletion (U3833 U3878 U3881). Exposed frame and batch increments equal 2t² at success above half, while hidden masks allow 2t deletions above a 10t-vertex recovery graph at that success. Proof: https://github.com/j15marti/pvsnp/blob/main/research/live_tape.md
+
+[U3883] Simultaneous adaptive product agreement (U3093 U3880). On uniform fixed-test banks, success with q ANDs and b binary questions satisfying q+b≤2t−d has probability at most (3/4)^d, sharp for mixtures. Proof: https://github.com/j15marti/pvsnp/blob/main/research/live_tape.md
+
+[U3884] Shared-prefix memory bound (U3819 U3824 U3883). A k-continuation count bounds cheap success with h prior control answers, S restart bits and R later data answers on the same fixed test, with S+R≥2t at zero prior control access and exact correctness. Proof: https://github.com/j15marti/pvsnp/blob/main/research/live_tape.md
