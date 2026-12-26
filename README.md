@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Witness-selected columns and several checkpoints
+
+[U3890–U3894](research/multicut_mask.md) · [Checks](research/check_multicut_mask.py). Two opposite replays count interleaved data and polarity reads once across cuts. Independent blocks admit polynomial enumeration. Adding compatibility edges gives an NP-complete family with an exact mask increment of k(2t−log₂ t) ANDs above one-hot core search at live success above half. The unrestricted core cost remains open.
+
 ## Delayed information and early clique answers
 
 [U3885–U3889](research/delayed_mask.md) · [Checks](research/check_delayed_mask.py). Exact restart cost with early coordinate probes reduces to asymmetric covering. An unknown column restores the full 2t data bits at exact correctness with no rereads. With random edge polarities, a joint deficit of d bits bounds success by 2^(-d/2) for all-one controls. A single input distribution also tests adaptive nonlinear work and memory. These tests admit polynomial solvers.

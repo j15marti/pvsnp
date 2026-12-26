@@ -17900,3 +17900,13 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3888] Sharp polarity deficit (U3887). All-one controls give success at most 2^(-d/2) under a d-bit deficit, attained for even deficits at a public column and at zero message for a modified hidden-column layout. Proof: https://github.com/j15marti/pvsnp/blob/main/research/delayed_mask.md
 
 [U3889] Common memory and gate test (U3883 U3887). Under uniform controls the average cut threshold is n H_2(1/4) to leading order, with a common input bound for portfolios under memory or nonlinear budgets. Proof: https://github.com/j15marti/pvsnp/blob/main/research/delayed_mask.md
+
+[U3890] Self-consistent clique columns (U3877 U3886). Copy pairs force the mask to select its own evaluation column in each block, with one-block YES probability above half under uniform banks. Proof: https://github.com/j15marti/pvsnp/blob/main/research/multicut_mask.md
+
+[U3891] Opposite replays across interleaved checkpoints (U3887). A joint restart description and two ordered reconstructions give a success moment charging each data or polarity probe at most once, with explicit schedule cost. Proof: https://github.com/j15marti/pvsnp/blob/main/research/multicut_mask.md
+
+[U3892] Common feedback input (U3883 U3891). Consistency-weighted counting bounds simultaneous cheap success in a portfolio with a loss of only the address coordinates in the adaptive nonlinear budget before YES conditioning. Proof: https://github.com/j15marti/pvsnp/blob/main/research/multicut_mask.md
+
+[U3893] Exact leading cut rate and polynomial escape (U3892). For k=t independent feedback blocks the leading average cut rate is H2(1/4) per designated bit, and separate candidate scans solve every such instance in polynomial time. Proof: https://github.com/j15marti/pvsnp/blob/main/research/multicut_mask.md
+
+[U3894] Exact increment above coupled three-choice search (U3882 U3890 U3891). Compatibility edges yield an NP-complete restriction with exact live mask increment k(2t−log₂ t) at success above half, a core-preserving portfolio test and short-program transfers in both directions. Proof: https://github.com/j15marti/pvsnp/blob/main/research/multicut_mask.md
