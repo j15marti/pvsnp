@@ -17830,3 +17830,11 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3853] Random scalar deletion (U3829 U3833 U3835 U3851). Random operand pivots and Hankel counts yield a two-thirds decision floor, same-success witness transfer and one-sided core transfer at half the success. Proof: https://github.com/j15marti/pvsnp/blob/main/research/scalar_query.md
 
 [U3854] All-sensitive YES input (U3851 U3817). At n=m+1 one scalar-query YES input requires every raw bank bit for exact literal access, with expected bounds for randomized algorithms. Proof: https://github.com/j15marti/pvsnp/blob/main/research/scalar_query.md
+
+[U3855] Last bank direction (U3514 U3851 U3852). Stopping elimination one bit early charges the period codimension of every surviving slope, giving an explicit lower bound beyond the stacked rank on linearized field layouts. Proof: https://github.com/j15marti/pvsnp/blob/main/research/last_bank.md
+
+[U3856] Equal-rank layout contrast (U3272 U3852 U3855). Two uniform rank-c layouts cost at least 2c+1 versus at most c+2 on a scalar slice, with Walsh bounds for independent composition. Proof: https://github.com/j15marti/pvsnp/blob/main/research/last_bank.md
+
+[U3857] Conditioned scalar deletion (U3853 U3833 U3835). Pivoting the augmented bank transfers d gates above the one-sided core at success p minus the slope concentration bound, with exact preservation for a restricted union of pivot spaces. Proof: https://github.com/j15marti/pvsnp/blob/main/research/last_bank.md
+
+[U3858] Joint control and bank traffic (U3854 U3817). One YES input in the field layout forces all 2c data and selector bits under exact literal access, with randomized expectation bounds. Proof: https://github.com/j15marti/pvsnp/blob/main/research/last_bank.md

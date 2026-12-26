@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## What the last bank bit forces
+
+[U3855–U3858](research/last_bank.md) · [Checks](research/check_last_bank.py). Stopping one pivot early charges control dependence in a one-bit decision. Two explicit equal-rank layouts separate in cost. Conditioning on the requested parity gives a tunable one-sided success loss.
+
 ## A one-bit decision with removable inputs
 
 [U3851–U3854](research/scalar_query.md) · [Checks](research/check_scalar_query.py). A parity request changes the acceptance test of the feedback construction. Even with one decision bit, removing k independent rows of width c saves at least kc ANDs. The note treats overlapping rows, two-thirds success and a single YES input requiring every raw bank bit. The recurrence is additive in independent input dimensions.
