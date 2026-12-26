@@ -17938,3 +17938,7 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3907] Static feedback estimates (U3882 U3901 U3904). Tree indicators permit t(m−1−r) deterministic gate deletions above the coded core, and averaging character sums bounds randomized success with feedback. Proof: https://github.com/j15marti/pvsnp/blob/main/research/feedback_addresses.md
 
 [U3908] Common input under feedback (U3891 U3906 U3907). Single-checkpoint replay combines with the adaptive and static estimates for a fixed portfolio, while acyclic evaluation after core search remains polynomial. Proof: https://github.com/j15marti/pvsnp/blob/main/research/feedback_addresses.md
+
+[U3909] Aligned bank reductions. A deterministic reduction producing legal SAT-tag audit instances at parameter 2m+1 is equivalent to constructing 4m+5 simultaneous hitting tapes, and logarithmic seed enumeration suffices for decision. Proof: https://github.com/j15marti/pvsnp/blob/main/research/bank_alignment.md
+
+[U3910] Separating audit lengths (U3909). Adding a tag-only even-length mode makes the global bank audit NP-complete while preserving the hitting-tape equivalence at odd lengths. Proof: https://github.com/j15marti/pvsnp/blob/main/research/bank_alignment.md

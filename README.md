@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## When an audit reduction must generate hitting tapes
+
+[U3909–U3910](research/bank_alignment.md). A legal length-aligned SAT-tag audit reduction at the specified parameter is equivalent to constructing hitting tapes for the embedded machine. A separate easy length class can make the global audit NP-complete without constructing tapes for the hard lengths.
+
 ## Addresses chosen by witnesses and earlier answers
 
 [U3904–U3908](research/feedback_addresses.md) · [Checks](research/check_feedback_addresses.py). For t successive lookups with r-bit addresses, the adaptive cost above the coded core is between tr−1 and tr. Independent cores contribute a product of fixed-witness coverage probabilities to a randomized bound. Static shared-circuit and checkpoint bounds hold on the same input law. An explicit acyclic network still permits polynomial evaluation after core search.
