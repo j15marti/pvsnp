@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Composition with a shared selector
+
+[U3864–U3867](research/shared_selector.md) · [Checks](research/check_shared_selector.py). Exact Walsh granularity for disjoint composition and field masks sharing one selector. Symbolic recovery is efficient for logarithmic blocks. The note bounds repeated pivot charges, tests local oracle gates and sharpens two-sided transfer for independent rows.
+
 ## Keeping the whole verifier after gate deletion
 
 [U3859–U3863](research/deep_leaf.md) · [Checks](research/check_deep_leaf.py). A symbolic deletion path adds c+n ANDs to the full parity-request decision cost and 2c+1 to core witness cost in the one-coefficient field layout. A two-sided counterexample, a witness-hull formula and a fully sensitive tagged input delimit the result.

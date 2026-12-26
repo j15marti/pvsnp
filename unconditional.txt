@@ -17848,3 +17848,11 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3862] Core Walsh identity (U3856). The denominator reaches the pin-count cap D+q precisely for an odd number of inputs with full-dimensional witness hulls, achievable by formatting. Proof: https://github.com/j15marti/pvsnp/blob/main/research/deep_leaf.md
 
 [U3863] Sensitive tagged field layout (U3858 U3862). One YES input of a modified uniform layout forces every raw non-header bit under exact literal acquisition. Proof: https://github.com/j15marti/pvsnp/blob/main/research/deep_leaf.md
+
+[U3864] Exact Walsh granularity composition (U3856 U3859). For disjoint nonconstant blocks the maximum outer coefficient denominator exponent plus the corresponding inner exponents gives the exact composed exponent. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shared_selector.md
+
+[U3865] Shared selector (U3860 U3864). For k private field blocks using one selector, XOR adds c+kn above decision cost and c+k(c+1) above core witness cost, with k-1 additional gates guaranteed for AND or OR. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shared_selector.md
+
+[U3866] Uniform extraction and pivot ceiling (U3859 U3865). Logarithmic blocks admit efficient repeated XOR or OR recovery, single-pivot charges telescope within the input dimension, and q free local calls of arity r cost at most q(r-1) in the guarantee. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shared_selector.md
+
+[U3867] Joint exceptional space (U3857 U3861). For 3p>2+δ two-sided static mixtures transfer d gates at core success p/(2-p+δ), including the independent-row Hankel schedule. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shared_selector.md
