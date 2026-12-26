@@ -17954,3 +17954,11 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3915] Paired feedback ports (U3913 U3914). Four-port tables with each offset used at two distinct sites simulate Boolean verifiers with exact logical witness counts, giving a Pi_2^P-complete universal audit. Proof: https://github.com/j15marti/pvsnp/blob/main/research/cyclic_offsets.md
 
 [U3916] Total paired families (U3915). Efficient deterministic solution of every uniform total family is equivalent to FP solvability of TFNP, with the unique version equivalent to P = UP intersect coUP. Proof: https://github.com/j15marti/pvsnp/blob/main/research/cyclic_offsets.md
+
+[U3917] Two-port paired feedback (U3914 U3915). Unary sites allow polynomial pointwise solution, while two ports preserve arbitrary verifier witnesses bijectively even at polynomial pair distance in the site graph. Proof: https://github.com/j15marti/pvsnp/blob/main/research/dense_cut.md
+
+[U3918] Absolute cut failures (U3665 U3917). A zero-or-half acceptance gap compiles to empty or fewer than 2^h failures among 2^(h^a) choices for any fixed integer a >= 2 with accepting input recovery. Proof: https://github.com/j15marti/pvsnp/blob/main/research/dense_cut.md
+
+[U3919] Quantifiers for dense search (U3916 U3918). Deterministic solution on all dense descriptions characterizes easy PromiseRP, fixed total families characterize FP solvability of TFZPP, and consensus projection on the latter characterizes P = ZPP. Proof: https://github.com/j15marti/pvsnp/blob/main/research/dense_cut.md
+
+[U3920] Dense nonuniform lists and oracle limit (U3811 U3918). A common linear-length list of trials suffices nonuniformly at each input length, while L oracle queries per choice can be forced to miss on at least min(2^k,floor(2^(r-1)/L)) of 2^k choices for some half-dense r-bit predicate. Proof: https://github.com/j15marti/pvsnp/blob/main/research/dense_cut.md

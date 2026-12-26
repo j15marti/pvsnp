@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Two-port feedback and dense witness search
+
+[U3917–U3920](research/dense_cut.md) · [Checks](research/check_dense_cut.py). Two ports suffice to preserve arbitrary witnesses even with distant paired offsets. With fewer than 2^h failed choices among 2^(h^a) for fixed a ≥ 2, one deterministic full solver for all promised descriptions is equivalent to easy PromiseRP. Fixed total families instead characterize deterministic solution of TFZPP. Polynomial-size nonuniform circuits suffice for the dense promise. No separation is claimed.
+
 ## Cyclic feedback and shared offsets
 
 [U3911–U3916](research/cyclic_offsets.md) · [Checks](research/check_cyclic_offsets.py). For explicit scalar tables, extension at every independent offset forces a unique polynomially computable solution by a linear change of variables and acyclic evaluation. The fraction of missing offsets has a sharp gap above zero. Paired external controls give a coNP-complete ring audit. Pairing feedback ports permits arbitrary verifier logic with four-port tables, preserving the number of logical witnesses. The resulting total-search equivalences do not separate complexity classes.
