@@ -17910,3 +17910,13 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3893] Exact leading cut rate and polynomial escape (U3892). For k=t independent feedback blocks the leading average cut rate is H2(1/4) per designated bit, and separate candidate scans solve every such instance in polynomial time. Proof: https://github.com/j15marti/pvsnp/blob/main/research/multicut_mask.md
 
 [U3894] Exact increment above coupled three-choice search (U3882 U3890 U3891). Compatibility edges yield an NP-complete restriction with exact live mask increment k(2t−log₂ t) at success above half, a core-preserving portfolio test and short-program transfers in both directions. Proof: https://github.com/j15marti/pvsnp/blob/main/research/multicut_mask.md
+
+[U3895] Hidden compatibility rows (U3872 U3894). Complementary row tests force exactly k(k−1) deterministic ANDs above the base CSP for search and decision even under a single shared control. Proof: https://github.com/j15marti/pvsnp/blob/main/research/hidden_compatibility.md
+
+[U3896] Exact saving under overlap (U3882 U3894 U3895). Identifying s distinct row products with eligible mask products gives deterministic cost C+D+m−s with unrestricted sharing and redesign. Proof: https://github.com/j15marti/pvsnp/blob/main/research/hidden_compatibility.md
+
+[U3897] Optimal matching-test success (U3895). At m−d static ANDs the exact average success is the maximum over d omitted rows of the expected (3/4) to the number of marked hits, attained deterministically. Proof: https://github.com/j15marti/pvsnp/blob/main/research/hidden_compatibility.md
+
+[U3898] Randomized compatibility extraction (U3874 U3897). Bounded size-bias coupling yields an exponential matching bound, forcing m−O(k) gates for constant success and allowing extraction of a smaller base mixture with explicit error loss. Proof: https://github.com/j15marti/pvsnp/blob/main/research/hidden_compatibility.md
+
+[U3899] Common matching test (U3883 U3891 U3898). On one YES frame a preselected portfolio has small aggregate success within the static, adaptive or multicut budgets, with an explicit polynomial escape. Proof: https://github.com/j15marti/pvsnp/blob/main/research/hidden_compatibility.md

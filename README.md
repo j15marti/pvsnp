@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Hidden compatibility and shared products
+
+[U3895–U3899](research/hidden_compatibility.md) · [Checks](research/check_hidden_compatibility.py). Hidden row edits add exactly k(k−1) deterministic ANDs to three-choice search and decision even under one shared control. Overlapping the edits with mask products saves exactly one gate per identification. On independent-control matching tests the optimal average success has an exact extremal formula and constant success requires k(k−1)−O(k) static ANDs. Polynomial preprocessing remains possible.
+
 ## Witness-selected columns and several checkpoints
 
 [U3890–U3894](research/multicut_mask.md) · [Checks](research/check_multicut_mask.py). Two opposite replays count interleaved data and polarity reads once across cuts. Independent blocks admit polynomial enumeration. Adding compatibility edges gives an NP-complete family with an exact mask increment of k(2t−log₂ t) ANDs above one-hot core search at live success above half. The unrestricted core cost remains open.
