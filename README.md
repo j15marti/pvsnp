@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Outer shifts and randomized witness generation
+
+[U3832–U3834](research/masked_diagonals.md) · [Checks](research/check_masked_diagonals.js). The existing masked verifier exposes 2R−2+L−a independent bilinear forms. This increases the additive exact AND bound and gives a success-preserving randomized transfer. Separate bounds cover timeouts and zero-error adaptive controllers.
+
 ## When a parity test cannot be replaced by existence
 
 [U3830–U3831](research/crossing_context.md) · [Checks](research/check_crossing_context.js). One unique-witness context exposes exponentially many false proposals for a menu of compressed crossing tests even after cancellation within each cut. The same instance can carry the masked verifier bounds. Direct verification remains polynomial.

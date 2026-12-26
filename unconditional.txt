@@ -17784,3 +17784,9 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3830] Common crossing context after internal cancellation. For two crossing summands of ranks r,s in their respective cuts, at most (r+s)t pins have fewer than t false tuples surviving both sides of a unique-witness test. Proof: https://github.com/j15marti/pvsnp/blob/main/research/crossing_context.md
 
 [U3831] Masked common crossing test (U3824 U3825 U3828 U3829 U3830). A common pin can simultaneously carry the restricted probe and nonlinear cheap-success exclusions for a fixed portfolio, without requiring general solvers to enumerate false proposals. Proof: https://github.com/j15marti/pvsnp/blob/main/research/crossing_context.md
+
+[U3832] Outer shifts in the original masked frame (U3828 U3829). The full answer affinely exposes D=2R−2+L−a independent bilinear forms on the same input banks, with a counting NAND roles. Proof: https://github.com/j15marti/pvsnp/blob/main/research/masked_diagonals.md
+
+[U3833] Success-preserving randomized output deletion (U3774 U3828 U3829 U3832). Hankel rank counting and reverse substitution transfer D−d+1 ANDs above the core minimum at the same success s whenever s exceeds beta_R(d). Proof: https://github.com/j15marti/pvsnp/blob/main/research/masked_diagonals.md
+
+[U3834] Timeout and expected-cost transfer (U3811 U3824 U3829). For adaptive affine controllers, cheap success transfers to a smaller core parity budget with explicit error and zero-error expected cost pays R extra. Proof: https://github.com/j15marti/pvsnp/blob/main/research/masked_diagonals.md
