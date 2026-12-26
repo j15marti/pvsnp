@@ -17814,3 +17814,11 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3845] Witness requests (U3844). Below C+nc+rn+c-n, specialization and gate deletion yield one core trace circuit handling every prescribed r-bit request. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shared_feedback.md
 
 [U3846] Feedback errors (U3844 U3843 U3824). Explicit failure probability for low-rank implementations transfers nc+rn-r gates at high success and gives a simultaneous probe test. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shared_feedback.md
+
+[U3847] Witness pattern cost (U3844 U3845 U3833). For n>=2r^2+2r full positions cost at least C+K+(r-d)(c+1) for common surjective linear projection dimension d, with the affine hull bound and exact affine appendages for n>=4r. Proof: https://github.com/j15marti/pvsnp/blob/main/research/pattern_cost.md
+
+[U3848] Wider request extraction (U3845 U3847). For n>=2r^2+2r a circuit below C+K+c+1 yields one prescribed-witness circuit after saving at least K gates. Proof: https://github.com/j15marti/pvsnp/blob/main/research/pattern_cost.md
+
+[U3849] Two-thirds feedback transfer (U3843 U3846 U3824). For n>=8r^2+28r+54 and p>=2/3 input-independent full-position portfolios require at least C_p+K-r-2 ANDs in maximum cost, with a same-input probe test. Proof: https://github.com/j15marti/pvsnp/blob/main/research/pattern_cost.md
+
+[U3850] Row parity projection (U3844 U3847). One parity per X,Y,T row with nonzero product masks and independent masks within each correction bank still requires n+r ANDs, additive to C if the accepting core trace is retained. Proof: https://github.com/j15marti/pvsnp/blob/main/research/pattern_cost.md

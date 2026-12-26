@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Witness restrictions, two-thirds success and row parities
+
+[U3847–U3850](research/pattern_cost.md) · [Checks](research/check_pattern_cost.py). In the shared feedback construction, each independent affine restriction on appended witness bits costs exactly c+1 additional ANDs for n ≥ 4r. Larger banks give a bound for general pattern sets and a two-thirds randomized transfer. A separate bound survives one fixed parity per row.
+
 ## Several feedback controls on one pair of banks
 
 [U3844–U3846](research/shared_feedback.md) · [Checks](research/check_shared_feedback.py). For full positions, jointly choosing r witness bits still costs at least rn ANDs beyond the core and one nc product matrix. A circuit within the strict gap c−n of this lower bound also solves every prescribed witness-bit request.
