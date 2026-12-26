@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Addresses chosen by witnesses and earlier answers
+
+[U3904–U3908](research/feedback_addresses.md) · [Checks](research/check_feedback_addresses.py). For t successive lookups with r-bit addresses, the adaptive cost above the coded core is between tr−1 and tr. Independent cores contribute a product of fixed-witness coverage probabilities to a randomized bound. Static shared-circuit and checkpoint bounds hold on the same input law. An explicit acyclic network still permits polynomial evaluation after core search.
+
 ## Selecting hidden rows adaptively
 
 [U3900–U3903](research/addressed_rows.md) · [Checks](research/check_addressed_rows.py). A core witness bit controls every addressed target. Independent address tests have an exact static success curve and cost n(n−1) ANDs above unrestricted core search. Adaptive control and nonlinear work require n log₂ n up to lower-order terms even for inverse-polynomial success. A common-input memory bound coexists with polynomial address decoding.

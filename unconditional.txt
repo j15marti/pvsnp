@@ -17928,3 +17928,13 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3902] Adaptive row selection (U3883 U3900). A rank and path-mass count forces log₂ K minus O(log² N) charged ANDs and binary questions for inverse-polynomial success on K=n^n address tuples or K=n! permutations. Proof: https://github.com/j15marti/pvsnp/blob/main/research/addressed_rows.md
 
 [U3903] Same-extension test above each core (U3891 U3901 U3902). Every YES core admits a single extension with small aggregate cheap success across a preselected portfolio under the static, adaptive or multicut budgets, while row decoding is polynomial. Proof: https://github.com/j15marti/pvsnp/blob/main/research/addressed_rows.md
+
+[U3904] Witness and answer feedback (U3811 U3895 U3900). An NP-complete single frame makes the actual lookup addresses depend on a multivalued coded witness and earlier answers, with unique extension per core witness. Proof: https://github.com/j15marti/pvsnp/blob/main/research/feedback_addresses.md
+
+[U3905] Adaptive extraction above a coded core (U0234 U3883 U3904). For t lookups of r-bit words the exact worst-YES adaptive depth increment is between tr−1 and tr, attaining tr for unique core answers. Proof: https://github.com/j15marti/pvsnp/blob/main/research/feedback_addresses.md
+
+[U3906] Independent-core product test (U3902 U3905). Under affine YES input laws the adaptive charge for inverse-polynomial success includes the sum of negative log fixed-witness coverage probabilities up to a logarithm-squared loss. Proof: https://github.com/j15marti/pvsnp/blob/main/research/feedback_addresses.md
+
+[U3907] Static feedback estimates (U3882 U3901 U3904). Tree indicators permit t(m−1−r) deterministic gate deletions above the coded core, and averaging character sums bounds randomized success with feedback. Proof: https://github.com/j15marti/pvsnp/blob/main/research/feedback_addresses.md
+
+[U3908] Common input under feedback (U3891 U3906 U3907). Single-checkpoint replay combines with the adaptive and static estimates for a fixed portfolio, while acyclic evaluation after core search remains polynomial. Proof: https://github.com/j15marti/pvsnp/blob/main/research/feedback_addresses.md
