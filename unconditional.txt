@@ -17838,3 +17838,13 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3857] Conditioned scalar deletion (U3853 U3833 U3835). Pivoting the augmented bank transfers d gates above the one-sided core at success p minus the slope concentration bound, with exact preservation for a restricted union of pivot spaces. Proof: https://github.com/j15marti/pvsnp/blob/main/research/last_bank.md
 
 [U3858] Joint control and bank traffic (U3854 U3817). One YES input in the field layout forces all 2c data and selector bits under exact literal access, with randomized expectation bounds. Proof: https://github.com/j15marti/pvsnp/blob/main/research/last_bank.md
+
+[U3859] Symbolic deletion by Walsh granularity (U3829 U3853 U3856). A forced scalar on one retained setting gives a deep operand-deletion path valid for all retained pins, allowing recovery of a reset or projected core. Proof: https://github.com/j15marti/pvsnp/blob/main/research/deep_leaf.md
+
+[U3860] Additive field control cost (U3851 U3855 U3859). The one-coefficient layout costs at least M(R)+c+n for decision and S+2c+1 for witness plus requested bit relative to witness-only S. Proof: https://github.com/j15marti/pvsnp/blob/main/research/deep_leaf.md
+
+[U3861] Two-sided scalar transfer (U3857 U3831). A positive-advantage transfer holds for 3p>2+2δ, but the direct near-preserving extension at two thirds fails for arbitrary verifier cores in the static mixture model. Proof: https://github.com/j15marti/pvsnp/blob/main/research/deep_leaf.md
+
+[U3862] Core Walsh identity (U3856). The denominator reaches the pin-count cap D+q precisely for an odd number of inputs with full-dimensional witness hulls, achievable by formatting. Proof: https://github.com/j15marti/pvsnp/blob/main/research/deep_leaf.md
+
+[U3863] Sensitive tagged field layout (U3858 U3862). One YES input of a modified uniform layout forces every raw non-header bit under exact literal acquisition. Proof: https://github.com/j15marti/pvsnp/blob/main/research/deep_leaf.md

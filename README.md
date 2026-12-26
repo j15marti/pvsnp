@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Keeping the whole verifier after gate deletion
+
+[U3859–U3863](research/deep_leaf.md) · [Checks](research/check_deep_leaf.py). A symbolic deletion path adds c+n ANDs to the full parity-request decision cost and 2c+1 to core witness cost in the one-coefficient field layout. A two-sided counterexample, a witness-hull formula and a fully sensitive tagged input delimit the result.
+
 ## What the last bank bit forces
 
 [U3855–U3858](research/last_bank.md) · [Checks](research/check_last_bank.py). Stopping one pivot early charges control dependence in a one-bit decision. Two explicit equal-rank layouts separate in cost. Conditioning on the requested parity gives a tunable one-sided success loss.
