@@ -17822,3 +17822,11 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3849] Two-thirds feedback transfer (U3843 U3846 U3824). For n>=8r^2+28r+54 and p>=2/3 input-independent full-position portfolios require at least C_p+K-r-2 ANDs in maximum cost, with a same-input probe test. Proof: https://github.com/j15marti/pvsnp/blob/main/research/pattern_cost.md
 
 [U3850] Row parity projection (U3844 U3847). One parity per X,Y,T row with nonzero product masks and independent masks within each correction bank still requires n+r ANDs, additive to C if the accepting core trace is retained. Proof: https://github.com/j15marti/pvsnp/blob/main/research/pattern_cost.md
+
+[U3851] Scalar parity request (U3829 U3844 U3850). A modified one-bit NP-complete decision admits M(F_k) >= M(F_j)+(k-j)c under unrestricted XOR-AND redesign, with a constructive elimination or failure test. Proof: https://github.com/j15marti/pvsnp/blob/main/research/scalar_query.md
+
+[U3852] Overlapping rows (U3851). The guaranteed increments telescope to stacked input rank, while fixed layouts of equal rank include both cheap and counting-hard trilinear restrictions. Proof: https://github.com/j15marti/pvsnp/blob/main/research/scalar_query.md
+
+[U3853] Random scalar deletion (U3829 U3833 U3835 U3851). Random operand pivots and Hankel counts yield a two-thirds decision floor, same-success witness transfer and one-sided core transfer at half the success. Proof: https://github.com/j15marti/pvsnp/blob/main/research/scalar_query.md
+
+[U3854] All-sensitive YES input (U3851 U3817). At n=m+1 one scalar-query YES input requires every raw bank bit for exact literal access, with expected bounds for randomized algorithms. Proof: https://github.com/j15marti/pvsnp/blob/main/research/scalar_query.md

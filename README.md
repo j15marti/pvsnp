@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## A one-bit decision with removable inputs
+
+[U3851–U3854](research/scalar_query.md) · [Checks](research/check_scalar_query.py). A parity request changes the acceptance test of the feedback construction. Even with one decision bit, removing k independent rows of width c saves at least kc ANDs. The note treats overlapping rows, two-thirds success and a single YES input requiring every raw bank bit. The recurrence is additive in independent input dimensions.
+
 ## Witness restrictions, two-thirds success and row parities
 
 [U3847–U3850](research/pattern_cost.md) · [Checks](research/check_pattern_cost.py). In the shared feedback construction, each independent affine restriction on appended witness bits costs exactly c+1 additional ANDs for n ≥ 4r. Larger banks give a bound for general pattern sets and a two-thirds randomized transfer. A separate bound survives one fixed parity per row.
