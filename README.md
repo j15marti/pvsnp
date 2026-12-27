@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Case B: Sharp prediction thresholds for unique 3-SAT
+
+[LaTeX manuscript](latex/Case_B_Prediction_Thresholds.tex). For fixed polynomial coverage, the common-outlier prediction property above the square-root logarithmic threshold is equivalent to RP ≠ NP. With unrestricted abstention, a universal inverse-polynomial prediction guarantee at score Ω((log V)^p), p ≥ 1, implies a randomized one-sided 3-SAT algorithm with time 2^{O(n^{1/(2p)})}, plus polynomial input processing. Matching prediction bounds for the specified constant-depth circuit model do not transfer to unrestricted solvers. The general lower bound and P versus NP remain open.
+
 ## Alternating compression and amplification of SAT search
 
 [U3921–U3925, LaTeX](latex/alternating_compression_amplification_2026-12-26.tex) · [PDF](latex/alternating_compression_amplification_2026-12-26.pdf) · [References](latex/alternating_compression_amplification_2026-12-26.bib) · [Finite checks](research/check_alternating_compression_amplification.py). For any fixed 0 &lt; γ &lt; 1, compressed history retains O(N^γ) bits for deterministic programs or O(N^γ log N) bits with a charged random tape bank. Reaching low mass at arbitrarily large horizons for every fixed polynomial clock characterizes P ≠ NP, or RP ≠ NP in the randomized version. If contraction stalls, short-program enumeration or sampling gives uniform coverage without sampling from the conditional survivor distribution. Unconditional all-weight contraction is proved for sublinear bit access only. Replay and source-free witness-recovery counting delimit compression. The all-polynomial same-horizon forcing step remains open.
