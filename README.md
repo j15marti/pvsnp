@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Same-length OTR-5 activation and restoration
+
+[Proof](research/otr5_activation.md) · [Checks](research/check_otr5_activation.py). Switching m reserved pairs costs between m−5 and m extra AND gates at half success. Both lengths stay fixed. The matching upper bound limits recursive contraction.
+
 ## Overlapping subset products in one circuit
 
 [Proof](research/otr5_subset.md) · [Checks](research/check_otr5_subset.py). Two-control search admits simultaneous elimination of M−5 AND gates at half success. The note compares raw data length, explicit sparse OTR-5 length and a succinct selector.
