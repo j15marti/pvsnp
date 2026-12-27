@@ -1,0 +1,29 @@
+# Same-length OTR-5 activation and the price of restoring the layout
+
+[Checks](check_otr5_activation.py) · [Local labels](OTR-5.tex) · [Distributional pivot method](../latex/routed_contraction.tex)
+
+## Fixed format
+
+Fix a polynomially checkable core relation at one length with a nonempty YES domain. Use U3821 on its verifier, pinning the core input in fixed roles by constant opcodes and giving each free witness bit a two-block choice. Pinning can use a single constant block whose word and value bit depend affinely on the pin. Include two witness coordinates u,v, padding if necessary. Let h count core roles including the final acceptance check. Reserve 2s more roles before the check, in s pairs. All headers and widths use the final x=h+2s from the start. Append 2x^2 alternating padding bits as in U3822. The blocks and candidate positions stay fixed throughout. The marker proof is unchanged: each word is five bits, adjacent guards and complemented headers prevent a shifted ten-one run, and padding is alternating.
+
+Each pair gets independent raw bits a_i,b_i. Write c=u XOR v. In the first role offer both proposed values at the usual two starts, using the same operands u,v and word 01100 or 10010 according to a_i. This forces A_i=a_i XOR c. In the second role also offer both values with operands A_i,0. Inactive pairs use word 00000 or 11110 according to b_i, forcing T_i=b_i. Active pairs use 00000 or 00110 according to b_i, forcing T_i=b_i A_i. Thus both layouts encode both pins, and every changed frame bit is constant or affine in one pin. This is the mixed bit of G(p,q)=pq b_i(a_i XOR u XOR v) in the GCR-7 interface. The two witness bits enter through a single parity. No claim about independent two-control routing is made.
+
+Every core witness has one extension. Extraction of role values from binary positions is affine by a differing bit of the two possible starts. Conversely encoding either fixed start from a value is affine. All x positions are returned even before activation. The input and output widths are exactly unchanged. This construction starts with reserved roles, not an arbitrary already occupied frame.
+
+## Two-sided incremental cost
+
+Let C_j be minimum worst-tape binary AND count for an input-independent distribution of XOR/AND circuits returning a full selection with success at least 1/2 on every YES input of this template, with the first j pairs active. Affine operations and retention are free. Use either logical pins or the physical frames: substitution and extraction of the pins are affine in each fixed template. Then for 0<=j<=j+m<=s,
+
+    C_j + max(0,m-5) <= C_(j+m) <= C_j + m.
+
+The upper bound rewrites the changed opcodes to the inactive template, runs its solver and replaces only the m new T positions with b_i A_i. This costs one AND per pair and preserves every success. Deactivation conversely costs zero by setting T_i=b_i. Both preserve the original witness.
+
+For the stronger lower bound write the m new proposed T bits as L+MG, affine in inputs and formal AND labels. If rank M<=m-5, take five independent left null vectors. Fix all inputs except the m new pairs. For each of the two guesses of c, five independent parities of the products a_i b_i must equal affine predictions. The probability on uniform new pairs is at most (3/4)^5 for each guess. Indeed each nonzero combination using t products has absolute sign bias at most 2^(-t) after adding any affine form: factor over the disjoint pairs. Restricting coefficient words to five pivot coordinates gives all five-bit strings, and their full weights dominate the pivot weights. Expanding the equality indicator gives 2^(-5)(1+1/2)^5. Union over c without conditioning costs a factor of two. Hence bad tapes succeed with probability at most 243/512 < 1/2 for each fixed remaining YES input.
+
+Keep tapes with rank at least m-4. Their mass a is independent of inputs and at least 13/269 by averaging. Conditional success for every remaining YES input, averaged over uniform new pairs, is at least (1/2-(1-a)243/512)/a >= 1/2. Hardwire those pairs. The successful equations L+MG=ab+b c involve one additional control c, itself affine in formal labels and remaining inputs. Substitution changes the matrix by rank at most one. Pivot from latest gate to earliest to replace at least m-5 labels with affine functions of earlier nonpivots and inputs. Topological induction preserves every successful computation, including shared gates. For the inactive target ignore its actual new pins during this simulation and regenerate its A_i,T_i from actual pins and the recovered witness for free. This restores every target input, not only the hardwired slice. For m<=5 use free deactivation. Conditioning is a distributional statement, not a claim of uniform time savings.
+
+## Multiplicative test and reverse direction
+
+Writing q=C_(j+m), a certified saving of alpha q requires m>=alpha q, and m>=alpha q+5 suffices. For comparison with C_j, a factor 1+alpha requires m>=alpha C_j. Thus for alpha=1/log2 N one needs q<=s log2 N. The same-length chain obeys C_s-C_0<=s in total, regardless of grouping. If C_0>0 then t successive factor-(1+alpha) increases require t<=log(1+s/C_0)/log(1+alpha). Reusing the same slots in a cycle cannot give strict net decrease of minimum cost. An output-preserving affine reduction that reactivated a block for free would contradict the lower bound for m>=6. More generally any reactivation using the old solver once and g extra ANDs must pay g>=m-5 in this model.
+
+For sparse N>=2x^2 the reserve is at most sqrt(N/8). Thus this particular activation cannot give a universal 1/log N fractional saving once q exceeds sqrt(N/8) log2 N. The result neither rules out a different extension nor upper bounds the hard core. It holds whether P=NP or not. The active answer cost is additive on top of the core and the active decision bit is unchanged.
