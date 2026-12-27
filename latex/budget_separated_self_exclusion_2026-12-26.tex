@@ -1,0 +1,248 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Open target}
+\newcommand{\Pcl}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\FP}{\mathsf{FP}}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\DTIME}{\mathsf{DTIME}}
+\newcommand{\NTIME}{\mathsf{NTIME}}
+\newcommand{\SIZE}{\mathsf{SIZE}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Fail}{\operatorname{Fail}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{Budget-Separated Self-Exclusion:\\A Constructive Diagonal and Terminal-Certificate Barriers}
+\author{P versus NP Research Program}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct, for every fixed polynomial clock, a single input and a unique polynomial-time-verifiable witness that defeats every logarithmically short deterministic program at that clock. The construction is unconditional, but the verifier depends on the clock and is not a fixed SAT verifier. We isolate a budget-preserving reduction criterion that would yield $\Pcl\ne\NP$ if proved for ordinary SAT. We also prove quantitative terminal-certificate obstructions: under $\Pcl=\NP$, no fixed verification exponent can certify failures of all clocked candidate SAT solvers, even on an explicitly uniquely satisfiable family with a known constant witness. An analogous obstruction survives arbitrary nonuniform bounded-fan-in verifier circuits. Finally, the one-common-SAT-instance target has an exact two-direction characterization and an NP existence oracle at each fixed clock. We do not prove or assume the missing budget-preserving reduction, so the general separation remains open.
+\end{abstract}
+
+\section{Model and the quantifier to be separated}
+Fix a conventional universal deterministic interpreter $U$ with polynomial simulation overhead. For the explicit quantitative time statement in Section~\ref{sec:time} choose an efficient multitape implementation with $O(t\log(t+2))$ overhead for each fixed simulated program. All diagonal clocks refer to actual steps of $U$. A program is a binary payload; invalid payloads fail. Arbitrary internal computation, sharing, revisiting input and retention within the clock are allowed. All formula lengths below count encoded bits, not merely variables or clauses. Use an ordinary explicit CNF encoding, allowing repeated clauses, with a polynomial-time verifier and at most $N$ occurring variables at encoded length $N$. We can renumber variables before encoding. A legal returned assignment must have the declared length and satisfy the displayed formula.
+
+For integer $d\ge1$ and $N\ge2$, let
+\[
+ \ell(N)=\lfloor\log_2N\rfloor,\qquad
+ \mathcal P_N=\{p\in\bits^*:|p|\le\ell(N)\},\qquad
+ B_d(N)=N^d .
+\]
+The menu is fixed before choosing an input. Its cardinality
+$M_N=2^{\ell(N)+1}-1$ lies between $N$ and $2N-1$.
+Write $\operatorname{out}_{d,N}(p,x)$ for the complete output of $U(p,x)$ within $B_d(N)$ steps, or $\bot$ on timeout or invalid execution.
+
+The desired SAT claim is
+\begin{equation}\label{eq:target}
+ \forall d\ \forall N_0\ \exists N\ge N_0\ \exists F\in\SAT:
+ |F|=N\ \wedge\ 
+ \forall p\in\mathcal P_N\;\Fail_d(p,F).
+\end{equation}
+Here $\Fail_d(p,F)$ means that the clocked output is not a valid satisfying assignment of $F$. A single $F$ must defeat the entire menu at its actual encoded length. It is not sufficient to defeat a program on an earlier input that is subsequently altered. We do not require candidate programs to be correct globally.
+
+The prior alternating-compression note~\cite{prior} establishes small retained survivor states and a multi-challenge contraction characterization. This note instead constructs a single common diagonal at a fixed clock and prices its attempted transfer to a fixed verifier.
+
+\section{A constructive single-input diagonal}\label{sec:diag}
+
+\begin{theorem}[Unconditional clock-separated witness generation]\label{thm:diag}
+For every fixed $d$ there is a deterministic polynomial-time relation $R_d(x,w)$ with a unique witness of length $M_N$ on each input $x=1^N$, $N\ge2$. No program $p\in\mathcal P_N$ returns that witness on $1^N$ within $N^d$ interpreter steps. The unique witness is constructible in polynomial time for that same fixed $d$.
+\end{theorem}
+\begin{proof}
+List $\mathcal P_N$ canonically as $p_1,\ldots,p_{M_N}$. Compute the clocked outputs $o_i=\operatorname{out}_{d,N}(p_i,1^N)$, and define a vector
+\[
+ D_d(N)_i=
+ \begin{cases}
+  1-(o_i)_i,&o_i\in\bits^{M_N},\\
+  0,&\text{otherwise}.
+ \end{cases}
+\]
+Every valid-length output from program $p_i$ disagrees with $D_d(N)$ at coordinate $i$. Invalid-length outputs and timeouts already fail. Let $R_d(x,w)$ hold exactly when $x=1^N$ for $N\ge2$ and $w=D_d(N)$. Reject other inputs. Simulate the fixed interpreter for $N^d$ steps for each of fewer than $2N$ payloads, with the relevant clock and output processing charged. Since $d$ is fixed, this takes polynomial time; the exponent is allowed to depend on $d$. Recompute and compare to verify $w$. Existence and uniqueness are immediate. No assumption about $\Pcl$ versus $\NP$ is used.
+\end{proof}
+
+This proves a genuine budget-separated construction, not merely a lower bound for restricted queries. Every fixed program eventually belongs to the menu. It also proves that a common failure is compatible with a polynomial-time witness algorithm: the algorithm computing $D_d$ is not required to fit the smaller clock. The relation varies with $d$. Its verifier already performs essentially the diagonal computation; it is not a fixed-exponent SAT verifier. In particular, the theorem is consistent with $\Pcl=\NP$.
+
+\begin{proposition}[Budget-preserving transfer criterion]\label{prop:transfer}
+Fix a target SAT clock $m^k$, where $m$ is the actual SAT encoding length. Suppose for some integer $d$ a uniform encoder $E_d$ and decoder $J_d$ satisfy the following conditions on every sufficiently large $N$:
+\begin{align*}
+ &F_N=E_d(1^N)\in\SAT,\\
+ &\forall a\in W(F_N),\qquad J_d(1^N,F_N,a)=D_d(N).
+\end{align*}
+Suppose also that computing $E_d$, invoking a fixed correct SAT solver within its $|F_N|^k$ clock, and running $J_d$ together cost at most $N^d$ interpreted steps for all sufficiently large $N$. Then no such correct SAT solver exists. In particular, establishing this criterion for every target $k$ would separate $\Pcl$ and $\NP$.
+\end{proposition}
+\begin{proof}
+If such a solver existed, hardwire its code, $E_d$ and $J_d$ into a fixed program $p$. On $1^N$, this program returns $D_d(N)$ within $N^d$ steps for every sufficiently large $N$. Its fixed description eventually has length at most $\ell(N)$, contradicting Theorem~\ref{thm:diag}. If $\Pcl=\NP$, standard SAT prefix search yields a fixed polynomial-time witness solver, with its interpreted clock bounded by $m^k$ for some $k$ on sufficiently large inputs. Finitely many small lengths can be handled by a fixed lookup or direct solution; the total composition cost must include that case. Thus a criterion valid for every $k$ rules out this consequence of $\Pcl=\NP$.
+\end{proof}
+
+For example, if encoding and decoding require $O(N^a)$ time, $|F_N|=O(N^b)$, and composition overhead is only polylogarithmic, a sufficient strict exponent margin is
+\[
+                     \max\{a,bk\}<d.
+\]
+More generally the measured interpreted cost, including all overhead, is the condition in Proposition~\ref{prop:transfer}. The decoder is given the source input and the final encoded formula; nothing is treated as hidden free advice.
+
+\paragraph{Why direct encodings do not close the criterion.}
+A Cook--Levin conversion of $R_d$~\cite{cook,levin} produces a satisfiable formula whose witnesses project to $D_d(N)$. But the conversion simulates a verifier using $N^d$-step runs of the menu. Its ordinary tableau size and construction time grow polynomially with this larger clock. That construction does not supply the strict exponent margin above. Alternatively, compute $D_d(N)$ first and pin it using unit clauses. The resulting formula is compact and uniquely satisfiable, but its construction has already computed the diagonal and the displayed units reveal the answer. The original guarantee concerned programs on $1^N$, not on the changed formula. Neither encoding establishes a lower bound for actual SAT input length.
+
+\section{One common SAT instance: both directions}\label{sec:common}
+
+For a fixed $d$, let $H_d(N,F,a)$ be the following deterministic predicate: $F$ is a legal length-$N$ encoding, $a$ is a valid witness, and no program in $\mathcal P_N$ returns a verified satisfying assignment within $N^d$ steps on $F$. The parameter $N$ is supplied in unary, so verification is polynomial for fixed $d$. The tuple contains an actual witness and does not require checking uniqueness.
+
+\begin{theorem}[Single-instance equivalence]\label{thm:common}
+Claim~\eqref{eq:target} is equivalent to $\Pcl\ne\NP$. Furthermore, for each fixed $d$, the NP search problem of finding $(F,a)$ satisfying $H_d(N,F,a)$, or correctly reporting that no such pair exists, is solvable by a deterministic polynomial-time algorithm with an NP oracle.
+\end{theorem}
+\begin{proof}
+Assume $\Pcl=\NP$. A fixed witness solver $p_*$ is obtained by repeated SAT tests on prefixes followed by verification. Choose $d$ large enough to cover its interpreted running time. For all sufficiently large $N$, $p_*\in\mathcal P_N$ and it succeeds on every satisfiable length-$N$ input within the clock. Hence \eqref{eq:target} is false.
+
+Conversely, negate \eqref{eq:target}. There are fixed $d,N_0$ such that every satisfiable input $F$ of any length $N\ge N_0$ has at least one successful program in $\mathcal P_N$. Enumerate the menu on the actual input, terminate acceptingly only on a verified witness, and otherwise reject. The total simulation and verification cost is polynomial for fixed $d$. On unsatisfiable formulas no candidate passes verification. Handle the finitely many smaller lengths by exhaustive search. This decides SAT in $\Pcl$, implying $\Pcl=\NP$.
+
+For the search assertion, the language $\{1^N:\exists(F,a)\ H_d(N,F,a)\}$ is in $\NP$: the witness has polynomial length, and the finite menu can be checked in polynomial time. Use NP prefix-extension queries on $(F,a)$, including a fixed padding convention for the witness bits. An initial negative query certifies that the search relation is empty. A positive answer yields a concrete witnessed common outlier by polynomially many queries. All oracle queries concern a polynomially verifiable predicate.
+\end{proof}
+
+\paragraph{Consequences of the two assumptions.}
+Under $\Pcl=\NP$, the existence-search oracle can be implemented in polynomial time for every fixed $d$, but for some $d$ there are no common failures at sufficiently large horizons. The existence of an efficient search procedure does not prove that its search relation is nonempty. Under $\Pcl\ne\NP$, common failures exist at arbitrarily large horizons for every fixed $d$. Exhaustive search is then a total computable procedure (with a distinguished no-instance outcome at empty horizons), but polynomial-time construction does not follow. This is a one-instance statement, not just a collection of incompatible failures on different inputs.
+
+\begin{proposition}[Same-horizon witnessed replay]\label{prop:replay}
+Fix $d$. Suppose a deterministic constructor on input $1^N$ produces a length-$N$ satisfiable formula and one valid witness on its successful horizons. If a fixed program can replay the constructor, compare its output formula to its actual input, and return that witness within $N^d$ interpreter steps on all sufficiently large successful horizons, then no sufficiently large successful horizon yields a common failure in~\eqref{eq:target}.
+\end{proposition}
+\begin{proof}
+On any input $F$ of length $N$, run the constructor on $1^N$. If its produced formula equals $F$, return the retained witness; otherwise output failure. The fixed program eventually belongs to $\mathcal P_N$. At each successful horizon it solves the constructor's actual formula within the clock. This is a contradiction to common failure.
+\end{proof}
+This extends the relevance of replay to the single-instance diagonal. Random seed families must additionally charge seed recovery or enumeration; this proposition makes no assumption that exponential seed banks can be enumerated.
+
+\section{Terminal-event compression incurs a growing exponent}\label{sec:time}
+
+A candidate output or timeout is a small terminal event. A short description of that event need not give a short deterministic verification of its truth. To separate these notions, take a witnessed failure predicate
+\[
+ Q_{A,d}(F,a)=
+ [a\in W(F)]\ \wedge\ [\Fail_d(A,F)] .
+\]
+The witness $a$ in this predicate certifies that the formula is satisfiable; it is not a proof of the terminal failure. For fixed program $A$ and fixed $d$, $Q_{A,d}$ is a deterministic polynomial-time predicate by direct simulation.
+
+\begin{definition}[Terminal certificate at exponent $c$]
+For fixed $A,d$, a sound terminal verifier is a deterministic program $V$ satisfying
+\[
+ V(F,a,z)=1\;\Longrightarrow\; Q_{A,d}(F,a)=1 .
+\]
+A certificate guarantee at exponent $c\ge1$ requires that for every positive $Q_{A,d}(F,a)$, there is an accepting proof $z$ of length at most $C N^c$ whose verification takes at most $C N^c$ steps, for a constant $C$ independent of $N=|F|$. The programs $V$ and the constants may depend on $A,d$. Soundness applies to every accepting proof. One may also restrict both soundness and completeness to a specified explicit promised family of witnessed formulas.
+\end{definition}
+
+\begin{lemma}[Terminal universality on trivial YES instances]\label{lem:embed}
+For every $L\in\Pcl$ there is a fixed candidate program $A_L$ and some fixed clock $d$ whose witnessed failure predicate on an explicit linear-length, uniquely satisfiable CNF family equals membership in $L$ for all sufficiently large lengths.
+\end{lemma}
+\begin{proof}
+For $x=x_1\cdots x_n$, use two variables $u,v$ and the ordered formula
+\[
+ F_x=(u)\land(v)\land\bigwedge_{i=1}^n C_{x_i},
+ \qquad C_0=(u),\quad C_1=(v).
+\]
+Use a physical encoding retaining the order and repetitions, with fixed-width names and a fixed or linear-length header. Hence $|F_x|=\Theta(n)$ and the map has linear-time encoding and decoding. Every $F_x$ has the unique known witness $a_*=(1,1)$. Let $A_L$ read the encoded string, decide $L$, and output the invalid assignment $(0,1)$ if $x\in L$, and the valid assignment $(1,1)$ otherwise. On malformed/nonfamily inputs let it fail. For a sufficiently large fixed $d$ it terminates within $|F_x|^d$ steps on all sufficiently large family inputs. Thus $Q_{A_L,d}(F_x,a_*)=[x\in L]$ there. The terminal predicate can contain the full difficulty of $L$ even though the SAT task itself is trivial.
+\end{proof}
+
+\begin{theorem}[Two-direction compression characterization]\label{thm:char}
+The following statements are equivalent, up to fixed polynomial-overhead changes of machine model:
+\begin{align*}
+ &\exists c\ \forall A,d\ \exists V,C
+   \quad\text{with the terminal certificate guarantee at exponent }c;\\
+ &\exists h\qquad \Pcl\subseteq\NTIME(n^h).
+\end{align*}
+The implication from the first statement to the second needs only the explicit family in Lemma~\ref{lem:embed}. Either statement would imply $\Pcl\ne\NP$.
+\end{theorem}
+\begin{proof}
+Assume the first statement. For any $L\in\Pcl$, use Lemma~\ref{lem:embed}, construct $(F_x,a_*)$, nondeterministically guess a bounded certificate and simulate the fixed verifier with its clock. The guarantee and soundness give a nondeterministic decision procedure at exponent bounded by a fixed function of $c$, independent of $L$; repair finitely many exceptional lengths. This establishes the second statement.
+
+Conversely, each $Q_{A,d}\in\Pcl$ on ordinary paired inputs. If $\Pcl\subseteq\NTIME(n^h)$, choose a nondeterministic machine at that bound for each fixed $A,d$. Its sequence of nondeterministic branch choices is a certificate; a deterministic verifier simulates that branch, rejecting missing/invalid choices. Since the pair $(F,a)$ has length $O(N)$ for legal witnesses, a fixed polynomial-overhead simulation gives one exponent $c$ depending on $h$ and the model, not on $A,d$. Reject malformed witness encodings (on valid pairs the length condition holds). This gives the first statement.
+
+If $\Pcl=\NP$, the second statement contradicts the nondeterministic time hierarchy. Equivalently, the quantitative deterministic argument below gives a contradiction without invoking that hierarchy.
+\end{proof}
+
+\begin{theorem}[Quantitative missed-certificate theorem]\label{thm:time}
+Assume $\Pcl=\NP$. There is an integer $r\ge1$, independent of candidates and clocks, with the following property. For every fixed integer $c\ge1$ and integer $d\ge rc+3$, there is a fixed candidate $A$ on the two-variable family of Lemma~\ref{lem:embed} such that every sound terminal verifier $V$ and every constant $C$ miss infinitely many true witnessed failure events at the simultaneous bounds
+\[
+        |z|\le C N^c,\qquad T_V(F_x,a_*,z)\le C N^c .
+\]
+In particular, no certificate exponent fixed independently of $d$ suffices for unrestricted clocked candidate behavior.
+\end{theorem}
+\begin{proof}
+Consider one universal bounded acceptance language
+\[
+ \mathcal B=\{\langle V,y,1^T\rangle:
+       \exists z,\ |z|\le T,\ V(y,z)\text{ accepts within }T\text{ steps}\}.
+\]
+Use an ordinary effective machine encoding and a linear-overhead tuple encoding with unary $T$. This language is in $\NP$: guess at most $T$ bits and perform bounded universal simulation with polynomial overhead in the explicit input length. Under $\Pcl=\NP$, choose a deterministic decider taking $O(m^r)$ time on inputs of length $m$, for some integer $r\ge1$.
+
+Choose a language
+\[
+ L\in \DTIME(n^{rc+1})\setminus \DTIME(n^{rc}).
+\]
+It exists by the deterministic time hierarchy~\cite{hs,hierarchy}. Apply Lemma~\ref{lem:embed}. Our efficient fixed interpreter can run the chosen $A_L$ in $O(n^{rc+1}\log(n+2))$ time; the strict margin for $d\ge rc+3$ makes the clock large enough for all large $n$. Thus true witnessed failures agree with $L$ there.
+
+Fix a sound $V$ and constant $C$, and suppose it has bounded certificates on all but finitely many true events. On input $x$, construct $F_x$, set $y=(F_x,a_*)$, and ask the deterministic decider for $\mathcal B$ on
+$\langle V,y,1^{\lceil CN^c\rceil}\rangle$.
+We may round $C$ upward to an integer. This input has length $O(n^c)$ because $|F_x|=\Theta(n)$ and $V$ is fixed. It is computable in $O(n^c)$ time using a straightforward unary padding routine (or on a multitape machine using nested counters with amortized constant-time increments). Soundness gives rejection on nonmembers, while the assumed guarantee gives acceptance on all but finitely many members. A finite exception table, also covering any small-clock disagreements, yields an $O(n^{rc})$ decider for $L$, a contradiction. Consequently each given sound $V$ and $C$ misses infinitely many true events at the stated bounds. The missed event need not be the same for different verifiers.
+\end{proof}
+
+The constants or the accepting certificate are permitted to depend on the candidate, and the witness of the SAT input is already public. Thus the obstruction is about verifying the terminal computational event, not about hiding the SAT witness. The verifier need not reconstruct an entire transcript, but its simultaneous certificate-length and verification-time exponent cannot be bounded independently of the clock under the collapse assumption.
+
+\begin{corollary}[Constructive compression is even more restricted]\label{cor:construct}
+Unconditionally, there cannot be fixed exponents $g,c$ such that every fixed $A,d$ has a deterministic procedure of time $O(N^g)$ producing a correct accepting failure certificate on every true event, together with a sound $O(N^c)$ verifier on the produced proof. Here the generator terminates in its stated bound on all inputs, and the verifier is clocked at the stated bound on all generated proofs.
+\end{corollary}
+\begin{proof}
+For every $L\in\Pcl$, use Lemma~\ref{lem:embed}, compute a candidate certificate by the generator and then accept only if the clocked verifier accepts. Soundness and completeness decide $L$ in a fixed polynomial exponent independent of $L$ (including fixed simulation overhead). Finitely many exceptions are repairable. This contradicts the deterministic time hierarchy. No $\Pcl=\NP$ assumption is needed.
+\end{proof}
+
+\section{The nonuniform circuit version}
+
+The deterministic argument does not assume a restricted solver architecture. The following separate result shows why allowing arbitrary nonuniform verifier circuits does not bypass the fixed-exponent obstruction under $\Pcl=\NP$. Circuits are ordinary bounded-fan-in Boolean circuits; all gates and proof inputs are counted, and constants may be hardwired.
+
+\begin{lemma}[Fixed-degree circuit hierarchy under collapse]\label{lem:circhier}
+If $\Pcl=\NP$, then for every fixed integer $h\ge1$ there exists $L_h\in\Pcl$ requiring more than $n^h$ gates on every sufficiently large input length $n$.
+\end{lemma}
+\begin{proof}
+This is the counting and lexicographic-table argument behind fixed polynomial circuit lower bounds in the polynomial hierarchy~\cite{kannan}. For large $n$, let $m=\lceil(h+2)\log_2 n\rceil\le n$ and $t=2^m$. There are $2^t$ Boolean truth tables on $m$ bits but at most $2^{O(n^h\log n)}$ circuits with at most $n^h$ gates and $m$ inputs. Since $t\ge n^{h+2}$, some table is not computed by any such circuit.
+
+Given $1^n$ and a prefix $u$, the property that a length-$t$ table extending $u$ is not computed by any circuit of at most $n^h$ gates is a $\Sigma_2^P$ property. Guess the table, universally quantify over polynomial-length circuit encodings, and check all $t$ input positions in polynomial time for fixed $h$. Under $\Pcl=\NP$, $\Sigma_2^P=\Pcl$ (a coNP test is in P, then existential search is in NP). Consequently bitwise prefix queries construct the lexicographically first such table in polynomial time in $n$. Define $L_h(x)$ to be the entry indexed by the first $m$ bits of $x\in\bits^n$, with arbitrary decisions on the small exceptional lengths. This is in $\Pcl$. If a circuit with at most $n^h$ gates computed $L_h$ at length $n$, set its final $n-m$ inputs to zero. Allowing constants as free inputs, the restricted circuit would compute the hard table with no more gates, a contradiction.
+\end{proof}
+
+\begin{theorem}[Nonuniform certificate obstruction]\label{thm:circuits}
+Assume $\Pcl=\NP$. For every fixed integer $c\ge1$, there exists a clocked fixed candidate $A$ on the family $F_x$ such that, for each constant $C$, at all sufficiently large source lengths $n$, no Boolean circuit of size at most $C N^c$ with at most $C N^c$ free certificate inputs represents its witnessed failure on the entire family of length $N=|F_x|$ by existential acceptance. The circuit need not be uniformly constructible and may depend on $A,d,n$. It must be sound and complete on the family at that length.
+\end{theorem}
+\begin{proof}
+Under the assumption, SAT has polynomial-size deterministic Boolean circuits, say of size $O(s^r)$ on encodings of length $s$, for one fixed $r\ge1$. This follows by ordinary polynomial-time computation-to-circuit simulation of a fixed SAT decider.
+
+A proposed verifier circuit at length $N=\Theta(n)$ can be fed the bits of $F_x$ by wiring constants and the source bits $x_i$ (the encoding of Lemma~\ref{lem:embed} has fixed-size per-bit clauses); the supplied SAT witness is constant. If the verifier takes $z$ as certificate input, Tseitin-encode this circuit, leave $z$ and gate values existential, pin the input bits to $x$, and force its output to one. Using fixed-width indices at a fixed length, the resulting SAT encoding has size $s=O(n^c\log n)$, includes all proof variables, and its bit pattern as a function of $x$ is implementable by a circuit of size $O(s+n)$ (only the pinning signs depend on $x$). Compose with the SAT decision circuit at length $s$. The result computes the claimed terminal language with size $O(n^{cr}\log^r n+n^c\log n)$. Its constants may depend on $A,d,C$, but the exponent bound is fixed.
+
+Choose integer $h>(c+1)(r+1)$ and the language $L_h$ from Lemma~\ref{lem:circhier}. Embed $L_h$ in $A_{L_h}$ by Lemma~\ref{lem:embed} and take a sufficiently large fixed clock. On large family lengths a sound and complete verifier circuit would give a circuit computing $L_h$ of size at most $n^h$, for each fixed $C$ and all sufficiently large $n$. This contradicts Lemma~\ref{lem:circhier}. The argument places no restriction on the layout, sharing or uniform construction of the hypothesized verifier.
+\end{proof}
+
+\section{Alternating compression and amplification: exact remaining step}
+
+The unconditional diagonal computes different output obligations at different coordinates of one static witness. It permits arbitrary sharing by the attacked programs. The unresolved operation is a compiler whose final SAT input still has a sufficiently small size and whose witness decoder preserves those obligations without redoing the diagonal at the larger clock.
+
+A separate exact identity survives ordinary witness-set compression. If $W(F)$ is the decoded set of witnesses, choose a known solved witness $w\in W(F)$, append the blocking constraint $\bigvee_j(x_j\ne w_j)$, and compress by a transformation that preserves the projected witness set exactly. The next witness set is $W(F)\setminus\{w\}$. Induction conserves all earlier exclusions. It does not exclude the solver's answer to the new representation. For example the binary threshold families $W_t=\{x:\operatorname{val}(x)\ge t\}$ admit compact comparators and a solver returning the threshold $t$ at every satisfiable step. Removing that answer and compressing into the comparator at $t+1$ keeps the description polynomial for exponentially many rounds. The solver adapts; the last exclusion makes the formula unsatisfiable, not contradictory.
+
+The trace-based positive lemma is equally precise: if equal-length encodings $F,F'$ agree on every bit observed in a deterministic run on $F$, then the run on $F'$ is identical. If the unchanged answer is excluded in a satisfiable $F'$, the solver fails. But full input access removes the premise of this elementary construction. A compact relation or compact retained history is not a proof that the new actual input is indistinguishable.
+
+\begin{conjecture}[Budget-preserving ordinary-SAT reduction]\label{conj:compiler}
+For every integer target exponent $k$, prove the encoder, decoder and interpreted cost conditions of Proposition~\ref{prop:transfer} for some $d$.
+\end{conjecture}
+A proof would separate $\Pcl$ and $\NP$. Under $\Pcl=\NP$ it necessarily fails for the target exponent of a universal search solver. If we assume the open target is false, the direct diagonal and certificate barriers remain valid; no contradiction follows without an independent compression or reduction theorem. Negating the single-common-instance assertion \eqref{eq:target}, in contrast, gives $\Pcl=\NP$ by Theorem~\ref{thm:common}. These are different statements.
+
+For GCR-7 and OTR-5 the proposed use is to realize the coordinate obligations through overlapping nonlinear repairs and to construct and decode the final ordinary formula under the charged clock. Neither an NP-completeness reduction of uncontrolled polynomial degree nor a symbolic repair rule by itself supplies the strict cost margin. The terminal-certificate theorems are negative tests on blanket compression of all clocked candidates. They do not establish failure of a correct SAT solver: the candidates in the two-variable family deliberately encode a different computational problem in their choice to fail, even though the formula has a trivial witness. In particular they do not transfer automatically to the full short-program menu, which contains a simple solver for that family.
+
+No nonrelativizing budget-preserving compiler has been proved here. The portfolio and simulation arguments alone cannot supply such a theorem by an oracle-insensitive separation argument, in view of Baker, Gill and Solovay~\cite{bgs}. The circuit counting argument is for ordinary finite circuits, but it is an obstruction conditional on the collapse, not a lower bound for unrestricted SAT search. No ETH, SETH or uncharged advice is used.
+
+\bibliographystyle{unsrt}
+\bibliography{budget_separated_self_exclusion_2026-12-26}
+\end{document}
