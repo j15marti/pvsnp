@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Unique-witness Fourier evaluation through shared feedback
+
+[U3946–U3952, LaTeX](latex/unique_fourier_feedback.tex) · [PDF](latex/unique_fourier_feedback.pdf) · [Bibliography](latex/unique_fourier_feedback.bib) · [Checks](research/check_unique_fourier_feedback.py). Four-way subspace branching discovers the minimum local feedback rank in poly(M)4^ℓ time. Feedback-conditioned syndrome trellises give charged exact counting and witness recovery in poly(M)2^(s+2ℓ) on the zero-or-one promise, with a sharper active-width bound. Genuine quadratic local residual cosets are invariant under exact individual refactorizations. Parity moments force degree excess and the sharp s≥m bound for m independent restored products; excess one permits at most one shared nonlinear product in a total unique restoration. Affine hash restrictions do not improve the retained joint budget, and standard acyclic gate transcripts retain high feedback rank. No all-input compiler, RP=NP proof, or barrier bypass is claimed.
+
 ## Exact SAT Fourier evaluation and modular counting
 
 [U3941–U3945, LaTeX](latex/uniform_fourier_evaluation.tex) · [PDF](latex/uniform_fourier_evaluation.pdf) · [Checks](research/check_uniform_fourier_evaluation.py). Exact evaluation over fixed characteristic is equivalent to modular counting; sufficiently many varying primes give the exact #P counting collapse. One nonzero field point supports verified prefix recovery, and the sharp success scale is (1−1/s)^n. Unique-witness bounded-error evaluation is equivalent to RP=NP. The black-box existence-query obstruction is not an explicit-formula lower bound. Unrestricted uniform evaluation remains open.

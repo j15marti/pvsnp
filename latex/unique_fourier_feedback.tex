@@ -1,0 +1,470 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Span}{\operatorname{span}}
+\title{Unique-Witness Fourier Evaluation through Shared Feedback and Degree Excess}
+\author{GCR-7 and OTR-5 research program}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a charged, uniform exact-counting algorithm for Boolean systems of
+products of affine forms, with affine corrections split into local terms
+and a shared feedback space. Condition on the shared feedback, then
+contract the remaining independent pair domains along a binary syndrome
+trellis. For feedback rank $\ell$ and gate excess $s=2h-D$, the
+unique-or-zero promise permits time $\poly(M)2^{s+2\ell}$; a sharper
+bound uses the actual active cut width in each feedback branch. This
+improves logarithmic-excess enumeration on the low-feedback subclass.
+A complete four-way rank search acquires the minimum local feedback
+rank in singly exponential time in that rank.
+In the reverse direction a parity-moment degree constraint bounds the
+excess of any fixed-affine, uniquely restoring representation. It
+extends to odd multiplicity with a common projected output. We obtain
+a sharp $s\ge m$ obstruction for $m$ independent products and an exact
+one-unit-excess classification. No unrestricted SAT-to-low-feedback
+compiler, RP versus NP resolution, or barrier avoidance is proved.
+\end{abstract}
+
+\section{Context and the target}
+Let $\varphi$ be a Boolean 3-CNF of bit length $N$ and define
+\[
+ Z_\varphi(r)=\sum_{x\models\varphi}\prod_i r_i^{x_i}.
+\]
+Over any explicitly represented finite field of polynomial cardinality,
+the zero-or-one-solution promise turns evaluation into zero or a single
+monomial. Once the witness is known, its evaluation is polynomial.
+Conversely a bounded-error polynomial-time evaluator on the
+zero-or-one promise, even at $r=\mathbf{1}$, yields $RP=NP$ via
+Valiant--Vazirani isolation, amplified prefix testing and final witness
+verification \cite{vv,ufe}. All calls used after successful isolation
+are within the promise, as are all calls on NO inputs. For possibly
+multisatisfiable outcomes of isolation the algorithm keeps a fixed
+clock and accepts only a verified witness. The converse uses
+randomized SAT self-reduction under $RP=NP$. This equivalence is
+U3944; we do not claim that a deterministic promised evaluator follows
+from $RP=NP$.
+
+Recent selector-Fourier work uses Gaussian elimination followed by
+$h$ checks of the form
+\[
+ Q_i(u)=L_i(u)R_i(u)+P_i(u)=0,
+ \qquad u\in\F^D,
+\]
+where every displayed form is affine. The degree deficit or excess is
+$s=2h-D$. Expanding $\prod_i(1+Q_i)$ as a sum indexed by the checks
+using $1+P_i$ in place of $L_iR_i$ gives a parity test with at most
+$\sum_{j\le s}\binom hj$ terms; a one-bit moment permits
+$j\le s+1$. This is polynomial for fixed $s$ and generally only
+quasipolynomial at $s=O(\log M)$ for explicit encoded system length $M$.
+Recent work on parity blocks, integer squeezes and shared Fourier
+interfaces suggests combining this excess parameter with an exact
+shared-space contraction instead of treating term choices independently.
+The syndrome part below uses the classical trellis construction and
+the prior scoped U1155 exact affine-hole contraction
+\cite{kashyap,abi}; the new application is conditioning affine
+correction feedback in the quadratic-product representation, with a
+joint excess/feedback budget and a reverse degree obstruction.
+
+An arbitrary Boolean circuit over AND and affine gates can indeed
+be converted to such a system by introducing a product output
+variable for each AND, substituting affine wires, and pinning the
+accepting flag. This is a polynomial-time parsimonious reduction
+with full transcript recovery. It need not yield small $s$ or low
+feedback rank. Neither the reduction nor any GCR-7 or OTR-5 source
+encoding is presumed to give those properties automatically.
+
+\section{Shared correction feedback}
+Write $P_i=\alpha_i L_i+\beta_i R_i+\gamma_i\cdot B+\delta_i$,
+where $\alpha_i,\beta_i,\delta_i\in\F$ and
+$B=(B_1,\dots,B_\ell)$ is a vector of independent linear forms on $u$.
+A decomposition is an explicit algebraic equality, checked by
+coefficient comparison. For any specified local bits $\alpha_i,\beta_i$,
+a row basis of the linear parts of $P_i+\alpha_iL_i+\beta_iR_i$
+constructs $B,\gamma_i,\delta_i$ in polynomial time. One can always
+choose the local bits zero. The exact minimum shared correction rank is itself fixed-parameter
+tractable, without a supplied choice.
+
+\begin{lemma}[Uniform minimum feedback-rank discovery]
+For any integer $k\ge0$, one can find local bits $\alpha_i,\beta_i$
+and a feedback space of rank at most $k$, or correctly report that no
+such choice exists, in time $\poly(M)4^k$. Consequently the minimum
+rank $\ell_*$ and a decomposition attaining it can be found in
+$\poly(M)4^{\ell_*}$ bit time, without knowing $\ell_*$ in advance.
+With a fixed logarithmic cap this is polynomial even on rejected
+instances.
+\end{lemma}
+\begin{proof}
+Use lower-case letters for the linear parts of the affine forms.
+The four permitted residual rows for check $i$ are
+$\mathcal R_i=\{p_i,p_i+l_i,p_i+r_i,p_i+l_i+r_i\}$.
+Maintain a subspace $V$ spanned by previously selected rows, initially
+zero. If every $\mathcal R_i$ meets $V$, choose one row from each
+intersection and construct its representation in a basis of $V$.
+Otherwise choose an uncovered $\mathcal R_i$. If $\dim V=k$,
+reject this branch; if not, branch on its at most four distinct
+rows $r$, recursively using $V+\Span\{r\}$. Each branch increases
+rank by one. Whenever a feasible subspace of dimension $\le k$
+contains $V$, it contains some row of the uncovered group and hence
+contains the next space along at least one branch. The search is
+therefore complete, and each accepted choice is directly checked.
+There are at most $1+4+\cdots+4^k$ nodes, each using polynomial-time
+rank and membership tests. Increasing $k$ from zero to the first
+success gives a geometric sum. This optimizes local choices for
+the given product factorization, not over alternative systems or
+product factorizations.
+\end{proof}
+
+\begin{proposition}[Intrinsic local correction cosets]
+Suppose each retained check has a genuine degree-two part. The
+four-element residual coset
+$p_i+\Span(l_i,r_i)$ of linear forms is invariant under every
+alternative representation of the same Boolean check as one
+product of affine forms plus an affine correction. Consequently
+$\ell_*$ is intrinsic to the list of Boolean check equations, up
+to separate exact product refactorizations and invertible affine
+coordinate changes. This does not cover mixing distinct equations
+or introducing and eliminating auxiliary variables.
+\end{proposition}
+\begin{proof}
+For a genuine quadratic function $Q$ its polarization
+$Q(x+y)+Q(x)+Q(y)+Q(0)$ is alternating bilinear. In the given
+factorization it is $l(x)r(y)+r(x)l(y)$, of rank two and row
+space $U=\Span(l,r)$. Any alternative one-product factorization
+therefore has independent operand rows forming another basis of
+$U$. The difference of the two products is affine as a Boolean
+function (their polarizations agree) and depends only on the two
+coordinates spanning $U$; its linear part lies in $U$. Thus the
+affine correction changes only by a row of $U$, leaving its coset
+$ p+U$ unchanged. The minimum dimension of a subspace hitting all
+these cosets is exactly the minimum residual rank from the previous
+lemma. Invertible affine coordinate changes act by invertible
+linear maps on the row spaces and do not change dimensions.
+Affine-only checks can be handled by explicit Gaussian elimination.
+\end{proof}
+
+Let $A$ be the $K\times D$ linear matrix of the stacked operand and
+feedback vector, $K=2h+\ell$, with constant offsets $c$, so
+$y=(L_1,R_1,\dots,L_h,R_h,B)=Au+c$. Put $d_0=\rk A$.
+Compute a full row-rank matrix $H$ with row space $\ker A^T$.
+Then $Hy=Hc$ is necessary and sufficient for $y$ to occur,
+and each occurring $y$ has exactly $2^{D-d_0}$ preimages.
+
+For a fixed feedback value $g\in\F^\ell$, every check now constrains
+just the two operands $(a_i,b_i)$:
+\[
+ a_ib_i+\alpha_i a_i+\beta_i b_i+\gamma_i\cdot g+\delta_i=0.
+\]
+Completing the product, $(a_i+\beta_i)(b_i+\alpha_i)$ must be a
+specified bit. Thus each allowed local domain has one or three
+states, constructed by testing four possibilities. Let
+$H_i$ be the pair of columns of $H$ corresponding to check $i$,
+and $H_B$ the feedback columns. The tuple constraints are
+\[
+ \sum_i H_i(a_i,b_i)^T=Hc+H_Bg.
+\]
+Fix every singleton domain, subtracting its contribution.
+Use $t_g$ for the resulting target, and $A_g$ for the ordered list
+of active (three-state) pairs. Denote their column span by $V_g$.
+If $t_g\notin V_g$, this branch has no solution.
+
+\begin{theorem}[Feedback-conditioned exact syndrome contraction]
+For a checked decomposition and a polynomially represented order of the
+pairs, define
+\[
+ P_{g,j}=\Span\{\text{columns of active pairs through }j\},\qquad
+ S_{g,j}=\Span\{\text{columns of active pairs after }j\},
+\]
+and $\rho_g=\max_j\dim(P_{g,j}\cap S_{g,j})$. There is a deterministic
+exact integer counting and witness-finding algorithm with bit time
+\[
+ \poly(M)\left(1+\sum_{g\in\F^\ell}2^{\rho_g}\right)
+\]
+and space $\poly(M)2^{\max_g\rho_g}$. Inconsistent targets may simply
+use polynomial time in the sum. All construction, arithmetic,
+memory access and restoration are included. On the zero-or-one
+promise, $s+\ell\ge0$ whenever the rank is full, and the algorithm
+has the coarser bound $\poly(M)2^{s+2\ell}$ for $s\ge0$.
+If $s<0$ or $d_0<D$, the promise can be resolved immediately as NO.
+Thus $s+\ell_*=O(\log M)$ with fixed implied constant suffices for
+uniform polynomial-time unique-witness Fourier evaluation including
+minimum-rank discovery. More generally, given a checked decomposition
+and order, $\ell+\max_g\rho_g=O(\log M)$ suffices even at large excess.
+Minimum feedback rank need not minimize the adaptive widths.
+\end{theorem}
+\begin{proof}
+In one branch, a partial syndrome at cut $j$ must belong to
+$P_{g,j}\cap(t_g+S_{g,j})$. This set is empty or an affine translate
+of $P_{g,j}\cap S_{g,j}$, hence has at most $2^{\rho_g}$ elements.
+Maintain exact counts indexed by reachable syndromes, starting with
+syndrome zero and count one. For each active pair, add its image
+under $H_i$ for each of its three states, retain only candidates
+whose target difference lies in the suffix column span, and add
+counts at equal resulting syndromes. All suffix bases and membership
+tests are obtained by Gaussian elimination. Each full pair tuple
+follows exactly one path. The count at target $t_g$ is therefore
+exact. Keep one representative path per nonzero state, including
+forced singleton choices. Sum counts over feedback values and
+multiply by $2^{D-d_0}$. To recover a witness from a positive count,
+use the representative tuple $y$ and solve $Au=y+c$. Every recovered
+vector satisfies all original product checks.
+
+Ranks, affine decomposition and decoding have polynomial bit cost.
+Every syndrome, path word, counter and count has $O(M)$ bits for
+explicit forms; counts never exceed $2^{2h+\ell+D}$ before the final
+bound $2^D$. Each old state generates at most three records.
+Sorting and merging the records and checking suffix membership
+uses $\poly(M)2^{\rho_g}$ bit work per layer, even on sequential
+multitape storage. A complete representative path fits in a polynomial
+factor per state; no uncharged random-access primitive or
+exponential matrix construction is needed. Branches are processed
+sequentially. The exact sum gives the stated resource bound.
+
+If $d_0<D$, all solutions occur in even-sized fibers, so a promised
+zero-or-one instance is NO. If $s<0$, the sum modulo two of
+$\prod_i(1+Q_i)$ over $u$ vanishes: reducing Boolean powers leaves
+degree less than $D$, and every monomial misses at least one variable.
+Again the promise implies NO. Otherwise $d_0=D$ and the syndrome
+space dimension is $K-D=s+\ell$, giving $\rho_g\le s+\ell$.
+There are $2^\ell$ branches. The preceding discovery lemma costs
+$\poly(M)4^{\ell_*}$ and is absorbed by the coarse bound when
+$s\ge0$ and $\ell=\ell_*$. Once the one witness is recovered,
+evaluate the given monomial over the specified finite field in
+polynomial time, with any parsimonious source projection applied.
+\end{proof}
+
+\section{Reverse direction: a degree-excess lower bound}
+Now retain a boundary $w\in\F^b$ and let every $L_i,R_i,P_i$ be
+affine jointly in $u,w$, with fixed coefficients. For each $w$ let
+$W(w)$ be the set of private vectors solving all checks.
+For affine observables $A_1(u,w),\ldots,A_q(u,w)$ define the Boolean
+parity moment
+\[
+ F_{A_1,\ldots,A_q}(w)=\sum_{u\in\F^D}
+     \left(\prod_{j=1}^q A_j(u,w)\right)
+     \prod_{i=1}^h(1+Q_i(u,w)),
+\]
+where the sum and product are in $\F$ and the $q=0$ empty product
+is one. Use multilinear algebraic normal form (ANF) degree and
+take the zero function to have degree minus infinity.
+
+\begin{theorem}[Degree excess of all projected moments]
+For every choice of affine observables,
+\[
+ \deg_w F_{A_1,\ldots,A_q}\le s+q.
+\]
+In particular, if $W(w)$ has odd size for every $w$ and every
+member has common projected outputs $f_j(w)=A_j(u,w)$, then
+\[
+ s\ \ge\ \max_{J\subseteq [q]}
+ \left(\deg_w\prod_{j\in J}f_j(w)-|J|\right).
+\]
+The hypothesis includes an arbitrary total unique private completion.
+The bound is independent of overlap, cyclic dependence, cancellation,
+and sharing of the affine forms in the representation.
+\end{theorem}
+\begin{proof}
+The product before summation has degree at most $2h+q$.
+Reduce every variable by its Boolean relation $z^2=z$; this cannot
+increase degree. Summation over all private bits annihilates every
+squarefree monomial not containing all $D$ private variables.
+The surviving boundary monomials have degree at most $2h+q-D$.
+On a fiber with odd cardinality and common projected outputs, the
+corresponding parity moment is exactly the product of those outputs.
+Apply the first inequality to the chosen subset.
+\end{proof}
+
+\begin{corollary}[Sharp independent-product lower bound]
+Suppose the representation must supply all $m$ outputs
+$f_i(w)=w_{2i-1}w_{2i}$ for every $w\in\F^{2m}$, with unique
+completion, or odd common-output multiplicity. Then $s\ge m$.
+The direct $m$ product checks on $m$ private output variables
+attain equality. For a single output equal to the AND of $b$ independent
+boundary bits the bound is $s\ge b-1$, attained by a chain of $b-1$
+product checks and outputs. No fixed-affine exact restoration
+compiler can guarantee logarithmic excess for all such boundary
+functions, even if arbitrary additional private coordinates are allowed.
+\end{corollary}
+\begin{proof}
+The product of the $m$ outputs has degree $2m$, so the preceding
+theorem with $q=m$ gives $s\ge m$. For one AND the degree is $b$,
+so the theorem with $q=1$ gives $s\ge b-1$. The displayed
+direct constructions are total and unique.
+\end{proof}
+
+\begin{theorem}[Classification at one unit of excess]
+If $D=2h-1$ and the private completion $u=f(w)$ exists uniquely for
+every boundary, then $f(w)$ is either affine or has the form
+\[
+ f(w)=Aw+c+v\,g_1(w)g_2(w)
+\]
+for fixed $A,c,v$ and affine Boolean forms $g_1,g_2$.
+These objects can be constructed uniformly in polynomial time
+from the explicit product checks under the total-unique promise.
+At $s=0$ the private witness is affine.
+\end{theorem}
+\begin{proof}
+Let $M_0$ be the $2h\times D$ matrix of private linear parts
+of all operands, and $t=D-\rk M_0$. Expand the parity product as
+\[
+ \prod_i(1+P_i+L_iR_i)=
+ \sum_{J\subseteq[h]}\prod_{i\in J}(1+P_i)
+                         \prod_{i\notin J}L_iR_i.
+\]
+For the zeroth moment, only $|J|\le s$ terms can survive
+summation, by the same degree argument. Terms with $|J|<t$
+also vanish, because on each affine fiber parallel to $\ker M_0$
+their degree in its $t$ variables is at most $|J|$.
+Total uniqueness therefore forces $t\le s$. With $s=1$,
+$t=0$ or $1$.
+
+If $t=0$, let $C(w)$ be the consistency indicator of the full
+operand system $L_i=R_i=1$ for all $i$. Its rank is $D$.
+The zeroth moment is $C(w)$ plus the terms with $|J|=1$;
+the latter have boundary degree at most zero. Since that moment
+is identically one, $C$ is constant. For each coordinate $u_j$,
+the empty-$J$ term of its first moment is $C(w)$ times an affine
+candidate given by a fixed left inverse of $M_0$ (correct when
+consistent). All terms with $|J|\ge1$ have boundary degree
+at most $s+1-|J|\le1$. Hence the full vector is affine.
+
+If $t=1$, write $v\ne0$ for the kernel generator. Consistency
+of the full operand system requires exactly two affine scalar
+equations, since $2h-\rk M_0=2$. Their indicator is a product
+$g_1(w)g_2(w)$ of affine Boolean forms. If consistent, its two
+private solutions differ by $v$. The empty-$J$ first moment vector
+is thus $v g_1g_2$ (and zero when inconsistent). All remaining
+terms are affine as before. This proves the asserted form.
+
+In either case, for a first moment only $|J|\le s+1=2$ terms
+survive. For each concrete boundary each term is the parity of
+an explicit affine system (including $u_j=1$); compute it by
+Gaussian elimination. Having computed the known product correction,
+evaluate the remaining affine function at zero and the boundary
+unit vectors to obtain its coefficients. This uses polynomial
+work, uniformly even when the boundary is long. For $s=0$ the
+degree-excess theorem with $q=1$ directly makes every coordinate
+affine, and the same argument with at most one omitted check
+constructs the coefficients.
+\end{proof}
+
+\section{Isolation does not automatically pay for shared feedback}
+\begin{proposition}[Affine-restriction budget]
+For a fixed checked decomposition and a restriction to a nonempty
+affine subspace of codimension $a$, retaining all $h$ equations,
+let $s'$ be the new excess and $\ell'$ the rank of the restricted
+residual linear forms, with the same local choices.
+Then $s'=s+a$, $\ell'\ge\ell-a$, and
+\[
+ s'+\ell'\ge s+\ell.
+\]
+\end{proposition}
+\begin{proof}
+The free dimension decreases by $a$. The restriction of a linear
+functional to the direction space of the affine subspace has
+kernel the $a$-dimensional annihilator of that direction space.
+On the original residual span, rank can therefore decrease by
+at most $a$. Affine constants do not affect the calculation.
+\end{proof}
+
+The proposition permits further algebraic rewriting, local-choice
+changes, elimination of checks, or a new representation to defeat
+this budget. It rules out only the argument that affine hash
+isolation by itself must improve the joint budget on a retained
+representation. This is directly relevant to Valiant--Vazirani:
+isolation does not guarantee a logarithmic-excess, low-feedback
+representation. Moreover the degree-excess lower bound is for a
+single fixed-affine representation across all boundary values.
+A polynomial-time compiler allowed to inspect and nonlinearly
+transform each input separately need not have this property.
+
+\begin{proposition}[Forward verifier transcripts have high feedback rank]
+Consider a topologically ordered Boolean verifier with $n$ input
+bits and $h$ AND gates, all affine wires substituted. Introduce a
+separate formal variable $z_i$ for each AND output, with
+$Q_i=L_i R_i+z_i=0$, where $L_i,R_i$ depend only on inputs and
+earlier gate outputs. Before pinning acceptance the minimum residual
+rank $\ell_*$ is exactly $h$. After restriction by $a$ independent
+affine equations (without changing or deleting the product checks),
+the minimum rank is at least $h-a$. In particular a single
+ordinary accepting-flag pin leaves $\ell_*\ge h-1$.
+\end{proposition}
+\begin{proof}
+For every local choice $\alpha_i,\beta_i$, the residual linear
+row $z_i+\alpha_i L_i+\beta_iR_i$ has coefficient one on $z_i$
+and zero on every later $z_j$. Its projection to the $h$ gate
+columns is unit triangular. Thus the $h$ rows are independent,
+regardless of the local choices. An affine restriction of codimension
+$a$ can reduce the rank of any such residual span by at most $a$,
+by the previous proposition's rank argument. This inequality
+holds for every choice of the local bits after restriction and hence
+for the minimum. Invertible affine change of coordinates preserves
+rank. This says nothing about a re-encoding or deletion of checks
+that changes the product factorization.
+\end{proof}
+
+The standard acyclic reduction thus cannot supply the sought feedback
+rank for general large circuits merely by choosing local coefficients
+or performing Gaussian elimination of the accepting pin. Some
+genuinely different product representation, block elimination or
+algorithm is necessary.
+
+\section{What remains to close the conjecture}
+A sufficient missing theorem is a randomized, uniformly
+polynomial-time source compiler taking an isolated zero-or-one
+3-CNF to a polynomial-length product system with checked
+decomposition, polynomially represented order, and
+$\ell+\max_g\rho_g=O(\log N)$ with a fixed constant, on an
+inverse-polynomial fraction of uniquely satisfiable inputs' compiler
+coins (for every such input). The system must preserve a witness
+with an efficient decoding map on successful outcomes; reset and
+verify all candidates against the original formula. The algorithm
+must also cap total time on all unsuccessful outcomes, including
+formulas outside the isolation promise. The feedback contraction theorem would then yield
+$RP=NP$ using repeated isolation and compilation. It is enough to
+bound the total feedback-branch state budget rather than each
+branch uniformly, provided the same fixed clock is respected.
+
+Conversely under $RP=NP$ a randomized polynomial-time compiler
+can first recover a verified witness on satisfiable formulas
+with constant probability, then emit affine pins of that witness
+(or an inconsistent constant system on failure). This is a
+pointwise compiler with the stated successful-input properties.
+It illustrates why existence of such a compiler, absent independent
+structural construction, is not evidence for the collapse.
+Assuming the conjecture false is likewise consistent with the
+restricted algorithms: a family may have no efficiently acquired
+representation admitted by the feedback bound. The degree results
+give a concrete reason one form of universal symbolic compression
+cannot succeed. They are not a general lower bound on the
+pointwise compiler, algorithms, or circuits for SAT.
+
+No nonrelativization or nonalgebrization theorem is established:
+these arguments use explicit affine forms and their Boolean
+degree identities, not a proof of an oracle-method barrier bypass.
+There is no unrestricted separation or equality, no complexity
+assumption in the stated structural theorems, and no claim that
+GCR-7 or OTR-5 intrinsically enforce these parameters.
+
+\section{Reproduction}
+Run \texttt{python research/check\_unique\_fourier\_feedback.py}.
+The checker compares minimum feedback rank, integer counts and restored
+witnesses against exhaustive enumeration, tests affine-boundary parity moments, and
+checks the one-unit classification on sampled total-unique systems.
+These deterministic-seed finite controls are diagnostics, not a proof
+of all-input correctness or of RP=NP. No novelty claim is made for
+the classical syndrome DP or the Chevalley--Warning degree method
+itself; see \cite{kashyap,serre,abi}.
+
+\bibliographystyle{plain}
+\bibliography{unique_fourier_feedback}
+\end{document}
