@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Overlapping subset products in one circuit
+
+[Proof](research/otr5_subset.md) · [Checks](research/check_otr5_subset.py). Two-control search admits simultaneous elimination of M−5 AND gates at half success. The note compares raw data length, explicit sparse OTR-5 length and a succinct selector.
+
 ## OTR-5 and GCR-7 with shared routed products
 
 [U3930–U3931, LaTeX](latex/routed_contraction.tex) · [PDF](latex/routed_contraction.pdf) · [Finite checks](research/check_routed_contraction.py). For a two-control cycle with m edges, extracting a solver for every core input saves at least m−23 AND gates at half success in the distributional circuit model. The paper separates sampling costs from data gates and proves a ceiling for cheap witness repair. The multiplicative contraction and RP versus NP remain open.
