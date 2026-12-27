@@ -1,0 +1,361 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,top=1.01in,bottom=.97in,left=1.01in,right=1.01in,headheight=25pt,headsep=11pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{microtype,booktabs,array,xcolor,fancyhdr,titlesec}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142D45}
+\definecolor{sea}{HTML}{006D68}
+\definecolor{dim}{HTML}{4F6576}
+\definecolor{rust}{HTML}{973F24}
+\definecolor{light}{HTML}{EAF4F3}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={Prediction thresholds for unique 3-SAT},pdfsubject={Coverage, accuracy and computation},
+pdfauthor={Research notes on computational complexity},bookmarksnumbered=true}
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\tinyhead}[1]{{\sffamily\fontsize{9}{11}\selectfont\bfseries#1}}
+\newcommand{\topic}{Partial prediction}
+\fancyhead[L]{\color{sea}\tinyhead{CASE B\quad / \quad COMPLEXITY THEORY}}
+\fancyhead[R]{\color{dim}\sffamily\small\topic}
+\fancyfoot[L]{\color{dim}\sffamily\small Prediction thresholds for unique 3-SAT}
+\fancyfoot[R]{\color{ink}\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height \headrulewidth\hfill}}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{19}{22}\selectfont}{\textcolor{sea}{\thesection}}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\newcommand{\leaf}[3]{\clearpage\renewcommand{\topic}{#1}\section{#2}\label{#3}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}\noindent{\color{sea}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\tagline}[1]{{\color{sea}\sffamily\bfseries #1.}\enspace}
+\newcommand{\gap}[1]{\par\addvspace{4pt}\noindent\textcolor{rust}{\sffamily\bfseries Scope.}\enspace #1\par}
+\newcommand{\block}[1]{\par\addvspace{5pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\addvspace{4pt}}
+\newtheoremstyle{audit}{5pt}{4pt}{\normalfont}{}{\color{ink}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{audit}
+\newtheorem{result}{Theorem}[section]
+\newtheorem{lemma}[result]{Lemma}
+\newtheorem{prop}[result]{Proposition}
+\newtheorem{cor}[result]{Corollary}
+\newcommand{\cl}[1]{\mathsf{#1}}
+\newcommand{\Pclass}{\cl{P}}
+\newcommand{\NP}{\cl{NP}}
+\newcommand{\RP}{\cl{RP}}
+\newcommand{\coNP}{\cl{coNP}}
+\newcommand{\BPP}{\cl{BPP}}
+\newcommand{\PH}{\cl{PH}}
+\newcommand{\SAT}{\cl{SAT}}
+\newcommand{\UNSAT}{\cl{UNSAT}}
+\newcommand{\EXP}{\cl{EXP}}
+\newcommand{\NEXP}{\cl{NEXP}}
+\newcommand{\PSPACE}{\cl{PSPACE}}
+\newcommand{\poly}{\mathrm{poly}}
+\newcommand{\ppoly}{\Pclass/\poly}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\wcost}{R_{\!*}}
+\newcommand{\satset}{\mathcal S}
+\newcommand{\navigate}[2]{\hyperref[#1]{#2}&\pageref{#1}\\}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus .6pt minus .8pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Acz}{\mathsf{AC}^{0}}
+\newcommand{\signsum}{\mathcal{D}}
+\newcommand{\good}{\mathcal G}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\ind}{\mathbf1}
+\begin{document}
+
+\thispagestyle{empty}
+{\color{sea}\tinyhead{CASE B \quad / \quad SAT WITNESS SEARCH}\hfill\color{dim}\small\sffamily 26 December 2026}
+\par\vspace{3pt}{\color{sea}\hrule height 1.3pt}\vspace{13pt}
+{\color{ink}\sffamily\bfseries\fontsize{29}{33}\selectfont
+Prediction thresholds for\\ unique 3-SAT\par}
+{\color{sea}\sffamily\large What changes when the solver can abstain?\par}
+\vspace{5pt}
+A program reads a uniquely satisfiable formula with \(V\) variables. It chooses \(t>0\) of them, makes \(C\) correct guesses, and abstains on the rest. Its score is \(D=|2C-t|/\sqrt t\). Consistently reversed predictions count because complementing every guess reverses the sign.
+
+\block{\textbf{Main result.} Require \(t\ge V^\beta\) for any fixed \(0<\beta\le1\). At score \(O(\sqrt{\log V})\), blind guesses succeed with inverse-polynomial probability on every input. At any threshold up to \(\sqrt V\) growing faster than \(\sqrt{\log V}\), a uniform inverse-polynomial guarantee on every large unique formula would give \(\RP=\NP\). The converse holds as well.}
+
+The coverage requirement is an added hypothesis. Without it, a predictor could answer only variables used to describe the original computation. We prove a separate implication with unrestricted abstention. For example, a universal inverse-polynomial guarantee at score \(\log V\) would give a one-sided randomized \(2^{O(\sqrt n)}\)-time algorithm for \(n\)-variable 3-SAT after polynomial-time input processing.
+
+\textbf{Status.} The proofs give equivalences, a conditional algorithm and a matched lower and upper bound in a restricted circuit model. They do not separate the unrestricted classes. No unproved running-time hypothesis is used. No priority claim is made.
+
+\sub{Reading guide}
+\begingroup\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+\toprule
+\navigate{model}{Quantifiers and the guessing threshold}
+\navigate{walsh}{A list bound valid after the predictor chooses its positions}
+\navigate{embed}{Making the tests part of a uniquely satisfiable 3-CNF}
+\navigate{recover}{From a short list to a verified assignment}
+\navigate{isolate}{Checking isolation and both implications}
+\navigate{nofloor}{No coverage requirement and the cost of padding}
+\navigate{circuits}{Charging every auxiliary variable}
+\navigate{shallow}{The old cyclic construction and bounded-depth circuits}
+\navigate{sharp}{A matching shallow-circuit strategy and the unrestricted gap}
+\navigate{check}{Checks, relationship to earlier work and references}
+\bottomrule
+\end{tabular*}\par\endgroup
+\vfill
+{\small\color{dim}Throughout, \(\log\) denotes base two, \(\ln\) denotes the natural logarithm, and vector operations on bits use \(\FF_2\).\par}
+
+\leaf{Main theorem}{Accuracy and coverage are separate}{model}
+Let \(F\) be an ordered explicit 3-CNF with three distinct variables per clause, unique witness \(w\), bit length \(N\), and \(V\) variables, all appearing. Use fixed-width binary indices. A prediction is a string in \(\{0,1,?\}^V\). Let \(J\) be the set of answered positions and \(t=|J|\). On \(J\), let \(A_i=(-1)^{\hat w_i}\), and elsewhere \(A_i=0\). A timeout or malformed result means total abstention. Then
+\[
+ D=\frac{\big|\sum_i A_i(-1)^{w_i}\big|}{\sqrt t}
+ \quad(t>0),\qquad D=0\quad(t=0).
+\]
+Fix \(0<\beta\le1\) rational and \(0<T(V)\le\sqrt V\). Let \(M(F)\) sum, over programs of length at most \(\lfloor c\log N\rfloor\), the probabilities that \(t\ge V^\beta\) and \(D\ge T(V)\) within \(N^d\) steps. Use a uniform interpreter of polynomial overhead. Write \(\mathcal H_{\beta,T}\) for
+\[
+ \forall c,d,a,N_0\in\mathbb N_{>0}\quad
+ \exists\text{ unique }F:\quad N\ge N_0,\quad M(F)<N^{-a}.
+\]
+\begin{result}[The threshold for each fixed coverage exponent]\label{thm:threshold}
+If \(T(V)/\sqrt{\log V}\to\infty\), then \(\mathcal H_{\beta,T}\iff\RP\ne\NP\). If \(T(V)=O(\sqrt{\log V})\), then \(\mathcal H_{\beta,T}\) is false unconditionally.
+\end{result}
+
+\tagline{Small threshold} Guess every bit fairly. Let \(j=\lceil V/2+T(V)\sqrt V/2\rceil\) and \(p=j/V\). A binomial distribution with parameter \(p\) has a mode at \(j\), of mass at least \(1/(V+1)\). Comparing it to the fair distribution gives
+\[
+ \Pr[C=j]\ge (V+1)^{-1}2^{-V(1-H_2(p))}=V^{-O(1)}
+\]
+for large \(V\), by \(1-H_2(p)=O((p-1/2)^2)\) near \(1/2\), with \(H_2\) binary entropy. Exact guessing covers bounded \(V\). One fixed program refutes \(\mathcal H_{\beta,T}\).
+
+\tagline{Large threshold} If \(\RP=\NP\), amplified prefix queries and verification find a witness with probability at least \(9/10\), giving \(D=\sqrt V\). Conversely, failure of \(\mathcal H_{\beta,T}\) gives one uniform predictor with success at least \(1/(2N^{a+c})\) on every sufficiently large unique input. Sample one of \(2^{\lfloor c\log N\rfloor+1}\) slots for the short programs, treating invalid slots as abstentions. Sections \ref{walsh}--\ref{isolate} convert this predictor into verified SAT search. Different programs may win on different formulas.
+
+\block{\textbf{Example.} At \(V=2^{40}\) and \(\beta=1/2\), a solver may choose just \(2^{20}\) positions. A threshold of \(\sqrt{\log V}\log\log V\) at that length is about \(33.7\). Reaching it on those positions requires roughly \(51.65\%\) correct, or the reverse bias. The theorem is asymptotic. No one length separates classes.}
+
+\leaf{Uniform list bound}{A bound for adaptively selected positions}{walsh}
+Take \(L=2^m\), \(q=Qm\) with fixed integer \(Q>4\), and \(M=2^q\). For \(u,r\in\bits^q\) write \(\chi_u(r)=(-1)^{u\cdot r}\). Draw \(h\le L\) independent uniform rows \(r_i\). The following proof uses an empirical approximation by short signed sums. For background on list decoding of random linear codes see \cite{wootters}.
+
+\begin{lemma}[Simultaneous order statistics]\label{lem:order}
+With probability \(1-L^{-\Omega(\log L)}\), for every set \(S\) of \(L^4\) distinct messages and every choice of signs \(\sigma_u\), the function \(f=L^{-4}\sum_{u\in S}\sigma_u\chi_u\) satisfies
+\[
+                   |f|_{(j)}\le K\sqrt{m/j}\qquad(1\le j\le h)
+\]
+for a constant \(K=K(Q)\), where \(|f|_{(j)}\) is the \(j\)-th largest of the \(h\) sampled absolute values.
+\end{lemma}
+\begin{proof}
+Orthogonality gives \(\EE_r f(r)^2=L^{-4}\). Fix \(j\) and set \(a=K\sqrt{m/j}\). The case \(a\ge1\) is immediate. Sample \(b=\lceil32a^{-2}\ln(4M)\rceil\) signed terms of \(f\) independently with replacement and average them to obtain \(g\). At a fixed point Hoeffding's inequality \cite{hoeffding} bounds the chance of error above \(a/4\) by \(2\exp(-ba^2/32)\). A union bound over the \(M\) points shows some \(g\) has uniform error at most \(a/4\).
+
+This approximant satisfies
+\[
+ \Pr_r[|g(r)|\ge3a/4]\le\Pr_r[|f(r)|\ge a/2]
+ \le 4/(L^4a^2)\le4/L^3.
+\]
+Union only over the deterministic subclass of averages having this population tail bound. There are at most \((2M)^b\) candidates. Each hits the threshold on at least \(j\) rows with probability at most \(\binom hj(4/L^3)^j\le(4/L^2)^j\). If any \(f\) violated the claim, its approximant would hit this often.
+
+Since \(b\ln(2M)=O_Q(j\ln L/K^2)\), choose \(K\) large so this is at most \(j\ln L/2\) for all large \(L\). Summing the resulting bounds over \(j>K^2m\) proves the lemma.
+\end{proof}
+
+\tagline{Why the order matters} We did not condition on the predictor's chosen positions. One event controls every signed list and every subset, even choices made after seeing all rows. This is what permits arbitrary abstention patterns.
+
+\leaf{SAT construction}{Building the test inside the formula}{embed}
+Let \(G\) be a uniquely satisfiable formula of length \(s\), and \(y\) its unknown \(n\)-bit assignment. More generally \(y\) may denote just the original inputs to a computation with unique auxiliary bits. Choose \(L=2^m\ge s^{4/\beta}\) minimally, and \(q=Qm\). Draw a uniform binary \(q\times n\) matrix \(R\), and force the message \(u_*=Ry\) by XOR gates.
+
+Split the \(q\) bits into \(g=\lceil q/b\rceil\) nonempty groups of width at most \(b=\lfloor\beta m/4\rfloor\). For each group precompute every subset parity of its bits. One XOR per nontrivial subset suffices by removing one element. Use a pinned zero for the empty set. Starting from zero, force a chain of \(L\) bits
+\[
+       z_i=z_{i-1}\oplus\text{a uniformly chosen subset parity of group }
+       1+((i-1)\bmod g).
+\]
+Each choice is independent and public. The chain computes \(z_i=\lambda_i\cdot u_*\), where \(\lambda_i\) is the cumulative XOR of the selected group masks. In every \(g\) consecutive steps each group is refreshed once. Discard the first \(g\) positions. Within each residue class modulo \(g\), the remaining masks are independent and uniform on \(\bits^q\), since consecutive increments are independent uniform full masks. Dependence between classes is harmless.
+
+\tagline{Size and uniqueness} Use seven clauses to pin three fresh bits to zero. For each binary gate forbid invalid input-output triples, simplifying repeated variables and padding shorter clauses with distinct pinned zeros. Use a fresh output at every chain step. Every witness has one extension. The number \(U\) of variables outside the retained chain satisfies
+\[
+ U=O(s+nq+g2^b+g)=O(L^{\beta/4}\log L),\quad
+ V=L+O(U),\quad N=O(L\log L).
+\]
+
+\sub{Why a short list suffices}
+Apply Lemma \ref{lem:order} to all \(g\) classes. For a fixed output vector \(A\), list each \(u\) with
+\[
+ \left|\sum_{\text{retained }i} A_i\chi_u(\lambda_i)\right|> 2K\sqrt{gmt}. \tag{1}
+\]
+If \(L^4\) messages qualified, orient their signs to make the sums positive. Their average \(f\) gives a sum exceeding the same threshold. Yet in class \(j\) with \(t_j\) answers its contribution is at most \(K\sqrt m\sum_{\ell\le t_j}\ell^{-1/2}\le 2K\sqrt{m t_j}\). Sum and use Cauchy--Schwarz to contradict (1). All \(M=L^Q\) messages can be tried explicitly. Return the empty list on overflow.
+
+
+\leaf{Verified recovery}{Recovering the witness from a list}{recover}
+Choose \(B>2(a+c)+2\) integral, then \(Q=B+9\), then \(K=K(Q)\). All are fixed before varying the input. Since \(N=O(L\log L)\), the predictor succeeds with probability at least \(L^{-B}\) for all sufficiently large \(L\). Here \(g=O_{Q,\beta}(1)\). On success the retained sum at \(u_*=Ry\), divided by \(\sqrt t\), is at least
+\[
+       T(V)-U/\sqrt t\ \ge\ T(V)-o(1)>2K\sqrt{gm}.
+\]
+Thus the list \(\mathcal L\) of (1) contains \(Ry\) with probability at least \(L^{-B}/2\), averaging over the public choices and predictor coins. The exceptional probability in Lemma \ref{lem:order}, summed over all classes, is much smaller. No test of the predictor's actual accuracy is used.
+
+\sub{An exact correlation identity}
+On request \(r\in\bits^n\), draw \(v\) uniformly from \(\bits^q\). Return zero if \(v=0\). Otherwise draw \(R\) conditioned on \(R^\top v=r\), by filling all but one row freely and solving for the row at a one of \(v\). Generate the chain and run the predictor afresh. Pick one uniform slot among \(L^4\), filling unused list slots with blanks. Return \((-1)^{v\cdot u}\) for an entry \(u\), or zero for a blank. Let \(f(r)\) be the mean returned value.
+
+For uniform \(r\) and fixed nonzero \(v\) the original distribution of \(R\) is restored. The list depends on \(v\) only through \(R\). Orthogonality, subtracting the omitted zero mask, gives
+\[
+ \widehat f(y)=\EE_r f(r)(-1)^{r\cdot y}
+   =\frac{\Pr[Ry\in\mathcal L]-\EE|\mathcal L|/2^q}{L^4}
+   \ \ge\ \tfrac14 L^{-B-4}=:\tau .
+\]
+The subtraction is essential. The true hit probability must exceed the fraction of all messages in the list.
+
+\tagline{Listing heavy coefficients} For each prefix \(p\), its energy is
+\[
+ \sum_z\widehat f(pz)^2 = \EE[(-1)^{p\cdot(x+x')} f(xw)f(x'w)]
+\]
+for independent uniform \(x,x'\) of length \(|p|\) and a shared uniform suffix \(w\). Expand and sum over \(z\) to see the identity. Use fresh independent calls for the two factors. Keep prefixes of estimated energy at least \(\tau^2/2\), aborting above \(4/\tau^2\) at any level. With error at most \(\tau^2/4\), Parseval ensures no overflow and retains all prefixes of \(y\). Polynomially many samples in \(n,1/\tau\) suffice by Hoeffding and a union bound over \(O(n/\tau^2)\) tests \cite{km,hoeffding}. Verify the final candidates directly.
+
+\leaf{Quantifier audit}{From unique search to ordinary SAT}{isolate}
+\sub{Randomized isolation with one-sided soundness}
+For a satisfiable formula on \(n\) original bits with \(W>0\) witnesses, try each width \(j=1,\ldots,n+1\). Add an affine condition \(Ay+b=0\) using a fresh matrix and independent uniform offset of that width. The only matrix requirement is that \(Ax\) be uniform for every fixed nonzero \(x\). This makes the affine values at distinct inputs independent uniform vectors.
+
+For \(j=\lceil\log(2W)\rceil\), the survivor count \(Y\) has mean \(\lambda\in(1/4,1/2]\) and \(\EE Y(Y-1)\le\lambda^2\). Hence
+\[
+            \Pr[Y=1]\ge\EE[Y-Y(Y-1)]\ge3/16 .
+\]
+Implement the condition by gate equivalences. Widths are tried without knowing \(W\). In an isolated trial the same original witness underlies every input to Section \ref{recover}. Use enough samples there for recovery probability at least \(9/10\). Off promise enforce the same clocks and accept only verified witnesses of the original instance. Unsatisfiable inputs have no such witness. Repetition gives an RP procedure by randomized isolation \cite{vv}. Finitely many small cases can be decided exhaustively. This completes Theorem \ref{thm:threshold}.
+
+\sub{What the equivalence says in both directions}
+Assume \(\Pclass=\NP\). Deterministic prefix search then gives every bit and meets every admissible score. The list argument has no contrary conclusion under this assumption. Instead, negate the common failure assertion. Uniformly mixing the programs, then applying the list and recovery arguments, yields \(\RP=\NP\). With the additional assumption \(\Pclass=\RP\) this yields \(\Pclass=\NP\). No strict separation has been assumed in either calculation.
+
+\block{\textbf{Quantifier boundary.} The list cutoff uses a constant depending on the assumed inverse-polynomial success exponent. No fixed \(C\sqrt{\log V}\) works as a hardness threshold for all budgets. The theorem applies, for example, to \(\sqrt{\log V}\log\log V\) for large \(V\), and to coverage as low as \(V^{0.01}\). It does not cover \(V^{o(1)}\) answers at that score.}
+
+\gap{A solver could always answer the original coordinates or the parity table entries if it finds them easy. The estimate \(U/\sqrt t\) is the precise point at which the polynomial coverage assumption was used.}
+
+\leaf{Unrestricted abstention}{The price of removing the coverage condition}{nofloor}
+Now permit any \(t>0\). Suppose some fixed polynomial-time predictor on every sufficiently large unique proper 3-CNF has probability at least \(N^{-a}\) of reaching the specified score. A portfolio guarantee suffices by the same uniform mixing as before.
+
+\begin{result}[Time consequence without a coverage floor]\label{thm:time}
+For \(n\)-variable proper 3-SAT there are one-sided randomized algorithms with the following running times under the corresponding predictor hypotheses. Add polynomial time in the original description to read and remove duplicate clauses.
+\[
+\begin{array}{ll}
+ T(V)\ge c_0(\log V)^p,\quad p\ge1&
+       2^{O(n^{1/(2p)})}\\[2pt]
+ T(V)=\omega\bigl(\log V/\sqrt{\log\log V}\bigr)&
+       2^{O(\sqrt{n\log n})}.
+\end{array}
+\]
+Here \(c_0>0\) is fixed and \(p\) is a fixed rational. All threshold assumptions concern sufficiently large \(V\).
+\end{result}
+
+\begin{proof}
+Use Sections \ref{embed}--\ref{isolate} with a different size schedule. Project only the original \(n\) bits. Use the linear-size matrix circuits proved in the next two sections for both isolation and projection. Choose \(L=2^m\), \(q=Qm\), and group width \(\lfloor(\log m)/2\rfloor\). Then
+\[
+ g=O(m/\log m),\qquad U=O(n+m^{3/2}),\qquad
+ 2K\sqrt{gm}=O(m/\sqrt{\log m}).
+\]
+The exceptional probability remains negligible after union over these \(g\) classes. The predictor must have \(t\ge T(V)^2\) on success. Therefore \(U\le T(V)^2/2\) suffices to retain at least half the required score.
+
+For the first row set \(m=\lceil A n^{1/(2p)}\rceil\). Choose the fixed \(A\) large enough that \(c_0^2m^{2p}\ge2U\) eventually, since \(m^{3/2}=o(n)\) and the coefficient of \(n\) is independent of \(A\). For the second row choose \(m=\lceil\sqrt{n\log n}\rceil\), so \(T(V)^2=\omega(n)\). In each case \(V\sim L\) and the retained score exceeds (1) after normalization. The explicit length is \(O(L\log L)\) even with \(O(n^3)\) original clauses. In all cases the size parameters can be rounded up using integer arithmetic. All loops, lists, sampled formulas and verifications cost \(\poly(L,n)=2^{O(m)}\). The sampling details in Section \ref{maps} preserve one-sided error.
+\end{proof}
+\gap{This is a conditional speedup. A subexponential SAT algorithm is consistent with the hypotheses. The argument supplies no reverse reduction from that runtime to polynomial-time prediction.}
+
+\leaf{Circuit costs}{A linear-size binary encoding}{circuits}
+For Section \ref{nofloor} we need public random linear maps with small circuits and a tractable conditional distribution. First we construct a binary linear encoding \(E\) on \(k\) input bits with \(4k\) output bits and \(O(k)\) XOR gates. With probability \(1-o(1)\) it has a fixed positive relative distance. This is a repeat-accumulate-accumulate construction \cite{raa}. We include the bound so that the size claim can be checked directly.
+
+Repeat every input bit four times. Permute the \(H=4k\) positions uniformly and replace the result by its prefix parities. Apply an independent permutation followed by another prefix parity pass. Both passes are linear and each costs at most \(H\) XOR gates.
+
+\begin{lemma}[One pass]
+If \(x\) ones occur in uniform positions and \(Y\) is the output weight of the prefix parity pass, then \(Y\ge\lceil x/2\rceil\) and, for \(1\le x\le H\) and \(0\le z\le H\),
+\[
+       \Pr[Y\le z]\le (C z/H)^{x/2}
+\]
+for an absolute constant \(C\).
+\end{lemma}
+\begin{proof}
+The output switches value \(x\) times starting from zero. Put \(a=\lceil x/2\rceil\), \(b=\lfloor x/2\rfloor\). For output weight \(j\), positive one-run lengths have \(\binom{j-1}{a-1}\) possibilities. The zero runs, allowing an empty initial run, have \(\binom{H-j}{b}\) possibilities. Sum up to \(z\) and bound the ratio by
+\[
+ \frac{\binom za\binom Hb}{\binom Hx}
+ \le (2\e)^x(z/H)^a .
+\]
+Use \(\binom Hx\ge(H/x)^x\) and \(x^x/(a^ab^b)\le2^x\) with \(0^0=1\). The claim follows with \(C=(2\e)^2\).
+\end{proof}
+
+For input weight \(w>0\), the first output has weight \(j\ge2w\). Set \(\rho=\sqrt{C\delta}\) for small constant \(\delta>0\). Conditional on \(j\), the probability of final weight at most \(\delta H\) is at most \(\rho^j\). A union bound gives
+\[
+ \sum_{w=1}^k\binom kw\sum_{j=2w}^{H}
+   (Cj/H)^{2w}\rho^j
+ \ \le\ \frac1{1-\e\rho}\sum_{w=1}^k
+    \left[\e(C\e\rho/2)^2\,w/k\right]^w=o(1).
+\]
+Indeed \((j/(2w))^{2w}\le\e^j\). Choose \(\delta=2^{-20}\) so the constant in brackets before \(w/k\) is below \(1/2\), then split at \(\sqrt k\). This proves simultaneous distance.
+
+\leaf{Circuit costs}{Linear maps and exact conditioning}{maps}
+Take \(k\) a power of two at least \(\max(n+1,q)\) and less than twice this maximum. All shorter vectors are padded with zeros. Draw \(E\) once as in Section \ref{circuits}, and choose \(J=\lceil4k/\delta^2\rceil\) independent uniform ordered pairs \((a_j,b_j)\) of code positions.
+
+Conditional on distance at least \(\delta\), each fixed pair \(u,y\) of nonzero inputs has probability at least \(\delta^2\) of \(E(u)_{a_j}=E(y)_{b_j}=1\) on a given edge. The probability that some pair has no such edge is at most \(2^{2k}\exp(-4k)\). Fix a choice meeting both conditions for the following analysis.
+
+\begin{lemma}[Maps with uniform projections]
+For fresh independent bits \(s_j\), define a matrix of the required rectangular dimensions by
+\[
+               u^\top R_s y=\bigoplus_{j=1}^J s_j E(u)_{a_j} E(y)_{b_j}.
+\]
+For each fixed nonzero \(u\), \(R_s^\top u\) is uniform. For each fixed nonzero \(y\), \(R_s y\) is uniform. A fixed seed gives an \(O(k)\)-gate Boolean circuit applying the map. The seed can be sampled efficiently conditioned on \(R_s^\top u=r\) for nonzero \(u\).
+\end{lemma}
+\begin{proof}
+Every nontrivial binary scalar projection has at least one nonzero seed coefficient, so is fair. Equivalently, each indicated linear map of the seed has full row rank. Linear elimination and uniform free bits give the conditional distribution.
+
+Compute \(E(y)\), gather the selected coordinates, keep those with \(s_j=1\), and XOR them into bins indexed by \(a_j\). Apply \(E^\top\), then project to the desired output bits. Transposition reverses the two permutations and replaces each prefix pass by a suffix parity pass in reverse composition order. The transpose of repetition sums groups of four. All these operations use \(O(k+J)\) gates.
+\end{proof}
+
+\tagline{Uniform implementation} Sample the public encoding and edges once and keep them fixed across calls. Fresh independent seeds serve isolation and projection. Conditional on a good public choice the previous proofs apply exactly. No success test for the public choice is needed. On a rank failure abort that attempt. The probability of a good choice tends to one. To draw exact permutations with bounded fair coins, sort independent \(4\lceil\log H\rceil\)-bit keys and abort on a tie, of probability \(O(H^{-2})\). Conditional on no tie the order is uniform. Verify all final assignments even on bad public choices. Repeating the entire run a constant number of times gives the stated guarantee.
+
+
+\leaf{Restricted lower bound}{How far can a shallow predictor get?}{shallow}
+In the earlier construction, \(z_0=0\) and \(z_i=z_{i-1}\oplus b_i y_{1+((i-1)\bmod n)}\). Each public bit \(b_i\) selects a copy or XOR constraint. For \(r=\lceil K\log L\rceil\le n\) with \(rn\le L\), guess the first \(r\) base bits and the starting parity of each of the first \(r\) cycles. These \(2r\) guesses give \(r^2\) correct predictions with probability at least \(2^{-2r}\), yielding \(D=r\). If \(n<r\), guess the whole base. This explains one limitation of simply lengthening that chain when abstentions are free.
+
+\begin{result}[Sharp depth dependence on a fixed family]\label{thm:depth}
+Take \(n=1\) and pin \(y_1=1\), so the chain records the prefix parities of a uniform \(L\)-bit string \(b\). For any fixed depth \(d\ge1\), polynomial-size AND/OR circuits with negated inputs have an inverse-polynomial success threshold of order \((\log L)^{(d+1)/2}\) when they may abstain. Constants may depend on depth, size exponent and desired inverse power. The next page gives the matching construction.
+\end{result}
+
+\tagline{Upper bound}
+Use the four-clause transition encoding, one clause for each setting of the previous state and \(y_1\), forbidding the wrong next bit. With the order fixed, each \(b_i\) can be read as one literal sign or its negation. Fix circuit coins. One membership bit and one guess bit per position suffice. Formula input bits are projections of \(b\) or constants. By Rossman's criticality bound \cite[Theorem 6.1]{ross}, leave bits independently free with probability \(p=\Theta((\log L)^{1-d})\), fixing the rest fairly. Except with probability \(L^{-A}\), every output has a decision tree of depth at most \(h=C_A\log L\), by a union bound. Each complete block of length \(G=\lceil C'_A h/p\rceil\) has at least \(4h\) free bits except with another \(L^{-A}\) probability, by a binomial tail bound. Choose constants for any prescribed \(A\).
+
+Hide one uniformly chosen free bit per complete block. A combined membership and guess path reads at most \(2h\) bits, so avoids all hidden bits with probability \(\pi_i\ge1/2\). Output the signed answer divided by \(\pi_i\) if the path survives, zero if it touches a hidden bit. Call this value \(a_i'\). On survival \(\pi_i\) is determined by the visible path. For each fixed input it is an unbiased rescaling, \(\EE_{\rm hide} a_i'=A_i\), and \(|a_i'|\le2\).
+
+Let \(Z\) be the signed chain sum divided by \(\sqrt t\), and \(Z'\) the rescaled sum divided by the square root of the surviving support. Empty sums score zero. Since the support only shrinks, \(|Z|\le\EE_{\rm hide}|Z'|\). Conditional on hidden locations and visible bits, all \(a_i'\) are fixed. The hidden bits create independent block signs up to a common sign, as detailed next.
+
+\leaf{Restricted lower bound}{Matching construction and the escape}{sharp}
+\tagline{Completing the upper bound} Between hidden positions the true prefix signs are fixed visible signs times one common sign per run. Multiply the entire sum by an independent fair sign. This preserves its absolute value and makes the successive run signs independent, by the bijection from the extra sign and the successive hidden bits. Each run has length at most \(2G\), including the final remainder. If \(t'\) positions survive, Cauchy--Schwarz bounds the sum of squared run coefficients by \(2G\sum_i(a_i')^2\le8Gt'\).
+
+For \(\theta>0\), Jensen's inequality followed by \(\cosh u\le\exp(u^2/2)\) gives \(\EE\exp(\theta|Z|)\le2\exp(4G\theta^2)\) conditional on a good initial restriction. With four nonchain variables, \(D\le|Z|+2\). Thus
+\[
+      \Pr[D>u+2]\le2L^{-A}+2\exp(-u^2/(16G)).
+\]
+The bound also holds after averaging over circuit coins. Since \(G=O((\log L)^d)\), the asserted upper scale follows. A union bound or Markov's inequality gives a common failure input for any polynomial-size collection at a sufficiently large constant.
+
+\sub{Matching lower construction}
+Put \(m=\lfloor\log L\rfloor\), \(s=m^{d-1}\), \(r=\lceil m-(d+1)\log m\rceil\). Ignore the incomplete end block. Divide each block of \(rs\) bits into \(r\) groups of \(s\) bits. Answer a block only when every group parity is even. Then the same starting parity applies to every group. Guess just that one bit per block and use the exact within-group prefix parities.
+
+A depth-\(d\) circuit computes any parity on up to \(m^{d-1}\) bits with polynomial size and either top gate orientation. At depth one a single literal suffices. Inductively partition into \(m\) groups, compute their parities and complements, and use a depth-two truth table of size \(O(m2^m)\) on the \(m\) results. Merge its bottom layer with the matching top gates below it. A top AND for each evenness test merges with the block activation AND. Hardwire starting guesses. A depth-zero literal can be negated freely.
+
+There are \(\lfloor L/(rs)\rfloor\) independent blocks, each active with probability \(2^{-r}\). The expected active count is \(\Theta(m)\), and it lies within a factor two of its mean with probability tending to one. Correctly guessing all active starts costs \(2^{-O(m)}\) probability. Then \(t=\Theta(m^{d+1})\) with no errors. Averaging gives a fixed circuit with this inverse-polynomial success probability over \(b\).
+
+\tagline{Common input check} If that circuit wins on fraction \(p_0\) of the strings, hardwire a translate \(v\), run it on \(b\oplus v\), and correct each output by the known corresponding prefix parity of \(v\). Constants and negations preserve depth. For any \(b\), a random translate wins with probability \(p_0\). With \(\lceil 2L/p_0\rceil\) translations, the union bound over \(2^L\) inputs leaves positive probability that every input is covered. This is a nonuniform polynomial collection.
+
+\gap{This family is solvable by a linear scan with a running parity. Allowing depth to grow with the input also permits exact prefix computation.}
+
+
+\clearpage
+\renewcommand{\topic}{Verification and references}
+\phantomsection\label{check}
+\pdfbookmark[1]{Checks and references}{checkref}
+{\sffamily\bfseries\LARGE\color{ink}Checks and relationship to earlier work\par}
+
+\textbf{What changed.} The \href{https://chatgpt.com/library?file_id=libfile_e549eacf5eac819189e9d73a4076d303&account_id=personal}{earlier partial-prediction manuscript} treated score \(V^\eps\) for every fixed \(0<\eps<1/2\) with unrestricted abstention. It extracted one coefficient by taking a fixed even moment. Here a logarithmic-length projection can be exhaustively listed and its excess hit probability converted to a coefficient. The price for the sharp threshold is the stated coverage condition. Sheldon and Young \cite[Theorem 4.2]{sy} study a different guarantee for predicting an entire assignment, with success above one half.
+
+\textbf{Numerical checks.} The companion script \texttt{Verify\_Prediction\_Thresholds.py} checks the accumulator weight formula, the distribution within stride classes, the matrix transpose and conditional distributions, the subtraction in the correlation identity, and the adaptive support argument on finite examples. The checks include 8,190 accumulator inputs, 512 mask sequences, 40,824 list and support comparisons, 16 conditional projection identities and 79 paths with hidden bits. These computations check identities and small cases. The asymptotic conclusions depend on the proofs.
+
+\block{\textbf{What remains open.} A general solver can read every clause, share intermediate values and recover all added variables once it knows the original witness. Our proofs derive algorithms from assumed predictors. They do not force failure for all polynomial-time predictors. Proving that failure in Theorem \ref{thm:threshold} would settle \(\RP\ne\NP\). Case B would still require \(\Pclass=\RP\).}
+
+\begingroup\small
+\renewcommand{\refname}{Numbered references}
+\begin{thebibliography}{9}
+\bibitem{wootters} M. Wootters. \href{https://arxiv.org/abs/1302.2261}{On the list decodability of random linear codes with large error rates}. 2013. The simultaneous subset estimate in Section \ref{walsh} is proved directly.
+\bibitem{hoeffding} W. Hoeffding. \href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables}. \emph{JASA} 58, 13--30, 1963.
+\bibitem{km} E. Kushilevitz and Y. Mansour. \href{https://doi.org/10.1137/0222080}{Learning decision trees using the Fourier spectrum}. \emph{SIAM Journal on Computing} 22(6), 1993.
+\bibitem{vv} L. G. Valiant and V. V. Vazirani. \href{https://ics.uci.edu/~vazirani/ValVaz.pdf}{NP is as easy as detecting unique solutions}. \emph{Theoretical Computer Science} 47, 85--93, 1986. Theorem 1.1.
+\bibitem{raa} J. Kliewer, K. S. Zigangirov, C. Koller and D. J. Costello Jr. \href{https://arxiv.org/abs/0810.3422}{Coding theorems for repeat multiple accumulate codes}. 2008.
+\bibitem{ross} B. Rossman. \href{https://www.math.toronto.edu/rossman/criticality-circuits.pdf}{Criticality and decision tree size of \(\Acz\)}. 2017. Theorem 6.1.
+\bibitem{sy} D. Sheldon and N. E. Young. \href{https://theoryofcomputing.org/articles/v009a022/v009a022.pdf}{Hamming approximation of NP witnesses}. \emph{Theory of Computing} 9(22), 685--702, 2013.
+\end{thebibliography}
+\endgroup
+\end{document}
