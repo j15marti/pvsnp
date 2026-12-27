@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Internal elimination for addressed OTR-5 selections
+
+[Proof (PDF)](latex/addressed_contraction.pdf) · [LaTeX](latex/addressed_contraction.tex) · [Finite checks](research/check_dense.py). A fixed sparse layout with a GCR-7 control forces nearly N additional binary AND gates for addressed recovery at half success. A matching lookup construction limits this contraction to linear cost. The earlier pair bound improves from m−5 to the sharp m−3. RP versus NP remains open.
+
 ## Same-length OTR-5 activation and restoration
 
 [Proof](research/otr5_activation.md) · [Checks](research/check_otr5_activation.py). Switching m reserved pairs costs between m−5 and m extra AND gates at half success. Both lengths stay fixed. The matching upper bound limits recursive contraction.

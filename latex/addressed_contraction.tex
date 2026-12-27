@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{blue}{RGB}{22,67,118}
+\usepackage[colorlinks=true,allcolors=blue,pdftitle={Internal elimination for addressed OTR-5 selections}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\mc}{\mathsf C}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bit}[1]{\texttt{#1}}
+\newcommand{\repo}[2]{\href{https://github.com/j15marti/pvsnp/blob/main/#1}{#2}}
+\newcommand{\heading}[1]{\par\medskip\noindent{\bfseries\color{blue}#1}\quad}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\noindent{\small\color{blue} COMPUTATIONAL COMPLEXITY \hfill RESEARCH NOTE \quad 27 DECEMBER 2026}
+\par\medskip
+{\LARGE\bfseries Internal elimination for addressed OTR-5 selections\par}
+\smallskip
+{\large A sharp lookup cost, an additive transfer and a limit on contraction\par}
+\medskip
+\noindent\textbf{Result.} A fixed sparse layout can activate nearly $N$ additional binary AND gates by changing two opcode bits in each of two options per activated role. The output contains only $O(\sqrt N\log N)$ bits. The extraction preserves every smaller core input, with the same success threshold. A matching upper bound for the lookup task limits how far this step can be iterated. Neither uniform time nor a complexity-class separation follows.
+
+\section{The joint problem}
+Work over $\F$. Let $\mc_p(R)$ be the minimum worst-tape number of binary AND gates in an input-independent distribution of circuits returning a valid witness with probability at least $p$ on \emph{each} YES input of a fixed-length relation $R$ having at least one YES input. Affine gates, fan-out and retention are free. On NO inputs a separate verifier can reject any proposal. A tape here means a deterministic circuit in the distribution. We do not charge construction in this nonuniform measure.
+
+Adjoin $m\ge3$ rows $D_i$ of $w\ge2$ data bits each and an independent address $J_i$ per row. Each address has a fixed injective binary encoding. The input exposes the data bits and address fields separately, with repetitions or complements allowed. Extra address-only fields are allowed, since they are data-independent. All address tuples are possible. Write $n=mw$. A valid answer to the active relation $R^+$ gives a valid core witness and recovers
+\[
+             Z_i=D_{i,J_i}\qquad (1\le i\le m)
+\]
+by a fixed affine map. In the inactive version $R^0$ the same slots are retained but require zero after this map. We assume affine extraction of the core answer and affine assembly from a core answer and the required $Z$. Section 4 implements both versions with a shared GCR-7 control. Thus $\mc_p(R^0)=\mc_p(R)$.
+
+For $0\le t\le n$ write $t=am+r$, $0\le r<m$, and define
+\[
+  f(t)=\left(1-\frac{a}{2w}\right)^{m-r}
+         \left(1-\frac{a+1}{2w}\right)^r,\qquad
+  t_p=\max\{t:f(t)\ge p\},\qquad B_p=m(w-1)-t_p .
+\]
+Here and below $1/2\le p\le 1$. We have $t_p<m(w-1)$ since $f(m(w-1))\le(3/4)^3$. Also $t_p\le 2w\ln(1/p)$.
+\begin{theorem}\label{main}
+For the full joint search problem, with arbitrary circuit sharing,
+\[
+ \boxed{\mc_p(R)+B_p\ \le\ \mc_p(R^+)\ \le\
+ \min\{\mc_p(R)+m(w-1),\,\mc_1(R)+B_p\}.}
+\]
+In particular a free core gives exact cost $B_p$. At $p=1$ the additional cost is exactly $m(w-1)$ for every core.
+\end{theorem}
+\newpage
+\section{A common invariant for actual AND gates}
+
+Fix a tape. Treat the core input and addresses as parameters $y$. In the proof the data are uniform and independent of $y$. Process the gates in their original topological order. At every step all wires processed so far have the form
+\[
+             L(z)+A(y,H)
+\]
+where $z$ is the vector of remaining free data bits, $H$ lists the AND labels kept so far, and $L,A$ are affine. The kept labels depend only on $y$ once earlier branch bits are fixed. The coefficients of the free bits depend on the tape and branch prefix alone.
+
+If neither operand contains a free data bit, keep the AND gate in $H$. Otherwise choose one operand with a free coefficient, using a fixed tie rule, and write it as $z_j+U$. Branch on its value $\beta$, substitute $z_j=\beta+U$ in the live expressions, and replace this AND by zero or by its other operand. The expression $U$ does not contain $z_j$. The substitution preserves the invariant, even if $U$ contains kept gates, since no kept gate depends on the free data. Every branch fixes exactly one free bit and removes exactly one paid gate. No operand has to be evaluated by an extra AND.
+
+\heading{Why the branch distribution is common.}
+For each fixed $y$ and each prefix, the remaining bits are independent uniform coordinates on an affine fiber. This follows inductively from the invertible change of coordinates $(z_j,z_{\ne j})\mapsto(\beta,z_{\ne j})$. Each branch is fair even conditional on $y$ and its past. In the original data coordinates the final fiber is
+\[
+                    D=L_* z+a_*(y,H),
+\]
+with $L_*$ injective and independent of $y$ for that leaf. Which gates branch, and the resulting linear parts, depend only on the circuit description and branch history. This independence is essential. A pivot set chosen freely after seeing the addresses would invalidate the argument.
+
+\begin{lemma}\label{proj}
+Suppose the leaf removed $e$ gates. Averaging over the data and uniform addresses conditional on that leaf and any fixed YES core input, success is at most $f(\max(0,n-e-m))$.
+\end{lemma}
+\begin{proof}
+The affine extraction of the $m$ proposed lookup bits has free linear part $Kz$ with $\rk K\le m$. Grant the decoder $Kz$. The remaining data variations contain the subspace $L_*\ker K$ of dimension at least $n-e-m$. Its direction is independent of the addresses. Choose $t=\max(0,n-e-m)$ independent coordinate projections on it. Let $t_i$ lie in row $i$. If $h$ queried positions are among these projections, their bits are jointly uniform after all the conditioning, whereas the predictions are fixed. Success is at most $2^{-h}$. Averaging over addresses gives
+\[
+       \prod_i(1-t_i/(2w))\le f(t)\le \exp(-t/(2w)).
+\]
+The product is maximized by balancing the counts, as moving one unit from a larger to a smaller count with gap at least two increases it.
+\end{proof}
+\newpage
+\section{Extraction, certification and matching construction}
+
+\heading{Lower bound in Theorem \ref{main}.}
+Discard leaves with $e<B_p$. Their conditional success on every fixed YES core, averaged over uniform auxiliary inputs, is at most $f(t_p+1)<p$. Since their total mass does not depend on the core, retaining the other leaves preserves conditional success at least $p$ for every core. Indeed if the retained mass is $a$, then $a>0$ and retained success is at least $(p-(1-a)f(t_p+1))/a$.
+
+Sample a retained tape and branch path, uniform addresses and uniform final free data coordinates. Hardwire these choices. The eliminated coordinates are implicit affine functions of earlier kept labels and the core input. This is a valid circuit transformation on the whole core domain. The original auxiliary data simulated by the circuit may depend on the core, but their law before conditioning was correct for each core. Read out the core witness and fill the inactive slots afresh. This saves at least $B_p$ gates. It is unnecessary to guess the core or choose separate tape distributions for different core inputs.
+
+\heading{Checking the invariant.}
+A record specifies the original tape circuit, branch bits, pivot indices, kept gates and final masks. Affine row operations on at most the input width plus circuit size plus one columns verify each substitution and the count $e$ in polynomial time. A path is a compact witness to the \emph{algebraic transformation}. It does not certify that the source was globally correct. Conditioning describes an input-independent circuit distribution. To sample it by rejection, the acceptance probability is at least $(p-f(t_p+1))/(1-f(t_p+1))$ when $p<1$. No claim that the checking or sampling time fits within the gate savings is needed. One can leave an extra slack of order $w$ gates for constant acceptance at half success by discarding only where $f(t)\le 1/4$.
+
+\heading{Upper bounds.}
+A binary tree over the valid address words, with unary nodes suppressed, selects one of $w$ leaves using $w-1$ ANDs: the selector for $s$ and values $u,v$ is $u+s(u+v)$. Combine with a $p$-successful core circuit. This proves the first upper bound.
+
+For the second, take an exact core circuit. Balance $t_p$ omissions over rows, omitting $t_i$ uniformly chosen addresses in each. Since the balanced counts are at most $w-1$, a tree remains in every row. Add an independent uniform linear form of the address bits to the stored value at each retained leaf, evaluated at that leaf's address. XOR the same form of the actual address into the tree's output. Retained queries are exact. An omitted query reaches some distinct retained address determined by the pruned tree. The difference of the forms at these distinct words is fair, so each omitted bit is correct with probability one half for every fixed data string. Independent row choices yield success $f(t_p)$ pointwise. The cost is $m(w-1)-t_p$, as claimed. This also proves sharpness against completely redesigned circuits for a free core. \hfill$\square$
+
+\heading{One common input.}
+For any collection of at most $2N^c$ controllers and fixed YES core, the sum of their probabilities of success on paths with $e\le n-m-2w((c+1)\ln N+\ln4)$ averages at most $1/(2N)$. Thus some common bank and address tuple has sum at most $1/(2N)$. This statement counts only short elimination paths. A solver can escape by having long paths.
+\newpage
+\section{Native sparse OTR-5 frame with a shared control}
+
+Use the \repo{research/OTR-5.tex}{U3821 local-label rules}. Take $x=2^b-1$ roles for sufficiently large $b$, label length $k=12+2b$, payload $L=2x^2$, and full length $N=x+1+k+L$. Let
+\[
+ A=0\,1^{k-2}0,\qquad B=0\,1^{k-3}00,\qquad
+ D=2k+9+4(b+2),\qquad \ell=x-2D-2k-20.
+\]
+Root at $A$. Alternate incoming labels $A,B$ by role, and use the opposite outgoing label. Each option block has the same width $D$. It consists of the incoming label, five-bit word, complemented outgoing label, zero, proposed bit, two encoded operand fields, and trailer \bit{01}. Each operand uses $b+2$ bits encoded individually by $0\mapsto10$ and $1\mapsto01$.
+
+A row role uses the consecutive pieces
+\[
+ 0^k,\quad \text{left chunk},\quad 0^k,\quad
+ \text{option 0},\quad\text{option 1},\quad
+ 0^k,\quad\text{right chunk},\quad 0^k .
+\]
+Each chunk has $\ell$ positions. Force every $(k-3)$rd digit starting with digit $k-3$ to zero, leaving
+\[
+               w=2(\ell-\lfloor\ell/(k-3)\rfloor)
+\]
+free data bits per row. An address may name any one of them. Both options reference the same coordinate via mode \bit{01} (before) or \bit{10} (after). The offset from a word start $p$ to target $t$ is $p-1-t$ or $t-p-5$ respectively. The farthest is at most $\ell+2k+2D\le x$, so the fields fit. The first option's direction and offset alone give an injective address. The second field reads a control role in mode \bit{00}.
+
+\heading{Control and core.}
+Use $h=x-m$ other roles for the core and control. Compile a functional verifier by U3821 with free inputs, pinned public inputs, truth-table gates and a final forced test, using at most two consecutive options per role. A single option works for a forced test. The outgoing label still switches. A core witness supplies two bits $u,v$, or they may be free. A gate role supplies $c=uv$ with word \bit{00010}. Here $R$ returns the full core selection, including $c$ and verifier roles. Its extraction gives a lower bound also for a bare witness relation. The upper bound assumes those core roles are supplied. For a free core use just three roles, two free bits and their product. Each active row requires $T_i=D_{i,J_i}+c$ (word \bit{01100}); inactive rows require $T_i=c$ (word \bit{01010}). This is the GCR-7 mixed bit of $pq(D_{i,J_i}+uv)$ at zero. The nonlinear control can vary by witness. The simple XOR decoder recovers the addressed data. The difficulty in this example comes from addressing. The control introduces no independent hardness.
+
+\heading{Layout.}
+Core roles can use zero-filled chunks or omit them. Each segment fits in $2x$ digits. Pad to $L$ with zeros. The only runs of at least $k-3$ ones are the designated headers. The labels match different exact run lengths. Zero guards isolate the chunks, and complemented headers, five-bit words, encoded fields and trailers cannot create such a run. A choice cannot take both options of one role since the outgoing label switches. Selecting $x$ positions therefore takes one per role. Distinct fixed starts yield affine extraction and assembly of the selected bits in binary position format.
+\newpage
+\section{What this buys at the actual encoded length}
+
+For $h=o(x)$, the active rows give $n=mw=N-O(N/\log N+hx)$. The two layouts have identical lengths and differ only in two opcode bits per option of each activated pair. Activating these roles forces $(1-o(1))N$ additional ANDs without changing the number of roles. The number of roles itself is $\Theta(\sqrt N)$ as the size grows. There are no added answer bits.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$x$ & $N$ & $w$ & Half success & Exact\\
+\midrule
+511 & 522,784 & 396 & 200,112 & 200,660\\
+1,023 & 2,094,114 & 1,346 & 1,370,035 & 1,371,900\\
+4,095 & 33,542,182 & 7,232 & 29,579,228 & 29,589,252\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are costs of the lookup task alone, and guaranteed additional lower bounds for the same $m=x-3$ rows. The three-role free control example can choose $u=v=0$, so its costs equal these entries. They are analytic values, not circuit benchmarks.
+
+\heading{A linear lower bound with a smaller error term.}
+For the free three-role example allow all digits of the row chunks to be free, with $w'=2\ell$ and $n'=mw'$. A random chunk can create accidental headers. At a start overlapping the chunk, at most three required zeros can be supplied by its exterior guards, or the match is impossible. There are at most $L$ starts and two patterns. The probability of an accidental header is at most $2L\,2^{3-k}<1/128$. For all remaining frames the answers recover the addressed bits. Thus any half-success solver for all valid frames has average prediction success at least $127/256$ on uniform unrestricted data and addresses, even granting no successes on the exceptional frames. Lemma \ref{proj} for $q$ ANDs gives
+\[
+             q\ge n'-m-2w'\ln(256/127)=N-O(\sqrt N\log N).
+\]
+This refinement is a standalone lower bound. The guarded construction ensures exact success transfer for arbitrary cores.
+
+\heading{The cost of a possible contraction.}
+Write $q=\mc_{1/2}(R^+)$ and $g=q-\mc_{1/2}(R)$. Theorem \ref{main} gives
+\[
+  m(w-1)-2w\ln 2\le g\le m(w-1).
+\]
+A fractional saving $1/\log_2 N$ is guaranteed for $q\le B_{1/2}\log_2 N$ and impossible for this step if $q>m(w-1)\log_2 N$. In particular the step can reach a near-linear times logarithmic budget. A universal polynomial clock can have a larger exponent. Also, the smaller relation here is a prepared core, not automatically all OTR-5 instances at length $N-N/\log^2 N$. The active and inactive templates have the same YES predicate. Neither repeated net savings nor decision hardness follows.
+
+\heading{Attempting to reuse the pivot dimensions.}
+Fix the tape and parameters. Even if the algorithm mixes the residual data nonlinearly between rounds, suppose each eliminated gate still requires one bit that is fair conditional on the entire previous branch history. If this history is a deterministic function of the $n$ original random data bits, a path with $e$ such branches has conditional mass $2^{-e}$ (or at most that much with other tests). Every reachable terminal path contains at least one of $2^n$ equally likely data strings, so $e\le n$. Equivalently, $n$ is a total budget across nested uses of this argument. External random coins are fixed in this reasoning. They cannot certify fresh input-dependent pivots. This bound does not apply to a different proof that removes many gates by one constraint, or to separate simulations without one nested history.
+
+\newpage
+\section{A separate sharp constant for the earlier pair layout}
+
+For the \repo{research/otr5_activation.md}{earlier pair construction} keep $m$ independent bit pairs $(a_i,b_i)$, a shared witness parity $c=u+v$, first role $A_i=a_i+c$ and active second role $T_i=b_i A_i$. The inactive second role is $b_i$. Let $J_j$ activate the first $j$ pairs. The following improves the prior $m-5$ lower bound.
+
+\begin{theorem}
+$\mc_{1/2}(J_{j+m})\ge\mc_{1/2}(J_j)+\max(0,m-3)$. The constant three is sharp for the free control block alone.
+\end{theorem}
+\begin{proof}
+For $m\le3$ just ignore the active answers to the new pairs. Otherwise write the proposed last $m$ second roles as $L+MG$ and $c=L_c+vG$ on each tape, with affine $L,L_c$ and AND labels $G$. Here $v$ denotes a coefficient row. After hardwiring $a,b$, the pivot matrix on success is $M+bv$. We discard some tape and pin combinations below. Every discard event is independent of the remaining core input, and conditional on each event average success is below $1/2$ for every fixed remaining YES input.
+
+\textbf{Affine control ($v=0$).} Retain when $\rk M\ge m-3$. Otherwise use four independent left-null rows. For a mask $s$ in their span, write the control's linear part in $a$ as $\alpha^T a$. Averaging over $a$ bounds the absolute sign bias by $2^{-\rk(\mathrm{diag}(s)+\alpha s^T)}$, since the coefficient of $a$ must vanish. If $\alpha=0$ the rank is $|s|$. Otherwise choose a nonzero coordinate $i$ of $\alpha$. The rank is at least the weight of $s$ off $i$: when $s_i=1$ use rank-one loss, and when $s_i=0$ the extra row at $i$ lets us recover every diagonal row. Projecting away $i$ leaves a space of dimension at least three. Average $2^{-\mathrm{weight}}$ over its pivot coordinates. By the equality-indicator expansion, success is at most $(3/4)^3$.
+
+\textbf{Nonaffine label row ($v\ne0$).}
+Let $r$ be the rank of the rows of $M$ modulo the span of $v$. If $r\ge m-3$ retain always. If $r\le m-5$, take five independent masks annihilating $M$ modulo $v$. For either guess of $c$ these require five independent affine predictions of the products $a_i b_i$. A mask of weight $j$ has bias at most $2^{-j}$ by independence, giving success at most $2(3/4)^5<1/2$ by the pivot average and union over $c$. Discard these tapes.
+
+\textbf{Boundary $r=m-4$.}
+Let $U$ have four independent rows spanning the masks annihilating $M$ modulo $v$, so $UM=\lambda v$. The rank of $M+bv$ is at least $m-3$ except on $E=\{Ub=\lambda\}$ of probability $1/16$. Discarding $E$ alone could cost success. We enlarge the discard event as follows.
+\newpage
+Normalize four pivot columns of $U$ to identity, transforming $\lambda$ accordingly. Success implies
+\[
+ U(a\odot b)+L'(a,b,\mathrm{core})=(Ub+\lambda)c,
+\]
+with $\odot$ coordinatewise multiplication and $L'$ affine. In the four pivot $a$ coordinates the coefficient matrix on the left is $K+\mathrm{diag}(b_{\rm piv})$ for fixed $K$. Let $H$ be the event that its rank is at least three. The rank of a fixed four-by-four matrix plus independent random diagonal bits stochastically dominates $\mathrm{Bin}(4,1/2)$. Indeed extend successive principal submatrices. Rank cannot decrease, and a largest nonsingular minor extends by the new diagonal coordinate for at least one of its two values. Thus $\Pr[H]\ge5/16$.
+
+For each fixed $b$ in $H$, guessing the two possible values of $c$ and averaging over the four free $a$ bits bounds success by $2/8$. Discard $E\cup H$. At most one fifth of that event is in $E$, so conditional success is at most $1/5+(4/5)/4=2/5$. All tests use only tape information and auxiliary pins. This finishes the boundary case.
+
+Retaining the complement preserves the original half-success threshold by averaging. For each retained tape and hardwired pin tuple, pivot from the latest AND label to the earliest in the successful equations with matrix $M+bv$. Each pivot replaces a paid gate by an affine expression in earlier surviving labels and core inputs. Induction preserves all original successes. Recreate the inactive roles on the actual input pins by affine operations. This saves at least $m-3$ gates simultaneously for every remaining core input.
+
+For a free control choose $c=a_1$, making $T_1=0$. Compute $m-3$ other products exactly. On the last two products independently substitute the affine interpolant that misses just one uniformly chosen entry of the four-entry AND table. Success is $9/16$ on every input for $m\ge3$.
+\end{proof}
+
+\section{What remains}
+The addressed-row argument bypasses the output-rank ceiling by substituting internal operands, one underlying independent data coordinate at a time. That also limits it to the available data dimension. A recursive proof needs cost removal beyond that dimension and preservation of the entire next problem family. Under either equality hypothesis, polynomial construction, verification and input retention are compatible with the displayed bounds. If such a stronger contraction fails, the explicit multiplexer upper bound already explains why this particular method cannot contradict the failure.
+
+\small
+\heading{Context and checks.}
+The repository's \repo{latex/routed_contraction.tex}{routed contraction} gives related conditional sampling and label substitutions. See also Golovnev, Hirsch, Knop and Kulikov, \href{https://doi.org/10.1016/j.jcss.2018.04.005}{On the limits of gate elimination}, JCSS (2018), on limits for different bounded substitution schemes. We make no literature priority claim. \repo{research/check_dense.py}{Finite controls} check diagonal ranks, projected kernel ranks, small optimal profiles, and the actual binary frame layout.
+\end{document}
+
