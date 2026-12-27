@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Budget-separated self-exclusion and terminal certificates
+
+[LaTeX proof note](latex/budget_separated_self_exclusion_2026-12-26.tex) · [References](latex/budget_separated_self_exclusion_2026-12-26.bib). For every fixed polynomial clock, an explicit unique witness on one unary input defeats all logarithmically short programs at that clock, unconditionally. A budget-preserving ordinary-SAT encoding and universal witness decoder would transfer this diagonal and separate P from NP; that reduction is open. The single-common-SAT-instance condition is equivalent to P ≠ NP, and its existence search is in FP with an NP oracle for each fixed clock. Under P = NP, even deliberately failing candidates on trivial uniquely satisfiable formulas cannot all admit terminal-event certificates at a fixed verification exponent independent of the clock; a nonuniform circuit analogue is proved. These are certificate obstructions, not lower bounds for unrestricted SAT search. No P versus NP separation is claimed.
+
 ## Case B: Sharp prediction thresholds for unique 3-SAT
 
 [LaTeX manuscript](latex/Case_B_Prediction_Thresholds.tex). For fixed polynomial coverage, the common-outlier prediction property above the square-root logarithmic threshold is equivalent to RP ≠ NP. With unrestricted abstention, a universal inverse-polynomial prediction guarantee at score Ω((log V)^p), p ≥ 1, implies a randomized one-sided 3-SAT algorithm with time 2^{O(n^{1/(2p)})}, plus polynomial input processing. Matching prediction bounds for the specified constant-depth circuit model do not transfer to unrestricted solvers. The general lower bound and P versus NP remain open.
