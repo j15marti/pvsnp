@@ -1,0 +1,721 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.02in,top=1.02in,bottom=1in,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{microtype,xcolor,fancyhdr,titlesec,hyperref}
+\definecolor{ink}{HTML}{18334B}
+\definecolor{teal}{HTML}{006860}
+\definecolor{dim}{HTML}{465F72}
+\definecolor{wash}{HTML}{ECF5F3}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Certifying a missing output with few likely prover replies},
+pdfauthor={P versus NP research program}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}FINITE DIAGONALIZATION}
+\fancyhead[R]{\sffamily\small\color{dim}Interactive proofs and entropy}
+\fancyfoot[L]{\sffamily\small\color{dim}P versus NP research program}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{teal}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{1.1em}{.55em}
+\titlespacing*{\subsection}{0pt}{.8em}{.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\RP}{\mathsf{RP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\st}{\textnormal{\sffamily\bfseries\color{teal}Status.}\enspace}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+{\sffamily\small\bfseries\color{teal}RESEARCH NOTE\hfill 26 DECEMBER 2026\par}
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}
+Certifying a missing output with\par few likely prover replies\par}
+\vspace{7pt}
+\begingroup\setlength{\fboxsep}{9pt}
+\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\st
+The public-coin simulation and the two oracle constructions are unconditional.
+The separation of $\PP$ and $\NP$ depends on an unproved certificate existence
+hypothesis. The argument gives no unrelativized separation of $\RP$ from $\NP$.}}
+\endgroup
+
+\section{What a list of replies can certify}
+
+A verifier tosses coins in stages. A prover sees only the coins already
+revealed. Suppose that on most of the runs that succeed, the complete
+sequence of prover messages belongs to a short list. Can a verifier use
+just that list, even if no one supplies a rule for making the choices?
+
+For a public-coin game the answer is yes, with a quantitative cost.
+We estimate the best probability attainable by a prover who must stay
+on the list. At each step we follow the reply that retains the most
+candidates. A deviation discards at least half of them. The decision of
+\emph{when} to deviate is a finite optimal stopping problem. This gives
+a bound independent of the number of message rounds in the exponent
+of the verification time.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.44\linewidth}>{\raggedright\arraybackslash}p{.50\linewidth}@{}}
+\toprule
+\textbf{Given} & \textbf{What follows}\\
+\midrule
+A public verifier of cost $t$ and $m$ possible reply strings
+& A randomized estimate of the causal value to fixed accuracy in
+$\poly(t,m)\,2^{O(\log^3(2m))}$ time.\\
+Successful replies with Shannon entropy $h$ bits
+& A single probabilistic certificate with cost
+$\poly(t)\,2^{O((1+h)^3)}$, provided the original game has the stated gap.\\
+A verifier for a word missed at clock $n^d$
+& Under $\PP=\NP$, the charged verifier time and reply entropy
+must jointly obey the lower bound in Section~\ref{sec:transfer}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The bound also applies to a list of small causal circuits that can
+agree with different successful runs. A prover may switch between
+circuits whenever its observed replies remain consistent with the new
+choice. All logarithms are base two unless indicated otherwise.
+
+\newpage
+\section{The finite computational question}\label{sec:finite}
+
+Fix a deterministic universal machine $U$ with a fixed polynomial simulation
+exponent. Multiplicative constants may depend on the fixed program.
+At $n\ge2$ set $\ell=\ceil{\log(2n)}$ and $q=2^\ell$. Write
+$U(p,1^n)\downarrow_{n^d} w$ for halting within $n^d$ steps with output $w$. Put
+\[
+ R_d(n)=\{w\in\bits^\ell:\exists p,\ |p|\le\floor{\log n},\
+                         U(p,1^n)\downarrow_{n^d} w\}.
+\]
+The exponent $d$ is a positive integer. Each program receives only $1^n$.
+There are $2^{\floor{\log n}+1}-1<2n\le q$ eligible descriptions.
+Thus a word outside $R_d(n)$ always exists. No fixed program outputs
+one within that same clock at even one sufficiently large $n$, since its
+description is then eligible. This last fact holds pointwise, so a
+fast procedure need only work at arbitrarily large lengths to give a
+contradiction. An unsuccessful procedure may abstain elsewhere.
+
+\subsection{What the algebraic cover contributes}
+
+Identify $\bits^\ell$ with $\mathbb F_q$ in a fixed polynomial basis.
+For any word $w$ the polynomial
+\[
+ Q_w(z)=1+(z-w)^{q-1}
+\]
+has value one at $w$ and zero at every other point. Hence $Q_w$ vanishes
+on $R_d(n)$ exactly when $w$ is missing. Conversely, a nonzero polynomial
+of degree below $q$ vanishing on $R_d(n)$ lets us find a missing word
+by testing all $q<4n$ points. A basis may be obtained by enumerating
+monic binary polynomials of degree $\ell$ and testing trial factors up
+to degree $\floor{\ell/2}$, in $\poly(n)$ time. The equivalence assumes
+an explicit coefficient array or a charged evaluator and the promised
+degree and nonzeroness. An accepting certificate must authenticate the
+covering claim. Merely writing its coefficients proves no such claim.
+
+The sparse range argument in U0871~\cite{short} concerns a different
+program cutoff and a binary linear annihilator. We use its separation
+of representation from acquisition and redo the count under the present
+cutoff. Here the field encodes words, and the polynomial degree is
+strictly smaller than the field size.
+
+\subsection{Why a causal test is necessary}
+
+Let a prover predict one fair bit \emph{before} it is sampled. The
+two constant replies cover every completed tape if selected afterward,
+yet every legal policy wins with probability $1/2$. In contrast, once
+the bit is public a prover can always match it. The same reply list
+can therefore yield two different values. A causal test must preserve
+the order of decisions. U0632~\cite{seeds} enforces this by matching
+local histories across all random seeds. We allow many seeds and instead
+charge the list on the prover side.
+
+\newpage
+\section{A game constrained by a list}\label{sec:game}
+
+Consider a finite single-prover public-coin game on a fixed input.
+A padded schedule alternates independent public blocks of fair bits
+and prover messages of specified widths. A final coin block is allowed.
+All message strings are legal moves, with malformed content rejected
+in the terminal Boolean payoff. The parameter $t\ge2$ charges the input,
+verifier description, full replay, communication, coin count and
+schedule. Every verifier state is determined by the public history. A causal policy chooses a message
+from the observed prefix. Finite backward induction attains the optimum.
+
+\begin{definition}[List of continuations]
+A nonempty list $\cL=(S_1,\ldots,S_m)$ consists of deterministic circuits.
+Each returns a prover message on a public history immediately before
+a reply. Let $I$ initially contain all indices. At a reply history $x$
+the permissible answers are the labels of the nonempty groups
+\[
+ I_a(x)=\{i\in I:S_i(x)=a\}.
+\]
+Choosing $a$ replaces $I$ by $I_a(x)$. The value $v(\cL)$ is the maximum
+acceptance probability under this restriction. Let $s$ charge the full
+list encoding. A fixed reply string is a circuit ignoring the public
+coins and reading only the round number.
+\end{definition}
+
+This definition permits different successful executions to be explained
+by different circuits. Even the index explaining one run may be chosen
+after observing the whole run. The prover's actual messages must still
+be causal. For any legal policy $P_0$, follow it until its first
+forbidden reply and then use a surviving circuit. This legal policy
+agrees on every run of $P_0$ matched throughout by some index. Hence
+\begin{equation}\label{eq:mass}
+ v(\cL)\ \ge\ \Pr_{P_0}[\text{accept and some list member matches all replies}].
+\end{equation}
+Conversely, each list policy is a legal unrestricted policy. This
+ensures soundness for \emph{every} supplied list, even a malicious one.
+
+\begin{theorem}[Estimating the best causal value]\label{thm:sim}
+There is a uniform randomized algorithm returning $A\in[0,1]$ such that
+\[
+ \EE\abs{A-v(\cL)}\le 1/100
+ \quad\text{in worst-case time}\quad
+ (t+s+2)^{O(1)}\,2^{O((\log(2m))^3)}.
+\]
+The exponents are absolute. The strategy and its selection circuit are
+not inputs to the algorithm.
+\end{theorem}
+
+Classical communication bounds measure the worst-case number of prover
+bits~\cite{gh,gvw}. The parameter $m$ here can be small even for long
+messages. U2999 and U3000~\cite{amb,dom} study ambiguity on a fixed
+tape and continuation dominance. Here we use a list across tapes.
+
+\newpage
+\section{From reply choices to optimal stopping}\label{sec:stopping}
+
+At each history call the largest group the heavy group, breaking ties
+by the least index. All other groups are light. Every light choice
+at least halves $|I|$. A branching decision has at least two groups,
+so even choosing the heavy group there strictly decreases $|I|$.
+Along a path there are at most $m-1$ branching decisions and at most
+$\floor{\log m}$ light choices. Runs of forced moves require only replay.
+Write $B=1+\floor{\log m}$.
+
+From the current history, simulate only the heavy choices using fresh
+future public coins. Record the successive branching histories and
+finally the terminal history. Repeat the terminal observation if needed
+to obtain $m$ stages. With $\cF_j$ the information actually seen up to
+stage $j$, give each branching history the stopping cost
+\[
+ Z_j=1-\max_{a\ \mathrm{light}} v(x_j a,I_a(x_j)).
+\]
+Here $v(xa,J)$ denotes the conditional optimum after sending $a$ and
+retaining $J$, before the next public block. The terminal cost is one
+minus the realized payoff on the heavy path. It is repeated at any
+padded stages. The first deviation of a legal policy is a stopping
+time on this simulated path. Conversely a stopping rule can take the
+best light move and then use an optimal continuation. Therefore
+\begin{equation}\label{eq:stop}
+ 1-v=\min_{\tau}\EE Z_\tau .
+\end{equation}
+All histories are finite. Even if the locations of the branches depend
+on public coins, simulating a conditional continuation only requires
+keeping the revealed prefix and sampling fresh future blocks.
+
+\begin{lemma}[Finite stopping expansion, after Chen and Goldberg~\cite{cg}]
+\label{lem:stop}
+For any adapted $0\le Z_j\le1$ on $m$ stages, define
+\[
+ Y_1(j)=Z_j,\quad Q_i=\min_{1\le j\le m}Y_i(j),\quad
+ Y_{i+1}(j)=Y_i(j)-\EE[Q_i\mid\cF_j].
+\]
+Then $0\le\min_\tau\EE Z_\tau-\sum_{i=1}^k\EE Q_i\le1/(k+1)$.
+\end{lemma}
+\begin{proof}
+Since $Q_i\le Y_i(j)$ and $Y_i(j)$ is observable at $j$,
+$0\le Y_{i+1}(j)\le Y_i(j)$. Summing over the events $\{\tau=j\}$
+shows that $\EE Y_{i+1}(\tau)=\EE Y_i(\tau)-\EE Q_i$.
+It remains to stop with $Y_{k+1}\le 1/(k+1)$. If no such stage existed
+on a path, every $Q_i$ for $i\le k$ would exceed $1/(k+1)$ there.
+At the final stage all $Q_i$ are known, giving
+$Y_{k+1}(m)=Z_m-\sum_{i\le k}Q_i<1/(k+1)$, a contradiction.
+Take the first qualifying stage. The path minimum itself is used only
+for estimation, never as an anticipatory move.
+\end{proof}
+
+\newpage
+\section{Cost and error of the simulation}\label{sec:sample}
+\begin{proof}[Proof of Theorem~\ref{thm:sim}]
+Use the same parameters at every recursive call,
+\[
+ \epsilon=1/(100B),\qquad k=300B,\qquad
+ \delta=\epsilon\,2^{-k-3},\qquad M=2^{10k}.
+\]
+All returned estimates are clipped to $[0,1]$. Each call starts at a
+chain entrance, before revealing fresh coins. It estimates that
+chain's value by the following recursion.
+
+\textbf{The target at one chain.}
+For a light child $a$ of a history $x$, let $\mu_a(x)$ be the mean of the
+random estimate returned by the recursive call at that child. This is a
+fixed function of the observed history. In the stopping cost, replace
+$v(xa,I_a)$ by $\mu_a(x)$, leaving the terminal loss unchanged.
+If all child means differ from their values by at most $b$, then the
+new optimal loss differs from the true one by at most $b$. Indeed each
+stopping rule incurs an error at most $b$ on every path. Taking minima
+preserves that bound. Crucially, $b$ is paid once per chain.
+
+\textbf{The actual estimator.}
+Apply Lemma~\ref{lem:stop} to the modified costs $\bar Z$. For each
+$i\le k$ estimate $\EE Q_i$ by an average over $M$ new paths. To evaluate
+$Q_i$ on a sampled path take the minimum over its stages of estimates of
+\[
+ Y_i(j)=\bar Z_j-\sum_{a<i}\EE[Q_a\mid\cF_j].
+\]
+For each term draw $M$ fresh continuations of the observed prefix and
+recurse with the smaller index $a$. A continuation includes the saved
+past stages when computing its minimum. Each $\mu_a(x)$ needed for a
+modified cost is estimated by averaging $M$ independent bounded outputs
+of the child routine. Those calls start on strictly smaller index sets.
+Each group draws its paths before making independent numerical subcalls.
+These fresh estimation coins are separate from the simulated public tape.
+Return one minus the sum of the estimated outer means, clipped as above.
+
+\textbf{Local deviations.}
+For the analysis, compare each group of paths with the empirical mean
+of the \emph{true} modified $Q_a$ on those paths. Compare groups of
+child outputs with their means $\mu_a(x)$. Conditional on the history
+at the start of each group, its reference samples are independent,
+bounded, and correctly distributed. Hoeffding's bound gives error
+greater than $\delta$ with probability at most $2\exp(-2M\delta^2)$.
+This assertion concerns the reference samples. The errors of recursive
+numerical evaluations are handled separately.
+
+\newpage
+For one chain, excluding the internals of light-child calls, an upper
+bound on the number of sample groups and calls is
+\[
+ G=\big(4(m+1)^2(k+1)M\big)^{k+4}.
+\]
+Indeed a path uses at most $m$ stages, at most $m$ light children per
+stage and at most $k$ lower indices. Each average uses $M$ samples,
+and the index recursion has depth at most $k$. The bound includes the
+outer means. A union bound, conditioning at the start of each group,
+gives exceptional probability at most
+$2G\exp(-2M\delta^2)\le\epsilon/4$.
+For example, $\ln G\le 20k^2$ and
+$2M\delta^2=\epsilon^2 2^{8k-5}$ for $k\ge300$.
+
+Outside this exception, let $e_i$ bound the error of a computed $Q_i$
+on its sampled path. A minimum or maximum changes by at most the
+largest argument error. Consequently
+\[
+ e_i\le\delta+\sum_{a<i}(\delta+e_a)
+ \le (2^i-1)\delta,\qquad
+ \sum_{i=1}^k(\delta+e_i)<2^{k+1}\delta=\epsilon/4.
+\]
+With truncation error at most $1/(k+1)$ and clipping, the expected
+absolute error relative to the modified optimum is less than
+$\epsilon$. Induction on the remaining light-choice depth now gives
+at most $B\epsilon$ expected absolute error at the root. This uses
+only the bias of each child routine for the modified target, so the
+precision parameter stays fixed at all levels.
+
+\textbf{Cost.}
+There are at most $B$ nested chains. With $k=O(B)$ and $m<2^B$,
+$\log G=O(B^2)$. The total number of local operations, including
+recursive invocations, is bounded by $(2G)^{O(B)}=2^{O(B^3)}$.
+History simulation, list evaluation and copying take $\poly(t+s)$
+per operation. They incur this cost additively over the recursion
+tree. All sampled means are dyadic. Along a recursion path the bit
+length due to averages is $O(B(k+2)\log M)$, plus polynomially many
+bits for counters and sums. Standard tape simulation preserves the
+stated bound.
+\end{proof}
+
+\textbf{Why the stopping expansion matters.}
+With $m$ replies of length $m-1$, one can have a branch at every
+position and only one alternative leaving the main path each time.
+Direct recursive sampling at every branch then has depth $m-1$.
+The chain analysis charges that sequence as one stopping problem.
+
+\newpage
+\section{The entropy condition}\label{sec:entropy}
+
+Fix a claim with a public-coin proof. On a true instance assume some
+prover $P_0$ attains acceptance probability at least $2/3$. On a false
+instance every causal prover must have acceptance probability at most
+$1/3$. In particular this applies to computationally unbounded provers.
+Write $A$ for the acceptance event and $Y$ for the concatenated
+prover replies. No bound is assumed on the entropy on rejected runs.
+
+\begin{corollary}[A list can replace a reply-selection algorithm]
+\label{cor:entropy}
+If $H(Y\mid A=1)\le h$ for the stated prover, there is a list of at
+most $2^{8h}$ strings such that the following test accepts with
+probability at least $2/3$. On a false claim it accepts every list
+with probability at most $1/3$. The test takes
+$\poly(t)\,2^{O((1+h)^3)}$ time on the promised list, including its
+length. It can reject on timeout.
+\end{corollary}
+\begin{proof}
+Let $p_y=\Pr[Y=y\mid A=1]$. For $h>0$, Markov's inequality for the
+surprisal $-\log p_Y$ under this conditional law puts mass at least
+$7/8$ on strings of probability at least $2^{-8h}$. For $h=0$ take the
+single string. Use these strings as fixed reply circuits.
+Equation~\eqref{eq:mass} gives $v(\cL)\ge(2/3)(7/8)=7/12$.
+On a false claim $v(\cL)\le1/3$. Accept when the estimate in
+Theorem~\ref{thm:sim} is at least $11/24$. Both margins are $1/8$,
+so the error probability is at most $8/100$ by Markov's inequality.
+Malformed lists reject. No entropy estimate or honest distribution
+is needed to check the proposed list.
+\end{proof}
+
+\textbf{A predictor can remove redundant replies.}
+For a supplied causal circuit $f$, replace each message $y_j$ by
+$e_j=y_j\oplus f(x_j)$ using its observed history $x_j$. A fixed
+error string specifies a circuit that decodes messages as the play
+proceeds. The same proof works with $h=H((e_j)_j\mid A=1)$ and a
+polynomial factor in the charged size of $f$. Soundness holds for
+every predictor. If the verifier first asks for an echo of $b$ uniform
+public bits, the raw successful replies have entropy at least
+$b-\log(3/2)$ whenever failure to echo rejects and $\Pr[A]\ge2/3$.
+A small predictor removes this artificial cost exactly. In general
+$H(Y\mid\text{all public coins})=0$ for a deterministic prover,
+regardless of its computational cost. That identity does not supply
+the predictor.
+
+\newpage
+\section{A second bound for nearly perfect play}\label{sec:reject}
+
+A different test permits much larger lists when very little accepting
+mass is lost. Instead of resampling conditional means, generate a
+tree of possible replies. Sample the public coins up to the next
+prover decision once. At that decision branch on every permissible
+answer. Give the resulting children independent future public coins
+and continue recursively. Each leaf carries a nonempty disjoint set
+of list indices, so the tree has at most $m$ leaves. With the schedule
+charged, generation and evaluation cost $\poly(t+s)$. Let $F$ be the
+probability that every leaf rejects.
+
+\begin{proposition}[Probability of a rejecting tree]\label{prop:tree}
+For $v=v(\cL)$,
+\[
+                   (1-v)^m\le F\le 1-v.
+\]
+Both inequalities can be sharp. With a common fair payoff decided
+before all moves the upper bound is attained. When the first move
+selects one of $m$ alternatives and each child then receives an
+independent fair payoff in the sampled tree, the lower bound is attained.
+\end{proposition}
+\begin{proof}
+Follow a fixed optimal causal policy on the tree. Its path has the
+original law, and rejection of every leaf implies rejection on that
+path. For the other direction induct on the remaining decisions.
+Condition on the next public block. Child values $v_i$ and group
+sizes $m_i$ then satisfy $\sum_i m_i=m$. Independence and induction
+give conditional rejection probability at least
+$\prod_i(1-v_i)^{m_i}\ge (1-\max_i v_i)^m$.
+Average and use convexity, since $v=\EE\max_i v_i$. At a terminal
+block the bound holds directly.
+\end{proof}
+
+If $v=1$, no rejecting tree exists. The list followed by a universal
+check of every proposed rejecting tree is a fixed-depth test, in
+the spirit of Goldreich, Vadhan and Wigderson~\cite{gvw}.
+There is also a robust version. At soundness $1/3$ put $p=(2/3)^m$.
+A false claim has $F\ge p$ for every list. A list attaining
+$v\ge1-p/16$ gives $F\le p/16$. Pad the tree sampler to $a$ uniform
+bits with $2^a p\ge2$. Choose $j=\floor{\log(2^a p)}$ using exact
+integer comparisons. For a random binary affine map from $a$ to $j$
+bits, ask whether any rejecting seed hashes to zero. This is an
+$\NP$ query. The number of hits has mean $\mu=2^{a-j}F$ and second
+moment at most $\mu+\mu^2$ by pairwise independence. Thus the hit
+probability is at least $1/2$ in the first case by Cauchy--Schwarz,
+and at most $1/8$ in the second by Markov. Under $\PP=\NP$, the query
+and this bounded-error gap test admit a uniform deterministic
+polynomial-time separator by Lemma~\ref{lem:gap}. One can then search
+for a list in polynomial time in its unary budget. The required
+completeness error here is exponentially small in $m$.
+
+\newpage
+\section{One uniform decision procedure for every clock}\label{sec:transfer}
+
+The hypothesis needed for diagonalization is about one missing word.
+A sound verifier may be incomplete on all other missing words.
+
+\begin{definition}[Bounded probabilistic certificate]\label{def:cert}
+For a fixed $d$, let $e$ describe a probabilistic verifier on
+$(1^n,w,\pi)$ with a hard bound $b\ge n$ on time, certificate length
+and random bits. Let $p_e(n,w,\pi;b)$ be its acceptance probability,
+rejecting on overflow. Call $(e,n,d,b)$ \emph{successful} if
+\[
+ \begin{aligned}
+ &\exists w\in\bits^\ell\setminus R_d(n),\ \exists \pi,\quad
+              p_e(n,w,\pi;b)\ge2/3,\\
+ &\forall w\in R_d(n),\ \forall \pi,\quad p_e(n,w,\pi;b)\le1/3 .
+ \end{aligned}
+\]
+The certificate hypothesis asks for unbounded fixed $d$, integer
+$r_d\ge1$ with $r_d/d\to0$ along them, and descriptions $e_d$ fixed
+independently of $n$, successful with $b=n^{r_d}$ at arbitrarily large
+$n$ for each such $d$. A simulator may absorb fixed polynomial overhead by increasing its own
+clock while enforcing the original verifier caps internally.
+\end{definition}
+
+\begin{lemma}[Uniform gap test]\label{lem:gap}
+One total language in $\Sigma_2^P$ on $(e,1^n,w,1^b)$ accepts if some
+certificate attains $2/3$ and rejects if all attain at most $1/3$.
+\end{lemma}
+\begin{proof}
+For a guessed certificate amplify by independent repetitions and
+majority, padding to a fixed tape length $a$ polynomial in the
+explicit input length. Choose sufficiently many repetitions that
+the two cases give accepting densities at least $1-1/(2a)$ and
+at most $1/(2a)$, respectively. This is possible since error falls
+exponentially in the repetition count while $a$ grows linearly in it.
+Use the translation argument of Lautemann~\cite{laut}. Existentially
+guess the certificate and $a$ shifts of its accepting tape set in
+$\bits^a$, then universally check that their union covers every tape.
+In the high case, independent uniform shifts leave an expected
+$2^a(1/(2a))^a$ or fewer tapes uncovered, strictly below one for
+$a\ge2$. In the low case the union covers at most half. All simulations
+are clocked, with one fixed universal polynomial overhead. No guarantee
+is required for intermediate probabilities.
+\end{proof}
+
+\newpage
+\begin{theorem}[Diagonal consequence]\label{thm:transfer}
+The hypothesis of Definition~\ref{def:cert} implies that a tally
+language in $\Sigma_2^P$ lies outside $\PP$. In particular it implies
+$\PP\ne\NP$. For deterministic verification the tally language can be
+taken in $\NP$.
+\end{theorem}
+\begin{proof}
+Encode the self-delimiting tuple $(e,n,w,b)$ in binary as $x$ and
+present it as the unary string of length $\operatorname{int}(1x)$.
+Reject malformed encodings and require $b\ge n$. The unary length
+dominates $n$ and $b$. Recovering the tuple and running
+Lemma~\ref{lem:gap} therefore defines one tally language in
+$\Sigma_2^P$. For deterministic $e$ one may just guess the certificate.
+
+If this language were in $\PP$, fix its decider. At a chosen $d$,
+a single program on $1^n$ forms $b=n^{r_d}$ and tests all $q<4n$
+words using that decider. At successful lengths at least one test
+passes, and every passing word is missing. The program returns the
+first such word. It never needs the certificate itself. Here a tally
+language uses a one-symbol input alphabet, so the unary query carries
+the tuple by its length alone. Each tuple
+has length $O_d(1)+O((1+r_d)\log n)$ with an absolute coefficient.
+Writing the unary queries, simulating the decider and returning the
+word thus cost $O_d(n^{K(1+r_d)})$ in $U$ for a fixed $K$.
+Choose $d>K(1+r_d)$. Its fixed program description eventually fits
+the cutoff, contradicting Section~\ref{sec:finite} at a successful
+length. If $\PP=\NP$, the first two quantifier blocks collapse to
+$\PP$, giving the excluded decider.
+\end{proof}
+
+\begin{corollary}[Time and successful-reply entropy]\label{cor:tradeoff}
+Suppose $\PP=\NP$. For public-coin protocols for missing words with
+soundness $1/3$ on produced words, consider a word with acceptance at
+least $2/3$, verifier cost $t\ge n$, predictor description length
+$f_0$ and successful error-string entropy $h$ as in
+Section~\ref{sec:entropy}. There is an absolute $c>0$ for the fixed
+models such that for every sufficiently large fixed $d$, every fixed
+protocol description, and all sufficiently large $n$,
+\[
+ \boxed{\ \log(t+f_0+2)+(1+h)^3\ \ge\ c\,d\log n.\ }
+\]
+Here the schedule and a time cap are explicit or supplied with the
+certificate, and the original verifier enforces soundness for all legal
+plays. Use $f_0=O(1)$ for raw replies.
+\end{corollary}
+\begin{proof}
+Write $D$ for the left side. The list test with predictor has cost
+at most $2^{C D}$ for an absolute $C$, after absorbing fixed overhead.
+Use the tally decider from Theorem~\ref{thm:transfer}, which exists under
+the collapse. Choose $c<1/(2CK)$ and fix any large $d$. A violation
+gives a successful test with bound $n^r$ for $r=\ceil{Ccd}+1$.
+The fixed program with this $r$ takes $O_d(n^{K(1+r)})$ steps, with
+$K(1+r)<d$. Each sufficiently large violation contradicts diagonalization.
+\end{proof}
+
+For example, if $\log(t+f_0+2)\le (c/2)d\log n$, then under the
+collapse, the accepting runs of every sufficiently successful prover
+must satisfy
+\[
+ h\ge \big((c/2)d\log n\big)^{1/3}-1 .
+\]
+A deterministic transition function alone says nothing about this
+entropy across different public tapes.
+
+\newpage
+\section{What would suffice for a separation}\label{sec:scope}
+
+For unbounded fixed $d$ and arbitrarily large $n$ at each such $d$,
+it would suffice to exhibit public-coin protocols sound on every
+produced word with at least one successful missing word satisfying
+\begin{equation}\label{eq:target}
+ \log(t+f_0+2)+(1+h)^3\le \eta_d\,d\log n,\qquad \eta_d\longrightarrow0.
+\end{equation}
+For example $t+f_0\le n^{\sqrt d}$ and $h\le(\log n)^{1/3}$
+meet this numerical target. These are illustrative budgets. No such
+protocol for general bounded terminal computations is established here.
+
+\textbf{Charging the description.}
+A single program for each fixed $d$ specifies the protocol and its
+public schedule generator on $(1^n,w)$. A numerical replay bound may
+be supplied in unary as part of the certificate. This only truncates
+the specified machine, with rejection on timeout. The schedule is
+recomputed and checked, and its construction is included in $t$.
+A smaller supplied budget never makes a rejecting play accept.
+Alternatively one can use a common constructible cap. Guessed
+predictors and reply lists are data for the simulation, with all
+sizes charged. Any list passes the soundness test only with the
+allowed error when the claim is false. The simulation estimates the
+value of the specified truncated game. A timeout of the entire
+estimator is also rejection. No guessed schedule may redefine the
+payoff. There is no sequence of free verifier descriptions depending
+on the length.
+
+\textbf{A compact strategy as a special case.}
+If a small causal circuit itself wins with probability at least $2/3$,
+one can simply supply and replay it on random coins. This works even
+with private verifier coins, since only visible messages enter the
+circuit. For an explicit list of circuits Theorem~\ref{thm:sim} uses
+public coins to resample exactly. Its proof need not infer any private
+state. A low entropy of successful replies suffices even when the
+efficient selection of those replies has not been established.
+
+\textbf{Why a consistency test alone is insufficient.}
+A collection of GCR-7 consistency relations compiled into OTR-5 would
+need to connect the proposed replies to the real clocked executions.
+For example, replacing $M$ proposed residuals $u_i$ by the random
+test $\sum_{i=0}^{M-1}u_i z^i=0$ detects a fixed nonzero vector with
+error at most $(M-1)/|\mathbb F|$ for uniform $z$. This follows from
+the polynomial root bound. It requires that the vector already be
+fixed, that the evaluation be authentic, and that its cost be charged.
+When one uniformly chosen entry of an all-zero vector of length $M$
+is changed to one, $k$ adaptive entry inspections see it with
+probability at most $k/M$ by coupling to the all-zero execution.
+An explicit computational representation could exploit more structure.
+The random test supplies no such representation.
+
+\newpage
+\section{Testing the converse in two oracle models}\label{sec:oracles}
+
+Could a failure of certificate compression contradict a separation?
+The next result tests precisely what a proof that works unchanged
+relative to arbitrary oracles could establish. An oracle supplies
+one answer bit per query, and writing the query is charged. All
+machines, including the verifier and the diagonal interpreter, share it.
+
+\begin{theorem}[Opposite certificate behavior with the same separation]
+\label{thm:oracles}
+There exist oracles $A_+$ and $A_-$ such that for each of them
+$\NP^A\not\subseteq\PP^A/\mathrm{poly}$ and $\RP^A\ne\NP^A$.
+Relative to $A_+$, a single deterministic verifier checks a missing
+word with a linear-length witness and a fixed polynomial clock, for
+each fixed $d$ at all sufficiently large $n$. Relative to $A_-$ even
+the probabilistic hypothesis of Definition~\ref{def:cert} fails.
+\end{theorem}
+\begin{proof}
+Fix an oracle $B$ with $\NP^B\not\subseteq\PP^B/\mathrm{poly}$.
+Such oracles follow, for example, from Lutz and Schmidt~\cite{ls}.
+In both constructions let $A(0x)=B(x)$. We use only a sparse set
+of yes answers starting with one. Then
+\[
+ \PP^A/\mathrm{poly}\subseteq \PP^B/\mathrm{poly}.
+\]
+Indeed, up to the polynomial query length of each advice machine,
+tabulate all auxiliary yes strings as additional advice. The original
+hard language for $B$ stays in $\NP^A$ and outside
+$\PP^A/\mathrm{poly}$. Also $\RP^A\subseteq\PP^A/\mathrm{poly}$:
+repeat a one-sided algorithm $n+1$ times and fix tapes good for all
+$2^n$ inputs of length $n$ by a union bound.
+
+\textbf{The positive oracle.}
+For each $n$ reserve distinct keys $1\,1^n0wy$, where
+$|w|=\ell(n)$ and $|y|=n$. At stage $n$, in increasing order from
+a sufficiently large constant, run all eligible programs on $1^n$
+for $n^{\floor{\log n}}$ steps. Answer unassigned auxiliary queries
+by zero and freeze every answer used. Choose an omitted word $w_n$.
+Through stage $n$ the total number of queries is at most
+$2n^2 n^{\floor{\log n}}=2^{O(\log^2 n)}<2^n$.
+Earlier markers use different keys. Thus for some $y_n$ the key
+of $(n,w_n,y_n)$ is untouched. Set it to one. Fill all remaining
+unassigned keys by zero after all stages. No frozen simulation changes.
+At most one marker per $n$ is positive. The marker query verifies
+a missing word whenever $d\le\floor{\log n}$ at a processed length.
+This suffices for eventual completeness and soundness at every fixed
+$d$. A verifier with $d$ fixed can reject at earlier lengths.
+
+\newpage
+\textbf{The negative oracle.}
+For each self-delimiting binary tuple $u=(e,n,w,b)$ of length $j$,
+reserve the key $1u$ padded with zeros to length $2^{j+2}$.
+Use literal self-delimiting binary numerals, so $b<2^j$. At this
+key store the truth value of
+\[
+ \exists \pi,\quad |\pi|\le b,\qquad
+ \Pr_r[V_e^{A_-}(1^n,w,\pi;r)\text{ accepts within } b
+                                       \text{ steps}]\ge 2/3.
+\]
+Use exactly $b$ random bits with padding and reject overflow. This is
+a definition by induction on query length. Every consulted auxiliary
+query has length at most $b$, strictly shorter than the key being
+defined. The test is a finite enumeration, with no efficiency
+requirement on the oracle construction. All other auxiliary strings
+are negative. There are at most $2^j$ relevant keys at length
+$2^{j+2}$, so the positive auxiliary part is sparse.
+
+If the certificate hypothesis held, hardwire $d,e_d,r_d$ into a
+program. On $1^n$ use $b=n^{r_d}$, query the keys for every $w$
+of length $\ell$ and output the first yes word, if any. At a
+successful length, the answer exists and is missing by soundness.
+The key lengths are $2^{O_d(1)+O((1+r_d)\log n)}$.
+Including their construction and universal simulation, the time
+is $O_d(n^{K'(1+r_d)})$ for a fixed $K'$. Choose
+$d>K'(1+r_d)$ and take a sufficiently large successful length.
+The program now produces a word excluded from its own range.
+\end{proof}
+
+\textbf{Interpretation.}
+The same sparse padding argument can store the answer for an
+unbounded prover in a finite $b$-clocked classical game by enumerating
+all causal strategies. For such a variant one fixes that evaluation
+convention in the tuple. The short-query induction is unchanged.
+The theorem as stated already rules out a relativizing proof of the
+converse, even from the stronger circuit separation. The positive
+construction also rules out a relativizing proof that these
+certificates are universally impossible. Neither construction
+settles their existence for an ordinary machine.
+
+\newpage
+\section{Finite checks}\label{sec:checks}
+The companion script \texttt{research/check\_reply\_entropy.py}
+uses exact rationals. It compares direct backward induction with the
+stopping reduction and checks Proposition~\ref{prop:tree} for $2^{16}$ Boolean tables and 15 nonempty
+fixed-reply lists, a total of $983{,}040$ pairs. For truncation depths
+one through six the largest observed gaps were $1/4,1/8,1/16,1/32,
+1/64,1/128$. A five-round unbalanced list gives values $16/32$ and
+$15/32$ before and after a payoff edit. These checks exercise the
+finite identities. They do not test the asymptotic sampling cost or
+the existence of a protocol satisfying~\eqref{eq:target}.
+
+\bibliographystyle{unsrt}
+\bibliography{missing_outputs_reply_entropy}
+\end{document}

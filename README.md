@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Certifying a missing output with few likely prover replies
+
+[U3926–U3929, LaTeX](latex/missing_outputs_reply_entropy.tex) · [PDF](latex/missing_outputs_reply_entropy.pdf) · [References](latex/missing_outputs_reply_entropy.bib) · [Exact checks](research/check_reply_entropy.py). In a public-coin game, a list of m reply strings or causal circuits suffices to estimate the best legal acceptance probability in polynomial replay time times 2^{O(log³(2m))}. The proof uses optimal stopping and charges the cost of choosing replies. It gives a certificate bound in terms of the entropy of replies on accepting runs. Two oracle models separate RP from NP and disagree on compact certification. **The P versus NP implication is conditional.** A sufficiently fast, low-entropy protocol certifying a missing output remains open.
+
 ## Budget-separated self-exclusion and terminal certificates
 
 [LaTeX proof note](latex/budget_separated_self_exclusion_2026-12-26.tex) · [References](latex/budget_separated_self_exclusion_2026-12-26.bib). For every fixed polynomial clock, an explicit unique witness on one unary input defeats all logarithmically short programs at that clock, unconditionally. A budget-preserving ordinary-SAT encoding and universal witness decoder would transfer this diagonal and separate P from NP; that reduction is open. The single-common-SAT-instance condition is equivalent to P ≠ NP, and its existence search is in FP with an NP oracle for each fixed clock. Under P = NP, even deliberately failing candidates on trivial uniquely satisfiable formulas cannot all admit terminal-event certificates at a fixed verification exponent independent of the clock; a nonuniform circuit analogue is proved. These are certificate obstructions, not lower bounds for unrestricted SAT search. No P versus NP separation is claimed.
