@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Q}{\mathsf Q}
+\title{Lossless erasure shields and one-bit witness pruning in OTR-5}
+\author{OTR-5 and GCR-7 research note}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A lossless affine extension of an arbitrary search problem retains its exact optimal AND complexity under every affine restriction that still represents all core inputs. A systematic Hankel encoder with only $N-1$ fixing bits makes this true on an entire polynomial menu of cuts with redundancy $N/\log^2 N+O(\log N)$, at the raw signal level. Conversely, a single physical bit of a fixed OTR-5 frame can prune the witness relation from an arbitrary union of two verifiers to one of them, without changing the length or number of selected positions. The witness-pruning advantage must be established for the actual search relations, not inferred from a change of syntax. We give deterministic and probabilistic totality obstructions and identify the precise remaining transfer. No separation is established.
+\end{abstract}
+
+\section{Exact computational invariance under lawful restrictions}
+Fix a search relation $R(x,w)$, with $x\in\F^n$, at least one YES input, and fixed output width. Write $\Q_p(R)$ for the minimum worst-tape number of binary AND gates of an input-independent distribution of XOR-AND circuits that succeeds with probability at least $p$ on every YES input. Affine operations, fan-out and retention are free. NO inputs are not required to produce a correct witness. These are nonuniform costs. The argument also applies to exact decision circuits.
+
+For a surjective affine map $A:\F^N\to\F^n$, define the extended relation
+\[
+ J(y,w)=R(Ay,w).
+\]
+The affine map may depend on the length and circuit model; its representation and the physical encoding are considered separately below.
+
+\begin{theorem}[Lossless shield]\label{th:shield}
+For every affine subspace $H\subseteq\F^N$ for which $A(H)=\F^n$, parameterize $H$ by any injective affine map from $\F^{\dim H}$. Then
+\[
+ \boxed{\Q_p(J)=\Q_p(J|_H)=\Q_p(R).}
+\]
+In particular a minimum-cost circuit for $J$ cannot lose even one paid AND gate by a successful unrestricted resynthesis on such a restriction that preserves the same threshold and witness relation.
+\end{theorem}
+\begin{proof}
+Compose the core solver with $A$ or its restriction for the upper bounds. For the lower bounds, a surjective affine map has an affine right inverse, so any solver on the full or restricted extension gives a solver for all core inputs with no additional ANDs. Apply these compositions separately to every tape of a mixture. No independence among gate computations or witnesses is required.
+\end{proof}
+This does not require $R$ to be easy. Every core witness is preserved. For a core with a full affine hull of YES inputs, an affine image containing all YES inputs is already surjective. Thus relaxing the requirement to all YES inputs does not help that specific affine interface.
+
+More generally, if an arbitrary restricted relation $K$ admits a core encoder and witness decoder costing $e$ and $d$ ANDs, with valid recovery on every YES input at the same threshold, then
+\[
+ \Q_p(K)+e+d\ge\Q_p(R).
+\]
+Consequently, relative to a shield with intrinsic cost $\Q_p(R)$, any gross saving obtained by a possibly nonlinear restoration is bounded by the charged encoder and decoder cost. This is an optimal-cost statement, not a bound on savings from a padded or redundant nonminimal implementation.
+
+If $A(H)$ has codimension $s>0$, choose $s$ supplementary directions spanning a complement of its direction space, and give the restricted input $s$ correction bits in those directions. This restores surjectivity and exactly the original optimal cost. In particular, input rank loss and computational loss need not be proportional. A one-bit rank loss can suppress an arbitrarily expensive subfunction, for instance by restricting a control multiplying every output by zero. Such a restriction does not retain that full subfunction.
+
+\section{A short-seed shield for a large menu of adversarial cuts}
+Let $N=n+r$ and define a systematic linear decoder
+\[
+ A_z(x,b)=x+B_zb,
+ \qquad (B_z)_{ij}=z_{i+j},
+\]
+where $0\le i<n$, $0\le j<r$ and the $n+r-1$ seed bits $z_0,\ldots,z_{N-2}$ are independent and fair. The map is surjective for every seed. Fix the seed in the decoder, not as freely supplied input-dependent advice.
+\begin{theorem}[Menu bound]\label{th:menu}
+Let $\mathcal M$ be any fixed finite menu of affine subspaces of codimension at most $h$, chosen independently of the seed. Then
+\[
+ \Pr_z[\exists H\in\mathcal M:A_z(H)\ne\F^n]
+ \le |\mathcal M|\,2^{h-r}.
+\]
+The adversary may select a cut from this menu after seeing the decoder and its solver. On the complementary event, every chosen cut has exactly the optimal cost of the original relation.
+\end{theorem}
+\begin{proof}
+For a nonzero row vector $u\in\F^n$, $u^TB_z$ is uniform on $\F^r$. Indeed take the largest nonzero coordinate $i$ of $u$. In each successive output coordinate $j$, the term $z_{i+j}$ is new and has coefficient one, so the map to these outputs has rank $r$.
+
+If $H$ has direction space $D$ of codimension at most $h$, surjectivity fails exactly when the row space of $[I\ B_z]$ contains a nonzero vector in $D^\perp$. Each candidate vector $(u,v)$ in $D^\perp$ with $u\ne0$ has probability $2^{-r}$ of lying in the row space, and a nonzero vector with $u=0$ cannot lie there. There are fewer than $2^h$ candidates. A union bound over the menu proves the claim. Theorem~\ref{th:shield} applies to every good cut.
+\end{proof}
+With $h=\lfloor N/\log_2^2N\rfloor$, $r=h+\lceil(c+a)\log_2N\rceil$ and a menu of size at most $N^c$, the probability of any bad cut is at most $N^{-a}$. The redundancy is $h(1+o(1))$. This is a short-seed obstruction to using a polynomial collection of flagged, affine cuts to infer computational contraction from raw input shrinkage. If a selector sees an arbitrary $b$-bit transcript but its possible cuts lie in a predetermined menu of size $2^b$, redundancy $h+b+g$ gives exception probability at most $2^{-g}$. The menu dependence condition matters: unrestricted white-box selection of cuts from the decoder need not satisfy it. On any such cut that preserves all inputs, Theorem~\ref{th:shield} still holds.
+
+For all coordinate-erasure patterns of size at most $h$, the row code of $A_z$ must have minimum nonzero weight greater than $h$. Write $V(N,h)=\sum_{i=0}^h\binom Ni$. The same row-vector calculation gives
+\[
+ \Pr[\text{some nonzero row word has weight}\le h]
+ \le 2^{-r}(V(N,h)-1).
+\]
+Conversely, Hamming spheres of radius $\lfloor h/2\rfloor$ about the $2^n$ codewords must be disjoint, so
+\[
+ r\ge\log_2 V(N,\lfloor h/2\rfloor).
+\]
+Hence shielding every coordinate pattern, for $h\asymp N/\log^2N$, costs redundancy $\Theta(h\log(N/h))=\Theta(N\log\log N/\log^2N)$ up to constants, whereas shielding a polynomial menu costs only $h+O(\log N)$. These are ordinary coding estimates used here to certify exact computational invariance, not new coding-theory lower bounds.
+
+\paragraph{Encoding and charging.}
+The decoder can be compiled as XOR signals in the local-label OTR-5 rules of U3821 and the shared-signal GCR-7 frame of U3825. Independent pins are affine, and each signal value has its own role. Under the free-affine count this adds no ANDs if the answer requires the decoder trace. But an explicit implementation may cost $O(nr)$ XOR occurrences, plus label and address bits and the existing verifier frame. The short seed does not make this physical serialization free. Thus neither the raw redundancy estimate nor the shield alone supplies an actual full-family OTR-5 length recurrence. The theorem is a counterexample to inferring nonlinear savings from mere lossless affine restriction and preservation, not to a genuinely different non-affine adversarial extension.
+
+\section{One-bit pruning without extra answer positions}
+Let $R_0(x,w_0)$ and $R_1(x,w_1)$ be arbitrary polynomially balanced, polynomially verifiable relations. Use fixed-length padded witnesses, with length fields if needed. Construct one fixed verifier frame with a free control bit $\beta$ and an externally pinned activation bit $t$. The intended relation is
+\[
+ R_\beta(x,w_\beta)\quad\text{and}\quad t(1-\beta)=0.
+\]
+Inactive witness coordinates are zeroed. At $t=0$ either path can be chosen, while at $t=1$ only the second path can be chosen. If $\operatorname{Dom}(R_0)=\operatorname{Dom}(R_1)$, every YES and NO status is preserved by the switch, even though many witnesses can be pruned.
+\begin{theorem}[Native one-bit switch]\label{th:switch}
+There are polynomial-size OTR-5 local-label layouts for this relation, with identical selected-position count, payload length, role locations and option locations, differing at exactly one physical input bit $t$. Every active witness decodes to a valid $R_1$ witness affinely. The inactive layout admits an affine lift of any valid complete $R_0$ trace, or any valid complete $R_1$ trace. Excluding the activation pin role, every active trace is an inactive trace.
+\end{theorem}
+\begin{proof}
+Use fixed circuits for both verifiers with AND, XOR and constants. The controls $c_0=1+\beta,c_1=\beta$ enable the corresponding paths. For each path, mask its inputs by $c_i$; free witness bits $w$ satisfy $w=c_i w$ using legal self-reads. Replace constants one by $c_i$, implement negation by XOR with $c_i$, and leave XOR and AND unchanged. All inactive signal roles are then zero, whereas the active path has exactly its original trace. Force each path output equal to its control. Add a single check role with fixed proposed value zero and instruction $u\land\neg v$ (word 00100), operands $t,\beta$. This prohibits $t=1,\beta=0$.
+
+Compile each signal or gate role into its fixed one- or two-option blocks using the guarded labels of U3821. For the activation pin use two options of the same width $B$ with proposed values zero and one and identity truth table (word 00110). Let $p$ denote the word start of the first option and $k=12+2\ell$ the label width, with $\ell=\lceil\log_2(x_{\rm roles}+1)\rceil$. Store the activation pin at the otherwise unused digit $q=p+5+k$ of the first option. Its first operand uses forward raw-bit mode 10 with offset $k$. The second option start is $p+B$, so it uses backward raw-bit mode 01 with offset $B-6-k$ to read the identical pin. These offsets are $O(\log x_{\rm roles})$, and fit the $\ell$-bit fields by adding fixed harmless roles for the finitely small layout sizes. Both options' second operands are irrelevant. Toggling the unused digit changes no header or option address. Its first option has proposed value zero; the neighboring complemented header, value, paired fields and guard ensure there is no new run of ten ones. The standard label exclusion proof therefore still forces exactly the designated options. Both pin options, and all other roles, occupy the same locations before and after activation.
+
+When $t=1$, the last constraint forces $\beta=1$; the corresponding trace verifies $R_1$. When $t=0$, the last constraint is automatically satisfied. Given either original accepting trace, assemble all signals of the corresponding path and zeros for the inactive one; raw pins, controls and fixed checks have known values. The selected-position mask is affine in these role values, as each role's two options are at fixed distinct starts. The same is true of fixed-width binary selected positions. For an active witness change only the activation-pin selection to obtain an inactive one. Other signals depend on $\beta$ rather than $t$, and the last check remains zero. This proves the claim.
+\end{proof}
+
+Let $G_i$ bound ANDs needed to produce the enabled trace given an $R_i$ witness (including checks and masking, which are affine with the path fixed). The compiled layout satisfies
+\[
+ \Q_p(J_1)\ge\Q_p(R_1),\qquad
+ \Q_p(J_0)\le\Q_p(R_0)+G_0
+\]
+when $\operatorname{Dom}(R_0)=\operatorname{Dom}(R_1)$. Moreover $\Q_p(J_1)\le\Q_p(R_1)+G_1$. If the relations return their complete verifier traces from the start, the active affine lifting and recovery establish exact equality of their AND costs. The same two-control or shared-pin verifier can be embedded in GCR-7 via the U3825 binary signal and gate consistency parts; an edited pin changes a constant number of serialized fields, not necessarily one physical GCR-7 bit.
+
+When $R_0$ admits the fixed zero witness on every input and has a trivial trace, the inactive cost is zero (the raw-pin option masks are affine). The active cost is at least the full search cost of $R_1$, whatever its magnitude. Thus the switch can express a solver-relative difference without extra physical bits or output positions during activation. It does not establish that this gap is large. If $R_1$ is SAT search, the two domains are different: inactive YES now includes NO formulas. On the promised satisfiable subdomain the difference is valid but not a contraction to a universal smaller SAT solver. If both domains are total, a hard total search relation must genuinely be supplied; its hardness does not follow from the switch.
+
+\section{Why a total fallback does not close the proof}
+Suppose a polynomial transformation takes every SAT formula $F$ to an always-satisfiable, polynomially verifiable puzzle $T(F)$, and for every satisfying $F$, every valid puzzle witness $w$ decodes in polynomial time to a satisfying assignment of $F$. Then
+\[
+ \mathrm{NP}=\mathrm{coNP}.
+\]
+Indeed certify UNSAT by exhibiting any valid $w$ such that the decoded assignment fails verification on $F$. Such a witness exists on every NO formula, and none can exist on a YES formula. This is the standard total search obstruction, now phrased for witness pruning and fallback branches.
+
+For a randomized transformation $T(F,r)$ with always-satisfiable outputs and the same all-witness recovery property on a fraction at least $1-\epsilon$ of random tapes on each YES $F$, the same test is a public-coin AM protocol for UNSAT with perfect completeness and soundness $\epsilon$. Arthur draws $r$, Merlin provides a valid puzzle witness whose decoded assignment fails. The test is independent of any assumption about the target solver; it distinguishes all-witness recovery from merely some useful witness. With $\epsilon\le1/3$ this implies $\mathrm{coNP}\subseteq\mathrm{AM}$. These class consequences are not contradictions known unconditionally. A promised-satisfiable search reduction need not have always-satisfiable output on NO instances and is not subject to this argument.
+
+\section{The next transfer}
+Forward, the one-bit switch gives an exact physical mechanism for pruning a witness relation rather than appending product readouts. Backward, the affine shield proves that every restriction which merely represents the same core through an affine decoder is computationally neutral, even when every smaller input is represented and a polynomial menu of adversarial cuts is available. The totality argument prevents regarding an always-satisfiable dummy branch as free evidence of arbitrary SAT-search hardness.
+
+What is missing is a same-domain, solver-relative pruning family for which a smaller universal core search can be recovered at cost less than $(1-a/\log N)$ times the larger optimum, at enough stages of the logarithmic window of U3936. A one-bit physical change is now available, but the existence of expensive pruned witnesses, with no cheap restoration under arbitrary redesign, requires an independent lower-bound argument. Neither a mask-rank bound nor the number of admissible flags supplies it. The known sufficient condition still needs $\omega(\log^2N)$ active cuts in full-family windows of $\Theta(\log^3N)$ cuts. No nonrelativizing or nonalgebrizing separation is proved.
+
+\paragraph{Related work.}
+For gate-elimination limitations see Golovnev, Hirsch, Knop and Kulikov, \href{https://doi.org/10.4230/LIPIcs.CCC.2016.46}{CCC 2016}. The erasure calculation is standard linear coding theory; see Abbe, Shpilka and Wigderson, \href{https://www.ias.edu/sites/default/files/math/csdm/14-15/AbbeShWi2014.pdf}{Reed--Muller Codes for Random Erasures and Errors}. The total-search distinction goes back to Megiddo and Papadimitriou, \href{https://theory.stanford.edu/~megiddo/pdf/papadimX.pdf}{On total functions, existence theorems and computational complexity} (1991). Our related notes are \href{https://github.com/j15marti/pvsnp/blob/main/latex/logarithmic_leverage.tex}{U3932--U3936}, \href{https://github.com/j15marti/pvsnp/blob/main/research/OTR-5.tex}{U3821--U3822}, \href{https://github.com/j15marti/pvsnp/blob/main/research/shift_traffic.md}{U3825}, and \href{https://github.com/j15marti/pvsnp/blob/main/latex/addressed_contraction.tex}{addressed contraction}.
+\end{document}

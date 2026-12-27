@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Lossless erasure shields and one-bit witness pruning
+
+[U3937–U3940, LaTeX](latex/erasure_shield_pruning.tex) · [PDF](latex/erasure_shield_pruning.pdf) · [Checks](research/check_erasure_shield_pruning.py). Every lossless affine restriction of a systematic affine extension retains exactly the original optimal AND complexity. A short-seed Hankel matrix shields a polynomial menu of cuts with near-minimal raw redundancy. A native OTR-5 frame can prune arbitrary verifier pathways by toggling one physical bit at unchanged length and witness positions. The necessary same-domain computational gap remains open; total fallback has the stated NP/coNP and AM consequences. No separation is claimed.
+
 ## Logarithmic leverage and the affine mask reserve
 
 [U3932–U3936, LaTeX](latex/logarithmic_leverage.tex) · [PDF](latex/logarithmic_leverage.pdf) · [Finite checks](research/check_logarithmic_leverage.py). A two-control rectangular bank forces hd additional AND gates from h+d raw pins at success above 3/4. An all-witness affine-mask capacity obstruction rules out fitting that bank into the proposed OTR-5 physical shrinkage; a pruned-selector version is also proved. Exact semantic gate-span elimination and stable/high-leverage controls isolate the missing internal contraction. Only omega(log² N) active stages in a log³ N window would suffice for a superpolynomial bound. Neither such a sequence nor RP versus NP is established.
