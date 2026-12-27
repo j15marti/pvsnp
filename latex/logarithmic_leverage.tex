@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Q}{\mathsf Q}
+\title{Logarithmic leverage, affine restriction and the missing computational contraction}
+\author{OTR-5 and GCR-7 research note}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A rectangular bank with two witness-dependent controls forces $hd$ additional AND gates while introducing only $h+d$ independent raw bits. The proof preserves every smaller core input at the same success threshold $p>3/4$, despite arbitrary sharing and cancellation. With $h\asymp N/\log^2 N$ and $d\asymp\log N$ this gives the desired absolute logarithmic leverage, but not the desired fractional contraction in physical input length. An affine mask capacity obstruction rules out fitting this bank into the proposed physical shrinkage when every old witness must extend. We give an exact criterion for label-preserving elimination and a pivot-incidence bound on it, as well as explicit examples separating high leverage from persistent hardness. Finally, a sparse-window criterion reduces the number of successful contraction steps needed to separate RP from NP. No separation is proved.
+\end{abstract}
+\section{A bank that realizes the two scales}
+Use the minimum worst-tape binary AND count $\Q_p(R)$ of an input-independent distribution of XOR-AND circuits solving a polynomially verifiable search relation $R(x,w)$ with success at least $p$ on each YES input. Affine wiring, fan-out and memory retention are free. Only one witness is required. Work at fixed lengths with a nonempty YES domain. Pad the witness with two unused bits if necessary. Let $u,v$ be any two designated witness bits. Introduce independent pins $a_1,\ldots,a_h,b_1,\ldots,b_d$ and set $a_0=b_0=0$. Require the full rectangular output
+\[
+ T_{ij}=(a_i+u)(b_j+v),\qquad 0\le i\le h,\quad 0\le j\le d.
+\]
+All arithmetic in circuit equations is binary. Every old witness extends for every bank, and every new witness projects to the old witness. The controls may be chosen as arbitrary functions of the whole instance and the solver's tape. Both rows and columns reuse inputs.
+\begin{theorem}\label{th:bank}
+For $3/4<p\le1$, the above relation $J$ satisfies
+\[
+ \Q_p(R)+hd\le\Q_p(J)\le\Q_p(R)+(h+1)(d+1).
+\]
+With $u=v=0$ and only the $hd$ unmasked products required, equality holds at the lower endpoint.
+\end{theorem}
+\begin{proof}
+The double difference
+\[
+ P_{ij}=T_{ij}+T_{i0}+T_{0j}+T_{00}=a_i b_j
+\]
+is an affine readout of the answer, independent of the witness controls. On a fixed tape write the $hd$ readouts as $P=L(x,a,b)+MG$, with $G$ the ordered formal AND labels. If $\operatorname{rank} M<hd$, a nonzero vector in its left kernel yields, on every success, a purported affine value of $a^\top A b$ for a nonzero $h$ by $d$ coefficient matrix $A$. For every fixed YES $x$, the absolute correlation of this bilinear form with any affine form in the banks is at most $2^{-\operatorname{rank} A}\le 1/2$: average first over $b$, which contributes zero except when $A^\top a$ equals the coefficient vector of $b$. So a deficient tape succeeds on at most $3/4$ of uniform banks.
+
+Retain exactly the full-rank tapes. Their mass $c$ is independent of $x$ and positive, and $c\ge(p-3/4)/(1-3/4)$. Conditional on retention, using uniform banks, the success probability for each fixed YES $x$ is at least $(p-(1-c)3/4)/c\ge p$. Now hardwire the sampled banks. On successful inputs the $hd$ equations $MG=P(a,b)+L(x,a,b)$ are affine in inputs and formal labels with matrix rank $hd$. Row-reduce with latest gate first and substitute the pivot gates as affine expressions in earlier nonpivot gates and inputs. Topological induction preserves all original labels on the previously successful inputs and hence the core witness. The same mixture serves every smaller input with at least $hd$ fewer ANDs. This proves the lower bound. For the upper bound run the core solver and form every indicated product, using one AND per cell. In the unmasked case there are exactly $hd$ cells.
+\end{proof}
+The raw extra input is $h+d$ bits, while the extra AND count is at least $hd$. In particular, if $N$ denotes a reference raw input length and $h=\lfloor N/\log_2^2N\rfloor$, $d=\lceil\log_2N\rceil$, then $hd=\Theta(N/\log N)$. The entropy of the whole rectangular output conditional on a fixed core input is at most $h+d+2$ bits, even if the controls depend on the witness and random tape. Thus entropy and simultaneous nonlinear computation are different quantities.
+
+In local-label OTR-5 (U3821), pin all raw bits in identity roles, use affine signal roles for the adjusted factors and one AND role per cell, with two proposed value options and fixed starts. The usual label exclusion proof applies. A distinguishing bit of each selected start, or a fixed option bit in the mask, recovers each cell affinely. For GCR-7 use the shared-signal consistency parts, binary signal parts, four-option gates and edited pins of U3825. Each valid mask yields the same affine readout. These are polynomial-size encodings of the indicated extension, not a near-identity map on all existing physical strings. The known OTR compiler adds $\Theta(hd)$ explicit cell roles, costing order $hd\log(g+hd)$ bits when $g$ counts existing roles, in addition to any reframing. The sparse padded variant costs still more. GCR-7's explicit clique frame also grows. The referee must count these bits and all answer roles. The raw leverage therefore does not establish physical contraction at the two target scales.
+
+Conditioning in the lower bound is distributional. A uniform implementation must charge tape generation, matrix extraction, elimination, and any bounded rejection sampling. No time saving is inferred. The exact additive upper bound also prevents using repeated inexpensive extensions alone to multiply the intrinsic cost of a core solver.
+\section{A mask capacity obstruction specific to OTR-5}
+\begin{theorem}[All-witness reserve]\label{th:reserve}
+Suppose an extension returns a $q'$-bit mask $y$, with fixed affine readouts of the mask and raw bank bits for the old witness $w$ and the $hd$ unmasked rectangular products $P$. Suppose every old witness extends for every assignment of the independent bank bits. If the old witness set on one input has affine-hull dimension $r$, then
+\[
+ q'\ge r+hd.
+\]
+For the full OTR-5 family this implies, on some old inputs of length $N_0$, that any such extension of physical length $N_1$ satisfies
+\[
+ N_1-N_0\ge hd-21
+\]
+when answers are start masks and the projections are fixed affine maps of those masks and the independent bank bits (with the old input held fixed).
+\end{theorem}
+\begin{proof}
+The affine readout of $(y,a,b)$ to $(w,a,b,P)$ has an image containing the Cartesian product of the old witness set and the graph $(a,b,(a_ib_j)_{ij})$ over all banks. The graph has affine-hull dimension $h+d+hd$, since the constant, independent coordinates and distinct mixed quadratic monomials are linearly independent as Boolean functions. Affine dimensions add under Cartesian product. The image therefore has dimension at least $r+h+d+hd$, while its source has dimension $q'+h+d$. Subtraction proves the first inequality. This also allows readouts using arbitrary affine functions of a physical input encoding which is itself affine in the raw pins.
+
+For the OTR-5 local-label grammar take exactly one selected start ($x=1$ in its notation), all-zero initial label and an all-zero payload of length $L$. The label width is $k=14$, the physical length is $N_0=L+16$. Every one of the $L-4$ candidate starts is valid: its incoming label and value are zero, the constant-zero instruction holds, and there is no next-label test. Its start-mask witnesses are exactly the $L-4$ distinct unit vectors. Their affine hull has dimension $L-5=N_0-21$. A physical input of length $N_1$ has strictly fewer than $N_1$ candidate starts, so its mask has at most $N_1$ coordinates. Apply the first inequality.
+\end{proof}
+In particular $hd\asymp N_0/\log N_0$ cannot fit a shrinkage/extension budget of order $N_0/\log^2 N_0$ for this strong interface. The output double differences in Theorem~\ref{th:bank} are affine, hence the same bound applies to its routed version. A successful new construction must weaken at least one premise: allow pruning of old witnesses while preserving a witness for every YES instance, use non-affine readouts (with their costs charged), or derive savings from internal computation rather than independent mandatory mask readouts. This is an obstruction to the stated interface, not to general OTR-5 algorithms. It does not apply automatically to a position-list representation with non-affine conversion to masks.
+
+\begin{proposition}[Reserve with witness pruning]\label{prop:pruning}
+Let $X$ be the nonempty set of old YES inputs of a fixed length. For a selector $w(x)$ of one valid old witness per $x\in X$, define
+\[
+ \lambda(w)=\dim\operatorname{aff}\{(x,w(x)):x\in X\}
+             -\dim\operatorname{aff}X,
+ \qquad \lambda_* =\min_w \lambda(w).
+\]
+If only one witness per old input need extend, for every bank, and the affine readouts may use $x$ as well as the mask and banks, then $q'\ge hd+\lambda_*$. Thus allowing pruning removes the all-witness obstruction only when the surviving selector has enough affine capacity available. This quantity concerns output-span dimension, not the computational cost of finding the selector.
+\end{proposition}
+\begin{proof}
+Take the affine hull of all valid extended tuples $(x,a,b,w,P)$ obtained by the readouts. Projection onto $(a,b,P)$ has dimension $h+d+hd$. At any fixed bank, choose one extending witness for each $x$; the differences of these tuples lie in the direction kernel of that projection, with dimension at least $\dim\operatorname{aff}X+\lambda_*$. The full hull therefore has dimension at least $h+d+hd+\dim\operatorname{aff}X+\lambda_*$. The source $(x,a,b,y)$ lies in an affine space of dimension at most $\dim\operatorname{aff}X+h+d+q'$. Compare dimensions.
+\end{proof}
+For example the all-zero string in Theorem~\ref{th:reserve} can have a constant chosen witness, so the pruning result does not force the large $r$ for that input. To go further one would need a lower bound on $\lambda_*$ for hard core families, or a way to charge nonlinear internal functions even when $\lambda_*$ is small. Ordinary uniqueness is no substitute for a bound on this span across inputs.
+
+\section{A semantic rank test for internal gates}
+For a finite domain $D$ in a Boolean cube let $\mathcal A(D)$ be restrictions of affine functions to $D$. For a circuit with $s$ AND labels $g_1,\ldots,g_s$, define
+\[
+ V_D=\operatorname{span}\{[g_i|_D]:1\le i\le s\}
+ \subseteq \F^{D}/\mathcal A(D).
+\]
+\begin{theorem}\label{th:span}
+One can retain exactly $\dim V_D$ of the original AND gates, replacing the others by affine functions of inputs and earlier retained labels, to preserve every original label on $D$. Any construction preserving all original labels as affine functions of inputs and $r$ retained AND values on $D$ needs $r\ge\dim V_D$. In particular, for an AND-minimal exact circuit on the full cube, the $s$ label classes are independent. On any affine restriction the exact number saved by this label-preserving method is $s-\dim V_D$.
+\end{theorem}
+\begin{proof}
+Scan in topological order, retaining a label precisely when its class increases the span of previous labels. A rejected label equals an affine input function plus a combination of earlier retained labels on $D$. Induction proves the substitutions. Conversely, modulo affine functions, any $r$ retained values span at most $r$ dimensions. Apply the first assertion on the whole cube; a dependence in a minimal exact circuit would yield a smaller exact circuit. The last assertion is relative to preserving every label, not arbitrary output-only resynthesis. The theorem works on success domains, but finding the semantic dependencies may itself be expensive.
+\end{proof}
+
+\begin{theorem}[Pivot incidence]\label{th:pivot}
+On the full $n$-cube take the unique multilinear Boolean polynomials representing the gate functions modulo their affine terms. Let $V$ be their span of dimension $s'$ and choose a basis in echelon form with different leading monomials $x^{A_1},\ldots,x^{A_{s'}}$, ordered by degree then lexicographically. For any set $H$ of $h$ coordinates and any values fixed there,
+\[
+ s'-\dim V|_{H}\le \#\{i:A_i\cap H\ne\varnothing\}.
+\]
+Here the restricted span is again modulo affine functions of the remaining variables. For a uniform $h$-subset $H$ the mean loss is at most
+\[
+ \sum_i\left(1-\frac{\binom{n-|A_i|}{h}}{\binom nh}\right)
+ \le \frac h n\sum_i|A_i|.
+\]
+\end{theorem}
+\begin{proof}
+Every basis polynomial whose leading monomial survives the restriction retains that same leading monomial. A distinct lower term cannot become that monomial after fixing coordinates: either its degree decreases or the unaltered monomial is earlier. The retained leading monomials are nonlinear and distinct, so these restricted polynomials remain independent modulo affine terms. This gives the pointwise inequality. The mean follows by counting subsets missing a fixed support, then a union bound over that support.
+\end{proof}
+An invertible affine change of input coordinates may be performed before applying the theorem. The conclusion for random deletion in that chosen basis is unchanged. On a proper promise domain there need not be a unique multilinear expansion, so the pivot bound is for preserving labels on the full restricted cube, not for arbitrary success-only elimination.
+
+For $h/n\asymp1/\log^2 n$, a mean contraction of order $1/\log n$ in a minimal circuit through this method requires mean pivot degree $\Omega(\log n)$. A solver-specific choice of coordinates could instead concentrate on heavily incident supports. A large degree is not a sufficient condition: the inequality bounds savings from above, not below. The target is a lower bound on the kernel of restriction of the actual semantic gate span, including internal labels, on an admissible embedding of all smaller inputs. A bound certified only by $m$ affine output readouts supplies at most $m$ independent equations, regardless of the number of equivalent descriptions.
+\section{Two exact controls for the logarithmic scale}
+\begin{proposition}[Stable quadratic family]\label{prop:stable}
+For $n=2q$, the vector $(x_1x_2,x_3x_4,\ldots,x_{2q-1}x_{2q})$ has AND complexity exactly $q$. On every affine subspace of codimension $h$ its AND complexity is at least $q-h$ (or zero if this is negative). Coordinate restrictions attain this lower endpoint for $h\le q$.
+\end{proposition}
+\begin{proof}
+The unrestricted products are independent modulo affine functions and one gate per product suffices. For a parity of $t$ distinct products its alternating polar form has rank $2t$. Restricting to a codimension-$h$ linear space decreases rank by at most $2h$: in an adapted basis this deletes $h$ rows and $h$ columns. A translation does not change the polar form. A parity that becomes affine must therefore have $t\le h$. The kernel of the map from the $q$ coefficient bits to restricted functions modulo affine terms is a linear space all of whose words have weight at most $h$. Its dimension is at most $h$, since a systematic basis of dimension $k$ has a vector with ones at all $k$ pivot positions. Hence the restricted output span has dimension at least $q-h$. An AND label contributes at most one dimension, with no assumption about circuit sharing or cancellation. Fixing one factor of each of $h$ different products to zero attains the bound.
+\end{proof}
+This is an explicit polynomial-size family stable even under adaptively chosen affine restrictions or arbitrary resynthesis. It refutes a claim that mere nonlinearity and a universal input interface imply logarithmic fractional shrinkage for every circuit function. It does not refute a claim specific to an NP-complete search relation.
+
+\begin{proposition}[High leverage without hard recursion]\label{prop:blocks}
+For $n=qd$ and $d\ge2$, require the $q$ products of disjoint $d$-bit blocks. The exact AND count is $q(d-1)$. Setting one factor to zero in each of $h$ different blocks, $h\le q$, reduces it to $(q-h)(d-1)$.
+\end{proposition}
+\begin{proof}
+The direct circuit attains the asserted upper bounds. The product of all $q$ output bits has degree $qd$. Computing it from the output costs at most $q-1$ additional ANDs. In an XOR-AND circuit with $s$ ANDs, a scalar output has degree at most $s+1$: substitute gate labels in reverse topological order in the multilinear polynomial, increasing degree by at most one at each substitution. This proves $s\ge qd-q$. After the restriction ignore the zero outputs and apply the same argument to the remaining blocks, with the zero-block case immediate.
+\end{proof}
+For $d\asymp\log n$ and $h\asymp n/\log^2 n$, this gives an exact absolute saving $h(d-1)=\Theta(n/\log n)$ and fraction $h/q=\Theta(1/\log n)$, although only $h$ input coordinates were fixed. No additional output is needed. But $hd$ original coordinates become inessential, including the unfixed coordinates in the zeroed blocks. Consequently the resulting problem does not preserve the same full family of block-product obligations at length $n-h$. Repeating the step eventually exhausts the blocks after a polynomial-size total saving. The large apparent fraction is obtained by destroying more effective input than the physical shrinkage records.
+
+Together the two explicit controls separate three notions: raw coordinate removal, semantic obligation removal, and reduction of the full-family solver cost. Neither high degree nor a logarithmic local ratio alone forces the third.
+
+The concurrent \href{https://github.com/j15marti/pvsnp/blob/main/latex/addressed_contraction.tex}{addressed lookup note} supplies a different internal elimination, with a layout of fixed length, few answer bits and near-linear additional AND cost. There the pivot substitution can depend on earlier retained gate labels, so it is not merely an affine subspace of the raw input cube. The note proves a matching linear upper bound and an entropy ceiling for nested fair one-bit branches. It is consistent with the present affine-pivot theorem, which does not bound those nonlinear substitutions. The combined target is bulk savings per eliminated input degree of freedom. At current solver cost $s$, shrinkage $h\asymp N/\log^2 N$ and fractional saving $a/\log N$ demand mean savings per removed raw bit of order
+\[
+ \frac{s}{N}\log N.
+\]
+At $s\asymp N^k$ this is $\Theta(N^{k-1}\log N)$, not merely $\Theta(\log N)$ unless $k=1$. A one-gate-per-fair-bit proof cannot provide this for arbitrary polynomial exponents. The label-preserving rank target must be combined with a genuinely all-instance restoration that preserves the smaller family, rather than just the prepared inactive layout.
+\section{A weaker sufficient finite-window target}
+Let $L(N)$ be a nondecreasing positive complexity envelope, for example the maximum exact unrestricted search-and-reject AND count over lengths at most $N$. It may be viewed as a minimum universal budget over those lengths with length-dependent advice allowed. Its positive floor is needed only at the terminal lengths used below. Consider a schedule from $N$ to the first length at most $\sqrt N$ with steps $h_i=\lceil N_i/\log^2 N_i\rceil$. The number of steps is $\Theta(\log^3 N)$.
+\begin{theorem}[Sparse contraction criterion]\label{th:sparse}
+If $L(N_i-h_i)\le(1-a/\log N_i)L(N_i)$ at $A_N$ stages of this schedule, for fixed $a>0$, then
+\[
+ L(N)\ge\exp(\Omega(A_N/\log N))
+\]
+when the terminal budget is at least one. In particular $A_N/\log^2 N\to\infty$ along unbounded $N$ suffices for a superpolynomial lower bound along that subsequence. A polynomial envelope $L(N)\le C N^k$ permits only $O_{a,k,C}(\log^2 N)$ such stages.
+\end{theorem}
+\begin{proof}
+On other stages monotonicity permits a factor of one. On each active stage the negative logarithm of the retained fraction is at least $a/\log N$. Sum the logarithms, telescope and use the terminal floor. If $L(N)\le C N^k$ the total log ratio is at most $\log C+k\log N$. The step count follows because each step reduces log length by order $1/\log^2 N$ throughout the window.
+\end{proof}
+This is a sufficient conditional route to RP distinct from NP, using exact circuits. If RP equals NP, randomized polynomial-time verified search for OTR-5 follows by amplified prefix extension. At a fixed length run independent trials and verify, reducing the probability of failure on each YES string below $2^{-N-1}$. A union bound over all $2^N$ strings fixes a common set of coins that works for all strings; reject all NO inputs by verification. The resulting deterministic circuit family, including verification and output selection, has polynomial size. This argument is nonuniform and does not rely on uniform synthesis of the good coins. Thus superpolynomial exact search-and-reject circuit complexity along any unbounded subsequence contradicts RP equals NP. It suffices to prove the sparse criterion for that full envelope; progress for an explicit added-output slice is not the same statement.
+
+\section{Literature and remaining target}
+The Shannon--Lupanov count gives order $M/\log M$ gates for a typical Boolean truth table of length $M$ (and an upper bound of that order for all such tables). This is another occurrence of the log scale but concerns table length, not explicit NP instance complexity. See \cite{rossman}. Golovnev, Hirsch, Knop and Kulikov \cite{limits} establish limits for bounded-number substitution gate-elimination schemes; their result does not directly exclude the growing substitution size considered here. Boyar and Find \cite{bf} study multiplicative complexity of vector functions and distinguish nonlinearity from general AND complexity. Murray and Williams \cite{mw} use easiness amplification to turn specific circuit compression hypotheses into stronger consequences. The latter suggests looking for a resource-matched global compression, rather than merely repeatedly adding visible products. Valiant--Vazirani isolation is a possible pruning route, but standard randomized isolation only has inverse-polynomial success and does not supply the required near-identity physical encoding. Even much stronger isolation has complexity-theoretic consequences; see Dell, Kabanets, van Melkebeek and Watanabe \cite{isolation}.
+
+Forward from the bank: seek many internal enforced identities in the semantic span, with no explicit answer expansion. Backward from a polynomial envelope: all but $O(\log^2N)$ stages in a full $\Theta(\log^3N)$ window must lack the stated fractional contraction. To contradict this, show that an admissible, jointly chosen restriction and restoration protocol forces $\omega(\log^2 N)$ active stages. The exact stability control explains why this cannot be deduced from arbitrary nonlinear sharing alone; the block control explains why unrestricted coordinate fixing may silently destroy the smaller obligations. No proof of the necessary all-instance restoration theorem, or of a nonrelativizing and nonalgebrizing separation, is supplied.
+\begin{thebibliography}{9}
+\bibitem{rossman} B. Rossman. \emph{Circuit Complexity, Lecture 2: Gate elimination and formula lower bounds}. University of Toronto, 2019. \url{https://www.math.toronto.ca/rossman/2429-L2.pdf}.
+\bibitem{limits} A. Golovnev, E. A. Hirsch, A. Knop, A. S. Kulikov. On the Limits of Gate Elimination. CCC 2016; JCSS 2018. \url{https://doi.org/10.4230/LIPIcs.CCC.2016.46}.
+\bibitem{bf} J. Boyar and M. G. Find. Multiplicative complexity of vector valued Boolean functions. TCS 720, 2018. \url{https://doi.org/10.1016/j.tcs.2018.02.023}.
+\bibitem{mw} C. D. Murray and R. R. Williams. Easiness Amplification and Uniform Circuit Lower Bounds. CCC 2017. \url{https://doi.org/10.4230/LIPIcs.CCC.2017.8}.
+\bibitem{isolation} H. Dell, V. Kabanets, D. van Melkebeek, O. Watanabe. Is Valiant--Vazirani's Isolation Probability Improvable? CCC 2012. \url{https://www2.cs.sfu.ca/~kabanets/Research/isolation.html}.
+\bibitem{prev} Earlier repository notes: \href{https://github.com/j15marti/pvsnp/blob/main/latex/routed_contraction.tex}{U3930--U3931}, \href{https://github.com/j15marti/pvsnp/blob/main/research/OTR-5.tex}{U3821--U3822}, \href{https://github.com/j15marti/pvsnp/blob/main/research/shift_traffic.md}{U3825}, \href{https://github.com/j15marti/pvsnp/blob/main/research/otr5_subset.md}{subset products}, and \href{https://github.com/j15marti/pvsnp/blob/main/research/otr5_activation.md}{same-length activation}.
+\end{thebibliography}
+\end{document}

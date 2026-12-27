@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Logarithmic leverage and the affine mask reserve
+
+[U3932–U3936, LaTeX](latex/logarithmic_leverage.tex) · [PDF](latex/logarithmic_leverage.pdf) · [Finite checks](research/check_logarithmic_leverage.py). A two-control rectangular bank forces hd additional AND gates from h+d raw pins at success above 3/4. An all-witness affine-mask capacity obstruction rules out fitting that bank into the proposed OTR-5 physical shrinkage; a pruned-selector version is also proved. Exact semantic gate-span elimination and stable/high-leverage controls isolate the missing internal contraction. Only omega(log² N) active stages in a log³ N window would suffice for a superpolynomial bound. Neither such a sequence nor RP versus NP is established.
+
 ## Internal elimination for addressed OTR-5 selections
 
 [Proof (PDF)](latex/addressed_contraction.pdf) · [LaTeX](latex/addressed_contraction.tex) · [Finite checks](research/check_dense.py). A fixed sparse layout with a GCR-7 control forces nearly N additional binary AND gates for addressed recovery at half success. A matching lookup construction limits this contraction to linear cost. The earlier pair bound improves from m−5 to the sharp m−3. RP versus NP remains open.
