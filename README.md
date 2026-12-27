@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Exact SAT Fourier evaluation and modular counting
+
+[U3941–U3945, LaTeX](latex/uniform_fourier_evaluation.tex) · [PDF](latex/uniform_fourier_evaluation.pdf) · [Checks](research/check_uniform_fourier_evaluation.py). Exact evaluation over fixed characteristic is equivalent to modular counting; sufficiently many varying primes give the exact #P counting collapse. One nonzero field point supports verified prefix recovery, and the sharp success scale is (1−1/s)^n. Unique-witness bounded-error evaluation is equivalent to RP=NP. The black-box existence-query obstruction is not an explicit-formula lower bound. Unrestricted uniform evaluation remains open.
+
 ## Lossless erasure shields and one-bit witness pruning
 
 [U3937–U3940, LaTeX](latex/erasure_shield_pruning.tex) · [PDF](latex/erasure_shield_pruning.pdf) · [Checks](research/check_erasure_shield_pruning.py). Every lossless affine restriction of a systematic affine extension retains exactly the original optimal AND complexity. A short-seed Hankel matrix shields a polynomial menu of cuts with near-minimal raw redundancy. A native OTR-5 frame can prune arbitrary verifier pathways by toggling one physical bit at unchanged length and witness positions. The necessary same-domain computational gap remains open; total fallback has the stated NP/coNP and AM consequences. No separation is claimed.

@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\FP}{\mathsf{FP}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\RP}{\mathsf{RP}}
+\title{Exact Fourier evaluation of SAT: modular counting and the necessary promise}
+\author{SAT research note}
+\date{27 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the proposed uniform exact weighted SAT evaluator according to the admissible field characteristics. At a fixed prime characteristic it is polynomial-time equivalent to counting satisfying assignments modulo that prime. If sufficiently many polynomial-size prime fields are admissible, it is equivalent to exact integer \#SAT. One random nonzero evaluation suffices to recover a witness with at most one further exact evaluation per variable, at the same field point, with no accumulating probability loss. A bounded-error evaluator for the zero-or-one-witness promise is equivalent to RP=NP. We prove a black-box obstruction to deriving exact evaluation from existence queries alone. The unrestricted polynomial-time evaluator remains unproved.
+\end{abstract}
+\section{Problem and field conventions}
+Let $\varphi$ be a 3-CNF of encoded length $N$, on $n\le N$ named Boolean variables, and let
+\[
+ Z_\varphi(r)=\sum_{x\in\{0,1\}^n} [\varphi(x)=1]\prod_{i=1}^n r_i^{x_i}.
+\]
+Unused named variables are counted. Use standard explicit fields $\F_{p^d}$ given by a prime $p$, a degree-$d$ irreducible polynomial over $\F_p$ and coordinates in the polynomial basis. Here $p$ denotes characteristic, not a runtime polynomial. Field descriptions and weights are charged. For $p^d\le N^C$ with fixed $C$, arithmetic and reading weights are polynomial in $N$. If needed, enumerate degree-$d$ monic polynomials (at most $p^d$) and test irreducibility to construct a field uniformly, in polynomial time. Alternatively use an explicitly supplied valid field. All different-characteristic results below state their admissibility assumptions. We assume all-one weights are admissible for exact-counting reductions.
+
+\section{The exact modular counting equivalence}
+\begin{theorem}[Fixed characteristic]\label{th:mod}
+Fix a prime $p$. A deterministic uniform polynomial-time evaluator of $Z_\varphi(r)$ on polynomial-size admissible extension fields of characteristic $p$ is polynomial-time equivalent to computing $\#\mathrm{SAT}(\varphi)\bmod p$ for arbitrary 3-CNF, provided some admissible field in that characteristic can be constructed uniformly at each needed input size. Equivalently $\mathrm{Mod}_p\mathrm P=\mathrm P$, with the nonzero-residue convention for acceptance.
+\end{theorem}
+\begin{proof}
+At all-one weights, the value is the integer count embedded in the prime subfield. Read its residue.
+
+For the reverse direction evaluate the formula on a proposed assignment $x$ and multiply its selected weights in the explicitly represented field. Write
+\[
+ [\varphi(x)=1]\prod_i r_i^{x_i}
+ =\sum_{j=0}^{d-1} c_j(x)\theta^j,
+ \qquad 0\le c_j(x)<p.
+\]
+Every coordinate integer is computable in polynomial time. For each $j$ define a counting verifier on $(x,t)$ that accepts exactly when $0\le t<c_j(x)$, with $t$ represented by $\lceil\log_2p\rceil$ bits. Its count is $\sum_x c_j(x)$. Compile the deterministic computation into a Boolean circuit and then 3-CNF with unique auxiliary gate values for each accepting input, using functional Tseitin equations and a forced output. This is a parsimonious reduction. Count each resulting formula modulo $p$ and assemble the coordinates of $Z$. The number of queries $d$, all query sizes and arithmetic costs are polynomial.
+
+For fixed $p$, nonzero-residue decision recovers a residue by testing $p$ offsets. To add a known offset $j<p$ to a count, use disjoint tag branches: one for the original assignments with unused padding forced, the other having exactly $j$ assignments. Compile parsimoniously. Conversely residue computation answers nonzero tests. Standard parsimonious circuit compilation reduces an arbitrary $\#\mathrm P$ verifier to 3-CNF.
+\end{proof}
+For $p=2$ this is the parity-counting question $\oplus\mathrm P=\mathrm P$. Enlarging an extension field does not change the characteristic. The same coordinate reduction works with variable $p$ using an oracle for the uniform modular counting problem (transmit the modulus). Multiple fields of the same characteristic do not give distinct CRT residues. If all-one weights are excluded but at least $n+1$ different common weights $r=(t,\ldots,t)$ are admissible in a field, one can interpolate the degree-at-most-$n$ univariate polynomial $Z_\varphi(t,\ldots,t)$ and evaluate it at one with polynomially many exact queries. Thus excluding one particular evaluation point need not avoid the counting reduction.
+
+\begin{theorem}[Varying primes]\label{th:crt}
+Suppose at each input length one can uniformly construct polynomially many admissible distinct prime fields $\F_{p_i}$ of polynomial size satisfying $\prod_i p_i>2^n$. A uniform polynomial-time exact evaluator on these fields implies $\#\mathrm P\subseteq\FP$. Conversely this counting collapse suffices for evaluation on all explicitly represented polynomial-size fields.
+\end{theorem}
+\begin{proof}
+Evaluate at the all-one vector in each field, obtaining the integer count modulo $p_i$. The count lies in $[0,2^n]$, and CRT recovers it uniquely in that range. The product has polynomial bit length, so integer arithmetic is polynomial. Parsimonious reductions give $\#\mathrm P\subseteq\FP$. Conversely count each coordinate verifier of Theorem~\ref{th:mod} exactly and reduce modulo the characteristic. All output integers, field operations, and formula encodings have polynomial length.
+\end{proof}
+For example, allowing all primes between $2N$ and $N^2$ for sufficiently large $N$ gives enough primes by the prime number theorem. A sieve takes polynomial time. Stop once the product exceeds $2^n$; handle small lengths directly. A single prescribed prime does not supply this conclusion. If polynomial-size count-preserving paddings yield sufficiently many distinct admissible characteristics, charge them and use the same argument.
+
+The varying-prime assertion implies P=NP. Whether P=NP implies this exact counting collapse is not known. In a fixed characteristic the lemma implies RP=NP via the next section or Valiant--Vazirani isolation. The CRT argument does not establish integer counting in that case.
+
+\section{Witness recovery at one common field point}
+\begin{theorem}[Nonzero invariant]\label{th:onepoint}
+Assume exact evaluation is available for the formula and all prefix-constrained versions over one uniformly available field and the same weights. Choose each weight independently and uniformly from a set $S$ in the field with $|S|\ge2n$. One initial evaluation and at most $n$ further evaluations suffice to recover and verify a satisfying assignment with probability at least $1/2$ on each YES formula, and never accept a NO formula.
+\end{theorem}
+\begin{proof}
+The polynomial $Z_\varphi$ is multilinear with distinct monomials, each having coefficient one for a satisfying assignment. It is identically zero exactly on an unsatisfiable formula, in every characteristic. Its degree is at most $n$, so Schwartz--Zippel bounds the initial zero probability on YES by $n/|S|$.
+If the initial value is zero, reject this trial. Otherwise maintain prefix $a$ and a nonzero weighted sum $Z_a(r)$ over original satisfying assignments extending $a$. The exact disjoint partition gives
+\[
+ Z_a(r)=Z_{a0}(r)+Z_{a1}(r).
+\]
+Evaluate only $Z_{a0}(r)$. If nonzero use $a0$; otherwise $Z_{a1}(r)=Z_a(r)\ne0$ and use $a1$. Keep the weights unchanged. Induction yields a nonzero sum at every stage and a satisfying final assignment. Verify it directly. No additional random success events occur after the first nonzero value.
+\end{proof}
+Use prefix constraints as unit clauses (duplicate literals for width three) retaining the original variables. If admissibility depends on encoded length, use a common polynomial-length padding with tautological clauses on existing variables, or a field admissible at all queried lengths. No implicit resampling or characteristic change is allowed. For nonzero weights use $|\F^\times|\ge2n$. A bounded-error exact evaluator can be used after amplification to make all polynomially many calls correct with high probability; final verification preserves one-sided soundness.
+
+
+\begin{theorem}[Sharp random-point scale]\label{th:scale}
+For every satisfiable formula and every finite grid $S^n$ with $|S|=s\ge2$,
+\[
+ \Pr_{r\in S^n}[Z_\varphi(r)\ne0]\ge(1-1/s)^n.
+\]
+If $-1\in S$, this bound is attained by a tautological formula on the $n$ named variables. Hence the worst-case success of independent random evaluations is inverse polynomial in $N$ whenever $n/s=O(\log N)$. If $n/s=\omega(\log N)$ and $-1\in S$, this particular trial strategy has superpolynomially small worst-case success.
+\end{theorem}
+\begin{proof}
+For any nonzero multilinear polynomial in $n$ variables, induct on $n$. If it is independent of the last variable the previous lower bound suffices. Otherwise the coefficient of the last variable is a nonzero multilinear polynomial in $n-1$ variables. With probability at least $(1-1/s)^{n-1}$ that coefficient is nonzero, and conditionally the last linear polynomial has at most one root in $S$. This proves the bound. For a tautology the polynomial is $\prod_i(1+r_i)$, giving exact equality when $-1$ belongs to the grid. Since $e^{-2n/s}\le(1-1/s)^n\le e^{-n/s}$ for $s\ge2$, the scale follows.
+\end{proof}
+Thus with the same-point recovery of Theorem~\ref{th:onepoint}, even field or grid size $\Theta(n/\log N)$ suffices for inverse-polynomial trial success and polynomial repetition (using at least two grid elements). The logarithmic scale here concerns the probability of a nonzero value, not the time to calculate it. The sharpness example is a limitation of blind independent sampling, not a hardness result for tautologies or for an algorithm selecting weights using the formula. Fixed-characteristic all-one isolation provides a different route.
+
+\section{A smaller sufficient assertion}
+\begin{theorem}[Unique-witness version]\label{th:unique}
+The following are equivalent:
+\begin{enumerate}
+\item[] (i) $\RP=\NP$.
+\item[] (ii) A uniform randomized algorithm with a polynomial clock on all formulas returns the correct $Z_\varphi(r)$ with probability at least $2/3$ on the promise of zero or one satisfying assignment, for explicitly represented polynomial-size fields. Behavior outside the promise is unrestricted.
+\end{enumerate}
+Even all-one evaluation on the promise suffices in (ii).
+\end{theorem}
+\begin{proof}
+Under (i), amplified randomized SAT prefix search recovers a valid witness with high probability on every YES input and direct verification rejects erroneous assignments. On the unique promise compute the single monomial or output zero if no witness recovered. This yields (ii).
+
+Conversely Valiant--Vazirani isolation yields a unique satisfying assignment with inverse-polynomial probability on YES sources, and no satisfying assignment on NO. Hash equations compile into 3-CNF with unique auxiliary gate values. All prefix restrictions of an isolated formula retain the promise. At all-one weights amplify the evaluator calls and use the nonzero invariant (the deterministic induction of Theorem~\ref{th:onepoint}, not its random-point condition). The chance all polynomially many required calls are correct is at least $2/3$. On nonisolated formulas the clock still holds and any answer is independently verified. Repeat polynomially many isolation trials, verifying each witness against the original formula. YES succeeds with probability at least $1/2$, and NO never accepts.
+\end{proof}
+The equivalence does not prove either assertion. A deterministic promise evaluator is sufficient, but RP=NP does not by this argument provide a deterministic one.
+
+\section{Two failed shortcuts and a restricted algorithm}
+\begin{proposition}[Multilinearization]
+For the unique multilinear extension
+\[
+ \widetilde f(y)=\sum_x[\varphi(x)=1]\prod_{i:x_i=1}y_i
+                              \prod_{i:x_i=0}(1-y_i),
+\]
+if every $1+r_i\ne0$, then
+\[
+ Z_\varphi(r)=\prod_i(1+r_i)\,
+ \widetilde f\left(\frac{r_1}{1+r_1},\ldots,\frac{r_n}{1+r_n}\right).
+\]
+An ordinary arithmetic representation of a Boolean verifier is not automatically its multilinear extension.
+\end{proposition}
+The identity follows term by term. The unsatisfiable Boolean expression $x\land\neg x$ has zero multilinear extension, but its ordinary arithmetic expression $y(1-y)$ can be nonzero away from Boolean field points. Over odd characteristic the zero Walsh-frequency coefficient already encodes the unweighted count up to normalization. Over characteristic two the signed Walsh matrix degenerates since $-1=1$; the generating polynomial remains well defined.
+
+\begin{theorem}[Existence-query obstruction]\label{th:blackbox}
+Let $U=\{0,1\}^n$ and the solution set $W\subseteq U$ be hidden. Allow queries asking if $W\cap A\ne\varnothing$ for arbitrary subsets $A\subseteq U$, even with descriptions and processing free. At fixed nonzero weights, a deterministic exact evaluator of $\sum_{x\in W}\prod_i r_i^{x_i}$ needs $2^n$ queries in the worst case. A randomized evaluator correct with probability at least $2/3$ on every hidden set needs at least $2^n/3$ worst-case queries.
+\end{theorem}
+\begin{proof}
+Compare $W=U$ and $W=U\setminus\{a\}$. Weighted values differ by a nonzero monomial. Existence responses differ only on the singleton query $A=\{a\}$. On the run against $U$, every unqueried singleton could be deleted indistinguishably. This proves the deterministic result.
+
+For randomized computation couple equal tapes, and choose $a$ uniformly. Against $U$, a run of at most $T$ queries can hit at most $T$ singleton targets. The coupled transcripts differ with probability at most $T/2^n$. Correctness at least $2/3$ on both sets implies probability at least $1/3$ that both distinct outputs are correct. Thus $T/2^n\ge1/3$.
+\end{proof}
+This is a black-box obstruction, not an explicit-formula runtime lower bound. An algorithm can inspect the source formula and exploit its syntax.
+
+\begin{proposition}[Charged variable elimination]
+Given an elimination order of induced width $w$ of the primal interaction graph of $\varphi$, exact evaluation takes $2^{O(w)}\operatorname{poly}(N)$ time and space. In particular a supplied validated order of logarithmic width gives a uniform polynomial algorithm.
+\end{proposition}
+Use one factor for each clause and unary factors $(1,r_i)$. Eliminate a variable by multiplying incident factors and summing its two values, retaining a factor on its remaining neighbors. Scope is at most $w+1$; charge all tables, indexing, construction, validation by graph fill, and arithmetic. Arbitrary formulas need not have small width. This gives no unrestricted bound.
+
+\section{Status and references}
+The strongest exact lemma asks for $\#\mathrm P\subseteq\FP$ if sufficient prime fields are admissible, or polynomial-time modular counting in a fixed characteristic. Neither follows from a polynomial description, small field, or low polynomial degree alone. The smaller promise lemma is equivalent to RP=NP. The same-point invariant removes repeated random success requirements after an initial nonzero evaluation. Backward, existential access alone is insufficient for a black-box exact counter. No separation or unrestricted evaluator is proved.
+
+\paragraph{References.}
+L. G. Valiant and V. V. Vazirani, \href{https://ics.uci.edu/~vazirani/ValVaz.pdf}{NP is as easy as detecting unique solutions}, TCS 47 (1986), 85--93.
+R. Beigel and J. Gill, \href{https://cis.temple.edu/~beigel/papers/bg-mods-tcs.html}{Counting classes: thresholds, parity, mods, and fewness}, TCS 103 (1992), 3--23.
+S. Aaronson, \href{https://www.scottaaronson.com/papers/pnp.pdf}{P vs. NP}, section on counting complexity.
+For polynomial identity testing see S. Lovett, \href{https://cseweb.ucsd.edu/~slovett/teaching/SP15-CSE190/polynomial-identity-testing.pdf}{Polynomial identity testing}, including Schwartz--Zippel.
+\end{document}
