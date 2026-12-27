@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Alternating compression and amplification of SAT search
+
+[U3921–U3925, LaTeX](latex/alternating_compression_amplification_2026-12-26.tex) · [PDF](latex/alternating_compression_amplification_2026-12-26.pdf) · [References](latex/alternating_compression_amplification_2026-12-26.bib) · [Finite checks](research/check_alternating_compression_amplification.py). For any fixed 0 &lt; γ &lt; 1, compressed history retains O(N^γ) bits for deterministic programs or O(N^γ log N) bits with a charged random tape bank. Reaching low mass at arbitrarily large horizons for every fixed polynomial clock characterizes P ≠ NP, or RP ≠ NP in the randomized version. If contraction stalls, short-program enumeration or sampling gives uniform coverage without sampling from the conditional survivor distribution. Unconditional all-weight contraction is proved for sublinear bit access only. Replay and source-free witness-recovery counting delimit compression. The all-polynomial same-horizon forcing step remains open.
+
 ## Two-port feedback and dense witness search
 
 [U3917–U3920](research/dense_cut.md) · [Checks](research/check_dense_cut.py). Two ports suffice to preserve arbitrary witnesses even with distant paired offsets. With fewer than 2^h failed choices among 2^(h^a) for fixed a ≥ 2, one deterministic full solver for all promised descriptions is equivalent to easy PromiseRP. Fixed total families instead characterize deterministic solution of TFZPP. Polynomial-size nonuniform circuits suffice for the dense promise. No separation is claimed.

@@ -1,0 +1,268 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,booktabs}
+\usepackage[margin=.92in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{18324C}
+\definecolor{teal}{HTML}{006D67}
+\definecolor{pale}{HTML}{E9F5F1}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Alternating compression and amplification of SAT search}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}CASE B / COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{ink}26 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Research note \quad$\vert$\quad Separation remains open}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\smallskip{\color{teal}\sffamily\bfseries\large #1\par}\smallskip}
+\newcommand{\pagetitle}[1]{{\color{ink}\sffamily\bfseries\fontsize{20}{23}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par\smallskip}
+\newcommand{\Pcl}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\RP}{\mathsf{RP}}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\{0,1\}}
+\begin{document}
+\color{ink}
+\pagetitle{Alternating compression and\\amplification of SAT search}
+\textbf{Objective.} Produce an unbounded cumulative decrease in the weight of successful programs while keeping every challenge within the same encoded input horizon. We keep the obligation that a fixed program must work on every challenge, and we allow arbitrary ordinary computation, sharing and memory up to the specified clock.
+
+\panel{\textbf{What is closed.} The joint history can be compressed below the original horizon, to $O(N^\gamma)$ bits in the deterministic setting and $O(N^\gamma\log N)$ bits in the randomized setting, for any fixed $0<\gamma<1$. A bounded-round greedy alternative has an exact class-separation characterization. A stalled contraction gives a uniform search strategy without needing to sample the surviving programs. For sublinear bit access we prove strict contraction unconditionally. The unrestricted same-horizon contraction premise remains open.}
+
+\head{Model}
+Fix a universal interpreter with polynomial simulation overhead. Use self-delimiting, padded encodings of ordinary CNFs of total length $N$ (for instance a unary payload length, the payload, and zero padding). Renumber the declared variables so witnesses have length at most $N$. Malformed descriptions are rejected. Every CNF can be embedded at some length polynomial in its original length, uniformly. Write $\mathcal F_N$ for the finite set of valid satisfiable descriptions of length $N$. All candidates receive the actual description, and can determine $N$ from it. The horizon stays fixed during a sequence. For the time cap choose $b=b(N)=\lfloor N^k\rfloor$ for a fixed positive $k$. A run uses at most one coin per interpreter step. Only a correctly verified assignment counts as success. Verification costs polynomial time and is charged to the outer algorithm.
+
+We choose an explicit prefix-free program code. For a payload $p$ of length $\ell$, use $1^\ell 0p$. The weight of each such program is
+\[
+ w(p)=2^{-2\ell-1},\qquad
+ \sum_p w(p)=1,\qquad
+ \sum_{|p|>L}w(p)=2^{-L-1}.
+\]
+Invalid payloads have success zero. Write $s_p(F)$ for the probability of verified success within $b$ steps. For deterministic programs it is an indicator. For a history $H_i=(F_1,\ldots,F_i)$ define
+\[
+ J_i=\sum_p w(p)\prod_{j=1}^i s_p(F_j).
+\]
+Randomized trials at different occasions are independent for this definition. This is a product of pointwise probabilities on the realized input list. It is not a claim about conditional success after selecting inputs based on a program's hidden tape. The empty product is one.
+
+\head{Previous results}
+The defect-miter and replay obstruction in U3601 \cite{frontier}, and the advancing-clock equivalence in U3633 \cite{hc67}, motivate the fixed-horizon analysis. U3919 and U3920 \cite{dense} distinguish uniform and nonuniform search. We use the ordinary witness relation directly, avoiding a promise gap on conditioned prefixes. The earlier sublinear hidden-sign construction \cite{rbec} is strengthened below by weighting all programs, including randomized ones.
+
+\newpage
+\pagetitle{1 \quad Exact compression of the history}
+All logarithms are binary unless written as $\ln$. Fix rational $0<\gamma<1$, $N\ge4$, and let
+\[
+ h=\lceil\log N\rceil,\quad t=\lceil\gamma h\rceil,\quad
+ \delta=2^{-t},\quad L=t+2,\quad \eta=1/h,\quad
+ R=h(t+1).
+\]
+Thus $\delta=\Theta(N^{-\gamma})$, $\eta=\Theta(1/\log N)$, and $R=\Theta(\log^2N)$. There are $M=2^{L+1}-1=O(N^\gamma)$ payloads through length $L$. The omitted weight is $\delta/8$. Since $(1-1/h)^R\le \exp(-(t+1))<\delta$, $R$ contractions suffice.
+
+\begin{theorem}[Exact compressed survivor state]\label{detstate}
+For deterministic programs, $M$ bits suffice to retain the truncated joint mass and update it on any new challenge, regardless of the length of the previous history. The full joint mass is determined up to additive error $\delta/8$. The update takes polynomial time for each fixed $k,\gamma$.
+\end{theorem}
+\begin{proof}
+Keep the vector $v_i(p)=\prod_{j\le i}s_p(F_j)\in\bits$ for $|p|\le L$, initialized to all ones. Simulate each such program on the new formula with clock $b$ and verify its output. Set $v_{i+1}(p)=v_i(p)s_p(F_{i+1})$. This discards the old formulas without changing the truncated state
+\[
+ j_i=\sum_{|p|\le L}w(p)v_i(p),\qquad
+ 0\le J_i-j_i\le\delta/8.
+\]
+All weights have the common dyadic denominator $2^{2L+1}$, so the additional integer accumulator has $O(L)$ bits. There are $M$ fresh simulations and polynomial verification work. Simulation and parsing can use larger temporary workspace; the bound is on retained history only.
+\end{proof}
+
+\textbf{Sharpness for exact membership of a finite portfolio.}
+Consider $m$ distinct equally long unit-clause formulas $F_i$, pinning a binary representation of $i$. Program $p_j$ solves the displayed units unless $i=j$, in which case it deliberately fails. The $m$ programs and $m$ inputs are explicit and the individual computations are polynomial time. A history containing precisely formulas indexed by $S\subseteq[m]$ leaves exactly the programs with indices outside $S$. All $2^m$ subsets occur. Any exact summary of the membership vector needs at least $m$ bits in the worst case. The bitmask is optimal for this explicit finite portfolio. This example concerns the information in the retained state, not the complexity of solving the formulas.
+
+\head{Alternating operation}
+The amplification step seeks a satisfiable new input $F$ for which
+\[
+ \sum_{|p|\le L}w(p)v_i(p)s_p(F)\le (1-\eta)j_i.
+ \tag{1}
+\]
+The compression step applies Theorem \ref{detstate}. Its persistent size is $o(N)$, whereas retaining $R$ raw descriptions costs up to $RN$ bits. Each individual challenge still has length $N$. The small state represents the success of the finite portfolio on the entire history. It is not an equivalent CNF for that history and it need not encode the witnesses.
+
+\newpage
+\pagetitle{2 \quad A greedy alternative with a uniform reverse}
+\begin{theorem}[Deterministic contraction or coverage]\label{det}
+There is a deterministic polynomial-time algorithm with an NP oracle which, given $1^N$ and fixed $k,\gamma$, either generates at most $R$ satisfiable challenges ending with $J_i\le 9\delta/8$, or reports an NP-oracle negative answer for (1) on all $F\in\mathcal F_N$ while $j_i>\delta$. In the latter case every satisfiable input of length $N$ is solved by enumerating the full short portfolio with clock $b$ and verifying its outputs, whether or not the final mask is known.
+\end{theorem}
+\begin{proof}
+If $j_i\le\delta$, stop with the first conclusion. Otherwise ask the NP oracle whether there are $(F,a)$ such that $|F|=N$, $F$ is a legal CNF, $a$ satisfies $F$, and (1) holds. Verification of the last inequality runs the finite portfolio and performs exact integer arithmetic. This is an ordinary deterministic polynomial-time predicate for fixed $k,\gamma$. Standard computation-to-circuit simulation and functional gate constraints give a polynomial-length SAT instance for the query \cite{cook}. Successive prefix queries recover $(F,a)$ if it exists. The outer algorithm may choose the lexicographically first such pair. Apply the update and discard the earlier challenge, or stream it as output.
+
+If the query is negative, $j_{i+1}(F)>(1-\eta)j_i>0$ for every satisfiable $F$. At least one surviving program succeeds on each such input. Enumerate all $M$ payloads, including unsuccessful and removed ones. The resulting uniform deterministic algorithm solves the length-$N$ problem, with no need to know the surviving set or sample its conditional distribution. If the negative query never occurs, $R$ positive queries yield $j_R\le(1-\eta)^R<\delta$. The omitted tail gives the bound on $J_R$.
+\end{proof}
+
+\begin{theorem}[Both directions]\label{detiff}
+For fixed $\gamma$, $\Pcl\ne\NP$ holds if and only if, for every positive integer $k$, the first outcome of Theorem \ref{det} occurs at arbitrarily large $N$.
+\end{theorem}
+\begin{proof}
+If $\Pcl=\NP$, a fixed deterministic witness program $p_*$ runs in polynomial time on all valid padded formulas by prefix search. For sufficiently large fixed $k$, $p_*$ always fits the clock and eventually the cutoff. Every history of satisfiable inputs has $j_i\ge w(p_*)$. Thus the first outcome is impossible for all large $N$ at this $k$.
+
+Conversely, negate the stated first-outcome condition. Some fixed $k$ has a negative query on every sufficiently large horizon. The same enumerator (including candidates with malformed output) solves every satisfiable formula at those lengths and never accepts an unsatisfiable formula. Convert arbitrary CNF inputs to the padding convention, and handle the finitely many remaining lengths by exhaustive search. Enumeration, simulation and verification are polynomial in input length. This yields $\SAT\in\Pcl$, and hence $\Pcl=\NP$.
+\end{proof}
+
+This closes the earlier reverse-direction uniformity gap for a fixed logarithmic cutoff. It also shows that a proof of continual contraction needs some independent reason that the threshold query stays satisfiable for every fixed clock on unbounded horizons. The NP oracle finds a challenge when one exists. Under $\Pcl=\NP$ it can be implemented in polynomial time, but its exponent can depend on the inner clock across all the simulations.
+
+\newpage
+\pagetitle{3 \quad Randomized state compression}
+The exact product for randomized programs can contain many bits. The following approximation is stable even for adaptive selection of the next formula.
+
+Set $\eps=\delta/(64(R+1))$ and let $\tau$ be a positive dyadic number with $\eps/2<\tau\le\eps$. Choose
+\[
+ q=\left\lceil\frac{(N+1)\ln 2+\ln(8M)}{2\eps^2}\right\rceil
+\]
+independent uniform $b$-bit tapes for each payload (one common bank can also be reused across payloads). For each $F$ and $p$, let $\widehat s_p(F)$ be the fraction of its $q$ trials with valid output. Hoeffding's inequality \cite{hoeffding} and the union bound over at most $M2^N$ pairs give probability at least $3/4$ that
+\[
+  |\widehat s_p(F)-s_p(F)|\le\eps
+ \quad\text{for every }F\in\mathcal F_N,\ |p|\le L .
+ \tag{2}
+\]
+The all-input estimate makes reuse across adaptively selected challenges legitimate. The bank is sampled without solving SAT. Its $Mqb$ bits, simulation time and any circuit copies are charged. It can be regarded as fixed external data for the sequence, but is not free advice.
+
+\begin{theorem}[Approximate compressed state]\label{rndstate}
+On the event (2), for every history of at most $R$ challenges an $O(N^\gamma\log N)$-bit summary approximates full joint mass with error at most $\delta/8+2R\eps$. Updates use only the current formula, current summary and the charged tape bank.
+\end{theorem}
+\begin{proof}
+Set $u_0(p)=1$. If necessary choose $\tau$ a negative power of two, so that one is exactly represented. Use
+\[
+ u_{i+1}(p)=\tau\left\lfloor
+           \frac{u_i(p)\widehat s_p(F_{i+1})}{\tau}
+                         \right\rfloor,\qquad
+ \widehat j_i=\sum_{|p|\le L}w(p)u_i(p).
+\]
+All factors lie in $[0,1]$. Let $a_i(p)=\prod_{j\le i}s_p(F_j)$. Multiplying by numbers in $[0,1]$ cannot enlarge a preexisting absolute error, and the new error is at most $\eps+\tau$ by (2) and rounding. Induction gives $|u_i(p)-a_i(p)|\le2i\eps$. Sum with total weight at most one and add the omitted tail. Each stored number has $O(\log(1/\eps))=O(\log N)$ bits. Weighted sums and threshold comparisons are exact rational calculations with polynomial bit lengths.
+\end{proof}
+
+\head{Why the uniform estimate matters}
+An estimate guaranteed only for one independently chosen formula could fail after observing the tape bank and selecting an adversarial next input. Equation (2) simultaneously holds on every input of the horizon. This avoids conditioning the random tapes on an output formula. The actual joint mass is always the product of true pointwise probabilities, not empirical joint acceptance using the same tape throughout. The bank estimates these probabilities separately.
+
+\newpage
+\pagetitle{4 \quad Randomized contraction or coverage}
+Use the same greedy NP query with the empirical rounded update from Theorem \ref{rndstate}. If $\widehat j_i\le\delta$, stop. Otherwise seek a legal satisfiable $F$ for which
+\[
+ \widehat j_{i+1}(F)\le(1-\eta)\widehat j_i .
+ \tag{3}
+\]
+A witness to the query again consists of $(F,a)$. The additional finite tape bank increases the polynomial verification and circuit-construction cost. It introduces no new quantifier over random tapes. The predicate itself is deterministic given the bank.
+
+\begin{theorem}[Randomized alternative and equivalence]\label{rnd}
+On event (2), at most $R$ successful queries give $J_i\le 2\delta$. If the process stalls earlier with $\widehat j_i>\delta$, then for all $F\in\mathcal F_N$,
+\[
+       \sum_{|p|\le L}w(p)s_p(F)\ge\delta/3.
+       \tag{4}
+\]
+Furthermore $\RP\ne\NP$ holds if and only if, for every positive integer $k$, at arbitrarily large horizons the empirical threshold process reaches $\widehat j_i\le\delta$ with probability at least $2/3$ over the tape bank.
+\end{theorem}
+\begin{proof}
+A terminating small state gives
+$J_i\le\delta+2R\eps+\delta/8<2\delta$.
+After $R$ positive queries $(1-\eta)^R<\delta$, so that outcome must occur unless there is a negative query. If (3) is false for every satisfiable $F$, its left side is greater than $(1-\eta)\widehat j_i\ge\delta/2$. Rounding down can only decrease the left side. Since $0\le u_i(p)\le1$ and using (2),
+\[
+ \sum_{|p|\le L}w(p)s_p(F)
+ \ \ge\ \sum_{|p|\le L}w(p)u_i(p)\widehat s_p(F)-\eps
+ \ >\ \delta/2-\eps\ \ge\ \delta/3.
+\]
+This uses the original program weights rather than the unknown conditional distribution.
+
+If (4) held at every sufficiently large horizon for some $k$, generate a code by tossing bits until the first zero (abort if the number of ones exceeds $L$), then choose that many independent payload bits. This chooses each short payload with probability $w(p)$. Run it with fresh randomness, verify and repeat $O(1/\delta)$ times. Success on YES is bounded below by a constant, and false YES is impossible. Finitely many lengths can be handled directly. Hence $\SAT\in\RP$. If $\RP\ne\NP$, every fixed $k$ therefore has arbitrarily large lengths with a formula violating (4). At each such length every good bank forces the small-state outcome, with probability at least $3/4$.
+
+In the other direction assume $\RP=\NP$. Amplified prefix-extension tests and final verification give one fixed program $p_*$ with failure at most $2^{-N}$ on every satisfiable padded description of length $N$. Choose $k$ covering its polynomial clock. For every history of at most $R$ challenges,
+$J_i\ge w(p_*)(1-2^{-N})^R$,
+which exceeds $2\delta$ eventually. No good bank can produce the small-state outcome at such lengths. Its probability is at most $1/4$. This proves the equivalence.
+\end{proof}
+
+In Case B, $\Pcl=\RP\subsetneq\NP$, both contraction characterizations hold conditionally on the case. Conversely, proving eventual stall at one fixed exponent for randomized search would yield $\RP=\NP$ and, with $\Pcl=\RP$, collapse to Case A.
+
+\newpage
+\pagetitle{5 \quad Strict contraction for sublinear input access}
+\begin{theorem}[All-weight contraction on ordinary 3-CNFs]\label{probe}
+In a bit-probe input model, each input inspection costing at least one step, fix $0<k<1$. There are unbounded horizons $N$ and an explicit finite distribution $\mathcal D_N$ of uniquely satisfiable 3-CNFs of equal length $N$ satisfying, for every fixed or nonuniformly chosen program of arbitrary description length independent of the sampled input,
+\[
+   \mathbb E_{F\sim\mathcal D_N}s_p(F)
+       =O_k(N^{k-1}\log^2 N).
+       \tag{5}
+\]
+Randomized programs, arbitrary internal state, nonlinear processing and adaptive inspections are allowed. Thus for any nonnegative weights on programs, including the surviving joint weights after an arbitrary history, some challenge contracts the current weight by a factor at most the right side of (5).
+\end{theorem}
+\begin{proof}
+Let $B=2^r$ and $m=2r$ for a growing integer $r$. Use variables $x_1,\ldots,x_m$ and two control bits $u=v=1$ fixed by unit clauses; all clauses have width at most three. Within block $j$ place $B$ copies of $(x_j\lor u\lor v)$. In each block choose independently one uniform position. Choose $y\in\bits^m$ uniformly. Replace the selected clause by
+\[
+   (\ell_j\lor\neg u\lor\neg v),\qquad
+   \ell_j=x_j\text{ if }y_j=1,\quad
+   \ell_j=\neg x_j\text{ if }y_j=0.
+\]
+The modified formula has the unique satisfying assignment $x=y$, $u=v=1$. Use fixed-width literal indices and sign bits, allowing repeated clauses. A self-delimiting header and padding preserve identical physical lengths for the whole family. Then $N=\Theta(mB\log(m+2))$, so $N/B=O(\log^2 N)$. No other input information depends on the replacements.
+
+Fix the program and its random tape. Run on the unmodified base formula. On this transcript at most $b$ input bits are inspected. The probability that any inspected position lies in a replaced clause is at most $b/B$, by the union bound. Until a changed bit is inspected the real transcript agrees with that of the base. If no changed bit is ever inspected and the program succeeds, the base output must equal the independently chosen $y$ on the $x$-coordinates. This unconditional event has probability at most $2^{-m}$, also when the base output is malformed or absent (then success is impossible). Thus $\mathbb E s_p\le b/B+2^{-m}$. Averaging over the tape proves (5).
+
+Multiply (5) by any nonnegative program weights of finite sum and add, interchanging nonnegative sums. The average succeeding mass on a new draw is at most this factor times its preceding total mass. Some draw does at least as well. The weights may be $w(p)\prod_{j\le i}s_p(F_j)$ for any already fixed history. If total mass is zero, the small-state objective has already been achieved.
+\end{proof}
+
+For $k<1$, the factor tends to zero. This proves actual recursive amplification within fixed-size formulas in that access regime. It uses no bound on the number of internal computation paths or on sharing. A scan of the signs in all blocks solves every such formula in $O(N\,\operatorname{polylog} N)$ time in the stated encoding. Thus the same family cannot establish contraction at every polynomial budget. The prior explicit-list reservoir shortcut in \cite{rbec} gives a different escape for exposed witnesses.
+
+\newpage
+\pagetitle{6 \quad The remaining same-horizon obstruction}
+\head{A short history is not a short witness-producing challenge}
+The compact summary consists of clocked success tests. It can update after reading a new formula and can discard past inputs, but the next threshold query still contains the finite simulation of the portfolio. Direct unrolling of this predicate builds a circuit of size $\poly(N,M,b)$ (with the sampled tapes in the randomized case). This is an upper bound on one implementation. It provides no lower bound on the minimum size of another equivalent circuit.
+
+\begin{proposition}[Replay obstruction]\label{replay}
+Fix a deterministic constructor $G$ that, on input $1^N$, outputs a list of valid length-$N$ satisfiable challenges together with one witness for each. Suppose the interpreted cost of replaying its entire computation and parsing, comparing, verifying and returning a matching witness is at most $N^k$ for all sufficiently large $N$. Then the joint deterministic and randomized masses for that list are bounded below by a positive constant at clock $N^k$.
+\end{proposition}
+\begin{proof}
+A fixed program on $F$ computes $N=|F|$, runs $G(1^N)$ and returns a verified witness for the matching description if one occurs. All challenges are solved within the stated clock. Its constant weight lower bounds the joint mass. The same deterministic program is allowed in the randomized ensemble. This is the finite-horizon list version of the self-capture argument in U3601 \cite{frontier}. 
+\end{proof}
+In particular, there cannot be a single uniform construction procedure parametrized by $k$ whose running-time exponent for witnessed challenge histories is bounded independently of $k$, and which produces vanishing joint mass at arbitrarily large horizons for every $k$. Fix $k$ larger than its exponent including overhead, hardwire $k$, and apply the proposition after absorbing constants. This obstruction does not apply to a generator with a larger exponent for each clock, or to an existential list without a uniform generator.
+
+\begin{proposition}[Compression without source access]\label{lossless}
+Suppose a deterministic compression maps an ordered list of $m$ uniquely satisfiable formulas, each pinning an independently chosen $n$-bit string, to a satisfiable CNF $G$ of length at most $K$ and auxiliary advice of length at most $a$. Suppose every witness of $G$, together with $G$ and the advice, recovers all $m$ original witnesses without access to the source list. Then $K+a\ge mn-2$.
+\end{proposition}
+\begin{proof}
+There are $2^{mn}$ possible witness lists. For each output pair choose its lexicographically first witness of $G$ (unbounded search is allowed for the counting argument). If two source lists shared the same output pair, the specified decoder would have to return two distinct lists from identical data. Thus output pairs are distinct. There are fewer than $2^{K+a+2}$ pairs of binary strings of lengths at most $K,a$, which gives the stated bound.
+\end{proof}
+
+This counting scale does not hold when the decoder may read the original list. Unit clauses themselves reveal the witnesses. The proposition prices a specific recovery interface only. It cannot be transferred to arbitrary SAT algorithms.
+
+\head{Exact open target}
+For every fixed polynomial clock, independently force (1) or (3) until the small-state threshold is reached at arbitrarily large horizons. Compression of retained state and reverse uniform coverage are now proved. A proof that uses only relativizing portfolio, verification and simulation facts cannot separate $\Pcl$ and $\NP$ in general, by the oracle examples of Baker, Gill and Solovay \cite{bgs}. In particular, the construction here is no nonrelativizing or nonalgebrizing forcing theorem.
+
+\newpage
+\pagetitle{7 \quad Checks, implications and references}
+\head{Finite controls}
+The accompanying script \href{https://github.com/j15marti/pvsnp/blob/main/research/check_alternating_compression_amplification.py}{finite-check script} checks the finite estimates. The run passed 20 weight identities, all 512 binary three-program/three-input payoff matrices, 28,561 rounded two-program histories, and 168 hidden-sign probe controls. The tests exercise the finite inequalities. The asymptotic claims rely on the mathematical arguments.
+
+\begin{center}
+\begin{tabular}{@{}p{.39\linewidth}p{.53\linewidth}@{}}
+\toprule
+Claim & Scope and consequence\\
+\midrule
+Exact history summary & Unconditional for deterministic clocked programs; $O(N^\gamma)$ retained bits.\\
+Approximate history summary & Unconditional probabilistic guarantee with charged tape bank; $O(N^\gamma\log N)$ retained bits.\\
+Greedy alternatives & Existential search is reducible to NP at each fixed polynomial clock; uniform reverse coverage does not require computing a survivor sampler.\\
+All-budget contraction & Exact equivalences to $\Pcl\ne\NP$ and $\RP\ne\NP$, respectively.\\
+Hidden signs & Unconditional for sublinear bit inspections; explicit polynomial escape when full input can be read.\\
+Replay and reconstruction & Scoped obstructions against overly strong compression or efficient witnessed construction.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For uniquely satisfiable inputs alone, polynomially successful uniformly sampled witness programs would still give $\RP=\NP$ via Valiant--Vazirani isolation, checking projected witnesses on the original formula \cite{vv}. The ordinary threshold query here uses arbitrary SAT instances to ensure that its legality check remains an NP predicate. Checking uniqueness would need additional care. The hidden-sign distribution, in contrast, is uniquely satisfiable by construction.
+
+Fortnow--Santhanam's OR-compression consequence $\NP\subseteq\mathsf{coNP}/\mathrm{poly}$ \cite{fs} is compatible with $\Pcl=\NP$. It cannot turn the compression phase of this argument into a separation. The proved retained-state bound is different from OR-compression. The multiplicative update itself is a standard potential argument in the spirit of \cite{mw}.
+
+\newpage
+\pagetitle{References}
+{\small
+\renewcommand{\refname}{}
+\bibliographystyle{unsrt}
+\bibliography{alternating_compression_amplification_2026-12-26}
+}
+\end{document}
