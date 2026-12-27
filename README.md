@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## OTR-5 and GCR-7 with shared routed products
+
+[U3930–U3931, LaTeX](latex/routed_contraction.tex) · [PDF](latex/routed_contraction.pdf) · [Finite checks](research/check_routed_contraction.py). For a two-control cycle with m edges, extracting a solver for every core input saves at least m−23 AND gates at half success in the distributional circuit model. The paper separates sampling costs from data gates and proves a ceiling for cheap witness repair. The multiplicative contraction and RP versus NP remain open.
+
 ## Certifying a missing output with few likely prover replies
 
 [U3926–U3929, LaTeX](latex/missing_outputs_reply_entropy.tex) · [PDF](latex/missing_outputs_reply_entropy.pdf) · [References](latex/missing_outputs_reply_entropy.bib) · [Exact checks](research/check_reply_entropy.py). In a public-coin game, a list of m reply strings or causal circuits suffices to estimate the best legal acceptance probability in polynomial replay time times 2^{O(log³(2m))}. The proof uses optimal stopping and charges the cost of choosing replies. It gives a certificate bound in terms of the entropy of replies on accepting runs. Two oracle models separate RP from NP and disagree on compact certification. **The P versus NP implication is conditional.** A sufficiently fast, low-entropy protocol certifying a missing output remains open.

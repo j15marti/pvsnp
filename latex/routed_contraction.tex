@@ -1,0 +1,254 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cost}{\mathsf{Q}}
+\newcommand{\wt}{\operatorname{wt}}
+\title{Eliminating shared routed products while preserving every core input}
+\author{OTR-5 and GCR-7 research note}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extract a smaller search circuit from one that reports a witness-controlled
+permutation of overlapping products. The test for retaining a random seed
+is independent of the core input. On a cycle with two controls the extraction
+saves at least $m-23$ binary AND gates at success $1/2$, with no probability
+loss for distributions of circuits. We also bound the total gain possible
+from this family. The proposed multiplicative contraction and the separation
+of RP from NP remain open.
+\end{abstract}
+
+\section{The interface}
+Fix an arbitrary length and a polynomially checkable core relation $R(x,w)$
+with a nonempty YES domain. This can be the full local-label OTR-5
+selection relation, including parsing and checking all returned positions.
+For example, take the same verifier for every length and specialize only the
+length, never the string. Let $\cost_p(R)$ be the least maximum number of
+binary AND gates in an input-independent distribution of XOR-AND circuits
+returning an acceptable witness with probability at least $p$ on
+\emph{each} YES input. Constants, arbitrary affine combinations, fan-out,
+and retention are free. Coins are fixed before counting gates.
+No condition is imposed on NO outputs. Verified search rejects on NO.
+
+Take a simple graph $H$ with $m$ edges, $v$ vertices and maximum degree
+$\Delta\ge1$. A bank $z\in\F^v$ defines the vector
+$P(z)=(z_i z_j)_{ij\in E(H)}$. An extension $J$ on $(x,z)$ has
+the following contract.
+\begin{enumerate}
+\item Every YES $x$ extends for \emph{every} $z$. Every valid extension
+returns a valid core witness by a fixed affine readout.
+\item Further affine readouts give $t$ bits $b$ and $m$ bits $Y$ with
+\[
+ Y=P(z)+D(z)b.
+\]
+For each fixed $b$, this is an edge permutation of $P(z)$.
+The $m$ by $t$ matrix $D(z)$ is efficiently computable given $z$.
+\end{enumerate}
+All sums are binary unless indicated. No independence of $b$ from $x,z$
+or any part of the witness is required. Disjoint groups of edge swaps
+controlled by individual bits have this form, even when many swaps share
+one control. Edges sharing a vertex reuse the very same input digit.
+The contract permits extra restrictions on the old witness.
+
+\section{A coverage bound for restricted quadratics}
+\begin{theorem}\label{th:graph}
+Suppose the $m$ readouts $Y$ of a fixed circuit have the formal expression
+$Y=L(x,z)+MG$, where $L$ is affine and $G$ lists all AND gate outputs.
+Write $r=\operatorname{rank}M$. For each fixed YES input $x$ the fraction
+of banks on which the circuit succeeds is at most
+\[
+ \min\{1,2^t(3/4)^{\lceil(m-r)/(2\Delta-1)\rceil}\}.
+\]
+\end{theorem}
+\begin{proof}
+Partition the successful banks by the returned $b$. On a nonempty part
+$S$ the required products are a fixed permutation of the readouts.
+Modulo restrictions of affine functions of $z$, these products span
+at most $r$ dimensions on $S$.
+
+Greedily retain independent monomial evaluation columns on $S$, in graded
+lexicographic order on square-free monomials. The retained sets form a
+down-set. Indeed, multiply any dependence of a rejected monomial on
+earlier ones by a disjoint monomial. After multilinearization each term
+is earlier than the intended multiple, either by degree loss or by the
+lexicographic order. The number retained is $|S|$ since point indicators
+span all functions on $S$. At most $r$ edge monomials of $H$ are retained,
+since all affine columns came first. The missing edges contain a matching
+of size at least $\lceil(m-r)/(2\Delta-1)\rceil$ by greedy deletion.
+No retained set contains both ends of any such edge. Each disjoint edge
+leaves three of four choices. Count the possible sets, divide by $2^v$,
+and sum over at most $2^t$ parts.
+\end{proof}
+
+\section{Universal extraction, including random tapes}
+\begin{theorem}\label{th:transfer}
+For an integer $0\le s<m$, put
+\[
+ \epsilon=2^t(3/4)^{\lceil(s+1)/(2\Delta-1)\rceil},
+ \qquad B=\max\{0,m-s-t\}.
+\]
+If $\epsilon<p\le1$, then
+\[
+ \boxed{\cost_p(J)\ \ge\ \cost_p(R)+B.}
+\]
+The same statement holds for any encoded problem containing this slice
+by affine input substitution and affine answer readout.
+\end{theorem}
+\begin{proof}
+Take a successful mixture of cost $q$. Retain exactly those tapes with
+$r\ge m-s$. The retention probability $a$ is independent of $x,z$.
+By Theorem~\ref{th:graph}, each discarded tape succeeds on at most
+$\epsilon$ of the banks for \emph{each} YES $x$. Thus
+$a\ge(p-\epsilon)/(1-\epsilon)>0$. On every such $x$, conditional on
+retention and using uniform banks, success is at least
+$(p-(1-a)\epsilon)/a\ge p$.
+
+For a retained tape sample and hardwire a uniform $z$. Write
+$b=L_b+M_bG$ using the same formal gate labels.
+Successful computations satisfy the affine equations
+\[
+ (M+D(z)M_b)G=P(z)+L(x,z)+D(z)L_b(x,z).
+\]
+The matrix on the left has rank at least $r-t\ge B$.
+Perform row reduction with columns ordered from the latest AND gate to
+the earliest. Each pivot label is affine in $x$, constants, and earlier
+nonpivot labels. Replace its gate by that expression. Ignore any rows
+without pivots. Induction in the original topological order preserves
+every label on every previously successful input. This argument
+requires no correctness on failed inputs. At least $B$ gates disappear,
+including all effects of sharing. Read out the core witness. The same
+mixture works for all core strings, with cost at most $q-B$.
+\end{proof}
+
+\paragraph{Uniformity and charging.}
+For a uniformly generated polynomial-size family with a polynomial-time
+tape sampler, the formal labels, ranks and substitutions are computable
+in polynomial time. Exact conditioning is a distributional argument.
+A bounded implementation tries $j$ independent tapes, taking the first
+retained one, and otherwise fails. It loses at most
+$(1-(p-\epsilon)/(1-\epsilon))^j$ success probability.
+This costs up to $j$ trials and polynomial synthesis work.
+The saved ANDs are in the specialized data circuit. They do not pay
+for sampling, constructing that circuit, memory traffic or kernel work.
+A dynamically branching machine must first be simulated with control
+and addressing charged. No fractional runtime saving follows from the
+static count alone.
+
+\section{A two-control instance with feedback}
+Let $H$ be a cycle of length $m\ge24$, with edges numbered from zero.
+Leave edges 0 and 1 fixed. Pair the other edges consecutively, leaving
+a possible last edge fixed. Alternate controls on the pairs.
+For two designated witness bits $w_0,w_1$ (or fixed affine readouts) require
+$b_i=w_i+Y_i$ for $i=0,1$. Swap each pair when its control is one.
+For edge pair $e,f$ the change to each product is
+$b_i(P_e+P_f)$, giving the required $D(z)$. Each bank bit is shared by
+two products. Both control bits may depend on the returned witness.
+This feedback is deliberately solvable because the two anchor outputs
+are fixed by the bank. For $t=2,\Delta=2,s=21$ we have
+$\epsilon=4(3/4)^8<1/2$. Hence
+\[
+ \cost_{1/2}(R)+m-23\ \le\ \cost_{1/2}(J)
+ \ \le\ \cost_{1/2}(R)+m+\lfloor(m-2)/2\rfloor .
+\]
+For the upper bound compute all products, controls, and one shared
+correction per swapped pair. This bound concerns the indicated signal
+relation. Compiling additional gate traces can change the upper constant.
+
+To enforce rejection of some old witnesses, enlarge the core witness by
+one ignored bit $u$, then require $u=b_0$ in the extension. Half of the
+old tagged witnesses are rejected for each bank. The core cost is unchanged
+and the upper bound still holds by resetting $u$ after computing $b_0$.
+Thus excluding even half of all old witnesses does not establish expensive
+repair. This example leaves the substantive core witness unchanged.
+
+\paragraph{Physical encodings.}
+Use the local-label model U3821--U3822, not the older infix draft.
+Compile a fixed verifier for $R$ and the above extension into the role
+layout in the repository notes below. Pin variable input digits with
+single identity roles. Offer both value options for witness and signal
+roles, check gates by their truth tables and enforce acceptance.
+Use fixed addresses and one distinct pair of starts for each readout.
+A differing coordinate of its fixed-width binary position, complemented
+if needed, recovers that signal. Thus the input substitution and required
+output projections are affine. All $x$ of the smaller length use the
+same layout. A verifier of size $g$ including pins needs $O(g+m)$ roles
+and $O((g+m)\log(g+m))$ serialized bits. One must include the cost of
+re-encoding the smaller problem, including any header-width changes.
+
+For the GCR-7 coupled mask slice use the signal and gate parts of
+U3825. Give each Boolean signal two options and each binary gate its
+four truth-table options. Enforce agreement of shared signals across
+parts and disable inconsistent tuples by mandatory singles. Pin a raw
+digit $z$ by the two edited edges $(1+z,z)$ to a mandatory single,
+using edits $z\cdot1$. The binary part mask gives the required readout.
+Use the padding and frame of U3825, retaining its polynomial serialization
+overhead. The same theorem applies to either encoding or to the paired
+task with common pins, once per bank. Two descriptions of the same
+obligation do not warrant adding their lower bounds. In particular
+the mask and list may carry different valid witnesses. Project one
+consistent trace.
+
+\section{What fraction can be recovered?}
+\begin{proposition}\label{prop:cap}
+Suppose a same-task extension at length $N$ of a core at $N-h$ admits
+an all-input lifting procedure of extra cost $B_N$ at the same success
+threshold, including the core projection and all interface work. If
+$L(N-h)\le(1-\delta)L(N)$ and $L(N)\le L(N-h)+B_N$, then
+$\delta L(N)\le B_N$.
+\end{proposition}
+\begin{proof}
+Subtract the two inequalities. In the cycle relation above the upper
+bound is for the constructed slice only. For a universal solver on all
+strings one cannot use a slice upper bound as a full-length upper bound.
+However an extraction saving certified solely by that slice's intrinsic
+additive gap is limited to its stated surcharge.
+\end{proof}
+With $h\asymp N/\log^2 N$ and $B_N=O(h)$ the proposed fraction
+$a/\log N$ would force $L(N)=O(N/\log N)$ for that interface.
+With $m$ explicitly new records using $\Theta(m\log N)$ bits within
+this budget, the proved saving alone is only $O(N/\log^3 N)$.
+No gap proportional to an arbitrary polynomial solver budget follows.
+
+\begin{theorem}[Conditional finite window]\label{th:window}
+Let $L_p(N)$ measure minimum worst-tape AND count for the full length
+family. Suppose at every visited length and threshold in $[1/4,1/2]$
+one can recover a solver for all smaller inputs with
+\[
+ L_{p-\eta}(N-\lceil N/\log^2 N\rceil)
+ \le (1-a/\log N)L_p(N),\quad 0\le\eta\le(\log N)^{-4}
+\]
+for a fixed $a>0$. Suppose the terminal lengths have $L_{1/4}\ge1$.
+Then $L_{1/2}(N)\ge\exp(\Omega(\log^2 N))$.
+\end{theorem}
+\begin{proof}
+Stop at the first size at most $\sqrt N$. Before stopping, the log
+length lies between half the initial log length and the full value.
+Each step decreases log length by $\Theta(1/\log^2 N)$, including
+rounding, giving $\Theta(\log^3 N)$ steps. The total loss is
+$O(1/\log N)$, so the terminal threshold exceeds $1/4$. Multiplying
+the retained cost fractions gives at most $\exp(-\Omega(\log^2 N))$.
+The positive terminal cost proves the claim.
+\end{proof}
+The terminal floor follows whenever a length admits five disjoint product
+roles on independent pins with affine readout. An affine predictor on
+five products has uniform success at most $(3/4)^5<1/4$ by the matching
+argument of Theorem~\ref{th:graph} with no controls and rank zero.
+The required recurrence would exclude polynomial-size randomized circuit
+families and hence RP for the NP-complete selection language by verified
+prefix search. No such recurrence is established here. Its failure
+would not give an efficient solver.
+
+\paragraph{Repository sources and checks.}
+Files under \texttt{research/} include
+\begin{itemize}
+\item[] \texttt{OTR-5.tex} for local labels,
+\item[] \texttt{shift\_traffic.md} for GCR-7 encoding,
+\item[] \texttt{feedback\_cost.md} for earlier transfer,
+\item[] \texttt{masked\_diagonals.md} for gate substitution, and
+\item[] \texttt{check\_routed\_contraction.py} for finite controls.
+\end{itemize}
+\end{document}
