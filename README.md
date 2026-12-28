@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## One-bit decision in locally labeled OTR-5
+
+[U3953–U3954](research/otr5_flat.md) · [Checks](research/check_otr5_flat.py). Near-linear nonlinear cost in independent pins with a matching easy algorithm. Separate counterexample to the earlier infix reduction.
+
 ## Unique-witness Fourier evaluation through shared feedback
 
 [U3946–U3952, LaTeX](latex/unique_fourier_feedback.tex) · [PDF](latex/unique_fourier_feedback.pdf) · [Bibliography](latex/unique_fourier_feedback.bib) · [Checks](research/check_unique_fourier_feedback.py). Four-way subspace branching discovers the minimum local feedback rank in poly(M)4^ℓ time. Feedback-conditioned syndrome trellises give charged exact counting and witness recovery in poly(M)2^(s+2ℓ) on the zero-or-one promise, with a sharper active-width bound. Genuine quadratic local residual cosets are invariant under exact individual refactorizations. Parity moments force degree excess and the sharp s≥m bound for m independent restored products; excess one permits at most one shared nonlinear product in a total unique restoration. Affine hash restrictions do not improve the retained joint budget, and standard acyclic gate transcripts retain high feedback rank. No all-input compiler, RP=NP proof, or barrier bypass is claimed.

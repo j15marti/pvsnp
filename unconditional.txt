@@ -18026,3 +18026,7 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3951] Retained affine-isolation budget. Restriction to an affine subspace of codimension a while retaining all checks and the local choices makes s'=s+a and residual rank ell'>=ell-a, so s'+ell'>=s+ell; subsequent rewriting and re-encoding are not ruled out. Proof: https://github.com/j15marti/pvsnp/blob/main/latex/unique_fourier_feedback.tex
 
 [U3952] Acyclic transcript feedback barrier. A topologically ordered ordinary verifier with h explicit product-output variables has minimum local feedback rank h before acceptance pinning and at least h-a after a retained codimension-a affine restriction, by unit triangularity. This is not a lower bound for alternative representations or unrestricted solvers. Proof: https://github.com/j15marti/pvsnp/blob/main/latex/unique_fourier_feedback.tex
+
+[U3953] One-bit locally labeled OTR-5 decision (U3775 U3821). A uniform layout on n independent pins and O(n log n) serialized bits requires (1-o(1))n ANDs at 7/8 accuracy in free mixtures, with a matching leading-order upper bound. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr5_flat.md
+
+[U3954] Infix reduction counterexample. A shifted positive backward literal makes the earlier free-infix gadget accept an unsatisfiable eight-clause instance, independently of the later labeled U3821 language. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr5_flat.md
