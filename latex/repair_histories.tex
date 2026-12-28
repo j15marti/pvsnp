@@ -1,0 +1,219 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.92in,top=.96in,bottom=.97in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{112B42}
+\definecolor{sea}{HTML}{066961}
+\definecolor{pale}{HTML}{EAF4F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Universal random tapes and ordered repairs}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea} COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note \quad 28 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Sparse OTR-5 and GCR-7 \quad / \quad Universal tapes and ordered repairs}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newcommand{\topic}[2]{{\small\sffamily\color{sea}\bfseries #1\par}\vspace{1pt}{\Large\sffamily\color{ink}\bfseries #2\par}}
+\newcommand{\sub}[1]{\par\smallskip{\large\sffamily\bfseries\color{sea}#1\par}\nopagebreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\RP}{\mathsf{RP}}
+\newcommand{\BPP}{\mathsf{BPP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\Th}{\Theta_2^{\PP}}
+\newcommand{\EE}{\mathsf{E}}
+\newcommand{\NE}{\mathsf{NE}}
+\newcommand{\Adv}{\PP/\mathrm{poly}}
+\newcommand{\CC}{\operatorname{CC}}
+\newcommand{\repo}[2]{\href{https://github.com/j15marti/pvsnp/blob/main/#1}{#2}}
+\begin{document}\color{ink}
+\topic{01 \quad QUESTION}{Universal random tapes and ordered repairs}
+Suppose $\RP=\NP$. A random tape can be made to work simultaneously on every input of one length. Can a deterministic algorithm exploit this? We give an exact intermediate condition involving polynomially many nonadaptive NP queries, denoted by $\Th=\PP^{\NP}_{\parallel}$. All machines and families of tests below are uniform. All logarithms are base two.
+
+\panel{\textbf{Main result.} Under $\RP=\NP$, the equality $\PH=\Th$ is equivalent to the existence of a verified solver with a polynomial list of polynomial-time recognizable sets of tapes, one of which is nonempty and consists entirely of universal tapes at each length. The set can have density at least $1-2^{-n}$. If the equality fails, every amplified solver admits arbitrarily long polynomial sequences of genuine failures and repairs, even with arbitrary deterministic polynomial-time processing of the entire history.}
+
+\sub{The joint problem}
+Use the corrected \repo{research/OTR-5.tex}{local-label OTR-5 encoding, U3821--U3822}, with a sparse number of selected positions, and the \repo{research/otr5_generated_portfolios.md}{witness-dependent GCR-7 test}. For a signed 3-CNF $F$ with $r\ge1$ variables and public mask vectors $a,b,c$, require
+\[
+  F(w)=1,\qquad \bigoplus_{i=0}^{m-1}
+     a_i b_i (c_i\oplus w_{i\bmod r})=1.
+\]
+The mask is the mixed difference in the two controls of their product times the displayed sum. Use functional gate clauses and unit pins, then the local-label reduction with alternating padding. The positions encode a checked assignment. For hardness append a free bit $z$ to the original assignment $u$ and include its tautological clause. Use one active term per bit with $a_i=b_i=1$ and $c_i=0$. The unique extension is $z=1\oplus\bigoplus_j u_j$. Every original assignment bit participates. This gives a parsimonious encoding, though the parity check itself is easy. Fix the NP-complete language $L$ of these frames with polynomial verification $V(x,w)$, including the source as a checked header for definiteness. Sparsity here concerns the number of selected positions. The results hold for every NP-complete language with a fixed polynomial witness relation.
+
+\sub{What the result decides}
+Write Case C for $\PP\subsetneq\RP=\NP$. Under $\RP=\NP$ the following alternatives are exhaustive. Write $T$ for a language over the one-symbol alphabet, called a tally language.
+\begin{center}\small
+\begin{tabular}{@{}lp{.63\linewidth}@{}}
+\toprule
+Condition & Consequence \\
+\midrule
+$\PH=\Th$ & Some tally $T\in\RP$ gives $\NP\subseteq\PP^T$. Case C holds exactly if some tally RP language escapes $\PP$.\\[3pt]
+$\PH\ne\Th$ & Case C holds. The ordered failures on page 4 are compulsory for every verified amplified solver.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Neither branch is excluded. No unrestricted circuit lower bound follows.
+
+\newpage
+\topic{02 \quad UNCONDITIONAL THEOREM}{When optimal records can serve as advice}
+At length $n$ let $h$ be a polynomial-length record checked in deterministic polynomial time from $(1^n,h)$. Certificates may be part of $h$. Require at least one valid record. Give each valid record a polynomial-time computable integer score in $[0,p(n)]$ for a fixed polynomial $p$. A deterministic polynomial-time interpreter $D(x,h)$ returns a proposed witness or failure. Check every proposed witness using $V$.
+
+\panel{\textbf{Theorem 1.} The following three statements are equivalent, with no randomized complexity assumption.\\[3pt]
+\textbf{A.} There is a record system in which \emph{every} maximum-score record works on \emph{every} YES input of its length, for all sufficiently large lengths.\\
+\textbf{B.} $\NP\subseteq\PP^T$ for one tally $T\in\NP$.\\
+\textbf{C.} $\NP\subseteq\Adv$ and $\PH=\Th$.}
+
+\sub{Proof of A implying C}
+One optimum record per length is polynomial advice for $L$. Verification makes its use sound on every NO input. NP-completeness transfers the circuit upper bound by storing advice for all possible reduction lengths.
+
+Encode pairs $(n,j)$, $0\le j\le p(n)$, by polynomially bounded unary lengths. One tally NP language answers whether some valid record has score at least $j$. With this oracle a nondeterministic machine obtains the maximum, guesses any record attaining it, checks validity and accepts precisely when $D$ fails to supply a valid witness. On a NO input some such guess accepts. On a YES input none does. Hardwire the finite exceptions. Thus $\coNP\subseteq\NP^T$ for this tally NP oracle.
+
+Kadin's census theorem \cite{kadin} now yields $\PH=\Th$. For clarity, precompute all polynomially many possible tally answers. An $\NP^T$ query then reduces to an NP predicate with the answers supplied. Its negation can be simulated in $\NP^T$ by the containment just proved. Hence $\NP^T$ is closed under complement and existential quantification, so contains $\PH$. To simulate $\NP^T$ by parallel NP questions, ask every possible census threshold and, for each possible count, whether that many distinct certified positive tally answers allow an accepting computation with all other answers negative. The true count makes this simulation exact.
+
+\sub{Proof of C implying B and B implying A}
+Choose the lexicographically first correct bounded-size decision circuit for $L$ at each length. Its bits on unary length and polynomially bounded index lie in PH by prefix extension with a universal correctness check. Under C they use parallel NP queries. Encode the length, bit index and query index together in unary. The associated query answers form one tally NP set, giving B.
+
+Under B, witness-prefix extendibility is in $\PP^T$. Choose a polynomial bound on all tally query lengths. A record lists a subset of these lengths with NP proofs of membership. Score the number of distinct certified lengths. Every optimum gives the true answer vector, so deterministic prefix search succeeds. This proves A. \hfill$\square$
+
+\newpage
+\topic{03 \quad RANDOMIZED SEARCH}{A test for a set of universally correct tapes}
+Assume $\RP=\NP$ for the remaining results unless specified otherwise. Amplified one-sided tests of witness-prefix extendibility give a randomized search algorithm with success at least $1/2$ on each YES input. Use fresh coins at each step and set the miss probability below the reciprocal of twice the padded witness length. Verify the proposed witness.
+
+For inputs of length $n\ge1$, freeze $2n$ independent trials into a tape $t$ of polynomial length. The deterministic computation $M(x,t)$ returns the first verified answer or failure. With $U_n$ denoting tapes that work for all YES inputs of that length,
+\[
+  \Pr[t\notin U_n]\le 2^n 2^{-2n}=2^{-n}.
+\]
+A fixed universal tape at each length supplies polynomial advice, giving the first part of C. Also $\PH=\BPP$ under the premise. Indeed an existential quantifier over a BPP test can be simulated by first sampling coins amplified to work simultaneously on all candidate witnesses with high probability and then using the NP algorithm for the resulting existential test. Complementation gives universal quantifiers. The reverse inclusion is the standard BPP containment in PH.
+
+\sub{A recognizable set of tapes}
+A menu is a polynomial list $S_{n,1},\ldots,S_{n,q(n)}$ of sets of tapes, with membership in NP uniformly from $(1^n,i,t)$. Sets may overlap. No test is given the particular input $x$.
+
+\panel{\textbf{Theorem 2.} Under $\RP=\NP$, $\PH=\Th$ if and only if some verified amplified solver has a menu with a nonempty $S_{n,i}\subseteq U_n$ at each sufficiently large length. In the forward direction the sets can form a partition recognized in deterministic polynomial time. One pure set has density at least $1-2^{-n}$.}
+
+\textbf{From a menu.} A valid record gives at most one tape per index with a membership proof. Score the number of represented indices. Every optimum represents every nonempty set. Run each recorded tape and verify the answers. A pure nonempty set guarantees completeness for every optimum. Apply Theorem 1.
+
+\textbf{From the collapse.} By Theorem 1, take a tally $T\in\NP=\RP$ sufficient for witness-prefix search. On coins $t$ and length $n$ alone, run amplified RP tests of all $Q(n)$ relevant unary queries. Write $Z(t)$ for the resulting bit vector and $z$ for the truth. One-sidedness and a union bound give
+\[
+ Z(t)\le z\ \text{coordinatewise},\qquad \Pr[Z(t)=z]\ge1-2^{-n}.
+\]
+Use the reported vector for prefix search and verify the final answer. Group tapes by $|Z(t)|_1$. The group with label $|z|_1$ has the required density, and every tape in it gives exactly $z$. This proves the claim. \hfill$\square$
+
+\textbf{Any fixed solver.} For an existing $M$, testing $t\in U_n$ is in $\coNP\subseteq\PP^T$. In an NP menu indexed by count, guess distinct certified positive tally answers, treat all others as negative and simulate this test. At the true count the set is exactly $U_n$. This version keeps the original tapes. Finding a member deterministically remains separate.
+
+\newpage
+\topic{04 \quad THE OTHER BRANCH}{One final failure shared by all the tests}
+Fix any verified polynomial-time solver $M$ with the universal-tape guarantee, any menu containing the full tape set, and any positive integer $k$. Set $D=n^k$. Let $B(x,H)$ be any fixed polynomial-time proposal procedure with the entire prior history $H$ available. It must replay all previous tapes on the current input or otherwise succeed whenever any such tape succeeds. It may do additional work, including simulating other solvers. Every output is verified.
+
+A valid history starts empty. Each step appends $(x_j,w_j,i_j,t_j,\pi_j)$ satisfying
+\[
+ \begin{aligned}
+ & |x_j|=n,\quad V(x_j,w_j)=1,\quad B(x_j,H_{j-1})\text{ fails},\\
+ & \pi_j\text{ certifies }t_j\in S_{n,i_j},\qquad
+   M(x_a,t_j)\text{ succeeds for every }a\le j .
+ \end{aligned}
+\]
+Charge one use to the chosen index only, at most $D$ uses per index. The length is at most $q(n)D$, so even full replay and repeated verification are polynomial for each fixed choice of budgets. The witnesses in a previous history are public to $B$. The current witness is withheld.
+
+\panel{\textbf{Theorem 3.} If $\PH\ne\Th$, infinitely many lengths admit one maximum-length valid history $H$ and one further YES input $x_*$ missed by $B(\cdot,H)$. Every index whose set contains even one universal tape occurs exactly $D$ times. Every recorded tape fails on this same $x_*$.}
+
+\textbf{Proof.} Score a history by its length, allowing the empty history. If all longest histories let $B$ solve all YES inputs for all sufficiently large lengths, Theorem 1 gives $\PH=\Th$. Thus the stated $H,x_*$ exist infinitely often. Replay proves the simultaneous failure. If any index meeting $U_n$ had spare capacity, append $x_*$ with its witness and a certified universal tape from that set. This contradicts maximality. \hfill$\square$
+
+\sub{The exact matrix}
+For each such index keep its $D$ steps in order, then add $x_*$ and a universal tape from that set as one extra step outside the cap. The acceptance matrix is
+\[
+              [M(x_a,t_b)\text{ succeeds}]=[a\le b],
+              \qquad 1\le a,b\le D+1.
+\]
+Each column repairs every prior row. Later rows defeat it by replay. This is a ladder in the failure graph in the terminology of \cite{ladder}. The selected tapes have distinct acceptance patterns. The matrix has full rank over every field. The last row is common across sets. History-dependent shortcuts are tested on the original full prefixes, before taking any subsequence. This holds for every fixed $k$, with the lengths allowed to depend on $k$.
+
+\textbf{Converse check.} In the pure set of Theorem 2 even one recorded tape would solve $x_*$. Thus the forced-history property for all solvers and menus is equivalent to $\PH\ne\Th$ under $\RP=\NP$. The length bound concerns an adversarial history, which can depend on the processor.
+
+\newpage
+\topic{05 \quad COMPUTATION AND RETENTION}{What fails even with the previous witnesses}
+Fix $c,d\ge1$. Put into $B$ a universal simulation of every program of length at most $\lfloor c\log n\rfloor$ for $n^d$ steps on $(x,H)$. Try each well-formed result as a witness or as a tape. The cost of fewer than $2n^c$ simulations, replay and verification is polynomial. Each simulation can inspect earlier witnesses, solver tapes and even the proofs for their menu entries. The budget is in $n$, and can be raised for each fixed history cap.
+
+\sub{A second output to test}
+Use the finite truth-table version of the Impagliazzo--Wigderson theorem \cite{iw,hp}. For fixed $0<\eta<1$, there are positive integers $a,b$ and an efficient construction with the following property for sufficiently large powers of two $s$. A table on $m=a\log s$ input bits of circuit complexity greater than $s^{a\eta}$ generates $s$ output bits from $b\log s$ seed bits, fooling size-$s$ Boolean circuits to error at most $1/s$.
+
+Choose $s=2^{h\lceil\log n\rceil}$ with fixed $h$ large enough to cover the tape length and size of the circuit testing success of $M(x,\cdot)$ with $x$ fixed. Ignore unused bits. For each table printed by a simulation, try all $s^b$ seeds and verify every proposal. This remains polynomial, including reading and generating the tables. For a YES input the acceptance probability on uniform bits is at least $1-2^{-n}$, so a sufficiently hard table ensures a success.
+
+\panel{\textbf{Corollary 4.} In Theorem 3 this single choice of $B$ forces, at every row including $x_*$, all short deterministic programs with that row and its full preceding history to miss every successful tape and witness. Every $2^m$-bit table they print has circuit complexity at most $2^{\eta m}$. The same holds simultaneously for all powers of two $s$ in any fixed polynomial range above the size bound. For a nonvacuous printing budget choose $d$ large enough to write these tables. The computation inside $M$ and the generator is fixed before choosing $d$.}
+
+A useful finite test on $2^m$-bit tables accepts a table if every generated tape fails on the current YES input. Its accepted fraction is at most
+\[
+       2^{-2^m+O(m2^{\eta m})}
+\]
+by counting bounded fan-in circuits. This tiny set contains every table printed by the specified short programs on the missed row. Any table outside it gives an actual verified witness. This test uses the particular input, and the containment is one way. A deterministic algorithm that found such an outside table on every YES input would solve $L$.
+
+\sub{The part valid throughout Case C}
+Even if $\PH=\Th$, the same combined deterministic search with empty history must fail on some YES input at infinitely many lengths under Case C. Otherwise finite corrections put $L$ in $\PP$. Under $\RP=\NP$ a randomized algorithm can find such an input and witness on each qualifying length by NP search, since failure of the fixed deterministic search is checkable. In this case we have one row without the long-history conclusion.
+
+\newpage
+\topic{06 \quad PROBABILITY AND STRUCTURE}{What the histories cost}
+\sub{Finding a rare record}
+For each length in Theorem 3, a randomized polynomial-time procedure can find the history and the final missed input with arbitrarily high confidence. First estimate the true maximum with amplified RP tests for the NP predicate that some valid history has length at least $j$. Given that length, search for a history of that length and a certified missed YES by NP prefix search. Amplify all calls and take a union bound. The validity of the history and the miss are verifiable. The maximum-length claim depends on the threshold answers.
+
+For the full tape set alone there is a simpler check. A length-$D$ history followed by a missed YES already meets the cap. An extra tape solving all $D+1$ rows exists and can be included in the certificate. Thus the single-set pattern itself is an NP search target, with no maximum-length inference.
+
+\sub{How can this coexist with reliable random tapes?}
+Suppose a process selects a missed YES adaptively, then draws a fresh uniform tape conditioned only on solving the rows seen so far. The conditioning event contains $U_n$. With $\epsilon=\Pr[t\notin U_n]$, the chance the draw is nonuniversal is at most $\epsilon$. A further missed YES requires that the previous draw was nonuniversal. Consequently
+\[
+ \Pr[\text{$D$ such draws followed by a miss}]\le\epsilon^D\le 2^{-nD}.
+\]
+This calculation excludes additional conditioning on a particular menu set. The NP search above selects a whole certified trajectory and has a different distribution.
+
+For the solver of Theorem 2, the reported answer vector has entropy at most $h_2(2^{-n})+2^{-n}Q(n)$ by conditioning on error, where $h_2$ denotes binary entropy. This tends to zero. Under Case C, add an interpreter for a proposed answer vector to the page 5 enumeration. On the missed inputs even this concentrated vector cannot be printed within the short-program budget. The low entropy is a statement about output frequencies.
+
+\sub{A small circuit with an exponential ladder}
+Take the easy language of all $n$-bit strings with a trivial witness. On the $2n$-bit tape $(r,s)$ issue that witness precisely when $r\ne0^n$ or $x\le s$, treating $x,s$ as unsigned. Universal density is $1-2^{-n}+2^{-2n}$. Yet rows $x=0,\ldots,2^n-1$ and columns $(0^n,s)$ give the full triangular matrix, of rank $2^n$. A linear-size comparator suffices and one fixed nonzero $r$ works everywhere. This example defeats a gate lower bound from rank or trajectory length alone. It fails the stronger universal quantifier over $B$ in Theorem 3.
+
+\newpage
+\topic{07 \quad OPEN IMPLICATIONS}{What would settle Case C?}
+\sub{A logarithmic advice test}
+Write $\NP/O(\log n)$ for the class with an NP verifier and a correct length-dependent advice string of logarithmic length. Under $\RP=\NP$,
+\[
+  \PH=\Th \quad\Longleftrightarrow\quad
+  \coNP\subseteq\NP/O(\log n).
+\]
+For the forward direction Theorem 1 gives a tally NP oracle deciding every coNP problem. Give its true positive count up to the query bound as advice and guess that many distinct certified answers. For the reverse direction, for the complement of $L$ mark advice bad if some YES input of $L$ has an accepting complement proof under it. This test is in NP, and the length and short advice can be encoded in unary. With that tally oracle, guess unmarked advice and an accepting complement proof. Soundness follows by the definition of bad advice, and completeness from the existence of correct advice. Apply the census proof on page 2. This conversion is consistent with the classical advice argument of \cite{advice}.
+
+\sub{Which implication is missing?}
+Under $\RP=\NP$, ruling out the ordered histories for one choice of solver, menu and processor would establish the parallel-query collapse. To eliminate Case C along this path would then require deterministic access to the tally information. By the tally characterization of $\EE=\NE$ \cite{tantau}, this second condition for all tally NP languages is exactly $\EE=\NE$. Here $\EE,\NE$ use time $2^{O(n)}$. Equivalently, under the premise,
+\[
+ \PP=\NP \quad\Longleftrightarrow\quad
+ (\PH=\Th)\ \text{and}\ (\EE=\NE).
+\]
+The forward direction uses padding. The reverse uses Theorem 1 and the tally characterization. Establishing either failure under the premise would instead imply Case C. Establishing Case C outright would also require proving the premise.
+
+\sub{A failed attempt to turn density into a decider}
+If a deterministic algorithm prints a polynomial list containing a member of the pure set on every sufficiently large length, verification solves $L$. Trying all labels costs only polynomial time. The obstacle is producing even one member of the right set. The census construction needs proofs for the true positive queries. A guess below the true count can omit essential information, while a guess above it has no supporting record. Searching the resulting NP instances with the original RP algorithm reintroduces the coins to be eliminated.
+
+Conversely, the ordered-failure argument would exclude $\RP=\NP$ in its branch if it could force a contradiction for every amplified solver. Its matrix concerns many inputs and many tapes. The comparator on page 6 shows why the missing cost bound must exploit the uniform history processor as well as the ordering.
+
+\textbf{Barrier.} Heller and Kurtz give an oracle with relativized $\mathsf{ZPP}=\mathsf{EXP}$ \cite{oracle}. There Case C and the parallel-query collapse hold by containments and the deterministic time hierarchy. A PSPACE-complete oracle instead gives equality of P and NP. These comparisons use the respective oracle-complete problems. No nonrelativizing or nonalgebrizing conclusion is claimed.
+
+\newpage
+\topic{08 \quad A FINITE TEST}{A small failure set meeting every large test}
+\textbf{Corollary 5.} Assume $\RP=\NP$. The inequality $\PH\ne\Th$ is equivalent to the following assertion. For every verified amplified solver $M$, every polynomial list of uniformly polynomial-time tape tests with no access to $x$, and every fixed integer $k\ge1$, infinitely many lengths admit a single YES $x$ such that
+\[
+ F_x=\{t:M(x,t)\text{ fails}\},\qquad
+ \Pr[F_x]\le 2^{-n},\qquad
+ |F_x\cap S_{n,i}|\ge n^k \quad\text{if }\Pr[S_{n,i}]>2^{-n}.
+\]
+All probabilities are uniform on the solver's tapes. The assertion still holds with NP tests. In the forward implication one may require the conclusion for every test meeting $U_n$, however small, and use the same $x_*$ as in Corollary 4.
+
+\textbf{Proof.} Add the full tape set. Every test of the displayed density meets $U_n$. In Theorem 3 the $D$ tapes charged to that test are distinct and all fail on $x_*$. Conversely, the deterministic partition in Theorem 2 contains a dense set disjoint from every $F_x$ for YES inputs. \hfill$\square$
+
+\textbf{Example of the quantifiers.} Include a test for each assignment to each choice of $b$ tape coordinates, for any fixed $b$. There are at most $2^b\binom{\ell(n)}b$ such tests on tapes of length $\ell(n)$. For $n>b$ every assignment has probability $2^{-b}>2^{-n}$. Thus the same rare failure set realizes every such assignment at least $n^k$ times. One cannot include all polynomial-length point descriptions in a polynomial list.
+
+\sub{Finite verification}
+The companion \repo{research/check_repair_histories.py}{Python check} exhausts 43,264 three-row systems with overlapping tests, two caps and two replay rules. It checks 2,532 maximum histories admitting a miss and 3,286 triangular extensions. It also checks 9,840 one-sided census pairs, 2,046 mask extensions and the comparator through nine bits. These checks test the combinatorial implications only.
+
+\begingroup\small
+\setlength{\parskip}{1pt}
+\bibliographystyle{unsrt}
+\bibliography{repair_histories}
+\endgroup
+\end{document}

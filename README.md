@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Case C, universal random tapes and ordered repairs
+
+[Proof](latex/repair_histories.tex) · [PDF](latex/repair_histories.pdf) · [References](latex/repair_histories.bib) · [Finite checks](research/check_repair_histories.py). For sparse local-label OTR-5 with GCR-7, universal performance of every optimal polynomially scored record is equivalent to NP having a tally NP oracle sufficient for deterministic polynomial time, or equivalently to NP ⊆ P/poly together with PH = Θ₂ᴾ. Under RP = NP this characterizes when a polynomial list of recognizable tape sets can isolate an entirely universal set. If PH ≠ Θ₂ᴾ, one adversarial history forces repeated verified repairs and one final common miss across overlapping tests, despite retention of all earlier witnesses. A linear comparator produces exponential matrix rank. Neither Case C nor a class separation is established.
+
 ## One-bit decision in locally labeled OTR-5
 
 [U3953–U3954](research/otr5_flat.md) · [Checks](research/check_otr5_flat.py). Near-linear nonlinear cost in independent pins with a matching easy algorithm. Separate counterexample to the earlier infix reduction.
