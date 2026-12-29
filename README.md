@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## Recovering a positive census and a successful tape
+
+[Proof](latex/census_recovery.tex) · [PDF](latex/census_recovery.pdf) · [References](latex/census_recovery.bib) · [Checks](research/check_census_recovery.py). For sparse OTR-5 and GCR-7, the existence of a sufficient batch of one-sided unary tests with a polynomial-time count estimate to constant error is equivalent to ZPP = NP. Deterministic tape recovery given the count is equivalent to P = NP. With polynomially many monotone reports the optimal worst-case relative tolerance for lost positives is Θ(log m / m) for m source bits. A separate list decoder needs only an inverse-polynomial fraction of the informative layer. A larger batch then recovers an actual source tape. Deterministically producing the initial reports in general remains open. No class separation or collapse is asserted.
+
 ## U3957. Overlapping subset tests and the terminal decision
 
 [Proof](research/subset_terminal.md). Almost every middle-layer product needs Ω(n/log n) additional ANDs after any polynomial library. Every term has a private accepting input, yet existential aggregation admits a linear circuit.

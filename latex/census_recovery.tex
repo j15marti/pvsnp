@@ -1,0 +1,235 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.92in,top=.96in,bottom=.97in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{112B42}
+\definecolor{sea}{HTML}{066961}
+\definecolor{pale}{HTML}{EAF4F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Recovering a positive census and a successful tape}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea} COMPUTATIONAL COMPLEXITY}
+\fancyhead[R]{\small\sffamily\color{ink}Research note \quad 29 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Sparse OTR-5 and GCR-7 \quad / \quad Census and tape recovery}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newcommand{\topic}[2]{{\small\sffamily\color{sea}\bfseries #1\par}\vspace{1pt}{\Large\sffamily\color{ink}\bfseries #2\par}}
+\newcommand{\sub}[1]{\par\smallskip{\large\sffamily\bfseries\color{sea}#1\par}\nopagebreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\RP}{\mathsf{RP}}
+\newcommand{\BPP}{\mathsf{BPP}}
+\newcommand{\PH}{\mathsf{PH}}
+\newcommand{\Th}{\Theta_2^{\PP}}
+\newcommand{\EE}{\mathsf{E}}
+\newcommand{\NE}{\mathsf{NE}}
+\newcommand{\Adv}{\PP/\mathrm{poly}}
+\newcommand{\CC}{\operatorname{CC}}
+\newcommand{\repo}[2]{\href{https://github.com/j15marti/pvsnp/blob/main/#1}{#2}}
+\newcommand{\ZPP}{\mathsf{ZPP}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\F}{\mathbb F}
+\begin{document}\color{ink}
+\topic{01 \quad QUESTION}{Recovering a positive census and a successful tape}
+A count gives the number of positive answers. A successful tape identifies the answers themselves. This distinction changes the relevant complexity class even when almost all tapes work. We study it on sparse OTR-5 with a witness-dependent GCR-7 mask. No separation of complexity classes is assumed.
+
+\panel{\textbf{Main results.} For an NP-complete witness problem, the existence of a sufficient batch of one-sided unary tests whose true count is deterministically computable, even to constant additive error, is equivalent to $\ZPP=\NP$. Deterministic tape recovery with the count supplied is equivalent to $\PP=\NP$. For monotone reports we give a deterministic recovery procedure with optimal worst-case relative erasure tolerance up to constant factors. Obtaining enough initial reports from arbitrary solvers remains open.}
+
+\sub{The input and the available information}
+Fix a polynomially balanced, polynomial-time verifiable relation $V(x,w)$ for an NP-complete language $L$. In the \repo{research/OTR-5.tex}{local-label OTR-5 construction} the selected positions include values, so verification is polynomial. For a signed formula $F$ with assignment $u$, add a witness bit $v$ and require
+\[
+ F(u)=1,\qquad v\oplus\bigoplus_j u_j=1 .
+\]
+This is the all-active GCR-7 mixed mask of the \repo{research/otr5_generated_portfolios.md}{joint problem}. All assignment bits contribute, and each satisfying assignment extends uniquely. Functional gate clauses and alternating padding give a sparse frame with $O(\sqrt N)$ roles in serialized length $N$. Use unambiguous syntax, including a checked source header if needed. The parity equation alone is easy.
+
+At scale $n$, a fixed uniform one-sided test $A(1^n,j;t)$ has $m=m(n)\ge1$ slots and polynomial tape length. Its true bit $z_j$ is one if some tape accepts. Assume success probability at least $1/2$ when $z_j=1$. The slot language is unary after polynomial pairing of $(n,j)$. Use repetition to obtain all reports $Z(t)$, with
+\[
+ Z(t)\le z\quad\text{coordinatewise},\qquad
+ \Pr[Z(t)=z]\ge1-2^{-n}.
+\]
+A batch is \emph{sufficient} if a fixed deterministic polynomial-time decoder $D(x,1^n,z)$ produces a valid witness for every YES input $|x|\le n$. Always verify proposed answers, including those generated from wrong vectors. The decoder may reuse arbitrary shared computations. All sizes, list lengths and clocks are polynomial in $n$.
+
+A tape attaining the true count $k=\wt(z)$ necessarily reports $z$. It works for every YES input through size $n$. We call this a complete tape for the batch. A particular input can also be solved by an incomplete tape. The count is over report slots, not the number of random strings accepted by a circuit.
+
+\newpage
+\topic{02 \quad UNCONDITIONAL EQUIVALENCES}{What one count can and cannot determine}
+\panel{\textbf{Theorem 1.} The following conditions are equivalent.\\[2pt]
+\textbf{A.} $\ZPP=\NP$.\\
+\textbf{B.} A sufficient batch exists with a polynomial-time computable count.\\
+\textbf{C.} A sufficient batch exists with a deterministic polynomial-time estimate differing from the count by at most a fixed constant $c$.}
+
+\sub{From an approximate count to zero error}
+Given estimate $\widehat k$, use integer endpoints $\ell,u$ of its guaranteed interval clipped to $[0,m]$, so $u-\ell\le 2c$. Sample $Z$ until $\wt(Z)\ge\ell$. Each trial succeeds with probability at least $1-2^{-n}$, so the expected number is at most two. Enumerate every vector above $Z$ of weight at most $u$. This takes polynomial time since at most $2c$ additional positions can be one. The list contains $z$ and every answer is verified. Accept if any proposal works and reject otherwise. This is zero-error expected polynomial time on every input \cite{zpp}. Thus C implies A by completeness and $\ZPP\subseteq\NP$.
+
+\sub{From zero error to an exact count}
+Assume $\ZPP=\NP$. Verified witness search is randomized polynomial time by amplified prefix tests. Freeze enough repetitions to obtain a polynomial tape that succeeds simultaneously on all YES instances through $n$ with probability at least $1-2^{-n}$, by a union bound over fewer than $2^{n+1}$ inputs. The lexicographically first such successful tape exists. Its bits, indexed by unary $n$ and a polynomially bounded position, lie in PH by a prefix search with a universal correctness check. Since $\NP=\coNP$, the hierarchy collapses to NP. The bit language and its complement are therefore in RP.
+
+Run both one-sided tests for each bit. Exactly one slot of each pair is positive. The count equals the number of pairs, computable from $n$. The true vector gives the complete tape and hence a sufficient decoder. This proves A implies B. B implies C directly.
+
+\sub{Why advice does not complete the deterministic argument}
+\textbf{Theorem 2.} For any fixed sufficient batch, suppose a polynomial-time routine, given $(1^n,k)$, outputs a complete tape at the true count. Try all $m+1$ counts, run $D$ and verify. This proves $\PP=\NP$. The argument also works with $x$ provided and just one answer correct on $x$, or with a polynomial list of tapes. No guarantee on wrong guesses is needed beyond a polynomial clock.
+
+Conversely, under $\PP=\NP$ compute the bits by existence tests and find a tape giving all of them by NP prefix search. A trivial sufficient batch also exists. Thus the existential tape-recovery condition is exactly $\PP=\NP$. Theorem 1 does not prove that the two conditions differ.
+
+\newpage
+\topic{03 \quad COUNT ENCODING}{One additional report changes the question}
+The \repo{latex/repair_histories.pdf}{previous note} treated an unknown index among polynomially many sets of tapes. Under $\RP=\NP$, existence of a sufficient unary batch is equivalent to $\PH=\Theta_2^{\PP}$, where $\Theta_2^{\PP}$ allows polynomially many parallel NP queries. In one direction the unary answers give a tally NP oracle sufficient for $L$, so Kadin's theorem applies \cite{kadin}. Conversely $\RP=\NP$ gives polynomial advice by freezing coins. Under the parallel-query collapse the canonical tape bits from page 2 use parallel NP queries. Encode the scale, bit and query indices in unary, and use $\RP=\NP$ on that tally language. This argument requires the collapse for the converse.
+
+\sub{Nested prefixes of the same tally tests}
+Assume $\ZPP=\NP$ and let $T(j)$ be the unary bit language for the canonical tape in the preceding proof, with invalid indices zero. Number the addresses from one. Choose a strictly increasing polynomial $Q(n)\ge n$ covering all the addresses needed for scale $n$. The map $Q$ can be inverted on its image in unary polynomial time. Define
+\[
+ b_j=\begin{cases}
+ T(s)&j=Q(s)\text{ for some }s,\\
+ 0&\text{otherwise}.
+ \end{cases}
+ \qquad
+ \text{Block }j=(T(j),1-T(j),b_j,1-b_j).
+\]
+Each entry is in RP. Let $C(h)$ count the true entries of the first $h$ slots. Both prefixes below contain the complete information needed by the decoder.
+\[
+\begin{aligned}
+ C(4Q(n)-2)&=2Q(n)-1,\\
+ C(4Q(n)-1)&=2Q(n)-1+T(n).
+\end{aligned}
+\]
+The first count is elementary. Computing the second count for all $n$ would recover $T(n)$, hence compute all canonical tapes in polynomial time. The decoder need never consult the extra slot. The change affects the available count information alone.
+
+\panel{\textbf{Scope.} Under $\ZPP=\NP$, deterministically computing the second sequence is equivalent to $\PP=\NP$. This gives an actual easy versus hard distinction only if the corresponding classes differ. The first sequence is a closed formula regardless of that distinction.}
+
+\sub{A useful relativization check}
+There is an oracle with $\mathsf{EXP}^O=\ZPP^O$ by Heller and Kurtz \cite{oracle}. The deterministic time hierarchy then gives $\PP^O\subsetneq\ZPP^O=\NP^O$. With an oracle-complete problem the paired presentation and the count argument still work. A general implication from a known count to deterministic tape recovery cannot follow from arguments valid relative to every oracle. This does not prove a separation for ordinary machines.
+
+\newpage
+\topic{04 \quad CONSTRUCTION}{A monotone encoding of the unknown answers}
+Fix $m\ge2$. For each possible truth vector $z\in\{0,1\}^m$, let $S(z)$ be the set of positive slots in a larger batch. We require monotonicity under coordinatewise growth of $z$. A decoder receives any $Y\subseteq S(z)$, with no markers identifying which positive slots are missing. In the boundary layer a coordinate with neither side present is a known erasure. It can be given $k=\wt(z)$ and the encoded census $|S(z)|$. The bounds below concern this explicit model. They hold for all vectors, even if the application has just one true vector at a particular length.
+
+\sub{Encoding a boundary layer}
+Take $q=2^r\ge 2m$, polynomial in $m$. Represent field elements by $r$ bits using an irreducible polynomial, found if necessary by exhaustive search in time polynomial in $q$. Use Reed--Solomon evaluations \cite{rs} with binary inner products, a standard concatenation idea \cite{binary}. Write $J=q^2$ and define
+\[
+ P_z(X)=\sum_{j=0}^{m-1}z_{j+1}X^j,\qquad
+ E_{a,b}(z)=\langle P_z(a),b\rangle_{\F_2},\qquad
+ (a,b)\in\F_q^2 .
+\]
+This binary linear code has distance at least $J/4$. For distinct inputs the polynomials differ at $q-m+1$ or more field points, and at each such point exactly half the inner products differ.
+
+For layers $j=0,\ldots,m$, each position $i=(a,b)$ and each bit $u$, declare a slot positive precisely when
+\[
+  \wt(z)\ge j+1
+  \quad\text{or}\quad
+  \exists y\le z\quad \wt(y)=j,\quad E_i(y)=u .
+\]
+This is monotone. With the positive source bits certified by accepting tapes, this is a uniform NP predicate. In the batch application, existence of a sufficient batch already implies $\RP=\NP$ by sampling and verification. Thus one-sided tests exist for these predicates. Alternatively, evaluating the construction on amplified reports $Z(t)$ gives a direct one-sided implementation. A full report realizes every true slot.
+
+\sub{Weights and true census}
+Let $B=\lceil m/\lfloor\log m\rfloor\rceil$ and $w_j=2^{\lfloor j/B\rfloor}\le m$. Give each slot $w_j$ copies. All layers below $k$ are full, all above $k$ are empty. At $k$ exactly one side per position is true because $y=z$ is forced. Hence
+\[
+ C_k=|S(z)|=J\left(2\sum_{j<k}w_j+w_k\right)
+       \le(4B+1)Jw_k .
+\]
+The sum of weights in earlier complete blocks is below $Bw_k$ and the current block contributes at most $Bw_k$. The function $C_k$ is strictly increasing, so the two counts determine one another. The expansion uses polynomially many slots.
+
+\newpage
+\topic{05 \quad RECOVERY AND LIMIT}{How many positive reports may be missing?}
+\panel{\textbf{Theorem 3.} In the monotone report model with polynomially many slots, the optimal worst-case relative erasure tolerance has order $\log m/m$. The upper bound on tolerance holds even with a polynomial-size list of candidate vectors, exact input weight and exact encoded count. The lower bound on tolerance uses deterministic polynomial-time unique recovery given the weight.}
+
+\sub{Reconstruction}
+If fewer than a $1/[4(4B+1)]$ fraction of the true reports are missing, fewer than $Jw_k/4$ copies have disappeared. In layer $k$, fewer than $J/4$ distinct coordinates can have lost every copy of their true side. Read any retained copy at each surviving coordinate. Solve the binary linear equations for $z$. Two solutions would differ only on the erased coordinates, contradicting the distance bound.
+
+If $k$ is unknown, run the reconstruction for each candidate layer, ignoring contradictions and discarding underdetermined systems. The list contains the true vector. Verified witness search can try all candidates. Repeating the same slot many times supplies no independence assumption. The guarantee counts actual retained copies.
+
+\sub{Converse for arbitrary monotone reports}
+Let $S(z)\subseteq[M]$, $M\le m^a$, be any monotone set map. Suppose the output list has size at most $m^c$. Take an integer $h>a+c+2$ independent of $m$. In a random permutation let $Y_j$ be the set of its first $j$ elements, identified with its bit vector. Put $f(y)=\log(1+|S(y)|)$. Along disjoint $h$-step jumps ending by $m/2$ the nonnegative increments sum to at most $\log(1+M)$.
+
+For large $m$ some starting $j$ has expected increment at most $3h\log(1+M)/m$. Markov's inequality and averaging give one fixed $y$ of size $j$ for which at least half of its $\binom{m-j}{h}$ extensions $z$ of size $j+h$ obey
+\[
+  \Delta=f(z)-f(y)\le 6h\log(1+M)/m .
+\]
+For $|S(z)|>0$, the common report $S(y)$ omits a fraction
+\[
+ \frac{|S(z)|-|S(y)|}{|S(z)|}
+ \le 2(1-2^{-\Delta})\le 2(\ln 2)\Delta .
+\]
+For empty support define the loss as zero. Group these extensions by their encoded count, which has at most $M+1$ values. Some group has more than $m^c$ members because $h>a+c+2$. Every member gives the same available information. No list of the allowed size can cover them all. This proves the order bound. \hfill$\square$
+
+The converse allows adversarial erasures. It does not claim that the actual gates of a solver can realize every one of them or that a decoder with extra information must fail.
+
+\newpage
+\topic{06 \quad WEAKER TARGET}{A small fraction of the informative layer suffices}
+Page 5 asks for a guarantee relative to the entire true count. If a procedure reaches the layer at the true $k$, it can leave almost every position there unread. We give an explicit list decoder requiring no false positives at that layer. Take $\delta=m^{-b}$ for any fixed positive integer $b$ and increase the field to a power of two $q\ge128m/\delta^3$ within a factor two of this bound.
+
+\panel{\textbf{Theorem 4.} Knowing even $\delta J$ distinct true sides in layer $k$ suffices to put $z$ on a deterministic polynomial-size list in polynomial time. Reports may be pooled across different tapes. There is no requirement on the other layers.}
+
+\sub{From bits to candidate field values}
+At least $\delta q/2$ rows $a$ contain $\delta q/2$ or more known bits as $b'$ ranges over the field. Otherwise the known fraction would be below $\delta$. For each such row, compute the field values $v$ satisfying all the known linear equations $\langle v,b'\rangle=E_{a,b'}(z)$. The queried vectors span dimension at least $\log(\delta q/2)$ because they are distinct. At most $2/\delta$ candidate values remain. All selected rows contain the correct value.
+
+\sub{Interpolation and list extraction}
+Set $d=\lceil\delta q/2\rceil$. Use linear algebra to find a nonzero polynomial $Q(X,Y)$ supported on monomials $X^iY^j$ with $i+mj<d$, vanishing at every retained pair $(a,v)$. There are at most $2q/\delta$ constraints. The monomial count is at least $d^2/(2m)>2q/\delta$, by summing $d-mj$ over nonnegative $j$ with $mj<d$. Then $Q(X,P_z(X))$ has degree below $d$ and at least $d$ distinct roots. It vanishes identically.
+
+For completeness one can find all degree-below-$m$ polynomial roots without general bivariate factorization. Divide out common powers of $X$. Try each root $u$ of the nonzero specialization $Q(0,Y)$ as the next coefficient, substitute $Y=u+XY'$ and divide out common powers of $X$ again. Repeat for $m$ levels, and verify each proposed binary vector. If $u$ has multiplicity $e$, the coefficient of $X^e(Y')^e$ is nonzero after substitution, so at most $e$ powers of $X$ are stripped. The new specialization has degree at most $e$. As the child multiplicities sum to at most the parent specialization degree, each level has polynomially many nodes. Degrees in $X$ grow by at most the initial $Y$ degree per level. Every genuine root follows a retained path.
+
+Try every layer and discard inconsistent layers or branches with too few reports. The true layer survives. All parameters are polynomial for fixed $b$. The larger code has polynomial overhead.
+
+\textbf{Implementation limit.} In the direct realization $S(Z(t))$, a single positive at the true layer already implies $Z(t)=z$. The list result concerns available reports. To gain computationally from partial information, one needs slot procedures that can give individual answers without first generating the full original tape.
+
+\newpage
+\topic{07 \quad RETURN TO SPARSE OTR-5}{From a list to the actual original tape}
+The list decoder can leave several candidate vectors. A finite reduction removes the need to know which is correct. It also separates decoding a vector from constructing a certified tape that reports it.
+
+\sub{Build the target at scale $n$}
+For each $0\le h\le m(n)$ construct the polynomial-size circuit
+\[
+ W_{n,h}(t)=[\,\wt(Z_n(t))=h\,].
+\]
+Compile it into functional clauses with the data $1^n,h$ fixed. Use the all-coordinate GCR-7 parity extension and the local-label OTR-5 reduction as on page 1. Each accepted free tape has a unique extension to the auxiliary values. On the unknown true $h=k_n$ at least $1-2^{-n}$ of the free tapes are valid. This density is over the raw random choices only. If $h>k_n$ no tape is valid, by one-sidedness.
+
+\panel{\textbf{Theorem 5.} Choose a computable polynomial upper bound $s=s(n)\ge n$ on the encoded sizes of all these frames. Given a polynomial list containing the true batch vector $z_s$ at the larger scale, one can deterministically output $k_n$, $z_n$ and an actual complete tape for the original computation in polynomial time.}
+
+\textbf{Proof.} For each listed vector and each frame run the scale-$s$ decoder. Verify the selection, read its tape and check the original circuit again. Keep the largest realized value $h$ and a tape realizing it. The true vector guarantees that $k_n$ occurs, and no vector can produce a verified larger value. That tape reports the whole vector by coordinatewise one-sidedness. \hfill$\square$
+
+This procedure also works if one of polynomially many larger scales supplies a correct list. A different fixed amplified solver can be targeted using the same method by encoding its successful tape condition on a particular YES input. For universality across every input of that solver, once one has a uniform all-scale recovery procedure, $\PP=\NP$ gives a deterministic search using the coNP universal-tape test and prefix extension.
+
+\sub{Consequence in the census branch of Case C}
+Assume a sufficient batch exists but $\PP\ne\NP$. Fix $b,c,d$ and the coded one-sided tests. At infinitely many scales $s$, some single YES input $|x|\le s$ defeats the following combined deterministic attempt. Enumerate every program of length at most $c\log s$ for $s^d$ steps on $(1^s,x,h)$ for every guessed count $h$. Pool all their proposed tapes and run the coded tests. If the true layer had $\delta J$ surviving positions on every such input at every large scale, Theorem 4 and verification would put $L$ in $\PP$. Therefore on the common missed input, even the pooled tapes with $h=k_s$ recover fewer than $\delta J$ positions there. All programs can see the correct count in that trial.
+
+\newpage
+\topic{08 \quad TRYING TO GENERATE THE REPORTS}{A deterministic gate test and a counterexample}
+Take the amplified coded circuit, using one common padded random string $t$ across all its tests. Amplify before reuse so a union bound gives all correct answers with probability at least $1-2^{-n}$. At the true layer let $A(t)$ be the fraction of distinct positions reported correctly. Thus $0\le A\le1$ and $\mathbb E A\ge1-2^{-n}$. The following sufficient condition applies to arbitrary circuit sharing.
+
+\sub{A finite deterministic search}
+Suppose $g(t)\ge1-A(t)$ pointwise, with mean at most $1-\delta-\rho$ and nonconstant Fourier mass $\sum_{S\ne\varnothing}|\widehat g(S)|\le B_0$ in the normalized parity expansion. Suppose $\rho^{-1}$ and $B_0$ have known polynomial bounds. Use bias $\beta<\rho/(1+B_0)$. On an explicit $\beta$-biased distribution, expectation of $g$ increases by at most $\beta B_0$ by expanding in parities \cite{fourier}. Thus some tape there has $A(t)>\delta$. The decoder tries all layers. Neither the true count nor a description of $g$ is needed to build the tape list.
+
+For $\ell$ tape bits choose a binary field of size $p>\ell/\beta$ within a factor two. Enumerate all $u,v$ in that field and take bits $\operatorname{Tr}(u v^j)$ for $0\le j<\ell$. Any nonempty parity gives a nonzero polynomial in $v$ of degree below $\ell$. Averaging over $u$ cancels the character except at its roots, yielding the stated bias \cite{bias}. A complementary test tries every tape of weight at most a fixed $d$. It succeeds if some nonzero multilinear polynomial of degree at most $d$ over $\F_2$ vanishes on all tapes with $A(t)<\delta$, since values on the weight-$d$ ball determine all coefficients by inclusion and exclusion.
+
+\textbf{Different flats per position.} The small-bias list works if $\delta J$ true positions each accept on some affine flat of codimension at most $D=O(\log n)$, even on different tapes. A flat of codimension $d$ has density $2^{-d}$ and nonconstant Fourier mass below one by expansion of its linear equations. Take $\beta<2^{-D}$ and pool the reports. The flats need never be identified. This extends the coverage step of \repo{research/affine_discovery.md}{U3955} to separate sets of reporting tapes.
+
+\sub{One easy example outside all three conditions}
+For $r\ge n+1$ identify $3r$-bit triples with $\F_{2^r}^3$ and set
+\[
+ F=\{(a,ab,ab^2):a,b\in\F_{2^r}\}\ \cup\
+   \{t:\wt(t)\le\lfloor r/4\rfloor\}.
+\]
+Fail all reports exactly on $F$ and report all otherwise for an easy batch of known positives. Its density is at most $2^{1-r}$ since the ball has at most $(12e)^{r/4}<2^{2r}$ elements. No nonzero polynomial of degree at most $\lfloor r/4\rfloor$ vanishes on $F$. Uniform $a,b$ give bias at most $2^{1-r}$ by the quadratic root bound. Any $g\ge1_F$ with mean at most $1-\rho$ therefore has nonconstant Fourier mass at least $\rho 2^{r-1}$. The same bias bound forces $F$ to meet every flat of codimension below $r-1$. All three obstructions survive invertible affine changes of coordinates.
+
+Yet $(0,1^r,0)$ always succeeds. Field membership is checked directly when $a=0$, and otherwise by recovering $b$ from the second component. Take $r$ a power of two in $[n+1,2(n+1)]$. Uniform field arithmetic is available by repeated quadratic extensions $X^2+X+c$ with trace-one $c$ found among basis elements. The example defeats necessity of these conditions.
+
+\newpage
+\topic{09 \quad LOGICAL STATUS}{Where the two directions meet}
+\sub{Trying to eliminate Case C}
+Assume $\RP=\NP$. A sufficient unary batch requires the parallel-query collapse on page 3. Even with that collapse, a count estimate to constant error would give only the zero-error conclusion of Theorem 1. The pair construction shows why. The count can be fixed in advance while the positive positions encode all the answers. It would suffice to prove that the page 8 tape list reaches enough positions at every required scale. No such guarantee follows from density alone.
+
+\sub{Trying to establish Case C}
+Assume a sufficient batch exists. This already proves $\RP=\NP$. If the coded reports for a fixed polynomial choice of parameters defeat every deterministic polynomial-time procedure at some scale, where success means reaching the threshold in Theorem 4 for the true layer, then $\PP\ne\NP$. Indeed under $\PP=\NP$ an NP search finds a tape reporting every positive slot, using the maximum realized count. This direction requires a uniform lower bound. The converse on page 5 applies to arbitrary erasures of arbitrary vectors. It gives no such lower bound against algorithms inspecting the gates.
+
+\panel{\textbf{Quantifier.} The desired lower bound is that for every fixed deterministic polynomial-time procedure there exists a scale on which it fails, with a potentially different scale for each procedure. For a fixed scale a finite successful tape can be hardwired. An unconditional proof of Case C would also need an unconditional randomized algorithm for the full NP-complete problem.}
+
+\sub{Finite controls}
+The companion \repo{research/check_census_recovery.py}{Python script} checks all 508 vectors of lengths two through eight, 1,792 one-coordinate inclusions, 48 list interpolations, 126 finite tape maximizations and four field sizes for the joint obstruction. The interpolation examples use actual row and constraint counts in place of the conservative asymptotic field bound. These tests verify finite calculations only. No nonrelativizing or nonalgebrizing separation is claimed.
+
+\begingroup\small
+\setlength{\parskip}{1pt}
+\bibliographystyle{unsrt}
+\bibliography{census_recovery}
+\endgroup
+\end{document}
