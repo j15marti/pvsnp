@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## U3955. Discovering hidden linear structure in witness tests
+
+[Proof](research/affine_discovery.md) · [Checks](research/check_affine_discovery.py). A logarithmic-dimensional quotient can be recovered deterministically under promise. Recognizing the promise for explicit circuits is coNP-complete even with an obvious witness.
+
 ## Case C, universal random tapes and ordered repairs
 
 [Proof](latex/repair_histories.tex) · [PDF](latex/repair_histories.pdf) · [References](latex/repair_histories.bib) · [Finite checks](research/check_repair_histories.py). For sparse local-label OTR-5 with GCR-7, universal performance of every optimal polynomially scored record is equivalent to NP having a tally NP oracle sufficient for deterministic polynomial time, or equivalently to NP ⊆ P/poly together with PH = Θ₂ᴾ. Under RP = NP this characterizes when a polynomial list of recognizable tape sets can isolate an entirely universal set. If PH ≠ Θ₂ᴾ, one adversarial history forces repeated verified repairs and one final common miss across overlapping tests, despite retention of all earlier witnesses. A linear comparator produces exponential matrix rank. Neither Case C nor a class separation is established.

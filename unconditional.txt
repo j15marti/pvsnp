@@ -18030,3 +18030,5 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3953] One-bit locally labeled OTR-5 decision (U3775 U3821). A uniform layout on n independent pins and O(n log n) serialized bits requires (1-o(1))n ANDs at 7/8 accuracy in free mixtures, with a matching leading-order upper bound. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr5_flat.md
 
 [U3954] Infix reduction counterexample. A shifted positive backward literal makes the earlier free-infix gadget accept an unsatisfiable eight-clause instance, independently of the later labeled U3821 language. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr5_flat.md
+
+[U3955] Deterministic minimum quotient recovery under a logarithmic dimension promise and coNP-complete recognition for explicit circuits with a known witness. Proof: https://github.com/j15marti/pvsnp/blob/main/research/affine_discovery.md
