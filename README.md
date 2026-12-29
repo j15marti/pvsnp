@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## U3957. Overlapping subset tests and the terminal decision
+
+[Proof](research/subset_terminal.md). Almost every middle-layer product needs Ω(n/log n) additional ANDs after any polynomial library. Every term has a private accepting input, yet existential aggregation admits a linear circuit.
+
 ## U3956. Repeated one-bit tests on shared data
 
 [Proof](research/shared_quadratic_tests.md). Counts arbitrary continuations after shared preprocessing, proves an adaptive lower bound and bounds the single variable-mask circuit within an additive n−1 ANDs. The fixed-mask family saturates at a quadratic library.

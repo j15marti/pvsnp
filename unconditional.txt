@@ -18034,3 +18034,5 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3955] Deterministic minimum quotient recovery under a logarithmic dimension promise and coNP-complete recognition for explicit circuits with a known witness. Proof: https://github.com/j15marti/pvsnp/blob/main/research/affine_discovery.md
 
 [U3956] GCR-7 and local-label OTR-5 quadratic tests. Arbitrary library continuation count, repeated symbolic obligations, and N to N+n−1 ANDs for a fully redesigned one-bit circuit on N independent mask pins. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shared_quadratic_tests.md
+
+[U3957] GCR-7 and OTR-5 subset tests. Dimension bound after arbitrary preprocessing, matching polynomial library tradeoff, repeated symbolic costs, exact 2n−1 unrestricted mask cost and linear existential bypass despite private inputs. Proof: https://github.com/j15marti/pvsnp/blob/main/research/subset_terminal.md
