@@ -1,5 +1,9 @@
 # P versus NP: Exact Interfaces and Charged Computation
 
+## U3956. Repeated one-bit tests on shared data
+
+[Proof](research/shared_quadratic_tests.md). Counts arbitrary continuations after shared preprocessing, proves an adaptive lower bound and bounds the single variable-mask circuit within an additive n−1 ANDs. The fixed-mask family saturates at a quadratic library.
+
 ## U3955. Discovering hidden linear structure in witness tests
 
 [Proof](research/affine_discovery.md) · [Checks](research/check_affine_discovery.py). A logarithmic-dimensional quotient can be recovered deterministically under promise. Recognizing the promise for explicit circuits is coNP-complete even with an obvious witness.

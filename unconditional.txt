@@ -18032,3 +18032,5 @@ Proof: https://github.com/j15marti/pvsnp/blob/main/latex/conditional_single_bit_
 [U3954] Infix reduction counterexample. A shifted positive backward literal makes the earlier free-infix gadget accept an unsatisfiable eight-clause instance, independently of the later labeled U3821 language. Proof: https://github.com/j15marti/pvsnp/blob/main/research/otr5_flat.md
 
 [U3955] Deterministic minimum quotient recovery under a logarithmic dimension promise and coNP-complete recognition for explicit circuits with a known witness. Proof: https://github.com/j15marti/pvsnp/blob/main/research/affine_discovery.md
+
+[U3956] GCR-7 and local-label OTR-5 quadratic tests. Arbitrary library continuation count, repeated symbolic obligations, and N to N+n−1 ANDs for a fully redesigned one-bit circuit on N independent mask pins. Proof: https://github.com/j15marti/pvsnp/blob/main/research/shared_quadratic_tests.md
