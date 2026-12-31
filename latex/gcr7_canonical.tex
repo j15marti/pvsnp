@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\GCR}{\textsc{GCR-7}}
+\newcommand{\xor}{\oplus}
+\newcommand{\bigxor}{\bigoplus}
+\newcommand{\MC}{\operatorname{MC}}
+
+\title{GCR-7: Canonical Problem Specification\\
+\large Common-witness mixed controls and cyclic nonlinear registers}
+\author{P versus NP Research Project}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+GCR-7 is an explicitly encoded existential decision problem combining a
+common satisfiability witness, two-control mixed differences, witness-dependent
+addressing, and a cyclic network of nonlinear register updates. Its terminal
+output is one bit. This document establishes the canonical conventions for
+future GCR-7 work, gives a polynomial verifier and a direct NP-completeness
+proof, and identifies the unresolved transfer from local interaction or
+restoration costs to unrestricted solver complexity. It does not assert a
+separation of complexity classes.
+\end{abstract}
+
+\section{Purpose and conventions}
+
+GCR-7 is intended as a testbed for the cost of discovering, eliminating,
+sharing, and reconstructing necessary witness-dependent relationships.
+A solver is unrestricted: it may use negations, arbitrary Boolean gates
+of bounded fan-in, algebraic cancellations, alternative representations,
+preprocessing (with its cost charged), and shared subcomputations.
+The prescribed network defines the semantics, not a mandatory algorithm.
+Earlier GCR versions and special-purpose masks remain separate variants.
+Throughout, arithmetic on Boolean values is over $\F$, except for integer
+addresses and explicitly stated counting constraints. Indices of lanes are
+taken modulo $w$.
+
+\section{Common witness and input representation}
+
+Let $F$ be an explicitly encoded Boolean formula on $n$ explicitly listed
+witness bits ($n\leq N$) and
+let $\omega\in\F^n$ be its proposed satisfying assignment. Write
+\[
+  W(F)=\{\omega\in\F^n:F(\omega)=1\}.
+\]
+The entire computation uses the same $\omega$. No register, query, or
+counterfactual evaluation may choose its own independent witness.
+
+An optional structured choice for $F$ uses an $h\times h$ Boolean grid
+$X=(X_{ij})$, a supplied symbol map $L:[h]^2\to[h]$, and a set of
+enabled cells $E\subseteq[h]^2$. The constraints are
+\begin{align*}
+ \sum_j X_{ij}&=1 &&(i\in[h]),\\
+ \sum_i X_{ij}&=1 &&(j\in[h]),\\
+ \sum_{(i,j):L(i,j)=k}X_{ij}&=1 &&(k\in[h]),\\
+ X_{ij}&=0 &&((i,j)\notin E).
+\end{align*}
+Here the sums are integers. The witness selects one enabled cell per
+row, column and symbol group, producing a tripartite matching constraint.
+This grid is an optional specialization; the general language permits
+arbitrary explicitly encoded $F$.
+
+An instance $I$ contains $F$, an odd lane count $w\geq3$, a register width
+$r\geq1$, a number of rounds $d\geq1$, initialization bits
+$f_0,\ldots,f_{w-1}$, a Boolean circuit $P(\omega)$, the explicitly listed
+local descriptors described below, and a target bit $\tau\in\F$.
+We require an explicit descriptor for every pair $(j,i)$ with
+$1\leq j\leq d$ and $0\leq i<w$. Register vectors and the eight table
+entries are explicitly represented by bits or by listed Boolean circuits
+on the witness bits. Circuit descriptions include all gates and wires.
+The total encoded length is $N=|I|$; in particular $wrd=O(N)$ under
+this explicit encoding. Succinct encodings that would hide exponentially
+many rounds, positions or table entries are not part of this definition.
+
+The bit $P$ may be forced by $F$, meaning that it has a common value on
+all of $W(F)$, but this is not required for the existential language.
+A requirement that $P$ be forced is a separate promise.
+
+\section{Mixed differences and addressing}
+
+For each site $(j,i)$, the instance supplies an explicitly encoded local
+Boolean function $G_{j,i,\omega}(p,q)$ of two binary query controls
+$p,q\in\F$. With $\omega$ fixed, every such function has the unique
+representation
+\[
+ G_{j,i,\omega}(p,q)=c_0\xor c_1p\xor c_2q\xor c_{12}pq,
+\]
+where the coefficients can depend on $\omega$. Define four evaluations,
+all on the same witness,
+\[
+ t_{00}=G_{j,i,\omega}(0,0),\quad
+ t_{10}=G_{j,i,\omega}(1,0),\quad
+ t_{01}=G_{j,i,\omega}(0,1),\quad
+ t_{11}=G_{j,i,\omega}(1,1).
+\]
+The first differences and mixed difference are
+\begin{align}
+ D_h&=t_{00}\xor t_{10},\\
+ D_k&=t_{00}\xor t_{01},\\
+ M&=t_{00}\xor t_{10}\xor t_{01}\xor t_{11}.
+\end{align}
+Consequently $(D_h,D_k,M)=(c_1,c_2,c_{12})$. The integer address is
+\begin{equation}
+ \boxed{\alpha_{j,i}=4D_h+2D_k+M\in\{0,\ldots,7\}.}
+ \label{eq:address}
+\end{equation}
+The mixed difference identifies a genuine two-control term in this
+local function precisely when $M=1$.
+
+To make the interface between addressing and the register recurrence
+unambiguous, each local descriptor contains an eight-entry table
+\[
+ T_{j,i}(\ell;\omega)=
+ (x_{j,i,\ell},y_{j,i,\ell},z_{j,i,\ell},u_{j,i,\ell})\in(\F^r)^4,
+ \qquad \ell=0,\ldots,7.
+\]
+The selected entry, evaluated at the same $\omega$, supplies
+$(x_{j,i},y_{j,i},z_{j,i},u_{j,i})=
+T_{j,i}(\alpha_{j,i};\omega)$. Entries may coincide or be constant,
+so an unaddressed register is the special case of eight identical
+entries. This explicit table convention formalizes the address selector
+without imposing any additional oracle or hidden computational resource.
+The query controls $p,q$ are distinct from the state controls $a,b$
+defined next.
+
+\section{Cyclic recursive registers}
+
+Initialize the $w$ scalar lane states by
+\[
+ S_{0,i}=f_i\xor P(\omega),\qquad 0\leq i<w.
+\]
+For $j=1,\ldots,d$ all sites in round $j$ use states from the preceding
+round (synchronous update). At site $(j,i)$ the two overlapping
+state controls are
+\[
+ a_{j,i}=S_{j-1,i+1},\qquad b_{j,i}=S_{j-1,i+2}.
+\]
+The width-$r$ nonlinear register operation and next lane state are
+\begin{align}
+ A_{j,i}&=x_{j,i}\xor a_{j,i}z_{j,i}
+                      \xor a_{j,i}b_{j,i}y_{j,i}, \label{eq:reg}\\
+ S_{j,i}&=S_{j-1,i}\xor u_{j,i}^{\mathsf T}A_{j,i}.
+ \label{eq:state}
+\end{align}
+Scalar-vector products, vector XORs and the inner product are over
+$\F$. Equivalently, $A=x\xor a(z\xor by)$: the second control changes
+the output only when the first control is active. A lane contributes
+as a control to neighboring sites, and the next round can propagate
+those interactions further. There are $m=wrd$ elementary coordinate
+positions. The terminal output is the single bit
+\begin{equation}
+ \boxed{H_I(\omega)=\bigxor_{i=0}^{w-1}S_{d,i},}
+ \label{eq:terminal}
+\end{equation}
+where $\bigxor$ denotes parity. Since $w$ is odd, the parity of the
+initial states is $(\bigxor_i f_i)\xor P(\omega)$.
+
+\section{Worked example}
+
+Take $w=3$, $r=d=1$, a satisfying $\omega$ with $P(\omega)=0$,
+and $(f_0,f_1,f_2)=(0,1,1)$. At site $(1,0)$ choose
+$G_{\omega}(p,q)=p\xor pq$. The evaluations are $(0,1,0,0)$,
+so $(D_h,D_k,M)=(1,0,1)$ and $\alpha=5$.
+Let entry $5$ supply $(x,y,z,u)=(0,1,0,1)$. The two state
+controls are $a=S_{0,1}=1$ and $b=S_{0,2}=1$, and hence
+$A_{1,0}=1$ and $S_{1,0}=1$. At the other sites let $u=0$,
+so their states remain unchanged. The final states are $(1,1,1)$
+and the terminal bit is $H=1$. The instance accepts for target $1$
+with this witness.
+
+\section{Decision, search and forced-bit formulations}
+
+\begin{definition}[Canonical existential decision language]
+\[
+ \GCR=\{I:\exists\omega\in\F^n,\ F(\omega)=1
+                    \text{ and } H_I(\omega)=\tau\}.
+\]
+Malformed descriptors are rejected. If $W(F)$ is empty, both
+target requests are rejected. If satisfying witnesses yield different
+terminal bits, both target requests can be accepted, each with its
+own witness.
+\end{definition}
+
+The search version asks for such a witness, or equivalently for the
+witness together with its uniquely determined computation transcript.
+The forced-terminal-bit variant additionally promises that $W(F)$ is
+nonempty and $H_I$ is constant on $W(F)$; it asks for that common bit.
+It is a promise problem, not the unrestricted existential language.
+Establishing or verifying its promise is not part of the ordinary
+NP witness verification. Including unsatisfiable inputs in a
+forced-bit convention would require a separate explicit rule.
+
+\begin{proposition}
+The canonical language $\GCR$ is NP-complete under deterministic
+polynomial-time many-one reductions.
+\end{proposition}
+\begin{proof}
+On input $I$, guess one witness $\omega$ and evaluate $F(\omega)$.
+If it is false, reject. Evaluate $P$, initialize the lanes and
+process all sites in round order. Evaluate the four local queries,
+compute their address, evaluate the selected entry, and apply
+\eqref{eq:reg} and \eqref{eq:state}. Compare the parity
+\eqref{eq:terminal} with $\tau$. All circuits and all sites are
+explicitly encoded, so this takes polynomial time in $N$, and the
+witness has polynomial length. Thus $\GCR\in\mathrm{NP}$.
+
+For NP-hardness, given any SAT formula $F$, use it unchanged as the
+witness constraint. Take $w=3$, $r=d=1$, $f_i=0$, $P=0$,
+each $G=0$, every table entry all zero, and $\tau=0$.
+For every $\omega$ the terminal bit is zero, and the resulting
+instance is accepted exactly when $F$ is satisfiable. The construction
+adds only a constant-size network and is polynomial-time.
+The trivial-network reduction proves NP-completeness of the general
+language, not hardness of any subclass requiring nondegenerate controls.
+\end{proof}
+
+\section{Cost model and the compression obstruction}
+
+Let $C_{\mathrm{general}}(\GCR_N)$ denote minimum bounded-fan-in
+Boolean circuit size for the length-$N$ characteristic function of
+the canonical language (with invalid encodings rejected). The
+solver receives the descriptor and target, not $\omega$. All witness
+search and any necessary preprocessing are charged. The cost of
+verifying or evaluating $H_I(\omega)$ for a supplied witness is a
+different resource.
+
+For algebraic experiments let $\MC$ count binary AND gates in an
+XOR--AND basis with constants and XOR free. A direct coordinate
+implementation of \eqref{eq:reg} uses at most $2r$ ANDs per site,
+by first computing $by$ and then $a(z\xor by)$. A variable
+$u$ may add at most $r$ ANDs for the inner product. With known
+$\omega$, the descriptor evaluations and addressing also admit a
+polynomial-size implementation. They cannot be treated as free in
+an unconditional solver lower bound.
+
+Even the scalar update can be factored:
+\[
+ u^{\mathsf T}A
+  =u^{\mathsf T}x\xor a(u^{\mathsf T}z)
+                     \xor ab(u^{\mathsf T}y).
+\]
+In particular, fixed masks $u$ make the three inner products
+linear, and sharing and cancellation may reduce nonlinear cost
+below the coordinate count. The historical candidate equality
+$\MC(H)\stackrel{?}{=}\MC(P)+3wrd$ is not a general identity:
+all-zero masks give a counterexample for arbitrary $r,d$.
+Any valid exact formula must specify the input variables, output
+requirements, and a regime that excludes such degeneracies,
+and must prove resistance to shared computations.
+
+A proposed combinatorial census of interaction positions of orders
+$2$ through $h$ ($2\leq h\leq d$) is
+\[
+ K_h=w\sum_{j=2}^{h}\binom{d}{j}r^j,\qquad
+ K_d^{\mathrm{top}}=wr^d.
+\]
+These expressions count formal choices in a corresponding expansion,
+not necessarily distinct surviving monomials or independent gates.
+An exponentially large expansion can have a compact circuit; the
+explicit recurrence is itself an illustration. No superpolynomial
+lower bound follows from this census.
+
+\section{Open research target}
+
+The residual-or-interaction strategy seeks to establish that eliminating
+a computational dependency either leaves an essential residual or
+creates an unavoidable interaction elsewhere. The restoration strategy
+would then quantify the cost of recovering the information needed for
+the terminal \emph{decision}, even under arbitrary global sharing,
+cancellation, alternative representations, and nonmonotone gates.
+Local rank, term counts, provenance labels, or lower bounds for a
+prescribed transcript are insufficient without an unrestricted
+transfer theorem.
+
+\begin{conjecture}[Compulsory Recursive Residual Preservation]
+There exists a polynomially encoded GCR-7 family for which the
+unrestricted circuit size of deciding the existential terminal-bit
+condition grows superpolynomially in the encoded input length.
+In its strong all-length formulation the target is
+\[
+ \forall k\geq 1\ \exists N_k\
+ \forall N\geq N_k:\quad C_{\mathrm{general}}(\GCR_N)>N^k.
+\]
+\end{conjecture}
+
+For the implication $\mathrm{NP}\not\subseteq\mathrm{P/poly}$ it
+already suffices to show that for every $k$ there are arbitrarily
+large lengths with $C_{\mathrm{general}}(\GCR_N)>N^k$.
+Either statement implies $\mathrm P\ne\mathrm{NP}$, because
+$\GCR\in\mathrm{NP}$ and every polynomial-time language has
+polynomial-size circuits. The circuit target is stronger than a
+uniform polynomial-time separation; no proof of this target is
+currently provided.
+
+Under $\mathrm P=\mathrm{NP}$, the canonical decision problem has
+a polynomial-time solver, and witness recovery follows by
+prefix restriction of $F$ and repeated decision calls. Under
+$\mathrm P\ne\mathrm{NP}$, NP-completeness implies no
+polynomial-time solver for the full canonical language, but does
+not establish the stronger nonuniform bound or hardness of any
+particular specialized family. Future lower-bound work must remain
+unconditional and address the unrestricted solver rather than
+merely the network's evaluation cost.
+
+\end{document}
